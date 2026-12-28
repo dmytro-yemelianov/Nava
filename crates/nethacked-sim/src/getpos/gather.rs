@@ -10,26 +10,21 @@ use nethacked_data::symbols::cmap::*;
 use nethacked_dungeon::Posed;
 use nethacked_types::{COLNO, ROWNO};
 
-use super::is_door;
+use super::shown::beside;
+use super::{is_door, Gloc};
 use crate::question::{ItemsAsk, MagicAsk, PendingQuestion};
 use crate::uhitm::Shown;
 use crate::world::SimulationWorld;
 
-/// C `enum gloctypes`: what a pair of keys of the cursor steps to.
+/// Which things a pair of keys steps to (C `iflags.getloc_filter` and `u.dx`, `u.dy`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Gloc {
-    /// `m`, `M`
-    Mons,
-    /// `o`, `O`
-    Objs,
-    /// `d`, `D`
-    Door,
-    /// `x`, `X`: a square next to an unexplored one.
-    Explore,
-    /// `a`, `A`
-    Interesting,
-    /// `z`, `Z`: a square the question takes.
-    Valid,
+pub enum Within {
+    All,
+    View,
+    /// `towards`: the way she turns to, for a hero in a doorway.
+    Area {
+        towards: (i32, i32),
+    },
 }
 
 /// The map squares, column by column as C's loops go.
@@ -38,13 +33,26 @@ fn squares() -> impl Iterator<Item = Coord> {
 }
 
 impl SimulationWorld {
-    /// The squares of the kind `gloc`, the nearest first; hers is always the first. With
-    /// `in_view` only those she sees (C `getloc_filter`).
-    // C: getpos.c gather_locs, cmp_coord_distu
-    pub fn gather_locs(&mut self, gloc: Gloc, in_view: bool) -> Vec<Coord> {
+    /// The squares of the kind `gloc`, the nearest first; hers is always the first.
+    // C: getpos.c gather_locs, cmp_coord_distu, gather_locs_interesting (GFILTER_*)
+    pub fn gather_locs(&mut self, gloc: Gloc, within: Within) -> Vec<Coord> {
         let hero = self.hero_coord();
-        let worth =
-            |at: &Coord| *at == hero || ((!in_view || self.cansee(*at)) && self.is_gloc(*at, gloc));
+        let area: Vec<Coord> = match within {
+            Within::Area { towards } => {
+                let area = self.same_area(towards);
+                let edge = area.iter().flat_map(|at| beside(*at));
+                edge.chain(area.iter().copied()).collect()
+            }
+            _ => Vec::new(),
+        };
+        let worth = |at: &Coord| {
+            let inside = match within {
+                Within::All => true,
+                Within::View => self.cansee(*at),
+                Within::Area { .. } => area.contains(at),
+            };
+            *at == hero || (inside && self.is_gloc(*at, gloc))
+        };
         let mut found: Vec<Coord> = squares().filter(worth).collect();
         let far = |at: &Coord| at.x.abs_diff(hero.x).max(at.y.abs_diff(hero.y));
         found.sort_by_key(|at| (far(at), at.y, at.x));
@@ -65,7 +73,7 @@ impl SimulationWorld {
 
     /// Whether the pending question takes `at`; `None` when it does not tell the cursor.
     // C: getpos.c gather_locs_interesting (getpos_getvalid)
-    fn getpos_getvalid(&mut self, at: Coord) -> Option<bool> {
+    pub fn getpos_getvalid(&mut self, at: Coord) -> Option<bool> {
         Some(match self.pending.as_ref()? {
             PendingQuestion::Magic(q) => match q.ask {
                 MagicAsk::JumpWhere { magic, .. } => self.get_valid_jump_position(at, magic),
@@ -88,7 +96,7 @@ impl SimulationWorld {
         match gloc {
             Gloc::Mons => self.shows_monster(at),
             Gloc::Objs => self.shows_object(at),
-            Gloc::Door => matches!(self.glyph_at(at), Shown::Cmap(sym) if is_door(sym)),
+            Gloc::Door => matches!(self.map_shows(at), Shown::Cmap(sym) if is_door(sym)),
             Gloc::Explore => self.beside_unexplored(at),
             Gloc::Interesting => self.gather_locs_interesting(at),
             Gloc::Valid => match self.getpos_getvalid(at) {
@@ -102,14 +110,14 @@ impl SimulationWorld {
     // C: part of getpos.c gather_locs_interesting, GLOC_MONS
     fn shows_monster(&self, at: Coord) -> bool {
         let tail = |m| self.arena.actors[m].coord != at;
-        matches!(self.glyph_at(at), Shown::Monster(_)) && !self.m_at(at).is_some_and(tail)
+        matches!(self.map_shows(at), Shown::Monster(_)) && !self.m_at(at).is_some_and(tail)
     }
 
     /// An object that is no boulder and no rock.
     // C: part of getpos.c gather_locs_interesting, GLOC_OBJS
     fn shows_object(&self, at: Coord) -> bool {
         let stone = |otyp: Option<K>| matches!(otyp, Some(K::BOULDER | K::ROCK));
-        match self.glyph_at(at) {
+        match self.map_shows(at) {
             Shown::Object(id) => !stone(self.otyp(id)),
             Shown::Posed(Posed::Object { otyp, .. }) => !stone(Some(K(otyp as u16))),
             _ => false,
@@ -124,16 +132,11 @@ impl SimulationWorld {
                 || (S_room..=S_darkroom).contains(&sym)
                 || (S_corr..=S_litcorr).contains(&sym)
         };
-        let unexplored = |(dx, dy): (isize, isize)| {
-            crate::throw::isok(at.x as isize + dx, at.y as isize + dy).is_some_and(|c| {
-                self.remembered_glyph(c).is_none()
-                    && !self.level.remembered_unseen.contains(&c)
-                    && self.level.seenv(c) == 0
-            })
+        let unexplored = |c: Coord| {
+            self.remembered_glyph(c).is_none()
+                && !self.level.remembered_unseen.contains(&c)
+                && self.level.seenv(c) == 0
         };
-        matches!(self.glyph_at(at), Shown::Cmap(sym) if way(sym))
-            && [(1, 0), (-1, 0), (0, 1), (0, -1)]
-                .into_iter()
-                .any(unexplored)
+        matches!(self.map_shows(at), Shown::Cmap(sym) if way(sym)) && beside(at).any(unexplored)
     }
 }

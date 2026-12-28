@@ -96,6 +96,7 @@ impl AgentSession {
         self.prefix = count;
         let mut reply = self.run(cmd, answers, repeat);
         self.drop_asked_line(&mut reply);
+        self.with_cursor_lines(&mut reply);
         self.sync_drawn();
         self.prefix = 0;
         if matches!(reply, Reply::Ask(_)) {

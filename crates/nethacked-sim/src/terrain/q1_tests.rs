@@ -1,6 +1,7 @@
 //! Card Q1: what a level's name and the span of a raised drawbridge change of the terrain, against
 //! C dbridge.c, do.c, zap.c, dig.c, trap.c and vision.c. The draws are the tape's.
 
+use nethacked_data::symbols::cmap::{S_corr, S_litcorr, S_room, S_stone};
 use nethacked_dungeon::room::Rect;
 use nethacked_dungeon::{Room, RoomType};
 use nethacked_i18n::WaterPlace;
@@ -193,4 +194,33 @@ fn on_the_rogue_level_she_sees_her_lit_room_or_what_is_next_to_her() {
             assert_eq!(view.couldsee.iter().count(), whole);
         }
     }
+}
+
+// C: display.c newsym, the Rogue branch for a square out of sight
+#[test]
+fn on_the_rogue_level_an_unlit_floor_and_a_lit_corridor_are_not_remembered_lit() {
+    let (mut w, _) = world();
+    made::stand_at(&mut w, "rogue");
+    let [floor, hall] = [1, 2].map(|x| Coord::new_unchecked(x, 1));
+    w.level.set_tile(floor, Tile::Room);
+    w.level.set_tile(hall, Tile::Corr);
+    assert!(!w.cansee(floor) && !w.cansee(hall));
+    w.level.set_waslit(floor, false);
+    assert_eq!(w.darkened(floor, S_room), S_stone);
+    assert_eq!(w.darkened(hall, S_litcorr), S_corr);
+    w.level.set_waslit(floor, true);
+    assert_eq!(w.darkened(floor, S_room), S_room);
+}
+
+// C: vision.c vision_recalc: she could see it, it is not lit, so it is not remembered lit
+#[test]
+fn a_square_she_could_see_dark_loses_its_remembered_light() {
+    let (mut w, _) = world();
+    w.level.lit = Some(vec![vec![false; ROWNO]; COLNO]);
+    let view = w.view_from_here();
+    let dark = view.couldsee.iter().find(|&c| !view.cansee.contains(c));
+    let dark = dark.expect("a dark square in line of sight");
+    w.level.set_waslit(dark, true);
+    w.remember_light();
+    assert!(!w.level.waslit(dark));
 }

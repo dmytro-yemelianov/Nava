@@ -6,7 +6,7 @@ use nethacked_core::Reply;
 use nethacked_data::ItemKindId as K;
 use nethacked_sim::question::{MagicAsk, PendingQuestion};
 use nethacked_sim::{ActionAst, Attr, Buc, Coord, SimulationWorld, Tile};
-use nethacked_types::{TrapRecord, TrapType};
+use nethacked_types::{Direction, TrapRecord, TrapType};
 
 #[path = "support/pack_hero.rs"]
 mod pack_hero;
@@ -119,4 +119,44 @@ fn terrain_shows_the_known_map_and_takes_no_time() {
     assert_eq!(said[0], "Showing known terrain and traps only...");
     leave_the_map(&mut w);
     assert_eq!(w.scheduler.turn, turn);
+}
+
+// C: detect.c use_crystal_ball, level_distance: a symbol of nothing shows a special level
+#[test]
+fn a_ball_asked_for_no_symbol_says_how_far_a_level_is() {
+    let mut w = hero();
+    w.progress.attr_base[Attr::Int.index()] = 25;
+    let ball = carry_spe(&mut w, K::CRYSTAL_BALL, Buc::Blessed, 3);
+    let item = index(&w, ball);
+    act(&mut w, ActionAst::Apply(item));
+    let said = act(&mut w, ActionAst::Answer(Reply::Text("9".into())));
+    // every special level lies under the first one
+    let far = [
+        "far below.",
+        "below you.",
+        "just below.",
+        "far away.",
+        "away below you.",
+        "in the distance.",
+    ];
+    let seen = said
+        .iter()
+        .find(|l| l.starts_with("You see ") && far.iter().any(|d| l.ends_with(d)));
+    assert!(seen.is_some(), "{said:?}");
+}
+
+// C: pager.c doidtrap
+#[test]
+fn caret_names_the_trap_she_has_seen_beside_her() {
+    let mut w = hero();
+    let at = w.arena.actors[w.player_id].coord;
+    let east = at.step(Direction::East).expect("a square");
+    w.level.set_tile(east, Tile::Room);
+    let look = |w: &mut SimulationWorld| act(w, ActionAst::ShowTrap(Direction::East));
+    let mut trap = TrapRecord::new(TrapType::Pit, east);
+    w.level.traps.insert(east, trap);
+    assert_eq!(look(&mut w), ["I can't see a trap there."]);
+    trap.tseen = true;
+    w.level.traps.insert(east, trap);
+    assert_eq!(look(&mut w), ["That is a pit."]);
 }

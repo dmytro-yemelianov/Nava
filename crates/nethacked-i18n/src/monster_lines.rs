@@ -23,6 +23,7 @@ mod forms; // the hero's form on her way (M7c Y2)
 mod fountain; // fountains (M6a F1)
 mod gas; // gas clouds (M6a R1)
 mod gear; // what monsters wear and wield
+mod getpos; // the cursor (M8c Y3)
 mod grab; // thieves
 mod hit; // the helpers of the monsters' attacks
 mod leash; // the leash and the whistles
@@ -97,6 +98,7 @@ pub(crate) use fountain::below_uk;
 pub(crate) use fountain::fingers_uk;
 pub use fountain::{DipLine, FountainLine};
 pub use gear::{ArtiLight, MonHand, Shines, Welded};
+pub use getpos::{GetposHelp, GetposLine, Gfilter, Gloc};
 pub use hit::{GrabTarget, HiddenUnder, HitVerb, Lunge, MmVerb, Smile, SwingVerb, WildMiss};
 pub use leash::{HeldByPet, LeashLine, LeashedTo, MagicSound, NoLeash, WhistleLine, Whistled};
 pub use listen::{DeadJim, FoundOut, StatueHealth, SteSound, SteWords, TipLine};

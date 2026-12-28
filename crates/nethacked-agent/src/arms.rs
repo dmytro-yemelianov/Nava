@@ -27,7 +27,7 @@ mod loot;
 mod m3;
 mod naming;
 mod remarm;
-mod stacks;
+pub(crate) mod stacks;
 mod tip;
 mod travel;
 mod typeinv;

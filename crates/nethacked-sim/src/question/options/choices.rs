@@ -21,6 +21,7 @@ pub(super) fn has_menu(name: &str) -> bool {
             | "sortloot"
             | "sortvanquished"
             | "whatis_coord"
+            | "whatis_filter"
     )
 }
 
@@ -69,6 +70,10 @@ impl SimulationWorld {
             "sortvanquished" => {
                 self.vanquished_rows(menu);
                 Messages::vanq_order_prompt(true, loc).to_string()
+            }
+            "whatis_filter" => {
+                self.filter_rows(menu);
+                heading("Select location filtering when going for next/previous map position:")
             }
             _ => {
                 self.coord_rows(menu);
@@ -190,6 +195,20 @@ impl SimulationWorld {
             let on = self.options.whatis_coord.to_string() == letter;
             let text = Words::OptionValue.say(text, self.locale);
             self.pick_row(menu, "whatis_coord", letter, on, text);
+        }
+    }
+
+    // C: options.c handler_whatis_filter
+    fn filter_rows(&self, menu: &mut Menu) {
+        let rows = [
+            ("n", "no filtering"),
+            ("v", "in view only"),
+            ("a", "in same area"),
+        ];
+        for (letter, text) in rows {
+            let on = self.options.getpos.filter.to_string() == letter;
+            let text = Words::OptionValue.say(text, self.locale);
+            self.pick_row(menu, "whatis_filter", letter, on, text);
         }
     }
 }

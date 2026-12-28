@@ -1,5 +1,6 @@
 accessiblemsg|повідомлення з місцем події
 acoustics|слух
+autodescribe|опис місця під курсором
 autodig|автокопання
 autoopen|автовідчинення
 autopickup|автопідбирання
@@ -44,6 +45,9 @@ tips|поради
 travel|подорож клацанням
 verbose|докладні повідомлення
 whatis_coord|координати
+whatis_filter|цілі курсора
+whatis_menu|цілі курсора в меню
+whatis_moveskip|курсор минає однакове
 blind|сліпота
 deaf|глухота
 nudist|без обладунків

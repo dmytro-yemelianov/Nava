@@ -358,6 +358,7 @@ mod worn_tests;
 mod x1_state_tests;
 mod y1_form_tests;
 mod y1_question_tests;
+mod y3_cursor_tests;
 mod y3_shop_pickup_tests;
 mod y4_room_calls_tests;
 mod y4_shop_calls_tests;

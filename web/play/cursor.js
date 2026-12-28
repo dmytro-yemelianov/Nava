@@ -1,15 +1,13 @@
-// The getpos cursor: a map position the player moves with keys (C getpos).
+// The getpos cursor: a map position the player moves with keys (C getpos). What a key
+// means is the engine's; the page draws what comes back.
 import { state } from './state.js';
-import { dirOf } from './dirs.js';
+import { COLS } from './strings.js';
 import { openPages, pagesOf } from './windows.js';
-
-const COLNO = 80;
-const ROWNO = 21;
 
 // C getpos starts at the square its caller passes; the engine says which for
 // this prompt (C dotravel: the cached goal, else the hero).
-export function cursorStart(promptId) {
-  state.cursor = JSON.parse(state.session.cursorStartJson(promptId));
+export function cursorStart(prompt) {
+  state.cursor = JSON.parse(state.session.cursorStartJson(prompt.id, prompt.text));
   loadMarks();
 }
 
@@ -18,30 +16,43 @@ const loadMarks = () => (state.marks = JSON.parse(state.session.cursorMarksJson(
 // The cursor of `prompt` opens. The first of a game shows C's tip in a window,
 // and the line over the map is then the one it names (C getpos).
 export function cursorOpened(prompt) {
-  cursorStart(prompt.id);
+  cursorStart(prompt);
   const tip = JSON.parse(state.session.cursorTipJson(prompt.id, prompt.text));
   if (!tip) return prompt;
   openPages(pagesOf(tip.window));
   return { ...prompt, text: tip.line };
 }
 
-// One key: move (8 for a capital) and return null, or return the picked
-// position on . , ; : . The engine takes the keys of the map's things and marks.
-export function cursorKey(key) {
-  const c = state.cursor;
-  const stepped = JSON.parse(state.session.cursorKeyJson(key, c.x, c.y));
-  if (stepped) {
-    state.cursor = stepped;
-    loadMarks();
-    return null;
+// One key. `to.answer` ends the question, `to.openMenu` shows a menu over it.
+export function cursorKey(key, to) {
+  const { x, y } = state.cursor;
+  stepped(state.session.cursorKeyJson(key, x, y), to);
+}
+
+// The menu over the cursor is answered: the cursor's question is asked on.
+export function cursorMenu(picked, to) {
+  const { over, line } = state.pending;
+  state.pending = over;
+  state.message = line;
+  stepped(state.session.cursorMenuJson(JSON.stringify(picked)), to);
+}
+
+// Draws the engine's step: the square, a window, the line over the map, a menu, the end.
+function stepped(json, to) {
+  const step = JSON.parse(json);
+  if (!step) return;
+  state.cursor = step.at;
+  loadMarks();
+  if (step.page) openPages(pagesOf(step.page));
+  if (step.top) {
+    const lines = JSON.parse(state.session.packJson(JSON.stringify(step.top), COLS));
+    state.message = lines.pop() ?? '';
+    state.messages = lines;
   }
-  const d = key.length === 1 ? dirOf(key.toLowerCase()) : null;
-  if (d && (d[1] || d[2])) {
-    const n = key === key.toLowerCase() ? 1 : 8;
-    c.x = Math.min(COLNO - 1, Math.max(0, c.x + d[1] * n));
-    c.y = Math.min(ROWNO - 1, Math.max(0, c.y + d[2] * n));
-  } else if (['.', ',', ';', ':'].includes(key)) {
-    return { x: c.x, y: c.y };
+  if (step.menu) {
+    state.pending = { kind: 'Menu', prompt: step.menu, over: state.pending, line: state.message };
+    state.message = '';
+    to.openMenu(state.pending);
   }
-  return null;
+  if (step.end) to.answer(step.end);
 }

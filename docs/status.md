@@ -22,7 +22,7 @@ The board of M8b is in the git history (`d5ba8e75c`); its reports are in `~/.cac
 | R1 | rest | Opus | done | `e2150a545` | 144 markers down to 79 on its lane; F206, F225 closed |
 | R2 | beasts | Opus | done | `7258b2ebf` | its 3 scenes whole; a monster's question ends its move after the answer |
 | P1 | rest | Sonnet | done | `3db7348b0` | |
-| A1 | rest | Sonnet | running | | |
+| A1 | rest | Sonnet | done | `6193315e1` | 508 of 543 rows present |
 | F1 | surface | Sonnet | done | `48e0ee111` | |
 | F2 | surface | Sonnet | done | `f33515b7d` | |
 | OR | oracle | Sonnet | done | | the kit's repair: 15 more scenes whole; F231 to F233 |
@@ -31,6 +31,7 @@ The board of M8b is in the git history (`d5ba8e75c`); its reports are in `~/.cac
 | Y3 | surface | Opus | running | | the rest of the cursor's keys |
 | Y4 | end | Opus | running | | the audit's differences |
 | F3 | surface | Sonnet | waits | | the hero's name on the page |
+| F4 | rest | Sonnet | running | | what the audit found in the interface |
 | Z1 | sim | Sonnet | waits | | |
 
 ## Open, for later milestones

@@ -2,7 +2,7 @@
 //! that tell of them. Their wording is compared by the scenes of `a1-*`.
 
 use nethacked_core::ActionAst;
-use nethacked_data::achievements::{ACH_MEDU, ACH_TUNE};
+use nethacked_data::achievements::{ACH_BLND, ACH_MEDU, ACH_NUDE, ACH_TUNE};
 use nethacked_sim::world::SimulationWorld;
 use nethacked_sim::GameEvent;
 use nethacked_types::Locale;
@@ -61,5 +61,22 @@ fn the_ukrainian_conducts_have_no_english_line() {
     w.set_locale(Locale::Uk);
     for line in page(&mut w, ActionAst::Conduct) {
         assert!(!line.contains("You"), "{line}");
+    }
+}
+
+// C: end.c really_done: blind and nude the whole game, once some progress was made
+#[test]
+fn a_blind_nudist_who_got_somewhere_has_both_achievements_at_the_end() {
+    let mut w = SimulationWorld::new_with_seed(5);
+    w.set_locale(Locale::En);
+    w.progress.history.roleplay.blind = true;
+    w.progress.history.roleplay.nudist = true;
+    w.record_achievement(ACH_MEDU as i8);
+    w.end_game(
+        nethacked_sim::EndHow::Died,
+        nethacked_sim::Killer::by("starvation"),
+    );
+    for got in [ACH_BLND, ACH_NUDE] {
+        assert!(w.progress.history.uachieved.contains(&(got as i8)), "{got}");
     }
 }

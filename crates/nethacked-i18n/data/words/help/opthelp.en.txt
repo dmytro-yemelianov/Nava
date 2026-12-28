@@ -27,6 +27,11 @@ mon_movement        say when you see a monster move                 [off]
 pile_limit          how many objects make "many objects here";
                     0 always lists them                             [5]
 whatis_coord        show coordinates when a place is described      [none]
+autodescribe        describe what is under the cursor               [on]
+whatis_filter       which things the cursor steps to: none, view
+                    or area                                         [none]
+whatis_menu         a menu of the things the cursor can step to     [off]
+whatis_moveskip     the cursor's fast move skips what looks alike   [off]
 help                tell all there is about a symbol                [on]
 cmdassist           help when a direction is given wrongly          [on]
 tips                show helpful tips                               [on]

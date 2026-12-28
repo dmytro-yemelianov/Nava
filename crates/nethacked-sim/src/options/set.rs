@@ -291,6 +291,7 @@ pub(super) fn flag<'a>(
     Some(match name {
         "accessiblemsg" => &mut o.accessiblemsg,
         "acoustics" => &mut o.acoustics,
+        "autodescribe" => &mut o.getpos.autodescribe,
         "autodig" => &mut o.autodig,
         "autoopen" => &mut o.autoopen,
         "autopickup" => &mut o.autopickup,
@@ -322,6 +323,8 @@ pub(super) fn flag<'a>(
         "tips" => &mut o.tips,
         "travel" => &mut o.travel,
         "verbose" => &mut o.verbose,
+        "whatis_menu" => &mut o.getpos.menu,
+        "whatis_moveskip" => &mut o.getpos.moveskip,
         "legacy" => &mut o.legacy,
         "bones" => &mut o.bones,
         "tombstone" => &mut o.end.tombstone,
