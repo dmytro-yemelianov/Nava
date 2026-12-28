@@ -57,7 +57,6 @@ fn of_the_frontend(q: &str) -> bool {
     let other = [
         between("Adjust letter to what [", "(? see used letters)?"), // C: invent.c doorganize
         between("Do what with ", "?"),                               // C: invent.c itemactions
-        engraving_text(q),
         between("What do you want to call ", "?"), // C: do_name.c do_mgivenname; docall has "Call"
         between("What do you want to name this ", "?"), // C: do_name.c do_oname
         between("Which ", ", Right or Left?"),     // C: do_wear.c accessory_or_armor_on
@@ -86,12 +85,6 @@ fn of_a_container(q: &str) -> bool {
     q.contains("Do what with ") || q == "Take out what?" || q == "Put in what?"
 }
 
-/// The line that she engraves, which the frontend asks for.
-// C: engrave.c doengrave
-fn engraving_text(q: &str) -> bool {
-    q.starts_with("What do you want to ") && q.ends_with(" here?")
-}
-
 /// A menu's title that the driver logs and that asks nothing: C shows the window of a
 /// monster's things, and picks the only dungeon of a portal itself.
 // C: invent.c display_minventory; artifact.c invoke_create_portal
@@ -101,8 +94,7 @@ fn asks_nothing(q: &str, one_dungeon: bool) -> bool {
 
 /// C's first question of `asked` that the engine, which asked `ours` in this order, has not.
 /// A frontend's questions come before the action: after the engine's first none is excused,
-/// but the line of an engraving after the engine's question whether to add to the old one, and
-/// the kinds of things after that what to do with a container. What a row of the menu of a
+/// but the kinds of things after that what to do with a container. What a row of the menu of a
 /// square asks (C: cmd.c here_cmd_menu, there_cmd_menu) is the engine's to ask.
 fn missing(asked: &[String], ours: &[String], one_dungeon: bool) -> Option<String> {
     let mut next = 0;
@@ -115,8 +107,6 @@ fn missing(asked: &[String], ours: &[String], one_dungeon: bool) -> Option<Strin
             }
             None if asks_nothing(c, one_dungeon) => {}
             None if last.is_empty() && of_the_frontend(c) => {}
-            // C: engrave.c doengrave, "add to the current engraving?" comes first
-            None if last.starts_with("Do you want to add to ") && engraving_text(c) => {}
             // C: pickup.c use_container, "Do what with it?" comes first, or the other half
             None if kinds_of_loot(c) && of_a_container(last) => {}
             None => return Some(format!("C asks {c:?}, Rust asks {:?}", &ours[next..])),

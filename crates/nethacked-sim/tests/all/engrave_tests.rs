@@ -75,15 +75,17 @@ fn she_is_asked_whether_to_add_to_the_writing() {
 fn an_unknown_wand_is_known_by_its_work_and_not_by_the_question() {
     let mut w = hero();
     let wand = carry_spe(&mut w, K::WAN_DIGGING, Buc::Uncursed, 4);
-    let prompt = w.engrave_prompt(Some(wand));
-    assert_eq!(prompt, "What do you want to write in the dust here?");
-    let (item_index, text) = (index(&w, wand), "x".into());
-    let said = act(&mut w, ActionAst::EngraveWith { item_index, text });
+    let write = ActionAst::EngraveAsk(Some(index(&w, wand)));
+    let said = act(&mut w, write.clone());
     assert!(said[0].ends_with(" is a wand of digging!"), "{said:?}");
-    assert!(said.contains(&"Gravel flies up from the floor.".into()));
+    assert!(asks(&w, "What do you want to engrave in the "), "{said:?}");
+    let said = act(&mut w, ActionAst::Answer(Reply::Text("x".into())));
+    assert_eq!(said[0], "Gravel flies up from the floor.");
     assert_eq!(text_here(&w), "x");
-    let prompt = w.engrave_prompt(Some(wand));
-    assert!(prompt.contains("add to the engraving in"), "{prompt}");
+    act(&mut w, write);
+    assert!(asks(&w, ADD));
+    act(&mut w, ActionAst::Answer(Reply::Yes));
+    assert!(asks(&w, "add to the engraving in"), "{:?}", w.pending);
 }
 
 // C: write.c dowrite

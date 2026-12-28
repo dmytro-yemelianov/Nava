@@ -40,7 +40,8 @@ pub enum WishGiver {
     Engraving {
         wand: ItemId,
         writing: Box<Doengrave>,
-        text: String,
+        /// The text the command gave, if it did.
+        text: Option<String>,
     },
 }
 
@@ -81,7 +82,7 @@ impl SimulationWorld {
     /// Whether the wand of `writing` left a wish to answer: then the rest of
     /// the engraving waits with it.
     // C: part of engrave.c doengrave_sfx_item_WAN
-    pub(crate) fn wish_waits_with(&mut self, writing: &Doengrave, text: &str) -> bool {
+    pub(crate) fn wish_waits_with(&mut self, writing: &Doengrave, text: Option<&str>) -> bool {
         let Some(PendingQuestion::Wish(q)) = &mut self.pending else {
             return false;
         };
@@ -89,7 +90,7 @@ impl SimulationWorld {
             q.giver = WishGiver::Engraving {
                 wand,
                 writing: Box::new(writing.clone()),
-                text: text.into(),
+                text: text.map(str::to_string),
             };
         }
         true

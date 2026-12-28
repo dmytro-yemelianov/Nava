@@ -10,7 +10,7 @@ const WORDS = {
     cast: 'Choose which spell to cast', direction: 'In what direction?', known: 'Currently known spells',
     columns: ['Level', 'Fail', 'Retention'], pray: 'Are you sure you want to pray?', turn: 'you chant',
     jump: 'Where do you want to jump?', dust: 'write in the dust', again: 'add to the writing',
-    addto: 'Do you want to add to the current engraving?', engraved: 'You engrave', rust: 'rusts',
+    addto: 'Do you want to add to the current engraving?', engraved: 'You engrave', carve: 'want to engrave in', rust: 'rusts',
     wand: 'really sure you want to break', on: 'What do you want to write on?', what: 'What type of scroll',
     written: 'scroll of light', monster: 'Become what kind of monster?', form: 'the Jackal', web: 'spin a web',
     bars: 'iron bars here',
@@ -19,7 +19,7 @@ const WORDS = {
     cast: 'Оберіть закляття', direction: 'У якому напрямку?', known: 'Відомі закляття',
     columns: ['Рівень', 'Невд.', "Пам'ять"], pray: 'хочете помолитися?', turn: 'таємну формулу',
     jump: 'Куди ви хочете стрибнути?', dust: 'написати тут у пилу', again: 'дописати до напису',
-    addto: 'Дописати до того, що тут уже написано?', engraved: 'Ви різьбите', rust: 'іржавіє',
+    addto: 'Дописати до того, що тут уже написано?', engraved: 'Ви різьбите', carve: 'вирізьбити', rust: 'іржавіє',
     wand: 'хочете зламати', on: 'використати під напис', what: 'Який сувій',
     written: 'сувій світла', monster: 'На яку істоту', form: 'Шакал', web: 'сплести павутину',
     bars: 'залізні ґрати',
@@ -87,20 +87,19 @@ export function runMagicFlows(t, lang) {
     keys('Elbereth', '<Enter>');
     done();
     keys('E', '-');
-    asked(words.again);
-    keys('x', '<Enter>');
     asked(words.addto);
     keys('y');
+    asked(words.again);
+    keys('x', '<Enter>');
     done();
   });
 
   test(tag('E engraves with a carried thing'), () => {
     hero({ items: [{ name: 'dagger' }] });
     keys('E', letterOf('Weapon'));
-    through();
-    assert.equal(id(), 'getlin:engrave');
-    keys('ab', '<Enter>');
     said(words.engraved);
+    asked(words.carve);
+    keys('ab', '<Enter>');
     done();
   });
 

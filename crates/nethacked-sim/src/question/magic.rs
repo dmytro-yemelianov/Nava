@@ -60,12 +60,14 @@ pub enum MagicAsk {
     RemainBeast,
     /// write.c `dowrite`: the marker's text.
     WriteWhat { pen: ItemId, paper: ItemId },
-    /// engrave.c `doengrave`: whether to add to what is there; the text comes
-    /// with the command.
+    /// engrave.c `doengrave`: whether to add to what is there, with the text
+    /// where the command gave one.
     AddToEngraving {
         writing: Box<Doengrave>,
-        text: String,
+        text: Option<String>,
     },
+    /// engrave.c `doengrave`: the text.
+    EngraveWhat { writing: Box<Doengrave> },
     /// zap.c `wish_history_menu`: the wishes, newest first.
     EarlierWishes { wishes: Vec<String> },
 }
@@ -126,7 +128,9 @@ impl MagicAsk {
         use MagicAsk as A;
         match self {
             A::CastDirection { .. } | A::MirrorDirection { .. } => QuestionKind::Text,
-            A::BecomeKind { .. } | A::WriteWhat { .. } => QuestionKind::Text,
+            A::BecomeKind { .. } | A::WriteWhat { .. } | A::EngraveWhat { .. } => {
+                QuestionKind::Text
+            }
             A::CastWhere { .. } | A::JumpWhere { .. } | A::CloudWhere { .. } | A::Browse { .. } => {
                 QuestionKind::Position
             }
@@ -249,7 +253,11 @@ impl SimulationWorld {
                 }
             }
             MagicAsk::AddToEngraving { writing, text } => {
-                self.answer_add_to_engraving(((**writing).clone(), text), &reply, &mut events);
+                let writing = ((**writing).clone(), text.as_deref());
+                self.answer_add_to_engraving(writing, &reply, &mut events);
+            }
+            MagicAsk::EngraveWhat { writing } => {
+                self.answer_engrave_what((**writing).clone(), &reply, &mut events);
             }
             MagicAsk::EarlierWishes { wishes } => {
                 self.answer_earlier_wish(wishes, &reply, &mut events);

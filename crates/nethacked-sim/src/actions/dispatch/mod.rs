@@ -46,7 +46,7 @@ impl SimulationWorld {
             | A::ZapSelectedWand { .. } | A::CancelZapSelection | A::ZapNowhere { .. } | A::Wish(_) | A::Pray
             | A::Sacrifice(_) | A::Rub(_) | A::Apply(_)
             | A::Dip { .. } | A::CastAt { .. } | A::CastAsk(_) | A::TurnUndead | A::Jump | A::KnownSpells
-            | A::OfferHere | A::EngraveWith { .. }
+            | A::OfferHere | A::EngraveWith { .. } | A::EngraveAsk(_)
             | A::BreakWand(_) => self.dispatch_magic(action, u.menu_requested, events),
             A::Attributes | A::Conduct | A::Vanquished
             | A::Chronicle => self.dispatch_pages(action, u.menu_requested, events),
