@@ -208,7 +208,7 @@ impl SimulationWorld {
         hook: ItemId,
         events: &mut Vec<GameEvent>,
     ) {
-        self.attack_checks(mtmp, Some(hook), false, events);
+        self.attack_checks(mtmp, Some(hook), events);
         if matches!(self.pending, Some(PendingQuestion::Attack(_))) {
             self.pending = None;
         }

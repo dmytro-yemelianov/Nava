@@ -82,7 +82,7 @@ impl SimulationWorld {
             events.extend(self.move_into_actor(target_id, to.0, to.1, move_cost));
             return events;
         }
-        if self.domove_fight_empty(target_coord, false, &mut events) {
+        if self.domove_fight_empty(target_coord, &mut events) {
             self.scheduler.hero_act(move_cost);
             return events;
         }
@@ -127,7 +127,7 @@ impl SimulationWorld {
             } else {
                 events.extend(self.rooted_or_onto_tile(from, to, move_cost));
             }
-        } else if self.do_attack((target_id, to), false, &mut events) {
+        } else if self.do_attack((target_id, to), &mut events) {
             self.scheduler.hero_act(move_cost);
         } else {
             // C do_attack's FALSE: she stumbles on into the square

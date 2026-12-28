@@ -36,7 +36,7 @@ impl SimulationWorld {
         let Some(e) = occ.get(i).cloned().filter(|_| self.ending.game.is_none()) else {
             return;
         };
-        let mut e_inview = self.e_canseemon(&e);
+        let e_inview = self.e_canseemon(&e);
         let old = e.at;
         let Next::Goes(mut relocates) = self.falls_on(occ, i, &e, e_inview, events) else {
             return;
@@ -47,18 +47,33 @@ impl SimulationWorld {
                 let other = occ.get(o).cloned();
                 if other.is_some_and(|o| self.e_survives_at(&o, new) && self.automiss(&o)) {
                     relocates = false; // "other" won't budge
-                } else if !self.makes_way(occ, (i, old), (o, new), events) {
-                    return;
+                } else {
+                    return self.after_the_other(occ, (i, old), events);
                 }
             }
         }
+        self.relocates(occ, i, new, relocates, events);
+    }
+
+    /// Moves the entity `i` to `new` if it `relocates`, and sees what becomes of it there.
+    // C: part of dbridge.c do_entity (690-758)
+    fn relocates(
+        &mut self,
+        occ: &mut Occupants,
+        i: usize,
+        new: Coord,
+        relocates: bool,
+        events: &mut Vec<GameEvent>,
+    ) {
+        let Some(e) = occ.get(i).cloned() else {
+            return;
+        };
         // if e_at() entity = worm tail
         if relocates && occ.e_at(new).is_none() {
             self.goes_to(&e, new);
             occ.moved(i, new);
-            e_inview = self.e_canseemon(&e);
         }
-        self.arrives(occ, i, e_inview, events);
+        self.arrives(occ, i, self.e_canseemon(&e), events);
     }
 
     /// The bridge or the portcullis falls on `e`: whether it is missed, and
@@ -160,20 +175,28 @@ impl SimulationWorld {
         }
     }
 
-    /// The other entity `o` stands where `i` has to go: one or both must die,
-    /// or both switch places. False when `i` moved or died meanwhile.
+    /// The other entity stands where `i` has to go from `old`: one or both must die, or
+    /// both switch places; then `i` goes, unless it moved or died meanwhile. While the
+    /// hero who drowned says where she teleports, `occ` keeps `i` as waiting.
     // C: part of dbridge.c do_entity (654-687)
-    fn makes_way(
+    pub(super) fn after_the_other(
         &mut self,
         occ: &mut Occupants,
         (i, old): (usize, Coord),
-        (o, new): (usize, Coord),
         events: &mut Vec<GameEvent>,
-    ) -> bool {
-        while self.ending.game.is_none() && occ.e_at(new).is_some_and(|at| at != i) {
+    ) {
+        let new = self.other_square(old);
+        occ.waiting.push((i, old));
+        while let Some(o) = occ.e_at(new).filter(|&o| o != i) {
             self.do_entity(occ, o, events);
+            if self.ending.game.is_some() || self.drown_waits() {
+                return;
+            }
         }
-        self.ending.game.is_none() && occ.e_at(old) == Some(i)
+        occ.waiting.pop();
+        if occ.e_at(old) == Some(i) {
+            self.relocates(occ, i, new, true, events);
+        }
     }
 
     /// `e` is at `to`; the hero does not look round yet.

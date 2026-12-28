@@ -20,7 +20,7 @@ impl SimulationWorld {
             }
             // with her fingers; what they write in is C's to say
             ActionAst::Engrave { text, .. } => {
-                let took = self.doengrave(None, &text, events);
+                let took = self.doengrave(None, Some(&text), events);
                 self.command_time(took);
             }
             ActionAst::Answer(reply) => events.extend(self.handle_answer(reply)),

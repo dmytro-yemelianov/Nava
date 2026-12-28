@@ -98,20 +98,13 @@ fn applied(answers: &[&str], world: &SimulationWorld) -> Option<Command> {
     (item.class == ItemClass::Wand).then_some(Command::Act(ActionAst::Apply(index)))
 }
 
-/// `E` with the fingers or an object, and the text C was given, if it asked
-/// for one.
+/// `E` with the fingers or an object; the engine asks for the text.
 // C: engrave.c doengrave
 fn engraving(answers: &[&str], world: &SimulationWorld) -> Option<Command> {
-    let text = answers.iter().find_map(|a| a.strip_prefix("line "));
-    let text = text.unwrap_or_default().to_string();
-    let medium = nethacked_core::EngravingMedium::Dust;
     Some(Command::Act(match answers.first() {
         // with no answer she was refused before the question
-        Some(&"yn -") | None => ActionAst::Engrave { text, medium },
-        letter => ActionAst::EngraveWith {
-            item_index: index_of(letter, world)?,
-            text,
-        },
+        Some(&"yn -") | None => ActionAst::EngraveAsk(None),
+        letter => ActionAst::EngraveAsk(Some(index_of(letter, world)?)),
     }))
 }
 

@@ -10,7 +10,7 @@ use nethacked_data::symbols::cmap::{S_dnladder, S_dnstair};
 use nethacked_data::{MonsterDef, Prop};
 use nethacked_i18n::monnam::{mon_nam, monnam_cap};
 use nethacked_i18n::{makeplural, LiquidLine, Messages, MountLine, RiderLine, SelfTouch, Sense};
-use nethacked_types::TrapType;
+use nethacked_types::{Coord, TrapType};
 
 use crate::end::Killer;
 use crate::events::GameEvent;
@@ -19,7 +19,7 @@ use crate::mtrap::mintrapflags::NO_TRAP_FLAGS;
 use crate::mtravel::is_pit;
 use crate::pets::is_room;
 use crate::pickup::AfterPickup;
-use crate::question::PendingQuestion;
+use crate::question::{AfterDrown, PendingQuestion};
 use crate::sight::UTrapType;
 use crate::steed::Dismount;
 use crate::trap::parts::Part;
@@ -151,12 +151,45 @@ impl SimulationWorld {
             self.encumber_msg(events);
             return true;
         }
-        self.falls_after_ball(events);
+        let ball_trap = self.falls_after_ball(events);
         let mut no_msg = false;
         if !self.flying() {
             self.float_down_lets_go(events);
             no_msg = self.float_down_into_liquid(events);
         }
+        let trap = ball_trap.or_else(|| self.trap_square_here());
+        if ball_trap.is_none() {
+            self.float_down_tells(emask, no_msg, events); // C's `trap` is not set yet
+        }
+        self.encumber_msg(events);
+        self.float_down_meets(trap, events);
+        true
+    }
+
+    /// `float_down` of a punished hero whose ball lies in water, a pit or a
+    /// hole: she comes down there, unless a monster is in it. The square of the ball's
+    /// trap, also of one that lets nobody fall: C's `trap` keeps it, and it is the trap she
+    /// meets.
+    // C: trap.c float_down
+    fn falls_after_ball(&mut self, events: &mut Vec<GameEvent>) -> Option<Coord> {
+        let (at, chain) = (self.ball_on_floor()?, self.worn.uchain?);
+        if self.m_at(at).is_some() {
+            return None;
+        }
+        let trap = self.trap_at(at).filter(|_| !self.is_pool(at));
+        if !self.is_pool(at) && !trap.is_some_and(|t| is_pit(t) || is_hole(t)) {
+            return trap.map(|_| at);
+        }
+        self.plight.set_u0(self.hero_coord());
+        self.u_on_newpos(at);
+        self.movobj(chain, at, events);
+        self.vision.full_recalc = true; // in case the hero moved
+        trap.map(|_| at)
+    }
+
+    /// The line of `float_down`'s end where no trap under the ball took its place.
+    // C: part of trap.c float_down
+    fn float_down_tells(&mut self, emask: u32, no_msg: bool, events: &mut Vec<GameEvent>) {
         if self.is_airlevel() {
             say(events, Messages::begin_to_tumble(self.locale));
         } else if self.is_waterlevel() && !no_msg {
@@ -165,27 +198,12 @@ impl SimulationWorld {
         } else if !self.plight.uinwater && !no_msg {
             self.float_down_landing(emask, events);
         }
-        self.encumber_msg(events);
-        self.float_down_meets(events);
-        true
     }
 
-    /// `float_down` of a punished hero whose ball lies in water, a pit or a
-    /// hole: she comes down there, unless a monster is in it.
-    // C: trap.c float_down
-    fn falls_after_ball(&mut self, events: &mut Vec<GameEvent>) {
-        let (Some(at), Some(chain)) = (self.ball_on_floor(), self.worn.uchain) else {
-            return;
-        };
-        let trap = self.level.traps.get(&at).map(|t| t.trap_type);
-        let drop = self.is_pool(at) || trap.is_some_and(|t| is_pit(t) || is_hole(t));
-        if self.m_at(at).is_some() || !drop {
-            return;
-        }
-        self.plight.set_u0(self.hero_coord());
-        self.u_on_newpos(at);
-        self.movobj(chain, at, events);
-        self.vision.full_recalc = true; // in case the hero moved
+    /// The hero's square, if a trap is there.
+    fn trap_square_here(&self) -> Option<Coord> {
+        let here = self.hero_coord();
+        self.trap_at(here).map(|_| here)
     }
 
     /// `float_up` inside an engulfer: away from an animal's maw, or up into
@@ -211,36 +229,50 @@ impl SimulationWorld {
         if self.is_pool(self.hero_coord()) && !dry {
             no_msg = self.drown(events);
         }
-        if self.level.get_tile(self.hero_coord()).is_lava() {
+        let lava = self.level.get_tile(self.hero_coord()).is_lava();
+        if lava && !self.move_ctx.in_lava_effects {
             self.lava_effects(events);
             no_msg = true;
         }
         no_msg
     }
 
-    /// `float_down`'s end: the trap below takes her, and what lies there is
+    /// `float_down`'s end: the trap at `trap` takes her, and what lies below is
     /// picked up unless she left the level.
     // C: trap.c float_down
-    pub(crate) fn float_down_meets(&mut self, events: &mut Vec<GameEvent>) {
+    fn float_down_meets(&mut self, trap: Option<Coord>, events: &mut Vec<GameEvent>) {
         if let (true, Some(PendingQuestion::Position(q))) = (self.drown_waits(), &mut self.pending)
         {
-            q.floats_down = true; // the answer comes back here
+            q.after_drown = Some(AfterDrown::Lands { trap }); // the answer comes back here
             return;
         }
         let level = (self.current_branch, self.depth);
-        let here = self.hero_coord();
-        let springs = match self.level.traps.get(&here).map(|t| t.trap_type) {
-            None | Some(TrapType::Statue) => false,
-            Some(t) if is_hole(t) => self.can_fall_thru() && self.plight.ustuck.is_none(),
-            Some(_) => true,
+        let trap = trap.and_then(|at| Some((at, self.trap_at(at)?)));
+        let springs = |w: &Self, t| match t {
+            TrapType::Statue => false,
+            t if is_hole(t) => w.can_fall_thru() && w.plight.ustuck.is_none(),
+            _ => true,
         };
-        if springs && self.plight.utrap == 0 {
-            self.dotrap(here, NO_TRAP_FLAGS, events);
+        if let Some((at, _)) = trap.filter(|&(_, t)| springs(self, t) && self.plight.utrap == 0) {
+            self.dotrap(at, NO_TRAP_FLAGS, events);
         }
         let floor = !self.is_airlevel() && !self.is_waterlevel();
         if floor && !self.plight.uswallow && level == (self.current_branch, self.depth) {
             self.autopickup(AfterPickup::Nothing, events);
         }
+    }
+
+    /// The rest of `float_down` once the drowning hero said where to teleport: `drown` was
+    /// true, so no line tells of a landing.
+    // C: trap.c float_down
+    pub(crate) fn float_down_goes_on(
+        &mut self,
+        ball_trap: Option<Coord>,
+        events: &mut Vec<GameEvent>,
+    ) {
+        let trap = ball_trap.or_else(|| self.trap_square_here());
+        self.encumber_msg(events);
+        self.float_down_meets(trap, events);
     }
 
     /// `float_down` of a hero held, or who holds: the hold ends.

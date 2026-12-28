@@ -117,6 +117,8 @@ pub struct History {
     pub novel: NovelTracking,
     /// C `context.tribute.Deathnotice`: Death has seen her novel.
     pub deathnotice: bool,
+    /// C `context.tribute.bookstock`: a bookstore of this game has had its novel.
+    pub bookstock: bool,
     pub fruits: crate::fruit::Fruits,
     pub roleplay: Roleplay,
     pub urealtime: Realtime,

@@ -237,7 +237,7 @@ impl SimulationWorld {
         self.marks.polearm_hitmon = None;
         self.attack.bhitpos = Some(at);
         if let Some(mtmp) = self.m_at(at) {
-            if self.attack_checks(mtmp, Some(obj), false, events) {
+            if self.attack_checks(mtmp, Some(obj), events) {
                 if let Some(PendingQuestion::Attack(q)) = &mut self.pending {
                     q.asker = Asker::Pole { pole: obj };
                     return false;

@@ -24,7 +24,7 @@ impl SimulationWorld {
             lamps: items
                 .filter(|(_, item)| !self.carried_by_monster(item))
                 .filter_map(|(id, _)| self.lamp_light(id))
-                .chain(self.moveloop.glow.camera_flash.map(|at| (at, 0)))
+                .chain(self.moveloop.glow.camera_flash.iter().map(|&at| (at, 0)))
                 .collect(),
             // where she came from and the direction of her command change no view
             plight: HeroPlight {

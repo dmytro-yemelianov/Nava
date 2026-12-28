@@ -119,13 +119,31 @@ fn a_repeated_engraving_asks_for_the_text_and_keeps_the_yes() {
     assert_eq!(again(&mut w), prompt);
     let after = crate::m8b_gate1_pack_tests::loaded(&w);
     text(&mut w, "xyz");
-    assert_eq!(asked(&w), "", "the yes is replayed");
+    assert_eq!(asked(&w), "");
     let now = written(&w).unwrap();
     assert_eq!(now.len(), before.len() + 3, "{now}");
-    // the queue is not saved, the question is
+    // the queue is not saved, the question is: the yes was replayed before it
     let mut w = after;
     text(&mut w, "xyz");
-    assert_eq!(asked(&w), "Do you want to add to the current engraving?");
+    assert_eq!(written(&w).unwrap().len(), before.len() + 3);
+}
+
+// C: windows.c getlin, cmdq_pop
+#[test]
+fn a_repeated_engraving_that_is_not_asked_to_add_writes_the_key() {
+    let mut w = hero();
+    let write = ActionAst::Engrave {
+        text: "ab".into(),
+        medium: EngravingMedium::Dust,
+    };
+    act(&mut w, write.clone());
+    act(&mut w, write);
+    answer(&mut w, Reply::No);
+    w.level.engravings.clear();
+    again(&mut w);
+    assert_eq!(asked(&w), "");
+    let now = w.level.get_engraving(HERE).map(|e| e.text.len());
+    assert_eq!(now, Some(1), "the n of the question that was not asked");
 }
 
 // GR37-2. C: do_name.c do_oname, docall

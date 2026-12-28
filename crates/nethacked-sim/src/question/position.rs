@@ -9,6 +9,7 @@ use serde::{Deserialize, Serialize};
 
 use super::{PendingQuestion, QuestionKind, QuestionView};
 use crate::events::GameEvent;
+use crate::mkmap::BridgeMove;
 use crate::world::{say, SimulationWorld};
 
 /// Who asked for the square.
@@ -48,9 +49,18 @@ pub struct PositionQuestion {
     /// Energy the command spent before it asked.
     #[serde(default)]
     pub spent: u32,
-    /// The drowning hero was floating down (trap.c `float_down`), which goes on.
-    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-    pub floats_down: bool,
+    /// What called the `drown` that asks, and goes on after it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub after_drown: Option<AfterDrown>,
+}
+
+/// The C function that waits while its `drown` asks, with what it keeps.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum AfterDrown {
+    /// trap.c `float_down`: the square of the trap she meets, when her ball lies in one.
+    Lands { trap: Option<Coord> },
+    /// dbridge.c `close_drawbridge` or `open_drawbridge`.
+    Bridge(BridgeMove),
 }
 
 impl PositionQuestion {
@@ -104,9 +114,12 @@ impl SimulationWorld {
             }
         }
         self.after_the_place(q.purpose, &mut events);
-        if q.floats_down && self.ending.game.is_none() && self.pending.is_none() {
-            self.encumber_msg(&mut events);
-            self.float_down_meets(&mut events);
+        match q.after_drown.filter(|_| self.ending.game.is_none()) {
+            Some(AfterDrown::Lands { trap }) if self.pending.is_none() => {
+                self.float_down_goes_on(trap, &mut events);
+            }
+            Some(AfterDrown::Bridge(rest)) => self.bridge_goes_on(rest, &mut events),
+            _ => {}
         }
         self.scheduler.hero_act(q.spent);
         events

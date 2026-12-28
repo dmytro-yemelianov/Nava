@@ -307,6 +307,16 @@ impl SimulationWorld {
                 return false;
             }
         }
+        self.liquid_lets(walk, at, ntyp)
+    }
+
+    /// The tests of `mfndpos` on water and lava: who may enter lava enters a wall of it only
+    /// by passing walls.
+    // C: part of mon.c mfndpos
+    fn liquid_lets(&self, walk: &Walk, at: Coord, ntyp: &Tile) -> bool {
+        if *ntyp == Tile::LavaWall && (!walk.lavaok || walk.flag & ALLOW_WALL == 0) {
+            return false;
+        }
         (walk.poolok || self.is_pool(at) == walk.wantpool) && (walk.lavaok || !ntyp.is_lava())
     }
 

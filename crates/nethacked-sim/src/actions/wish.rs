@@ -201,7 +201,7 @@ impl SimulationWorld {
                     return; // C: done() does not come back
                 }
                 self.zapnodir_learns(wand);
-                let took = self.engrave_on(*writing, &text, events);
+                let took = self.engrave_on(*writing, text.as_deref(), events);
                 return self.command_time(took);
             }
             WishGiver::Lamp => self.makeknown(K::MAGIC_LAMP),
