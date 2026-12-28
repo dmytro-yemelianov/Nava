@@ -1,4 +1,5 @@
 ; wand-break-striking: breaking a wand of striking (do_break_wand)
+@seed 1
 @turns
 @magic
 @want Raising|break|snap

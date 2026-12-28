@@ -1,4 +1,5 @@
 ; demon-bribe: a peaceful Asmodeus asks for gold; the hero offers 100
+@seed 1
 @want ^call demon_talk
 @state
 @calls demon_talk msummon

@@ -1,4 +1,5 @@
 ; walk-hidden: a snake walks onto a row of objects and hides under one while the hero waits; she walks into it (attack_checks, hideunder, postmov)
+@retry 150
 @want ^msg Wait!  There's an? [\w -]+ hiding under
 @turns
 @calls m_move postmov

@@ -1,10 +1,10 @@
 ; s1-loot-confused-3: confused looting
+@retry 150
 @turns
 @magic
 @forms
 @nowizard
-@want @doloot_core pickup\.c:232
-@retry 12
+@want @doloot_core pickup\.c:222
 yn-default n
 setup
 identify

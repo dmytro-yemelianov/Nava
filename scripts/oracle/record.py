@@ -350,7 +350,11 @@ def merged_options(fixed, extra):
     given twice, so the kit's own value must not be there."""
     named = {option_name(o) for o in extra.split(",") if o.strip()}
     kept = [o for o in fixed.split(",") if option_name(o) not in named]
-    return ",".join(kept + ([extra] if extra.strip() else []))
+    out = kept + ([o for o in extra.split(",")] if extra.strip() else [])
+    # 5.0.1 reads `mention_decor` a second time, after the tutorial's question (allmain.c moveloop), from the
+    # environment string its first parse cut at the first comma: only the option that stands first survives
+    out.sort(key=lambda o: option_name(o) != "mention_decor")
+    return ",".join(out)
 
 
 def bones_files():

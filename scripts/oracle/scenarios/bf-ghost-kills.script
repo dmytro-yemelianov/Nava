@@ -2,7 +2,7 @@
 @end
 @turns
 @cap 800
-@want (?=.*^call bones got).*You die
+@want \A(?=.*^call bones got).*You die
 @nowizard
 @magic
 @retry 40

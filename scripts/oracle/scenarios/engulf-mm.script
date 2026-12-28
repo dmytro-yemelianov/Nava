@@ -1,4 +1,5 @@
 ; engulf-mm: a pet jackal, a fog cloud and a pyrolisk fight under conflict: gulpmm and gazemm
+@retry 150
 @want \A(?=.*^call gulpmm)(?=.*^call gazemm)
 @state
 @calls mattackm mdamagem gulpmm gazemm

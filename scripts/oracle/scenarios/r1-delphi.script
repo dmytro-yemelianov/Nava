@@ -1,7 +1,7 @@
 ; r1-delphi: the sounds of Delphi
+@retry 150
 @turns
 @want ^msg You hear (a strange wind|convulsive ravings|snoring snakes|someone say|a loud ZOT)
-@retry 20
 @cap 4000
 @timeout 200
 yn-default n

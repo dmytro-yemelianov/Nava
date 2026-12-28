@@ -16,7 +16,8 @@ sys.path[:0] = [str(KIT), str(KIT.parent)]
 from coverage import line_map  # noqa: E402
 import nhversion as nhv  # noqa: E402
 
-LINE = re.compile(r"(\w+)(\\?\.c:)(\d+)")
+# a whole line number; without `\b`, `\n`, `\)` or the end after it, it is the start of several (`pickup\.c:220`)
+LINE = re.compile(r"(\w+)(\\?\.c:)(\d+)(\\[bn)]|$)?")
 
 
 def main(argv):
@@ -30,12 +31,12 @@ def main(argv):
             if name not in maps:
                 a, b = old / "src" / name, new / "src" / name
                 maps[name] = line_map(a, b) if a.is_file() and b.is_file() else {}
-            got = maps[name].get(line)
+            got = maps[name].get(line) if m[4] is not None else None
             if got is None:
                 lost.append(f"{script.stem}: {name}:{line}")
                 return m[0]
             moved += got != line
-            return f"{m[1]}{m[2]}{got}"
+            return f"{m[1]}{m[2]}{got}{m[4]}"
         text = script.read_text()
         out = re.sub(r"^@(?:want|until) .*$", lambda ln: LINE.sub(move, ln[0]), text, flags=re.M)
         if out != text:
