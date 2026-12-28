@@ -832,3 +832,30 @@ At list prices, for the window of `pipeline_metrics.py` from 00:16 UTC on 2026-1
 - **Idle time was 250 of 2036 wall minutes:** 121 waiting for background work, 105 unexplained, 24 with the Mac asleep. In M8a it was 1390 of 3270, 893 of them asleep.
 - **Parity is 417 present, 117 partial and 9 missing, of 543 rows.** At v0.17.0 it was 387, 134 and 22.
 - **The page's wasm grew by 8.5%, from 13,577,486 to 14,729,093 bytes.** A save after 29 levels stayed at 7.5 MB, and 200 bot games took a median of 2.06 s each (v0.17.0: 2.04 s).
+
+## M8c, the end and the bones, to v0.19.0 (2026-12-28)
+
+At list prices, for the window of `pipeline_metrics.py` from 11:39 UTC on 2026-12-27, where the window of the M8b section ends, to 12:40 UTC on 2026-12-28 at the latest (measured while the pull request's CI ran). The tests and the replays are by `gate_metrics.py v0.18.0`.
+
+| Group | Agents | Dollars | Active minutes | Note |
+|---|---:|---:|---:|---|
+| Plan review (Opus finders, Sonnet refuters) | 8 | 7.0 | 18.1 | 44 findings, 41 confirmed |
+| State and oracle, wave 0 (Sonnet) | 2 | 19.6 | 352.6 | X1, X2 and S1, O1 |
+| Port batches (Opus) | 5 | 97.7 | 795.4 | E1 and E2, B1 and B2, T1 and M1, R1, R2 |
+| Recording kit repairs (Sonnet) | 1 | 2.5 | 64.4 | |
+| Gate 1 review (Opus) | 9 | 13.7 | 30.6 | GR38, 18 findings |
+| Repairs Y1 to Y5 (Opus) | 5 | 34.8 | 341.1 | Y3 is the cursor's keys, Y4 the audit's differences |
+| P1, F1 and F2 (Sonnet) | 3 | 8.6 | 167.9 | |
+| Audit of the open parity rows A1 (Sonnet) | 1 | 8.8 | 91.3 | |
+| Frontends F3 to F5 (Sonnet) | 3 | 9.8 | 176.6 | |
+| Final review (Fable) | 12 | 77.6 | 185.0 | GR39, 21 findings, in two parts |
+| Cleanup Z1 (Sonnet) | 1 | 2.1 | 39.1 | |
+| The orchestrator | 1 | 53.3 | 1135.9 | |
+| Total | 51 | 335 | 3398 | Opus $205, Fable $78, Sonnet $53; cache write 47%, output 27%, cache read 27% |
+
+- **Gate 1's review cost $0.76 a finding with Opus, the final one $3.70 with Fable.** The diffs differ, so this compares prices only. The three reviews cost $98.3, 29% of the release (M8b: 29%).
+- **Of the recorded scenes, 4224 of 4285 replay whole (98.6%).** At v0.18.0 it was 4029 of 4118 (97.8%); this release added 167 scenes.
+- **The `#[test]` count went from 5114 to 5273, and `#[ignore` stayed at 3.** Most of the tests removed by name were of our own bones, which C's replaced; the rest are in the report of gate_metrics.
+- **Idle time was 1242 of 4640 wall minutes:** 690 with the Mac asleep, 295 unexplained, 147 waiting for background work, 110 waiting for a message. In M8b it was 250 of 2036.
+- **Parity is 525 present, 13 partial and 5 missing, of 543 rows.** At v0.18.0 it was 417, 117 and 9.
+- **The page's wasm grew by 6.0%, from 14,729,093 to 15,612,418 bytes.** A save after the tour of the levels grew by 1.4%, and the bots' time per turn by about 4%.

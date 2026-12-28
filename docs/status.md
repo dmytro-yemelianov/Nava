@@ -1,7 +1,8 @@
 # Status
 
-**M8c — the end and the bones** (v0.19.0): [design of M8](superpowers/specs/2026-12-26-m8-flavor-design.md) and [plan](superpowers/plans/2026-12-27-m8c-ending.md).
-Latest release: [v0.18.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.18.0) (M8b, [PR #97](https://github.com/dmytro-yemelianov/NetHackED/pull/97)).
+**M8 is complete with v0.19.0.** Next is 1.0: [what it still needs](roadmap.md#what-10-still-needs), not cut into cards yet.
+M8c, the end and the bones: [design of M8](superpowers/specs/2026-12-26-m8-flavor-design.md) and [plan](superpowers/plans/2026-12-27-m8c-ending.md).
+Latest release: [v0.19.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.19.0) (M8c, [PR #99](https://github.com/dmytro-yemelianov/NetHackED/pull/99)).
 The board of M8b is in the git history (`d5ba8e75c`); its reports are in `~/.cache/nethacked-m8b/reports/`.
 
 | Task | Lane | Model | State | Commit | Note |
