@@ -5,7 +5,7 @@
 
 use nethacked_i18n::Messages;
 use nethacked_sim::question::{
-    GetobjOk, ItemsAsk, PendingQuestion, QuestionKind, QuestionView, Then,
+    GetobjOk, ItemsAsk, PagesAsk, PendingQuestion, QuestionKind, QuestionView, Then,
 };
 use nethacked_sim::{ActionAst, SimulationWorld};
 use nethacked_types::{Coord, Direction};
@@ -87,7 +87,9 @@ pub(crate) fn menu_rows(w: &SimulationWorld, q: &QuestionView) -> Vec<Row<usize>
             shown = class;
         }
         let keys = [Some(row.letter), group_key(w, i)].into_iter().flatten();
-        rows.push((Some(i), line(row.text.clone(), String::from_iter(keys))));
+        let mut item = line(row.text.clone(), String::from_iter(keys));
+        item.preselected = in_use(w) == Some(i);
+        rows.push((Some(i), item));
     }
     let below = q.heads.iter().filter(|(at, _)| *at >= q.rows.len());
     rows.extend(below.map(|(_, text)| (None, head(text))));
@@ -101,6 +103,18 @@ fn head(text: &str) -> MenuItem {
         true => line(text, ""),
         false => heading(text),
     }
+}
+
+/// The row of the order in use in the menu of the orders.
+// C: insight.c set_vanq_order
+fn in_use(w: &SimulationWorld) -> Option<usize> {
+    let Some(PendingQuestion::Pages(q)) = &w.pending else {
+        return None;
+    };
+    let PagesAsk::SortOrder { modes } = &q.ask else {
+        return None;
+    };
+    modes.iter().position(|m| *m == w.options.vanq_sortmode)
 }
 
 /// The second key of row `i` of `/`'s menu (C `gch` of `add_menu`).

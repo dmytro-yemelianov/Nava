@@ -270,6 +270,7 @@ impl AgentSession {
             let item = MenuItem {
                 text: text.into(),
                 keys: letter.into(),
+                preselected: mode == self.world().options.vanq_sortmode,
                 ..Default::default()
             };
             (Some(mode), item)

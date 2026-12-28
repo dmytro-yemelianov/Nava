@@ -37,6 +37,7 @@ fn row<T>(line: MenuLine<T>) -> Row<T> {
         keys: line.keys,
         heading: line.heading,
         auto: line.auto,
+        preselected: false,
     };
     (line.pick, item)
 }
