@@ -487,18 +487,15 @@ fn throw_daggers_trace_replays() {
 }
 
 /// The trace's Ranger fires +2 arrows from a +1 bow at Basic, with the
-/// Ranger's +1 volley. The engine has no Ranger: a Valkyrie at Skilled
-/// gets the same volley, and Luck -2 takes back Skilled's +2 to hit (its
-/// +1 damage moves no line's "." or "!").
+/// Ranger's +1 volley.
 #[test]
 fn fire_arrows_trace_replays() {
     for i in 1..=3 {
         let name = format!("fire-arrows-{i:02}");
         let t = oracle::load(&name);
-        let mut w = hero(RoleId::Valkyrie);
+        let mut w = hero(RoleId::Ranger);
         oracle::hero_from_header(&mut w, &t);
-        set_skill(&mut w, Skill::Bow, SkillLevel::Skilled);
-        w.player_luck = -2;
+        set_skill(&mut w, Skill::Bow, SkillLevel::Basic);
         let bow = carry(&mut w, K::BOW, Buc::Uncursed, 1, 1);
         let arrows = carry(&mut w, K::ARROW, Buc::Uncursed, 2, 55);
         w.set_uwep(Some(bow));
