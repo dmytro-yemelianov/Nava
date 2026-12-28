@@ -24,13 +24,14 @@
 # debug_flags: mongen=on hunger=off
 # seed: 3764566946
 # now: 1797163200
+# script-hash: ccc71910d03751ec
 # end-St: 18/03
 # end-Dx: 12
 # end-Co: 16
 # end-In: 8
 # end-Wi: 8
 # end-Ch: 10
-# end-hp: 1937
+# end-hp: 1957
 # end-hpmax: 2000
 # end-pw: 2
 # end-pwmax: 2
@@ -64,187 +65,193 @@ level row 17 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 18 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 19 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
+level doors n=0
+level dest updest=[8,5,8,5,-1,-1,-1,-1] dndest=[8,5,8,5,-1,-1,-1,-1]
 level stair 10,7 up=1 ladder=0 to=7,5 traversed=0
 level floor
-mon 58 mnum=165 species=165 cham=-1 x=13 y=5 mux=0 muy=0 mhp=8 mhpmax=8 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 minvent=[{"o_id":61,"otyp":417,"quan":1,"spe":5,"corpsenm":-1,"owt":7,"cursed":1,"age":1}]
-hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=21 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=62 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=12 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":52,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":54,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":55,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":57,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+level regions n=0 list=[]
+level timers n=0 list=[]
+mon 58 mnum=165 species=165 cham=-1 x=13 y=5 mux=0 muy=0 mhp=8 mhpmax=8 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 minvent=[{"o_id":60,"otyp":417,"quan":1,"spe":5,"corpsenm":-1,"owt":7,"age":1}]
+hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=21 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=62 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=12 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=8 dex=12 con=16 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":52,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":54,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":55,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":57,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 vitals 165 born=1 died=0 flags=0
 cmd key m
 cmd key s
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=3 @moveloop_core allmain.c:360
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=24 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=52 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=7 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 58 x=12 mux=8 muy=5 mtrack=[[13,5],[0,0],[0,0],[0,0]]
+hero moves=4 umovement=0 mon_moving=1 track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
+call find_offensive 58
+ret find_offensive 1 offensive=60
+call use_offensive 58
+msg The gnome zaps a maple wand!
+rng rn2(8)=4 @use_offensive muse.c:1909
+rng rnd(20)=19 @mbhitm muse.c:1643
+msg The wand misses you.
+mon 58 mwandexp=1 minvent=[{"o_id":60,"otyp":417,"quan":1,"spe":4,"corpsenm":-1,"owt":7,"dknown":1,"age":1}]
+ret use_offensive 2 offensive=60
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=5 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(32)=4 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 58 x=11 mtrack=[[12,5],[13,5],[0,0],[0,0]]
+hero moves=5 track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
+call find_offensive 58
+ret find_offensive 1 offensive=60
+call use_offensive 58
+msg The gnome zaps a maple wand!
+rng rn2(8)=1 @use_offensive muse.c:1909
+rng rnd(20)=3 @mbhitm muse.c:1643
+msg The wand hits you!
+rng d(2,12)=15 @mbhitm muse.c:1647
+rng rn2(19)=2 @exercise attrib.c:509
+mon 58 minvent=[{"o_id":60,"otyp":417,"quan":1,"spe":3,"corpsenm":-1,"owt":7,"dknown":1,"age":1}]
+hero hp=1985
+ret use_offensive 2 offensive=60
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=39 @regen_hp allmain.c:684
+rng rn2(76)=61 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=65 @regen_hp allmain.c:684
+rng rn2(76)=10 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=23 @regen_hp allmain.c:684
+rng rn2(76)=7 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(32)=29 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 58 x=10 mtrack=[[11,5],[12,5],[13,5],[0,0]]
+hero moves=8 track={"cnt":7,"pnt":7,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_offensive 58
+ret find_offensive 1 offensive=60
+call use_offensive 58
+msg The gnome zaps a wand of striking!
+rng rn2(8)=7 @use_offensive muse.c:1909
+rng rnd(20)=2 @mbhitm muse.c:1643
+msg The wand hits you!
+rng d(2,12)=10 @mbhitm muse.c:1647
+mon 58 minvent=[{"o_id":60,"otyp":417,"quan":1,"spe":2,"corpsenm":-1,"owt":7,"dknown":1,"age":1}]
+hero hp=1975
+ret use_offensive 2 offensive=60
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=38 @regen_hp allmain.c:684
+rng rn2(76)=50 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=2 @moveloop_core allmain.c:360
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=32 @regen_hp allmain.c:684
+rng rn2(19)=13 @exercise attrib.c:509
+rng rn2(76)=16 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 58 x=12 mux=8 muy=5 mtrack=[[13,5],[0,0],[0,0],[0,0]]
-hero moves=3 umovement=0 track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
-call find_offensive 58
-ret find_offensive 1 offensive=61
-call use_offensive 58
-rng rn2(100)=95 @precheck muse.c:132
-msg The gnome zaps a maple wand!
-rng rn2(8)=3 @use_offensive muse.c:1884
-rng rnd(20)=6 @mbhitm muse.c:1618
-msg The wand misses you.
-mon 58 mwandexp=1 minvent=[{"o_id":61,"otyp":417,"quan":1,"spe":4,"corpsenm":-1,"owt":7,"cursed":1,"dknown":1,"age":1}]
-ret use_offensive 2 offensive=61
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=69 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(32)=30 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 58 x=11 mtrack=[[12,5],[13,5],[0,0],[0,0]]
-hero moves=4 track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
-call find_offensive 58
-ret find_offensive 1 offensive=61
-call use_offensive 58
-rng rn2(100)=19 @precheck muse.c:132
-msg The gnome zaps a maple wand!
-rng rn2(8)=0 @use_offensive muse.c:1884
-rng rnd(20)=1 @mbhitm muse.c:1618
-msg The wand hits you!
-rng d(2,12)=14 @mbhitm muse.c:1622
-rng rn2(19)=4 @exercise attrib.c:509
-mon 58 minvent=[{"o_id":61,"otyp":417,"quan":1,"spe":3,"corpsenm":-1,"owt":7,"cursed":1,"dknown":1,"age":1}]
-hero hp=1986
-ret use_offensive 2 offensive=61
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=65 @regen_hp allmain.c:662
-rng rn2(76)=10 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=23 @regen_hp allmain.c:662
-rng rn2(76)=7 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(32)=29 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 58 x=10 mtrack=[[11,5],[12,5],[13,5],[0,0]]
-hero moves=6 track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_offensive 58
-ret find_offensive 1 offensive=61
-call use_offensive 58
-rng rn2(100)=19 @precheck muse.c:132
-msg The gnome zaps a wand of striking!
-rng rn2(8)=5 @use_offensive muse.c:1884
-rng rnd(20)=6 @mbhitm muse.c:1618
-msg The wand hits you!
-rng d(2,12)=15 @mbhitm muse.c:1622
-mon 58 minvent=[{"o_id":61,"otyp":417,"quan":1,"spe":2,"corpsenm":-1,"owt":7,"cursed":1,"dknown":1,"age":1}]
-hero hp=1971
-ret use_offensive 2 offensive=61
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=70 @regen_hp allmain.c:662
-rng rn2(76)=51 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=96 @regen_hp allmain.c:662
-rng rn2(76)=16 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=94 @regen_hp allmain.c:662
-rng rn2(76)=48 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=26 @regen_hp allmain.c:662
-rng rn2(19)=15 @exercise attrib.c:509
-rng rn2(76)=40 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(32)=19 @m_move monmove.c:1963
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=92 @regen_hp allmain.c:662
-rng rn2(76)=43 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=70 @regen_hp allmain.c:662
-rng rn2(76)=57 @moveloop_core allmain.c:360
-rng rn2(31)=21 @moveloop_core allmain.c:415
-cmd key m
-cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(32)=21 @m_move monmove.c:1966
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=97 @regen_hp allmain.c:662
-rng rn2(76)=15 @moveloop_core allmain.c:360
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=7 @regen_hp allmain.c:684
+rng rn2(76)=74 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
 mon 58 x=9 mtrack=[[10,5],[11,5],[12,5],[13,5]]
-hero moves=13 track={"cnt":12,"pnt":12,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+hero hp=1976 moves=11 track={"cnt":10,"pnt":10,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call find_offensive 58
-ret find_offensive 1 offensive=61
+ret find_offensive 1 offensive=60
 call use_offensive 58
-rng rn2(100)=85 @precheck muse.c:132
 msg The gnome zaps a wand of striking!
-rng rn2(8)=0 @use_offensive muse.c:1884
-rng rnd(20)=12 @mbhitm muse.c:1618
+rng rn2(8)=0 @use_offensive muse.c:1909
+rng rnd(20)=15 @mbhitm muse.c:1643
 msg The wand hits you!
-rng d(2,12)=8 @mbhitm muse.c:1622
-mon 58 minvent=[{"o_id":61,"otyp":417,"quan":1,"spe":1,"corpsenm":-1,"owt":7,"cursed":1,"dknown":1,"age":1}]
-hero hp=1963
-ret use_offensive 2 offensive=61
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=28 @regen_hp allmain.c:662
-rng rn2(76)=75 @moveloop_core allmain.c:360
+rng d(2,12)=10 @mbhitm muse.c:1647
+mon 58 minvent=[{"o_id":60,"otyp":417,"quan":1,"spe":1,"corpsenm":-1,"owt":7,"dknown":1,"age":1}]
+hero hp=1966
+ret use_offensive 2 offensive=60
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=92 @regen_hp allmain.c:684
+rng rn2(76)=43 @moveloop_core allmain.c:376
+rng rn2(31)=14 @moveloop_core allmain.c:431
 cmd key m
 cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=13 @regen_hp allmain.c:684
+rng rn2(76)=1 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+hero hp=1967 moves=13 track={"cnt":12,"pnt":12,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_offensive 58
+ret find_offensive 1 offensive=60
+call use_offensive 58
+msg The gnome zaps a wand of striking!
+rng rn2(8)=1 @use_offensive muse.c:1909
+rng rnd(20)=18 @mbhitm muse.c:1643
+msg The wand misses you.
+mon 58 minvent=[{"o_id":60,"otyp":417,"quan":1,"spe":0,"corpsenm":-1,"owt":7,"dknown":1,"age":1}]
+ret use_offensive 2 offensive=60
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=85 @regen_hp allmain.c:684
+rng rn2(76)=48 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:539
 hero moves=14 track={"cnt":13,"pnt":13,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call find_offensive 58
-ret find_offensive 1 offensive=61
-call use_offensive 58
-rng rn2(100)=15 @precheck muse.c:132
-msg The gnome zaps a wand of striking!
-rng rn2(8)=1 @use_offensive muse.c:1884
-rng rnd(20)=13 @mbhitm muse.c:1618
-msg The wand hits you!
-rng d(2,12)=24 @mbhitm muse.c:1622
-mon 58 minvent=[{"o_id":61,"otyp":417,"quan":1,"spe":0,"corpsenm":-1,"owt":7,"cursed":1,"dknown":1,"age":1}]
-hero hp=1939
-ret use_offensive 2 offensive=61
+ret find_offensive 0 offensive=0
+rng rnd(20)=8 @mattacku mhitu.c:916
+rng d(1,6)=4 @hitmu mhitu.c:1191
+msg The gnome hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=90 @regen_hp allmain.c:662
-rng rn2(76)=36 @moveloop_core allmain.c:360
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=85 @regen_hp allmain.c:684
+rng rn2(76)=59 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-hero moves=15 track={"cnt":14,"pnt":14,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 58 weapon_check=1
+hero hp=1963 moves=15 track={"cnt":14,"pnt":14,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call find_offensive 58
 ret find_offensive 0 offensive=0
-rng rnd(20)=15 @mattacku mhitu.c:916
-rng d(1,6)=2 @hitmu mhitu.c:1191
+rng rnd(20)=13 @mattacku mhitu.c:916
+rng d(1,6)=6 @hitmu mhitu.c:1191
 msg The gnome hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=99 @regen_hp allmain.c:662
-rng rn2(76)=23 @moveloop_core allmain.c:360
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=48 @regen_hp allmain.c:684
+rng rn2(76)=42 @moveloop_core allmain.c:376

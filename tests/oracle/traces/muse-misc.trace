@@ -24,13 +24,14 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1858059483
 # now: 1797163200
+# script-hash: 0228b9262f3b44c1
 # end-St: 16
 # end-Dx: 13
 # end-Co: 18
 # end-In: 10
 # end-Wi: 10
 # end-Ch: 8
-# end-hp: 1743
+# end-hp: 1741
 # end-hpmax: 2000
 # end-pw: 2
 # end-pwmax: 2
@@ -64,1417 +65,1423 @@ level row 17 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 18 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 19 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
+level doors n=0
+level dest updest=[8,5,8,5,-1,-1,-1,-1] dndest=[8,5,8,5,-1,-1,-1,-1]
 level stair 22,4 up=1 ladder=0 to=7,5 traversed=0
 level floor
-mon 66 mnum=44 species=44 cham=-1 x=9 y=5 mux=0 muy=0 mhp=7 mhpmax=7 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=4 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 misc_worn_check=536870912 minvent=[{"o_id":73,"otyp":82,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"age":1}]
-mon 59 mnum=167 species=167 cham=-1 x=11 y=6 mux=0 muy=0 mhp=14 mhpmax=14 m_lev=2 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 minvent=[{"o_id":61,"otyp":219,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"age":1,"contents":[{"o_id":65,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"cursed":1,"age":1}]}]
-mon 56 mnum=166 species=166 cham=-1 x=11 y=4 mux=0 muy=0 mhp=7 mhpmax=7 m_lev=2 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 minvent=[{"o_id":58,"otyp":305,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]
-mon 51 mnum=165 species=165 cham=-1 x=11 y=3 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 minvent=[{"o_id":55,"otyp":309,"quan":1,"spe":0,"corpsenm":0,"owt":20,"blessed":1,"known":1,"age":1}]
-hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=16 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=74 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=31 uy0=16 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":45,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":46,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":48,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":50,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+level regions n=0 list=[]
+level timers n=0 list=[]
+mon 63 mnum=44 species=44 cham=-1 x=9 y=5 mux=0 muy=0 mhp=7 mhpmax=7 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=4 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 misc_worn_check=536870912 minvent=[{"o_id":73,"otyp":82,"quan":1,"spe":2,"corpsenm":-1,"owt":20,"age":1}]
+mon 56 mnum=167 species=167 cham=-1 x=11 y=6 mux=0 muy=0 mhp=14 mhpmax=14 m_lev=2 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 minvent=[{"o_id":58,"otyp":219,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"age":1,"contents":[{"o_id":62,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"cursed":1,"age":1}]}]
+mon 53 mnum=166 species=166 cham=-1 x=11 y=4 mux=0 muy=0 mhp=12 mhpmax=12 m_lev=2 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 minvent=[{"o_id":54,"otyp":305,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]
+mon 51 mnum=165 species=165 cham=-1 x=11 y=3 mux=0 muy=0 mhp=5 mhpmax=5 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 minvent=[{"o_id":52,"otyp":309,"quan":1,"spe":0,"corpsenm":0,"owt":20,"blessed":1,"known":1,"age":1}]
+hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=16 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=74 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=31 uy0=16 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=10 dex=13 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":45,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":46,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":48,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":50,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 vitals 44 born=1 died=0 flags=0
 vitals 165 born=1 died=0 flags=0
 vitals 166 born=1 died=0 flags=0
 vitals 167 born=1 died=0 flags=0
 cmd key m
 cmd key s
-rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=39 @moveloop_core allmain.c:360
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=33 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 66 mux=8 muy=5 misc_worn_check=0
-mon 59 movement=12
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 63 mux=8 muy=5 misc_worn_check=0
 mon 56 movement=12
-mon 51 movement=12
-hero moves=2 umovement=0 track={"cnt":1,"pnt":1,"sq":[[8,5]]}
-call find_misc 66
-rng rn2(5)=3 @find_misc muse.c:2182
+mon 53 movement=12
+hero moves=2 umovement=0 mon_moving=1 track={"cnt":1,"pnt":1,"sq":[[8,5]]}
+call find_misc 63
+rng rn2(5)=2 @find_misc muse.c:2207
 ret find_misc 0 misc=0
 msg The dwarf wields a bullwhip!
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 66 weapon_check=1 mw=73 minvent=[{"o_id":73,"otyp":82,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"dknown":1,"age":1,"owornmask":256}]
-mon 59 mux=8 muy=5 movement=0
-call find_misc 59
-rng rn2(5)=1 @find_misc muse.c:2235
-ret find_misc 0 misc=0
-rng rn2(2)=0 @choose_monster_spell mcastu.c:111
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 59 x=12 y=7 mtrack=[[11,6],[0,0],[0,0],[0,0]]
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 63 weapon_check=1 mw=73 minvent=[{"o_id":73,"otyp":82,"quan":1,"spe":2,"corpsenm":-1,"owt":20,"dknown":1,"age":1,"owornmask":256}]
 mon 56 mux=8 muy=5 movement=0
 call find_misc 56
-ret find_misc 1 misc=58
-call use_misc 56
-rng rn2(13)=11 @precheck muse.c:74
+rng rn2(5)=3 @find_misc muse.c:2260
+ret find_misc 0 misc=0
+rng rn2(2)=1 @choose_monster_spell mcastu.c:111
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 56 x=12 y=7 mtrack=[[11,6],[0,0],[0,0],[0,0]]
+mon 53 mux=8 muy=5 movement=0
+call find_misc 53
+ret find_misc 1 misc=54
+call use_misc 53
+rng rn2(13)=5 @precheck muse.c:75
 msg The gnome lord drinks a milky potion!
 msg Suddenly you cannot see the gnome lord.
-rng rn2(19)=14 @exercise attrib.c:509
-mon 56 minvis=1 perminvis=1 minvent=[]
-ret use_misc 2 misc=58
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 51 mux=8 muy=5 movement=0
-call find_misc 51
-ret find_misc 1 misc=55
-call use_misc 51
-msg The gnome drinks a cloudy potion!
-msg The gnome seems more experienced.
-rng rn2(19)=6 @exercise attrib.c:509
-rng rnd(8)=3 @grow_up makemon.c:2103
-mon 51 mhp=5 mhpmax=5 m_lev=2 minvent=[]
-ret use_misc 2 misc=55
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=28 @moveloop_core allmain.c:360
+rng rn2(19)=4 @exercise attrib.c:509
+mon 53 minvis=1 perminvis=1 minvent=[]
+ret use_misc 2 misc=54
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=59 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 59 movement=12
+rng rn2(5)=3 @distfleeck monmove.c:539
 mon 56 movement=12
 mon 51 movement=12
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
-call find_misc 66
-rng rn2(5)=2 @find_misc muse.c:2182
+call find_misc 63
+rng rn2(5)=3 @find_misc muse.c:2207
 ret find_misc 0 misc=0
 msg The dwarf lashes his bullwhip.
-rng rnd(20)=19 @mattacku mhitu.c:916
-msg The dwarf misses!
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 59 movement=0
-call find_misc 59
-rng rn2(5)=3 @find_misc muse.c:2235
-ret find_misc 0 misc=0
-rng rn2(2)=1 @choose_monster_spell mcastu.c:111
-rng rn2(20)=14 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 59 x=11 mtrack=[[12,7],[11,6],[0,0],[0,0]]
+rng rnd(20)=2 @mattacku mhitu.c:916
+rng d(1,8)=4 @hitmu mhitu.c:1191
+rng rnd(2)=1 @dmgval weapon.c:265
+msg The dwarf hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=4 @distfleeck monmove.c:539
 mon 56 movement=0
+hero hp=1993
 call find_misc 56
+rng rn2(5)=3 @find_misc muse.c:2260
 ret find_misc 0 misc=0
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 56 x=10 y=5 mtrack=[[11,4],[0,0],[0,0],[0,0]] weapon_check=1
-mon 51 movement=0
+rng rn2(2)=0 @choose_monster_spell mcastu.c:111
+rng rn2(20)=8 @m_move monmove.c:1966
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 56 x=11 mtrack=[[12,7],[11,6],[0,0],[0,0]]
+mon 51 mux=8 muy=5 movement=0
 call find_misc 51
-ret find_misc 0 misc=0
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
+ret find_misc 1 misc=52
+call use_misc 51
+msg The gnome drinks a cloudy potion!
+msg The gnome seems more experienced.
+rng rn2(19)=9 @exercise attrib.c:509
+rng rnd(8)=4 @grow_up makemon.c:2106
+mon 51 mhp=9 mhpmax=9 m_lev=2 minvent=[]
+ret use_misc 2 misc=52
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=76 @moveloop_core allmain.c:360
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=79 @regen_hp allmain.c:684
+rng rn2(79)=16 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 59 movement=12
+rng rn2(5)=0 @distfleeck monmove.c:539
 mon 56 movement=12
-mon 51 x=10 y=4 mtrack=[[11,3],[0,0],[0,0],[0,0]] weapon_check=1
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
-call find_misc 66
-rng rn2(5)=3 @find_misc muse.c:2182
+call find_misc 63
+rng rn2(5)=2 @find_misc muse.c:2207
 ret find_misc 0 misc=0
 msg The dwarf lashes his bullwhip.
 rng rnd(20)=15 @mattacku mhitu.c:916
-rng d(1,8)=7 @hitmu mhitu.c:1191
-rng rnd(2)=1 @dmgval weapon.c:265
+rng d(1,8)=5 @hitmu mhitu.c:1191
+rng rnd(2)=2 @dmgval weapon.c:265
 msg The dwarf hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 59 movement=0
-hero hp=1992
-call find_misc 59
-rng rn2(5)=4 @find_misc muse.c:2235
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 56 movement=0
+hero hp=1984
+call find_misc 56
+rng rn2(5)=2 @find_misc muse.c:2260
 ret find_misc 0 misc=0
 rng rn2(2)=0 @choose_monster_spell mcastu.c:111
-rng rn2(16)=1 @m_move monmove.c:1963
-rng rn2(20)=19 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 59 x=12 y=6 mtrack=[[11,7],[12,7],[11,6],[0,0]]
-mon 56 movement=0
-call find_misc 56
-ret find_misc 0 misc=0
-rng rn2(24)=0 @m_move monmove.c:1963
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(16)=13 @m_move monmove.c:1966
+rng rn2(20)=16 @m_move monmove.c:1966
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=32 @regen_hp allmain.c:662
-rng rn2(79)=20 @moveloop_core allmain.c:360
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=16 @regen_hp allmain.c:684
+rng rn2(79)=33 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(19)=14 @exercise attrib.c:509
-msg You feel an unseen monster!
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 59 movement=12
-mon 56 x=9 y=4 mtrack=[[10,5],[11,4],[0,0],[0,0]]
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 56 x=12 y=6 mtrack=[[11,7],[12,7],[11,6],[0,0]]
 mon 51 movement=12
-hero moves=5 track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 66
-rng rn2(5)=1 @find_misc muse.c:2182
-ret find_misc 0 misc=0
-msg The dwarf lashes his bullwhip.
-rng rnd(20)=1 @mattacku mhitu.c:916
-rng d(1,8)=3 @hitmu mhitu.c:1191
-rng rnd(2)=1 @dmgval weapon.c:265
-msg The dwarf hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 59 movement=0
-hero hp=1988
-call find_misc 59
-rng rn2(5)=2 @find_misc muse.c:2235
-ret find_misc 0 misc=0
+hero hp=1985 moves=5 track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 56
+rng rn2(5)=0 @find_misc muse.c:2260
+ret find_misc 1 misc=58
+call use_misc 56
+rng rn2(10)=2 @mloot_container muse.c:2306
+rng rn2(2)=0 @mloot_container muse.c:2343
+ret use_misc 0 misc=58
 rng rn2(2)=0 @choose_monster_spell mcastu.c:111
-rng rn2(24)=0 @m_move monmove.c:1963
-rng rn2(32)=0 @m_move monmove.c:1963
-rng rn2(28)=13 @m_move monmove.c:1963
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 59 x=11 y=5 mtrack=[[12,6],[11,7],[12,7],[11,6]]
+rng rn2(24)=23 @m_move monmove.c:1966
+rng rn2(32)=16 @m_move monmove.c:1966
+rng rn2(28)=5 @m_move monmove.c:1966
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 56 x=11 y=5 mtrack=[[12,6],[11,7],[12,7],[11,6]]
 mon 51 movement=0
 call find_misc 51
 ret find_misc 0 misc=0
-rng rn2(20)=15 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=11 @regen_hp allmain.c:662
-rng rn2(79)=13 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 51 y=5 mtrack=[[10,4],[11,3],[0,0],[0,0]]
-hero hp=1989 moves=6 track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 59
-rng rn2(5)=2 @find_misc muse.c:2235
-ret find_misc 0 misc=0
-rng rn2(2)=0 @choose_monster_spell mcastu.c:111
-rng rn2(16)=7 @m_move monmove.c:1963
-rng rn2(28)=20 @m_move monmove.c:1963
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=8 @regen_hp allmain.c:662
-rng rn2(79)=32 @moveloop_core allmain.c:360
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=0 @regen_hp allmain.c:684
+rng rn2(79)=54 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 59 x=12 y=4 movement=12 mtrack=[[11,5],[12,6],[11,7],[12,7]]
-mon 56 movement=12
-hero hp=1990 moves=7 track={"cnt":6,"pnt":6,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 66
-rng rn2(5)=0 @find_misc muse.c:2182
-ret find_misc 1 misc=73
-call use_misc 66
-rng rn2(4)=2 @use_misc muse.c:2553
-msg The dwarf flicks a bullwhip towards your hand!
-msg The bullwhip wraps around the spear you're wielding!
-msg The dwarf yanks the spear to the floor!
-sq 8 5 pile=[{"o_id":45,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
-hero pack=[{"o_id":46,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":48,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":50,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
-ret use_misc 1 misc=73
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 59 movement=0
-call find_misc 59
-rng rn2(5)=2 @find_misc muse.c:2235
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 53 movement=12
+mon 51 x=10 y=4 movement=12 mtrack=[[11,3],[0,0],[0,0],[0,0]] weapon_check=1
+hero hp=1986 moves=6 track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 56
+rng rn2(5)=2 @find_misc muse.c:2260
 ret find_misc 0 misc=0
 rng rn2(2)=1 @choose_monster_spell mcastu.c:111
-rng rn2(32)=31 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 59 x=11 mtrack=[[12,4],[11,5],[12,6],[11,7]]
-mon 56 movement=0
-call find_misc 56
+rng rn2(12)=11 @m_move monmove.c:1966
+rng rn2(24)=17 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 56 x=12 y=4 mtrack=[[11,5],[12,6],[11,7],[12,7]]
+mon 53 movement=0
+call find_misc 53
 ret find_misc 0 misc=0
-rng rn2(3)=1 @dochug monmove.c:883
-rng rnd(20)=6 @mattacku mhitu.c:916
-rng d(1,8)=8 @hitmu mhitu.c:1191
-msg It hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 53 x=10 y=5 mtrack=[[11,4],[0,0],[0,0],[0,0]] weapon_check=1
+mon 51 movement=0
+call find_misc 51
+ret find_misc 0 misc=0
+rng rn2(24)=14 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(12)=1 @mcalcmove mon.c:1164
 rng rn2(12)=0 @mcalcmove mon.c:1164
 rng rn2(12)=4 @mcalcmove mon.c:1164
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=46 @regen_hp allmain.c:662
-rng rn2(79)=56 @moveloop_core allmain.c:360
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=46 @regen_hp allmain.c:684
+rng rn2(79)=56 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 59 movement=12
+rng rn2(5)=3 @distfleeck monmove.c:539
 mon 56 movement=12
-hero hp=1982 moves=8 track={"cnt":7,"pnt":7,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 66
-ret find_misc 0 misc=0
-msg The dwarf lashes his bullwhip.
-rng rnd(20)=6 @mattacku mhitu.c:916
-rng d(1,8)=2 @hitmu mhitu.c:1191
-rng rnd(2)=1 @dmgval weapon.c:265
-msg The dwarf hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 59 movement=0
-hero hp=1979
-call find_misc 59
-rng rn2(5)=0 @find_misc muse.c:2235
-ret find_misc 1 misc=61
-call use_misc 59
-rng rn2(10)=4 @mloot_container muse.c:2281
-rng rn2(2)=0 @mloot_container muse.c:2318
-ret use_misc 0 misc=61
-rng rn2(2)=0 @choose_monster_spell mcastu.c:111
-rng rn2(24)=5 @m_move monmove.c:1963
-rng rn2(28)=5 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 59 x=12 y=3 mtrack=[[11,4],[12,4],[11,5],[12,6]]
+mon 53 movement=12
+mon 51 x=9 mtrack=[[10,4],[11,3],[0,0],[0,0]]
+hero moves=7 track={"cnt":6,"pnt":6,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 63
+rng rn2(5)=0 @find_misc muse.c:2207
+ret find_misc 1 misc=73
+call use_misc 63
+rng rn2(4)=1 @use_misc muse.c:2578
+msg The dwarf flicks a bullwhip towards your hand!
+msg The bullwhip wraps around the spear you're wielding!
+msg The dwarf yanks the spear from your hand!
+sq 9 5 pile=[{"o_id":45,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
+hero pack=[{"o_id":46,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":48,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":50,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+ret use_misc 1 misc=73
+rng rn2(5)=2 @distfleeck monmove.c:539
 mon 56 movement=0
 call find_misc 56
+rng rn2(5)=4 @find_misc muse.c:2260
 ret find_misc 0 misc=0
-rng rn2(3)=2 @dochug monmove.c:883
-rng rnd(20)=9 @mattacku mhitu.c:916
-rng d(1,8)=4 @hitmu mhitu.c:1191
-msg It hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(2)=0 @choose_monster_spell mcastu.c:111
+rng rn2(32)=10 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 56 x=11 mtrack=[[12,4],[11,5],[12,6],[11,7]]
+mon 53 movement=0
+call find_misc 53
+ret find_misc 0 misc=0
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(12)=10 @mcalcmove mon.c:1164
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=9 @regen_hp allmain.c:662
-rng rn2(79)=56 @moveloop_core allmain.c:360
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=84 @regen_hp allmain.c:684
+rng rn2(79)=40 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(19)=2 @exercise attrib.c:509
+msg You feel an unseen monster!
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 53 x=9 y=6 movement=12 mtrack=[[10,5],[11,4],[0,0],[0,0]]
 mon 51 movement=12
-hero hp=1976 moves=9 track={"cnt":8,"pnt":8,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+hero moves=8 track={"cnt":7,"pnt":7,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call find_misc 56
+rng rn2(5)=4 @find_misc muse.c:2260
 ret find_misc 0 misc=0
-rng rn2(3)=2 @dochug monmove.c:883
-rng rnd(20)=18 @mattacku mhitu.c:916
-msg It just misses!
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(2)=0 @choose_monster_spell mcastu.c:111
+rng rn2(28)=15 @m_move monmove.c:1966
+rng rn2(32)=13 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 56 x=12 y=3 mtrack=[[11,4],[12,4],[11,5],[12,6]]
+mon 53 movement=0
+call find_misc 53
+ret find_misc 0 misc=0
+rng rn2(3)=1 @dochug monmove.c:884
+rng rnd(20)=1 @mattacku mhitu.c:916
+rng d(1,8)=4 @hitmu mhitu.c:1191
+msg It hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=0 @distfleeck monmove.c:539
 mon 51 movement=0
+hero hp=1982
 call find_misc 51
 ret find_misc 0 misc=0
-rng rn2(24)=14 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rnd(20)=3 @mattacku mhitu.c:916
+rng d(1,6)=4 @hitmu mhitu.c:1191
+msg The gnome hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=2 @mcalcmove mon.c:1164
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=20 @regen_hp allmain.c:662
-rng rn2(19)=18 @exercise attrib.c:509
-rng rn2(79)=28 @moveloop_core allmain.c:360
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=76 @regen_hp allmain.c:684
+rng rn2(79)=20 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
 mon 56 movement=12
-mon 51 x=9 y=6 mtrack=[[10,5],[10,4],[11,3],[0,0]]
-hero moves=10 track={"cnt":9,"pnt":9,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 59
-rng rn2(5)=3 @find_misc muse.c:2235
-ret find_misc 0 misc=0
-rng rn2(2)=0 @choose_monster_spell mcastu.c:111
-rng rn2(20)=18 @m_move monmove.c:1963
-rng rn2(16)=7 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 59 x=11 mtrack=[[12,3],[11,4],[12,4],[11,5]]
-mon 56 movement=0
-call find_misc 56
-ret find_misc 0 misc=0
-rng rn2(3)=0 @dochug monmove.c:883
-rng rn2(28)=4 @m_move monmove.c:1963
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(20)=2 @mattacku mhitu.c:916
-rng d(1,8)=8 @hitmu mhitu.c:1191
-msg It hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=10 @regen_hp allmain.c:662
-rng rn2(79)=54 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 56 movement=12
+mon 53 movement=12
 mon 51 movement=12
-hero hp=1969 moves=11 track={"cnt":10,"pnt":10,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 59
-rng rn2(5)=3 @find_misc muse.c:2235
+hero hp=1978 moves=9 track={"cnt":8,"pnt":8,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 63
 ret find_misc 0 misc=0
-rng rn2(2)=1 @choose_monster_spell mcastu.c:111
-rng rn2(16)=10 @m_move monmove.c:1963
-rng rn2(20)=18 @m_move monmove.c:1963
-rng rn2(12)=3 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 59 x=10 mtrack=[[11,3],[12,3],[11,4],[12,4]]
+msg The dwarf lashes his bullwhip.
+rng rnd(20)=15 @mattacku mhitu.c:916
+rng d(1,8)=7 @hitmu mhitu.c:1191
+rng rnd(2)=2 @dmgval weapon.c:265
+msg The dwarf hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=1 @distfleeck monmove.c:539
 mon 56 movement=0
+hero hp=1967
 call find_misc 56
+rng rn2(5)=0 @find_misc muse.c:2260
+ret find_misc 1 misc=58
+call use_misc 56
+rng rn2(10)=6 @mloot_container muse.c:2306
+rng rn2(2)=1 @mloot_container muse.c:2343
+rng rn2(1)=0 @mloot_container muse.c:2345
+msg The gnomish wizard rummages through a bag.
+mon 56 minvent=[{"o_id":62,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"cursed":1,"age":1},{"o_id":58,"otyp":219,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"age":1}]
+ret use_misc 2 misc=58
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 53 movement=0
+call find_misc 53
 ret find_misc 0 misc=0
-rng rn2(3)=2 @dochug monmove.c:883
-rng rnd(20)=14 @mattacku mhitu.c:916
-rng d(1,8)=4 @hitmu mhitu.c:1191
+rng rn2(3)=2 @dochug monmove.c:884
+rng rnd(20)=13 @mattacku mhitu.c:916
+rng d(1,8)=2 @hitmu mhitu.c:1191
 msg It hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=1 @distfleeck monmove.c:539
 mon 51 movement=0
 hero hp=1965
 call find_misc 51
 ret find_misc 0 misc=0
-rng rnd(20)=3 @mattacku mhitu.c:916
-rng d(1,6)=3 @hitmu mhitu.c:1191
+rng rnd(20)=11 @mattacku mhitu.c:916
+rng d(1,6)=5 @hitmu mhitu.c:1191
 msg The gnome hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=89 @regen_hp allmain.c:662
-rng rn2(79)=69 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 51 movement=12
-hero hp=1962 moves=12 track={"cnt":11,"pnt":11,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 59
-rng rn2(5)=3 @find_misc muse.c:2235
-ret find_misc 0 misc=0
-rng rn2(2)=1 @choose_monster_spell mcastu.c:111
-rng rn2(16)=13 @m_move monmove.c:1963
-rng rn2(8)=4 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 59 y=4 mtrack=[[10,3],[11,3],[12,3],[11,4]]
-mon 51 movement=0
-call find_misc 51
-ret find_misc 0 misc=0
-rng rnd(20)=7 @mattacku mhitu.c:916
-rng d(1,6)=4 @hitmu mhitu.c:1191
-msg The gnome hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=40 @regen_hp allmain.c:662
-rng rn2(79)=48 @moveloop_core allmain.c:360
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=46 @regen_hp allmain.c:684
+rng rn2(19)=10 @exercise attrib.c:509
+rng rn2(79)=10 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 59 movement=12
-mon 56 movement=12
-hero hp=1958 moves=13 track={"cnt":12,"pnt":12,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 66
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 53 movement=12
+mon 51 movement=12
+hero hp=1960 moves=10 track={"cnt":9,"pnt":9,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 63
 ret find_misc 0 misc=0
 msg The dwarf lashes his bullwhip.
-rng rnd(20)=12 @mattacku mhitu.c:916
-rng d(1,8)=8 @hitmu mhitu.c:1191
+rng rnd(20)=15 @mattacku mhitu.c:916
+rng d(1,8)=4 @hitmu mhitu.c:1191
 rng rnd(2)=2 @dmgval weapon.c:265
 msg The dwarf hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 59 movement=0
-hero hp=1948
-call find_misc 59
-rng rn2(5)=3 @find_misc muse.c:2235
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 53 movement=0
+hero hp=1952
+call find_misc 53
 ret find_misc 0 misc=0
-rng rn2(2)=1 @choose_monster_spell mcastu.c:111
-rng rn2(24)=22 @m_move monmove.c:1963
-rng rn2(20)=3 @m_move monmove.c:1963
-rng rn2(12)=10 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 59 x=11 y=5 mtrack=[[10,4],[10,3],[11,3],[12,3]]
-mon 56 movement=0
-call find_misc 56
-ret find_misc 0 misc=0
-rng rn2(3)=2 @dochug monmove.c:883
-rng rnd(20)=2 @mattacku mhitu.c:916
-rng d(1,8)=1 @hitmu mhitu.c:1191
-msg It hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=51 @regen_hp allmain.c:662
-rng rn2(79)=52 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 56 movement=12
-hero hp=1947 moves=14 track={"cnt":13,"pnt":13,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 66
-ret find_misc 0 misc=0
-msg The dwarf lashes his bullwhip.
-rng rnd(20)=19 @mattacku mhitu.c:916
-msg The dwarf misses!
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 56 movement=0
-call find_misc 56
-ret find_misc 0 misc=0
-rng rn2(3)=2 @dochug monmove.c:883
-rng rnd(20)=20 @mattacku mhitu.c:916
-msg It misses!
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=84 @regen_hp allmain.c:662
-rng rn2(79)=42 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 59 movement=12
-mon 56 movement=12
-mon 51 movement=12
-hero moves=15 track={"cnt":14,"pnt":14,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 66
-ret find_misc 0 misc=0
-msg The dwarf lashes his bullwhip.
-rng rnd(20)=3 @mattacku mhitu.c:916
+rng rn2(3)=1 @dochug monmove.c:884
+rng rnd(20)=9 @mattacku mhitu.c:916
 rng d(1,8)=3 @hitmu mhitu.c:1191
-rng rnd(2)=1 @dmgval weapon.c:265
+msg It hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 51 movement=0
+hero hp=1949
+call find_misc 51
+ret find_misc 0 misc=0
+rng rnd(20)=10 @mattacku mhitu.c:916
+rng d(1,6)=1 @hitmu mhitu.c:1191
+msg The gnome hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=86 @regen_hp allmain.c:684
+rng rn2(79)=21 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 56 movement=12
+mon 53 movement=12
+hero hp=1948 moves=11 track={"cnt":10,"pnt":10,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 63
+ret find_misc 0 misc=0
+msg The dwarf lashes his bullwhip.
+rng rnd(20)=17 @mattacku mhitu.c:916
+rng d(1,8)=1 @hitmu mhitu.c:1191
+rng rnd(2)=2 @dmgval weapon.c:265
 msg The dwarf hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 59 movement=0
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 56 movement=0
 hero hp=1943
-call find_misc 59
-rng rn2(5)=3 @find_misc muse.c:2235
+call find_misc 56
+rng rn2(5)=0 @find_misc muse.c:2260
 ret find_misc 0 misc=0
 rng rn2(2)=0 @choose_monster_spell mcastu.c:111
-rng rn2(32)=8 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 59 x=12 y=6 mtrack=[[11,5],[10,4],[10,3],[11,3]]
-mon 56 movement=0
-call find_misc 56
+rng rn2(20)=16 @m_move monmove.c:1966
+rng rn2(16)=15 @m_move monmove.c:1966
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 56 x=11 mtrack=[[12,3],[11,4],[12,4],[11,5]]
+mon 53 movement=0
+call find_misc 53
 ret find_misc 0 misc=0
-rng rn2(3)=2 @dochug monmove.c:883
-rng rnd(20)=16 @mattacku mhitu.c:916
+rng rn2(3)=0 @dochug monmove.c:884
+rng rn2(28)=21 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=14 @mattacku mhitu.c:916
+rng d(1,8)=2 @hitmu mhitu.c:1191
+msg It hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=64 @regen_hp allmain.c:684
+rng rn2(79)=34 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 53 movement=12
+mon 51 movement=12
+hero hp=1941 moves=12 track={"cnt":11,"pnt":11,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 56
+rng rn2(5)=0 @find_misc muse.c:2260
+ret find_misc 0 misc=0
+rng rn2(2)=1 @choose_monster_spell mcastu.c:111
+rng rn2(16)=11 @m_move monmove.c:1966
+rng rn2(20)=10 @m_move monmove.c:1966
+rng rn2(12)=3 @m_move monmove.c:1966
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 56 x=10 mtrack=[[11,3],[12,3],[11,4],[12,4]]
+mon 53 movement=0
+call find_misc 53
+ret find_misc 0 misc=0
+rng rn2(3)=0 @dochug monmove.c:884
+rng rn2(28)=22 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=17 @mattacku mhitu.c:916
 rng d(1,8)=4 @hitmu mhitu.c:1191
 msg It hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=4 @distfleeck monmove.c:539
 mon 51 movement=0
-hero hp=1939
-call find_misc 51
-ret find_misc 0 misc=0
-rng rnd(20)=1 @mattacku mhitu.c:916
-rng d(1,6)=5 @hitmu mhitu.c:1191
-msg The gnome hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=92 @regen_hp allmain.c:662
-rng rn2(79)=55 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 56 movement=12
-hero hp=1934 moves=16 track={"cnt":15,"pnt":15,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 59
-rng rn2(5)=4 @find_misc muse.c:2235
-ret find_misc 0 misc=0
-rng rn2(2)=1 @choose_monster_spell mcastu.c:111
-rng rn2(32)=20 @m_move monmove.c:1963
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 59 x=11 mtrack=[[12,6],[11,5],[10,4],[10,3]]
-mon 56 movement=0
-call find_misc 56
-ret find_misc 0 misc=0
-rng rn2(3)=1 @dochug monmove.c:883
-rng rnd(20)=9 @mattacku mhitu.c:916
-rng d(1,8)=6 @hitmu mhitu.c:1191
-msg It hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=38 @regen_hp allmain.c:662
-rng rn2(79)=16 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 56 movement=12
-mon 51 movement=12
-hero hp=1928 moves=17 track={"cnt":16,"pnt":16,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 59
-rng rn2(5)=4 @find_misc muse.c:2235
-ret find_misc 0 misc=0
-rng rn2(2)=1 @choose_monster_spell mcastu.c:111
-rng rn2(28)=19 @m_move monmove.c:1963
-rng rn2(32)=16 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 59 x=12 y=7 mtrack=[[11,6],[12,6],[11,5],[10,4]]
-mon 56 movement=0
-call find_misc 56
-ret find_misc 0 misc=0
-rng rn2(3)=2 @dochug monmove.c:883
-rng rnd(20)=2 @mattacku mhitu.c:916
-rng d(1,8)=6 @hitmu mhitu.c:1191
-msg It hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 51 movement=0
-hero hp=1922
-call find_misc 51
-ret find_misc 0 misc=0
-rng rnd(20)=8 @mattacku mhitu.c:916
-rng d(1,6)=5 @hitmu mhitu.c:1191
-msg The gnome hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=89 @regen_hp allmain.c:662
-rng rn2(79)=26 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 56 movement=12
-hero hp=1917 moves=18 track={"cnt":17,"pnt":17,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 59
-rng rn2(5)=1 @find_misc muse.c:2235
-ret find_misc 0 misc=0
-rng rn2(2)=0 @choose_monster_spell mcastu.c:111
-rng rn2(20)=3 @m_move monmove.c:1963
-rng rn2(16)=0 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 59 x=11 mtrack=[[12,7],[11,6],[12,6],[11,5]]
-mon 56 movement=0
-call find_misc 56
-ret find_misc 0 misc=0
-rng rn2(3)=0 @dochug monmove.c:883
-rng rn2(28)=13 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=8 @mattacku mhitu.c:916
-rng d(1,8)=7 @hitmu mhitu.c:1191
-msg It hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=67 @regen_hp allmain.c:662
-rng rn2(79)=47 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 59 movement=12
-mon 56 movement=12
-hero hp=1910 moves=19 track={"cnt":18,"pnt":18,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 66
-ret find_misc 0 misc=0
-msg The dwarf lashes his bullwhip.
-rng rnd(20)=13 @mattacku mhitu.c:916
-rng d(1,8)=8 @hitmu mhitu.c:1191
-rng rnd(2)=2 @dmgval weapon.c:265
-msg The dwarf hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 59 movement=0
-hero hp=1900
-call find_misc 59
-rng rn2(5)=4 @find_misc muse.c:2235
-ret find_misc 0 misc=0
-rng rn2(2)=1 @choose_monster_spell mcastu.c:111
-rng rn2(16)=10 @m_move monmove.c:1963
-rng rn2(12)=5 @m_move monmove.c:1963
-rng rn2(20)=9 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 59 x=10 mtrack=[[11,7],[12,7],[11,6],[12,6]]
-mon 56 movement=0
-call find_misc 56
-ret find_misc 0 misc=0
-rng rn2(3)=1 @dochug monmove.c:883
-rng rnd(20)=1 @mattacku mhitu.c:916
-rng d(1,8)=5 @hitmu mhitu.c:1191
-msg It hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=18 @regen_hp allmain.c:662
-rng rn2(19)=18 @exercise attrib.c:509
-rng rn2(79)=7 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 56 movement=12
-mon 51 movement=12
-hero hp=1896 moves=20 track={"cnt":19,"pnt":19,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 59
-rng rn2(5)=3 @find_misc muse.c:2235
-ret find_misc 0 misc=0
-rng rn2(2)=1 @choose_monster_spell mcastu.c:111
-rng rn2(8)=7 @m_move monmove.c:1963
-rng rn2(16)=6 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 59 y=6 mtrack=[[10,7],[11,7],[12,7],[11,6]]
-mon 56 movement=0
-call find_misc 56
-ret find_misc 0 misc=0
-rng rn2(3)=2 @dochug monmove.c:883
-rng rnd(20)=4 @mattacku mhitu.c:916
-rng d(1,8)=8 @hitmu mhitu.c:1191
-msg It hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 51 movement=0
-hero hp=1888
+hero hp=1937
 call find_misc 51
 ret find_misc 0 misc=0
 rng rnd(20)=13 @mattacku mhitu.c:916
-rng d(1,6)=5 @hitmu mhitu.c:1191
-msg The gnome hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=60 @regen_hp allmain.c:662
-rng rn2(79)=59 @moveloop_core allmain.c:360
-rng rn2(31)=23 @moveloop_core allmain.c:415
-cmd key m
-cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 56 movement=12
-hero hp=1883 moves=21 track={"cnt":20,"pnt":20,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 59
-rng rn2(5)=2 @find_misc muse.c:2235
-ret find_misc 0 misc=0
-rng rn2(2)=0 @choose_monster_spell mcastu.c:111
-rng rn2(24)=11 @m_move monmove.c:1963
-rng rn2(12)=6 @m_move monmove.c:1963
-rng rn2(20)=13 @m_move monmove.c:1963
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 59 x=11 y=5 mtrack=[[10,6],[10,7],[11,7],[12,7]]
-mon 56 movement=0
-call find_misc 56
-ret find_misc 0 misc=0
-rng rn2(3)=0 @dochug monmove.c:883
-rng rn2(28)=8 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=15 @mattacku mhitu.c:916
-rng d(1,8)=3 @hitmu mhitu.c:1191
-msg It hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=31 @regen_hp allmain.c:662
-rng rn2(79)=27 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 59 movement=12
-hero hp=1880 moves=22 track={"cnt":21,"pnt":21,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 66
-ret find_misc 0 misc=0
-msg The dwarf lashes his bullwhip.
-rng rnd(20)=6 @mattacku mhitu.c:916
-rng d(1,8)=6 @hitmu mhitu.c:1191
-rng rnd(2)=1 @dmgval weapon.c:265
-msg The dwarf hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 59 movement=0
-hero hp=1873
-call find_misc 59
-rng rn2(5)=3 @find_misc muse.c:2235
-ret find_misc 0 misc=0
-rng rn2(2)=0 @choose_monster_spell mcastu.c:111
-rng rn2(32)=1 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=80 @regen_hp allmain.c:662
-rng rn2(79)=11 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 59 x=12 y=6 mtrack=[[11,5],[10,6],[10,7],[11,7]]
-mon 51 movement=12
-hero moves=23 track={"cnt":22,"pnt":22,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 56
-ret find_misc 0 misc=0
-rng rn2(3)=1 @dochug monmove.c:883
-rng rnd(20)=16 @mattacku mhitu.c:916
-rng d(1,8)=3 @hitmu mhitu.c:1191
-msg It hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 51 movement=0
-hero hp=1870
-call find_misc 51
-ret find_misc 0 misc=0
-rng rnd(20)=14 @mattacku mhitu.c:916
 rng d(1,6)=4 @hitmu mhitu.c:1191
 msg The gnome hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=9 @regen_hp allmain.c:662
-rng rn2(79)=4 @moveloop_core allmain.c:360
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=5 @regen_hp allmain.c:684
+rng rn2(79)=23 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 59 movement=12
+rng rn2(5)=3 @distfleeck monmove.c:539
+hero hp=1934 moves=13 track={"cnt":12,"pnt":12,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 53
+ret find_misc 0 misc=0
+rng rn2(3)=2 @dochug monmove.c:884
+rng rnd(20)=13 @mattacku mhitu.c:916
+rng d(1,8)=1 @hitmu mhitu.c:1191
+msg It hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=20 @regen_hp allmain.c:684
+rng rn2(79)=78 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
 mon 56 movement=12
-hero hp=1867 moves=24 track={"cnt":23,"pnt":23,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 66
+mon 53 movement=12
+hero hp=1933 moves=14 track={"cnt":13,"pnt":13,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 63
 ret find_misc 0 misc=0
 msg The dwarf lashes his bullwhip.
 rng rnd(20)=5 @mattacku mhitu.c:916
 rng d(1,8)=4 @hitmu mhitu.c:1191
 rng rnd(2)=1 @dmgval weapon.c:265
 msg The dwarf hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 59 movement=0
-hero hp=1862
-call find_misc 59
-rng rn2(5)=0 @find_misc muse.c:2235
-ret find_misc 1 misc=61
-call use_misc 59
-rng rn2(10)=9 @mloot_container muse.c:2281
-rng rn2(2)=1 @mloot_container muse.c:2318
-rng rn2(1)=0 @mloot_container muse.c:2320
-msg The gnomish wizard rummages through a bag.
-mon 59 minvent=[{"o_id":65,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"cursed":1,"age":1},{"o_id":61,"otyp":219,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"age":1}]
-ret use_misc 2 misc=61
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=4 @distfleeck monmove.c:539
 mon 56 movement=0
+hero hp=1926
 call find_misc 56
-ret find_misc 0 misc=0
-rng rn2(3)=0 @dochug monmove.c:883
-rng rn2(28)=5 @m_move monmove.c:1963
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(20)=2 @mattacku mhitu.c:916
-rng d(1,8)=6 @hitmu mhitu.c:1191
-msg It hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=61 @regen_hp allmain.c:662
-rng rn2(79)=63 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 59 movement=12
-mon 51 movement=12
-hero hp=1856 moves=25 track={"cnt":24,"pnt":24,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 66
-ret find_misc 0 misc=0
-msg The dwarf lashes his bullwhip.
-rng rnd(20)=9 @mattacku mhitu.c:916
-rng d(1,8)=7 @hitmu mhitu.c:1191
-rng rnd(2)=1 @dmgval weapon.c:265
-msg The dwarf hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 59 movement=0
-hero hp=1848
-call find_misc 59
-rng rn2(5)=4 @find_misc muse.c:2235
-ret find_misc 0 misc=0
-rng rn2(2)=0 @choose_monster_spell mcastu.c:111
-rng rn2(32)=24 @m_move monmove.c:1963
-rng rn2(20)=19 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 59 x=11 mtrack=[[12,6],[11,5],[10,6],[10,7]]
-mon 51 movement=0
-call find_misc 51
-ret find_misc 0 misc=0
-rng rnd(20)=10 @mattacku mhitu.c:916
-rng d(1,6)=5 @hitmu mhitu.c:1191
-msg The gnome hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=18 @regen_hp allmain.c:662
-rng rn2(79)=64 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 51 movement=12
-hero hp=1844 moves=26 track={"cnt":25,"pnt":25,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 59
-rng rn2(5)=1 @find_misc muse.c:2235
-ret find_misc 0 misc=0
-rng rn2(2)=0 @choose_monster_spell mcastu.c:111
-rng rn2(24)=12 @m_move monmove.c:1963
-rng rn2(20)=11 @m_move monmove.c:1963
-rng rn2(28)=10 @m_move monmove.c:1963
-rng rn2(32)=10 @m_move monmove.c:1963
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 59 x=12 y=7 mtrack=[[11,6],[12,6],[11,5],[10,6]]
-mon 51 movement=0
-call find_misc 51
-ret find_misc 0 misc=0
-rng rnd(20)=18 @mattacku mhitu.c:916
-msg The gnome just misses!
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=25 @regen_hp allmain.c:662
-rng rn2(79)=70 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 56 movement=12
-hero moves=27 track={"cnt":26,"pnt":26,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 66
-ret find_misc 0 misc=0
-msg The dwarf lashes his bullwhip.
-rng rnd(20)=9 @mattacku mhitu.c:916
-rng d(1,8)=2 @hitmu mhitu.c:1191
-rng rnd(2)=2 @dmgval weapon.c:265
-msg The dwarf hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 56 movement=0
-hero hp=1840
-call find_misc 56
-ret find_misc 0 misc=0
-rng rn2(3)=1 @dochug monmove.c:883
-rng rnd(20)=20 @mattacku mhitu.c:916
-msg It misses!
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=89 @regen_hp allmain.c:662
-rng rn2(79)=75 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 51 movement=12
-hero moves=28 track={"cnt":27,"pnt":27,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 59
-rng rn2(5)=4 @find_misc muse.c:2235
+rng rn2(5)=2 @find_misc muse.c:2260
 ret find_misc 0 misc=0
 rng rn2(2)=1 @choose_monster_spell mcastu.c:111
-rng rn2(20)=10 @m_move monmove.c:1963
-rng rn2(16)=13 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 59 x=11 mtrack=[[12,7],[11,6],[12,6],[11,5]]
+rng rn2(16)=5 @m_move monmove.c:1966
+rng rn2(8)=3 @m_move monmove.c:1966
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 56 y=4 mtrack=[[10,3],[11,3],[12,3],[11,4]]
+mon 53 movement=0
+call find_misc 53
+ret find_misc 0 misc=0
+rng rn2(3)=2 @dochug monmove.c:884
+rng rnd(20)=11 @mattacku mhitu.c:916
+rng d(1,8)=6 @hitmu mhitu.c:1191
+msg It hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=76 @regen_hp allmain.c:684
+rng rn2(79)=63 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 56 movement=12
+mon 53 movement=12
+mon 51 movement=12
+hero hp=1920 moves=15 track={"cnt":14,"pnt":14,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 63
+ret find_misc 0 misc=0
+msg The dwarf lashes his bullwhip.
+rng rnd(20)=11 @mattacku mhitu.c:916
+rng d(1,8)=3 @hitmu mhitu.c:1191
+rng rnd(2)=1 @dmgval weapon.c:265
+msg The dwarf hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 56 movement=0
+hero hp=1914
+call find_misc 56
+rng rn2(5)=2 @find_misc muse.c:2260
+ret find_misc 0 misc=0
+rng rn2(2)=0 @choose_monster_spell mcastu.c:111
+rng rn2(24)=20 @m_move monmove.c:1966
+rng rn2(20)=1 @m_move monmove.c:1966
+rng rn2(12)=5 @m_move monmove.c:1966
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 56 x=11 y=5 mtrack=[[10,4],[10,3],[11,3],[12,3]]
+mon 53 movement=0
+call find_misc 53
+ret find_misc 0 misc=0
+rng rn2(3)=1 @dochug monmove.c:884
+rng rnd(20)=8 @mattacku mhitu.c:916
+rng d(1,8)=5 @hitmu mhitu.c:1191
+msg It hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=4 @distfleeck monmove.c:539
 mon 51 movement=0
+hero hp=1909
+call find_misc 51
+ret find_misc 0 misc=0
+rng rnd(20)=16 @mattacku mhitu.c:916
+rng d(1,6)=1 @hitmu mhitu.c:1191
+msg The gnome hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=43 @regen_hp allmain.c:684
+rng rn2(79)=20 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+hero hp=1908 moves=16 track={"cnt":15,"pnt":15,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 56
+rng rn2(5)=3 @find_misc muse.c:2260
+ret find_misc 0 misc=0
+rng rn2(2)=0 @choose_monster_spell mcastu.c:111
+rng rn2(32)=9 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=82 @regen_hp allmain.c:684
+rng rn2(79)=55 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 56 x=12 y=6 mtrack=[[11,5],[10,4],[10,3],[11,3]]
+mon 51 movement=12
+hero moves=17 track={"cnt":16,"pnt":16,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 56
+rng rn2(5)=2 @find_misc muse.c:2260
+ret find_misc 0 misc=0
+rng rn2(2)=1 @choose_monster_spell mcastu.c:111
+rng rn2(32)=31 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 56 x=11 mtrack=[[12,6],[11,5],[10,4],[10,3]]
+mon 51 movement=0
+call find_misc 51
+ret find_misc 0 misc=0
+rng rnd(20)=4 @mattacku mhitu.c:916
+rng d(1,6)=4 @hitmu mhitu.c:1191
+msg The gnome hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=49 @regen_hp allmain.c:684
+rng rn2(79)=17 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 56 movement=12
+mon 53 movement=12
+hero hp=1904 moves=18 track={"cnt":17,"pnt":17,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 63
+ret find_misc 0 misc=0
+msg The dwarf lashes his bullwhip.
+rng rnd(20)=20 @mattacku mhitu.c:916
+msg The dwarf misses!
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 56 movement=0
+call find_misc 56
+rng rn2(5)=2 @find_misc muse.c:2260
+ret find_misc 0 misc=0
+rng rn2(2)=0 @choose_monster_spell mcastu.c:111
+rng rn2(28)=20 @m_move monmove.c:1966
+rng rn2(32)=16 @m_move monmove.c:1966
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 56 x=12 y=7 mtrack=[[11,6],[12,6],[11,5],[10,4]]
+mon 53 movement=0
+call find_misc 53
+ret find_misc 0 misc=0
+rng rn2(3)=1 @dochug monmove.c:884
+rng rnd(20)=15 @mattacku mhitu.c:916
+rng d(1,8)=7 @hitmu mhitu.c:1191
+msg It hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=60 @regen_hp allmain.c:684
+rng rn2(79)=13 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 53 movement=12
+hero hp=1897 moves=19 track={"cnt":18,"pnt":18,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 63
+ret find_misc 0 misc=0
+msg The dwarf lashes his bullwhip.
+rng rnd(20)=4 @mattacku mhitu.c:916
+rng d(1,8)=8 @hitmu mhitu.c:1191
+rng rnd(2)=2 @dmgval weapon.c:265
+msg The dwarf hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 53 movement=0
+hero hp=1885
+call find_misc 53
+ret find_misc 0 misc=0
+rng rn2(3)=1 @dochug monmove.c:884
+rng rnd(20)=9 @mattacku mhitu.c:916
+rng d(1,8)=5 @hitmu mhitu.c:1191
+msg It hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=77 @regen_hp allmain.c:684
+rng rn2(19)=8 @exercise attrib.c:509
+rng rn2(79)=9 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 53 movement=12
+mon 51 movement=12
+hero hp=1880 moves=20 track={"cnt":19,"pnt":19,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 63
+ret find_misc 0 misc=0
+msg The dwarf lashes his bullwhip.
+rng rnd(20)=20 @mattacku mhitu.c:916
+msg The dwarf misses!
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 53 movement=0
+call find_misc 53
+ret find_misc 0 misc=0
+rng rn2(3)=2 @dochug monmove.c:884
+rng rnd(20)=17 @mattacku mhitu.c:916
+rng d(1,8)=3 @hitmu mhitu.c:1191
+msg It hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 51 movement=0
+hero hp=1877
+call find_misc 51
+ret find_misc 0 misc=0
+rng rnd(20)=15 @mattacku mhitu.c:916
+rng d(1,6)=1 @hitmu mhitu.c:1191
+msg The gnome hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=31 @regen_hp allmain.c:684
+rng rn2(79)=27 @moveloop_core allmain.c:376
+rng rn2(31)=5 @moveloop_core allmain.c:431
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 56 movement=12
+hero hp=1876 moves=21 track={"cnt":20,"pnt":20,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 63
+ret find_misc 0 misc=0
+msg The dwarf lashes his bullwhip.
+rng rnd(20)=10 @mattacku mhitu.c:916
+rng d(1,8)=5 @hitmu mhitu.c:1191
+rng rnd(2)=2 @dmgval weapon.c:265
+msg The dwarf hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 56 movement=0
+hero hp=1867
+call find_misc 56
+rng rn2(5)=4 @find_misc muse.c:2260
+ret find_misc 0 misc=0
+rng rn2(2)=1 @choose_monster_spell mcastu.c:111
+rng rn2(20)=18 @m_move monmove.c:1966
+rng rn2(16)=5 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=90 @regen_hp allmain.c:684
+rng rn2(79)=58 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 56 x=11 movement=12 mtrack=[[12,7],[11,6],[12,6],[11,5]]
+mon 53 movement=12
+mon 51 movement=12
+hero moves=22 track={"cnt":21,"pnt":21,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 63
+ret find_misc 0 misc=0
+msg The dwarf lashes his bullwhip.
+rng rnd(20)=19 @mattacku mhitu.c:916
+msg The dwarf just misses!
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 56 movement=0
+call find_misc 56
+rng rn2(5)=0 @find_misc muse.c:2260
+ret find_misc 0 misc=0
+rng rn2(2)=0 @choose_monster_spell mcastu.c:111
+rng rn2(16)=13 @m_move monmove.c:1966
+rng rn2(12)=9 @m_move monmove.c:1966
+rng rn2(20)=8 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 56 x=10 mtrack=[[11,7],[12,7],[11,6],[12,6]]
+mon 53 movement=0
+call find_misc 53
+ret find_misc 0 misc=0
+rng rn2(3)=1 @dochug monmove.c:884
+rng rnd(20)=10 @mattacku mhitu.c:916
+rng d(1,8)=2 @hitmu mhitu.c:1191
+msg It hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 51 movement=0
+hero hp=1865
 call find_misc 51
 ret find_misc 0 misc=0
 rng rnd(20)=13 @mattacku mhitu.c:916
-rng d(1,6)=6 @hitmu mhitu.c:1191
+rng d(1,6)=5 @hitmu mhitu.c:1191
 msg The gnome hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=76 @regen_hp allmain.c:662
-rng rn2(79)=5 @moveloop_core allmain.c:360
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=31 @regen_hp allmain.c:684
+rng rn2(79)=34 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-hero hp=1834 moves=29 track={"cnt":28,"pnt":28,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 59
-rng rn2(5)=2 @find_misc muse.c:2235
-ret find_misc 0 misc=0
-rng rn2(2)=0 @choose_monster_spell mcastu.c:111
-rng rn2(16)=15 @m_move monmove.c:1963
-rng rn2(12)=11 @m_move monmove.c:1963
-rng rn2(20)=3 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=83 @regen_hp allmain.c:662
-rng rn2(19)=11 @exercise attrib.c:509
-rng rn2(79)=54 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 59 x=10 movement=12 mtrack=[[11,7],[12,7],[11,6],[12,6]]
-mon 56 movement=12
+rng rn2(5)=4 @distfleeck monmove.c:539
 mon 51 movement=12
-hero moves=30 track={"cnt":29,"pnt":29,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 66
-ret find_misc 0 misc=0
-msg The dwarf lashes his bullwhip.
-rng rnd(20)=9 @mattacku mhitu.c:916
-rng d(1,8)=6 @hitmu mhitu.c:1191
-rng rnd(2)=2 @dmgval weapon.c:265
-msg The dwarf hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 59 movement=0
-hero hp=1826
-call find_misc 59
-rng rn2(5)=4 @find_misc muse.c:2235
-ret find_misc 0 misc=0
-rng rn2(2)=0 @choose_monster_spell mcastu.c:111
-rng rn2(8)=1 @m_move monmove.c:1963
-rng rn2(16)=7 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 59 y=6 mtrack=[[10,7],[11,7],[12,7],[11,6]]
-mon 56 movement=0
+hero hp=1860 moves=23 track={"cnt":22,"pnt":22,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call find_misc 56
+rng rn2(5)=3 @find_misc muse.c:2260
 ret find_misc 0 misc=0
-rng rn2(3)=2 @dochug monmove.c:883
-rng rnd(20)=2 @mattacku mhitu.c:916
-rng d(1,8)=4 @hitmu mhitu.c:1191
-msg It hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(2)=1 @choose_monster_spell mcastu.c:111
+rng rn2(8)=7 @m_move monmove.c:1966
+rng rn2(16)=5 @m_move monmove.c:1966
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 56 y=6 mtrack=[[10,7],[11,7],[12,7],[11,6]]
 mon 51 movement=0
-hero hp=1822
 call find_misc 51
 ret find_misc 0 misc=0
-rng rnd(20)=9 @mattacku mhitu.c:916
+rng rnd(20)=4 @mattacku mhitu.c:916
 rng d(1,6)=1 @hitmu mhitu.c:1191
 msg The gnome hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=5 @mcalcmove mon.c:1164
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=75 @regen_hp allmain.c:662
-rng rn2(79)=19 @moveloop_core allmain.c:360
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=68 @regen_hp allmain.c:684
+rng rn2(79)=62 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 51 movement=12
-hero hp=1821 moves=31 track={"cnt":30,"pnt":30,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 56
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 56 movement=12
+mon 53 movement=12
+hero hp=1859 moves=24 track={"cnt":23,"pnt":23,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 63
 ret find_misc 0 misc=0
-rng rn2(3)=2 @dochug monmove.c:883
-rng rnd(20)=1 @mattacku mhitu.c:916
+msg The dwarf lashes his bullwhip.
+rng rnd(20)=13 @mattacku mhitu.c:916
 rng d(1,8)=1 @hitmu mhitu.c:1191
+rng rnd(2)=1 @dmgval weapon.c:265
+msg The dwarf hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 56 movement=0
+hero hp=1855
+call find_misc 56
+rng rn2(5)=4 @find_misc muse.c:2260
+ret find_misc 0 misc=0
+rng rn2(2)=1 @choose_monster_spell mcastu.c:111
+rng rn2(24)=13 @m_move monmove.c:1966
+rng rn2(12)=1 @m_move monmove.c:1966
+rng rn2(20)=14 @m_move monmove.c:1966
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 56 x=11 y=5 mtrack=[[10,6],[10,7],[11,7],[12,7]]
+mon 53 movement=0
+call find_misc 53
+ret find_misc 0 misc=0
+rng rn2(3)=1 @dochug monmove.c:884
+rng rnd(20)=1 @mattacku mhitu.c:916
+rng d(1,8)=5 @hitmu mhitu.c:1191
 msg It hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=48 @regen_hp allmain.c:684
+rng rn2(79)=15 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 56 movement=12
+hero hp=1850 moves=25 track={"cnt":24,"pnt":24,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 63
+ret find_misc 0 misc=0
+msg The dwarf lashes his bullwhip.
+rng rnd(20)=3 @mattacku mhitu.c:916
+rng d(1,8)=2 @hitmu mhitu.c:1191
+rng rnd(2)=1 @dmgval weapon.c:265
+msg The dwarf hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 56 movement=0
+hero hp=1845
+call find_misc 56
+rng rn2(5)=1 @find_misc muse.c:2260
+ret find_misc 0 misc=0
+rng rn2(2)=1 @choose_monster_spell mcastu.c:111
+rng rn2(32)=31 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=71 @regen_hp allmain.c:684
+rng rn2(79)=77 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 56 x=12 y=6 mtrack=[[11,5],[10,6],[10,7],[11,7]]
+mon 51 movement=12
+hero moves=26 track={"cnt":25,"pnt":25,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 56
+rng rn2(5)=2 @find_misc muse.c:2260
+ret find_misc 0 misc=0
+rng rn2(2)=1 @choose_monster_spell mcastu.c:111
+rng rn2(32)=7 @m_move monmove.c:1966
+rng rn2(20)=4 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 56 x=11 mtrack=[[12,6],[11,5],[10,6],[10,7]]
 mon 51 movement=0
-hero hp=1820
 call find_misc 51
 ret find_misc 0 misc=0
 rng rnd(20)=8 @mattacku mhitu.c:916
 rng d(1,6)=6 @hitmu mhitu.c:1191
 msg The gnome hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=83 @regen_hp allmain.c:662
-rng rn2(79)=77 @moveloop_core allmain.c:360
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=16 @regen_hp allmain.c:684
+rng rn2(79)=37 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 56 movement=12
+rng rn2(5)=1 @distfleeck monmove.c:539
+hero hp=1840 moves=27 track={"cnt":26,"pnt":26,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 56
+rng rn2(5)=0 @find_misc muse.c:2260
+ret find_misc 0 misc=0
+rng rn2(2)=1 @choose_monster_spell mcastu.c:111
+rng rn2(24)=7 @m_move monmove.c:1966
+rng rn2(20)=8 @m_move monmove.c:1966
+rng rn2(28)=18 @m_move monmove.c:1966
+rng rn2(32)=26 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=7 @regen_hp allmain.c:684
+rng rn2(79)=67 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 56 x=12 y=7 movement=12 mtrack=[[11,6],[12,6],[11,5],[10,6]]
 mon 51 movement=12
-hero hp=1814 moves=32 track={"cnt":31,"pnt":31,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 66
+hero hp=1841 moves=28 track={"cnt":27,"pnt":27,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 63
 ret find_misc 0 misc=0
 msg The dwarf lashes his bullwhip.
-rng rnd(20)=11 @mattacku mhitu.c:916
-rng d(1,8)=6 @hitmu mhitu.c:1191
+rng rnd(20)=8 @mattacku mhitu.c:916
+rng d(1,8)=7 @hitmu mhitu.c:1191
 rng rnd(2)=2 @dmgval weapon.c:265
 msg The dwarf hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=2 @distfleeck monmove.c:539
 mon 56 movement=0
-hero hp=1806
+hero hp=1830
 call find_misc 56
+rng rn2(5)=3 @find_misc muse.c:2260
 ret find_misc 0 misc=0
-rng rn2(3)=0 @dochug monmove.c:883
-rng rn2(28)=20 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=9 @mattacku mhitu.c:916
-rng d(1,8)=7 @hitmu mhitu.c:1191
-msg It hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(2)=1 @choose_monster_spell mcastu.c:111
+rng rn2(20)=3 @m_move monmove.c:1966
+rng rn2(16)=7 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 56 x=11 mtrack=[[12,7],[11,6],[12,6],[11,5]]
 mon 51 movement=0
-hero hp=1799
 call find_misc 51
 ret find_misc 0 misc=0
-rng rnd(20)=4 @mattacku mhitu.c:916
-rng d(1,6)=6 @hitmu mhitu.c:1191
+rng rnd(20)=2 @mattacku mhitu.c:916
+rng d(1,6)=2 @hitmu mhitu.c:1191
 msg The gnome hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=91 @regen_hp allmain.c:662
-rng rn2(79)=3 @moveloop_core allmain.c:360
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=82 @regen_hp allmain.c:684
+rng rn2(79)=32 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 59 movement=12
-mon 51 movement=12
-hero hp=1793 moves=33 track={"cnt":32,"pnt":32,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 66
-ret find_misc 0 misc=0
-msg The dwarf lashes his bullwhip.
-rng rnd(20)=11 @mattacku mhitu.c:916
-rng d(1,8)=3 @hitmu mhitu.c:1191
-rng rnd(2)=2 @dmgval weapon.c:265
-msg The dwarf hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 59 movement=0
-hero hp=1788
-call find_misc 59
-rng rn2(5)=2 @find_misc muse.c:2235
-ret find_misc 0 misc=0
-rng rn2(2)=1 @choose_monster_spell mcastu.c:111
-rng rn2(24)=15 @m_move monmove.c:1963
-rng rn2(12)=6 @m_move monmove.c:1963
-rng rn2(20)=8 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 59 x=11 y=5 mtrack=[[10,6],[10,7],[11,7],[12,7]]
-mon 51 movement=0
-call find_misc 51
-ret find_misc 0 misc=0
-rng rnd(20)=7 @mattacku mhitu.c:916
-rng d(1,6)=5 @hitmu mhitu.c:1191
-msg The gnome hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=38 @regen_hp allmain.c:662
-rng rn2(79)=17 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 59 movement=12
-mon 56 movement=12
-hero hp=1783 moves=34 track={"cnt":33,"pnt":33,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 66
-ret find_misc 0 misc=0
-msg The dwarf lashes his bullwhip.
-rng rnd(20)=3 @mattacku mhitu.c:916
-rng d(1,8)=4 @hitmu mhitu.c:1191
-rng rnd(2)=2 @dmgval weapon.c:265
-msg The dwarf hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 59 movement=0
-hero hp=1777
-call find_misc 59
-rng rn2(5)=4 @find_misc muse.c:2235
-ret find_misc 0 misc=0
-rng rn2(2)=0 @choose_monster_spell mcastu.c:111
-rng rn2(32)=7 @m_move monmove.c:1963
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 59 x=12 y=6 mtrack=[[11,5],[10,6],[10,7],[11,7]]
-mon 56 movement=0
-call find_misc 56
-ret find_misc 0 misc=0
-rng rn2(3)=2 @dochug monmove.c:883
-rng rnd(20)=18 @mattacku mhitu.c:916
-msg It just misses!
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=9 @regen_hp allmain.c:662
-rng rn2(79)=47 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 56 movement=12
-hero hp=1778 moves=35 track={"cnt":34,"pnt":34,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 59
-rng rn2(5)=2 @find_misc muse.c:2235
-ret find_misc 0 misc=0
-rng rn2(2)=0 @choose_monster_spell mcastu.c:111
-rng rn2(32)=21 @m_move monmove.c:1963
-rng rn2(20)=5 @m_move monmove.c:1963
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 59 x=11 mtrack=[[12,6],[11,5],[10,6],[10,7]]
-mon 56 movement=0
-call find_misc 56
-ret find_misc 0 misc=0
-rng rn2(3)=2 @dochug monmove.c:883
-rng rnd(20)=6 @mattacku mhitu.c:916
-rng d(1,8)=8 @hitmu mhitu.c:1191
-msg It hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=72 @regen_hp allmain.c:662
-rng rn2(79)=61 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 56 movement=12
-hero hp=1770 moves=36 track={"cnt":35,"pnt":35,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 59
-rng rn2(5)=4 @find_misc muse.c:2235
-ret find_misc 0 misc=0
-rng rn2(2)=1 @choose_monster_spell mcastu.c:111
-rng rn2(24)=13 @m_move monmove.c:1963
-rng rn2(20)=16 @m_move monmove.c:1963
-rng rn2(28)=18 @m_move monmove.c:1963
-rng rn2(32)=19 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 59 x=12 y=7 mtrack=[[11,6],[12,6],[11,5],[10,6]]
-mon 56 movement=0
-call find_misc 56
-ret find_misc 0 misc=0
-rng rn2(3)=2 @dochug monmove.c:883
-rng rnd(20)=10 @mattacku mhitu.c:916
-rng d(1,8)=7 @hitmu mhitu.c:1191
-msg It hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=53 @regen_hp allmain.c:662
-rng rn2(79)=60 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 mon 56 movement=12
 mon 51 movement=12
-hero hp=1763 moves=37 track={"cnt":36,"pnt":36,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 66
+hero hp=1828 moves=29 track={"cnt":28,"pnt":28,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 63
 ret find_misc 0 misc=0
 msg The dwarf lashes his bullwhip.
-rng rnd(20)=3 @mattacku mhitu.c:916
-rng d(1,8)=3 @hitmu mhitu.c:1191
-rng rnd(2)=1 @dmgval weapon.c:265
-msg The dwarf hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rnd(20)=20 @mattacku mhitu.c:916
+msg The dwarf misses!
+rng rn2(5)=2 @distfleeck monmove.c:539
 mon 56 movement=0
-hero hp=1759
 call find_misc 56
+rng rn2(5)=1 @find_misc muse.c:2260
 ret find_misc 0 misc=0
-rng rn2(3)=1 @dochug monmove.c:883
-rng rnd(20)=17 @mattacku mhitu.c:916
-rng d(1,8)=3 @hitmu mhitu.c:1191
-msg It hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(2)=0 @choose_monster_spell mcastu.c:111
+rng rn2(16)=0 @m_move monmove.c:1966
+rng rn2(12)=6 @m_move monmove.c:1966
+rng rn2(20)=11 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 56 y=6 mtrack=[[11,7],[12,7],[11,6],[12,6]]
 mon 51 movement=0
-hero hp=1756
 call find_misc 51
 ret find_misc 0 misc=0
 rng rnd(20)=12 @mattacku mhitu.c:916
-rng d(1,6)=6 @hitmu mhitu.c:1191
+rng d(1,6)=4 @hitmu mhitu.c:1191
 msg The gnome hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=77 @regen_hp allmain.c:662
-rng rn2(79)=1 @moveloop_core allmain.c:360
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=92 @regen_hp allmain.c:684
+rng rn2(19)=11 @exercise attrib.c:509
+rng rn2(79)=68 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=74 @regen_hp allmain.c:662
-rng rn2(79)=31 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-hero hp=1750 moves=39 track={"cnt":38,"pnt":38,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 56
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 56 movement=12
+mon 53 movement=12
+mon 51 movement=12
+hero hp=1824 moves=30 track={"cnt":29,"pnt":29,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 63
 ret find_misc 0 misc=0
-rng rn2(3)=2 @dochug monmove.c:883
+msg The dwarf lashes his bullwhip.
+rng rnd(20)=8 @mattacku mhitu.c:916
+rng d(1,8)=8 @hitmu mhitu.c:1191
+rng rnd(2)=2 @dmgval weapon.c:265
+msg The dwarf hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 56 movement=0
+hero hp=1812
+call find_misc 56
+rng rn2(5)=2 @find_misc muse.c:2260
+ret find_misc 0 misc=0
+rng rn2(2)=1 @choose_monster_spell mcastu.c:111
+rng rn2(32)=27 @m_move monmove.c:1966
+rng rn2(20)=3 @m_move monmove.c:1966
+rng rn2(28)=15 @m_move monmove.c:1966
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 56 x=12 y=5 mtrack=[[11,6],[11,7],[12,7],[11,6]]
+mon 53 movement=0
+call find_misc 53
+ret find_misc 0 misc=0
+rng rn2(3)=2 @dochug monmove.c:884
+rng rnd(20)=10 @mattacku mhitu.c:916
+rng d(1,8)=6 @hitmu mhitu.c:1191
+msg It hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 51 movement=0
+hero hp=1806
+call find_misc 51
+ret find_misc 0 misc=0
+rng rnd(20)=9 @mattacku mhitu.c:916
+rng d(1,6)=2 @hitmu mhitu.c:1191
+msg The gnome hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=16 @regen_hp allmain.c:684
+rng rn2(79)=77 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 53 movement=12
+hero hp=1805 moves=31 track={"cnt":30,"pnt":30,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 56
+rng rn2(5)=3 @find_misc muse.c:2260
+ret find_misc 0 misc=0
+rng rn2(2)=1 @choose_monster_spell mcastu.c:111
+rng rn2(32)=3 @m_move monmove.c:1966
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 56 x=11 mtrack=[[12,5],[11,6],[11,7],[12,7]]
+mon 53 movement=0
+call find_misc 53
+ret find_misc 0 misc=0
+rng rn2(3)=2 @dochug monmove.c:884
+rng rnd(20)=16 @mattacku mhitu.c:916
+rng d(1,8)=7 @hitmu mhitu.c:1191
+msg It hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=59 @regen_hp allmain.c:684
+rng rn2(79)=34 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 53 movement=12
+mon 51 movement=12
+hero hp=1798 moves=32 track={"cnt":31,"pnt":31,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 63
+ret find_misc 0 misc=0
+msg The dwarf lashes his bullwhip.
+rng rnd(20)=11 @mattacku mhitu.c:916
+rng d(1,8)=3 @hitmu mhitu.c:1191
+rng rnd(2)=1 @dmgval weapon.c:265
+msg The dwarf hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 53 movement=0
+hero hp=1792
+call find_misc 53
+ret find_misc 0 misc=0
+rng rn2(3)=2 @dochug monmove.c:884
+rng rnd(20)=1 @mattacku mhitu.c:916
+rng d(1,8)=6 @hitmu mhitu.c:1191
+msg It hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 51 movement=0
+hero hp=1786
+call find_misc 51
+ret find_misc 0 misc=0
 rng rnd(20)=17 @mattacku mhitu.c:916
+rng d(1,6)=4 @hitmu mhitu.c:1191
+msg The gnome hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=16 @regen_hp allmain.c:684
+rng rn2(79)=14 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 53 movement=12
+mon 51 movement=12
+hero hp=1783 moves=33 track={"cnt":32,"pnt":32,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 63
+ret find_misc 0 misc=0
+msg The dwarf lashes his bullwhip.
+rng rnd(20)=5 @mattacku mhitu.c:916
+rng d(1,8)=3 @hitmu mhitu.c:1191
+rng rnd(2)=2 @dmgval weapon.c:265
+msg The dwarf hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 53 movement=0
+hero hp=1776
+call find_misc 53
+ret find_misc 0 misc=0
+rng rn2(3)=0 @dochug monmove.c:884
+rng rn2(28)=19 @m_move monmove.c:1966
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=19 @mattacku mhitu.c:916
+msg It misses!
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 51 movement=0
+call find_misc 51
+ret find_misc 0 misc=0
+rng rnd(20)=8 @mattacku mhitu.c:916
+rng d(1,6)=1 @hitmu mhitu.c:1191
+msg The gnome hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=94 @regen_hp allmain.c:684
+rng rn2(79)=71 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 53 movement=12
+mon 51 movement=12
+hero hp=1775 moves=34 track={"cnt":33,"pnt":33,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 56
+rng rn2(5)=0 @find_misc muse.c:2260
+ret find_misc 0 misc=0
+rng rn2(2)=0 @choose_monster_spell mcastu.c:111
+rng rn2(28)=18 @m_move monmove.c:1966
+rng rn2(32)=4 @m_move monmove.c:1966
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 56 x=12 y=6 mtrack=[[11,5],[12,5],[11,6],[11,7]]
+mon 53 movement=0
+call find_misc 53
+ret find_misc 0 misc=0
+rng rn2(3)=2 @dochug monmove.c:884
+rng rnd(20)=15 @mattacku mhitu.c:916
 rng d(1,8)=2 @hitmu mhitu.c:1191
 msg It hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 51 movement=0
+hero hp=1773
+call find_misc 51
+ret find_misc 0 misc=0
+rng rnd(20)=16 @mattacku mhitu.c:916
+rng d(1,6)=1 @hitmu mhitu.c:1191
+msg The gnome hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=39 @regen_hp allmain.c:684
+rng rn2(79)=63 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 56 movement=12
+hero hp=1772 moves=35 track={"cnt":34,"pnt":34,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 63
+ret find_misc 0 misc=0
+msg The dwarf lashes his bullwhip.
+rng rnd(20)=12 @mattacku mhitu.c:916
+rng d(1,8)=2 @hitmu mhitu.c:1191
+rng rnd(2)=2 @dmgval weapon.c:265
+msg The dwarf hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 56 movement=0
+hero hp=1766
+call find_misc 56
+rng rn2(5)=1 @find_misc muse.c:2260
+ret find_misc 0 misc=0
+rng rn2(2)=1 @choose_monster_spell mcastu.c:111
+rng rn2(32)=18 @m_move monmove.c:1966
+rng rn2(24)=7 @m_move monmove.c:1966
+rng rn2(20)=5 @m_move monmove.c:1966
+rng rn2(28)=12 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=39 @regen_hp allmain.c:684
+rng rn2(79)=39 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 56 y=7 mtrack=[[12,6],[11,5],[12,5],[11,6]]
+hero moves=36 track={"cnt":35,"pnt":35,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 53
+ret find_misc 0 misc=0
+rng rn2(3)=1 @dochug monmove.c:884
+rng rnd(20)=4 @mattacku mhitu.c:916
+rng d(1,8)=7 @hitmu mhitu.c:1191
+msg It hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=66 @regen_hp allmain.c:684
+rng rn2(79)=54 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+hero hp=1759 moves=37 track={"cnt":36,"pnt":36,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 63
+ret find_misc 0 misc=0
+msg The dwarf lashes his bullwhip.
+rng rnd(20)=2 @mattacku mhitu.c:916
+rng d(1,8)=5 @hitmu mhitu.c:1191
+rng rnd(2)=1 @dmgval weapon.c:265
+msg The dwarf hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=7 @mcalcmove mon.c:1164
 rng rn2(12)=7 @mcalcmove mon.c:1164
 rng rn2(12)=0 @mcalcmove mon.c:1164
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=56 @regen_hp allmain.c:662
-rng rn2(19)=14 @exercise attrib.c:509
-rng rn2(79)=69 @moveloop_core allmain.c:360
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=28 @regen_hp allmain.c:684
+rng rn2(79)=40 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 56 movement=12
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 53 movement=12
 mon 51 movement=12
-hero hp=1748 moves=40 track={"cnt":39,"pnt":39,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_misc 59
-rng rn2(5)=2 @find_misc muse.c:2235
+hero hp=1751 moves=38 track={"cnt":37,"pnt":37,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 56
+rng rn2(5)=4 @find_misc muse.c:2260
 ret find_misc 0 misc=0
 rng rn2(2)=1 @choose_monster_spell mcastu.c:111
-rng rn2(20)=7 @m_move monmove.c:1963
-rng rn2(16)=9 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 59 x=11 mtrack=[[12,7],[11,6],[12,6],[11,5]]
-mon 56 movement=0
-call find_misc 56
+rng rn2(8)=3 @m_move monmove.c:1966
+rng rn2(20)=11 @m_move monmove.c:1966
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 56 x=11 mtrack=[[12,7],[12,6],[11,5],[12,5]]
+mon 53 movement=0
+call find_misc 53
 ret find_misc 0 misc=0
-rng rn2(3)=1 @dochug monmove.c:883
-rng rnd(20)=16 @mattacku mhitu.c:916
-rng d(1,8)=1 @hitmu mhitu.c:1191
+rng rn2(3)=1 @dochug monmove.c:884
+rng rnd(20)=2 @mattacku mhitu.c:916
+rng d(1,8)=7 @hitmu mhitu.c:1191
 msg It hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=3 @distfleeck monmove.c:539
 mon 51 movement=0
-hero hp=1747
+hero hp=1744
 call find_misc 51
 ret find_misc 0 misc=0
-rng rnd(20)=13 @mattacku mhitu.c:916
-rng d(1,6)=4 @hitmu mhitu.c:1191
-msg The gnome hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
+rng rnd(20)=18 @mattacku mhitu.c:916
+msg The gnome just misses!
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=98 @regen_hp allmain.c:684
+rng rn2(79)=9 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+hero moves=39 track={"cnt":38,"pnt":38,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 56
+rng rn2(5)=1 @find_misc muse.c:2260
+ret find_misc 0 misc=0
+rng rn2(2)=0 @choose_monster_spell mcastu.c:111
+rng rn2(16)=4 @m_move monmove.c:1966
+rng rn2(20)=5 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(12)=2 @mcalcmove mon.c:1164
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=80 @regen_hp allmain.c:662
-rng rn2(79)=73 @moveloop_core allmain.c:360
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=41 @regen_hp allmain.c:684
+rng rn2(19)=16 @exercise attrib.c:509
+rng rn2(79)=72 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 56 y=6 mtrack=[[11,7],[12,7],[12,6],[11,5]]
+hero moves=40 track={"cnt":39,"pnt":39,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_misc 63
+ret find_misc 0 misc=0
+msg The dwarf lashes his bullwhip.
+rng rnd(20)=2 @mattacku mhitu.c:916
+rng d(1,8)=1 @hitmu mhitu.c:1191
+rng rnd(2)=1 @dmgval weapon.c:265
+msg The dwarf hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=12 @regen_hp allmain.c:684
+rng rn2(79)=7 @moveloop_core allmain.c:376
+rng rn2(31)=14 @moveloop_core allmain.c:431

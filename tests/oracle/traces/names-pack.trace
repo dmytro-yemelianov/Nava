@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 16
-# Dx: 14
+# St: 14
+# Dx: 10
 # Co: 18
 # In: 12
-# Wi: 8
-# Ch: 7
+# Wi: 11
+# Ch: 10
 # hp: 16
 # hpmax: 16
 # pw: 2
@@ -18,16 +18,19 @@
 # dlvl: 1
 # nutrition: 900
 # moves: 1
-# luck: 0
+# luck: 3
 # encumbrance: Overloaded
 # setup: names-pack.lua
 # debug_flags: mongen=off hunger=off
-# end-St: 16
-# end-Dx: 14
+# seed: 2017837801
+# now: 1797163200
+# script-hash: 5b677c833b3456a4
+# end-St: 14
+# end-Dx: 10
 # end-Co: 18
 # end-In: 12
-# end-Wi: 8
-# end-Ch: 7
+# end-Wi: 11
+# end-Ch: 10
 # end-hp: 16
 # end-hpmax: 16
 # end-pw: 2
@@ -37,20 +40,19 @@
 # end-dlvl: 1
 # end-nutrition: 900
 # end-moves: 1
-# end-luck: 0
+# end-luck: 3
 # end-encumbrance: Overloaded
 cmd key i
 menu Amulets
 menu a triangular amulet
 menu Weapons
-menu a dagger
-menu 2 daggers
-menu 3 darts
+menu 3 daggers
+menu 3 poisoned darts
 menu a long sword
 menu Armor
 menu a rusty dwarvish iron helm
-menu a pair of jungle boots
-menu a tattered cape
+menu a pair of riding boots
+menu a piece of cloth
 menu Comestibles
 menu 3 food rations
 menu a tin
@@ -59,20 +61,20 @@ menu a kobold corpse
 menu a fortune cookie
 menu a cream pie
 menu Scrolls
-menu 2 scrolls labeled STRC PRST SKRZ KRK
-menu a scroll labeled KIRJE
+menu 2 scrolls labeled ABRA KA DABRA
+menu a scroll labeled NR 9
 menu Spellbooks
-menu a light green spellbook
+menu a violet spellbook
 menu Potions
-menu a ruby potion
+menu a white potion
 menu 3 clear potions
-menu a bubbly potion
+menu an emerald potion
 menu Rings
-menu a brass ring
-menu a ruby ring
+menu a clay ring
+menu a black onyx ring
 menu Wands
-menu a zinc wand
-menu a maple wand
+menu an iridium wand
+menu a runed wand
 menu Tools
 menu a lamp (lit)
 menu 2 candles
@@ -95,13 +97,12 @@ menu select any or all of them to permanently identify (^I for all)
 menu Amulets
 menu a blessed amulet of life saving
 menu Weapons
-menu a +1 dagger
-menu 2 -1 daggers
-menu 3 blessed +2 darts
+menu 3 +0 daggers
+menu 3 blessed poisoned +2 darts
 menu a blessed +1 long sword
 menu Armor
 menu a cursed rusty -1 dwarvish iron helm
-menu an uncursed +0 pair of kicking boots
+menu an uncursed +0 pair of jumping boots
 menu an uncursed +0 cloak of protection
 menu Comestibles
 menu 3 uncursed food rations
@@ -111,24 +112,24 @@ menu an uncursed kobold corpse
 menu an uncursed fortune cookie
 menu an uncursed cream pie
 menu Scrolls
-menu 2 blessed scrolls of identify
+menu 2 uncursed scrolls of identify
 menu a cursed scroll of teleportation
 menu Spellbooks
 menu an uncursed spellbook of force bolt
 menu Potions
-menu a blessed potion of healing
-menu 3 uncursed potions of water
+menu an uncursed potion of healing
+menu 3 cursed potions of unholy water
 menu an uncursed potion of sleeping
 menu Rings
-menu an uncursed +1 ring of protection
+menu a cursed -1 ring of protection
 menu an uncursed ring of free action
 menu Wands
-menu a wand of striking (0:7)
-menu a blessed wand of digging (0:6)
+menu a wand of striking (0:4)
+menu a blessed wand of digging (0:4)
 menu Tools
-menu an uncursed oil lamp (lit)
+menu a blessed oil lamp (lit)
 menu 2 uncursed wax candles
-menu a magic marker (0:55)
+menu a magic marker (0:49)
 menu an empty uncursed bag of holding
 menu an empty uncursed sack
 menu an uncursed figurine of a jackal
@@ -137,7 +138,7 @@ menu an uncursed towel
 menu Gems/Stones
 menu an uncursed ruby
 menu an uncursed worthless piece of blue glass
-menu an uncursed touchstone
+menu an uncursed luckstone
 menu Boulders/Statues
 menu an empty uncursed statue of a gnome
 menu an uncursed boulder

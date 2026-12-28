@@ -24,13 +24,14 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1537906199
 # now: 1797163200
+# script-hash: 85c77d2d7b19b1bd
 # end-St: 18/03
 # end-Dx: 11
 # end-Co: 18
 # end-In: 9
 # end-Wi: 9
 # end-Ch: 7
-# end-hp: 900
+# end-hp: 899
 # end-hpmax: 900
 # end-pw: 2
 # end-pwmax: 2
@@ -64,11 +65,16 @@ level row 17 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 18 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 19 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
+level doors n=0
+level dest updest=[8,5,8,5,-1,-1,-1,-1] dndest=[8,5,8,5,-1,-1,-1,-1]
 level stair 10,3 up=1 ladder=0 to=7,5 traversed=0
-mon 56 mnum=274 species=274 cham=-1 x=11 y=5 mux=0 muy=0 mhp=54 mhpmax=54 m_lev=11 movement=0 mtame=0 mpeaceful=1 malign=-15 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 msleeping=1 meverseen=1 minvent=[{"o_id":58,"otyp":333,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1}]
-mon 54 mnum=12 species=12 cham=-1 x=10 y=5 mux=0 muy=0 mhp=3 mhpmax=3 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] msleeping=1 meverseen=1
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+mon 55 mnum=274 species=274 cham=-1 x=11 y=5 mux=0 muy=0 mhp=51 mhpmax=51 m_lev=11 movement=0 mtame=0 mpeaceful=1 malign=-15 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 msleeping=1 meverseen=1
+mon 53 mnum=12 species=12 cham=-1 x=10 y=5 mux=0 muy=0 mhp=4 mhpmax=4 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 msleeping=1 meverseen=1
 mon 52 mnum=12 species=12 cham=-1 x=9 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] msleeping=1 meverseen=1
-hero x=8 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=21 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=60 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=17 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":46,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":47,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":49,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":51,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+hero x=8 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=21 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=56 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=17 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=9 dex=11 con=18 cha=7 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":46,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":47,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":49,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":51,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 vitals 12 born=2 died=0 flags=0
 vitals 274 born=1 died=0 flags=1
 cmd key C
@@ -144,7 +150,7 @@ msg jackal, asleep
 cmd key .
 ask What do you want to call the jackal?
 cmd line jackal
-mon 54 mgivenname="jackal" mcorpsenm=-1
+mon 53 mgivenname="jackal" mcorpsenm=-1
 cmd key C
 menu a monster
 menu a particular object in inventory
@@ -220,34 +226,38 @@ msg floor of a room
 cmd key .
 msg I see no monster there.
 cmd key s
+rng rn2(12)=4 @mcalcmove mon.c:1164
 rng rn2(12)=5 @mcalcmove mon.c:1164
 rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=66 @moveloop_core allmain.c:360
-mon 54 movement=12
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=26 @moveloop_core allmain.c:376
+mon 53 movement=12
 mon 52 movement=12
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[8,5]]}
 cmd key s
 msg Jackal wakes up!
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 54 mux=8 muy=5 movement=0 msleeping=0
-hero umovement=0
-call m_move 54 after=0
-mon 54 x=9 y=4 mtrack=[[10,5],[0,0],[0,0],[0,0]]
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 53 mux=8 muy=5 movement=0 msleeping=0
+hero umovement=0 mon_moving=1
+call m_move 53 after=0
+mon 53 x=9 y=4 mtrack=[[10,5],[0,0],[0,0],[0,0]]
 ret m_move 1
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
 msg Rex wakes up!
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(20)=16 @mattacku mhitu.c:806
-msg Rex just misses!
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=7 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+msg Rex bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=65 @moveloop_core allmain.c:360
-mon 54 movement=12
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=8 @regen_hp allmain.c:684
+rng rn2(73)=24 @moveloop_core allmain.c:376
+mon 53 movement=12
 mon 52 mux=8 muy=5 msleeping=0
-hero moves=3 umovement=12 track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
+hero hp=899 moves=3 umovement=12 mon_moving=0 track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
 cmd key s
 msg You already found a monster.  Use 'm' prefix to force another search.

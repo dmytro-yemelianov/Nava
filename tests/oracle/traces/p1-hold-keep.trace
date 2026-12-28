@@ -75,13 +75,13 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line uncursed plate mail
-rng rn2(41)=25 @rnd_otyp_by_namedesc objnam.c:3522
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(10)=3 @mksobj_init mkobj.c:1086
-rng rn2(11)=7 @mksobj_init mkobj.c:1090
-rng rn2(10)=3 @mksobj_init mkobj.c:1093
-rng rn2(10)=4 @blessorcurse mkobj.c:1846
+rng rn2(41)=25 @rnd_otyp_by_namedesc objnam.c:3583
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(10)=3 @mksobj_init mkobj.c:1092
+rng rn2(11)=7 @mksobj_init mkobj.c:1096
+rng rn2(10)=3 @mksobj_init mkobj.c:1099
+rng rn2(10)=4 @blessorcurse mkobj.c:1879
 msg b - a plate mail.
 msg Your movements are slowed slightly because of your load.
-rng rn2(100)=35 @makewish zap.c:6422
+rng rn2(100)=35 @makewish zap.c:6470
 hero ident=59 pack=[{"o_id":55,"otyp":474,"quan":90,"spe":0,"corpsenm":0,"owt":900,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":57,"otyp":121,"quan":1,"spe":0,"corpsenm":-1,"owt":450,"dknown":1,"age":1,"invlet":98}]

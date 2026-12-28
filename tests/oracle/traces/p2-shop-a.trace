@@ -77,7 +77,7 @@ sq 20 3 typ=25 flags=0 lit=1 pile=[{"o_id":67,"otyp":282,"quan":1,"spe":0,"corps
 sq 21 3 typ=25 flags=0 lit=1 pile=[{"o_id":69,"otyp":214,"quan":1,"spe":0,"corpsenm":-1,"owt":420,"known":1,"age":1,"contents":[{"o_id":74,"otyp":291,"quan":2,"spe":0,"corpsenm":-1,"owt":10,"known":1,"age":1},{"o_id":72,"otyp":296,"quan":1,"spe":-2,"corpsenm":70,"owt":10,"cursed":1,"age":1},{"o_id":71,"otyp":377,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"age":1}]}]
 sq 22 3 typ=25 flags=0 lit=1 pile=[{"o_id":77,"otyp":266,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"age":1}]
 sq 23 3 typ=25 flags=0 lit=1 pile=[{"o_id":80,"otyp":337,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1}]
-sq 19 4 typ=25 flags=0 lit=1 pile=[{"o_id":65,"otyp":419,"quan":1,"spe":7,"corpsenm":-1,"owt":7,"age":1}]
+sq 19 4 typ=25 flags=0 lit=1 pile=[{"o_id":65,"otyp":420,"quan":1,"spe":7,"corpsenm":-1,"owt":7,"age":1}]
 sq 20 4 typ=25 flags=0 lit=1 pile=[{"o_id":68,"otyp":421,"quan":1,"spe":5,"corpsenm":-1,"owt":7,"age":1}]
 sq 21 4 typ=25 flags=0 lit=1 pile=[{"o_id":76,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"age":1}]
 sq 22 4 typ=25 flags=0 lit=1 pile=[{"o_id":79,"otyp":337,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1}]
@@ -87,60 +87,60 @@ hero x=21 y=9 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=21 luck=0 uluck=0 more
 vitals 271 born=1 died=0 flags=0
 cmd key k
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=139 @dosounds sounds.c:313
-rng rn2(76)=71 @moveloop_core allmain.c:360
+rng rn2(76)=71 @moveloop_core allmain.c:376
 mon 54 movement=12
 hero y=8 moves=2 ux0=21 uy0=9 track={"cnt":1,"pnt":1,"sq":[[21,8]]}
 cmd key k
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(1)=0 @move_special priest.c:85
 rng rn2(2)=1 @move_special priest.c:85
 rng rn2(3)=2 @move_special priest.c:85
 rng rn2(4)=1 @move_special priest.c:85
 rng rn2(5)=0 @move_special priest.c:85
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=197 @dosounds sounds.c:313
-rng rn2(76)=54 @moveloop_core allmain.c:360
+rng rn2(76)=54 @moveloop_core allmain.c:376
 mon 54 x=22 mux=21 muy=7
 hero y=7 moves=3 uy0=8 track={"cnt":2,"pnt":2,"sq":[[21,8],[21,7]]}
 cmd key k
 msg "Velkommen, wizard!  Welcome to Asidonhopo's general store!"
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=164 @dosounds sounds.c:313
-rng rn2(76)=6 @moveloop_core allmain.c:360
+rng rn2(76)=6 @moveloop_core allmain.c:376
 sq 20 4 pile=[{"o_id":68,"otyp":421,"quan":1,"spe":5,"corpsenm":-1,"owt":7,"dknown":1,"age":1}]
 sq 21 4 pile=[{"o_id":76,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1}]
 sq 22 4 pile=[{"o_id":79,"otyp":337,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1}]
 mon 54 muy=6 eshk={"following":0,"shk":[21,5],"shd":[21,6],"shoptype":14,"shoproom":3,"billct":0,"robbed":0,"credit":0,"debit":0,"loan":0,"surcharge":0,"dismiss_kops":0,"shdnum":0,"shdlevel":1,"break_seq":0,"seq_peaceful":0,"visitct":1,"customer":"wizard","shknam":"Asidonhopo","bill":[]}
 hero y=6 moves=4 uy0=7 ushops=[3] track={"cnt":3,"pnt":3,"sq":[[21,8],[21,7],[21,6]]}
 cmd key k
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=179 @dosounds sounds.c:313
-rng rn2(76)=48 @moveloop_core allmain.c:360
+rng rn2(76)=48 @moveloop_core allmain.c:376
 sq 20 3 pile=[{"o_id":67,"otyp":282,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"age":1}]
 sq 21 3 pile=[{"o_id":69,"otyp":214,"quan":1,"spe":0,"corpsenm":-1,"owt":420,"known":1,"dknown":1,"age":1,"contents":[{"o_id":74,"otyp":291,"quan":2,"spe":0,"corpsenm":-1,"owt":10,"known":1,"age":1},{"o_id":72,"otyp":296,"quan":1,"spe":-2,"corpsenm":70,"owt":10,"cursed":1,"age":1},{"o_id":71,"otyp":377,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"age":1}]}]
 sq 22 3 pile=[{"o_id":77,"otyp":266,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"dknown":1,"age":1}]
-sq 19 4 pile=[{"o_id":65,"otyp":419,"quan":1,"spe":7,"corpsenm":-1,"owt":7,"dknown":1,"age":1}]
+sq 19 4 pile=[{"o_id":65,"otyp":420,"quan":1,"spe":7,"corpsenm":-1,"owt":7,"dknown":1,"age":1}]
 sq 23 4 pile=[{"o_id":81,"otyp":333,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1}]
 mon 54 muy=5
 hero y=5 moves=5 uy0=6 ushops0=[3] track={"cnt":4,"pnt":4,"sq":[[21,8],[21,7],[21,6],[21,5]]}
 cmd key k
 msg You see here a food ration (for sale, 60 zorkmids).
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=143 @dosounds sounds.c:313
-rng rn2(76)=18 @moveloop_core allmain.c:360
+rng rn2(76)=18 @moveloop_core allmain.c:376
 sq 19 3 pile=[{"o_id":64,"otyp":306,"quan":1,"spe":0,"corpsenm":0,"owt":20,"cursed":1,"known":1,"dknown":1,"age":1}]
 sq 23 3 pile=[{"o_id":80,"otyp":337,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1}]
 mon 54 x=21 muy=4
@@ -170,27 +170,27 @@ cmd pick abcd
 msg You drop an uncursed apple.
 ask Asidonhopo offers 4 gold pieces for your apple.  Sell it?
 cmd yn a
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg You sold an uncursed apple for 4 gold pieces.
 msg You drop an uncursed orange.
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg You sold an uncursed orange for 5 gold pieces.
 msg You drop a +0 dagger.
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg You sold a +0 dagger for 2 gold pieces.
 msg You drop an uncursed potion of booze.
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg You sold an uncursed potion of booze for 25 gold pieces.
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rn2(1)=0 @move_special priest.c:85
 rng rn2(2)=1 @move_special priest.c:85
 rng rn2(3)=2 @move_special priest.c:85
 rng rn2(4)=3 @move_special priest.c:85
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=88 @dosounds sounds.c:313
-rng rn2(76)=49 @moveloop_core allmain.c:360
+rng rn2(76)=49 @moveloop_core allmain.c:376
 sq 21 4 pile=[{"o_id":86,"otyp":317,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":85,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99},{"o_id":84,"otyp":278,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98},{"o_id":82,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":76,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1}]
 mon 54 x=20 y=4 minvent=[{"o_id":62,"otyp":438,"quan":1924,"spe":0,"corpsenm":-1,"owt":19,"known":1,"age":1},{"o_id":60,"otyp":417,"quan":1,"spe":6,"corpsenm":-1,"owt":7,"age":1},{"o_id":58,"otyp":307,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1},{"o_id":57,"otyp":308,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1},{"o_id":55,"otyp":221,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1}]
 hero moves=7 ident=95 gold=36 goldoid=87 track={"cnt":6,"pnt":6,"sq":[[21,8],[21,7],[21,6],[21,5],[21,4],[21,4]]} pack=[{"o_id":87,"otyp":438,"quan":36,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1,"invlet":36}]

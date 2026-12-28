@@ -5,10 +5,10 @@
 # align: neutral
 # St: 18/02
 # Dx: 13
-# Co: 16
-# In: 9
-# Wi: 9
-# Ch: 8
+# Co: 15
+# In: 8
+# Wi: 8
+# Ch: 11
 # hp: 16
 # hpmax: 16
 # pw: 2
@@ -22,12 +22,15 @@
 # encumbrance: Unencumbered
 # setup: object-menus.lua
 # debug_flags: mongen=off hunger=off
+# seed: 2304311561
+# now: 1797163200
+# script-hash: 2bbe5b76a07e82a9
 # end-St: 18/02
 # end-Dx: 13
-# end-Co: 16
-# end-In: 9
-# end-Wi: 9
-# end-Ch: 8
+# end-Co: 15
+# end-In: 8
+# end-Wi: 8
+# end-Ch: 11
 # end-hp: 16
 # end-hpmax: 16
 # end-pw: 2
@@ -51,20 +54,20 @@ menu a long sword
 menu an angled poleaxe
 menu Armor
 menu a helmet
-menu a pair of combat boots
+menu a pair of hiking boots
 menu a leather cloak
 menu Comestibles
 menu 3 food rations
 menu a newt corpse
 menu Scrolls
-menu a scroll labeled KO BATE
+menu a scroll labeled ANDOVA BEGARIN
 menu Potions
-menu 2 dark green potions
-menu a yellow potion
+menu 2 dark potions
+menu a white potion
 menu Rings
-menu a twisted ring
+menu an emerald ring
 menu Wands
-menu an iridium wand
+menu a spiked wand
 menu Tools
 menu a bag
 menu a tin opener
@@ -83,14 +86,14 @@ menu 2 daggers
 menu Comestibles
 menu 3 food rations
 menu Potions
-menu 2 dark green potions
+menu 2 dark potions
 menu Gems/Stones
 menu 2 red gems
 ask Pick 2 of what?
 cmd pick b
 msg a - 2 daggers.
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=45 @moveloop_core allmain.c:360
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=26 @moveloop_core allmain.c:376
 cmd key 5
 cmd key ,
 menu Coins
@@ -100,10 +103,10 @@ menu 7 arrows
 ask Pick 5 of what?
 cmd key 9
 cmd key ,
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg $ - 9 gold pieces.
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=15 @moveloop_core allmain.c:360
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=11 @moveloop_core allmain.c:376
 cmd key I
 menu Coins
 menu Weapons
@@ -126,20 +129,20 @@ menu a long sword
 menu an angled poleaxe
 menu Armor
 menu a helmet
-menu a pair of combat boots
+menu a pair of hiking boots
 menu a leather cloak
 menu Comestibles
 menu 3 food rations
 menu a newt corpse
 menu Scrolls
-menu a scroll labeled KO BATE
+menu a scroll labeled ANDOVA BEGARIN
 menu Potions
-menu 2 dark green potions
-menu a yellow potion
+menu 2 dark potions
+menu a white potion
 menu Rings
-menu a twisted ring
+menu an emerald ring
 menu Wands
-menu an iridium wand
+menu a spiked wand
 menu Tools
 menu a bag
 menu a tin opener
@@ -156,22 +159,22 @@ msg d - a dagger.
 msg e - a long sword.
 msg f - an angled poleaxe.
 msg g - a helmet.
-msg h - a pair of combat boots.
+msg h - a pair of hiking boots.
 msg i - a leather cloak.
 msg j - 3 food rations.
 msg k - a newt corpse.
-msg l - a scroll labeled KO BATE.
-msg m - 2 dark green potions.
-msg n - a yellow potion.
-msg o - a twisted ring.
-msg p - an iridium wand.
+msg l - a scroll labeled ANDOVA BEGARIN.
+msg m - 2 dark potions.
+msg n - a white potion.
+msg o - an emerald ring.
+msg p - a spiked wand.
 msg q - a bag.
 msg r - a tin opener.
 msg s - a towel.
 msg t - 2 red gems.
 msg u - a gray stone.
-rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=68 @moveloop_core allmain.c:360
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=60 @moveloop_core allmain.c:376
 cmd key I
 menu Coins
 menu Weapons
@@ -223,20 +226,20 @@ menu a long sword
 menu an angled poleaxe
 menu Armor
 menu a helmet
-menu a pair of combat boots
+menu a pair of hiking boots
 menu a leather cloak
 menu Comestibles
 menu 3 food rations
 menu a newt corpse
 menu Scrolls
-menu a scroll labeled KO BATE
+menu a scroll labeled ANDOVA BEGARIN
 menu Potions
-menu 2 dark green potions
-menu a yellow potion
+menu 2 dark potions
+menu a white potion
 menu Rings
-menu a twisted ring
+menu an emerald ring
 menu Wands
-menu an iridium wand
+menu a spiked wand
 menu Tools
 menu a bag
 menu a tin opener
@@ -292,20 +295,20 @@ menu a long sword
 menu an angled poleaxe
 menu Armor
 menu a helmet
-menu a pair of combat boots
+menu a pair of hiking boots
 menu a leather cloak
 menu Comestibles
 menu 3 food rations
 menu a newt corpse
 menu Scrolls
-menu a scroll labeled KO BATE
+menu a scroll labeled ANDOVA BEGARIN
 menu Potions
-menu 2 dark green potions
-menu a yellow potion
+menu 2 dark potions
+menu a white potion
 menu Rings
-menu a twisted ring
+menu an emerald ring
 menu Wands
-menu an iridium wand
+menu a spiked wand
 menu Tools
 menu a bag
 menu a tin opener
@@ -334,7 +337,7 @@ cmd ext adjust
 ask What do you want to adjust? [a-u or ?*]
 cmd yn 1
 cmd key a
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 ask Split 1 to what [av-zA-Z] (? see used letters)?
 cmd yn 1
 msg Select an inventory slot letter.
@@ -367,20 +370,20 @@ menu a long sword
 menu an angled poleaxe
 menu Armor
 menu a helmet
-menu a pair of combat boots
+menu a pair of hiking boots
 menu a leather cloak
 menu Comestibles
 menu 3 food rations
 menu a newt corpse
 menu Scrolls
-menu a scroll labeled KO BATE
+menu a scroll labeled ANDOVA BEGARIN
 menu Potions
-menu 2 dark green potions
-menu a yellow potion
+menu 2 dark potions
+menu a white potion
 menu Rings
-menu a twisted ring
+menu an emerald ring
 menu Wands
-menu an iridium wand
+menu a spiked wand
 menu Tools
 menu a bag
 menu a tin opener
@@ -405,20 +408,20 @@ menu a long sword
 menu an angled poleaxe
 menu Armor
 menu a helmet
-menu a pair of combat boots
+menu a pair of hiking boots
 menu a leather cloak
 menu Comestibles
 menu 3 food rations
 menu a newt corpse
 menu Scrolls
-menu a scroll labeled KO BATE
+menu a scroll labeled ANDOVA BEGARIN
 menu Potions
-menu 2 dark green potions
-menu a yellow potion
+menu 2 dark potions
+menu a white potion
 menu Rings
-menu a twisted ring
+menu an emerald ring
 menu Wands
-menu an iridium wand
+menu a spiked wand
 menu Tools
 menu a bag
 menu a tin opener
@@ -444,7 +447,7 @@ win Discovered Armor in order of discovery
 win * elven leather helm (leather hat)
 win * orcish helm (iron skull cap)
 win * dwarvish iron helm (hard hat)
-win   helmet (etched helmet)
+win   helmet (plumed helmet)
 win * orcish chain mail (crude chain mail)
 win * orcish ring mail (crude ring mail)
 win * orcish cloak (coarse mantelet)
@@ -454,12 +457,12 @@ win * elven shield (blue and green shield)
 win * Uruk-hai shield (white-handed shield)
 win * orcish shield (red-eyed shield)
 win * dwarvish roundshield (large round shield)
-win * pair of leather gloves (fencing gloves)
+win * pair of leather gloves (riding gloves)
 win * pair of low boots (walking shoes)
 win * pair of iron shoes (hard shoes)
 win * pair of high boots (jackboots)
 win   small shield (wooden shield)
-win   pair of combat boots
+win   pair of hiking boots
 cmd key `
 menu weapons
 menu armor
@@ -504,7 +507,7 @@ win Armor
 win * elven leather helm (leather hat)
 win * orcish helm (iron skull cap)
 win * dwarvish iron helm (hard hat)
-win   helmet (etched helmet)
+win   helmet (plumed helmet)
 win * orcish chain mail (crude chain mail)
 win * orcish ring mail (crude ring mail)
 win * orcish cloak (coarse mantelet)
@@ -514,21 +517,21 @@ win * elven shield (blue and green shield)
 win * Uruk-hai shield (white-handed shield)
 win * orcish shield (red-eyed shield)
 win * dwarvish roundshield (large round shield)
-win * pair of leather gloves (fencing gloves)
+win * pair of leather gloves (riding gloves)
 win * pair of low boots (walking shoes)
 win * pair of iron shoes (hard shoes)
 win * pair of high boots (jackboots)
 win   small shield (wooden shield)
-win   pair of combat boots
+win   pair of hiking boots
 win Scrolls
-win   scroll (KO BATE)
+win   scroll (ANDOVA BEGARIN)
 win Potions
-win   potion (yellow)
-win   potion (dark green)
+win   potion (white)
+win   potion (dark)
 win Rings
-win   ring (twisted)
+win   ring (emerald)
 win Wands
-win   wand (iridium)
+win   wand (spiked)
 win Tools
 win   bag
 win Gems/Stones

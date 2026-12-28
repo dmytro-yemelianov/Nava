@@ -97,8 +97,8 @@ menu Potions
 menu a cursed potion of booze
 ask What would you like to drop?
 cmd pick ac
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=2 @moveloop_core allmain.c:360
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=2 @moveloop_core allmain.c:376
 sq 10 5 pile=[{"o_id":56,"otyp":317,"quan":1,"spe":0,"corpsenm":0,"owt":20,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99},{"o_id":54,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":55,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98},{"o_id":58,"otyp":24,"quan":5,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 cmd key :

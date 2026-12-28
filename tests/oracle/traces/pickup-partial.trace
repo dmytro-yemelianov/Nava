@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 18/02
+# St: 18
 # Dx: 11
 # Co: 18
-# In: 9
-# Wi: 7
-# Ch: 10
+# In: 10
+# Wi: 9
+# Ch: 8
 # hp: 16
 # hpmax: 16
 # pw: 2
@@ -22,12 +22,15 @@
 # encumbrance: Unencumbered
 # setup: pickup-partial.lua
 # debug_flags: mongen=off hunger=off
-# end-St: 18/02
+# seed: 3473803081
+# now: 1797163200
+# script-hash: 8fc73479c906121b
+# end-St: 18
 # end-Dx: 11
 # end-Co: 18
-# end-In: 9
-# end-Wi: 7
-# end-Ch: 10
+# end-In: 10
+# end-Wi: 9
+# end-Ch: 8
 # end-hp: 16
 # end-hpmax: 16
 # end-pw: 2
@@ -41,21 +44,21 @@
 # end-encumbrance: Overtaxed
 cmd key ,
 msg You can only lift some of the 300 daggers lying here.
-ask You have extreme difficulty lifting 281 daggers.  Continue?
+ask You have extreme difficulty lifting 275 daggers.  Continue?
 cmd yn y
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg You learn more about your items by comparing them.
-msg You have extreme difficulty lifting b - 281 +0 daggers (alternate weapons; not wielded) (282 in total).
+msg You have extreme difficulty lifting b - 275 +0 daggers (alternate weapons; not wielded) (276 in total).
 msg You can barely move a handspan with this load!
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=21 @moveloop_core allmain.c:360
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=43 @moveloop_core allmain.c:360
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=4 @moveloop_core allmain.c:360
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=41 @moveloop_core allmain.c:360
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=48 @moveloop_core allmain.c:360
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=38 @moveloop_core allmain.c:360
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=29 @moveloop_core allmain.c:376
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=65 @moveloop_core allmain.c:376
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=35 @moveloop_core allmain.c:376
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=32 @moveloop_core allmain.c:376
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=46 @moveloop_core allmain.c:376
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=67 @moveloop_core allmain.c:376

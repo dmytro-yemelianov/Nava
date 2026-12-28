@@ -87,45 +87,45 @@ hero x=21 y=9 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=20 luck=0 uluck=0 more
 vitals 271 born=1 died=0 flags=0
 cmd key k
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=24 @dosounds sounds.c:313
-rng rn2(79)=4 @moveloop_core allmain.c:360
+rng rn2(79)=4 @moveloop_core allmain.c:376
 mon 65 movement=12
 hero y=8 moves=2 ux0=21 uy0=9 track={"cnt":1,"pnt":1,"sq":[[21,8]]}
 cmd key k
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(1)=0 @move_special priest.c:85
 rng rn2(2)=1 @move_special priest.c:85
 rng rn2(3)=0 @move_special priest.c:85
 rng rn2(4)=1 @move_special priest.c:85
 rng rn2(5)=4 @move_special priest.c:85
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=120 @dosounds sounds.c:313
-rng rn2(79)=24 @moveloop_core allmain.c:360
+rng rn2(79)=24 @moveloop_core allmain.c:376
 mon 65 y=4 mux=21 muy=7
 hero y=7 moves=3 uy0=8 track={"cnt":2,"pnt":2,"sq":[[21,8],[21,7]]}
 cmd key k
 msg "Velkommen, wizard!  Welcome to Aklavik's general store!"
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=25 @dosounds sounds.c:313
-rng rn2(79)=57 @moveloop_core allmain.c:360
+rng rn2(79)=57 @moveloop_core allmain.c:376
 sq 20 4 pile=[{"o_id":80,"otyp":309,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"age":1}]
 sq 21 4 pile=[{"o_id":84,"otyp":220,"quan":1,"spe":17,"corpsenm":-1,"owt":15,"dknown":1,"age":1}]
 sq 22 4 pile=[{"o_id":88,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1}]
 mon 65 muy=6 eshk={"following":0,"shk":[21,5],"shd":[21,6],"shoptype":14,"shoproom":3,"billct":0,"robbed":0,"credit":0,"debit":0,"loan":0,"surcharge":0,"dismiss_kops":0,"shdnum":0,"shdlevel":1,"break_seq":0,"seq_peaceful":0,"visitct":1,"customer":"wizard","shknam":"Aklavik","bill":[]}
 hero y=6 moves=4 uy0=7 ushops=[3] track={"cnt":3,"pnt":3,"sq":[[21,8],[21,7],[21,6]]}
 cmd key k
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=193 @dosounds sounds.c:313
-rng rn2(79)=37 @moveloop_core allmain.c:360
+rng rn2(79)=37 @moveloop_core allmain.c:376
 sq 20 3 pile=[{"o_id":78,"otyp":245,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"age":1}]
 sq 21 3 pile=[{"o_id":82,"otyp":336,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"cursed":1,"known":1,"dknown":1,"age":1}]
 sq 22 3 pile=[{"o_id":86,"otyp":234,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1}]
@@ -136,13 +136,13 @@ hero y=5 moves=5 uy0=6 ushops0=[3] track={"cnt":4,"pnt":4,"sq":[[21,8],[21,7],[2
 cmd key k
 rng rn2(7)=2 @do_attack uhitm.c:474
 msg You do not owe Aklavik anything.
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=130 @dosounds sounds.c:313
-rng rn2(79)=47 @moveloop_core allmain.c:360
-rng rn2(31)=11 @moveloop_core allmain.c:415
+rng rn2(79)=47 @moveloop_core allmain.c:376
+rng rn2(31)=11 @moveloop_core allmain.c:431
 hero moves=6 uy0=5 track={"cnt":5,"pnt":5,"sq":[[21,8],[21,7],[21,6],[21,5],[21,5]]}
 cmd key D
 menu Auto-select every relevant item
@@ -170,12 +170,12 @@ menu an uncursed potion of booze
 ask What would you like to drop?
 cmd pickrow gold
 msg You drop 500 gold pieces.
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=62 @dosounds sounds.c:313
-rng rn2(79)=67 @moveloop_core allmain.c:360
+rng rn2(79)=67 @moveloop_core allmain.c:376
 sq 21 5 pile=[{"o_id":96,"otyp":438,"quan":500,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1,"invlet":36}]
 hero moves=7 gold=0 goldoid=0 track={"cnt":6,"pnt":6,"sq":[[21,8],[21,7],[21,6],[21,5],[21,5],[21,5]]} pack=[{"o_id":91,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":93,"otyp":278,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98},{"o_id":94,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99},{"o_id":95,"otyp":317,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 cmd key $

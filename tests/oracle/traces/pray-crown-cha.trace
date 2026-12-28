@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 3852874295
 # now: 1797163200
+# script-hash: b44afadc07994735
 # end-St: 10
 # end-Dx: 17
 # end-Co: 17
@@ -71,26 +72,26 @@ level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
 level endgame tune=DDDBA uheard=0 uopened=0 ascended=0 alignbase=-1,-1 ugangr=0 ublesscnt=0 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=10 luck=13 uluck=13 moreluck=0 align=-1 alignrecord=20 alignabuse=0 uhave=0 moves=1 ident=63 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=339 umonster=339 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=339 race=260 gold=0 ux0=44 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=14 wis=8 dex=17 con=17 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[42,0,0,83886080]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[2,1,4,0],[5,2,4,20],[6,1,3,0],[7,1,3,0],[8,1,2,0],[9,1,3,0],[10,1,3,0],[11,1,3,0],[12,1,2,0],[13,1,2,0],[14,1,2,0],[16,1,2,0],[17,1,2,0],[22,1,4,0],[23,1,4,0],[24,1,3,0],[30,1,3,0],[33,1,3,0],[34,1,3,0],[35,1,4,0],[36,1,4,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[10,14,8,17,17,9] uhpinc=[12] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 pack=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=10 luck=13 uluck=13 moreluck=0 align=-1 alignrecord=20 alignabuse=0 uhave=0 moves=1 ident=63 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=339 umonster=339 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=339 race=260 gold=0 ux0=44 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=14 wis=8 dex=17 con=17 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[42,0,0,83886080]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[2,1,4,0],[5,2,4,20],[6,1,3,0],[7,1,3,0],[8,1,2,0],[9,1,3,0],[10,1,3,0],[11,1,3,0],[12,1,2,0],[13,1,2,0],[14,1,2,0],[16,1,2,0],[17,1,2,0],[22,1,4,0],[23,1,4,0],[24,1,3,0],[30,1,3,0],[33,1,3,0],[34,1,3,0],[35,1,4,0],[36,1,4,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[10,14,8,17,17,9] uhpinc=[12] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 pack=[]
 cmd key #
 cmd ext pray
 ask Are you sure you want to pray?
 cmd yn y
 msg You begin praying to Kos.
 msg You are surrounded by a shimmering light.
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=68 @moveloop_core allmain.c:360
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=13 @moveloop_core allmain.c:360
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=89 @moveloop_core allmain.c:360
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(91)=68 @moveloop_core allmain.c:376
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(91)=13 @moveloop_core allmain.c:376
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(91)=89 @moveloop_core allmain.c:376
 msg You finish your prayer.
 msg You feel that Kos is well-pleased.
 rng rn2(9)=8 @pleased pray.c:1167
 rng rn2(4)=1 @godvoice pray.c:1425
 msg The voice of Kos thunders:
 msg "Thou art chosen to steal souls for My Glory!"
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg A black sword appears at your feet!
 rng rnz(350)=618 @pleased pray.c:1356
 rng rnz(1000)=1223 @pleased pray.c:1361
@@ -98,12 +99,12 @@ sq 10 5 pile=[{"o_id":63,"otyp":58,"quan":1,"spe":1,"corpsenm":-1,"owt":40,"oart
 level endgame tune=DDDBA uheard=0 uopened=0 ascended=0 alignbase=-1,-1 ugangr=0 ublesscnt=1841 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
 hero moves=4 ident=64 props=[[1,0,0,67108864],[2,0,0,67108864],[3,0,0,67108864],[5,0,0,67108864],[6,0,0,67108864],[29,0,0,67108864],[42,0,0,83886080]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} weaponslots=1 ugifts=1
 cmd key s
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=29 @moveloop_core allmain.c:360
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(91)=29 @moveloop_core allmain.c:376
 level endgame tune=DDDBA uheard=0 uopened=0 ascended=0 alignbase=-1,-1 ugangr=0 ublesscnt=1840 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=32 @moveloop_core allmain.c:360
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(91)=32 @moveloop_core allmain.c:376
 level endgame tune=DDDBA uheard=0 uopened=0 ascended=0 alignbase=-1,-1 ugangr=0 ublesscnt=1839 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
 hero moves=6 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}

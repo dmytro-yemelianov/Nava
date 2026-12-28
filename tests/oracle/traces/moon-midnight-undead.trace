@@ -24,13 +24,14 @@
 # debug_flags: mongen=on hunger=off
 # seed: 380451904
 # now: 1797121800
-# end-St: 17
+# script-hash: 4b7c904945622b2c
+# end-St: 18/01
 # end-Dx: 12
 # end-Co: 18
 # end-In: 7
 # end-Wi: 8
 # end-Ch: 11
-# end-hp: 736
+# end-hp: 870
 # end-hpmax: 900
 # end-pw: 500
 # end-pwmax: 500
@@ -71,443 +72,174 @@ level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
 mon 33 mnum=244 species=244 cham=-1 x=7 y=5 mux=0 muy=0 mhp=15 mhpmax=15 m_lev=3 movement=0 mtame=0 mpeaceful=0 malign=5 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
-mon 32 mnum=129 species=129 cham=226 x=9 y=5 mux=0 muy=0 mhp=13 mhpmax=13 m_lev=4 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 misc_worn_check=536870912
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=34 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=8 uy0=16 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=7 wis=8 dex=12 con=18 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[19,7,8,12,18,11] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 pack=[]
+mon 32 mnum=106 species=106 cham=226 x=9 y=5 mux=0 muy=0 mhp=8 mhpmax=8 m_lev=2 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 misc_worn_check=536870912
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=34 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=8 uy0=16 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=7 wis=8 dex=12 con=18 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[19,7,8,12,18,11] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 pack=[]
 vitals 226 born=1 died=0 flags=16
 vitals 244 born=1 died=0 flags=16
 cmd key m
 cmd key s
-rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(3)=2 @create_gas_cloud region.c:1303
+rng rn2(4)=0 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=10 @moveloop_core allmain.c:360
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=36 @moveloop_core allmain.c:376
+sq 9 5 region={"gas":0,"glyph":4024,"ttl":10}
+level regions n=1 list=[{"box":[9,5,9,5],"rects":[[9,5,9,5]],"attach_2_u":0,"attach_2_m":0,"ttl":10,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[32]}]
 mon 33 movement=12
-mon 32 movement=24
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=17 @mattacku mhitu.c:810
-rng d(1,6)=2 @hitmu mhitu.c:1191
-rng d(1,6)=6 @hitmu mhitu.c:1193
-msg The vampire bat bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=13 @mattacku mhitu.c:810
-rng d(0,0)=0 @hitmu mhitu.c:1191
-rng d(0,0)=0 @hitmu mhitu.c:1193
-rng rn2(10)=5 @mhitm_mgc_atk_negated uhitm.c:87
-msg The vampire bat bites again!
-rng rn2(8)=1 @mhitm_ad_drst uhitm.c:3154
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=4 @mattacku mhitu.c:810
-rng d(1,6)=6 @hitmu mhitu.c:1191
-rng d(1,6)=3 @hitmu mhitu.c:1193
-msg The vampire bat bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=19 @mattacku mhitu.c:810
-rng d(0,0)=0 @hitmu mhitu.c:1191
-rng d(0,0)=0 @hitmu mhitu.c:1193
-rng rn2(10)=4 @mhitm_mgc_atk_negated uhitm.c:87
-msg The vampire bat bites again!
-rng rn2(8)=1 @mhitm_ad_drst uhitm.c:3154
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=70 @regen_hp allmain.c:662
-rng rn2(76)=34 @moveloop_core allmain.c:360
-mon 33 x=8 mux=10 muy=5 movement=0 mtrack=[[7,5],[0,0],[0,0],[0,0]]
-mon 32 mux=10 muy=5 misc_worn_check=0
-hero hp=883 moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(20)=8 @mattacku mhitu.c:810
-rng d(1,6)=4 @hitmu mhitu.c:1191
-rng d(1,6)=2 @hitmu mhitu.c:1193
-msg The vampire bat bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=2 @mattacku mhitu.c:810
-rng d(0,0)=0 @hitmu mhitu.c:1191
-rng d(0,0)=0 @hitmu mhitu.c:1193
-rng rn2(10)=7 @mhitm_mgc_atk_negated uhitm.c:87
-msg The vampire bat bites again!
-rng rn2(8)=1 @mhitm_ad_drst uhitm.c:3154
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=18 @mattacku mhitu.c:810
-rng d(1,6)=2 @hitmu mhitu.c:1191
-rng d(1,6)=1 @hitmu mhitu.c:1193
-msg The vampire bat bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=5 @mattacku mhitu.c:810
-rng d(0,0)=0 @hitmu mhitu.c:1191
-rng d(0,0)=0 @hitmu mhitu.c:1193
-rng rn2(10)=1 @mhitm_mgc_atk_negated uhitm.c:87
-msg The vampire bat bites again!
-rng rn2(8)=3 @mhitm_ad_drst uhitm.c:3154
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=11 @regen_hp allmain.c:662
-rng rn2(76)=38 @moveloop_core allmain.c:360
-hero hp=875 moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=4 @mattacku mhitu.c:810
-rng d(1,6)=1 @hitmu mhitu.c:1191
-rng d(1,6)=2 @hitmu mhitu.c:1193
-msg The vampire bat bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=2 @mattacku mhitu.c:810
-rng d(0,0)=0 @hitmu mhitu.c:1191
-rng d(0,0)=0 @hitmu mhitu.c:1193
-rng rn2(10)=8 @mhitm_mgc_atk_negated uhitm.c:87
-msg The vampire bat bites again!
-rng rn2(8)=4 @mhitm_ad_drst uhitm.c:3154
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(20)=12 @mattacku mhitu.c:810
-rng d(1,6)=5 @hitmu mhitu.c:1191
-rng d(1,6)=3 @hitmu mhitu.c:1193
-msg The vampire bat bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=20 @mattacku mhitu.c:810
-rng d(0,0)=0 @hitmu mhitu.c:1191
-rng d(0,0)=0 @hitmu mhitu.c:1193
-rng rn2(10)=6 @mhitm_mgc_atk_negated uhitm.c:87
-msg The vampire bat bites again!
-rng rn2(8)=2 @mhitm_ad_drst uhitm.c:3154
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=91 @regen_hp allmain.c:662
-rng rn2(76)=43 @moveloop_core allmain.c:360
-mon 32 movement=12
-hero hp=864 moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(20)=17 @mattacku mhitu.c:810
-rng d(1,6)=4 @hitmu mhitu.c:1191
-rng d(1,6)=6 @hitmu mhitu.c:1193
-msg The vampire bat bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=20 @mattacku mhitu.c:810
-rng d(0,0)=0 @hitmu mhitu.c:1191
-rng d(0,0)=0 @hitmu mhitu.c:1193
-rng rn2(10)=6 @mhitm_mgc_atk_negated uhitm.c:87
-msg The vampire bat bites again!
-rng rn2(8)=5 @mhitm_ad_drst uhitm.c:3154
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=81 @regen_hp allmain.c:662
-rng rn2(76)=31 @moveloop_core allmain.c:360
-mon 33 movement=12
-mon 32 movement=24
-hero hp=854 moves=6 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(28)=25 @m_move monmove.c:1963
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(20)=8 @mattacku mhitu.c:810
-rng d(1,6)=4 @hitmu mhitu.c:1191
-rng d(1,6)=6 @hitmu mhitu.c:1193
-msg The vampire bat bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=16 @mattacku mhitu.c:810
-rng d(0,0)=0 @hitmu mhitu.c:1191
-rng d(0,0)=0 @hitmu mhitu.c:1193
-rng rn2(10)=6 @mhitm_mgc_atk_negated uhitm.c:87
-msg The vampire bat bites again!
-rng rn2(8)=0 @mhitm_ad_drst uhitm.c:3154
-msg The vampire bat's bite was poisoned!
-rng rn2(30)=3 @poisoned attrib.c:362
-rng d(2,2)=2 @poisoned attrib.c:395
-msg You feel weaker!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(20)=4 @mattacku mhitu.c:810
-rng d(1,6)=1 @hitmu mhitu.c:1191
-rng d(1,6)=1 @hitmu mhitu.c:1193
-msg The vampire bat bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=6 @mattacku mhitu.c:810
-rng d(0,0)=0 @hitmu mhitu.c:1191
-rng d(0,0)=0 @hitmu mhitu.c:1193
-rng rn2(10)=1 @mhitm_mgc_atk_negated uhitm.c:87
-msg The vampire bat bites again!
-rng rn2(8)=2 @mhitm_ad_drst uhitm.c:3154
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(2)=1 @linedup mthrowu.c:1369
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(4)=3 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=99 @regen_hp allmain.c:662
-rng rn2(76)=40 @moveloop_core allmain.c:360
-mon 33 x=9 y=4 mtrack=[[8,5],[7,5],[0,0],[0,0]]
-hero hp=842 str=17 moves=7 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=59 @moveloop_core allmain.c:376
+sq 9 5 region={"gas":0,"glyph":4024,"ttl":14}
+level regions n=1 list=[{"box":[9,5,9,5],"rects":[[9,5,9,5]],"attach_2_u":0,"attach_2_m":0,"ttl":14,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[32]}]
+mon 33 x=8 mux=10 muy=5 mtrack=[[7,5],[0,0],[0,0],[0,0]]
+hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=15 @mattacku mhitu.c:810
-rng d(1,8)=3 @hitmu mhitu.c:1191
-rng d(1,8)=8 @hitmu mhitu.c:1193
-msg The human zombie hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=18 @mattacku mhitu.c:810
-rng d(1,6)=2 @hitmu mhitu.c:1191
-rng d(1,6)=4 @hitmu mhitu.c:1193
-msg The vampire bat bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=9 @mattacku mhitu.c:810
-rng d(0,0)=0 @hitmu mhitu.c:1191
-rng d(0,0)=0 @hitmu mhitu.c:1193
-rng rn2(10)=2 @mhitm_mgc_atk_negated uhitm.c:87
-msg The vampire bat bites again!
-rng rn2(8)=2 @mhitm_ad_drst uhitm.c:3154
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=13 @mattacku mhitu.c:810
-rng d(1,6)=4 @hitmu mhitu.c:1191
-rng d(1,6)=4 @hitmu mhitu.c:1193
-msg The vampire bat bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=9 @mattacku mhitu.c:810
-rng d(0,0)=0 @hitmu mhitu.c:1191
-rng d(0,0)=0 @hitmu mhitu.c:1193
-rng rn2(10)=7 @mhitm_mgc_atk_negated uhitm.c:87
-msg The vampire bat bites again!
-rng rn2(8)=3 @mhitm_ad_drst uhitm.c:3154
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(2)=1 @linedup mthrowu.c:1369
+rng rn2(28)=15 @m_move monmove.c:1966
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(4)=1 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=4 @regen_hp allmain.c:662
-rng rn2(76)=35 @moveloop_core allmain.c:360
-mon 33 movement=0
-mon 32 movement=12
-hero hp=818 moves=8 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=62 @moveloop_core allmain.c:376
+sq 9 5 region={"gas":0,"glyph":4024,"ttl":18}
+level regions n=1 list=[{"box":[9,5,9,5],"rects":[[9,5,9,5]],"attach_2_u":0,"attach_2_m":0,"ttl":18,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[32]}]
+mon 33 x=9 y=4 movement=0 mtrack=[[8,5],[7,5],[0,0],[0,0]]
+hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=12 @mattacku mhitu.c:810
-rng d(1,6)=1 @hitmu mhitu.c:1191
-rng d(1,6)=3 @hitmu mhitu.c:1193
-msg The vampire bat bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=8 @mattacku mhitu.c:810
-rng d(0,0)=0 @hitmu mhitu.c:1191
-rng d(0,0)=0 @hitmu mhitu.c:1193
-rng rn2(10)=7 @mhitm_mgc_atk_negated uhitm.c:87
-msg The vampire bat bites again!
-rng rn2(8)=7 @mhitm_ad_drst uhitm.c:3154
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=39 @regen_hp allmain.c:662
-rng rn2(76)=40 @moveloop_core allmain.c:360
-mon 32 movement=24
-hero hp=814 moves=9 track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=16 @mattacku mhitu.c:810
-rng d(1,6)=3 @hitmu mhitu.c:1191
-rng d(1,6)=2 @hitmu mhitu.c:1193
-msg The vampire bat bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=11 @mattacku mhitu.c:810
-rng d(0,0)=0 @hitmu mhitu.c:1191
-rng d(0,0)=0 @hitmu mhitu.c:1193
-rng rn2(10)=8 @mhitm_mgc_atk_negated uhitm.c:87
-msg The vampire bat bites again!
-rng rn2(8)=2 @mhitm_ad_drst uhitm.c:3154
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=20 @mattacku mhitu.c:810
-rng d(1,6)=3 @hitmu mhitu.c:1191
-rng d(1,6)=3 @hitmu mhitu.c:1193
-msg The vampire bat bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=3 @mattacku mhitu.c:810
-rng d(0,0)=0 @hitmu mhitu.c:1191
-rng d(0,0)=0 @hitmu mhitu.c:1193
-rng rn2(10)=0 @mhitm_mgc_atk_negated uhitm.c:87
-msg The vampire bat bites again!
-rng rn2(8)=5 @mhitm_ad_drst uhitm.c:3154
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
+rng rn2(4)=2 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=0 @mcalcmove mon.c:1164
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=24 @regen_hp allmain.c:662
-rng rn2(19)=18 @exercise attrib.c:509
-rng rn2(76)=43 @moveloop_core allmain.c:360
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=6 @moveloop_core allmain.c:376
+sq 9 5 region={"gas":0,"glyph":4024,"ttl":22}
+level regions n=1 list=[{"box":[9,5,9,5],"rects":[[9,5,9,5]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[32]}]
 mon 33 movement=12
-hero hp=803 moves=10 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=5 @mattacku mhitu.c:810
-rng d(1,8)=1 @hitmu mhitu.c:1191
-rng d(1,8)=2 @hitmu mhitu.c:1193
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=15 @mattacku mhitu.c:810
+rng d(1,8)=8 @hitmu mhitu.c:1191
+rng d(1,8)=5 @hitmu mhitu.c:1193
 msg The human zombie hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(20)=7 @mattacku mhitu.c:810
-rng d(1,6)=5 @hitmu mhitu.c:1191
-rng d(1,6)=5 @hitmu mhitu.c:1193
-msg The vampire bat bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=13 @mattacku mhitu.c:810
-rng d(0,0)=0 @hitmu mhitu.c:1191
-rng d(0,0)=0 @hitmu mhitu.c:1193
-rng rn2(10)=2 @mhitm_mgc_atk_negated uhitm.c:87
-msg The vampire bat bites again!
-rng rn2(8)=3 @mhitm_ad_drst uhitm.c:3154
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=2 @mattacku mhitu.c:810
-rng d(1,6)=5 @hitmu mhitu.c:1191
-rng d(1,6)=6 @hitmu mhitu.c:1193
-msg The vampire bat bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=19 @mattacku mhitu.c:810
-rng d(0,0)=0 @hitmu mhitu.c:1191
-rng d(0,0)=0 @hitmu mhitu.c:1193
-rng rn2(10)=5 @mhitm_mgc_atk_negated uhitm.c:87
-msg The vampire bat bites again!
-rng rn2(8)=1 @mhitm_ad_drst uhitm.c:3154
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=19 @regen_hp allmain.c:662
-rng rn2(76)=32 @moveloop_core allmain.c:360
-hero hp=779 moves=11 track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(4)=1 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=66 @regen_hp allmain.c:684
+rng rn2(76)=46 @moveloop_core allmain.c:376
+sq 9 5 region={"gas":0,"glyph":4024,"ttl":21}
+level regions n=1 list=[{"box":[9,5,9,5],"rects":[[9,5,9,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[32]}]
+mon 33 movement=0
+hero hp=887 moves=6 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=2 @mattacku mhitu.c:810
-rng d(1,8)=3 @hitmu mhitu.c:1191
+rng rn2(4)=3 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=48 @regen_hp allmain.c:684
+rng rn2(76)=35 @moveloop_core allmain.c:376
+sq 9 5 region={"gas":0,"glyph":4024,"ttl":20}
+level regions n=1 list=[{"box":[9,5,9,5],"rects":[[9,5,9,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[32]}]
+mon 33 movement=12
+hero moves=7 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=4 @mattacku mhitu.c:810
+rng d(1,8)=7 @hitmu mhitu.c:1191
 rng d(1,8)=4 @hitmu mhitu.c:1193
 msg The human zombie hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=17 @mattacku mhitu.c:810
-rng d(1,6)=1 @hitmu mhitu.c:1191
-rng d(1,6)=1 @hitmu mhitu.c:1193
-msg The vampire bat bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=7 @mattacku mhitu.c:810
-rng d(0,0)=0 @hitmu mhitu.c:1191
-rng d(0,0)=0 @hitmu mhitu.c:1193
-rng rn2(10)=2 @mhitm_mgc_atk_negated uhitm.c:87
-msg The vampire bat bites again!
-rng rn2(8)=2 @mhitm_ad_drst uhitm.c:3154
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=19 @mattacku mhitu.c:810
-rng d(1,6)=3 @hitmu mhitu.c:1191
-rng d(1,6)=1 @hitmu mhitu.c:1193
-msg The vampire bat bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=7 @mattacku mhitu.c:810
-rng d(0,0)=0 @hitmu mhitu.c:1191
-rng d(0,0)=0 @hitmu mhitu.c:1193
-rng rn2(10)=3 @mhitm_mgc_atk_negated uhitm.c:87
-msg The vampire bat bites again!
-rng rn2(8)=0 @mhitm_ad_drst uhitm.c:3154
-msg The vampire bat's bite was poisoned!
-rng rn2(30)=8 @poisoned attrib.c:362
-rng rn2(10)=6 @poisoned attrib.c:388
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(4)=1 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=71 @regen_hp allmain.c:662
-rng rn2(76)=23 @moveloop_core allmain.c:360
-mon 32 movement=12
-hero hp=754 moves=12 track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=94 @regen_hp allmain.c:684
+rng rn2(76)=6 @moveloop_core allmain.c:376
+sq 9 5 region={"gas":0,"glyph":4024,"ttl":24}
+level regions n=1 list=[{"box":[9,5,9,5],"rects":[[9,5,9,5]],"attach_2_u":0,"attach_2_m":0,"ttl":24,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[32]}]
+mon 33 movement=0
+hero hp=876 moves=8 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=16 @mattacku mhitu.c:810
-rng d(1,8)=1 @hitmu mhitu.c:1191
-rng d(1,8)=8 @hitmu mhitu.c:1193
-msg The human zombie hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=8 @mattacku mhitu.c:810
-rng d(1,6)=5 @hitmu mhitu.c:1191
-rng d(1,6)=4 @hitmu mhitu.c:1193
-msg The vampire bat bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=11 @mattacku mhitu.c:810
-rng d(0,0)=0 @hitmu mhitu.c:1191
-rng d(0,0)=0 @hitmu mhitu.c:1193
-rng rn2(10)=7 @mhitm_mgc_atk_negated uhitm.c:87
-msg The vampire bat bites again!
-rng rn2(8)=4 @mhitm_ad_drst uhitm.c:3154
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
+rng rn2(4)=0 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=69 @regen_hp allmain.c:662
-rng rn2(76)=50 @moveloop_core allmain.c:360
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=23 @regen_hp allmain.c:684
+rng rn2(76)=30 @moveloop_core allmain.c:376
+sq 9 5 region={"gas":0,"glyph":4024,"ttl":23}
+level regions n=1 list=[{"box":[9,5,9,5],"rects":[[9,5,9,5]],"attach_2_u":0,"attach_2_m":0,"ttl":23,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[32]}]
+hero moves=9 track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(4)=3 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=28 @regen_hp allmain.c:684
+rng rn2(19)=11 @exercise attrib.c:509
+rng rn2(76)=4 @moveloop_core allmain.c:376
+sq 9 5 region={"gas":0,"glyph":4024,"ttl":22}
+level regions n=1 list=[{"box":[9,5,9,5],"rects":[[9,5,9,5]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[32]}]
+hero moves=10 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(4)=2 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=66 @regen_hp allmain.c:684
+rng rn2(76)=67 @moveloop_core allmain.c:376
+sq 9 5 region={"gas":0,"glyph":4024,"ttl":21}
+level regions n=1 list=[{"box":[9,5,9,5],"rects":[[9,5,9,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[32]}]
+hero moves=11 track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(4)=2 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=31 @regen_hp allmain.c:684
+rng rn2(76)=74 @moveloop_core allmain.c:376
+sq 9 5 region={"gas":0,"glyph":4024,"ttl":20}
+level regions n=1 list=[{"box":[9,5,9,5],"rects":[[9,5,9,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[32]}]
+mon 33 movement=12
+hero moves=12 track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=10 @mattacku mhitu.c:810
+rng d(1,8)=2 @hitmu mhitu.c:1191
+rng d(1,8)=4 @hitmu mhitu.c:1193
+msg The human zombie hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(4)=0 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=36 @regen_hp allmain.c:684
+rng rn2(76)=18 @moveloop_core allmain.c:376
+sq 9 5 region={"gas":0,"glyph":4024,"ttl":24}
+level regions n=1 list=[{"box":[9,5,9,5],"rects":[[9,5,9,5]],"attach_2_u":0,"attach_2_m":0,"ttl":24,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[32]}]
 mon 33 movement=0
-mon 32 movement=24
-hero hp=736 moves=13 track={"cnt":12,"pnt":12,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+hero hp=870 moves=13 track={"cnt":12,"pnt":12,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}

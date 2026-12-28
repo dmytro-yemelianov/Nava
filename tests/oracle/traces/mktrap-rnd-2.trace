@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 3842909513
 # now: 1797163200
+# script-hash: 1e27aca2df924504
 # end-St: 18/03
 # end-Dx: 9
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20{71}2P20{8} flags=0O{3}0800{68}080O{7} bits=000002{77}00 seen
 level row 19 typ=20{80} flags=0O{3}08{70}0O{7} bits=000002{77}00 seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=000002{77}00 seenv=00{80} roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level floor 172 168 164 162 160 159 158 156 154 152
 level regions n=0 list=[]
 level timers n=0 list=[]
@@ -86,95 +88,96 @@ vitals 70 born=1 died=0 flags=0
 vitals 158 born=1 died=0 flags=0
 vitals 239 born=1 died=0 flags=16
 vitals 271 born=1 died=0 flags=0
+seen dnum=0 dlevel=1 ureached=2 br=-1 flags=0 feat=[0,0,0,0,0,0,0,0,0,0,0,0,0] rooms=[]
 cmd key #
 cmd ext wizloadlua
 ask Load which lua file?
 cmd line mktrap-rnd-body.lua
-rng rn2(3)=1 @nhl_rn2 nhlua.c:930
-rng rn2(2)=0 @nhl_rn2 nhlua.c:930
-rng rn2(79)=10 @get_location sp_lev.c:1233
-rng rn2(21)=8 @get_location sp_lev.c:1234
+rng rn2(3)=1 @nhl_rn2 nhlua.c:925
+rng rn2(2)=0 @nhl_rn2 nhlua.c:925
+rng rn2(79)=10 @get_location sp_lev.c:1238
+rng rn2(21)=8 @get_location sp_lev.c:1239
 rng rnd(25)=18 @traptype_rnd mklev.c:1950
 rng rnd(25)=14 @traptype_rnd mklev.c:1950
 rng rn2(4)=0 @hole_destination trap.c:450
 rng rn2(4)=0 @hole_destination trap.c:450
 rng rn2(4)=3 @hole_destination trap.c:450
-rng rn2(79)=29 @get_location sp_lev.c:1233
-rng rn2(21)=12 @get_location sp_lev.c:1234
-rng rn2(79)=6 @get_location sp_lev.c:1233
-rng rn2(21)=15 @get_location sp_lev.c:1234
-rng rn2(79)=28 @get_location sp_lev.c:1233
-rng rn2(21)=5 @get_location sp_lev.c:1234
+rng rn2(79)=29 @get_location sp_lev.c:1238
+rng rn2(21)=12 @get_location sp_lev.c:1239
+rng rn2(79)=6 @get_location sp_lev.c:1238
+rng rn2(21)=15 @get_location sp_lev.c:1239
+rng rn2(79)=28 @get_location sp_lev.c:1238
+rng rn2(21)=5 @get_location sp_lev.c:1239
 rng rnd(25)=16 @traptype_rnd mklev.c:1950
 rng rnd(25)=24 @traptype_rnd mklev.c:1950
 rng rnd(25)=1 @traptype_rnd mklev.c:1950
-rng rn2(79)=39 @get_location sp_lev.c:1233
-rng rn2(21)=17 @get_location sp_lev.c:1234
-rng rn2(79)=34 @get_location sp_lev.c:1233
-rng rn2(21)=2 @get_location sp_lev.c:1234
-rng rn2(79)=33 @get_location sp_lev.c:1233
-rng rn2(21)=14 @get_location sp_lev.c:1234
-rng rn2(79)=60 @get_location sp_lev.c:1233
-rng rn2(21)=13 @get_location sp_lev.c:1234
-rng rn2(79)=36 @get_location sp_lev.c:1233
-rng rn2(21)=0 @get_location sp_lev.c:1234
-rng rn2(79)=16 @get_location sp_lev.c:1233
-rng rn2(21)=12 @get_location sp_lev.c:1234
-rng rn2(79)=6 @get_location sp_lev.c:1233
-rng rn2(21)=12 @get_location sp_lev.c:1234
-rng rn2(79)=36 @get_location sp_lev.c:1233
-rng rn2(21)=4 @get_location sp_lev.c:1234
-rng rn2(79)=69 @get_location sp_lev.c:1233
-rng rn2(21)=12 @get_location sp_lev.c:1234
-rng rn2(79)=73 @get_location sp_lev.c:1233
-rng rn2(21)=19 @get_location sp_lev.c:1234
-rng rn2(79)=19 @get_location sp_lev.c:1233
-rng rn2(21)=5 @get_location sp_lev.c:1234
+rng rn2(79)=39 @get_location sp_lev.c:1238
+rng rn2(21)=17 @get_location sp_lev.c:1239
+rng rn2(79)=34 @get_location sp_lev.c:1238
+rng rn2(21)=2 @get_location sp_lev.c:1239
+rng rn2(79)=33 @get_location sp_lev.c:1238
+rng rn2(21)=14 @get_location sp_lev.c:1239
+rng rn2(79)=60 @get_location sp_lev.c:1238
+rng rn2(21)=13 @get_location sp_lev.c:1239
+rng rn2(79)=36 @get_location sp_lev.c:1238
+rng rn2(21)=0 @get_location sp_lev.c:1239
+rng rn2(79)=16 @get_location sp_lev.c:1238
+rng rn2(21)=12 @get_location sp_lev.c:1239
+rng rn2(79)=6 @get_location sp_lev.c:1238
+rng rn2(21)=12 @get_location sp_lev.c:1239
+rng rn2(79)=36 @get_location sp_lev.c:1238
+rng rn2(21)=4 @get_location sp_lev.c:1239
+rng rn2(79)=69 @get_location sp_lev.c:1238
+rng rn2(21)=12 @get_location sp_lev.c:1239
+rng rn2(79)=73 @get_location sp_lev.c:1238
+rng rn2(21)=19 @get_location sp_lev.c:1239
+rng rn2(79)=19 @get_location sp_lev.c:1238
+rng rn2(21)=5 @get_location sp_lev.c:1239
 rng rnd(25)=8 @traptype_rnd mklev.c:1950
-rng rn2(79)=5 @get_location sp_lev.c:1233
-rng rn2(21)=7 @get_location sp_lev.c:1234
+rng rn2(79)=5 @get_location sp_lev.c:1238
+rng rn2(21)=7 @get_location sp_lev.c:1239
 rng rnd(25)=14 @traptype_rnd mklev.c:1950
 rng rn2(4)=2 @hole_destination trap.c:450
-rng rn2(79)=73 @get_location sp_lev.c:1233
-rng rn2(21)=16 @get_location sp_lev.c:1234
-rng rn2(79)=58 @get_location sp_lev.c:1233
-rng rn2(21)=13 @get_location sp_lev.c:1234
-rng rn2(79)=15 @get_location sp_lev.c:1233
-rng rn2(21)=3 @get_location sp_lev.c:1234
+rng rn2(79)=73 @get_location sp_lev.c:1238
+rng rn2(21)=16 @get_location sp_lev.c:1239
+rng rn2(79)=58 @get_location sp_lev.c:1238
+rng rn2(21)=13 @get_location sp_lev.c:1239
+rng rn2(79)=15 @get_location sp_lev.c:1238
+rng rn2(21)=3 @get_location sp_lev.c:1239
 rng rnd(25)=23 @traptype_rnd mklev.c:1950
 rng rnd(25)=8 @traptype_rnd mklev.c:1950
-rng rn2(79)=25 @get_location sp_lev.c:1233
-rng rn2(21)=16 @get_location sp_lev.c:1234
-rng rn2(79)=15 @get_location sp_lev.c:1233
-rng rn2(21)=16 @get_location sp_lev.c:1234
-rng rn2(79)=44 @get_location sp_lev.c:1233
-rng rn2(21)=8 @get_location sp_lev.c:1234
-rng rn2(79)=42 @get_location sp_lev.c:1233
-rng rn2(21)=16 @get_location sp_lev.c:1234
-rng rn2(79)=13 @get_location sp_lev.c:1233
-rng rn2(21)=13 @get_location sp_lev.c:1234
-rng rn2(79)=57 @get_location sp_lev.c:1233
-rng rn2(21)=15 @get_location sp_lev.c:1234
-rng rn2(79)=57 @get_location sp_lev.c:1233
-rng rn2(21)=12 @get_location sp_lev.c:1234
-rng rn2(79)=75 @get_location sp_lev.c:1233
-rng rn2(21)=20 @get_location sp_lev.c:1234
-rng rn2(79)=65 @get_location sp_lev.c:1233
-rng rn2(21)=15 @get_location sp_lev.c:1234
-rng rn2(79)=55 @get_location sp_lev.c:1233
-rng rn2(21)=9 @get_location sp_lev.c:1234
-rng rn2(79)=78 @get_location sp_lev.c:1233
-rng rn2(21)=10 @get_location sp_lev.c:1234
-rng rn2(79)=19 @get_location sp_lev.c:1233
-rng rn2(21)=6 @get_location sp_lev.c:1234
+rng rn2(79)=25 @get_location sp_lev.c:1238
+rng rn2(21)=16 @get_location sp_lev.c:1239
+rng rn2(79)=15 @get_location sp_lev.c:1238
+rng rn2(21)=16 @get_location sp_lev.c:1239
+rng rn2(79)=44 @get_location sp_lev.c:1238
+rng rn2(21)=8 @get_location sp_lev.c:1239
+rng rn2(79)=42 @get_location sp_lev.c:1238
+rng rn2(21)=16 @get_location sp_lev.c:1239
+rng rn2(79)=13 @get_location sp_lev.c:1238
+rng rn2(21)=13 @get_location sp_lev.c:1239
+rng rn2(79)=57 @get_location sp_lev.c:1238
+rng rn2(21)=15 @get_location sp_lev.c:1239
+rng rn2(79)=57 @get_location sp_lev.c:1238
+rng rn2(21)=12 @get_location sp_lev.c:1239
+rng rn2(79)=75 @get_location sp_lev.c:1238
+rng rn2(21)=20 @get_location sp_lev.c:1239
+rng rn2(79)=65 @get_location sp_lev.c:1238
+rng rn2(21)=15 @get_location sp_lev.c:1239
+rng rn2(79)=55 @get_location sp_lev.c:1238
+rng rn2(21)=9 @get_location sp_lev.c:1239
+rng rn2(79)=78 @get_location sp_lev.c:1238
+rng rn2(21)=10 @get_location sp_lev.c:1239
+rng rn2(79)=19 @get_location sp_lev.c:1238
+rng rn2(21)=6 @get_location sp_lev.c:1239
 rng rnd(25)=3 @traptype_rnd mklev.c:1950
-rng rn2(79)=70 @get_location sp_lev.c:1233
-rng rn2(21)=15 @get_location sp_lev.c:1234
-rng rn2(79)=18 @get_location sp_lev.c:1233
-rng rn2(21)=9 @get_location sp_lev.c:1234
+rng rn2(79)=70 @get_location sp_lev.c:1238
+rng rn2(21)=15 @get_location sp_lev.c:1239
+rng rn2(79)=18 @get_location sp_lev.c:1238
+rng rn2(21)=9 @get_location sp_lev.c:1239
 rng rnd(25)=20 @traptype_rnd mklev.c:1950
-rng rn2(79)=6 @get_location sp_lev.c:1233
-rng rn2(21)=4 @get_location sp_lev.c:1234
+rng rn2(79)=6 @get_location sp_lev.c:1238
+rng rn2(21)=4 @get_location sp_lev.c:1239
 rng rnd(25)=23 @traptype_rnd mklev.c:1950
 rng rnd(25)=14 @traptype_rnd mklev.c:1950
 rng rn2(4)=0 @hole_destination trap.c:450
@@ -188,6 +191,6 @@ sq 5 7 trap={"ttyp":14,"seen":0,"once":0,"madeby_u":0,"dnum":0,"dlevel":3,"launc
 sq 10 8 trap={"ttyp":14,"seen":0,"once":0,"madeby_u":0,"dnum":0,"dlevel":5,"launch":[-1,-1]}
 sq 18 9 trap={"ttyp":20,"seen":0,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
 cmd key s
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=28 @moveloop_core allmain.c:360
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=28 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}

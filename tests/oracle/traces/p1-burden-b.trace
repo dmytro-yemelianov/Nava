@@ -81,9 +81,9 @@ ask You have trouble lifting a plate mail.  Continue?
 cmd yn n
 msg You see here a plate mail.
 msg Your movements are slowed slightly because of your load.
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=65 @moveloop_core allmain.c:360
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=1 @moveloop_core allmain.c:360
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=65 @moveloop_core allmain.c:376
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=1 @moveloop_core allmain.c:376
 sq 11 5 pile=[{"o_id":49,"otyp":121,"quan":1,"spe":0,"corpsenm":-1,"owt":450,"dknown":1,"age":1}]
 hero x=11 moves=3 umovement=18 ux0=10 uy0=5 track={"cnt":2,"pnt":2,"sq":[[11,5],[11,5]]} pack=[{"o_id":47,"otyp":474,"quan":90,"spe":0,"corpsenm":0,"owt":900,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":50,"otyp":121,"quan":1,"spe":0,"corpsenm":-1,"owt":450,"dknown":1,"age":1,"invlet":98}]

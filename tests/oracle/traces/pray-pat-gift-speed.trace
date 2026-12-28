@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 4056513707
 # now: 1797163200
+# script-hash: 1edce4807d3fcf3f
 # end-St: 18/06
 # end-Dx: 9
 # end-Co: 17
@@ -71,19 +72,19 @@ level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
 level endgame tune=CDCFG uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=0 ublesscnt=0 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=24 luck=13 uluck=13 moreluck=0 align=0 alignrecord=20 alignabuse=0 uhave=0 moves=5 ident=53 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=909 uhs=1 role=342 race=260 gold=0 ux0=62 uy0=11 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=7 wis=10 dex=9 con=17 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[30,0,0,67108864]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[24,7,10,9,17,8] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 pack=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=24 luck=13 uluck=13 moreluck=0 align=0 alignrecord=20 alignabuse=0 uhave=0 moves=5 ident=53 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=909 uhs=1 role=342 race=260 gold=0 ux0=62 uy0=11 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=7 wis=10 dex=9 con=17 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[30,0,0,67108864]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[24,7,10,9,17,8] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 pack=[]
 cmd key #
 cmd ext pray
 ask Are you sure you want to pray?
 cmd yn y
 msg You begin praying to Odin.
 msg You are surrounded by a shimmering light.
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=40 @moveloop_core allmain.c:360
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=16 @moveloop_core allmain.c:360
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=31 @moveloop_core allmain.c:360
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=40 @moveloop_core allmain.c:376
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=16 @moveloop_core allmain.c:376
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=31 @moveloop_core allmain.c:376
 msg You finish your prayer.
 msg You feel that Odin is well-pleased.
 rng rn2(9)=5 @pleased pray.c:1167
@@ -95,15 +96,15 @@ rng rnz(350)=189 @pleased pray.c:1356
 level endgame tune=CDCFG uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=0 ublesscnt=189 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
 hero moves=8 props=[[2,0,0,352321536],[30,0,0,67108864],[64,0,0,67108864]] track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=1 @u_calc_moveamt allmain.c:131
-rng rn2(67)=42 @moveloop_core allmain.c:360
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=1 @u_calc_moveamt allmain.c:140
+rng rn2(67)=42 @moveloop_core allmain.c:376
 level endgame tune=CDCFG uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=0 ublesscnt=188 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
 hero moves=9 track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=2 @u_calc_moveamt allmain.c:131
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=2 @u_calc_moveamt allmain.c:140
 rng rn2(19)=13 @exercise attrib.c:509
-rng rn2(67)=64 @moveloop_core allmain.c:360
+rng rn2(67)=64 @moveloop_core allmain.c:376
 level endgame tune=CDCFG uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=0 ublesscnt=187 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
 hero moves=10 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}

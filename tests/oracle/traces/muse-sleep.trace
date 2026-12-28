@@ -24,13 +24,14 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1956944577
 # now: 1797163200
+# script-hash: d47eed0262df1580
 # end-St: 15
 # end-Dx: 11
 # end-Co: 18
 # end-In: 8
 # end-Wi: 12
 # end-Ch: 11
-# end-hp: 1999
+# end-hp: 2000
 # end-hpmax: 2000
 # end-pw: 2
 # end-pwmax: 2
@@ -38,7 +39,7 @@
 # end-exp: 0
 # end-dlvl: 1
 # end-nutrition: 900
-# end-moves: 31
+# end-moves: 34
 # end-luck: 0
 # end-encumbrance: Unencumbered
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
@@ -64,275 +65,270 @@ level row 17 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 18 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 19 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
+level doors n=0
+level dest updest=[8,5,8,5,-1,-1,-1,-1] dndest=[8,5,8,5,-1,-1,-1,-1]
 level stair 7,4 up=1 ladder=0 to=7,5 traversed=0
 level floor
-mon 48 mnum=165 species=165 cham=-1 x=12 y=5 mux=8 muy=5 mhp=5 mhpmax=5 m_lev=1 movement=12 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[13,5],[0,0],[0,0],[0,0]] meverseen=1 weapon_check=1 minvent=[{"o_id":53,"otyp":432,"quan":1,"spe":6,"corpsenm":-1,"owt":7,"age":1}]
-hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=15 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=6 ident=57 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=-10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=38 uy0=9 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 props=[[2,0,0,352321536]] track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5]]} pack=[{"o_id":42,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":43,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":45,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":47,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":55,"otyp":121,"quan":1,"spe":9,"corpsenm":-1,"owt":450,"blessed":1,"known":1,"dknown":1,"age":1,"owornmask":1,"invlet":101}]
+level regions n=0 list=[]
+level timers n=0 list=[]
+mon 48 mnum=165 species=165 cham=-1 x=12 y=5 mux=8 muy=5 mhp=2 mhpmax=2 m_lev=1 movement=12 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[13,5],[0,0],[0,0],[0,0]] meverseen=1 weapon_check=1 minvent=[{"o_id":49,"otyp":432,"quan":1,"spe":4,"corpsenm":-1,"owt":7,"age":1}]
+hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=15 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=6 ident=52 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=-10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=38 uy0=9 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=12 dex=11 con=18 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5]]} pack=[{"o_id":42,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":43,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":45,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":47,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":50,"otyp":121,"quan":1,"spe":9,"corpsenm":-1,"owt":450,"blessed":1,"known":1,"dknown":1,"age":1,"owornmask":1,"invlet":101}]
 vitals 165 born=1 died=0 flags=0
 cmd key m
 cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(32)=2 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(10)=2 @mattacku mhitu.c:713
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(32)=29 @m_move monmove.c:1966
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(10)=6 @mattacku mhitu.c:713
 mon 48 x=11 movement=0 mtrack=[[12,5],[13,5],[0,0],[0,0]]
-hero umovement=0
+hero umovement=0 mon_moving=1
 call find_offensive 48
-ret find_offensive 1 offensive=53
+ret find_offensive 1 offensive=49
 call use_offensive 48
 msg The gnome zaps a short wand!
-rng rn2(19)=2 @exercise attrib.c:509
-mon 48 minvent=[{"o_id":53,"otyp":432,"quan":1,"spe":5,"corpsenm":-1,"owt":7,"dknown":1,"age":1}]
+rng rn2(19)=0 @exercise attrib.c:509
+mon 48 minvent=[{"o_id":49,"otyp":432,"quan":1,"spe":3,"corpsenm":-1,"owt":7,"dknown":1,"age":1}]
 call dobuzz - type=-33 nd=6 sx=11 sy=5 dx=-1 dy=0 sayhit=1 saymiss=0 forcemiss=1
-rng rn2(7)=5 @dobuzz zap.c:4824
-msg The sleep ray whizzes by you!
-msg The sleep ray bounces!
+rng rn2(7)=0 @dobuzz zap.c:4874
 msg The sleep ray whizzes by you!
 ret dobuzz -
 mon 48 mwandexp=1
-ret use_offensive 2 offensive=53
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=8 @moveloop_core allmain.c:360
+ret use_offensive 2 offensive=49
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=13 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=37 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(32)=6 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(10)=2 @mattacku mhitu.c:713
-mon 48 x=10 mtrack=[[11,5],[12,5],[13,5],[0,0]]
-hero moves=8 track={"cnt":7,"pnt":7,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_offensive 48
-ret find_offensive 1 offensive=53
-call use_offensive 48
-msg The gnome zaps a wand of sleep!
-mon 48 minvent=[{"o_id":53,"otyp":432,"quan":1,"spe":4,"corpsenm":-1,"owt":7,"dknown":1,"age":1}]
-call dobuzz - type=-33 nd=6 sx=10 sy=5 dx=-1 dy=0 sayhit=1 saymiss=0 forcemiss=0
-rng rn2(7)=0 @dobuzz zap.c:4824
-rng rn2(20)=6 @zap_hit zap.c:4710
-rng rnd(10)=9 @zap_hit zap.c:4718
-msg The sleep ray whizzes by you!
-msg The sleep ray bounces!
-ret dobuzz -
-ret use_offensive 2 offensive=53
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=60 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(32)=14 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(19)=11 @exercise attrib.c:509
-rng rn2(73)=36 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(10)=1 @mattacku mhitu.c:713
-mon 48 x=9 mtrack=[[10,5],[11,5],[12,5],[13,5]]
-hero moves=10 track={"cnt":9,"pnt":9,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_offensive 48
-ret find_offensive 0 offensive=0
-rng rnd(20)=17 @mattacku mhitu.c:916
-msg The gnome misses!
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=40 @moveloop_core allmain.c:360
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=4 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=2 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=20 @moveloop_core allmain.c:360
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(19)=0 @exercise attrib.c:509
+rng rn2(73)=22 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=31 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(10)=3 @mattacku mhitu.c:713
-hero moves=13 track={"cnt":12,"pnt":12,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_offensive 48
-ret find_offensive 0 offensive=0
-rng rnd(20)=20 @mattacku mhitu.c:916
-msg The gnome misses!
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=36 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=56 @moveloop_core allmain.c:360
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=6 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=27 @moveloop_core allmain.c:360
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=20 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=16 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=20 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(10)=9 @mattacku mhitu.c:713
-hero moves=18 track={"cnt":17,"pnt":17,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_offensive 48
-ret find_offensive 0 offensive=0
-rng rnd(20)=17 @mattacku mhitu.c:916
-msg The gnome misses!
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=32 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(10)=1 @mattacku mhitu.c:713
-hero moves=19 track={"cnt":18,"pnt":18,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_offensive 48
-ret find_offensive 0 offensive=0
-rng rnd(20)=17 @mattacku mhitu.c:916
-msg The gnome misses!
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(19)=17 @exercise attrib.c:509
-rng rn2(73)=63 @moveloop_core allmain.c:360
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=28 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(10)=5 @mattacku mhitu.c:713
-hero moves=20 track={"cnt":19,"pnt":19,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_offensive 48
-ret find_offensive 0 offensive=0
-rng rnd(20)=16 @mattacku mhitu.c:916
-msg The gnome misses!
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=56 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(32)=26 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rnd(10)=6 @mattacku mhitu.c:713
-hero moves=21 track={"cnt":20,"pnt":20,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+mon 48 x=10 mtrack=[[11,5],[12,5],[13,5],[0,0]]
+hero moves=13 track={"cnt":12,"pnt":12,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_offensive 48
+ret find_offensive 1 offensive=49
+call use_offensive 48
+msg The gnome zaps a wand of sleep!
+mon 48 minvent=[{"o_id":49,"otyp":432,"quan":1,"spe":2,"corpsenm":-1,"owt":7,"dknown":1,"age":1}]
+call dobuzz - type=-33 nd=6 sx=10 sy=5 dx=-1 dy=0 sayhit=1 saymiss=0 forcemiss=0
+rng rn2(7)=5 @dobuzz zap.c:4874
+rng rn2(20)=3 @zap_hit zap.c:4760
+rng rnd(10)=4 @zap_hit zap.c:4768
+msg The sleep ray whizzes by you!
+msg The sleep ray bounces!
+rng rn2(20)=6 @zap_hit zap.c:4760
+rng rnd(10)=1 @zap_hit zap.c:4768
+msg The sleep ray hits you!
+call zhitu - type=-33 nd=6 fltxt="sleep ray" sx=8 sy=5
+rng d(6,25)=75 @zhitu zap.c:4512
+hero usleep=13 multi=-75 multi_reason="sleeping"
+ret zhitu -
+ret dobuzz -
+ret use_offensive 2 offensive=49
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=26 @moveloop_core allmain.c:376
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(32)=5 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=25 @moveloop_core allmain.c:376
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=45 @moveloop_core allmain.c:376
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(10)=8 @mattacku mhitu.c:713
+mon 48 x=9 mtrack=[[10,5],[11,5],[12,5],[13,5]]
+hero moves=16 multi=-72 track={"cnt":15,"pnt":15,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call find_offensive 48
 ret find_offensive 0 offensive=0
 rng rnd(20)=3 @mattacku mhitu.c:916
-rng d(1,6)=2 @hitmu mhitu.c:1191
+rng d(1,6)=5 @hitmu mhitu.c:1191
 msg The gnome hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(10)=9 @hitmu mhitu.c:1213
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=76 @regen_hp allmain.c:662
-rng rn2(73)=31 @moveloop_core allmain.c:360
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(10)=4 @hitmu mhitu.c:1213
+rng rn2(10)=0 @mattacku mhitu.c:944
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=49 @regen_hp allmain.c:684
+rng rn2(73)=19 @moveloop_core allmain.c:376
+msg The combat suddenly awakens you.
 cmd key m
 cmd key s
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=1 @regen_hp allmain.c:662
-rng rn2(73)=16 @moveloop_core allmain.c:360
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=32 @regen_hp allmain.c:684
+rng rn2(73)=20 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(10)=6 @mattacku mhitu.c:713
-hero moves=23 track={"cnt":22,"pnt":22,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(10)=9 @mattacku mhitu.c:713
+hero hp=1999 moves=18 usleep=0 multi=0 multi_reason="" track={"cnt":17,"pnt":17,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call find_offensive 48
 ret find_offensive 0 offensive=0
-rng rnd(20)=20 @mattacku mhitu.c:916
+rng rnd(20)=17 @mattacku mhitu.c:916
 msg The gnome misses!
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=37 @moveloop_core allmain.c:360
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=10 @regen_hp allmain.c:684
+rng rn2(73)=17 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(10)=7 @mattacku mhitu.c:713
+hero hp=2000 moves=19 track={"cnt":18,"pnt":18,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_offensive 48
+ret find_offensive 0 offensive=0
+rng rnd(20)=7 @mattacku mhitu.c:916
+msg The gnome misses!
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(19)=9 @exercise attrib.c:509
+rng rn2(73)=44 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(10)=6 @mattacku mhitu.c:713
+hero moves=20 track={"cnt":19,"pnt":19,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_offensive 48
+ret find_offensive 0 offensive=0
+rng rnd(20)=18 @mattacku mhitu.c:916
+msg The gnome misses!
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=28 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=19 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=52 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=30 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=36 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=71 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(10)=10 @mattacku mhitu.c:713
+hero moves=26 track={"cnt":25,"pnt":25,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_offensive 48
+ret find_offensive 0 offensive=0
+rng rnd(20)=9 @mattacku mhitu.c:916
+msg The gnome misses!
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=72 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(10)=10 @mattacku mhitu.c:713
+hero moves=27 track={"cnt":26,"pnt":26,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_offensive 48
+ret find_offensive 0 offensive=0
+rng rnd(20)=13 @mattacku mhitu.c:916
+msg The gnome misses!
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=55 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rnd(10)=8 @mattacku mhitu.c:713
-hero moves=24 track={"cnt":23,"pnt":23,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+hero moves=28 track={"cnt":27,"pnt":27,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_offensive 48
+ret find_offensive 0 offensive=0
+rng rnd(20)=3 @mattacku mhitu.c:916
+msg The gnome just misses!
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=37 @moveloop_core allmain.c:376
+rng rn2(31)=26 @moveloop_core allmain.c:431
+cmd key m
+cmd key s
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(19)=11 @exercise attrib.c:509
+rng rn2(73)=36 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=46 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=72 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(10)=9 @mattacku mhitu.c:713
+hero moves=32 track={"cnt":31,"pnt":31,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_offensive 48
+ret find_offensive 0 offensive=0
+rng rnd(20)=4 @mattacku mhitu.c:916
+msg The gnome misses!
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=57 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(10)=10 @mattacku mhitu.c:713
+hero moves=33 track={"cnt":32,"pnt":32,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call find_offensive 48
 ret find_offensive 0 offensive=0
 rng rnd(20)=10 @mattacku mhitu.c:916
 msg The gnome misses!
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=1 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=29 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=13 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(10)=6 @mattacku mhitu.c:713
-hero moves=27 track={"cnt":26,"pnt":26,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_offensive 48
-ret find_offensive 0 offensive=0
-rng rnd(20)=15 @mattacku mhitu.c:916
-msg The gnome misses!
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=36 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(10)=4 @mattacku mhitu.c:713
-hero moves=28 track={"cnt":27,"pnt":27,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_offensive 48
-ret find_offensive 0 offensive=0
-rng rnd(20)=15 @mattacku mhitu.c:916
-msg The gnome misses!
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=72 @moveloop_core allmain.c:360
-rng rn2(31)=16 @moveloop_core allmain.c:415
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(10)=4 @mattacku mhitu.c:713
-hero moves=29 track={"cnt":28,"pnt":28,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_offensive 48
-ret find_offensive 0 offensive=0
-rng rnd(20)=17 @mattacku mhitu.c:916
-msg The gnome misses!
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(19)=14 @exercise attrib.c:509
-rng rn2(73)=25 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(10)=7 @mattacku mhitu.c:713
-hero moves=30 track={"cnt":29,"pnt":29,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_offensive 48
-ret find_offensive 0 offensive=0
-rng rnd(20)=2 @mattacku mhitu.c:916
-rng d(1,6)=1 @hitmu mhitu.c:1191
-msg The gnome hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(10)=3 @hitmu mhitu.c:1213
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=70 @regen_hp allmain.c:662
-rng rn2(73)=71 @moveloop_core allmain.c:360
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=29 @moveloop_core allmain.c:376

@@ -77,25 +77,25 @@ cmd key d
 ask What do you want to drop? [a or ?*]
 cmd yn a
 msg You drop an uncursed apple.
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=64 @moveloop_core allmain.c:360
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=64 @moveloop_core allmain.c:376
 sq 10 5 pile=[{"o_id":47,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]
 cmd key l
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=62 @moveloop_core allmain.c:360
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=62 @moveloop_core allmain.c:376
 hero x=11 moves=3 ux0=10 uy0=5 track={"cnt":2,"pnt":2,"sq":[[10,5],[11,5]]}
 cmd key h
 msg You see here an uncursed apple.
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=50 @moveloop_core allmain.c:360
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=50 @moveloop_core allmain.c:376
 hero x=10 moves=4 ux0=11 track={"cnt":3,"pnt":3,"sq":[[10,5],[11,5],[10,5]]}
 cmd key l
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=54 @moveloop_core allmain.c:360
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=54 @moveloop_core allmain.c:376
 hero x=11 moves=5 ux0=10 track={"cnt":4,"pnt":4,"sq":[[10,5],[11,5],[10,5],[11,5]]}
 cmd key h
 msg You see here an uncursed apple.
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=4 @moveloop_core allmain.c:360
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=4 @moveloop_core allmain.c:376
 hero x=10 moves=6 ux0=11 track={"cnt":5,"pnt":5,"sq":[[10,5],[11,5],[10,5],[11,5],[10,5]]}

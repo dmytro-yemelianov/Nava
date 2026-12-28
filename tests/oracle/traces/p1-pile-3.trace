@@ -79,13 +79,13 @@ cmd key l
 win Things that are here:
 win an orange
 win an apple
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=19 @moveloop_core allmain.c:360
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=19 @moveloop_core allmain.c:376
 sq 11 5 pile=[{"o_id":68,"otyp":278,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"age":1},{"o_id":67,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"age":1}]
 sq 12 5 pile=[{"o_id":72,"otyp":279,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"age":1},{"o_id":71,"otyp":278,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1},{"o_id":70,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1}]
 hero x=11 moves=2 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key l
 msg There are a few objects here.
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=67 @moveloop_core allmain.c:360
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=67 @moveloop_core allmain.c:376
 hero x=12 moves=3 ux0=11 track={"cnt":2,"pnt":2,"sq":[[11,5],[12,5]]}

@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 2559602624
 # now: 1797163200
+# script-hash: d7ffd882b3380804
 # end-St: 18
 # end-Dx: 16
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor 45
 level regions n=0 list=[]
@@ -76,18 +78,18 @@ vitals 59 born=1 died=0 flags=0
 vitals 158 born=1 died=0 flags=0
 cmd key l
 msg The boulder fills a pit.
-rng rn2(100)=69 @obj_resists zap.c:1470
-rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=13 @moveloop_core allmain.c:360
+rng rn2(100)=69 @obj_resists zap.c:1492
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=13 @moveloop_core allmain.c:376
 sq 11 5 pile=[]
 sq 12 5 trap={}
 hero x=11 moves=2 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key l
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=22 @moveloop_core allmain.c:360
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=22 @moveloop_core allmain.c:376
 hero x=12 moves=3 ux0=11 track={"cnt":2,"pnt":2,"sq":[[11,5],[12,5]]}
 cmd key s
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=28 @moveloop_core allmain.c:360
-rng rn2(31)=19 @moveloop_core allmain.c:415
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=28 @moveloop_core allmain.c:376
+rng rn2(31)=19 @moveloop_core allmain.c:431
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[11,5],[12,5],[12,5]]}

@@ -77,89 +77,89 @@ sq 15 5 typ=31 flags=0 lit=1 engr={"text":"x","type":6,"guardobjects":0,"nowipeo
 hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=17 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=52 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=15 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=0 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=8 dex=13 con=18 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 cmd key l
 msg A fountain.
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(400)=19 @dosounds sounds.c:213
-rng rn2(300)=86 @dosounds sounds.c:220
-rng rn2(79)=3 @moveloop_core allmain.c:360
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(400)=286 @dosounds sounds.c:213
+rng rn2(300)=122 @dosounds sounds.c:220
+rng rn2(79)=31 @moveloop_core allmain.c:376
 hero x=11 moves=2 ux0=10 track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key l
 msg A sink.
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(400)=133 @dosounds sounds.c:213
-rng rn2(300)=11 @dosounds sounds.c:220
-rng rn2(79)=31 @moveloop_core allmain.c:360
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(400)=211 @dosounds sounds.c:213
+rng rn2(300)=120 @dosounds sounds.c:220
+rng rn2(79)=78 @moveloop_core allmain.c:376
 hero x=12 moves=3 ux0=11 track={"cnt":2,"pnt":2,"sq":[[11,5],[12,5]]}
 cmd key l
 msg An opulent throne.
-rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(400)=17 @dosounds sounds.c:213
-rng rn2(300)=265 @dosounds sounds.c:220
-rng rn2(79)=55 @moveloop_core allmain.c:360
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(400)=265 @dosounds sounds.c:213
+rng rn2(300)=126 @dosounds sounds.c:220
+rng rn2(79)=27 @moveloop_core allmain.c:376
 hero x=13 moves=4 ux0=12 track={"cnt":3,"pnt":3,"sq":[[11,5],[12,5],[13,5]]}
 cmd key l
 msg An altar to Odin (neutral).
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(400)=39 @dosounds sounds.c:213
-rng rn2(300)=29 @dosounds sounds.c:220
-rng rn2(79)=59 @moveloop_core allmain.c:360
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(400)=29 @dosounds sounds.c:213
+rng rn2(300)=225 @dosounds sounds.c:220
+rng rn2(79)=5 @moveloop_core allmain.c:376
 hero x=14 moves=5 ux0=13 track={"cnt":4,"pnt":4,"sq":[[11,5],[12,5],[13,5],[14,5]]}
 cmd key l
 msg A grave.
 msg Something is engraved here on the headstone.
 msg You read: "x".
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(400)=166 @dosounds sounds.c:213
-rng rn2(300)=71 @dosounds sounds.c:220
-rng rn2(79)=26 @moveloop_core allmain.c:360
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(400)=271 @dosounds sounds.c:213
+rng rn2(300)=96 @dosounds sounds.c:220
+rng rn2(79)=42 @moveloop_core allmain.c:376
 hero x=15 moves=6 ux0=14 track={"cnt":5,"pnt":5,"sq":[[11,5],[12,5],[13,5],[14,5],[15,5]]}
 cmd key l
-rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(400)=328 @dosounds sounds.c:213
-rng rn2(300)=152 @dosounds sounds.c:220
-rng rn2(79)=8 @moveloop_core allmain.c:360
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(400)=52 @dosounds sounds.c:213
+rng rn2(300)=40 @dosounds sounds.c:220
+rng rn2(79)=53 @moveloop_core allmain.c:376
 hero x=16 moves=7 ux0=15 track={"cnt":6,"pnt":6,"sq":[[11,5],[12,5],[13,5],[14,5],[15,5],[16,5]]}
 cmd key l
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(400)=58 @dosounds sounds.c:213
-rng rn2(300)=174 @dosounds sounds.c:220
-rng rn2(79)=6 @moveloop_core allmain.c:360
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(400)=274 @dosounds sounds.c:213
+rng rn2(300)=116 @dosounds sounds.c:220
+rng rn2(79)=27 @moveloop_core allmain.c:376
 hero x=17 moves=8 ux0=16 track={"cnt":7,"pnt":7,"sq":[[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5]]}
 cmd key l
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(400)=187 @dosounds sounds.c:213
-rng rn2(300)=224 @dosounds sounds.c:220
-rng rn2(79)=58 @moveloop_core allmain.c:360
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(400)=224 @dosounds sounds.c:213
+rng rn2(300)=197 @dosounds sounds.c:220
+rng rn2(79)=65 @moveloop_core allmain.c:376
 hero x=18 moves=9 ux0=17 track={"cnt":8,"pnt":8,"sq":[[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5]]}
 cmd key l
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(400)=78 @dosounds sounds.c:213
-rng rn2(300)=285 @dosounds sounds.c:220
-rng rn2(19)=9 @exercise attrib.c:509
-rng rn2(79)=25 @moveloop_core allmain.c:360
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(400)=385 @dosounds sounds.c:213
+rng rn2(300)=225 @dosounds sounds.c:220
+rng rn2(19)=6 @exercise attrib.c:509
+rng rn2(79)=49 @moveloop_core allmain.c:376
 hero x=19 moves=10 ux0=18 track={"cnt":9,"pnt":9,"sq":[[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5]]}
 cmd key l
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(400)=389 @dosounds sounds.c:213
-rng rn2(300)=200 @dosounds sounds.c:220
-rng rn2(79)=41 @moveloop_core allmain.c:360
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(400)=200 @dosounds sounds.c:213
+rng rn2(300)=221 @dosounds sounds.c:220
+rng rn2(79)=2 @moveloop_core allmain.c:376
 hero x=20 moves=11 ux0=19 track={"cnt":10,"pnt":10,"sq":[[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5]]}
 cmd key l
 msg A broken door.
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(400)=192 @dosounds sounds.c:213
-rng rn2(300)=178 @dosounds sounds.c:220
-rng rn2(79)=2 @moveloop_core allmain.c:360
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(400)=78 @dosounds sounds.c:213
+rng rn2(300)=166 @dosounds sounds.c:220
+rng rn2(79)=44 @moveloop_core allmain.c:376
 hero x=21 moves=12 ux0=20 track={"cnt":11,"pnt":11,"sq":[[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5]]}
 cmd key l
-rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(400)=271 @dosounds sounds.c:213
-rng rn2(300)=262 @dosounds sounds.c:220
-rng rn2(79)=73 @moveloop_core allmain.c:360
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(400)=262 @dosounds sounds.c:213
+rng rn2(300)=208 @dosounds sounds.c:220
+rng rn2(79)=22 @moveloop_core allmain.c:376
 hero x=22 moves=13 ux0=21 track={"cnt":12,"pnt":12,"sq":[[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5],[22,5]]}
 cmd key l
 msg A staircase down.
-rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(400)=154 @dosounds sounds.c:213
-rng rn2(300)=246 @dosounds sounds.c:220
-rng rn2(79)=42 @moveloop_core allmain.c:360
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(400)=346 @dosounds sounds.c:213
+rng rn2(300)=10 @dosounds sounds.c:220
+rng rn2(79)=23 @moveloop_core allmain.c:376
 hero x=23 moves=14 ux0=22 track={"cnt":13,"pnt":13,"sq":[[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5],[22,5],[23,5]]}
