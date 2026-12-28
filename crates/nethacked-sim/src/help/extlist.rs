@@ -44,6 +44,7 @@ const NOT_LISTED: [&str; 6] = [
 // decided: C has the row `z` and a second section of the debug mode's commands: a tool of
 // C's developers, which the command API does not run
 fn listed(c: &&ExtCommand) -> bool {
+    // typed: names of extended commands, cmd.c extcmdlist
     !c.wizard && !c.description.is_empty() && !NOT_LISTED.contains(&c.name)
 }
 
@@ -171,6 +172,7 @@ fn found(search: &str, name: &str, does: &str) -> bool {
     let search = search.to_lowercase();
     let fits = |text: &str| {
         let text = text.to_lowercase();
+        // typed: the phrase of the player, cmd.c doextlist
         text.contains(&search) || pmatch(&search, &text)
     };
     search.is_empty() || fits(name) || fits(does)
