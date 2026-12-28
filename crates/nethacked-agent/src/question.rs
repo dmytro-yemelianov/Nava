@@ -56,6 +56,19 @@ fn prompt_of(q: &QuestionView, direction: bool, keys: Option<&str>) -> Option<Pr
     })
 }
 
+impl AgentSession {
+    /// The prompt of the direction that also takes `_`, a far square, under its own id:
+    /// a frontend with buttons offers the key there.
+    // C: cmd.c getdir (NHKF_GETDIR_MOUSE), dotherecmdmenu
+    fn named_getdir(&self, mut prompt: Prompt) -> Prompt {
+        let pending = &self.world().pending;
+        if matches!(pending, Some(PendingQuestion::Ask(q)) if q.then == Then::ThereWay) {
+            prompt.id = "getdir:therecmdmenu".into();
+        }
+        prompt
+    }
+}
+
 pub(crate) fn fit_of(ok: Option<GetobjOk>) -> Fit {
     match ok {
         Some(GetobjOk::Suggest) => Fit::Suggest,
@@ -377,7 +390,7 @@ impl AgentSession {
         let query = self.item_question();
         let prompt = match query {
             Some(query) => Some(self.getobj_question(query)?),
-            None => prompt_of(&q, direction, keys),
+            None => prompt_of(&q, direction, keys).map(|p| self.named_getdir(p)),
         };
         let Some(prompt) = prompt else {
             let menu = MenuAsk {

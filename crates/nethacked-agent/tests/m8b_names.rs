@@ -100,6 +100,7 @@ fn therecmdmenu_asks_for_one_key_as_getdir_does() {
     s.command(Command::Therecmdmenu, &[]);
     let asked = prompt_of(s.command(Command::Answer, &[]));
     assert_eq!(asked.kind, PromptKind::Direction);
+    assert_eq!(asked.id, "getdir:therecmdmenu");
     s.command(Command::Answer, &[Answer::Direction(Direction::West)]);
     // the direction was taken: what is asked now, if anything, is the square's menu
     let q = s.pending_question();

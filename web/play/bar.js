@@ -34,7 +34,9 @@ function promptBar(p, w, fp) {
   if (p.kind === 'Menu') return p.view ? menuBar(p, w) : null;
   if (p.kind === 'Text') return bar('text', [key('Enter', w.ok), esc]);
   if (p.kind === 'Direction') {
-    return bar('direction', [key('?'), esc], DIRS.map(([k, l], i) => ({ ...key(k, l), ...(fp && AHEAD[i] ? { code: `Numpad${AHEAD[i]}` } : {}) })));
+    // `_` picks a far square where the engine takes it (C getdir, `#therecmdmenu`)
+    const far = p.prompt.id === 'getdir:therecmdmenu' ? [key('_')] : [];
+    return bar('direction', [key('?'), ...far, esc], DIRS.map(([k, l], i) => ({ ...key(k, l), ...(fp && AHEAD[i] ? { code: `Numpad${AHEAD[i]}` } : {}) })));
   }
   if (p.kind === 'Position') return bar('position', [key('.', w.here), esc]);
   if (p.kind === 'Page') return bar('page', [key(' ', w.more), esc]);
