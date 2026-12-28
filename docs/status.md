@@ -8,13 +8,13 @@ The board of M8c is in the git history (`5058b6950`); its reports are in `~/.cac
 |---|---|---|---|---|---|
 | P | orchestrator | Opus | done | | |
 | P review | orchestrator | Opus | done | | 55 findings, 54 confirmed and put into the plan |
-| K1 | oracle | Sonnet | running | | |
+| K1 | oracle | Sonnet | done | | 4897 scenes changed, 269 tests wait for the cards |
 | X1 | sim | Opus | done | | |
-| T1 | rest | Opus | waits | | |
+| T1 | rest | Opus | running | | |
 | T2 | rest | Opus | waits | | |
-| W1 | beasts | Opus | waits | | |
+| W1 | beasts | Opus | running | | |
 | W2 | beasts | Opus | waits | | |
-| G1 | mode | Opus | waits | | |
+| G1 | mode | Opus | running | | |
 | G2 | mode | Opus | waits | | |
 | F1 | surface | Sonnet | waits | | |
 | Z1 | sim | Sonnet | waits | | |
