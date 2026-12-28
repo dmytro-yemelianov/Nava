@@ -4,11 +4,11 @@
 # gender: female
 # align: neutral
 # St: 18/02
-# Dx: 17
+# Dx: 12
 # Co: 18
 # In: 7
-# Wi: 8
-# Ch: 9
+# Wi: 12
+# Ch: 7
 # hp: 16
 # hpmax: 16
 # pw: 2
@@ -22,12 +22,15 @@
 # encumbrance: Unencumbered
 # setup: door-open.lua
 # debug_flags: mongen=off hunger=off
+# seed: 3922036250
+# now: 1797163200
+# script-hash: 11e7a6a37d899a4c
 # end-St: 18/02
-# end-Dx: 17
+# end-Dx: 12
 # end-Co: 18
 # end-In: 7
-# end-Wi: 8
-# end-Ch: 9
+# end-Wi: 12
+# end-Ch: 7
 # end-hp: 16
 # end-hpmax: 16
 # end-pw: 2
@@ -42,7 +45,8 @@
 cmd key o
 ask In what direction?
 cmd yn l
-rng rnl(20)=12 @doopen_indir lock.c:904
-msg The door opens.
-rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=8 @moveloop_core allmain.c:360
+rng rnl(20)=16 @doopen_indir lock.c:924
+rng rn2(19)=1 @exercise attrib.c:509
+msg The door resists!
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=37 @moveloop_core allmain.c:376

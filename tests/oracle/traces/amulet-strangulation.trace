@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 18/08
-# Dx: 10
-# Co: 18
-# In: 8
-# Wi: 7
-# Ch: 7
+# St: 17
+# Dx: 12
+# Co: 17
+# In: 10
+# Wi: 10
+# Ch: 11
 # hp: 16
 # hpmax: 16
 # pw: 2
@@ -22,52 +22,55 @@
 # encumbrance: Unencumbered
 # setup: amulet-strangulation.lua
 # debug_flags: mongen=off hunger=off
+# seed: 1268647712
+# now: 1797163200
+# script-hash: 09d3e96dd3f126cf
 cmd key P
-ask What do you want to put on? [f or ?*]
-cmd yn f
-rng rn2(19)=6 @exercise attrib.c:509
-msg f - an amulet of strangulation (being worn).
+ask What do you want to put on? [e or ?*]
+cmd yn e
+rng rn2(19)=14 @exercise attrib.c:509
+msg e - an amulet of strangulation (being worn).
 msg It constricts your throat!
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(70)=25 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(50)=43 @choke_dialogue timeout.c:300
-msg You find it hard to breathe.
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(70)=35 @moveloop_core allmain.c:360
+rng rn2(76)=43 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(50)=3 @choke_dialogue timeout.c:300
-msg You're gasping for air.
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(50)=19 @choke_dialogue timeout.c:300
+msg You find it hard to breathe.
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(70)=20 @moveloop_core allmain.c:360
+rng rn2(76)=34 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(50)=9 @choke_dialogue timeout.c:300
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(50)=21 @choke_dialogue timeout.c:300
+msg You're gasping for air.
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(76)=63 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(50)=43 @choke_dialogue timeout.c:300
 msg You can no longer breathe.
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(70)=18 @moveloop_core allmain.c:360
+rng rn2(76)=23 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(50)=13 @choke_dialogue timeout.c:300
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(50)=26 @choke_dialogue timeout.c:300
 msg You're turning blue.
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(70)=2 @moveloop_core allmain.c:360
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(76)=28 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(50)=29 @choke_dialogue timeout.c:300
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(50)=2 @choke_dialogue timeout.c:300
 msg You suffocate.
 rng rn2(2)=0 @exercise attrib.c:509
 ask Die?
 cmd yn y
-rng rn2(1)=0 @can_make_bones bones.c:377
+rng rn2(1)=0 @can_make_bones bones.c:381
 ask Do you want your possessions identified?
 cmd yn y
 menu Amulets
@@ -79,8 +82,6 @@ menu Armor
 menu an uncursed +3 small shield (being worn)
 menu Comestibles
 menu an uncursed food ration
-menu Tools
-menu an uncursed oil lamp
 ask Do you want to see your attributes?
 cmd yn y
 win Wizard the Valkyrie's attributes:
@@ -92,7 +93,6 @@ win  who was opposed by Tyr (lawful) and Loki (chaotic).
 win  You were right-handed.
 win  You were in the Dungeons of Doom, on level 1.
 win  You entered the dungeon 7 turns ago.
-win  There was a new moon in effect when your adventure ended.
 win  You had 0 experience points, 20 were needed to attain level 2.
 win
 win Basics:
@@ -103,17 +103,17 @@ win  Your wallet was empty.
 win  Autopickup was off.
 win
 win Final Characteristics:
-win  Your strength was 18/08 (limit:18/100).
-win  Your dexterity was 10 (limit:18).
-win  Your constitution was 18 (limit:18).
-win  Your intelligence was 8 (limit:18).
-win  Your wisdom was 7 (limit:18).
-win  Your charisma was 7 (limit:18).
+win  Your strength was 17 (limit:18/100).
+win  Your dexterity was 12 (limit:18).
+win  Your constitution was 17 (limit:18).
+win  Your intelligence was 10 (limit:18).
+win  Your wisdom was 10 (limit:18).
+win  Your charisma was 11 (limit:18).
 win
 win Final Status:
 win  You died from strangulation.
 win  You weren't hungry <900>.
-win  You were unencumbered <-845>.
+win  You were unencumbered <-790>.
 win  You were wielding a spear.
 win  You had basic skill with spear.
 win
@@ -141,35 +141,33 @@ win  You never had a pet.
 win  You never genocided any monsters.
 win  You never polymorphed an object.
 win  You never changed form.
-win  You used no wishes.
+win  You attempted no wishes.
 ask Do you want to see the dungeon overview?
 cmd yn y
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(3)=2 @rndmonst_adj makemon.c:1716
-rng rn2(4)=0 @rndmonst_adj makemon.c:1716
-rng rn2(5)=4 @rndmonst_adj makemon.c:1716
-rng rn2(7)=1 @rndmonst_adj makemon.c:1716
-rng rn2(8)=4 @rndmonst_adj makemon.c:1716
-rng rn2(11)=5 @rndmonst_adj makemon.c:1716
-rng rn2(15)=8 @rndmonst_adj makemon.c:1716
-rng rn2(16)=15 @rndmonst_adj makemon.c:1716
-rng rn2(21)=8 @rndmonst_adj makemon.c:1716
-rng rn2(2)=0 @mksobj mkobj.c:1222
-rng rnz(10)=15 @start_corpse_timeout mkobj.c:1413
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(3)=1 @rndmonst_adj makemon.c:1719
+rng rn2(4)=3 @rndmonst_adj makemon.c:1719
+rng rn2(5)=0 @rndmonst_adj makemon.c:1719
+rng rn2(7)=5 @rndmonst_adj makemon.c:1719
+rng rn2(8)=3 @rndmonst_adj makemon.c:1719
+rng rn2(11)=4 @rndmonst_adj makemon.c:1719
+rng rn2(15)=2 @rndmonst_adj makemon.c:1719
+rng rn2(16)=6 @rndmonst_adj makemon.c:1719
+rng rn2(21)=2 @rndmonst_adj makemon.c:1719
+rng rn2(2)=1 @mandatory_initializations mkobj.c:1210
+rng rnz(10)=5 @start_corpse_timeout mkobj.c:1427
 ask Save bones?
 cmd yn y
-rng rn2(5)=4 @drop_upon_death bones.c:290
-rng rn2(8)=3 @drop_upon_death bones.c:296
-rng rn2(5)=2 @drop_upon_death bones.c:290
-rng rn2(8)=7 @drop_upon_death bones.c:296
-rng rn2(5)=4 @drop_upon_death bones.c:290
-rng rn2(8)=7 @drop_upon_death bones.c:296
-rng rn2(5)=3 @drop_upon_death bones.c:290
-rng rn2(8)=0 @drop_upon_death bones.c:296
-rng rn2(5)=0 @drop_upon_death bones.c:290
-rng rn2(8)=2 @drop_upon_death bones.c:296
-rng rn2(5)=4 @drop_upon_death bones.c:290
-rng rn2(8)=4 @drop_upon_death bones.c:296
+rng rn2(5)=0 @drop_upon_death bones.c:294
+rng rn2(8)=3 @drop_upon_death bones.c:300
+rng rn2(5)=1 @drop_upon_death bones.c:294
+rng rn2(8)=2 @drop_upon_death bones.c:300
+rng rn2(5)=3 @drop_upon_death bones.c:294
+rng rn2(8)=3 @drop_upon_death bones.c:300
+rng rn2(5)=1 @drop_upon_death bones.c:294
+rng rn2(8)=1 @drop_upon_death bones.c:300
+rng rn2(5)=1 @drop_upon_death bones.c:294
+rng rn2(8)=6 @drop_upon_death bones.c:300
 win
 win                        ----------
 win                       /          \

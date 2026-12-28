@@ -6,8 +6,8 @@
 # St: 10
 # Dx: 12
 # Co: 16
-# In: 16
-# Wi: 7
+# In: 15
+# Wi: 10
 # Ch: 12
 # hp: 900
 # hpmax: 900
@@ -24,16 +24,17 @@
 # debug_flags: mongen=on hunger=off
 # seed: 2179850284
 # now: 1797163200
+# script-hash: 1a9bbd7f98e1baa4
 # end-St: 10
 # end-Dx: 12
 # end-Co: 16
-# end-In: 16
-# end-Wi: 7
+# end-In: 15
+# end-Wi: 10
 # end-Ch: 12
-# end-hp: 896
-# end-hpmax: 904
-# end-pw: 512
-# end-pwmax: 512
+# end-hp: 901
+# end-hpmax: 906
+# end-pw: 516
+# end-pwmax: 516
 # end-xl: 2
 # end-exp: 27
 # end-dlvl: 1
@@ -70,201 +71,179 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 81 mnum=77 species=77 cham=-1 x=11 y=5 mux=0 muy=0 mhp=20 mhpmax=20 m_lev=4 movement=0 mtame=0 mpeaceful=0 malign=5 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 misc_worn_check=4 minvent=[{"o_id":85,"otyp":20,"quan":4,"spe":0,"corpsenm":-1,"owt":4,"otrapped":1,"age":1,"opoisoned":1},{"o_id":84,"otyp":85,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"blessed":1,"age":1},{"o_id":82,"otyp":90,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"cursed":1,"dknown":1,"age":1,"owornmask":4}]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=10 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=86 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=4 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=16 wis=7 dex=12 con=16 cha=12 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[376,1,20000],[386,3,20000]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[10,16,7,12,16,12] uhpinc=[12] ueninc=[7] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=0 pack=[{"o_id":79,"otyp":38,"quan":1,"spe":2,"corpsenm":-1,"owt":10,"oartifact":8,"known":1,"dknown":1,"bknown":1,"rknown":1,"invlet":97,"oname":"Magicbane"}]
+mon 62 mnum=77 species=77 cham=-1 x=11 y=5 mux=0 muy=0 mhp=16 mhpmax=16 m_lev=4 movement=0 mtame=0 mpeaceful=0 malign=5 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 misc_worn_check=536870912
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=10 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=67 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=24 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=15 wis=10 dex=12 con=16 cha=12 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[376,1,20000],[397,3,20000]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[10,15,10,12,16,12] uhpinc=[12] ueninc=[7] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=0 umconf=0 pack=[{"o_id":60,"otyp":38,"quan":1,"spe":2,"corpsenm":-1,"owt":10,"oartifact":8,"known":1,"dknown":1,"bknown":1,"rknown":1,"invlet":97,"oname":"Magicbane"}]
 vitals 77 born=1 died=0 flags=0
 cmd key w
 ask What do you want to wield? [- a or ?*]
 cmd yn a
 msg a - the +2 Magicbane (weapon in right hand).
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=30 @moveloop_core allmain.c:360
-hero moves=2 props=[[12,256,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} spells=[[376,1,19999],[386,3,19999]] pack=[{"o_id":79,"otyp":38,"quan":1,"spe":2,"corpsenm":-1,"owt":10,"oartifact":8,"known":1,"dknown":1,"bknown":1,"rknown":1,"owornmask":256,"invlet":97,"oname":"Magicbane"}]
-cmd key l
-rng rn2(19)=17 @exercise attrib.c:509
-rng rn2(100)=82 @spec_applies artifact.c:1048
-rng rnd(3)=1 @spec_abon artifact.c:1085
-rng rnd(20)=18 @hitum uhitm.c:780
-msg You miss the orc-captain.
-rng rn2(3)=2 @passive uhitm.c:6019
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=24 @moveloop_core allmain.c:360
-rng rn2(31)=6 @moveloop_core allmain.c:415
-hero moves=3 ux0=10 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} spells=[[376,1,19998],[386,3,19998]]
-cmd key l
-rng rn2(19)=13 @exercise attrib.c:509
-rng rn2(100)=32 @spec_applies artifact.c:1048
-rng rnd(3)=2 @spec_abon artifact.c:1085
-rng rnd(20)=19 @hitum uhitm.c:780
-msg You miss the orc-captain.
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=24 @moveloop_core allmain.c:360
-mon 81 movement=12
-hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} spells=[[376,1,19997],[386,3,19997]]
-cmd key l
-rng rn2(19)=8 @exercise attrib.c:509
-rng rn2(100)=50 @spec_applies artifact.c:1048
-rng rnd(3)=3 @spec_abon artifact.c:1085
-rng rnd(20)=11 @hitum uhitm.c:780
-rng rn2(19)=0 @exercise attrib.c:509
-rng rnd(4)=2 @dmgval weapon.c:265
-rng rn2(100)=50 @spec_applies artifact.c:1048
-rng rnd(4)=3 @spec_dbon artifact.c:1107
-msg You hit the orc-captain!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=22 @known_hitum uhitm.c:625
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=3 @mattacku mhitu.c:916
-rng d(2,4)=5 @hitmu mhitu.c:1191
-msg The orc-captain hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=11 @mattacku mhitu.c:916
-rng d(2,4)=7 @hitmu mhitu.c:1191
-msg The orc-captain hits again!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=30 @regen_hp allmain.c:662
-rng rn2(76)=16 @moveloop_core allmain.c:360
-mon 81 mux=10 muy=5 mhp=15 movement=0 weapon_check=1
-hero hp=888 moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} spells=[[376,1,19996],[386,3,19996]] skills=[[1,1,4,1],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
-cmd key l
-rng rn2(19)=13 @exercise attrib.c:509
-rng rn2(100)=25 @spec_applies artifact.c:1048
-rng rnd(3)=1 @spec_abon artifact.c:1085
-rng rnd(20)=12 @hitum uhitm.c:780
-rng rn2(19)=5 @exercise attrib.c:509
-rng rnd(4)=4 @dmgval weapon.c:265
-rng rn2(100)=14 @spec_applies artifact.c:1048
-rng rnd(4)=4 @spec_dbon artifact.c:1107
-msg You hit the orc-captain!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=10 @known_hitum uhitm.c:625
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=4 @regen_hp allmain.c:662
-rng rn2(76)=69 @moveloop_core allmain.c:360
-mon 81 mhp=7 movement=12
-hero hp=889 moves=6 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[376,1,19995],[386,3,19995]] skills=[[1,1,4,2],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=16 @moveloop_core allmain.c:376
+hero moves=2 props=[[12,256,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} spells=[[376,1,19999],[397,3,19999]] pack=[{"o_id":60,"otyp":38,"quan":1,"spe":2,"corpsenm":-1,"owt":10,"oartifact":8,"known":1,"dknown":1,"bknown":1,"rknown":1,"owornmask":256,"invlet":97,"oname":"Magicbane"}]
 cmd key l
 rng rn2(19)=6 @exercise attrib.c:509
-rng rn2(100)=22 @spec_applies artifact.c:1048
+rng rn2(100)=83 @spec_applies artifact.c:1048
+rng rnd(3)=1 @spec_abon artifact.c:1085
+rng rnd(20)=15 @hitum uhitm.c:780
+msg You miss the orc-captain.
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=74 @moveloop_core allmain.c:376
+mon 62 movement=12
+hero moves=3 ux0=10 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} spells=[[376,1,19998],[397,3,19998]]
+cmd key l
+rng rn2(19)=8 @exercise attrib.c:509
+rng rn2(100)=43 @spec_applies artifact.c:1048
 rng rnd(3)=3 @spec_abon artifact.c:1085
-rng rnd(20)=3 @hitum uhitm.c:780
-rng rn2(19)=15 @exercise attrib.c:509
-rng rnd(4)=2 @dmgval weapon.c:265
-rng rn2(100)=40 @spec_applies artifact.c:1048
-rng rnd(4)=2 @spec_dbon artifact.c:1107
-rng rn2(11)=4 @Mb_hit artifact.c:1277
-rng rnd(4)=3 @Mb_hit artifact.c:1287
-rng rnd(4)=2 @Mb_hit artifact.c:1290
-rng rnd(4)=2 @Mb_hit artifact.c:1294
-msg The magic-absorbing blade scares the orc-captain!
-rng rn2(2)=0 @Mb_hit artifact.c:1368
-rng rn2(12)=0 @Mb_hit artifact.c:1400
-msg The orc-captain is confused.
+rng rnd(20)=7 @hitum uhitm.c:780
+rng rn2(19)=14 @exercise attrib.c:509
+rng rnd(4)=3 @dmgval weapon.c:265
+rng rn2(100)=44 @spec_applies artifact.c:1048
+rng rnd(4)=3 @spec_dbon artifact.c:1107
+rng rn2(11)=0 @Mb_hit artifact.c:1277
+rng rnd(4)=1 @Mb_hit artifact.c:1287
+msg The magic-absorbing blade probes the orc-captain!
+rng rn2(6)=1 @Mb_hit artifact.c:1382
+rng rn2(12)=2 @Mb_hit artifact.c:1400
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=11 @known_hitum uhitm.c:625
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=11 @mattacku mhitu.c:916
+rng d(2,4)=5 @hitmu mhitu.c:1191
+msg The orc-captain hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=10 @mattacku mhitu.c:916
+rng d(2,4)=4 @hitmu mhitu.c:1191
+msg The orc-captain hits again!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=2 @regen_hp allmain.c:684
+rng rn2(76)=20 @moveloop_core allmain.c:376
+mon 62 mux=10 muy=5 mhp=9 weapon_check=1 misc_worn_check=0
+hero hp=892 moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} spells=[[376,1,19997],[397,3,19997]] skills=[[1,1,4,1],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
+cmd key l
+rng rn2(19)=4 @exercise attrib.c:509
+rng rn2(100)=80 @spec_applies artifact.c:1048
+rng rnd(3)=1 @spec_abon artifact.c:1085
+rng rnd(20)=1 @hitum uhitm.c:780
+rng rn2(19)=8 @exercise attrib.c:509
+rng rnd(4)=4 @dmgval weapon.c:265
+rng rn2(100)=45 @spec_applies artifact.c:1048
+rng rnd(4)=4 @spec_dbon artifact.c:1107
+rng rn2(11)=6 @Mb_hit artifact.c:1277
+rng rnd(4)=4 @Mb_hit artifact.c:1287
+rng rnd(4)=3 @Mb_hit artifact.c:1290
+rng rnd(4)=1 @Mb_hit artifact.c:1294
+rng rnd(4)=4 @Mb_hit artifact.c:1298
+msg The magic-absorbing blade cancels the orc-captain!
+rng rn2(106)=17 @resist zap.c:6192
+rng rn2(12)=9 @Mb_hit artifact.c:1400
 msg You kill the orc-captain!
-rng rn2(6)=2 @xkilled mon.c:3600
-rng rn2(3)=1 @corpse_chance mon.c:3261
-rng rnd(8)=2 @newhp attrib.c:1101
+rng rn2(6)=1 @xkilled mon.c:3605
+rng rn2(3)=1 @corpse_chance mon.c:3264
+rng rnd(8)=4 @newhp attrib.c:1101
 rng rnd(2)=1 @newhp attrib.c:1103
-rng rn2(5)=4 @newpw exper.c:64
+rng rn2(7)=6 @newpw exper.c:64
 msg Welcome to experience level 2.
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=60 @regen_hp allmain.c:662
-rng rn2(76)=39 @moveloop_core allmain.c:360
-sq 11 5 pile=[{"o_id":82,"otyp":90,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"cursed":1,"dknown":1,"age":1},{"o_id":84,"otyp":85,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"blessed":1,"dknown":1,"age":1},{"o_id":85,"otyp":20,"quan":4,"spe":0,"corpsenm":-1,"owt":4,"dknown":1,"otrapped":1,"age":1,"opoisoned":1}]
-mongone 81
-hero hp=893 hpmax=904 ulevel=2 alignrecord=5 moves=7 uexp=27 uen=512 uenmax=512 uhppeak=904 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[376,1,19994],[386,3,19994]] skills=[[1,1,4,3],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=1 ulevelmax=2 uhpinc=[12,4] ueninc=[7,12]
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=72 @regen_hp allmain.c:684
+rng rn2(76)=15 @moveloop_core allmain.c:376
+mongone 62
+hero hp=898 hpmax=906 ulevel=2 alignrecord=5 moves=5 uexp=27 uen=516 uenmax=516 uhppeak=906 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} spells=[[376,1,19996],[397,3,19996]] skills=[[1,1,4,2],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=1 ulevelmax=2 uhpinc=[12,6] ueninc=[7,16]
 vitals 77 born=1 died=1 flags=0
 cmd key l
-win Things that are here:
-win an iron skull cap
-win a crude bow
-win 4 poisoned crude arrows
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=51 @regen_hp allmain.c:662
-rng rn2(76)=23 @moveloop_core allmain.c:360
-hero x=11 moves=8 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5]]} spells=[[376,1,19993],[386,3,19993]]
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=7 @regen_hp allmain.c:684
+rng rn2(76)=11 @moveloop_core allmain.c:376
+hero x=11 hp=899 moves=6 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[11,5]]} spells=[[376,1,19995],[397,3,19995]]
 cmd key l
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=28 @regen_hp allmain.c:662
-rng rn2(76)=13 @moveloop_core allmain.c:360
-hero x=12 moves=9 ux0=11 track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5]]} spells=[[376,1,19992],[386,3,19992]]
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=13 @regen_hp allmain.c:684
+rng rn2(76)=6 @moveloop_core allmain.c:376
+hero x=12 hp=900 moves=7 ux0=11 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[11,5],[12,5]]} spells=[[376,1,19994],[397,3,19994]]
 cmd key l
-rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=17 @regen_hp allmain.c:662
-rng rn2(19)=8 @exercise attrib.c:509
-rng rn2(76)=23 @moveloop_core allmain.c:360
-hero x=13 hp=894 moves=10 ux0=12 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5]]} spells=[[376,1,19991],[386,3,19991]]
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=14 @regen_hp allmain.c:684
+rng rn2(76)=62 @moveloop_core allmain.c:376
+hero x=13 hp=901 moves=8 ux0=12 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5]]} spells=[[376,1,19993],[397,3,19993]]
 cmd key l
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=91 @regen_hp allmain.c:662
-rng rn2(76)=4 @moveloop_core allmain.c:360
-hero x=14 moves=11 ux0=13 track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5]]} spells=[[376,1,19990],[386,3,19990]]
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=29 @regen_hp allmain.c:684
+rng rn2(76)=72 @moveloop_core allmain.c:376
+hero x=14 moves=9 ux0=13 track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5]]} spells=[[376,1,19992],[397,3,19992]]
 cmd key l
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=75 @regen_hp allmain.c:662
-rng rn2(76)=32 @moveloop_core allmain.c:360
-hero x=15 moves=12 ux0=14 track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5]]} spells=[[376,1,19989],[386,3,19989]]
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=89 @regen_hp allmain.c:684
+rng rn2(19)=18 @exercise attrib.c:509
+rng rn2(76)=29 @moveloop_core allmain.c:376
+hero x=15 moves=10 ux0=14 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5]]} spells=[[376,1,19991],[397,3,19991]]
 cmd key l
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=18 @regen_hp allmain.c:662
-rng rn2(76)=38 @moveloop_core allmain.c:360
-hero x=16 moves=13 ux0=15 track={"cnt":12,"pnt":12,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5]]} spells=[[376,1,19988],[386,3,19988]]
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=32 @regen_hp allmain.c:684
+rng rn2(76)=8 @moveloop_core allmain.c:376
+hero x=16 moves=11 ux0=15 track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5]]} spells=[[376,1,19990],[397,3,19990]]
 cmd key l
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=93 @regen_hp allmain.c:662
-rng rn2(76)=65 @moveloop_core allmain.c:360
-hero x=17 moves=14 ux0=16 track={"cnt":13,"pnt":13,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5]]} spells=[[376,1,19987],[386,3,19987]]
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=42 @regen_hp allmain.c:684
+rng rn2(76)=25 @moveloop_core allmain.c:376
+hero x=17 moves=12 ux0=16 track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5]]} spells=[[376,1,19989],[397,3,19989]]
 cmd key l
-rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=83 @regen_hp allmain.c:662
-rng rn2(76)=62 @moveloop_core allmain.c:360
-hero x=18 moves=15 ux0=17 track={"cnt":14,"pnt":14,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5]]} spells=[[376,1,19986],[386,3,19986]]
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=59 @regen_hp allmain.c:684
+rng rn2(76)=1 @moveloop_core allmain.c:376
+hero x=18 moves=13 ux0=17 track={"cnt":12,"pnt":12,"sq":[[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5]]} spells=[[376,1,19988],[397,3,19988]]
 cmd key l
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=8 @regen_hp allmain.c:662
-rng rn2(76)=21 @moveloop_core allmain.c:360
-hero x=19 hp=895 moves=16 ux0=18 track={"cnt":15,"pnt":15,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5]]} spells=[[376,1,19985],[386,3,19985]]
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=31 @regen_hp allmain.c:684
+rng rn2(76)=4 @moveloop_core allmain.c:376
+hero x=19 moves=14 ux0=18 track={"cnt":13,"pnt":13,"sq":[[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5]]} spells=[[376,1,19987],[397,3,19987]]
 cmd key l
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=47 @regen_hp allmain.c:662
-rng rn2(76)=23 @moveloop_core allmain.c:360
-hero x=20 moves=17 ux0=19 track={"cnt":16,"pnt":16,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5]]} spells=[[376,1,19984],[386,3,19984]]
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=59 @regen_hp allmain.c:684
+rng rn2(76)=49 @moveloop_core allmain.c:376
+hero x=20 moves=15 ux0=19 track={"cnt":14,"pnt":14,"sq":[[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5]]} spells=[[376,1,19986],[397,3,19986]]
 cmd key l
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=90 @regen_hp allmain.c:662
-rng rn2(76)=66 @moveloop_core allmain.c:360
-hero x=21 moves=18 ux0=20 track={"cnt":17,"pnt":17,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5]]} spells=[[376,1,19983],[386,3,19983]]
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=53 @regen_hp allmain.c:684
+rng rn2(76)=59 @moveloop_core allmain.c:376
+hero x=21 moves=16 ux0=20 track={"cnt":15,"pnt":15,"sq":[[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5]]} spells=[[376,1,19985],[397,3,19985]]
 cmd key l
-rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=68 @regen_hp allmain.c:662
-rng rn2(76)=1 @moveloop_core allmain.c:360
-hero x=22 moves=19 ux0=21 track={"cnt":18,"pnt":18,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5],[22,5]]} spells=[[376,1,19982],[386,3,19982]]
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=82 @regen_hp allmain.c:684
+rng rn2(76)=23 @moveloop_core allmain.c:376
+hero x=22 moves=17 ux0=21 track={"cnt":16,"pnt":16,"sq":[[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5],[22,5]]} spells=[[376,1,19984],[397,3,19984]]
 cmd key l
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=25 @regen_hp allmain.c:662
-rng rn2(19)=1 @exercise attrib.c:509
-rng rn2(76)=44 @moveloop_core allmain.c:360
-hero x=23 moves=20 ux0=22 track={"cnt":19,"pnt":19,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5],[22,5],[23,5]]} spells=[[376,1,19981],[386,3,19981]]
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=91 @regen_hp allmain.c:684
+rng rn2(76)=4 @moveloop_core allmain.c:376
+hero x=23 moves=18 ux0=22 track={"cnt":17,"pnt":17,"sq":[[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5],[22,5],[23,5]]} spells=[[376,1,19983],[397,3,19983]]
 cmd key l
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=16 @regen_hp allmain.c:662
-rng rn2(76)=49 @moveloop_core allmain.c:360
-hero x=24 hp=896 moves=21 ux0=23 track={"cnt":20,"pnt":20,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5],[22,5],[23,5],[24,5]]} spells=[[376,1,19980],[386,3,19980]]
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=75 @regen_hp allmain.c:684
+rng rn2(76)=32 @moveloop_core allmain.c:376
+hero x=24 moves=19 ux0=23 track={"cnt":18,"pnt":18,"sq":[[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5],[22,5],[23,5],[24,5]]} spells=[[376,1,19982],[397,3,19982]]
 cmd key l
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=68 @regen_hp allmain.c:662
-rng rn2(76)=16 @moveloop_core allmain.c:360
-hero x=25 moves=22 ux0=24 track={"cnt":21,"pnt":21,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5],[22,5],[23,5],[24,5],[25,5]]} spells=[[376,1,19979],[386,3,19979]]
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=18 @regen_hp allmain.c:684
+rng rn2(19)=0 @exercise attrib.c:509
+rng rn2(76)=7 @moveloop_core allmain.c:376
+hero x=25 moves=20 ux0=24 track={"cnt":19,"pnt":19,"sq":[[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5],[22,5],[23,5],[24,5],[25,5]]} spells=[[376,1,19981],[397,3,19981]]
+cmd key l
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=29 @regen_hp allmain.c:684
+rng rn2(76)=41 @moveloop_core allmain.c:376
+rng rn2(31)=30 @moveloop_core allmain.c:431
+hero x=26 moves=21 ux0=25 track={"cnt":20,"pnt":20,"sq":[[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5],[22,5],[23,5],[24,5],[25,5],[26,5]]} spells=[[376,1,19980],[397,3,19980]]
+cmd key l
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=94 @regen_hp allmain.c:684
+rng rn2(76)=32 @moveloop_core allmain.c:376
+hero x=27 moves=22 ux0=26 track={"cnt":21,"pnt":21,"sq":[[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5],[22,5],[23,5],[24,5],[25,5],[26,5],[27,5]]} spells=[[376,1,19979],[397,3,19979]]

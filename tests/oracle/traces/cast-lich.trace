@@ -24,13 +24,14 @@
 # debug_flags: mongen=on hunger=off
 # seed: 2408793564
 # now: 1797163200
+# script-hash: 6f09886ba6724256
 # end-St: 15
 # end-Dx: 15
 # end-Co: 17
 # end-In: 8
 # end-Wi: 10
 # end-Ch: 10
-# end-hp: 1965
+# end-hp: 2000
 # end-hpmax: 2000
 # end-pw: 2
 # end-pwmax: 2
@@ -64,396 +65,408 @@ level row 17 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 18 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 19 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
+level doors n=0
+level dest updest=[8,5,8,5,-1,-1,-1,-1] dndest=[8,5,8,5,-1,-1,-1,-1]
 level stair 18,7 up=1 ladder=0 to=7,5 traversed=0
 level floor
-mon 63 mnum=183 species=183 cham=-1 x=13 y=5 mux=0 muy=0 mhp=41 mhpmax=41 m_lev=10 movement=0 mtame=0 mpeaceful=0 malign=9 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 minvent=[{"o_id":65,"otyp":315,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]
-hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=15 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=67 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=52 uy0=18 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":58,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":59,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":61,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":62,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+level regions n=0 list=[]
+level timers n=0 list=[]
+mon 63 mnum=183 species=183 cham=-1 x=13 y=5 mux=0 muy=0 mhp=36 mhpmax=36 m_lev=10 movement=0 mtame=0 mpeaceful=0 malign=9 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
+hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=15 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=65 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=52 uy0=18 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=10 dex=15 con=17 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":58,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":59,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":61,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":62,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 vitals 183 born=1 died=0 flags=16
 cmd key m
 cmd key s
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=29 @moveloop_core allmain.c:360
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=82 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=29 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
 mon 63 mux=8 muy=5
-hero moves=3 umovement=0 track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
+hero moves=2 umovement=0 mon_moving=1 track={"cnt":1,"pnt":1,"sq":[[8,5]]}
+call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=0 foundyou=0
+rng rn2(10)=4 @choose_monster_spell mcastu.c:111
+rng rn2(100)=81 @castmu mcastu.c:208
+msg The lich casts a spell!
+msg The lich suddenly disappears!
+mon 63 mspec_used=2 minvis=1 perminvis=1
+ret castmu 1
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=45 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=17 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=80 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 63 mspec_used=0
+hero moves=5 track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
 call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=0 foundyou=0
 rng rn2(10)=0 @choose_monster_spell mcastu.c:111
 ret castmu 0
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
 mon 63 x=12 mtrack=[[13,5],[0,0],[0,0],[0,0]]
 call mattacku 63
 call buzzmu 63 aatyp=255 adtyp=241 damn=0 damd=0
 ret buzzmu 0
 ret mattacku 0
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=84 @moveloop_core allmain.c:360
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=72 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=51 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-hero moves=5 track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(5)=4 @distfleeck monmove.c:539
+hero moves=6 track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=0 foundyou=0
-rng rn2(10)=3 @choose_monster_spell mcastu.c:111
-ret castmu 0
-rng rn2(32)=28 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 63 x=11 mtrack=[[12,5],[13,5],[0,0],[0,0]]
+rng rn2(10)=2 @choose_monster_spell mcastu.c:111
+rng rn2(100)=67 @castmu mcastu.c:208
+mon 63 mspec_used=2 mspeed=2 permspeed=2
+ret castmu 1
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=19 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(32)=4 @m_move monmove.c:1966
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 63 x=11 mtrack=[[12,5],[13,5],[0,0],[0,0]] mspec_used=1
+hero moves=7 track={"cnt":6,"pnt":6,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call mattacku 63
 call buzzmu 63 aatyp=255 adtyp=241 damn=0 damd=0
 ret buzzmu 0
 ret mattacku 0
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=2 @moveloop_core allmain.c:360
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=22 @moveloop_core allmain.c:376
+rng rn2(31)=3 @moveloop_core allmain.c:431
 cmd key m
 cmd key s
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=21 @moveloop_core allmain.c:360
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=23 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-hero moves=7 track={"cnt":6,"pnt":6,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 63 mspec_used=0
+hero moves=9 track={"cnt":8,"pnt":8,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=0 foundyou=0
-rng rn2(10)=9 @choose_monster_spell mcastu.c:111
+rng rn2(10)=0 @choose_monster_spell mcastu.c:111
 ret castmu 0
-rng rn2(32)=13 @m_move monmove.c:1963
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(32)=28 @m_move monmove.c:1966
+rng rn2(5)=1 @distfleeck monmove.c:539
 mon 63 x=12 y=6 mtrack=[[11,5],[12,5],[13,5],[0,0]]
 call mattacku 63
 call buzzmu 63 aatyp=255 adtyp=241 damn=0 damd=0
 ret buzzmu 0
 ret mattacku 0
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=19 @moveloop_core allmain.c:360
-rng rn2(31)=30 @moveloop_core allmain.c:415
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(19)=7 @exercise attrib.c:509
+rng rn2(85)=29 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=52 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(19)=8 @exercise attrib.c:509
-rng rn2(85)=45 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
 hero moves=10 track={"cnt":9,"pnt":9,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=0 foundyou=0
-rng rn2(10)=7 @choose_monster_spell mcastu.c:111
+rng rn2(10)=2 @choose_monster_spell mcastu.c:111
 ret castmu 0
-rng rn2(32)=25 @m_move monmove.c:1963
-rng rn2(28)=8 @m_move monmove.c:1963
-rng rn2(24)=15 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(32)=14 @m_move monmove.c:1966
+rng rn2(28)=2 @m_move monmove.c:1966
+rng rn2(24)=9 @m_move monmove.c:1966
+rng rn2(5)=4 @distfleeck monmove.c:539
 mon 63 x=11 mtrack=[[12,6],[11,5],[12,5],[13,5]]
 call mattacku 63
 call buzzmu 63 aatyp=255 adtyp=241 damn=0 damd=0
 ret buzzmu 0
 ret mattacku 0
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=68 @moveloop_core allmain.c:360
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=2 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=4 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=18 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-hero moves=13 track={"cnt":12,"pnt":12,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(5)=3 @distfleeck monmove.c:539
+hero moves=11 track={"cnt":10,"pnt":10,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=0 foundyou=0
-rng rn2(10)=4 @choose_monster_spell mcastu.c:111
-rng rn2(100)=9 @castmu mcastu.c:208
-msg The air crackles around the lich.
-mon 63 mspec_used=2
-ret castmu 0
-rng rn2(28)=2 @m_move monmove.c:1963
-rng rn2(24)=13 @m_move monmove.c:1963
-rng rn2(32)=16 @m_move monmove.c:1963
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 63 x=10 y=5 mtrack=[[11,6],[12,6],[11,5],[12,5]]
-call mattacku 63
-call buzzmu 63 aatyp=255 adtyp=241 damn=0 damd=0
-ret buzzmu 0
-ret mattacku 0
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=14 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(24)=21 @m_move monmove.c:1963
-rng rn2(32)=9 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=67 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=13 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=11 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 63 x=9 mtrack=[[10,5],[11,6],[12,6],[11,5]] mspec_used=0
-hero moves=17 track={"cnt":16,"pnt":16,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call mattacku 63
-rng rnd(20)=12 @mattacku mhitu.c:810
-rng d(1,6)=3 @hitmu mhitu.c:1191
-msg The lich touches you!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-hero hp=1997
-call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=1 foundyou=1
-rng rn2(10)=4 @choose_monster_spell mcastu.c:111
-rng rn2(100)=78 @castmu mcastu.c:208
-msg The lich casts a spell!
-rng d(6,6)=18 @castmu mcastu.c:243
-msg The lich suddenly disappears!
-mon 63 mspec_used=2 minvis=1 perminvis=1
-ret castmu 1
-ret mattacku 0
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=53 @regen_hp allmain.c:662
-rng rn2(85)=9 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(3)=0 @dochug monmove.c:883
-rng rn2(32)=27 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 63 mspec_used=1
-hero moves=18 track={"cnt":17,"pnt":17,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call mattacku 63
-rng rnd(20)=8 @mattacku mhitu.c:810
-rng d(1,6)=4 @hitmu mhitu.c:1191
-msg It touches you!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-hero hp=1993
-call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=1 foundyou=1
-rng rn2(10)=3 @choose_monster_spell mcastu.c:111
-rng rn2(4)=3 @cursetxt mcastu.c:81
-ret castmu 0
-ret mattacku 0
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=91 @regen_hp allmain.c:662
-rng rn2(85)=80 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=63 @regen_hp allmain.c:662
-rng rn2(19)=10 @exercise attrib.c:509
-rng rn2(85)=0 @moveloop_core allmain.c:360
-rng rnd(3)=1 @moveloop_core allmain.c:361
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(3)=1 @dochug monmove.c:883
-mon 63 mspec_used=0
-hero moves=20 track={"cnt":19,"pnt":19,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call mattacku 63
-rng rnd(20)=16 @mattacku mhitu.c:810
-rng d(1,6)=2 @hitmu mhitu.c:1191
-msg It touches you!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-hero hp=1991
-call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=1 foundyou=1
 rng rn2(10)=0 @choose_monster_spell mcastu.c:111
-rng rn2(100)=38 @castmu mcastu.c:208
-msg Something casts a spell at you!
-rng d(6,6)=23 @castmu mcastu.c:243
-msg Your head suddenly aches very painfully!
-mon 63 mspec_used=2
-hero hp=1968
-ret castmu 1
-ret mattacku 0
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=18 @regen_hp allmain.c:662
-rng rn2(85)=34 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(3)=2 @dochug monmove.c:883
-mon 63 mspec_used=1
-hero moves=21 track={"cnt":20,"pnt":20,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call mattacku 63
-rng rnd(20)=18 @mattacku mhitu.c:810
-rng d(1,6)=2 @hitmu mhitu.c:1191
-msg It touches you!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-hero hp=1966
-call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=1 foundyou=1
-rng rn2(10)=8 @choose_monster_spell mcastu.c:111
-rng rn2(4)=2 @cursetxt mcastu.c:81
 ret castmu 0
-ret mattacku 0
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=86 @regen_hp allmain.c:662
-rng rn2(85)=31 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(3)=2 @dochug monmove.c:883
-mon 63 mspec_used=0
-hero moves=22 track={"cnt":21,"pnt":21,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call mattacku 63
-rng rnd(20)=11 @mattacku mhitu.c:810
-rng d(1,6)=1 @hitmu mhitu.c:1191
-msg It touches you!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-hero hp=1965
-call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=1 foundyou=1
-rng rn2(10)=8 @choose_monster_spell mcastu.c:111
-rng rn2(100)=78 @castmu mcastu.c:208
-msg Something casts a spell at you!
-rng d(6,6)=25 @castmu mcastu.c:243
-rng rn2(4)=3 @destroy_arm do_wear.c:3282
-rng rn2(1)=0 @destroy_arm do_wear.c:3297
-msg Your small shield smoulders!
-rng rn2(1)=0 @destroy_arm do_wear.c:3297
-msg Your small shield smoulders further!
-rng rn2(1)=0 @destroy_arm do_wear.c:3297
-msg Your small shield smoulders completely!
-rng rn2(1)=0 @destroy_arm do_wear.c:3297
-msg Your small shield smoulders away!
-rng rn2(100)=67 @obj_resists zap.c:1470
-mon 63 mspec_used=2
-hero pack=[{"o_id":58,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":59,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":62,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
-ret castmu 1
-ret mattacku 0
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=73 @regen_hp allmain.c:662
-rng rn2(85)=44 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(3)=2 @dochug monmove.c:883
-mon 63 mspec_used=1
-hero moves=23 ac=10 track={"cnt":22,"pnt":22,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call mattacku 63
-rng rnd(20)=9 @mattacku mhitu.c:810
-rng d(1,6)=2 @hitmu mhitu.c:1191
-msg It touches you!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-hero hp=1963
-call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=1 foundyou=1
-rng rn2(10)=3 @choose_monster_spell mcastu.c:111
-rng rn2(4)=1 @cursetxt mcastu.c:81
-ret castmu 0
-ret mattacku 0
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=28 @regen_hp allmain.c:662
-rng rn2(85)=83 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=31 @regen_hp allmain.c:662
-rng rn2(85)=52 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=67 @regen_hp allmain.c:662
-rng rn2(85)=11 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=60 @regen_hp allmain.c:662
-rng rn2(85)=28 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=75 @regen_hp allmain.c:662
-rng rn2(85)=61 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=16 @regen_hp allmain.c:662
-rng rn2(85)=10 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(3)=0 @dochug monmove.c:883
-mon 63 mspec_used=0
-hero hp=1964 moves=29 track={"cnt":28,"pnt":28,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=0 foundyou=0
-rng rn2(10)=9 @choose_monster_spell mcastu.c:111
-ret castmu 0
-rng rn2(32)=1 @m_move monmove.c:1963
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 63 x=10 y=6 mtrack=[[9,5],[10,5],[11,6],[12,6]]
+rng rn2(28)=8 @m_move monmove.c:1966
+rng rn2(24)=13 @m_move monmove.c:1966
+rng rn2(32)=18 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 63 x=12 y=7 mtrack=[[11,6],[12,6],[11,5],[12,5]]
 call mattacku 63
 call buzzmu 63 aatyp=255 adtyp=241 damn=0 damd=0
 ret buzzmu 0
 ret mattacku 0
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=4 @regen_hp allmain.c:662
-rng rn2(19)=9 @exercise attrib.c:509
-rng rn2(85)=51 @moveloop_core allmain.c:360
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=11 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-hero hp=1965 moves=30 track={"cnt":29,"pnt":29,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(5)=3 @distfleeck monmove.c:539
+hero moves=12 track={"cnt":11,"pnt":11,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=0 foundyou=0
 rng rn2(10)=4 @choose_monster_spell mcastu.c:111
 ret castmu 0
-rng rn2(32)=12 @m_move monmove.c:1963
-rng rn2(28)=2 @m_move monmove.c:1963
-rng rn2(24)=15 @m_move monmove.c:1963
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 63 x=11 y=7 mtrack=[[10,6],[9,5],[10,5],[11,6]]
+rng rn2(20)=10 @m_move monmove.c:1966
+rng rn2(16)=13 @m_move monmove.c:1966
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 63 x=11 mtrack=[[12,7],[11,6],[12,6],[11,5]]
+call mattacku 63
+call buzzmu 63 aatyp=255 adtyp=241 damn=0 damd=0
+ret buzzmu 0
+ret mattacku 0
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=38 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=47 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=30 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:539
+hero moves=15 track={"cnt":14,"pnt":14,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=0 foundyou=0
+rng rn2(10)=1 @choose_monster_spell mcastu.c:111
+ret castmu 0
+rng rn2(16)=7 @m_move monmove.c:1966
+rng rn2(12)=8 @m_move monmove.c:1966
+rng rn2(20)=3 @m_move monmove.c:1966
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 63 x=10 mtrack=[[11,7],[12,7],[11,6],[12,6]]
+call mattacku 63
+call buzzmu 63 aatyp=255 adtyp=241 damn=0 damd=0
+ret buzzmu 0
+ret mattacku 0
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=38 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+hero moves=16 track={"cnt":15,"pnt":15,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=0 foundyou=0
+rng rn2(10)=7 @choose_monster_spell mcastu.c:111
+ret castmu 0
+rng rn2(12)=7 @m_move monmove.c:1966
+rng rn2(20)=2 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 63 y=6 mtrack=[[10,7],[11,7],[12,7],[11,6]]
 call mattacku 63
 call buzzmu 63 aatyp=255 adtyp=241 damn=0 damd=0
 ret buzzmu 0
 ret mattacku 0
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=60 @regen_hp allmain.c:662
-rng rn2(85)=11 @moveloop_core allmain.c:360
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=8 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+hero moves=17 track={"cnt":16,"pnt":16,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=0 foundyou=0
+rng rn2(10)=7 @choose_monster_spell mcastu.c:111
+ret castmu 0
+rng rn2(32)=13 @m_move monmove.c:1966
+rng rn2(20)=7 @m_move monmove.c:1966
+rng rn2(28)=14 @m_move monmove.c:1966
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 63 x=11 y=5 mtrack=[[10,6],[10,7],[11,7],[12,7]]
+call mattacku 63
+call buzzmu 63 aatyp=255 adtyp=241 damn=0 damd=0
+ret buzzmu 0
+ret mattacku 0
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=70 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=15 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(19)=15 @exercise attrib.c:509
+rng rn2(85)=77 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:539
+hero moves=20 track={"cnt":19,"pnt":19,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=0 foundyou=0
+rng rn2(10)=3 @choose_monster_spell mcastu.c:111
+ret castmu 0
+rng rn2(32)=13 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 63 x=12 y=6 mtrack=[[11,5],[10,6],[10,7],[11,7]]
+call mattacku 63
+call buzzmu 63 aatyp=255 adtyp=241 damn=0 damd=0
+ret buzzmu 0
+ret mattacku 0
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=30 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+hero moves=21 track={"cnt":20,"pnt":20,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=0 foundyou=0
+rng rn2(10)=1 @choose_monster_spell mcastu.c:111
+ret castmu 0
+rng rn2(32)=7 @m_move monmove.c:1966
+rng rn2(20)=5 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 63 x=11 mtrack=[[12,6],[11,5],[10,6],[10,7]]
+call mattacku 63
+call buzzmu 63 aatyp=255 adtyp=241 damn=0 damd=0
+ret buzzmu 0
+ret mattacku 0
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=13 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:539
+hero moves=22 track={"cnt":21,"pnt":21,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=0 foundyou=0
+rng rn2(10)=8 @choose_monster_spell mcastu.c:111
+ret castmu 0
+rng rn2(24)=14 @m_move monmove.c:1966
+rng rn2(20)=7 @m_move monmove.c:1966
+rng rn2(28)=11 @m_move monmove.c:1966
+rng rn2(32)=31 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 63 x=12 y=7 mtrack=[[11,6],[12,6],[11,5],[10,6]]
+call mattacku 63
+call buzzmu 63 aatyp=255 adtyp=241 damn=0 damd=0
+ret buzzmu 0
+ret mattacku 0
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=22 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+hero moves=23 track={"cnt":22,"pnt":22,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=0 foundyou=0
+rng rn2(10)=5 @choose_monster_spell mcastu.c:111
+ret castmu 0
+rng rn2(20)=15 @m_move monmove.c:1966
+rng rn2(16)=0 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 63 x=11 mtrack=[[12,7],[11,6],[12,6],[11,5]]
+call mattacku 63
+call buzzmu 63 aatyp=255 adtyp=241 damn=0 damd=0
+ret buzzmu 0
+ret mattacku 0
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=6 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=38 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=20 @moveloop_core allmain.c:376
+rng rn2(31)=10 @moveloop_core allmain.c:431
+cmd key m
+cmd key s
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=83 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+hero moves=27 track={"cnt":26,"pnt":26,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=0 foundyou=0
+rng rn2(10)=5 @choose_monster_spell mcastu.c:111
+ret castmu 0
+rng rn2(16)=3 @m_move monmove.c:1966
+rng rn2(12)=8 @m_move monmove.c:1966
+rng rn2(20)=4 @m_move monmove.c:1966
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 63 x=10 mtrack=[[11,7],[12,7],[11,6],[12,6]]
+call mattacku 63
+call buzzmu 63 aatyp=255 adtyp=241 damn=0 damd=0
+ret buzzmu 0
+ret mattacku 0
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=2 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:539
+hero moves=28 track={"cnt":27,"pnt":27,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=0 foundyou=0
+rng rn2(10)=3 @choose_monster_spell mcastu.c:111
+ret castmu 0
+rng rn2(12)=3 @m_move monmove.c:1966
+rng rn2(20)=2 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 63 y=6 mtrack=[[10,7],[11,7],[12,7],[11,6]]
+call mattacku 63
+call buzzmu 63 aatyp=255 adtyp=241 damn=0 damd=0
+ret buzzmu 0
+ret mattacku 0
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=61 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+hero moves=29 track={"cnt":28,"pnt":28,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=0 foundyou=0
+rng rn2(10)=8 @choose_monster_spell mcastu.c:111
+ret castmu 0
+rng rn2(32)=3 @m_move monmove.c:1966
+rng rn2(20)=17 @m_move monmove.c:1966
+rng rn2(28)=15 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 63 x=11 y=5 mtrack=[[10,6],[10,7],[11,7],[12,7]]
+call mattacku 63
+call buzzmu 63 aatyp=255 adtyp=241 damn=0 damd=0
+ret buzzmu 0
+ret mattacku 0
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(19)=1 @exercise attrib.c:509
+rng rn2(85)=38 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+hero moves=30 track={"cnt":29,"pnt":29,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call castmu 63 aatyp=255 adtyp=241 damn=0 damd=0 thinks_it_foundyou=0 foundyou=0
+rng rn2(10)=4 @choose_monster_spell mcastu.c:111
+ret castmu 0
+rng rn2(32)=8 @m_move monmove.c:1966
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 63 x=12 y=6 mtrack=[[11,5],[10,6],[10,7],[11,7]]
+call mattacku 63
+call buzzmu 63 aatyp=255 adtyp=241 damn=0 damd=0
+ret buzzmu 0
+ret mattacku 0
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=74 @moveloop_core allmain.c:376

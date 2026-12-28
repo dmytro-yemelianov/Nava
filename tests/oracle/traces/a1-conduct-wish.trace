@@ -75,11 +75,11 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=16 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line food ration
-rng rn2(381)=333 @rnd_otyp_by_namedesc objnam.c:3522
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=3 @mksobj_init mkobj.c:971
+rng rn2(381)=333 @rnd_otyp_by_namedesc objnam.c:3583
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=3 @mksobj_init mkobj.c:978
 msg a - a food ration.
-rng rn2(100)=2 @makewish zap.c:6422
+rng rn2(100)=2 @makewish zap.c:6470
 hero ident=47 pack=[{"o_id":46,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1,"invlet":97}]
 cmd key #
 cmd ext conduct
@@ -94,6 +94,6 @@ win  You have never had a pet.
 win  You have never genocided any monsters.
 win  You have never polymorphed an object.
 win  You have never changed form.
-win  You have used 1 wish.
+win  You have attempted 1 wish.
 win  You haven't wished for any artifacts.
 cmd key \e

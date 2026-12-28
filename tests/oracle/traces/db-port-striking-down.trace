@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1442573107
 # now: 1797163200
+# script-hash: 7dc3f653249ba489
 # end-St: 18/01
 # end-Dx: 12
 # end-Co: 18
@@ -78,39 +79,39 @@ ask In what direction?
 cmd yn >
 rng rn2(19)=16 @exercise attrib.c:509
 msg The drawbridge collapses into the moat!
-rng rn2(6)=3 @destroy_drawbridge dbridge.c:949
-rng rn2(2)=0 @destroy_drawbridge dbridge.c:953
-rng rn2(2)=1 @destroy_drawbridge dbridge.c:953
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(6)=3 @destroy_drawbridge dbridge.c:961
+rng rn2(2)=0 @destroy_drawbridge dbridge.c:965
+rng rn2(2)=1 @destroy_drawbridge dbridge.c:965
+rng rnd(2)=1 @next_ident mkobj.c:528
 rng rn2(8)=4 @scatter explode.c:847
 rng rnd(1)=1 @scatter explode.c:853
-rng rn2(2)=1 @destroy_drawbridge dbridge.c:953
-rng rn2(2)=1 @destroy_drawbridge dbridge.c:953
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(2)=1 @destroy_drawbridge dbridge.c:965
+rng rn2(2)=1 @destroy_drawbridge dbridge.c:965
+rng rnd(2)=1 @next_ident mkobj.c:528
 rng rn2(8)=3 @scatter explode.c:847
 rng rnd(1)=1 @scatter explode.c:853
-rng rn2(20)=16 @water_damage trap.c:4774
-rng rn2(2)=1 @destroy_drawbridge dbridge.c:953
-rng rn2(2)=1 @destroy_drawbridge dbridge.c:953
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(20)=16 @water_damage trap.c:4792
+rng rn2(2)=1 @destroy_drawbridge dbridge.c:965
+rng rn2(2)=1 @destroy_drawbridge dbridge.c:965
+rng rnd(2)=1 @next_ident mkobj.c:528
 rng rn2(8)=6 @scatter explode.c:847
 rng rnd(1)=1 @scatter explode.c:853
-rng rn2(20)=3 @water_damage trap.c:4774
+rng rn2(20)=3 @water_damage trap.c:4792
 msg You are blown apart by flying debris.
 ask Die?
 cmd yn n
 msg OK, so you don't die.
 rng rn2(19)=9 @exercise attrib.c:509
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=5 @regen_hp allmain.c:662
-rng rn2(76)=48 @moveloop_core allmain.c:360
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=5 @regen_hp allmain.c:684
+rng rn2(76)=48 @moveloop_core allmain.c:376
 msg You survived that attempt on your life.
 sq 11 5 typ=17 flags=0 pile=[{"o_id":36,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"oeroded":1,"known":1,"dknown":1,"age":1}]
 sq 13 5 pile=[{"o_id":35,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"known":1,"dknown":1,"age":1}]
 sq 11 6 pile=[{"o_id":37,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"known":1,"dknown":1,"age":1}]
 hero hp=141 moves=2 ident=38 track={"cnt":1,"pnt":1,"sq":[[12,5]]} pack=[{"o_id":33,"otyp":417,"quan":1,"spe":5,"corpsenm":-1,"owt":7,"dknown":1,"age":1,"invlet":97}]
 cmd key s
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=66 @regen_hp allmain.c:662
-rng rn2(76)=25 @moveloop_core allmain.c:360
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=66 @regen_hp allmain.c:684
+rng rn2(76)=25 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[12,5],[12,5]]}
