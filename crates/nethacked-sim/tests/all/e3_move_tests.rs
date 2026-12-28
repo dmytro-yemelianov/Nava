@@ -1,7 +1,7 @@
 //! M9 E3: what the monster's move did otherwise than C (F242), and what comes after a question
 //! asked inside it (F234).
 
-use nethacked_data::{MonsterSpeciesId as M, Prop};
+use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop};
 
 #[allow(dead_code)]
 #[path = "support/one_hero.rs"]
@@ -9,7 +9,7 @@ mod one_hero;
 #[path = "support/walk.rs"]
 mod walk;
 
-use walk::{at, grant, room, spawn, HERO};
+use walk::{at, give, grant, room, spawn, HERO};
 
 // C: monmove.c m_move_aggress
 #[test]
@@ -49,4 +49,26 @@ fn conflict_asks_nothing_of_a_peaceful_one_that_has_done_its_move() {
         w.rng.get_word_pos() - before
     };
     assert_eq!(draws(true), draws(false));
+}
+
+// C: monmove.c dochug
+#[test]
+fn a_leprechaun_beside_a_purse_steals_and_does_not_step_aside() {
+    for (purse, steps) in [(100, false), (0, true)] {
+        let mut left = 0;
+        for seed in 0..40 {
+            let mut w = room();
+            one_hero::dice(&mut w, seed);
+            w.player_gold = purse;
+            let beside = at(HERO.0 + 1, HERO.1);
+            let thief = spawn(&mut w, M::LEPRECHAUN, beside);
+            // richer than she is, it would step away
+            let gold = give(&mut w, thief, K::GOLD_PIECE);
+            w.arena.items[gold].quantity = 1000;
+            w.dochugw(thief, true, &mut Vec::new());
+            let robbed = w.player_gold < purse; // then it teleports away
+            left += u32::from(!robbed && w.arena.actors[thief].coord != beside);
+        }
+        assert_eq!(left > 0, steps, "{purse}: {left}");
+    }
 }
