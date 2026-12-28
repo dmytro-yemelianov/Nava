@@ -336,3 +336,22 @@ fn a_shapeshifter_takes_a_nasty_form_or_the_one_below_it() {
         assert_eq!(species(&w, mon), form, "{cham:?} rolled {nth}");
     }
 }
+
+// C: mon.c newcham: in the endgame a player monster's " the <rank>" goes
+#[test]
+fn an_endgame_player_monster_loses_its_title_in_another_shape() {
+    for (endgame, want) in [(true, "Ragnar"), (false, "Ragnar the Plunderer")] {
+        let mut w = hero();
+        if endgame {
+            w.current_branch = nethacked_types::BranchId::ElementalPlanes;
+        }
+        let man = monster(&mut w, "barbarian", 11);
+        w.arena.actors[man].mon.mgivenname = Some("Ragnar the Plunderer".into());
+        let to = mndx(&w, Pm::JACKAL);
+        said(&mut w, |w, ev| {
+            assert!(w.newcham(man, Some(to), 0, false, ev))
+        });
+        let name = w.arena.actors[man].mon.mgivenname.as_deref();
+        assert_eq!(name, Some(want), "endgame {endgame}");
+    }
+}
