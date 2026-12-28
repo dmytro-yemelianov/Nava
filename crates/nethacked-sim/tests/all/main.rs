@@ -46,6 +46,7 @@ mod door_diagonal_tests;
 mod drawbridge_tests;
 mod drop_line_tests;
 mod e1_teleport_tests;
+mod e3_move_tests;
 mod elements_tests;
 mod encumbrance_tests;
 mod end_tests;
