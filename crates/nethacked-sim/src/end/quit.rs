@@ -47,8 +47,9 @@ impl SimulationWorld {
 
     /// What she was using is used up; what was thrown or kicked, and the ball and the chain off
     /// the map, are put on it.
-    // decided: C's `dosave0` calls it too, for a save that a hangup makes in the middle of a
-    // command: the system
+    // decided: C's `dosave0` calls it too, and what was in use, thrown or kicked matters there
+    // only for a save that a hangup makes in the middle of a command: the system. The ball and
+    // the chain are `before_dosave`'s
     // C: end.c done_object_cleanup
     pub(crate) fn done_object_cleanup(&mut self, events: &mut Vec<GameEvent>) {
         // restore.c inven_inuse(TRUE)
@@ -70,8 +71,24 @@ impl SimulationWorld {
                 self.stackobj(obj, events);
             }
         }
-        // swallowed or between levels, they were off the map
+        self.ball_onto_the_map(events);
+    }
+
+    /// The ball and the chain of a hero swallowed or between levels, which are off the map.
+    // C: end.c done_object_cleanup, its ball and chain
+    fn ball_onto_the_map(&mut self, events: &mut Vec<GameEvent>) {
         self.lift_covet_and_placebc(OVERRIDE_RESTRICTION, events);
+    }
+
+    /// The save that ends the session puts the ball and the chain of a swallowed hero on the
+    /// map. One at a question, which C does not have, leaves them.
+    // C: save.c dosave0
+    pub fn before_dosave(&mut self) -> Vec<GameEvent> {
+        let mut events = Vec::new();
+        if self.pending.is_none() {
+            self.ball_onto_the_map(&mut events);
+        }
+        events
     }
 
     /// C `should_query_disclose_option(category, &defquery)`: whether the question is asked, and

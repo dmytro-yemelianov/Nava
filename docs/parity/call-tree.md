@@ -13,9 +13,9 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | done | 3222 | 2848 | 374 | 9,666 | 374 | 808 |
 | M6b | 338 | 320 | 18 | 541 | 6 | 57 |
 | M6c | 72 | 70 | 2 | 30 | 3 | 29 |
-| M8 | 214 | 159 | 55 | 1,349 | 2 | 58 |
+| M8 | 214 | 159 | 55 | 1,349 | 2 | 62 |
 | ui | 1234 | 304 | 930 | 24,356 | 29 | 110 |
-| **all** | 5080 | 3701 | 1379 | 35,942 | 414 | 1062 |
+| **all** | 5080 | 3701 | 1379 | 35,942 | 414 | 1066 |
 
 ## The plan's tree (M8c)
 
@@ -499,7 +499,7 @@ Silent calls are in italics.
 | hack.c `weight_cap` | *`float_vs_flight`*, *`on_level`*, `Boots_on` (callback) |
 | iactions.c `itemactions_pushkeys` | *`cmdq_add_key`*, `doengrave` (callback) |
 | insight.c `attributes_enlightenment` | *`on_level`* |
-| insight.c `background_enlightenment` | *`on_level`* |
+| insight.c `background_enlightenment` | *`In_quest`*, *`depth`*, *`dunlev`*, *`observable_depth`*, *`on_level`* |
 | insight.c `mstatusline` | *`dmgtype_fromattack`*, *`sticks`* |
 | insight.c `one_characteristic` | *`uasmon_maxStr`* |
 | insight.c `show_achievements` | *`remove_achievement`* |

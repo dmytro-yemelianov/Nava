@@ -345,7 +345,7 @@ fn ended(
 ) -> Found {
     let before = asks.iter().position(|q| is_end_question(q));
     let before = &asks[..before.unwrap_or(asks.len())];
-    let unasked = questions::not_asked(actual, before, ours);
+    let unasked = questions::before_the_end(actual, before, &ours);
     let found = match catch_unwind(AssertUnwindSafe(|| end(actual, told, log))) {
         Ok(found) => found,
         Err(p) => {

@@ -144,7 +144,7 @@ impl SimulationWorld {
         self.first_look(&mut events);
         let asks = !new_game && self.explore_deferred(&mut events);
         let before = events.len();
-        self.turn_clock(Clock::starting(now));
+        self.turn_clock(Clock::starting(now), true);
         self.progress.history.urealtime.start_timing = Some(now);
         self.progress.history.birthday.get_or_insert(now);
         if self.clock.full_moon() {
@@ -166,13 +166,14 @@ impl SimulationWorld {
         events
     }
 
-    /// The time of the host is `clock`. The luck of another day goes, that of its day comes.
+    /// The time of the host is `clock`. The luck of the old day goes, that of its day comes: of
+    /// the same day too where a `session` starts, as each step stops at the limits of Luck.
     // C: parts of save.c dosave0 and allmain.c moveloop_preamble
-    pub(crate) fn turn_clock(&mut self, clock: Clock) {
+    pub(crate) fn turn_clock(&mut self, clock: Clock, session: bool) {
         let day = |c: &Clock| (c.full_moon(), c.friday13);
         let (old, new) = (day(&self.clock), day(&clock));
         self.clock = clock;
-        if old == new {
+        if old == new && !session {
             return;
         }
         let luck = [(old.0, -1), (old.1, 1), (new.0, 1), (new.1, -1)];

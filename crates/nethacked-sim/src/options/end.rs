@@ -181,7 +181,7 @@ pub(super) fn playmode(o: &mut Options, change: Change, out: &mut SetOutcome) ->
     };
     o.playmode = if starts("normal") || value.eq_ignore_ascii_case("play") {
         PlayMode::Normal
-    } else if starts("explore") || starts("discovery") {
+    } else if starts("explor") || starts("discov") {
         PlayMode::Explore
     } else if starts("debug") || starts("wizard") {
         PlayMode::Debug
@@ -239,5 +239,11 @@ mod tests {
             ["Values for scores:top and scores:around must not be negative."]
         );
         assert!(!o.set("playmode:easy").accepted);
+        // GR39-5: C compares the first six letters
+        for word in ["discover", "explor", "DISCOV", "discoverX"] {
+            let mode = after(&format!("playmode:{word}")).options.playmode;
+            assert_eq!(mode, PlayMode::Explore, "{word}");
+        }
+        assert!(!o.set("playmode:explo").accepted);
     }
 }

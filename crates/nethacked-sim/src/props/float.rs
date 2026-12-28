@@ -157,6 +157,9 @@ impl SimulationWorld {
             self.float_down_lets_go(events);
             no_msg = self.float_down_into_liquid(events);
         }
+        if self.landing_waits(ball_trap) {
+            return true; // `float_down_goes_on` has the rest
+        }
         let trap = ball_trap.or_else(|| self.trap_square_here());
         if ball_trap.is_none() {
             self.float_down_tells(emask, no_msg, events); // C's `trap` is not set yet
@@ -241,11 +244,6 @@ impl SimulationWorld {
     /// picked up unless she left the level.
     // C: trap.c float_down
     fn float_down_meets(&mut self, trap: Option<Coord>, events: &mut Vec<GameEvent>) {
-        if let (true, Some(PendingQuestion::Position(q))) = (self.drown_waits(), &mut self.pending)
-        {
-            q.after_drown = Some(AfterDrown::Lands { trap }); // the answer comes back here
-            return;
-        }
         let level = (self.current_branch, self.depth);
         let trap = trap.and_then(|at| Some((at, self.trap_at(at)?)));
         let springs = |w: &Self, t| match t {
@@ -260,6 +258,18 @@ impl SimulationWorld {
         if floor && !self.plight.uswallow && level == (self.current_branch, self.depth) {
             self.autopickup(AfterPickup::Nothing, events);
         }
+    }
+
+    /// Whether C is still in `drown`, which asks where to teleport: the rest of `float_down`
+    /// comes after the answer, and the question keeps it.
+    fn landing_waits(&mut self, ball_trap: Option<Coord>) -> bool {
+        if !self.drown_waits() {
+            return false;
+        }
+        if let Some(PendingQuestion::Position(q)) = &mut self.pending {
+            q.after_drown = Some(AfterDrown::Lands { trap: ball_trap });
+        }
+        true
     }
 
     /// The rest of `float_down` once the drowning hero said where to teleport: `drown` was

@@ -72,6 +72,9 @@ pub struct MoveLoop {
     pub turn_rest: Option<crate::turn_rest::TurnRest>,
     /// The rest of a prayer while a question asked in it waits.
     pub prayer_rest: Option<crate::turn_rest::PrayerRest>,
+    /// The rest of a landing while a question of the teleport before it waits.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lands_rest: Option<crate::turn_rest::LandsRest>,
     /// The game is new, and its player not yet welcomed.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub new_game: bool,

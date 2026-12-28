@@ -200,6 +200,7 @@ mod m8c_mode_tests;
 mod m8c_rest_tests;
 mod m8c_y2_tests;
 mod m8c_y4_tests;
+mod m8c_y5_tests;
 mod makemon_tests;
 mod map_object_tests;
 mod mattackm_tests;
