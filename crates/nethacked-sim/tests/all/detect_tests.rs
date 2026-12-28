@@ -120,3 +120,27 @@ fn terrain_shows_the_known_map_and_takes_no_time() {
     leave_the_map(&mut w);
     assert_eq!(w.scheduler.turn, turn);
 }
+
+// C: detect.c use_crystal_ball, level_distance: a symbol of nothing shows a special level
+#[test]
+fn a_ball_asked_for_no_symbol_says_how_far_a_level_is() {
+    let mut w = hero();
+    w.progress.attr_base[Attr::Int.index()] = 25;
+    let ball = carry_spe(&mut w, K::CRYSTAL_BALL, Buc::Blessed, 3);
+    let item = index(&w, ball);
+    act(&mut w, ActionAst::Apply(item));
+    let said = act(&mut w, ActionAst::Answer(Reply::Text("9".into())));
+    // every special level lies under the first one
+    let far = [
+        "far below.",
+        "below you.",
+        "just below.",
+        "far away.",
+        "away below you.",
+        "in the distance.",
+    ];
+    let seen = said
+        .iter()
+        .find(|l| l.starts_with("You see ") && far.iter().any(|d| l.ends_with(d)));
+    assert!(seen.is_some(), "{said:?}");
+}

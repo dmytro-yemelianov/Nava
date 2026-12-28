@@ -77,6 +77,11 @@ fn the_tutorial_puts_her_things_aside_and_feeds_her_once() {
         "{lines:?}"
     );
     assert!(pack(&w).is_empty() && w.progress.tutorial.aside.is_some());
+    // C: dat/tut-1.lua's six magic portals, trap.c traps
+    let portal = |t: &&nethacked_types::TrapRecord| {
+        t.trap_type == nethacked_types::TrapType::MagicPortal
+    };
+    assert_eq!(w.level.traps.values().filter(portal).count(), 6);
     w.player_nutrition = 147;
     let fed = |lines: Vec<String>| lines.iter().any(|l| l.ends_with("eaten with 'e'"));
     assert!(fed(act(&mut w, ActionAst::Wait)));
