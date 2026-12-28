@@ -195,6 +195,8 @@ pub use invent::{
 pub use makemon::ClassPick;
 pub use moveloop::MoveLoop;
 pub use mtravel::Arrival;
+pub use mtravel::{CANDROWN_VS_LIQUID, NONFLYER_VS_LIQUID, TERRAIN_FALLOUT_MASK};
+pub use mtravel::{MON_OFF_MAP_BITS, MON_PARKED};
 pub use object_timers::{
     ObjectTimer, ObjectTimerError, ObjectTimerKind, ObjectTimerQueue, ObjectTimerTarget,
 };

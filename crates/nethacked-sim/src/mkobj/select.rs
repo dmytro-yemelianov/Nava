@@ -76,11 +76,13 @@ impl SimulationWorld {
         class_of(probs, self.rnd(100))
     }
 
-    /// The type a draw on the class's total falls on: C's types by
-    /// `oc_prob`, then the pack's own. `None`, with no draw, for a class
-    /// without chances.
-    // C: mkobj.c mkobj
-    fn random_type(&mut self, class: ItemClass) -> Option<ObjIdx> {
+    /// C `mkobj_otyp_from_oclass(oclass)` of one class: the type a draw on
+    /// the class's total falls on, C's types by `oc_prob`, then the pack's
+    /// own. `None`, with no draw, for a class without chances. C's
+    /// `RANDOM_CLASS` is [`Self::mkobj`], its `SPBOOK_no_NOVEL`
+    /// [`Self::rnd_spellbook`].
+    // C: mkobj.c mkobj_otyp_from_oclass
+    pub(crate) fn random_type(&mut self, class: ItemClass) -> Option<ObjIdx> {
         let total = u32::try_from(self.oclass_prob_total(class)).unwrap_or(0);
         if total == 0 {
             return None;
