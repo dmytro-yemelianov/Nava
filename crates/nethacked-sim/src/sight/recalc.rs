@@ -106,7 +106,7 @@ impl SimulationWorld {
             }
             let at = m.coord;
             self.shows_up(mon);
-            if seen.contains(&at) {
+            if seen.contains(at) {
                 self.level.remembered_unseen.remove(&at);
             }
         }

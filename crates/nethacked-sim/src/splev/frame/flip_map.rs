@@ -1,8 +1,6 @@
 //! C `sp_lev.c` `flip_level`: the squares themselves, and what the hero remembers of them.
 
-use std::collections::HashMap;
-
-use nethacked_dungeon::Posed;
+use nethacked_dungeon::{Grid, Posed};
 use nethacked_types::{Coord, DbDir, Tile};
 
 use super::flip::{swapbits, Flip};
@@ -14,7 +12,7 @@ fn at(x: i32, y: i32) -> Coord {
 }
 
 /// What a map has for the two squares changes places.
-fn swap_in<T>(map: &mut HashMap<Coord, T>, a: Coord, b: Coord) {
+fn swap_in<T>(map: &mut Grid<Option<T>>, a: Coord, b: Coord) {
     let (of_a, of_b) = (map.remove(&a), map.remove(&b));
     of_a.and_then(|v| map.insert(b, v));
     of_b.and_then(|v| map.insert(a, v));

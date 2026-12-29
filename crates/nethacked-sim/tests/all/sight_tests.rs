@@ -188,7 +188,7 @@ fn the_far_wall_of_a_lit_hall_is_seen() {
 fn a_dark_room_shows_the_next_squares_only() {
     let w = open_floor(20, 9, false, at(8, 4));
     let (seen, _) = w.compute_perception();
-    let next = |c: &Coord| c.x.abs_diff(8) <= 1 && c.y.abs_diff(4) <= 1;
+    let next = |c: Coord| c.x.abs_diff(8) <= 1 && c.y.abs_diff(4) <= 1;
     assert_eq!(seen.len(), 9);
     assert!(seen.iter().all(next));
     // what she could see does not ask for light
@@ -260,7 +260,7 @@ fn a_lamp_lights_its_circle() {
     };
     let (seen, _) = w.compute_perception();
     assert_eq!(seen.len(), 7 + 2 * (7 + 5 + 3));
-    assert!(seen.iter().all(|c| circle(at(8, 5), *c)));
+    assert!(seen.iter().all(|c| circle(at(8, 5), c)));
     // on the floor in a corner it lights what it reaches, the two squares of
     // stone next to it as well, and she sees that
     w.arena.items[lamp].location = ItemLocation::Floor(at(20, 0));
@@ -306,7 +306,7 @@ fn a_moving_candle_lights_the_old_square_until_the_recalculation() {
     w.arena.actors[gnome].coord = at(12, 5);
     assert!(w.cansee(at(20, 5)) && !w.cansee(at(12, 5)), "the old view");
     // the map is drawn after the recalculation
-    assert!(w.compute_perception().0.contains(&at(12, 5)));
+    assert!(w.compute_perception().0.contains(at(12, 5)));
     w.vision_recalc();
     assert!(!w.cansee(at(20, 5)) && w.cansee(at(12, 5)));
 }
@@ -390,7 +390,7 @@ fn a_door_changes_the_view_with_the_next_recalculation() {
     assert!(!w.does_block(door) && w.vision.full_recalc);
     assert!(!w.cansee(beyond) && !w.couldsee(beyond));
     // the map is drawn after a recalculation
-    assert!(w.compute_perception().0.contains(&beyond));
+    assert!(w.compute_perception().0.contains(beyond));
     w.vision_recalc();
     assert!(w.cansee(beyond) && !w.vision.full_recalc);
     set(&mut w, DoorState::Closed);

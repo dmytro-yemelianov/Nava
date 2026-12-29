@@ -109,7 +109,7 @@ fn hidden_spot(s: &AgentSession) -> (i32, i32) {
         for x in 0..nethacked_sim::COLNO {
             let c = nethacked_sim::Coord::new_unchecked(x, y);
             let (dx, dy) = (x as i32 - here.x as i32, y as i32 - here.y as i32);
-            if w.level.is_passable(c) && !seen.contains(&c) && dx * dx + dy * dy < 100 {
+            if w.level.is_passable(c) && !seen.contains(c) && dx * dx + dy * dy < 100 {
                 return (dx, dy);
             }
         }

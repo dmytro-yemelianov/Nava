@@ -2,7 +2,7 @@
 //! stairs, and what is above and below her: C dungeon.c u_on_newpos,
 //! u_on_rndspot, ceiling, surface.
 
-use std::collections::HashSet;
+use nethacked_dungeon::Squares;
 
 use nethacked_data::mondata::{digests, enfolds, is_animal};
 use nethacked_dungeon::room::rtype::{SHOPBASE, TEMPLE, VAULT};
@@ -119,7 +119,7 @@ impl SimulationWorld {
         // is that of the square she leaves
         let cansee = match looks {
             true => self.compute_perception().0,
-            false => HashSet::new(),
+            false => Squares::default(),
         };
         if let Some(hero) = self.arena.actors.get_mut(self.player_id) {
             hero.coord = c;

@@ -10,13 +10,13 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3241 | 2872 | 369 | 9,298 | 495 | 839 |
+| done | 3241 | 2872 | 369 | 9,298 | 495 | 832 |
 | M6b | 340 | 322 | 18 | 541 | 8 | 54 |
 | M6c | 72 | 70 | 2 | 30 | 4 | 28 |
 | M8 | 215 | 159 | 56 | 1,356 | 2 | 62 |
-| ui | 1252 | 340 | 912 | 23,694 | 31 | 113 |
+| ui | 1252 | 340 | 912 | 23,694 | 31 | 112 |
 | ? | 6 | 0 | 6 | 132 | 0 | 0 |
-| **all** | 5126 | 3763 | 1363 | 35,051 | 540 | 1096 |
+| **all** | 5126 | 3763 | 1363 | 35,051 | 540 | 1088 |
 
 ## The plan's tree (M9a)
 
@@ -70,7 +70,6 @@ Silent calls are in italics.
 | allmain.c `maybe_do_tutorial` | *`assign_level`* |
 | allmain.c `moveloop` | `moveloop_core`, `moveloop_preamble` |
 | allmain.c `moveloop_core` | *`on_level`* |
-| allmain.c `moveloop_preamble` | *`initrack`* |
 | allmain.c `newgame` | `obj_delivery` |
 | allmain.c `regen_hp` | *`on_level`* |
 | apply.c `can_grapple_location` | *`isok`* |
@@ -223,7 +222,7 @@ Silent calls are in italics.
 | display.c `see_monsters` | `see_wsegs` |
 | display.c `see_nearby_objects` | *`isok`* |
 | display.c `shieldeff` | *`In_hell`*, *`In_mines`*, *`on_level`* |
-| display.c `swallowed` | *`In_hell`*, *`In_mines`*, *`isok`*, *`on_level`* |
+| display.c `swallowed` | *`In_hell`*, *`In_mines`*, *`on_level`* |
 | display.c `under_water` | *`isok`*, *`on_level`* |
 | display.c `unmap_invisible` | *`isok`* |
 | display.c `unmap_object` | *`In_hell`*, *`In_mines`*, *`on_level`*, *`t_at`* |
@@ -248,7 +247,6 @@ Silent calls are in italics.
 | do.c `u_stuck_cannot_go` | *`dmgtype_fromattack`*, *`sticks`* |
 | do.c `wipeoff` | *`incr_itimeout`*, *`set_itimeout`* |
 | do_name.c `distant_monnam` | *`on_level`* |
-| do_name.c `do_mgivenname` | *`isok`* |
 | do_name.c `docall` | *`carrying`* |
 | do_name.c `docallcmd` | *`cmdq_clear`*, `do_mgivenname`, `donamelevel`, `namefloorobj`, `rename_disco` |
 | do_name.c `mon_nam_too` | `pronoun_gender` |
@@ -472,7 +470,6 @@ Silent calls are in italics.
 | mkmaze.c `restore_waterlevel` | *`on_level`* |
 | mkmaze.c `set_levltyp_lit` | *`isok`* |
 | mkmaze.c `setup_waterlevel` | *`In_hell`*, *`In_mines`*, *`on_level`* |
-| mkobj.c `add_to_migration` | *`simpleonames`* |
 | mkobj.c `bill_dummy_object` | *`free_omid`* |
 | mkobj.c `copy_oextra` | *`copy_mextra`* |
 | mkobj.c `corpse_revive_type` | *`get_mtraits`* |
@@ -509,7 +506,7 @@ Silent calls are in italics.
 | mon.c `make_corpse` | *`dmgtype`*, *`free_mgivenname`* |
 | mon.c `maybe_set_terrain_effects` | *`on_level`* |
 | mon.c `mcalcdistress` | *`iter_mons`* |
-| mon.c `meatbox` | *`isok`*, `obj_extract_self` |
+| mon.c `meatbox` | `obj_extract_self` |
 | mon.c `meatcorpse` | *`nxtobj`*, *`sobj_at`* |
 | mon.c `meatobj` | `obj_extract_self` |
 | mon.c `mfndpos` | *`In_hell`*, *`In_mines`*, *`on_level`* |
@@ -563,7 +560,6 @@ Silent calls are in italics.
 | mthrowu.c `u_catch_thrown_obj` | `calc_capacity` |
 | muse.c `find_offensive` | *`mon_knows_traps`*, *`noteleport_level`*, *`on_level`* |
 | muse.c `hero_behind_chokepoint` | *`xytodir`* |
-| muse.c `mon_likes_objpile_at` | *`isok`* |
 | muse.c `munslime` | *`attacktype_fordmg`* |
 | muse.c `rnd_defensive_item` | *`attacktype`* |
 | muse.c `rnd_misc_item` | *`attacktype`* |
@@ -688,7 +684,6 @@ Silent calls are in italics.
 | read.c `seffect_magic_mapping` | *`on_level`* |
 | read.c `seffects` | `seffect_blank_paper` |
 | read.c `valid_cloud_pos` | *`isok`* |
-| region.c `add_region` | *`isok`* |
 | region.c `clear_regions` | *`free_region`* |
 | region.c `expire_gas_cloud` | *`does_block`*, *`unblock_point`* |
 | region.c `make_gas_cloud` | *`In_hell`*, *`In_mines`*, *`on_level`* |
@@ -718,7 +713,6 @@ Silent calls are in italics.
 | shk.c `delete_contents` | `obj_extract_self` |
 | shk.c `finish_paybill` | *`isok`* |
 | shk.c `globby_bill_fixup` | *`next_shkp`* |
-| shk.c `litter_getpos` | *`isok`* |
 | shk.c `litter_scatter` | `obj_extract_self`, `remove_object` |
 | shk.c `make_itemized_bill` | *`sortbill_cmp` (callback)* |
 | shk.c `money2mon` | *`findgold`*, `remove_worn_item` |
