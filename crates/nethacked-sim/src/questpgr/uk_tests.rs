@@ -138,6 +138,7 @@ fn all_uk(line: &str, facts: &Facts) {
 #[test]
 fn every_translated_line_renders_for_every_hero() {
     for role in ROLES.iter() {
+        // static-ok: a test walks every role of C
         // static-ok: a test over every role
         for female in [false, true] {
             let w = hero(role.id, female);
@@ -163,6 +164,7 @@ const CODES: [&str; 20] = [
 #[test]
 fn every_code_has_every_case_for_every_hero() {
     for role in ROLES.iter() {
+        // static-ok: a test walks every role of C
         // static-ok: a test over every role
         for female in [false, true] {
             let w = hero(role.id, female);
@@ -200,6 +202,7 @@ fn a_name_of_the_tables_is_the_one_the_game_shows() {
     let uk = |line: &str, facts: &Facts| quest::render(line, facts);
     let same = |a: String, b: String| assert_eq!(a.to_lowercase(), b.to_lowercase());
     for role in ROLES.iter() {
+        // static-ok: a test walks every role of C
         // static-ok: a test over every role
         let w = hero(role.id, false);
         let mut f = w.quest_facts();

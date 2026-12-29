@@ -9,12 +9,12 @@ The board of M8d is in the git history (`a0e839372`).
 | P | orchestrator | Opus | done | |  |
 | P review | orchestrator | Opus | done | | 54 findings confirmed and put into the plan |
 | R1 | bones | Sonnet | done | `6fc7e5c57` | two true gaps: F89 to U2, F224 to E2 |
-| Q1 | lore | Sonnet | running | |  |
+| Q1 | lore | Sonnet | done | `a282f8dbd` | the section common, the legend, the curses and the arrivals are Ukrainian |
 | E0 | rest | Opus | running | |  |
 | E3 | beasts | Opus | running | |  |
 | K1 | oracle | Sonnet | running | |  |
-| Q2 | lore | Sonnet | waits | |  |
-| Q3 | book | Sonnet | waits | |  |
+| Q2 | lore | Sonnet | running | | |
+| Q3 | book | Sonnet | running | | |
 | E1 | rest | Opus | waits | |  |
 | E2 | rest | Opus | waits | |  |
 | U1 | surface | Sonnet | waits | |  |
