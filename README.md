@@ -11,7 +11,7 @@ NetHackED is a Rust reimplementation of **NetHack** 5.0.1 (derived from its sour
 ![NetHackED in the browser](docs/images/play-pixel.png)
 
 
-**Version 1.0.0.** Of 543 player-visible NetHack 5.0 features audited against the C source, 539 work as in C and 4 are left out by decision. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md). This is an independent port: a difference that no test or trace has met can still be in it.
+**Version 1.0.0.** Of 544 player-visible NetHack 5.0 features audited against the C source, 540 work as in C and 4 are left out by decision. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md). This is an independent port: a difference that no test or trace has met can still be in it.
 
 **1.0.0 (M8e).** `number_pad` and the inventory window that stays open (`perm_invent`) work in the terminal and the page, and `O` has the options that change the status line, the colours of menus and the message types. A tap or click on the map does what C's mouse does. `^A` and `^P` behave as C's, `nethacked -s` lists the scores, and the Ukrainian game has the quest, the Wizard's insults and the arrival messages in Ukrainian. Games saved by an earlier version are not supported.
 
@@ -23,6 +23,7 @@ NetHackED is a Rust reimplementation of **NetHack** 5.0.1 (derived from its sour
 - Sound hooks and the status line's highlights.
 - The debug-mode commands that are tools for NetHack's developers.
 - C's other menu styles: there is only the full one.
+- The symbol sets (`symset`, `roguesymset`) and the options `runmode`, `msghistory` and `use_inverse`.
 
 **[v0.20.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.20.0) (M8d, NetHack 5.0.1).** The port follows NetHack 5.0.1 in place of 5.0.0 with 30 of its later fixes, and nothing else is new. Among what a player meets: a thrown or swung aklys on its tether, explosions of bags, wands destroyed while they are zapped, wishes counted with the refused ones, questions that name the container, monsters that change shape over water or lava, and three wands that are rarer or commoner. Games saved by an earlier version are not supported.
 

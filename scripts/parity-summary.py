@@ -2,7 +2,8 @@
 """Count feature statuses in the parity tables and keep docs/parity/README.md in sync.
 
 Each table in docs/parity/<area>.md has a column whose header contains "Status";
-its cells start with ✅ PRESENT, 🟡 PARTIAL, ❌ MISSING or ❔ UNSURE. Rows are
+its cells start with ✅ PRESENT, 🟡 PARTIAL, ❌ MISSING or ❔ UNSURE, and a row
+under such a header without one is an error. Rows are
 grouped by the nearest "## " heading or bold section row ("| **...** |").
 
   python3 scripts/parity-summary.py          # rewrite the summary block in README.md
@@ -26,34 +27,54 @@ BEGIN, END = "<!-- parity-summary:begin -->", "<!-- parity-summary:end -->"
 
 
 def cells(line: str) -> list[str]:
-    return [c.strip() for c in line.strip().strip("|").split("|")]
+    """The cells of a table line; a pipe that is escaped or inside backticks splits nothing.
+    A pipe with a space on each side ends a cell though a stray backtick is open."""
+    body = line.strip().removeprefix("|")
+    out = [""]
+    for match in re.finditer(r"\\.|(`+)(?:(?! \| ).)*?\1|.", body):
+        token = match.group(0)
+        if token == "|":
+            out.append("")
+        else:
+            out[-1] += token
+    if len(out) > 1 and not out[-1]:
+        out.pop()
+    return [c.strip() for c in out]
+
+
+def is_rule(line: str) -> bool:
+    """The `|---|---:|` line under a table's header."""
+    return line.startswith("|") and all(re.fullmatch(r":?-+:?", c) for c in cells(line))
 
 
 def count(path: Path) -> list[tuple[str, dict[str, int]]]:
     sections: list[tuple[str, dict[str, int]]] = []
     section = "General"
     status_col = None
-    for line in path.read_text(encoding="utf-8").splitlines():
+    lines = path.read_text(encoding="utf-8").splitlines()
+    for number, line in enumerate(lines, 1):
         if line.startswith("## "):
             section = line[3:].strip()
             status_col = None
             continue
         if not line.startswith("|"):
             continue
+        if is_rule(line):
+            continue
         row = cells(line)
-        if any("status" in c.lower() for c in row) and not any(
-            s in " ".join(row) for s in STATUSES
-        ):
+        header = number < len(lines) and is_rule(lines[number])
+        if header and any("status" in c.lower() for c in row):
             status_col = next(i for i, c in enumerate(row) if "status" in c.lower())
             continue
         if row and re.fullmatch(r"\*\*.+\*\*", row[0]) and all(not c for c in row[1:]):
             section = row[0].strip("*").strip()
             continue
-        if status_col is None or status_col >= len(row):
+        if status_col is None:
             continue
-        m = re.match(r"^\W*(PRESENT|PARTIAL|MISSING|UNSURE)\b", row[status_col])
+        status = row[status_col] if status_col < len(row) else ""
+        m = re.match(r"^\W*(PRESENT|PARTIAL|MISSING|UNSURE)\b", status)
         if not m:
-            continue
+            raise SystemExit(f"{path.name}:{number}: a row without a status: {line[:80]}")
         if not sections or sections[-1][0] != section:
             sections.append((section, {s: 0 for s in STATUSES}))
         sections[-1][1][m.group(1)] += 1

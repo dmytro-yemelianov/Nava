@@ -4,19 +4,21 @@
 
 ## Where NetHackED stands
 
-NetHackED is a partial reimplementation of NetHack 5.0 in Rust. The [parity tables](parity/README.md) compare it with the C source feature by feature, with evidence for every row. At the 2026-10-05 baseline, 542 player-visible features were audited:
+NetHackED 1.0 is an independent reimplementation of NetHack 5.0.1 in Rust. The [parity tables](parity/README.md) compare it with the C source feature by feature, with evidence for every row: of 544 player-visible features, 540 work as in C and 4 are left out by decision.
+
+The work started from the 2026-10-05 baseline, when 542 features were audited:
 
 | ✅ Present | 🟡 Partial | ❌ Missing | ❔ Unsure |
 |---:|---:|---:|---:|
 | 58 (11%) | 175 (32%) | 306 (56%) | 3 |
 
 Content coverage at the same baseline:
-- 383 of 383 monster species as data (generated from `monsters.h`), although most monster behaviour is still missing;
+- 383 of 383 monster species as data (generated from `monsters.h`), although most monster behaviour was missing;
 - all 440 object types and 33 artifacts as data (generated from the C source), most without effects yet;
 - 9 of 13 roles;
 - 85 commands in C, of which 7 work as in C.
 
-What already works well:
+What already worked well then:
 - a deterministic engine with save-compatible state and replayable seeds;
 - C-faithful melee dice, peacefulness and alignment rules;
 - the invocation endgame;
@@ -24,7 +26,7 @@ What already works well:
 - browser, terminal, MCP, JSON-RPC and GraphQL frontends;
 - Lean 4 models of selected mechanics. They are machine-checked but not formally linked to the Rust code.
 
-The roadmap below orders the remaining work by what a player notices first. Each milestone is defined by the parity-table rows it must turn green.
+The roadmap below ordered the work to 1.0 by what a player notices first. Each milestone was defined by the parity-table rows it had to turn green; M9 comes after 1.0.
 
 ## Full-parity planning update — 2026-10-06
 
@@ -35,7 +37,7 @@ The initial counts above are historical. The checked-in parity summary has chang
 1. **The tables are the source of truth.** A feature is ✅ only when its row says so, with Rust evidence and a test that encodes the C behavior. The README and release notes never claim more than the tables.
 2. **Every change cites C.** Changed Rust functions cite `file.c:line` in the NetHack 5.0 tree. Where the engine deliberately differs, the gap goes into "Known divergences" in [formal-mechanics-spec.md](formal-mechanics-spec.md) and the row stays 🟡.
 3. **Determinism is kept on purpose.** The golden determinism fingerprints change only when a milestone changes mechanics, such as new RNG draws. That change is stated in the pull request and the release notes.
-4. **Old saves and packs keep loading.** New state fields use `#[serde(default)]` with a load test, and renamed formats keep a reader for the old one.
+4. **Another format is refused, not converted.** A save, a bones file or a built rule pack (`.nhpack`) of another format is not read, and the game says so, as C refuses another version's save. A pack is built again from its directory.
 5. **Each milestone is a release.** It ships as a minor version. The release notes give the before and after counts from `scripts/parity-summary.py` and list the rows that changed.
 6. **Status is updated in the same PR.** A PR that changes behavior updates its rows and the summary, and CI checks that the summary matches the tables.
 
@@ -64,7 +66,7 @@ The initial counts above are historical. The checked-in parity summary has chang
 | v0.18.0 | M8b options, interface and help ([PR #97](https://github.com/dmytro-yemelianov/NetHackED/pull/97)): C's menu of options, kept for the next game; autopickup and its exceptions, the order and letters of the pack, the paranoid questions, fire-assist and autounlock; the menus of an object, a square and a class; `D`, `^A` and the prefix `m`; `/`, `;`, the encyclopedia and the help. Parity 387 → 417 ✅ of 543. |
 | v0.19.0 | M8c the end and the bones ([PR #99](https://github.com/dmytro-yemelianov/NetHackED/pull/99)): C's questions before the end, the tombstone, the points and the list of scores; bones, in place of our own; the explore mode and the tutorial; brief effects on the map; the rest of the cursor's keys; more options of the screen; the hero's name on the page. M8 is complete. Parity 417 → 525 ✅ of 543. |
 | v0.20.0 | M8d NetHack 5.0.1 ([PR #101](https://github.com/dmytro-yemelianov/NetHackED/pull/101)): the functions, tables, texts and level files that 5.0.1 changed; the scenes of C recorded again. Parity stays 525 ✅ of 543. |
-| v1.0.0 | M8e release 1.0: the settings of the interface, `number_pad` and `perm_invent`, the tap, the quest in Ukrainian, `-s`, the monsters' turn |
+| v1.0.0 | M8e release 1.0: the settings of the interface, `number_pad` and `perm_invent`, the tap, the quest in Ukrainian, `-s`, the monsters' turn. Parity 525 → 540 ✅ of 544. |
 
 ## Milestones
 

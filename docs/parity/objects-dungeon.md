@@ -8,7 +8,7 @@ Paths below are relative to the NetRust repo unless they start with `C:`.
 ## Object counts
 
 C counts come from `include/objects.h` expanded by the C preprocessor (`scripts/extract/c_tables.py` → `data/nethack-5.0/objects.toml`, 463 entries after the strange object and the generic class placeholders). The 23 unnamed entries (20 extra scroll labels, 3 extra wand appearances) are appearances, not object kinds, which gives **440 object types**. Artifacts come from `include/artilist.h` (33, `artifacts.toml`).
-NetHackED generates its catalog from that data (`crates/nethacked-data/src/generated/items.rs`): every object type and every artifact exists as data. Behaviour is a separate question: most kinds have no use/zap/quaff/read effect yet (see the feature rows below).
+NetHackED generates its catalog from that data (`crates/nethacked-data/src/generated/items.rs`): every object type and every artifact exists as data. Behaviour is a separate question, answered by the feature rows below.
 
 | Class | C types | NetHackED (data) |
 |---|---|---|

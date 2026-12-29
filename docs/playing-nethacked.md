@@ -41,7 +41,7 @@ The choice is remembered in the browser.
 The rest of this page: It has no buttons and no panels. It looks like a NetHack screen:
 - line 0 is the message line;
 - lines 1–21 are the map;
-- lines 22–23 are the two status lines.
+- below the map are the two status lines, or three with `statuslines:3` set in `O`.
 
 The game itself is the Rust engine compiled to WebAssembly, so nothing runs on a server. Each browser tab is its own game.
 
@@ -86,11 +86,20 @@ Before a new game the page asks, as C does, for the role (all thirteen), race, g
 | `D` | Drop by kind: pick the classes, then the things |
 | `m` | Before a command: ask first, or show its menu |
 | `Ctrl+A` | Repeat the last command with its answers |
+| digits, then a command | A count: `20s` searches up to 20 times, `5` `Ctrl+A` repeats the last command up to 5 times |
+| `Enter` | Read as `Ctrl+J`, as in C: between commands it rushes south. Under `number_pad` it is bound to nothing |
+| `\|` | Scroll the inventory window that stays open (`perm_invent`) |
 | `#herecmdmenu` `#therecmdmenu` | The menu of what can be done on your square, or in one direction |
 | `#history` `V` `#lookaround` | The history of the game; its version; what is around you in words |
 | `Esc` | Cancel a prompt |
 
 `M-` is Alt: `M-p` is Alt and `p`.
+
+**`number_pad`.** With it set in `O` you walk with the digits `1`-`4` and `6`-`9`, and Alt with one of these runs. A count then starts with `n` (`n20s`, `n5` `Ctrl+A`). `5` is the prefix `G` (run) and Alt+`5` the prefix `g` (rush). The walk letters no longer walk: `h` is help, `j` jumps, `k` kicks, `l` loots, `u` untraps, `N` names, `-` fights, and `y` and `b` are bound to nothing. The arrow keys still walk.
+
+**The inventory window that stays open.** `perm_invent` is in the full list of options (`m O`). The terminal puts the window under the game or at its right and needs more than 80×24 for it; the page puts it at the right of the picture. Where there is no room the game says so and turns the option off.
+
+**Mouse and touch (the page only).** A tap or click on the map does what a click does in C. On a square far from you it travels there (with the `travel` option off it takes one step towards it). On a square next to you it steps or attacks that way, opens a closed door, kicks a locked one, or searches where you cannot go into rock or a wall. On your own square it quaffs at a fountain or a sink, sits on a throne, takes the stairs or a ladder, loots a container, picks up what lies there, and otherwise waits. Where a command asks for a square, the tap names it. The terminal has no mouse.
 
 The game can be won: the way down leads through Gehennom to the Amulet of Yendor, the way up through the Elemental Planes to your god's altar on the Astral Plane. Instruments, candles and the Bell are applied (`a`), books are read (`r`), and the Amulet is offered with `M-o`.
 
@@ -98,7 +107,7 @@ The [handbook](https://nethacked.yemelianov.dev/handbook/) (also [in Ukrainian](
 
 `e` asks first about food on the floor. A lamp or a candle is lit and put out by applying it (`a`). A wand is broken by applying it (`a`). A leash, a whistle, a stethoscope, a saddle, a towel, a horn, a whip, a pole-arm and a grappling hook are applied too; `M-T` (`#tip`) also tips your hat. The moon, Friday the 13th and the night come from your computer's clock. `%` on the screen that chooses your character names your fruit.
 
-A pick in the inventory (`i`) opens the menu of what can be done with that object. The options of `O` are kept for the next game; those that make a new hero (`blind`, `deaf`, `nudist`, `pauper`, `reroll`, the pets' names) act only at the start. Only the full menu style is there, `runmode`, `number_pad`, `color`, `statuslines` and `symset` are not obeyed, and the encyclopedia is in English.
+A pick in the inventory (`i`) opens the menu of what can be done with that object. The options of `O` are kept for the next game; those that make a new hero (`blind`, `deaf`, `nudist`, `pauper`, `reroll`, the pets' names) act only at the start. Only the full menu style is there; `runmode` and `symset` are not there, and the encyclopedia is in English.
 
 When several messages arrive in one turn, they are shown one line at a time with `--More--`. Press any key to see the next one.
 
