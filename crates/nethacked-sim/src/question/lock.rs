@@ -78,6 +78,7 @@ impl LockQuestion {
                 _ => Some('q'),
             },
             browse: None,
+            ticked: None,
         }
     }
 }

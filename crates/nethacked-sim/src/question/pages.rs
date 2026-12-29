@@ -42,6 +42,7 @@ impl PagesQuestion {
                 PagesAsk::SortOrder { .. } => None,
             },
             browse: None,
+            ticked: None,
         }
     }
 }

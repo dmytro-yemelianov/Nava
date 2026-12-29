@@ -53,6 +53,7 @@ impl SellQuestion {
             // C: shk.c sellobj: `ynaq` for credit, `nyaq` for gold
             default: Some(if self.sale.credit { 'y' } else { 'n' }),
             browse: None,
+            ticked: None,
         }
     }
 }

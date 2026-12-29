@@ -42,6 +42,7 @@ impl MusicQuestion {
                 MusicStage::Tune => None,
             },
             browse: None,
+            ticked: None,
         }
     }
 }

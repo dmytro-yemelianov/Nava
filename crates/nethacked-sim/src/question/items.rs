@@ -187,6 +187,7 @@ impl ItemsQuestion {
             heads: Vec::new(),
             default: self.ask.default_key(),
             browse: None,
+            ticked: None,
         }
     }
 }

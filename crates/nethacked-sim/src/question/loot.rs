@@ -88,6 +88,7 @@ impl LootQuestion {
             },
             default: None,
             browse: None,
+            ticked: None,
         }
     }
 }

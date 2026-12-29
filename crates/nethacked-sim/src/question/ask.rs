@@ -230,6 +230,7 @@ impl AskQuestion {
             heads,
             default: self.default,
             browse: None,
+            ticked: None,
         }
     }
 }

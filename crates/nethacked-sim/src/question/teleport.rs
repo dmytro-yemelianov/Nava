@@ -62,6 +62,7 @@ impl TeleportQuestion {
                 TeleportStage::Nowhere => Some('q'),
             },
             browse: None,
+            ticked: None,
         }
     }
 
