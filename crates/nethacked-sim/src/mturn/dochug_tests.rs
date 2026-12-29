@@ -63,7 +63,7 @@ impl SimulationWorld {
         if m.mon.minvis && self.rn2(3) == 0 {
             return true;
         }
-        if mdat.glyph == 'l' && self.findgold(self.player_id).is_none() {
+        if mdat.glyph == 'l' && self.player_gold == 0 {
             let m_gold = self.findgold(mon).is_some();
             if m_gold || self.rn2(2) != 0 {
                 return true;

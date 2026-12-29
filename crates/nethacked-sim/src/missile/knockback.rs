@@ -379,6 +379,7 @@ impl SimulationWorld {
             *hitflags = *hitflags | MAttk::HIT;
             self.flight_ends(magr, knockdistance, asked, events);
         } else {
+            let asked = self.turn_asks();
             self.mhurtle(mdef, dx, dy, knockdistance, events);
             if !u_agr {
                 *hitflags = *hitflags | MAttk::HIT;
@@ -386,17 +387,30 @@ impl SimulationWorld {
             // one that a trap took off the level lives, stunned by its flight
             if self.arena.actors.get(mdef).is_some_and(|m| m.is_dead) {
                 *hitflags = *hitflags | MAttk::DEF_DIED;
-            } else if self.rn2(4) == 0 {
-                if let Some(m) = self.arena.actors.get_mut(mdef) {
-                    m.mon.mstun = true;
-                }
-                if self.is_usteed(mdef) {
-                    self.set_apparxy(magr);
-                }
+            } else if self.attack_asks(asked) {
+                // a trap changed her steed and she fell off it: the rest waits for her answer
+                self.asker_rest(magr).steed = Some(mdef);
+            } else {
+                self.target_silly(magr, mdef);
             }
         }
         if !u_agr && self.arena.actors[magr].is_dead {
             *hitflags = *hitflags | MAttk::AGR_DIED;
+        }
+    }
+
+    /// A monster knocked back may be stunned; the hero is elsewhere now if it is her steed.
+    // C: part of uhitm.c mhitm_knockback
+    pub(crate) fn target_silly(&mut self, magr: ActorId, mdef: ActorId) {
+        let lives = self.arena.actors.get(mdef).is_none_or(|m| !m.is_dead);
+        if !lives || self.rn2(4) != 0 {
+            return;
+        }
+        if let Some(m) = self.arena.actors.get_mut(mdef) {
+            m.mon.mstun = true;
+        }
+        if self.is_usteed(mdef) {
+            self.set_apparxy(magr);
         }
     }
 
