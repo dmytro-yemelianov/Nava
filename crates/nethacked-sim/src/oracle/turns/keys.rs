@@ -6,10 +6,10 @@ use nethacked_core::{ActionAst, GoldUse};
 use nethacked_data::{ItemKindId, WornMask};
 use nethacked_types::{Coord, Direction, ItemClass, Tile, COLNO, ROWNO};
 
+use super::counts::counted_gold;
 use super::list_keys::{list_command, listed_order, slain};
 use super::magic_keys::{ring_finger, zap_direction};
-use super::menu_keys::after_m;
-use super::menu_keys::early_command;
+use super::menu_keys::{after_m, early_command};
 use super::way_keys::walk;
 use crate::world::SimulationWorld;
 
@@ -186,6 +186,9 @@ fn action_of(
     let Some(&key) = rest.last() else {
         return no_key(prefix, count, answers, world.pending.is_some());
     };
+    if let Some(action) = counted_gold(rest, answers) {
+        return Ok((Command::Act(action), count));
+    }
     if let Some(command) = after_m(prefix, key) {
         return Ok((command, count));
     }

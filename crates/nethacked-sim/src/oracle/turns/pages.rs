@@ -78,6 +78,18 @@ pub(in crate::oracle) fn compared(line: &str) -> bool {
     !line.trim_start().starts_with(ELAPSED) && !line.starts_with(TYPED_COUNT)
 }
 
+/// Whether the line is C's `impossible` for the level that the kit's `mklv` makes with the
+/// hero off the map, which no game says.
+// C: scripts/oracle/orclevel.h oracle_mklv; display.c newsym
+pub(super) fn of_the_kit(line: &str) -> bool {
+    [
+        "newsym: attempting screen update for <0,0>",
+        "Program in disorder!  (Saving and reloading may fix this problem.)",
+        "Please report these messages to devteam@nethack.org.",
+    ]
+    .contains(&line)
+}
+
 /// The lines of the screen an event is: the frontends word a door's own event.
 pub(super) fn lines_of(event: &GameEvent, locale: Locale) -> Vec<Cow<'_, str>> {
     match event {

@@ -24,6 +24,17 @@ pub(crate) struct DieAnswer {
     urealtime: Realtime,
 }
 
+impl DieAnswer {
+    /// A "no" at the time of `world`'s host: of a call replayed alone, which no step holds.
+    pub(crate) fn no(world: &SimulationWorld) -> Self {
+        Self {
+            dies: false,
+            clock: world.clock.clone(),
+            urealtime: world.progress.history.urealtime,
+        }
+    }
+}
+
 /// A step of the explore or the debug mode as it began.
 #[derive(Debug, Clone)]
 pub(crate) struct KeptStep {

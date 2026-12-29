@@ -297,6 +297,7 @@ where
         before: row.before.world.clone(),
         draws: row.draws.clone(),
         msgs: row.msgs.clone(),
+        words: None,
         poss: Vec::new(),
         touched,
         ret: StateLine::default(),

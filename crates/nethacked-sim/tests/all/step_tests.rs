@@ -7,7 +7,7 @@ use nethacked_sim::mon_types::MMove;
 use nethacked_sim::monmove::goal::Aim;
 use nethacked_sim::monmove::lined::Boulders;
 use nethacked_sim::monmove::traps::ttyp;
-use nethacked_sim::oracle::{CallDiff, Diff, Trace};
+
 use nethacked_sim::{Buc, GameEvent, SimulationWorld};
 use nethacked_types::{BranchId, Coord, DoorState, Tile, TrapType};
 
@@ -16,7 +16,7 @@ mod replay;
 #[path = "support/walk.rs"]
 mod walk;
 
-use replay::{hero_field, replay_all};
+use replay::replay_all;
 use walk::{at, drop_at, give, grant, put_hero, room, set_trap, spawn, HERO};
 #[allow(dead_code)]
 #[path = "support/one_hero.rs"]
@@ -28,25 +28,9 @@ fn every_set_apparxy_of_the_traces() {
     assert!(all.calls > 0);
 }
 
-/// Why the `m_move` call `d` may differ: the hero has a form the engine does
-/// not have yet.
-fn unlike(t: &Trace, d: &CallDiff) -> Option<&'static str> {
-    if hero_field(t, d.event, "umonnum") != hero_field(t, d.event, "umonster") {
-        return Some("a polymorphed hero, whose form the trace's start does not give (F245)");
-    }
-    None
-}
-
 #[test]
 fn every_m_move_of_the_traces() {
-    let all = replay_all("m_move", |name, t, d| {
-        // call 7: C names the dwarf "bluebird of happiness"; that line alone
-        let bluebird = |x: &Diff| x.text.contains("bluebird of happiness");
-        if name == "walk-hallu" && d.call == 7 && d.diffs.iter().all(bluebird) {
-            return Some("rndmonnam, the names a hallucinating hero gives (F245)");
-        }
-        unlike(t, d)
-    });
+    let all = replay_all("m_move", |_, _, _| None);
     assert!(all.calls > 0);
 }
 

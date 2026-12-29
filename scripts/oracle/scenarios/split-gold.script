@@ -1,0 +1,16 @@
+; split-gold: #drop of 50 of 500 gold pieces whose o_id is a multiple of 4: nextoid gives
+; the split off coins an o_id of the same kind (mkobj.c nextoid, oid_price_adjustment)
+@turns
+@magic
+@retry 40
+@want "o_id":(?:\d*(?:[02468][048]|[13579][26])|[048]),"otyp":438,"quan":450
+setup
+probe
+log on
+key d
+yn 5
+key 0
+key $
+key :
+log off
+probe

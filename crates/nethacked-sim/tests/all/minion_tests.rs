@@ -54,12 +54,13 @@ fn every_doseduce_of_steal_seduce_agrees_with_c() {
 
 #[test]
 fn every_msummon_of_demon_summon_and_demon_bribe_agrees_with_c() {
-    let agreed = replays(&["demon-summon", "demon-bribe"], "msummon", |w, a, _| {
+    let traces = ["demon-summon", "demon-bribe", "demon-summons"];
+    let agreed = replays(&traces, "msummon", |w, a, _| {
         let mut events = Vec::new();
         let ret = w.msummon(a.mon, &mut events);
         CallOutcome::new(CallRet::Int(i64::from(ret)), events)
     });
-    assert_eq!(agreed, 1, "the calls of the traces of 5.0.1");
+    assert_eq!(agreed, 28, "the calls of the traces of 5.0.1");
 }
 
 /// The line C was given at the first `getlin` of the trace.
