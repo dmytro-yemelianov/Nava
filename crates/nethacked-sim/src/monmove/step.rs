@@ -57,7 +57,11 @@ impl SimulationWorld {
         // a long worm goes to not_special
         let worm = self.arena.actors[mon].mon.wormno != 0;
         if !worm && self.arena.actors[mon].tameness > 0 {
+            let asked = self.turn_asks();
             let mmoved = self.dog_move(mon, after, events);
+            if self.pet_asks(step, asked) {
+                return mmoved; // `postmov` comes after the answer
+            }
             return self.after_step(step, mmoved, events);
         }
         if let Some(moved) = (!worm)

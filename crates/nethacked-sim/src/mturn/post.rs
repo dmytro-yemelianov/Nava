@@ -10,6 +10,7 @@ use nethacked_data::ruleset::MonsterDef;
 use nethacked_data::MonsterSpeciesId as M;
 use nethacked_i18n::{Hearing, Messages, Sense};
 use nethacked_types::{Coord, DamageType, DoorState, Tile};
+use serde::{Deserialize, Serialize};
 
 use crate::events::GameEvent;
 use crate::mgear::{EatResult, NC_SHOW_MSG, NO_NC_FLAGS};
@@ -33,7 +34,7 @@ const TRAPPED_DOOR: i32 = 24;
 
 /// What C `postmov` reads of its `ptr`, the monster's species as `m_move` found it, or as the
 /// trap it stepped on left it. An attack or a meal may have changed the monster since.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub(crate) struct Kind {
     metal: bool,
     cube: bool,
@@ -54,7 +55,7 @@ impl Kind {
 
 /// What `m_move` hands to `postmov`: the start of the step, the species, how
 /// the hero saw it, and the monster's tools, as they are at that point.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub(crate) struct Step {
     pub mon: ActorId,
     /// `omx`, `omy`.

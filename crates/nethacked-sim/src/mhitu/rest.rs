@@ -16,6 +16,7 @@ use crate::events::GameEvent;
 use crate::mhitm_ad::MhitmData;
 use crate::mon_types::MMove;
 use crate::mturn::flee::Reach;
+use crate::mturn::post::Step;
 use crate::world::SimulationWorld;
 
 /// What the frames of C still had to do for the monster that asks.
@@ -29,6 +30,8 @@ pub struct AskerRest {
     pub(crate) hit: Option<HitRest>,
     /// `mattacku`'s locals.
     pub(crate) round: Option<Round>,
+    /// `m_move`'s locals, when the pet's `dog_move` attacked and asked: `postmov` follows.
+    pub(crate) pet: Option<Step>,
     /// `dochug`'s `status`, when `m_move` attacked and asked: the rest of the turn follows.
     pub(crate) moving: Option<MMove>,
     /// `dochug`'s `inrange`, `nearby` and `scared`.
@@ -74,10 +77,49 @@ impl SimulationWorld {
             knocked: None,
             hit: None,
             round: None,
+            pet: None,
             moving: None,
             reach: None,
             chugw: None,
         }))
+    }
+
+    /// `m_move` stops after the `dog_move` of a pet that asked: whether it did. `asked`: a
+    /// question waited before it.
+    pub(crate) fn pet_asks(&mut self, step: Step, asked: bool) -> bool {
+        if asked {
+            return false;
+        }
+        if let Some(r) = self.monster_resume() {
+            r.pet = Some(step);
+            return true;
+        }
+        let asks = self.attack_asks(asked);
+        if asks {
+            self.asker_rest(step.mon).pet = Some(step);
+        }
+        asks
+    }
+
+    /// The rest of `m_move`, a pet's `postmov`, and of `dochug` after it. True when `mon` died.
+    // C: monmove.c m_move, dochug
+    pub(crate) fn move_goes_on(
+        &mut self,
+        mon: ActorId,
+        pet: Option<Step>,
+        mut status: MMove,
+        events: &mut Vec<GameEvent>,
+    ) -> bool {
+        if !self.hero_in_play() {
+            return false;
+        }
+        if let Some(step) = pet {
+            let lives = self.arena.actors.get(mon).is_some_and(|m| !m.is_dead);
+            if !self.pet_asks(step, false) && lives {
+                status = self.postmov_of(step, status, events);
+            }
+        }
+        !self.move_asks(mon, false, status) && self.dochug_moved(mon, status, events)
     }
 
     /// `dochug` stops after `m_move`, which came to `status` and in which `mon` attacked and
@@ -132,10 +174,8 @@ impl SimulationWorld {
             self.knocked_silly(mon, distance, events);
         }
         let mut died = self.attacks_go_on(rest.hit, rest.round, mon, events);
-        if let Some(status) = rest.moving {
-            if !self.move_asks(mon, false, status) && !died && self.hero_in_play() {
-                died = self.dochug_moved(mon, status, events);
-            }
+        if let Some(status) = rest.moving.filter(|_| !died) {
+            died = self.move_goes_on(mon, rest.pet, status, events);
         }
         if let Some(reach) = rest.reach {
             if self.turn_asks() {

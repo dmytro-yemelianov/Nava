@@ -18,6 +18,7 @@ use serde::{Deserialize, Serialize};
 use super::{PendingQuestion, QuestionKind, QuestionView};
 use crate::events::GameEvent;
 use crate::mon_types::MMove;
+use crate::mturn::post::Step;
 use crate::vault::GuardAsk;
 use crate::world::{is_zero_u32, say, SimulationWorld};
 
@@ -98,6 +99,9 @@ pub struct Resume {
     /// `dochug`'s `status`, when she asked inside `m_move`: the rest of the turn follows.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub moving: Option<MMove>,
+    /// `m_move`'s locals, when a pet asked inside its `dog_move`: `postmov` comes first.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) pet: Option<Step>,
     /// `dochug`'s `distfleeck` (`inrange`, `nearby`, `scared`), which the
     /// rest of its turn reads after the blackmail.
     pub reach: Option<(bool, bool, bool)>,

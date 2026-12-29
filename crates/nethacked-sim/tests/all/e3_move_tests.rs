@@ -2,10 +2,11 @@
 //! asked inside it (F234).
 
 use nethacked_arena::{ActorId, ActorSpecies};
+use nethacked_core::Reply;
 use nethacked_data::mondata::hides_under;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop};
 use nethacked_sim::mon_types::MMove;
-use nethacked_sim::SimulationWorld;
+use nethacked_sim::{ActionAst, SimulationWorld};
 use nethacked_types::{AttackType, DamageType, TrapType};
 
 use crate::theft_tests::{attacker, heroine, lines};
@@ -136,4 +137,64 @@ fn a_pet_made_a_snake_by_the_blow_it_provoked_does_not_hide_at_once() {
         }
     }
     assert!(snakes > 3, "{snakes}");
+}
+
+/// A pet garter snake beside her, armor on every square around, whose bite `ad` asks her something; she causes
+/// conflict and controls her teleports. The world once a
+/// question of its move waits.
+fn bitten_by_her_snake(seed: u64) -> Option<(SimulationWorld, ActorId)> {
+    let mut w = heroine();
+    one_hero::dice(&mut w, seed);
+    let snake = attacker(
+        &mut w,
+        M::GARTER_SNAKE,
+        AttackType::Bite,
+        DamageType::Teleport,
+    );
+    tame(&mut w, snake);
+    w.arena.actors[snake].level = 1; // it does not resist her conflict
+    let hero = &mut w.arena.actors[w.player_id];
+    (hero.hp, hero.max_hp) = (900, 900);
+    for (x, y) in (0..9).map(|i| (HERO.0 + i % 3 - 1, HERO.1 + i / 3 - 1)) {
+        if (x, y) != HERO {
+            drop_at(&mut w, at(x, y), K::PLATE_MAIL);
+        }
+    }
+    grant(&mut w, Prop::Conflict);
+    grant(&mut w, Prop::TeleportControl);
+    for _ in 0..30 {
+        w.arena.actors[snake].mon.mundetected = false;
+        w.step_menu_requested(ActionAst::Wait);
+        if w.pending_question().is_none() {
+            continue;
+        }
+        if serde_json::to_value(&w.attack.asker).unwrap()["moving"] == "Done" {
+            return Some((w, snake));
+        }
+        // it asked in phase four: she stays where she is
+        let here = w.hero_coord();
+        w.step_player_action(ActionAst::Answer(Reply::Position(here)));
+    }
+    None
+}
+
+// F234. C: monmove.c m_move, postmov
+#[test]
+fn a_pet_that_asks_hides_after_the_answer_only() {
+    let (mut asked, mut hid) = (0, 0);
+    for seed in 0..120 {
+        let Some((mut w, snake)) = bitten_by_her_snake(seed) else {
+            continue;
+        };
+        let rest = serde_json::to_value(&w.attack.asker).unwrap();
+        asked += 1;
+        assert!(rest["pet"].is_object(), "{rest}");
+        assert!(!w.arena.actors[snake].mon.mundetected, "{seed}");
+        // the answer comes after a save and a load of the state alone
+        w.attack = serde_json::from_str(&serde_json::to_string(&w.attack).unwrap()).unwrap();
+        w.step_player_action(ActionAst::Answer(Reply::Position(at(8, 6))));
+        assert!(w.pending_question().is_none() && w.attack.asker.is_none());
+        hid += u32::from(w.arena.actors[snake].mon.mundetected);
+    }
+    assert!(asked > 5 && hid > 0, "{asked} {hid}");
 }

@@ -28,7 +28,8 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) -> bool {
         if let Some(status) = frames.moving {
-            return self.dochug_moved(mon, status, events); // it seduced her in `m_move`
+            // it seduced her in `m_move`
+            return self.move_goes_on(mon, frames.pet, status, events);
         }
         let Some((inrange, nearby, scared)) = frames.reach else {
             return false;
