@@ -50,6 +50,7 @@ impl SimulationWorld {
         let gold = (
             std::mem::take(&mut self.player_gold),
             self.ending.gold_oid.take(),
+            std::mem::take(&mut self.ending.gold_dknown),
         );
         self.progress.tutorial.aside = Some(Box::new(PutAside {
             moves: self.scheduler.turn,
@@ -113,7 +114,8 @@ impl SimulationWorld {
                 self.setworn_said(Some(obj), WornMask(wornmask), events);
             }
         }
-        (self.player_gold, self.ending.gold_oid) = aside.gold;
+        let ending = &mut self.ending;
+        (self.player_gold, ending.gold_oid, ending.gold_dknown) = aside.gold;
         // as in C, over what the worn things have just given her: she has none of their
         // powers until she puts them on again
         self.hero_comes_back(aside.hero);

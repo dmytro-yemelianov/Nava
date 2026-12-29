@@ -35,6 +35,7 @@ impl SimulationWorld {
             | A::Gold(_) | A::PutInContainer { .. } | A::TakeFromContainer { .. } | A::Eat(_) | A::Pay
             => self.dispatch_pack(action, u.menu_requested, events),
             A::CallType { .. } | A::NameItem { .. } | A::CallFloor { .. }
+            | A::NameMonster { .. } | A::AnnotateLevel { .. } | A::SortDiscoveries(_)
             | A::RenameDiscovery { .. } | A::Adjust { .. } | A::Engrave { .. }
             | A::Answer(_) | A::Overview | A::Annotate => self.dispatch_names(action, events),
             A::Wield(_) | A::Wear(_) | A::Remove(_) | A::Quiver(_) | A::Fire(_)

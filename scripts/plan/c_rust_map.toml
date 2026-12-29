@@ -385,6 +385,9 @@ ini_inv_mkobj_filter = { rust = "SimulationWorld::ini_inv_mkobj_filter", seen = 
 rcfile_only_this_option = { rust = "SimulationWorld::decor_settled", seen = "crates/nethacked-sim/src/tutorial.rs decor_settled" }
 # From the `map:` lines of report T1T2
 calc_othrow_ranges = { rust = "othrow_ranges", seen = "crates/nethacked-sim/src/throw/range.rs othrow_ranges" }
+# From the `map:` lines of report E1
+donamelevel = { rust = "ActionAst::AnnotateLevel", seen = "crates/nethacked-core/src/ast.rs AnnotateLevel" }
+do_mgivenname = { rust = "ActionAst::NameMonster", seen = "crates/nethacked-core/src/ast.rs NameMonster" }
 
 [call]
 # M4 object state (X1)
@@ -932,6 +935,10 @@ status_version = { rust = "self.status_version()", seen = "crates/nethacked-sim/
 weapon_status = { rust = "self.weapon_status()", seen = "crates/nethacked-sim/src/status_fields.rs weapon_status" }
 armor_status = { rust = "self.armor_status()", seen = "crates/nethacked-sim/src/status_fields.rs armor_status" }
 classify_terrain = { rust = "self.terrain_status()", seen = "crates/nethacked-sim/src/status_fields.rs terrain_status" }
+# From the `map:` lines of report E2
+reset_cmd_vars = { rust = "self.forget_command()", seen = "crates/nethacked-sim/src/ecmd.rs forget_command" }
+ECMD_CANCEL = { rust = "self.command_failed()", seen = "crates/nethacked-sim/src/ecmd.rs command_failed" }
+ECMD_FAIL = { rust = "self.command_failed()", seen = "crates/nethacked-sim/src/ecmd.rs command_failed" }
 
 [field."struct monst *"]
 # ActorRecord (crates/nethacked-arena/src/lib.rs) through the arena handle

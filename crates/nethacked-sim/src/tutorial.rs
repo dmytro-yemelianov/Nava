@@ -54,7 +54,7 @@ pub struct PutAside {
     /// was worn; the things are on no list meanwhile.
     pub pack: Vec<(ItemId, u32)>,
     /// The `$` stack of `gmst_invent`: how much, and its `o_id`.
-    pub gold: (u32, Option<u32>),
+    pub gold: (u32, Option<u32>, bool),
     pub hero: HeroAside,
     /// C `gmst_disco`: each class's discoveries. C keeps no more of `objects[]`.
     pub discoveries: Vec<Vec<ObjIdx>>,

@@ -44,7 +44,7 @@ impl SimulationWorld {
             if lang == Lang::Speaks && !self.deaf() && !self.muteshk(shkp) {
                 // decided: C calls SetVoice: the engine has no sound library
                 let pit = self.plight.utraptype == UTrapType::Pit;
-                let female = self.flags_female();
+                let female = self.hero_female();
                 say(
                     events,
                     &Messages::shk_mind_the_floor(pit, female, self.locale),

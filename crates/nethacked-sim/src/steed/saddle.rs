@@ -24,6 +24,7 @@ impl SimulationWorld {
             return false;
         }
         if self.plight.uswallow || self.plight.uinwater {
+            self.command_failed();
             say(events, Messages::never_mind(self.locale));
             return false;
         }
@@ -45,6 +46,7 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) -> bool {
         let (Some(obj), Some((dx, dy, _))) = (obj, dir) else {
+            self.command_failed();
             say(events, Messages::never_mind(self.locale));
             return false;
         };

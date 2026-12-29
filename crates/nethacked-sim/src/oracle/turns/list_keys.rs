@@ -134,7 +134,7 @@ pub(super) fn class_discoveries(
     if let Some(next) = picks.next() {
         let orders = Messages::disco_orders(world.locale);
         let order = orders.iter().find(|(_, descr)| descr.contains(class))?.0;
-        world.set_discosort(order);
+        world.step_player_action(ActionAst::SortDiscoveries(order));
         class = next;
     }
     let classes = world.discovered_classes();

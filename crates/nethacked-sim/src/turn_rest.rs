@@ -126,6 +126,7 @@ impl SimulationWorld {
             self.attack.mon_moving = true;
         }
         let mut events = self.take_answer(reply);
+        self.ask_behind();
         self.landing_goes_on(&mut events);
         if self.pending.is_none() && !self.hero_gone() {
             if let Some(prayer) = self.moveloop.prayer_rest.take() {

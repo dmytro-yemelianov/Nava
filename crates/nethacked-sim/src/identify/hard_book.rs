@@ -30,9 +30,10 @@ impl SimulationWorld {
     /// passes all the same, and it may crumble.
     // C: part of `study_book` (spell.c)
     pub(crate) fn book_too_hard(&mut self, book: ItemId, events: &mut Vec<GameEvent>) {
-        let asked = self.pending.is_some(); // by someone else
+        let asked = self.asks_open(); // by someone else
         let gone = self.cursed_book(book, events);
-        if let (false, Some(PendingQuestion::Position(q))) = (asked, &mut self.pending) {
+        let asks = self.asks_open() > asked;
+        if let (true, Some(PendingQuestion::Position(q))) = (asks, self.last_asked()) {
             q.purpose = PositionPurpose::TeleportByBook(book); // C is inside `getpos`
             return;
         }

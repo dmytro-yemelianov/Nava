@@ -15,7 +15,7 @@ use nethacked_arena::{ActorId, ItemLocation};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop};
 use nethacked_sim::mon_types::{DoorTools, MAttk, MMove};
 use nethacked_sim::oracle::{self, load_mhitm_table, replay_calls, replay_mhitm};
-use nethacked_sim::oracle::{CallArgs, CallDiff, CallOutcome, CallReport, CallRet};
+use nethacked_sim::oracle::{CallArgs, CallOutcome, CallReport, CallRet};
 use nethacked_sim::{ActionAst, Buc, GameEvent, SimulationWorld};
 use nethacked_types::{Attack, AttackType, Coord, DamageType};
 
@@ -80,21 +80,6 @@ fn replay(name: &str, function: &str) -> CallReport {
     })
 }
 
-/// Why a call that differs from C does, when it is a gap of another card
-/// or of the traces.
-pub(crate) fn known_gap(d: &CallDiff) -> Option<&'static str> {
-    let texts: Vec<&str> = d.diffs.iter().map(|x| x.text.as_str()).collect();
-    let any = |s: &str| texts.iter().any(|t| t.contains(s));
-    if any("OK, so you don't die.") {
-        // the traces are played in wizard mode, whose done() asks "Die?"
-        return Some("the wizard mode's `Die?` answered no (end.c:1112): C's hero lives on, the engine's game ends (F188)");
-    }
-    if any("Your oil lamp catches light!") {
-        return Some("the trace does not say that she knows an oil lamp by its name; the engine's hero sees a lamp (F245)");
-    }
-    None
-}
-
 /// Every call of `function` in the traces agrees with C, the stubs of
 /// other cards and the known gaps aside.
 fn agrees(function: &str, traces: &[&str], stubs: &[&str]) -> usize {
@@ -103,11 +88,7 @@ fn agrees(function: &str, traces: &[&str], stubs: &[&str]) -> usize {
         let r = replay(name, function);
         println!("{name} {function}: {}", r.summary());
         calls += r.calls;
-        for d in &r.differed {
-            let gap = known_gap(d);
-            println!("  call {}: {gap:?}", d.call);
-            assert!(gap.is_some(), "{name} {function}: {}", r.summary());
-        }
+        assert!(r.differed.is_empty(), "{name} {function}: {}", r.summary());
         let others = r.entered.keys().all(|k| stubs.contains(&k.as_str()));
         assert!(others, "{name} {function}: {}", r.summary());
     }
@@ -160,7 +141,7 @@ fn every_mattacku_of_the_engulf_traces_agrees_with_c() {
         let r = crate::mattacku_tests::replay_mattacku(name);
         println!("{name} mattacku: {}", r.summary());
         assert!(
-            r.calls > 0 && r.differed.iter().all(|d| known_gap(d).is_some()),
+            r.calls > 0 && r.differed.is_empty(),
             "{name}: {}",
             r.summary()
         );

@@ -191,6 +191,8 @@ pub enum QuestionKind {
     YesNoQuit,
     /// Yes, no, all or quit (`nyaq`).
     YesNoAllQuit,
+    /// Yes, no, quit or a menu instead (`yn_function` with "ynq m"): `m` comes as the line "m".
+    YesNoQuitMenu,
     /// A line of text (`getlin`).
     Text,
     /// A menu of objects (`select_menu`).
@@ -310,6 +312,35 @@ impl SimulationWorld {
         };
         *spent += energy_before.saturating_sub(self.scheduler.hero_energy);
         self.scheduler.hero_energy = energy_before;
+    }
+
+    /// Asks `question` now, or once those that are open have their answers: C would come to
+    /// it only then.
+    pub(crate) fn ask_in_turn(&mut self, question: PendingQuestion) {
+        match self.pending {
+            None => self.pending = Some(question),
+            Some(_) => self.moveloop.asks_behind.push(question),
+        }
+    }
+
+    /// How many questions are open, with those behind the first.
+    pub(crate) fn asks_open(&self) -> usize {
+        usize::from(self.pending.is_some()) + self.moveloop.asks_behind.len()
+    }
+
+    /// The question asked last.
+    pub(crate) fn last_asked(&mut self) -> Option<&mut PendingQuestion> {
+        let behind = self.moveloop.asks_behind.last_mut();
+        behind.or(self.pending.as_mut())
+    }
+
+    /// The next question of [`Self::ask_in_turn`], once nothing else asks.
+    pub(crate) fn ask_behind(&mut self) {
+        if self.hero_gone() {
+            self.moveloop.asks_behind.clear();
+        } else if self.pending.is_none() && !self.moveloop.asks_behind.is_empty() {
+            self.pending = Some(self.moveloop.asks_behind.remove(0));
+        }
     }
 
     /// The answer to the pending question, taken by the card's own file.

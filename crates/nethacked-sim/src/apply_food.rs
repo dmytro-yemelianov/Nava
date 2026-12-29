@@ -170,6 +170,7 @@ impl SimulationWorld {
             Chosen::Again => return false,
             Chosen::Object(eobj) => eobj,
             Chosen::Hands | Chosen::Nothing | Chosen::Gold => {
+                self.command_failed();
                 match split_from {
                     // C's unsplitobj() gives up on an object that is free, as
                     // this lump is since freeinv(): it is lost

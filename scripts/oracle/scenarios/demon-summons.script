@@ -1,0 +1,18 @@
+; demon-summons: the horned devil of demon-summon for 60 turns: twenty calls of msummon and
+; more, by it and by those it summons (summonmu, msummon)
+@lua demon-summon
+@want (?s)(?:^call msummon.*?){21}
+@state
+@calls summonmu msummon
+@cap 2500
+@timeout 180
+@retry 40
+@seed 7919
+line-default 0
+yn-default n
+setup
+probe
+log on
+repeat 60 keys ms
+log off
+probe

@@ -327,10 +327,7 @@ fn turn_traces() -> Vec<String> {
 /// text: a stub of a later card, or a gap with its owner (each is in the
 /// report of F2 with C's call and the Rust one). Q5 owns "Q5"; a row of
 /// `docs/findings.md` is named by its id.
-const STOPS: &[(&str, usize, DiffKind, &str, &str)] = &[
-    ("walk-traps-known", 13, DiffKind::Message, "oil lamp catches light", "the lamp burns; the trace does not say that she knows an oil lamp by its name, the engine's hero sees a lamp (a limit of the trace, F245)"),
-    ("shape-burst", 207, DiffKind::Message, "oil lamp catches light", "the lamp burns; the trace does not say that she knows an oil lamp by its name, the engine's hero sees a lamp (a limit of the trace, F245)"),
-];
+const STOPS: &[(&str, usize, DiffKind, &str, &str)] = &[];
 
 /// The row of [`STOPS`] the difference of `name` is.
 fn stop_row(name: &str, d: &TurnDiff) -> Option<usize> {

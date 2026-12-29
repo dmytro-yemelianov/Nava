@@ -28,7 +28,8 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) -> bool {
         if let Some(status) = frames.moving {
-            return self.dochug_moved(mon, status, events); // it seduced her in `m_move`
+            // it seduced her in `m_move`
+            return self.move_goes_on(mon, frames.pet, status, events);
         }
         let Some((inrange, nearby, scared)) = frames.reach else {
             return false;
@@ -59,7 +60,7 @@ impl SimulationWorld {
             Ok(moved) => moved,
             Err(end) => return end,
         };
-        self.standard_attacks(mon, reach, moved, events)
+        self.standard_attacks(mon, mdat, reach, moved, events)
     }
 
     /// The rest of the turn of a monster whose attack inside `m_move`, which came to `status`,
@@ -82,7 +83,7 @@ impl SimulationWorld {
         };
         // `distfleeck` reckons its reach anew
         match self.has_moved(mon, mdat, Reach::default(), moved, events) {
-            Ok((moved, reach)) => self.standard_attacks(mon, reach, moved, events),
+            Ok((moved, reach)) => self.standard_attacks(mon, mdat, reach, moved, events),
             Err(end) => end,
         }
     }

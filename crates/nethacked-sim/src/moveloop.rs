@@ -27,6 +27,9 @@ pub struct EngraveInfo {
     pub nextc: usize,
     /// C `stylus`: the object doing the writing.
     pub stylus: Option<nethacked_arena::ItemId>,
+    /// `stylus` is the hero's gold, which is no object of the pack.
+    #[serde(default)]
+    pub coins: bool,
     /// C `type`: `DUST`, `MARK` and the like (engrave.h:26-31).
     pub kind: i8,
     /// C `pos`.
@@ -51,6 +54,12 @@ pub struct MoveLoop {
     /// C `gm.multi` while positive: the repeats a count has left. The caller
     /// of a counted command sets it; `interrupt_multi` clears it.
     pub multi: u32,
+    /// The command that the rest of the count runs again.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) counted: Option<crate::ecmd::Counted>,
+    /// The command of this step ended with C's `ECMD_FAIL` or `ECMD_CANCEL`.
+    #[serde(skip)]
+    pub(crate) failed: bool,
     /// C `iflags.debug_mongen`: no random monsters (oracle traces; off in play).
     pub debug_mongen: bool,
     /// C `iflags.debug_hunger`: no hunger (oracle traces; off in play).
@@ -75,6 +84,9 @@ pub struct MoveLoop {
     /// The rest of a landing while a question of the teleport before it waits.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub lands_rest: Option<crate::turn_rest::LandsRest>,
+    /// The questions that C asks after the one that waits, in its order.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub asks_behind: Vec<crate::question::PendingQuestion>,
     /// The game is new, and its player not yet welcomed.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub new_game: bool,

@@ -306,6 +306,14 @@ fn sell_reply<'a>(answers: &mut impl Iterator<Item = &'a String>) -> Option<Repl
 fn ask_reply<'a>(form: &AskForm, answers: &mut impl Iterator<Item = &'a String>) -> Option<Reply> {
     match form {
         AskForm::YesNo | AskForm::YesNoQuit | AskForm::YesNoAllQuit => yes_no_quit(answers),
+        AskForm::YesNoQuitMenu => {
+            let mut answers = answers.peekable();
+            if answers.peek().is_some_and(|a| a.as_str() == "yn m") {
+                answers.next();
+                return Some(Reply::Text("m".into()));
+            }
+            yes_no_quit(&mut answers)
+        }
         AskForm::Line => Some(key_or_line(answers)),
         AskForm::Menu { rows, .. } => Some(picked_rows(rows, answers)),
     }

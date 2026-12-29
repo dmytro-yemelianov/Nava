@@ -84,6 +84,7 @@ impl SimulationWorld {
         if let Some(events) = self.refuse_while_pending(&action) {
             return events;
         }
+        self.escape_fails(&action);
         self.record_repeat(&action, menu_requested);
         self.reassign_for(&action);
         self.note_the_map();
@@ -106,6 +107,7 @@ impl SimulationWorld {
         self.domove_turns(&mut u, &mut events);
         self.run_occupation(&mut events);
         self.migrants_leave();
+        self.command_ends();
         self.tell_map_changes(&mut events);
         events
     }

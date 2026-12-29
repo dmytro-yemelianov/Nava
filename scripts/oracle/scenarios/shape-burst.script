@@ -5,6 +5,7 @@
 @calls newcham
 @cap 2500
 @timeout 60
+@names
 setup
 probe
 log on

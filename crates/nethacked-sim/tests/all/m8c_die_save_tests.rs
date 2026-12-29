@@ -12,6 +12,7 @@ mod walk;
 
 use nethacked_core::Reply;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop, WornMask};
+use nethacked_sim::end::Killer;
 use nethacked_sim::options::PlayMode;
 use nethacked_sim::{ActionAst, Buc, EndHow, SimulationWorld};
 use nethacked_types::Coord;
@@ -200,4 +201,23 @@ fn a_loaded_answer_has_the_day_and_the_luck_of_its_session() {
     assert_eq!((w.clock.now, w.clock.friday13), (Some(later), false));
     assert_eq!(w.player_luck, 0);
     assert_eq!(w.progress.history.urealtime.start_timing, Some(later));
+}
+
+// C: end.c done, called where no command of hers is run
+#[test]
+fn a_die_asked_outside_a_step_is_answered_after_a_load() {
+    for dies in [false, true] {
+        let mut w = explorer(room());
+        w.end_game(EndHow::Died, Killer::by("a test"));
+        assert!(asks(&w));
+        let mut w = loaded(&loaded(&w));
+        assert!(asks(&w));
+        answer(&mut w, if dies { Reply::Yes } else { Reply::No });
+        assert_eq!(w.game_end().is_some(), dies);
+        if !dies {
+            let turn = w.scheduler.turn;
+            rests(&mut w);
+            assert_eq!(w.scheduler.turn, turn + 1);
+        }
+    }
 }

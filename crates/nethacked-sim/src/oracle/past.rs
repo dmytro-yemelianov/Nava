@@ -1,7 +1,8 @@
 //! What C writes once at the start of a log of the hero's past: `seen` (a level of
-//! `svm.mapseenchn`, when she left one) and `achieved` (`u.uachieved`).
+//! `svm.mapseenchn`, when she left one), `achieved` (`u.uachieved`) and `known` (the names).
 
 use nethacked_arena::DLevel;
+use nethacked_data::ObjIdx;
 use serde_json::Value;
 
 use super::loader::int;
@@ -14,6 +15,16 @@ use crate::world::SimulationWorld;
 pub(super) fn achieved(world: &mut SimulationWorld, line: &StateLine) {
     let list = numbers(line.fields.get("list"));
     world.progress.history.uachieved = list.into_iter().map(|n| n as i8).collect();
+}
+
+/// `known list=[..]`: the object types whose names she knows (`@names`), the others not.
+// C: scripts/oracle/orcdeeds.h orc_known_names; objclass.h oc_name_known
+pub(super) fn known(world: &mut SimulationWorld, line: &StateLine) {
+    let list = numbers(line.fields.get("list"));
+    for idx in ObjIdx::all() {
+        let otyp = i64::from(idx.0 + ObjIdx::C_FIRST);
+        world.set_oc_name_known_at(idx, list.contains(&otyp));
+    }
 }
 
 /// `seen dnum= dlevel= ..`: the next level of C's chain; the first one drops

@@ -254,3 +254,24 @@ fn looting_a_trapped_box_springs_its_trap() {
     }
     assert_eq!(sprung, 10);
 }
+
+// F237. C: trap.c untrap, whose `the_trap` is the name its question has: the second
+// name would be another one while she hallucinates
+#[test]
+fn a_hallucinated_trap_keeps_the_name_of_its_question() {
+    for seed in 0..8 {
+        let mut w = seeded(seed);
+        set_trap(&mut w, HERE, TrapType::BearTrap);
+        w.level.traps.get_mut(&HERE).unwrap().tseen = true;
+        drop_at(&mut w, HERE, K::LARGE_BOX);
+        w.hero.afflictions.transient.hallucinating = 100;
+        w.plight.utrap = 5;
+        act(&mut w, ActionAst::Untrap(HERE));
+        let asked = w.pending_question().unwrap().text;
+        let name = asked.split_once("Disarm the ").unwrap().1;
+        let name = name.strip_suffix('?').unwrap();
+        let lines = act(&mut w, ActionAst::Answer(Reply::Yes));
+        let refused = format!("You cannot deal with the {name} while trapped in it!");
+        assert!(has(&lines, &refused), "{asked}: {lines:?}");
+    }
+}

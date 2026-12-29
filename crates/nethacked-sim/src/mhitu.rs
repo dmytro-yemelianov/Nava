@@ -101,7 +101,7 @@ impl SimulationWorld {
         {
             return 2;
         }
-        i32::from(self.flags_female())
+        i32::from(self.hero_female())
     }
 
     /// C `cloneu()`: a hero in a pudding's form splits off a tame copy of

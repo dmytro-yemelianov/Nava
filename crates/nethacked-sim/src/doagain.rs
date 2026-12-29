@@ -129,13 +129,13 @@ fn kept(action: &ActionAst) -> ActionAst {
 
 impl SimulationWorld {
     /// The command and its answers, for `^A`. What it repeats itself is not recorded.
-    /// A given up command cannot be repeated.
-    // not modelled: a command that C ends with ECMD_FAIL or ECMD_CANCEL without a question
-    // also forgets it: no command tells its ECMD here (F237)
-    // C: cmd.c rhack, reset_cmd_vars, yn_function
+    // C: cmd.c rhack, yn_function
     pub(crate) fn record_repeat(&mut self, action: &ActionAst, menu_requested: bool) {
         if self.moveloop.queue.in_doagain() || *action == ActionAst::Repeat {
             return;
+        }
+        if matches!(action, ActionAst::SortDiscoveries(_)) {
+            return; // the first question of a list that the client shows
         }
         let entry = match action {
             // C: engrave.c doengrave gives no ECMD_CANCEL when a question is left
@@ -143,7 +143,6 @@ impl SimulationWorld {
             ActionAst::Answer(Reply::Quit) if self.asks_what_to_engrave() => return,
             // C: a paranoid no leaves the command to be repeated
             ActionAst::Answer(_) if self.asks_beside_the_queue() => return,
-            ActionAst::Answer(Reply::Quit) => return self.cmdq_clear(Cq::Repeat),
             ActionAst::Answer(_) if !self.asks_a_recorded_key() => return,
             ActionAst::Answer(reply) => Queued::Reply(reply.clone()),
             // the turns of a prayer or a faint are no command (C's `rhack` waits for them)
@@ -193,7 +192,11 @@ impl SimulationWorld {
             return;
         }
         if self.moveloop.queue.peek(Cq::Repeat).is_none() {
+            self.command_failed();
             return self.norep(events, Messages::nothing_to_repeat(self.locale));
+        }
+        if self.repeated_client().is_some() {
+            return; // the frontend runs it
         }
         self.moveloop.queue.begin_doagain();
     }

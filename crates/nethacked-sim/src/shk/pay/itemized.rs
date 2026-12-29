@@ -177,7 +177,12 @@ impl SimulationWorld {
     /// C `menu_pick_pay_items(ibillct, ibill)`: the entries in a menu, the used-up ones under a
     /// heading of their own; [`Self::answer_pay`] takes the choice.
     // C: shk.c menu_pick_pay_items
-    fn menu_pick_pay_items(&mut self, shkp: ActorId, ibill: Vec<SortBillItem>, paid: bool) {
+    pub(super) fn menu_pick_pay_items(
+        &mut self,
+        shkp: ActorId,
+        ibill: Vec<SortBillItem>,
+        paid: bool,
+    ) {
         let largest = ibill.iter().map(|sbi| sbi.cost).max().unwrap_or(0);
         let width = largest.max(0).to_string().len();
         let used = |i: usize| {

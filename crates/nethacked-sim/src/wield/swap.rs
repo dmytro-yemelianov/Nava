@@ -9,7 +9,6 @@ use nethacked_types::Buc;
 
 use super::twoweapok;
 use crate::attributes::Attr;
-use crate::cmdq::Cq;
 use crate::events::GameEvent;
 use crate::world::{say, SimulationWorld};
 
@@ -20,22 +19,22 @@ impl SimulationWorld {
         let mut events = Vec::new();
         if self.doswapweapon(&mut events) {
             self.scheduler.hero_act(NORMAL_SPEED);
-        } else {
-            self.cmdq_clear(Cq::Canned); // C: cmd.c rhack, a command that failed
         }
         events
     }
 
-    /// Returns whether time passes. Not modelled: `gm.multi = 0` (no
-    /// repeat count).
+    /// Returns whether time passes.
     // C: wield.c doswapweapon
     pub(crate) fn doswapweapon(&mut self, events: &mut Vec<GameEvent>) -> bool {
+        self.moveloop.multi = 0;
         if self.cantwield() {
             say(events, Messages::dont_be_ridiculous(self.locale));
+            self.command_failed();
             return false;
         }
         if self.welded_learn(self.uwep()) {
             self.weldmsg(self.uwep(), events);
+            self.command_failed();
             return false;
         }
         // Unwield your current secondary weapon

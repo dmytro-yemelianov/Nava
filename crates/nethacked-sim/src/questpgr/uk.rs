@@ -91,7 +91,7 @@ impl SimulationWorld {
     /// What C's `convert_arg` reads, for the translation's codes.
     // C: questpgr.c convert_arg
     pub(super) fn quest_facts(&self) -> Facts<'_> {
-        let female = self.flags_female();
+        let female = self.hero_female();
         let config = nethacked_core::get_role_quest_config_or_default(self.role_name());
         let role = role_stats(self.role_name());
         let rank = |level: u32| role.map_or("Player", |r| rank_of(r, level, female));

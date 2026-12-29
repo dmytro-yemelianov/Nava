@@ -244,7 +244,7 @@ impl SimulationWorld {
     /// C `uhis()`.
     // C: hack.h uhis
     pub(crate) fn uhis(&self) -> &'static str {
-        if self.flags_female() {
+        if self.hero_female() {
             "her"
         } else {
             "his"

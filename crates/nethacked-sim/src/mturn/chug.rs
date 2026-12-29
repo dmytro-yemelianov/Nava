@@ -16,6 +16,7 @@ use crate::mgear::species::attacktype;
 use crate::mon_types::MMove;
 use crate::monmove::RLOC_MSG;
 use crate::mtravel::{mon_offmap, STRAT_ARRIVE, STRAT_WAITMASK};
+use crate::occupation::noattacks;
 use crate::props::effects::dist2;
 use crate::world::SimulationWorld;
 use nethacked_types::BOLT_LIM;
@@ -105,7 +106,7 @@ impl SimulationWorld {
             Err(end) => return end,
         };
         // PHASE FOUR: Standard Attacks
-        self.standard_attacks(mon, reach, moved, events)
+        self.standard_attacks(mon, mdat, reach, moved, events)
     }
 
     /// Phase one: it arrives, waits, sleeps, wipes the engraving under it,
@@ -382,25 +383,22 @@ impl SimulationWorld {
 
     /// Phase four: it attacks the hero if it can, one attack set per
     /// monster, unless it is done moving; then a vile one may insult her.
-    /// True when it died.
+    /// `mdat`: its species before the move. True when it died.
     // C: monmove.c dochug
     pub(super) fn standard_attacks(
         &mut self,
         mon: ActorId,
+        mdat: &MonsterDef,
         reach: Reach,
         moved: Moved,
         events: &mut Vec<GameEvent>,
     ) -> bool {
         let peaceful = self.arena.actors[mon].is_peaceful;
-        let hostile = !peaceful || (self.conflict() && !self.resist_conflict(mon));
-        if moved.status != MMove::Done && hostile {
+        let mut hostile = || !peaceful || (self.conflict() && !self.resist_conflict(mon));
+        if moved.status != MMove::Done && hostile() {
             let ready = (reach.inrange && !reach.scared) || moved.panicattk;
             let hero_hp = self.arena.actors.get(self.player_id).map_or(0, |p| p.hp);
-            if ready
-                && !self.noattacks(&self.arena.actors[mon])
-                && hero_hp > 0
-                && self.mattacku(mon, events)
-            {
+            if ready && !noattacks(mdat) && hero_hp > 0 && self.mattacku(mon, events) {
                 return true; // monster died (e.g. exploded)
             }
             // its question waits, or its turn ends here

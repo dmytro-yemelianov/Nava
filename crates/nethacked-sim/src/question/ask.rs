@@ -29,6 +29,8 @@ pub enum AskForm {
     YesNoQuit,
     /// `nyaq`.
     YesNoAllQuit,
+    /// `yn_function` with "ynq m": [`Said::Line`] is the `m`.
+    YesNoQuitMenu,
     /// A line of text (`getlin`).
     Line,
     /// A menu of rows.
@@ -217,6 +219,7 @@ impl AskQuestion {
             AskForm::YesNo => (QuestionKind::YesNo, Vec::new(), Vec::new()),
             AskForm::YesNoQuit => (QuestionKind::YesNoQuit, Vec::new(), Vec::new()),
             AskForm::YesNoAllQuit => (QuestionKind::YesNoAllQuit, Vec::new(), Vec::new()),
+            AskForm::YesNoQuitMenu => (QuestionKind::YesNoQuitMenu, Vec::new(), Vec::new()),
             AskForm::Line => (QuestionKind::Text, Vec::new(), Vec::new()),
             AskForm::Menu { rows, heads } => (QuestionKind::Menu, rows.clone(), heads.clone()),
         };
@@ -236,9 +239,10 @@ fn said(form: &AskForm, reply: Reply) -> Option<Said> {
     use AskForm as F;
     Some(match (form, reply) {
         (F::YesNo, Reply::Quit) => Said::No,
-        (F::YesNo | F::YesNoQuit | F::YesNoAllQuit, Reply::Yes) => Said::Yes,
-        (F::YesNo | F::YesNoQuit | F::YesNoAllQuit, Reply::No) => Said::No,
-        (F::YesNoQuit | F::YesNoAllQuit, Reply::Quit) => Said::Quit,
+        (F::YesNo | F::YesNoQuit | F::YesNoAllQuit | F::YesNoQuitMenu, Reply::Yes) => Said::Yes,
+        (F::YesNo | F::YesNoQuit | F::YesNoAllQuit | F::YesNoQuitMenu, Reply::No) => Said::No,
+        (F::YesNoQuit | F::YesNoAllQuit | F::YesNoQuitMenu, Reply::Quit) => Said::Quit,
+        (F::YesNoQuitMenu, Reply::Text(key)) if key == "m" => Said::Line(key),
         (F::YesNoAllQuit, Reply::All) => Said::All,
         (F::Line, Reply::Text(line)) => Said::Line(line),
         (F::Line, Reply::Quit) => Said::Quit,
@@ -254,7 +258,7 @@ impl SimulationWorld {
         // C: hack.h y_n, ynq, nyaq
         let default = match form {
             AskForm::YesNo | AskForm::YesNoAllQuit => Some('n'),
-            AskForm::YesNoQuit => Some('q'),
+            AskForm::YesNoQuit | AskForm::YesNoQuitMenu => Some('q'),
             AskForm::Line | AskForm::Menu { .. } => None,
         };
         self.pending = Some(PendingQuestion::Ask(AskQuestion {

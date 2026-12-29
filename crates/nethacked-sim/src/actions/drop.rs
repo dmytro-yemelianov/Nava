@@ -43,6 +43,9 @@ impl SimulationWorld {
         if self.hero_rooms.ushops[0] != 0 {
             self.sellobj_state(crate::shk::SELL_NORMAL);
         }
+        if !result && self.pending.is_none() {
+            self.command_failed();
+        }
         self.reset_occupations();
         result
     }

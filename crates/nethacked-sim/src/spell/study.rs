@@ -16,7 +16,7 @@ use crate::events::GameEvent;
 use crate::helpless::MultiReason;
 use crate::occupation::Occupation;
 use crate::poly_obj::MAX_SPELL_STUDY;
-use crate::question::MagicAsk;
+use crate::question::{MagicAsk, PendingQuestion, PositionPurpose};
 use crate::trap::parts::Part;
 use crate::world::{say, SimulationWorld};
 
@@ -289,7 +289,13 @@ impl SimulationWorld {
         self.learn_spell(book, otyp, events);
         // maybe a demon cursed it
         if self.arena.items[book].buc == Buc::Cursed {
+            let asked = self.asks_open(); // by someone else
             let gone = self.cursed_book(book, events);
+            let asks = self.asks_open() > asked;
+            if let (true, Some(PendingQuestion::Position(q))) = (asks, self.last_asked()) {
+                q.purpose = PositionPurpose::TeleportByLearnedBook(book); // C is inside `getpos`
+                return false;
+            }
             if self.ending.game.is_some() {
                 return false; // C: done() does not come back
             }
@@ -299,9 +305,15 @@ impl SimulationWorld {
                 return false;
             }
         }
+        self.book_is_learned(book, events);
+        false
+    }
+
+    /// The end of `learn`, for a book that is left.
+    // C: part of spell.c learn
+    pub(crate) fn book_is_learned(&mut self, book: ItemId, events: &mut Vec<GameEvent>) {
         self.check_unpaid(book, events); // C costly
         self.spells.spbook.book = None;
-        false
     }
 
     /// Whether her eyewear is a pair of lenses.

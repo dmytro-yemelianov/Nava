@@ -47,7 +47,7 @@ META = {"role": "Valkyrie", "race": "human", "gender": "female",
         "until": "", "lua": "", "cap": "200", "retry": "12", "want": "", "table": "",
         "from": "", "min": "1", "state": "", "turns": "", "calls": "",
         "pet": "none", "options": "", "seed": "", "now": "", "plainlevel": "", "nowizard": "", "keep": "", "reseed": "",
-        "levels": "", "nodebug": "", "splevtype": "", "themerm": "", "themermfill": "", "endgame": "", "magic": "", "forms": "", "fruit": None,
+        "levels": "", "nodebug": "", "splevtype": "", "themerm": "", "themermfill": "", "endgame": "", "magic": "", "names": "", "forms": "", "fruit": None,
         "end": "", "record": "", "bones": "", "playmode": "", "asktutorial": ""}
 # the clock of every recording (`@now` chooses another): 2026-12-13 12:00 UTC.
 # Phase of the moon 1 (calendar.c phase_of_the_moon: 0 new, 4 full), not a
@@ -98,7 +98,7 @@ BODY_RE = re.compile(
     r"|probe .*|step \S+ ident=\d+|draws \d+"
     # O1 (M8a): an imagined word (orcword.h)
     r'|word [a-z_]+ "(\\.|[^"\\])*"( code=.)? @ \w+\(\S+:\d+\)'
-    r"|(level|sq|mon|mongone|hero|vitals|call|poss|ret|seen|achieved)( .*)?)$")
+    r"|(level|sq|mon|mongone|hero|vitals|call|poss|ret|seen|achieved|known)( .*)?)$")
 
 
 class RecordError(Exception):
@@ -123,7 +123,7 @@ def drop_profiles(before):
 
 # the `@` lines that need no value: written bare, they are on
 SWITCHES = ("state", "turns", "plainlevel", "nowizard", "reseed", "levels", "nodebug",
-            "endgame", "magic", "forms", "end", "asktutorial")
+            "endgame", "magic", "names", "forms", "end", "asktutorial")
 
 
 def setup_text(lua):
@@ -444,6 +444,8 @@ def run_driver(name, trace, meta, items, seed=None, bones=None):
         env["NH_ORACLE_ENDGAME"] = "1"
     if meta["magic"]:  # O1 (M7a): spells, skills and the form in the hero's line
         env["NH_ORACLE_MAGIC"] = "1"
+    if meta["names"]:  # K1 (M8e): the `known` line of the names she knows
+        env["NH_ORACLE_NAMES"] = "1"
     if meta["forms"]:  # O1 (M7c): the state of forms, steeds and tools in the hero's line
         env["NH_ORACLE_FORMS"] = "1"
     if any(meta[k] == "ask" for k in CHARACTER):

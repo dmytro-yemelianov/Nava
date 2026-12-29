@@ -143,6 +143,8 @@ impl AgentSession {
         let queued = matches!(plan, Ok(Plan::Queue { .. }));
         let before = stray.as_ref().filter(|_| !queued);
         let before = before.map(|said| self.hear(said));
+        // the engine tells of its own commands
+        let failed = cursor.failed && !matches!(plan, Ok(Plan::Act(_)));
         let reply = match plan {
             Ok(Plan::Act(action)) if requested => {
                 self.act_counted(ActionAst::Request(Box::new(action)), count)
@@ -177,6 +179,9 @@ impl AgentSession {
             Ok(Plan::Quit(said)) => self.quit(said),
             Err(reply) => self.remember(reply, cursor.said()),
         };
+        if failed {
+            self.world_mut().forget_command();
+        }
         match stray {
             Some(events) => self.with_stray(events, before, reply),
             None => reply,
@@ -369,6 +374,12 @@ pub(crate) fn ask_direction(
     ask_direction_of(cmd, Messages::in_what_direction(locale), answers)
 }
 
+/// Whether the command `cmd` ends with `ECMD_CANCEL` without a direction.
+// C: lock.c doopen_indir, trap.c dountrap and zap.c dozap do not
+fn getdir_cancels(cmd: &str) -> bool {
+    !matches!(cmd, "open" | "untrap" | "zap")
+}
+
 /// [`ask_direction`] with C's own question.
 #[allow(clippy::result_large_err)]
 pub(crate) fn ask_direction_of(
@@ -388,8 +399,12 @@ pub(crate) fn ask_direction_of(
             kind: PromptKind::Direction,
         })),
         Some(Answer::Direction(dir)) => Ok(Some(*dir)),
-        Some(Answer::Cancel) => Ok(None),
+        Some(Answer::Cancel) => {
+            answers.failed = getdir_cancels(cmd);
+            Ok(None)
+        }
         Some(Answer::Text(key)) => {
+            answers.failed = getdir_cancels(cmd);
             // C getdir returns 0 for it as for Escape
             answers.stray = Some(key.clone());
             Ok(None)

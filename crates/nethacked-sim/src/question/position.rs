@@ -25,6 +25,8 @@ pub enum PositionPurpose {
     TeleportDrowning { by_trap: bool },
     /// spell.c `cursed_book` of a book too hard for her: the rest of `study_book` follows.
     TeleportByBook(ItemId),
+    /// The same, of a cursed book she has just learned from.
+    TeleportByLearnedBook(ItemId),
     /// `tele` of the throne at this place (sit.c `throne_sit_effect`): it may
     /// vanish after the teleport.
     TeleportFromThrone(Coord),
@@ -38,6 +40,8 @@ pub enum PositionPurpose {
     PayWhom { one_by_one: bool },
     /// cmd.c `dotravel` of a repeated `_`.
     Travel,
+    /// do_name.c `do_mgivenname` of a repeated `#name`.
+    NameMonster,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -107,6 +111,9 @@ impl SimulationWorld {
             Reply::Position(c) if q.purpose == PositionPurpose::Travel => {
                 self.travel_goal_told(c);
             }
+            Reply::Position(c) if q.purpose == PositionPurpose::NameMonster => {
+                self.ask_monster_name(c, &mut events);
+            }
             Reply::Position(c) => self.scrolltele_to(c, &mut events),
             Reply::Quit => {} // abort
             _ => {
@@ -157,6 +164,9 @@ impl SimulationWorld {
         }
         if let P::TeleportByBook(book) = purpose {
             self.book_too_hard_after(book, false, events);
+        }
+        if let (P::TeleportByLearnedBook(book), None) = (purpose, &self.ending.game) {
+            self.book_is_learned(book, events);
         }
         if drowning && self.ending.game.is_none() && self.is_pool(self.hero_coord()) {
             self.drown_after_teleport(events);

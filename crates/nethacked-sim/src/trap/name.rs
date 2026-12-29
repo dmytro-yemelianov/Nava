@@ -49,10 +49,7 @@ impl SimulationWorld {
     /// "<role> trap" and "<rank> trap", in lower case.
     // C: part of `trapname` (trap.c)
     fn role_traps(&self) -> [String; 2] {
-        let female = match self.hero.upolyd() {
-            true => self.hero.mfemale,
-            false => self.flags_female(),
-        };
+        let female = self.innate_female();
         let role = role_stats(self.role_name());
         let name = role.map_or("Player", |r| {
             r.name_female.filter(|_| female).unwrap_or(r.name)

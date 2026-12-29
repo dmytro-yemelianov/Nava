@@ -37,6 +37,7 @@ impl AgentSession {
     // C: cmd.c rhack, accept_menu_prefix
     pub(super) fn refuse_prefixed(&mut self, cmd: &Command) -> Option<Reply> {
         let (_, message) = self.unwanted_prefix(cmd)?;
+        self.world_mut().forget_command();
         Some(self.remember(refuse(message), &[]))
     }
 

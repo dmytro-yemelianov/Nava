@@ -209,6 +209,8 @@ impl Loader {
         level.flags = level_flags(line);
         self.world.level = level;
         self.world.depth = int(&line.fields, "depth") as usize;
+        // the block's `vitals` lines name every species born or dead, and no other (orc_vitals)
+        (self.world.births, self.world.ending.died) = Default::default();
         super::endgame::on_a_plane(&mut self.world, line);
         (self.sq, self.mons, self.rows) = Default::default();
         self.off.clear();

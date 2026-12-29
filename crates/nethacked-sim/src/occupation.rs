@@ -190,8 +190,13 @@ impl SimulationWorld {
         ctx.told.window.clear();
         (ctx.nopick, ctx.travel, ctx.travel1) = (false, false, false);
         let ml = &mut self.moveloop;
-        ml.interrupted = false;
-        ml.multi = ml.multi.saturating_sub(1);
+        if std::mem::take(&mut ml.interrupted) && matches!(action, ActionAst::Answer(_)) {
+            ml.multi = 0; // nomul(0) before the question
+        }
+        // an answer is of the command that took one, and so is what `^A` repeats
+        if !matches!(action, ActionAst::Answer(_)) && !ml.queue.in_doagain() {
+            ml.multi = ml.multi.saturating_sub(1);
+        }
         let timed = match action {
             ActionAst::Search => Some(Occupation::Searching),
             ActionAst::Wait => Some(Occupation::Waiting),

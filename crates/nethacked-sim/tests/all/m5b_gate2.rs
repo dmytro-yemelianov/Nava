@@ -8,7 +8,6 @@ use nethacked_sim::oracle::CallDiff;
 use nethacked_sim::Buc;
 use nethacked_types::{AttackType, TrapType};
 
-use super::engulf_tests::known_gap;
 use super::m5b_gate1::{pack, seeded, species};
 use super::mattackm_tests::{replay_mattackm, replay_mdamagem};
 use super::mattacku_tests::{hitmu_alone_gap, replay_hitmu, replay_mattacku};
@@ -30,22 +29,24 @@ fn traces_calling(function: &str) -> Vec<String> {
     names
 }
 
-/// A difference that is a gap, with its owner: the gaps of the engulf
-/// replays (`engulf_tests::known_gap`), of a `hitmu` alone
-/// (`hitmu_alone_gap`), and the two of the traces' state.
+/// Why a difference is no fault of the engine: two things that a call replayed
+/// alone cannot show.
 fn gap(name: &str, d: &CallDiff) -> Option<&'static str> {
-    let each = |x: &nethacked_sim::oracle::Diff| {
-        // C's find_ac of the next command (allmain.c:453) is already in the
-        // hero line the trace shows at the end of the call; the engine does
-        // it at its next input too (actions/mod.rs)
-        x.text == "hero ac"
-            // a `hitmu` alone has no `mattacku` before it: hitmsg's " again"
-            || x.text.contains(" again!")
-    };
-    if d.diffs.iter().all(each) {
-        return Some("a gap of the traces' state (F245)");
+    let ac = |x: &nethacked_sim::oracle::Diff| x.text == "hero ac";
+    if d.diffs.iter().all(ac) {
+        // C's find_ac of the next command (allmain.c:453) is in the hero line
+        // of the call's end; a call alone has no next input
+        return Some(
+            "a lone call has no next input, where the engine does find_ac (actions/mod.rs)",
+        );
     }
-    known_gap(d).or_else(|| hitmu_alone_gap(name, d))
+    let again = |x: &nethacked_sim::oracle::Diff| x.text.contains(" again!");
+    if d.diffs.iter().all(again) {
+        return Some(
+            "a `hitmu` alone has no `mattacku` before it, which hitmsg's \" again\" needs",
+        );
+    }
+    hitmu_alone_gap(name, d)
 }
 
 // C: mhitu.c mattacku, hitmu; mhitm.c mattackm, mdamagem

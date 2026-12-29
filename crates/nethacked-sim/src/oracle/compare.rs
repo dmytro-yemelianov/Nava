@@ -12,6 +12,7 @@ use serde_json::{json, Value};
 use super::calls::{
     CallArgs, CallDiff, CallOutcome, CallReport, CallRet, Capture, Diff, DiffKind, Touched,
 };
+use super::excuses::{excusing_stubs, First};
 use super::hero::{compare_hero, hero_fields, vflags};
 use super::level::sq_diff;
 use super::loader::{mon_by_id, Loader};
@@ -19,12 +20,35 @@ use super::mon_fields::born_and_died;
 use super::monsters::{compare_mon, mon_fields};
 use super::rooms::{level_flags, room_lines};
 use super::state::Fields;
+use super::words::words_left;
 use super::TapeMiss;
+use crate::end::DieAnswer;
 use crate::events::GameEvent;
 use crate::world::SimulationWorld;
 
 fn diff(kind: DiffKind, text: String) -> Diff {
     Diff { kind, text }
+}
+
+/// The world a call runs in: its draws on the tape, its imagined words, and C's "no" to
+/// each "Die?" that the call went on from.
+fn world_of(c: &Capture) -> SimulationWorld {
+    let mut world = c.before.clone();
+    world.attach_soft_tape(c.draws.clone());
+    world.take_entered_stubs();
+    if let Some(words) = &c.words {
+        world.display.replay_words(words.clone());
+    }
+    for _ in c.msgs.iter().filter(|m| *m == "OK, so you don't die.") {
+        let answer = DieAnswer::no(&world);
+        world.host.dies.push_back(answer);
+    }
+    world
+}
+
+fn words_differ(c: &Capture, world: &SimulationWorld) -> Option<Diff> {
+    let words = c.words.as_ref().and_then(|_| words_left(world));
+    words.map(|text| diff(DiffKind::Word, text))
 }
 
 /// Runs one captured call and files it in the report.
@@ -39,10 +63,8 @@ pub(super) fn finish_call<F>(
 {
     let call = report.calls;
     report.calls += 1;
-    let mut world = c.before.clone();
+    let mut world = world_of(&c);
     let args = c.args(&world);
-    world.attach_soft_tape(c.draws.clone());
-    world.take_entered_stubs();
     let run = catch_unwind(AssertUnwindSafe(|| f(&mut world, &args)));
     let log = world.take_entered_stubs_at();
     let (taken, left) = (world.tape_taken(), world.tape_left());
@@ -63,6 +85,7 @@ pub(super) fn finish_call<F>(
             }
             let mut d = compare_outcome(&out, &world, &c, ret.as_deref(), left);
             d.extend(compare_state(&world, l, &c.touched));
+            d.extend(words_differ(&c, &world));
             d
         }
     };
@@ -87,41 +110,6 @@ pub(super) fn finish_call<F>(
     if excuse.is_empty() {
         report.differed.push(d);
     }
-}
-
-/// The kind of a call's first difference.
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum First {
-    /// Rust drew where C had no draw left.
-    DrawPastC,
-    /// A draw that is not C's next, or C's draws that Rust did not make.
-    Draw,
-    /// A panic that is not a draw.
-    Panic,
-    /// Every draw agreed: the return, a message or the state differs.
-    Other,
-}
-
-/// The stubs that can account for a call's first difference (GR10-8). A stub
-/// does less than C's function: it leaves out C's draws, messages and changes
-/// of state, or its result sends the caller elsewhere at once. So a draw that
-/// went wrong is a stub's only when the stub was entered after the last draw
-/// that agreed; a draw Rust makes after C's last one, and a panic, are the
-/// call's own; a difference with every draw agreed is any stub's it entered.
-fn excusing_stubs(
-    log: &[(&'static str, usize)],
-    first: First,
-    taken: usize,
-) -> BTreeSet<&'static str> {
-    let at = |p: usize| match first {
-        First::DrawPastC | First::Panic => false,
-        First::Draw => p == taken,
-        First::Other => p <= taken,
-    };
-    log.iter()
-        .filter(|(_, p)| at(*p))
-        .map(|(s, _)| *s)
-        .collect()
 }
 
 /// What a call that unwound says: a draw that is not C's, or a panic.

@@ -40,6 +40,7 @@ impl AgentSession {
     pub(super) fn wield(&self, answers: &mut Answers) -> Arm {
         let w = self.world();
         if cantwield(w) {
+            answers.failed = true;
             return Err(refuse(Messages::dont_be_ridiculous(w.locale)));
         }
         let ids = carried_ids(w);
@@ -129,7 +130,8 @@ impl AgentSession {
             _ if w.uquiver() == Some(id) => None,
             // The engine says "You cannot ready that!"; only `ready` is its verb.
             _ if is_worn(w, id) && verb != "ready" => {
-                return Err(refuse(Messages::cannot_wield_that(verb, w.locale)))
+                answers.failed = verb == "wield";
+                return Err(refuse(Messages::cannot_wield_that(verb, w.locale)));
             }
             _ if w.uwep() == Some(id) && !w.welded(Some(id)) => Some(Stack::Wielded),
             _ if w.uswapwep() == Some(id) => Some(Stack::Alternate(w.worn().twoweap())),

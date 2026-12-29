@@ -97,6 +97,9 @@ impl SimulationWorld {
         };
         if !took {
             self.set_invoke_age(obj, 0); // don't charge for changing their mind
+            if !self.asks_to_untrap() {
+                self.command_failed();
+            }
         }
         self.untrap_is_invoked(obj);
         self.command_time(took && !self.asks_to_untrap());

@@ -136,8 +136,9 @@ impl SimulationWorld {
 
     /// [`Self::prinv`] of `quan` coins of the purse, C's `$` stack.
     // C: invent.c prinv
-    pub(crate) fn prinv_gold(&self, prefix: Option<&str>, quan: u32) -> String {
+    pub(crate) fn prinv_gold(&mut self, prefix: Option<&str>, quan: u32) -> String {
         let total = (self.options.verbose && quan < self.player_gold).then_some(self.player_gold);
+        self.observe_purse(); // doname
         let view = self.gold_view(quan);
         Messages::prinv(prefix, GOLD_SYM, &view, total, self.locale)
     }

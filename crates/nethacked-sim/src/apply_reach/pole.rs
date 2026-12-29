@@ -231,6 +231,7 @@ impl SimulationWorld {
     ) -> bool {
         if let Some(why) = self.pole_cannot(at, autohit) {
             self.reach_says(why, events);
+            self.command_failed();
             return false;
         }
         let glyph = self.glyph_at(at);
@@ -273,6 +274,7 @@ impl SimulationWorld {
         self.marks.polearm_hitmon = Some(mtmp);
         if self.snickersnee_used_dist_attk(obj) {
             self.reach_says(ReachLine::BladeTooShort, events);
+            self.command_failed();
             return false;
         }
         let mut freehit = false;

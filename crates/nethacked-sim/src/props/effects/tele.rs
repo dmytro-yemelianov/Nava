@@ -124,8 +124,7 @@ impl SimulationWorld {
     }
 
     /// `scrolltele`'s question for the place, from the hero's square or the
-    /// one she last travelled to. One asked while another question is open
-    /// is taken as escaped.
+    /// one she last travelled to, after a question that is open.
     // C: teleport.c scrolltele
     fn scrolltele_asks(
         &mut self,
@@ -141,12 +140,9 @@ impl SimulationWorld {
         if let Some(scroll) = scroll {
             self.learnscroll(scroll);
         }
-        if self.pending.is_some() {
-            return false;
-        }
         let (x, y) = self.move_ctx.travelcc;
         let from = isok(i64::from(x), i64::from(y)).unwrap_or(self.hero_coord());
-        self.pending = Some(PendingQuestion::Position(PositionQuestion {
+        self.ask_in_turn(PendingQuestion::Position(PositionQuestion {
             after_drown: None,
             prompt,
             purpose,
