@@ -23,6 +23,9 @@ The board of M8d is in the git history (`a0e839372`).
 | Y1 | surface | Sonnet | done | | the review's repairs in the frontends |
 | Y2 | rest | Opus | done | `8c0d4dd73` | the review's repairs in the engine |
 | Z1 | sim | Sonnet | done | `c95ba67e4` | version 1.0.0, README, the last leftovers; old saves and bones are refused |
+| V1 | surface | Sonnet | running | | the final review's repairs in the frontends |
+| V2 | rest | Opus | queued | | the final review's repairs in the engine |
+| V3 | sim | Sonnet | queued | | the final review's repairs in the documents |
 
 ## Open, for later milestones
 
