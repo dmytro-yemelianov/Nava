@@ -104,7 +104,7 @@ impl SimulationWorld {
             true => AskForm::YesNoQuit,
             false => AskForm::YesNo,
         };
-        self.ask(prompt.to_string(), form, then);
+        self.ask_or('n', prompt.to_string(), form, then);
         self.in_whole_words(be_paranoid, accept_q);
     }
 
@@ -127,6 +127,7 @@ impl SimulationWorld {
             Some(word) => QuestionView {
                 text: word.prompt.clone(),
                 kind: QuestionKind::Text,
+                default: None,
                 ..view
             },
             None => view,

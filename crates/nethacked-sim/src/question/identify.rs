@@ -54,7 +54,9 @@ impl IdentifyQuestion {
             kind: QuestionKind::Menu,
             rows: self.rows.clone(),
             heads: Vec::new(),
+            default: None,
             browse: None,
+            ticked: None,
         }
     }
 }

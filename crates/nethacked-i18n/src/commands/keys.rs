@@ -11,6 +11,14 @@ impl Messages {
         }
     }
 
+    /// C `cmd.c get_count`: a count erased to nothing, `Sprintf(qbuf, "Count: ")`.
+    pub fn count_erased(locale: Locale) -> String {
+        match locale {
+            Locale::En => "Count: ".to_string(),
+            Locale::Uk => "Кількість: ".to_string(),
+        }
+    }
+
     /// C wintty.c `process_menu_window`: `tty_getlin("Search for:", ...)`.
     pub fn search_for(locale: Locale) -> String {
         match locale {

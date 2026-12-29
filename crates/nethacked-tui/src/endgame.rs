@@ -6,8 +6,8 @@
 use crate::app::{ask_answer, draw, App};
 use crate::saves::{data_dir, safe_name};
 use nethacked_agent::{
-    insert_entry, parse_record, record_text, score_list, AgentSession, Answer, Command, EndSummary,
-    Prompt, PromptKind, Reply,
+    insert_entry, parse_record, record_text, score_list, scores_asked, AgentSession, Answer,
+    Command, EndSummary, Prompt, PromptKind, Reply,
 };
 use nethacked_i18n::Locale;
 use std::io::{self, Stdout};
@@ -41,6 +41,12 @@ fn read_record(dir: &Path) -> Vec<nethacked_agent::TopTenEntry> {
 pub(crate) fn score_lines(dir: &Path, locale: Locale) -> Vec<String> {
     let text = std::fs::read(record_path(dir)).unwrap_or_default();
     score_list(&String::from_utf8_lossy(&text), locale)
+}
+
+/// The lines of `-s` for the record in `dir`.
+pub(crate) fn asked_scores(dir: &Path, args: &[String], name: &str, locale: Locale) -> Vec<String> {
+    let text = std::fs::read(record_path(dir)).unwrap_or_default();
+    scores_asked(&String::from_utf8_lossy(&text), args, name, locale)
 }
 
 /// `(year, yyyymmdd, hhmmss)` from the output of `date +%Y%m%d%H%M%S`.
@@ -100,6 +106,16 @@ fn update_record(dir: &Path, line: &str) -> io::Result<()> {
     crate::saves::write_save(&record_path(dir), record_text(&list).as_bytes())
 }
 
+/// Adds the game's line to the `xlogfile` in `dir`.
+// C: topten.c topten (`fopen_datafile(XLOGFILE, "a", SCOREPREFIX)`)
+pub(crate) fn append_xlog(dir: &Path, line: &str) -> io::Result<()> {
+    use std::io::Write;
+    std::fs::create_dir_all(dir)?;
+    let mut file = std::fs::OpenOptions::new();
+    let mut file = file.create(true).append(true).open(dir.join("xlogfile"))?;
+    file.write_all(line.as_bytes())
+}
+
 /// Waits for the record's lock: one game reads and rewrites it at a time. The system drops
 /// the lock of a process that died. Without `flock` the file is only opened.
 // C: files.c lock_file
@@ -132,6 +148,7 @@ fn keep_results(app: &mut App, dir: &Path, summary: &EndSummary) {
         .map_or(String::new(), |p| p.name.clone());
     let turn = world.scheduler.turn;
     let results = update_record(dir, &summary.record_line)
+        .and_then(|()| append_xlog(dir, &summary.xlog_line))
         .and_then(|()| write_dumplog(dir, &name, turn, &summary.dumplog));
     // the bones of the end's second half
     let _ = app.keeper.note(&mut app.session);
@@ -233,6 +250,7 @@ mod tests {
             done: false,
             farewell: None,
             keeper: Default::default(),
+            clip: Default::default(),
         }
     }
 
@@ -380,6 +398,12 @@ mod tests {
         };
         update_record(&dir, &summary.record_line).unwrap();
         assert!(record_path(&dir).exists());
+        // C: topten.c writexlentry: appended, a line a game
+        append_xlog(&dir, &summary.xlog_line).unwrap();
+        append_xlog(&dir, &summary.xlog_line).unwrap();
+        let xlog = std::fs::read_to_string(dir.join("xlogfile")).unwrap();
+        assert_eq!(xlog, summary.xlog_line.repeat(2));
+        assert!(xlog.starts_with("version="), "{xlog}");
         let _ = std::fs::remove_dir_all(&dir);
     }
 

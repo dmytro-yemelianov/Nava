@@ -257,6 +257,7 @@ impl SimulationWorld {
     pub(crate) fn jump_to(&mut self, at: Coord, magic: i32, events: &mut Vec<GameEvent>) -> bool {
         if let Some(why) = self.invalid_jump_pos(at, magic) {
             self.jump_says(why, events);
+            self.jump_failed(magic);
             return false;
         }
         let u = self.hero_coord();
@@ -266,6 +267,7 @@ impl SimulationWorld {
                 events,
                 &Messages::steed_cannot_jump(&who, false, self.locale),
             );
+            self.jump_failed(magic);
             return false;
         }
         let mut cc = at;
@@ -297,6 +299,14 @@ impl SimulationWorld {
         let hunger = self.rnd(25) as i32;
         self.more_hungry(hunger, events);
         true
+    }
+
+    /// `ECMD_FAIL` of `jump`; a spell's caster has another end.
+    // C: part of apply.c jump
+    fn jump_failed(&mut self, magic: i32) {
+        if magic == 0 {
+            self.command_failed();
+        }
     }
 
     /// `jump` out of what holds her feet: whether the jump ends there.

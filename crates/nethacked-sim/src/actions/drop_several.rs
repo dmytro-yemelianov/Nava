@@ -102,7 +102,9 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) {
         let Some(mut run) = drops else {
-            if yes && self.dropping_to_sell(|w| w.drop_on(obj, events)) {
+            if !yes {
+                self.command_failed();
+            } else if self.dropping_to_sell(|w| w.drop_on(obj, events)) {
                 self.scheduler.hero_act(NORMAL_SPEED);
             }
             return;

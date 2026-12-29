@@ -24,6 +24,18 @@ pub(crate) struct DieAnswer {
     urealtime: Realtime,
 }
 
+#[cfg(feature = "oracle")]
+impl DieAnswer {
+    /// A "no" at the time of `world`'s host: of a call replayed alone, which no step holds.
+    pub(crate) fn no(world: &SimulationWorld) -> Self {
+        Self {
+            dies: false,
+            clock: world.clock.clone(),
+            urealtime: world.progress.history.urealtime,
+        }
+    }
+}
+
 /// A step of the explore or the debug mode as it began.
 #[derive(Debug, Clone)]
 pub(crate) struct KeptStep {
@@ -151,7 +163,11 @@ impl SimulationWorld {
         }
         let bad = |e: serde_json::Error| LoadError::Json(e.to_string());
         let mut save: Value = serde_json::from_str(save).map_err(bad)?;
-        let step: SavedStep = serde_json::from_value(save[FIELD].take()).map_err(bad)?;
+        let step = save[FIELD].take();
+        if step.is_null() {
+            return Ok(()); // asked outside a step
+        }
+        let step: SavedStep = serde_json::from_value(step).map_err(bad)?;
         let (rules, of) = (self.ruleset.clone(), &self.ruleset_ref);
         self.host.before_die = Some(Box::new(KeptStep {
             world: SimulationWorld::from_save_json(&step.world.to_string(), rules, of)?,

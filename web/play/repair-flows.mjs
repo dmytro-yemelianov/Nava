@@ -6,13 +6,13 @@ import test from 'node:test';
 const WORDS = {
   en: {
     tip: 'Tip: Farlooking or selecting a map location',
-    line: 'Move cursor to a monster, object or location:',
+    line: '(For instructions type a \'?\')  Move cursor to a monster, object or location:',
     fades: /glows and fades/,
     unknown: "Unknown command ' '.",
   },
   uk: {
     tip: 'Порада: огляд здалеку або вибір місця на карті',
-    line: 'Наведіть курсор на монстра, предмет чи місце:',
+    line: '(Вказівки: \'?\')  Наведіть курсор на монстра, предмет чи місце:',
     fades: /світ|згаса|тьмян/i,
     unknown: "Невідома команда ' '.",
   },
@@ -60,5 +60,29 @@ export function runRepairFlows(t, lang) {
     assert.equal(state.message, words.unknown);
     keys('s');
     assert.equal(turns(), before + 1);
+  });
+
+  test(tag('a counted drop asks again for each repeat'), () => {
+    const s = hero({ items: [{ name: 'apple' }, { name: 'banana' }] });
+    const pack = () => JSON.parse(s.get_inventory_json());
+    const [first, second] = pack().slice(-2);
+    const before = pack().length;
+    keys('2', 'd', first.letter);
+    through();
+    assert.equal(state.pending?.kind, 'Item', seen());
+    keys(second.letter);
+    through();
+    assert.equal(state.pending, null, seen());
+    assert.equal(pack().length, before - 2);
+  });
+
+  test(tag('a tap on the hero takes the stairs she starts on'), () => {
+    const s = hero();
+    const here = JSON.parse(s.get_observation_json()).player_coord;
+    assert.ok(t.tapMap(here.x, here.y), 'the tap is taken');
+    // C do.c doup on the first level
+    assert.equal(state.pending?.kind, 'YesNo', seen());
+    keys('n');
+    through();
   });
 }

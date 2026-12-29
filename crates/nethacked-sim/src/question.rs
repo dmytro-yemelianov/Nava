@@ -191,6 +191,8 @@ pub enum QuestionKind {
     YesNoQuit,
     /// Yes, no, all or quit (`nyaq`).
     YesNoAllQuit,
+    /// Yes, no, quit or a menu instead (`yn_function` with "ynq m"): `m` comes as the line "m".
+    YesNoQuitMenu,
     /// A line of text (`getlin`).
     Text,
     /// A menu of objects (`select_menu`).
@@ -204,6 +206,11 @@ pub enum QuestionKind {
 pub struct QuestionView {
     pub text: String,
     pub kind: QuestionKind,
+    /// The key C's `yn_function` takes for the space, Return, or an escape it has no `q` or
+    /// `n` for; `None` where its call names none, and for what is no `yn_function`.
+    // C: cmd.c yn_function, its `def`
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub default: Option<char>,
     /// The rows of a menu; empty for the other kinds.
     pub rows: Vec<QuestionRow>,
     /// The headings of a menu that groups its rows itself (C `add_menu_heading`), each with the
@@ -213,6 +220,11 @@ pub struct QuestionView {
     /// What a `Browse` question shows; `None` for every other question.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub browse: Option<BrowseView>,
+    /// A menu that opens with rows ticked: their numbers. Its answer is every row that is
+    /// ticked at the end; `None` for every other question.
+    // C: windows.c select_menu, PICK_ANY with MENU_ITEMFLAGS_SELECTED
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ticked: Option<Vec<usize>>,
 }
 
 impl SimulationWorld {
@@ -248,7 +260,10 @@ impl SimulationWorld {
             PendingQuestion::Items(q) => q.view(),
             PendingQuestion::Pages(q) => q.view(),
         };
-        Some(self.view_in_words(view))
+        Some(QuestionView {
+            ticked: self.ticked_rows(),
+            ..self.view_in_words(view)
+        })
     }
 
     /// The ordering rule of a pending question, ahead of any state change
@@ -305,6 +320,35 @@ impl SimulationWorld {
         };
         *spent += energy_before.saturating_sub(self.scheduler.hero_energy);
         self.scheduler.hero_energy = energy_before;
+    }
+
+    /// Asks `question` now, or once those that are open have their answers: C would come to
+    /// it only then.
+    pub(crate) fn ask_in_turn(&mut self, question: PendingQuestion) {
+        match self.pending {
+            None => self.pending = Some(question),
+            Some(_) => self.moveloop.asks_behind.push(question),
+        }
+    }
+
+    /// How many questions are open, with those behind the first.
+    pub(crate) fn asks_open(&self) -> usize {
+        usize::from(self.pending.is_some()) + self.moveloop.asks_behind.len()
+    }
+
+    /// The question asked last.
+    pub(crate) fn last_asked(&mut self) -> Option<&mut PendingQuestion> {
+        let behind = self.moveloop.asks_behind.last_mut();
+        behind.or(self.pending.as_mut())
+    }
+
+    /// The next question of [`Self::ask_in_turn`], once nothing else asks.
+    pub(crate) fn ask_behind(&mut self) {
+        if self.hero_gone() {
+            self.moveloop.asks_behind.clear();
+        } else if self.pending.is_none() && !self.moveloop.asks_behind.is_empty() {
+            self.pending = Some(self.moveloop.asks_behind.remove(0));
+        }
     }
 
     /// The answer to the pending question, taken by the card's own file.

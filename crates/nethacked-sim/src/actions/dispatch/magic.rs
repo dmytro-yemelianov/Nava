@@ -2,6 +2,7 @@
 
 use nethacked_core::ActionAst;
 
+use crate::engrave::Stylus;
 use crate::events::GameEvent;
 use crate::spell::cast::SpellAim;
 use crate::world::SimulationWorld;
@@ -77,7 +78,7 @@ impl SimulationWorld {
         if item.is_some() && stylus.is_none() {
             return;
         }
-        let took = self.doengrave(stylus, text, events);
+        let took = self.doengrave(stylus.map_or(Stylus::Fingers, Stylus::Thing), text, events);
         self.command_time(took);
     }
 }

@@ -38,6 +38,7 @@ impl SimulationWorld {
         let kind = i32::from(info.kind);
         // teleported, or the stylus was taken out of the pack and destroyed
         let lost = info.stylus.is_some_and(|s| !self.invent().contains(&s));
+        let lost = lost || (info.coins && self.player_gold == 0);
         if info.pos != Some(at) || lost {
             say(events, EngraveLine::UnableToContinue.text(loc));
             return false;
@@ -77,6 +78,7 @@ impl SimulationWorld {
             text: String::new(),
             nextc: 0,
             stylus: None,
+            coins: false,
             ..self.moveloop.engraving
         };
         false

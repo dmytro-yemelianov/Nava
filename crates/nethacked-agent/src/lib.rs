@@ -4,16 +4,19 @@
 //! Model Context Protocol (MCP) server support, and automated evaluation arena.
 
 mod actions;
+mod again;
 pub mod arena;
 mod arms;
 pub mod ascii;
 pub mod batch;
 pub mod bones;
 mod bot_step;
+mod click;
 pub mod command;
 pub mod commands;
 pub mod conducts;
 mod count;
+mod dress;
 mod dumplog;
 pub mod effects;
 mod ending;
@@ -31,9 +34,11 @@ mod look;
 pub mod mcp;
 mod mcp_options;
 mod menus;
+mod message_types;
 pub mod messages;
 mod naming;
 pub mod observation;
+mod pad;
 mod pettype;
 mod question;
 mod queue;
@@ -54,8 +59,13 @@ mod stage_monster;
 mod stage_question;
 mod stage_rooms;
 mod stage_terrain;
+mod standing;
+mod yn;
 pub use getpos_keys::{goodpos_cell, CursorStep, GetposCursor, MarkStyle};
+pub use pad::PadKey;
 pub use pettype::{choose_new_game, parse_new_game, parse_pettype};
+pub use standing::Standing;
+pub use yn::{yn_key, yn_line};
 pub mod chooser;
 pub mod status;
 pub mod stdio;
@@ -86,7 +96,7 @@ pub use command::{
 };
 pub use commands::{parse_action, parse_character, role_of, ActionArgs, ZAP_ENERGY};
 pub use getobj::{ask_item, Answers, Fit, ItemPick, ItemQuery};
-pub use host_store::{score_list, BonesChange, HostFiles};
+pub use host_store::{score_list, scores_asked, BonesChange, HostFiles};
 pub use jsonrpc::{handle_jsonrpc_request, run_jsonrpc_server};
 pub use kept::KeptOptions;
 pub use keymap::{
@@ -105,7 +115,7 @@ pub use question::reply_of as question_reply_for_test;
 pub use question::QUESTION_STEP_ACTIONS;
 pub use save::SAVE_FORMAT_VERSION;
 pub use session::AgentSession;
-pub use status::Status;
+pub use status::{BarSpan, HpBar, Status, StatusLines};
 pub use topten::{insert_entry, parse_record, prscore, record_text, TopTenEntry};
 
 #[cfg(test)]

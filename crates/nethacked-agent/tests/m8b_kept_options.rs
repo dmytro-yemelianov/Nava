@@ -63,3 +63,51 @@ fn a_value_with_a_comma_is_kept_whole() {
     assert_eq!(start.options.boulder, Some(','));
     assert_eq!(start.options.boulder, world.options.boulder);
 }
+
+// C: options.c optfn_* (get_cnf_val), all_options_menucolors, all_options_msgtypes
+#[test]
+fn the_settings_and_the_lists_are_kept_and_give_the_same_game() {
+    let mut world = SimulationWorld::new_with_seed(1);
+    let mut kept = KeptOptions::default();
+    kept.watch(&world);
+    for statement in [
+        "number_pad:-1",
+        "menu_objsyms:5",
+        "versinfo:3",
+        "statuslines:3",
+        "perminv_mode:in-use",
+        "!perm_invent",
+        "armorstatus",
+        "query_menu",
+    ] {
+        assert!(world.set_option(statement).accepted, "{statement}");
+    }
+    assert!(
+        world
+            .add_menu_color("\"blessed\"=light green&bold")
+            .accepted
+    );
+    assert!(world.add_menu_color("cursed=red").accepted);
+    assert!(world.add_message_type("norep \"You stop\"").accepted);
+    assert!(world.add_message_type("hide \"apple\"").accepted);
+    // a mode opens the window and a colour turns the colours on: off stays off
+    world.set_option("!menucolors");
+    assert!(kept.note(&world, &[]));
+    let (start, said) = KeptOptions::parse(&kept.text()).new_game(Locale::En);
+    assert_eq!(said, [""; 0]);
+    assert_eq!(start.options, world.options);
+    assert!(kept
+        .text()
+        .contains("MENUCOLOR=\"blessed\"=light green&bold\n"));
+    assert!(!kept.note(&world, &[]));
+
+    // another colour, and the option still off
+    assert!(world.add_menu_color("ring=blue").accepted);
+    world.set_option("!menucolors");
+    assert!(kept.note(&world, &[]));
+    let (start, _) = kept.new_game(Locale::En);
+    assert_eq!(start.options, world.options);
+    world.options = Default::default();
+    kept.note(&world, &[]);
+    assert_eq!(kept.text(), "");
+}

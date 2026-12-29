@@ -63,7 +63,9 @@ impl WishQuestion {
             kind: QuestionKind::Text,
             rows: Vec::new(),
             heads: Vec::new(),
+            default: None,
             browse: None,
+            ticked: None,
         }
     }
 }

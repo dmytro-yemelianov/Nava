@@ -182,7 +182,7 @@ pub static RACES: &[RaceSpec] = &[
     RaceSpec {
         id: RaceId::Elf,
         name: "Elf",
-        intrinsics: Intrinsics::empty().with_see_invisible(),
+        intrinsics: Intrinsics::empty(),
     },
     RaceSpec {
         id: RaceId::Dwarf,
@@ -282,6 +282,14 @@ pub struct CharacterConfig {
     pub fruit: String,
 }
 
+impl CharacterConfig {
+    /// Whether the hero starts as a woman: a Valkyrie does, whatever was asked.
+    // C: role.c roles[] (ROLE_FEMALE), role_init
+    pub fn female(&self) -> bool {
+        self.gender == Gender::Female || self.role == RoleId::Valkyrie
+    }
+}
+
 impl Default for CharacterConfig {
     fn default() -> Self {
         Self {
@@ -307,9 +315,9 @@ pub fn spawn_player_character(
     let role = get_role(config.role);
 
     let actor = ActorRecord {
-        sex: Some(match config.gender {
-            Gender::Male => nethacked_arena::ActorSex::Male,
-            Gender::Female => nethacked_arena::ActorSex::Female,
+        sex: Some(match config.female() {
+            false => nethacked_arena::ActorSex::Male,
+            true => nethacked_arena::ActorSex::Female,
         }),
         species: None,
         name: config.name.clone(),

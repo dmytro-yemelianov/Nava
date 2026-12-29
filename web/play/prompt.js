@@ -6,43 +6,30 @@ import { keepOptions } from './options.js';
 import { COLS, ROWS, STR } from './strings.js';
 import { cursorOpened, cursorKey, cursorMenu } from './cursor.js';
 import { dirOf } from './dirs.js';
+import { asMenu, ynAnswer, ynKey, ynLine } from './yn-menu.js';
+import { escapeMore, keepLine } from './more.js';
+import { arrowKey, keyLabel, padded } from './keys.js';
+import { dressOf } from './menu-style.js';
 import { moved, pickRows, windowed } from './pick-list.js';
 import { writeSave } from './saves.js';
 import { freshenBones, keepBones } from './bones.js';
 import { hostNow } from './clock.js';
-import { addRecord, setEndContext } from './records.js';
+import { keepScore, setEndContext } from './records.js';
 import { openPages, pagesOf, queueWindows, nextPage } from './windows.js';
 
-export { openPages, pagesOf, nextPage };
+export { openPages, pagesOf, nextPage, arrowKey, keyLabel };
 
 // A key's command from the engine's table (C `parse`: count digits too).
 export const commandOf = (key) => JSON.parse(wasm.commandForKey(key));
-const ARROWS = { ArrowLeft: 'h', ArrowDown: 'j', ArrowUp: 'k', ArrowRight: 'l' };
-// An arrow is a move on the map, in a direction and in a position prompt only.
-// A menu, a text line, an any-key or a letter prompt ignores it (the tty reads
-// an arrow there as ESC first, never as a letter): it stays 'Arrow...' and the
-// page drops it.
-export function arrowKey(k) {
-  if (!ARROWS[k]) return k;
-  const p = state.mode === 'prompt' && state.pending;
-  return !p || p.kind === 'Direction' || p.kind === 'Position' ? ARROWS[k] : k;
-}
-
 // C getlin adds a character only if ' ' <= c and c != DEL.
 const lineChar = (key) => key.length === 1 && key >= ' ' && key !== '\x7f';
-
-// A key as C shows it: ^P for a control key, M-p for a meta key.
-export function keyLabel(k) {
-  const c = k.charCodeAt(0);
-  if (c < 0x20) return `^${String.fromCharCode(c + 64)}`;
-  if (c >= 0x80 && c <= 0xff) return `M-${String.fromCharCode(c & 0x7f)}`;
-  return k;
-}
 
 // A command from a key or the # line. ^P is shown by the page: the engine's
 // reply for it is the whole ring.
 export function runCommand(cmd) {
-  if (cmd === 'prevmsg') {
+  // C rhack records doprev_message as any command, so ^A shows the message again
+  if (cmd === 'prevmsg') state.session.recordCommand?.(JSON.stringify(cmd));
+  if (cmd === 'prevmsg' || (cmd === 'repeat' && state.session.repeatsPrevmsg?.())) {
     state.prev = null;
     prevMessage();
   } else run(cmd);
@@ -59,6 +46,19 @@ export function run(command, answers = []) {
   freshenBones(state.session); // and opens a bones file when the level is made
   const out = state.session.command_json(JSON.stringify(command), JSON.stringify(answers), COLS);
   replied(out, command, answers);
+}
+
+// Backspace or Delete while a count is typed (C get_count); false when there is no count.
+export function eraseCount(key) {
+  const out = state.session.eraseCount(key, COLS);
+  if (out === 'null') return false;
+  replied(out, null, []);
+  return true;
+}
+
+// A key bound to nothing: the engine says so, and drops the count and `m` (C rhack).
+export function unknownKey(key) {
+  replied(state.session.unknownKey(keyLabel(key), COLS), null, []);
 }
 
 // Space: the engine says whether it waits or is no command (C rest_on_space).
@@ -91,6 +91,12 @@ function replied(json, command, answers) {
   } else {
     const { is_game_over: over, pages: windows = [] } = reply.Done.observation;
     showPages(pages, over, windows, before);
+    // the rest of a count, asked anew
+    const again = !over && JSON.parse(state.session.takeClientAgain?.() ?? 'null');
+    if (again) {
+      keepLine(state);
+      return run(again);
+    }
   }
   askPending();
 }
@@ -103,10 +109,7 @@ export function askPending() {
   // C tty_yn_function, hooked_tty_getlin, tty_display_nhwindow (a menu): a line
   // still unread is shown behind --More-- before the question. Every kind the
   // engine leaves pending takes the top line or covers it.
-  if (state.message) {
-    state.messages = [...state.messages, `${state.message} ${state.session.moreLabel()}`];
-    state.message = '';
-  }
+  keepLine(state);
   run('answer');
 }
 
@@ -129,8 +132,9 @@ export function showPages(pages, over, windows = [], before = []) {
 
 // Any key passes a --More--; after the last line of a finished game, and after
 // its windows, the questions begin.
-export function moreKey() {
+export function moreKey(key) {
   state.messages.shift();
+  if (key === 'Escape') escapeMore(state);
   if (!state.messages.length && state.mode === 'over' && !state.overlay) beginEnd();
 }
 
@@ -152,7 +156,7 @@ export function beginEnd() {
 
 // C `topten`: the record is updated and the dumplog offered; a key starts over.
 function ended(summary) {
-  const failed = addRecord(summary.record_line); // C: topten.c "Cannot write record file"
+  const failed = keepScore(summary); // C: topten.c "Cannot write record file"
   if (failed) state.messages = [...state.messages, `${STR.recordFail(failed)} ${state.session.moreLabel()}`];
   state.over = { dumplog: summary.dumplog, name: heroName() };
   state.overlay = null;
@@ -175,7 +179,8 @@ function saved(bytes) {
   state.mode = 'saved';
 }
 
-function ask(command, answers, asked) {
+function ask(command, answers, question) {
+  const asked = asMenu(state.session, question);
   const kind = kindName(asked.kind);
   const prompt = kind === 'Position' ? cursorOpened(asked) : asked;
   if (kind === 'Page') openPages(pagesOf(prompt.kind.Page.lines, prompt.text ? [prompt.text, ''] : []));
@@ -193,9 +198,7 @@ function promptLine() {
   const p = state.pending;
   const { prompt, kind, text } = p;
   if (kind === 'Item' && Number(p.count) > 9) return STR.count(Number(p.count)); // C get_count echo
-  // no choices (the letter of #adjust): any key answers and no [] is drawn
-  const choices = kind === 'YesNo' ? prompt.kind.YesNo.choices : '';
-  const base = p.question ?? (kind === 'YesNo' ? `${prompt.text} ${choices ? `[${choices}] ` : ''}` : prompt.text);
+  const base = p.question ?? (kind === 'YesNo' ? ynLine(prompt.text, prompt.kind.YesNo) : prompt.text);
   return kind === 'Text' ? `${base} ${text}` : base; // C tty_getlin: the query, a space, the line
 }
 
@@ -213,7 +216,7 @@ function fitPrompt() {
   state.message = p.question;
 }
 
-const answer = (a) => run(state.pending.command, [...state.pending.answers, a]);
+const answer = (a) => run(state.pending.command, [...state.pending.answers, ynAnswer(state.pending.prompt, a)]);
 
 // The rows of an item question and the one the player is on; null for any other state.
 export function itemList() {
@@ -230,8 +233,10 @@ function itemWindow() {
   if (!list) return null;
   const from = windowed(list.at, list.rows.length, LIST_ROOM);
   const rows = list.rows.slice(from, from + LIST_ROOM);
+  const lines = rows.map((r, i) => `${from + i === list.at ? '>' : ' '} ${r.text}`);
   return {
-    lines: rows.map((r, i) => `${from + i === list.at ? '>' : ' '} ${r.text}`),
+    lines,
+    dress: rows.map((r, i) => dressOf(lines[i], r, 4, 6)),
     kinds: rows.map((_, i) => (from + i === list.at ? 'heading' : 'row')),
     keys: rows.map((r) => r.key),
   };
@@ -249,19 +254,16 @@ export function promptKey(key) {
   if (kind === 'Page') return pageKey(answer, key);
   if (kind === 'Menu') return menuKey(key); // Esc is the window's: it stops a count first
   if (kind === 'Position') return cursorKey(key, { answer, openMenu }); // Esc after a prefix is not the end
-  if (key === 'Escape') return kind === 'Text' && state.pending.text ? clearLine() : answer('Cancel');
+  if (key === 'Escape' && kind !== 'YesNo') return kind === 'Text' && state.pending.text ? clearLine() : answer('Cancel');
   if (kind === 'Item') return itemKey(key, prompt.kind.Item);
   if (kind === 'Direction') return dirKey(key);
-  if (kind === 'YesNo') return yesNoKey(key, prompt.kind.YesNo.choices);
+  if (kind === 'YesNo') return yesNoKey(key, prompt.kind.YesNo);
   return textKey(key, (text) => answer({ Text: text }), false);
 }
 
-// As the tty: the key is lower-cased unless the choices carry a capital.
-function yesNoKey(key, choices) {
-  if (key.length !== 1) return undefined;
-  if (!choices) return answer({ YesNo: key }); // any key answers, its case kept
-  const c = /[A-Z]/.test(choices) ? key : key.toLowerCase();
-  return choices.includes(c) ? answer({ YesNo: c }) : undefined;
+function yesNoKey(key, asked) {
+  const said = ynKey(key, asked);
+  return said === null ? undefined : answer(said);
 }
 
 // A menu window (C wintty.c process_menu_window). The keys, the pages, the
@@ -330,24 +332,29 @@ export function menuWindow() {
   const lines = title ? [title, ''] : [];
   const kinds = title ? ['heading', 'plain'] : [];
   const rowAt = new Map();
+  const dress = [];
   for (const r of p.view.rows) {
     const it = items[r.row];
     rowAt.set(lines.length, r.row);
     if (r.letter === null) {
+      dress[lines.length] = dressOf(it.text, it, 0, 0);
       lines.push(it.text);
       kinds.push(it.heading ? 'heading' : 'plain');
     } else {
       const unticked = it.preselected ? '+' : '-';
       const mark = r.ticked === null ? unticked : r.ticked === 0 ? '*' : '#';
-      lines.push(`${r.letter} ${mark} ${it.text}`);
+      const line = `${r.letter} ${mark} ${it.text}`;
+      dress[lines.length] = dressOf(line, it, 2, 4);
+      lines.push(line);
       kinds.push('row');
     }
   }
   if (p.view.label) lines.push(STR.pageOf(...p.view.label));
-  return { lines, kinds, rowAt };
+  return { lines, kinds, rowAt, dress };
 }
 
 export const menuLines = () => menuWindow()?.lines ?? null;
+export const menuDress = () => menuWindow()?.dress ?? [];
 
 // The window lines drawn as headings.
 export const menuHeadings = () => {
@@ -365,7 +372,7 @@ export function menuTapKey(line) {
 }
 
 // Digits before the letter are C getobj's count: ItemCount(letter, n).
-// not modelled: C getobj takes Enter and a space as Esc (quitchars); here Enter picks the row (ui)
+// decided: C getobj takes Enter as Esc (quitchars): here it picks the row the arrows are on
 function itemKey(key, item) {
   const p = state.pending, list = itemList();
   const to = list && moved(key, list.at, list.rows.length);
@@ -373,6 +380,8 @@ function itemKey(key, item) {
     p.pick.at = to;
   } else if (key === 'Enter') {
     if (list) itemKey(list.rows[list.at].key, item);
+  } else if (key === ' ') {
+    answer('Cancel'); // C getobj quitchars
   } else if (key === '?' || key === '*') {
     p.pick = { whole: key === '*' || !item.candidates.length, at: 0 };
   } else if (/^[0-9]$/.test(key)) {
@@ -390,7 +399,9 @@ function itemKey(key, item) {
 function dirKey(key) {
   // C getdir: `?` shows its help, and the question stays
   if (key === '?') return openPages(pagesOf(JSON.parse(state.session.directionHelpJson())));
-  const d = key.length === 1 ? dirOf(key) : null;
+  // C getdir: the bindings name a way (Enter is ^J), the raw key is what else is told
+  const typed = padded(key === 'Enter' ? '\n' : key, false);
+  const d = typed?.length === 1 ? dirOf(typed) : null;
   // C getdir: its quitchars leave; any other key is told it is no direction
   const stray = key.length === 1 && key !== ' ' ? { Text: key } : 'Cancel';
   answer(d ? { Direction: d[0] } : stray);
@@ -431,18 +442,18 @@ export function runNamed(name) {
   runCommand(JSON.parse(wasm.command_for_name_json(name, LANG)));
 }
 
-// A tap on a map square answers a position question; in play it travels
-// there through the travel command. False when the tap is not taken.
-// not modelled: C's mouse click, cmd.c domouseaction: only a far click travels
-// (dotravel_target, no question); the hero's and adjacent squares pick their
-// own command, up, down, pickup, rest, kick, open, search or a step (F238)
+// A tap on a map square answers a position question; in play it does what C's
+// mouse click does. False when the tap is not taken.
 export function tapMap(x, y) {
   if (!state.session || state.overlay) return false;
   const at = { Position: { x, y } };
   if (state.mode === 'prompt' && state.pending.kind === 'Position') answer(at);
   else if (state.mode === 'play' || state.mode === 'prev') {
+    // C domouseaction: the engine says which command the click is
+    const click = JSON.parse(state.session.clickJson(x, y));
+    if (!click) return false;
     state.message = '';
-    run(JSON.parse(wasm.command_for_name_json('travel', LANG)), [at]);
+    run(click.command, click.answers);
   } else return false;
   return true;
 }
@@ -454,8 +465,8 @@ export function setLine(text) {
   showLine();
 }
 
-// `#`: a text line, then the command by its C name.
-export function startExt() {
+export function startExt() { // `#`: a line for a command's C name; a count of `n` is over
+  state.session.endCountMode?.();
   state.mode = 'prompt';
   state.pending = { ext: true, kind: 'Text', text: '' };
   state.message = '# ';

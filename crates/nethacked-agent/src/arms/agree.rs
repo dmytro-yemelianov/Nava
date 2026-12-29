@@ -44,9 +44,9 @@ pub(crate) fn paranoid_ynq(
         })
     };
     if !be_paranoid {
-        let choices = if accept_q { "ynq" } else { "yn" }.into();
+        let choices = if accept_q { "ynq" } else { "yn" };
         return match answers.take() {
-            None => Err(ask(query, PromptKind::YesNo { choices })),
+            None => Err(ask(query, PromptKind::yes_no(choices, Some('n')))),
             Some(Answer::YesNo('y')) => Ok(Said::Yes),
             Some(Answer::YesNo('n')) => Ok(Said::No),
             Some(_) => Ok(Said::Quit),

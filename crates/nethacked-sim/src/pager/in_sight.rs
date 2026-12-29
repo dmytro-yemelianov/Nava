@@ -160,7 +160,7 @@ impl SimulationWorld {
         if found.is_empty() {
             return say(events, &Messages::none_in_sight(what, nearby, loc));
         }
-        let cmode = match self.options.whatis_coord {
+        let cmode = match self.options.getpos.coord {
             'n' => 'm',
             told => told,
         };

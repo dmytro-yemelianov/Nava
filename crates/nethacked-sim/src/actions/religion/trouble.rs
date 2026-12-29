@@ -50,7 +50,7 @@ impl SimulationWorld {
     /// C `critically_low_hp(only_if_injured)`: 5 hit points or a small part
     /// of the maximum.
     // C: pray.c critically_low_hp
-    pub(crate) fn critically_low_hp(&self, only_if_injured: bool) -> bool {
+    pub fn critically_low_hp(&self, only_if_injured: bool) -> bool {
         // the actor's points are the form's (C `Upolyd ? u.mh : u.uhp`)
         let you = &self.arena.actors[self.player_id];
         let (curhp, maxhp) = (you.hp as i32, you.max_hp as i32);

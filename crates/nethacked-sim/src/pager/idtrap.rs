@@ -14,6 +14,7 @@ impl SimulationWorld {
     // C: pager.c doidtrap
     pub(crate) fn doidtrap(&mut self, dir: Direction, events: &mut Vec<GameEvent>) {
         let Some(dir) = self.getdir(dir, events) else {
+            self.command_failed();
             return;
         };
         let here = self.hero_coord();

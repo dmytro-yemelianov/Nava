@@ -208,7 +208,7 @@ impl SimulationWorld {
             uid: 0,
             plrole: filecode(self.role_name()),
             plrace: filecode(race.noun),
-            plgend: gender_code(self.flags_female()).into(),
+            plgend: gender_code(self.hero_female()).into(),
             plalign: super::align_code(crate::peace::alignment_type(self.hero_alignment())).into(),
             name: clip(&self.plname(), super::NAMSZ),
             death: self.formatkiller(killer, how, DTHSZ + 1, Locale::En),

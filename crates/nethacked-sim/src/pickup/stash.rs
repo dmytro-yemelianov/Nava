@@ -183,7 +183,7 @@ impl SimulationWorld {
         self.livelog_printf(LL_ACHIEVE, line);
         // explicitly mention what item is triggering the explosion
         let name = self.doname_observe(obj);
-        say(
+        self.say_urgent(
             events,
             &Messages::blasted_by_magical_explosion(&name, self.locale),
         );

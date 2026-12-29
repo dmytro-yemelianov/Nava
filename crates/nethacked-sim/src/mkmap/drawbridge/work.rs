@@ -143,7 +143,7 @@ impl SimulationWorld {
                 return; // C does not come back from the hero's death
             }
             if self.drown_waits() {
-                if let Some(PendingQuestion::Position(q)) = &mut self.pending {
+                if let Some(PendingQuestion::Position(q)) = self.last_asked() {
                     bridge.keep(occ);
                     q.after_drown = Some(AfterDrown::Bridge(bridge));
                 }

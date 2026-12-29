@@ -4,6 +4,7 @@
 
 use std::collections::BTreeMap;
 
+use nethacked_sim::GameEvent;
 use nethacked_types::Locale;
 
 use crate::session::AgentSession;
@@ -25,6 +26,8 @@ pub struct BonesChange {
 pub struct HostFiles {
     pub bones: BTreeMap<String, String>,
     pub record: Option<String>,
+    /// C's `xlogfile`: a line of each game ended, to append to what the host keeps.
+    pub xlog: Option<String>,
 }
 
 /// The first line of a bones file, its header: it has the checksum of the rest.
@@ -120,6 +123,36 @@ impl AgentSession {
         if let Some(record) = &files.record {
             self.give_record(record);
         }
+        if let Some(xlog) = &files.xlog {
+            self.give_xlog(xlog);
+        }
+    }
+
+    /// Gives the game the `xlogfile` the host keeps: what it writes is added to it.
+    pub fn give_xlog(&mut self, xlog: &str) {
+        self.xlog = xlog.into();
+    }
+
+    /// The `xlogfile`: what the host gave, and a line for each game that ended here.
+    // C: topten.c writexlentry
+    pub fn xlog(&mut self) -> String {
+        self.finish_unasked();
+        self.xlog.clone()
+    }
+
+    /// Keeps the lines that the step's events write.
+    pub(crate) fn keep_xlog(&mut self) {
+        for event in &self.last_events {
+            if let GameEvent::GameEnded { xlog } = event {
+                self.xlog.push_str(xlog);
+            }
+        }
+    }
+
+    /// The last line of the `xlogfile`, with its newline.
+    pub(crate) fn xlog_line(&self) -> String {
+        let last = self.xlog.split_inclusive('\n').next_back();
+        last.unwrap_or_default().into()
     }
 
     /// The files to keep for the next game: [`Self::bones`] and [`Self::record`].
@@ -127,6 +160,7 @@ impl AgentSession {
         HostFiles {
             bones: self.bones(),
             record: Some(self.record()),
+            xlog: Some(self.xlog()),
         }
     }
 
@@ -164,6 +198,18 @@ pub fn score_list(record: &str, locale: Locale) -> Vec<String> {
         lines.truncate(2); // the usage of the command line is not for a screen
     }
     lines
+}
+
+/// The lines of `nethack -s` with the arguments `args` that follow it, of the entries of
+/// `record`; without a name among them, those of `name`.
+// C: topten.c prscore
+pub fn scores_asked(record: &str, args: &[String], name: &str, locale: Locale) -> Vec<String> {
+    let mut args = args.to_vec();
+    // decided: C takes the user's number when PERS_IS_UID: the record keeps no number
+    if args.iter().all(|a| a == "-v") {
+        args.push(name.into());
+    }
+    prscore(&parse_record(record), &args, "nethacked", locale)
 }
 
 #[cfg(test)]
@@ -204,6 +250,17 @@ mod tests {
         let record = s.record();
         assert_eq!(parse_record(&record).len(), 1, "{record}");
         assert_eq!(s.record(), record);
+        // the extended log beside it: the line of the end, once
+        let files = s.files();
+        let xlog = files.xlog.unwrap();
+        assert_eq!(xlog.lines().count(), 1, "{xlog}");
+        assert!(xlog.contains("\tdeath=quit"), "{xlog}");
+        let mut next = AgentSession::new(4).unwrap();
+        next.give_files(&HostFiles {
+            xlog: Some(xlog.clone()),
+            ..Default::default()
+        });
+        assert_eq!(next.xlog(), xlog);
         let list = score_list(&record, Locale::En);
         assert!(list.iter().any(|l| l.contains("quit")), "{list:?}");
     }

@@ -39,11 +39,38 @@ impl Messages {
         }
     }
 
+    pub fn pad_prefix(run: bool, locale: Locale) -> &'static str {
+        match (locale, run) {
+            (Locale::Uk, true) => "префікс «бігти»",
+            (Locale::Uk, false) => "префікс «мчати»",
+            (_, true) => "run prefix",
+            (_, false) => "rush prefix",
+        }
+    }
+
+    // C: cmd.c key2extcmddesc
+    pub fn synonym_for_i(locale: Locale) -> &'static str {
+        match locale {
+            Locale::Uk => "те саме, що 'i'",
+            _ => "synonym for 'i'",
+        }
+    }
+
     pub fn digit_key(locale: Locale) -> &'static str {
         either(
             locale,
             "start of, or continuation of, a count",
             "початок або продовження числа повторів",
+        )
+    }
+
+    /// The key before the digits of a count under `number_pad`.
+    // C: cmd.c misc_keys
+    pub fn count_key(locale: Locale) -> &'static str {
+        either(
+            locale,
+            "Prefix: for digits when preceding a command with a count",
+            "Префікс: для цифр числа повторів перед командою",
         )
     }
 

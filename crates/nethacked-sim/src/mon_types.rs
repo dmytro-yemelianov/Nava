@@ -173,7 +173,7 @@ pub enum DogFood {
 
 /// What `postmov` is told of the monster's tools (C `can_tunnel`,
 /// `can_unlock`, `can_open` of `m_move`), as they are at the call.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct DoorTools {
     pub tunnel: bool,
     pub unlock: bool,

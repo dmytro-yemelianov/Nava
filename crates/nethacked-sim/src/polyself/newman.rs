@@ -66,7 +66,7 @@ impl SimulationWorld {
         let female = if self.hero.upolyd() {
             self.hero.mfemale
         } else {
-            self.flags_female()
+            self.hero_female()
         };
         let line = Messages::new_man(self.hero_race, female, self.locale);
         self.polyman(&line, events);
@@ -100,7 +100,9 @@ impl SimulationWorld {
     /// `newman`'s `dead`.
     // C: part of polyself.c newman
     fn unhealthy_new_form(&mut self, events: &mut Vec<GameEvent>) {
+        let from = events.len();
         self.change_line(Line::NewFormUnhealthy, events);
+        self.urgent_from(from, events);
         let killer = Killer::an("unsuccessful polymorph");
         events.extend(self.end_game(EndHow::Died, killer));
         if self.ending.game.is_none() {

@@ -145,6 +145,17 @@ impl MagicAsk {
         }
     }
 
+    /// The default of the `yn_function` that asks it.
+    fn default_key(&self) -> Option<char> {
+        match self {
+            // C: engrave.c doengrave asks `ynqchars` with 'y'
+            MagicAsk::AddToEngraving { .. } => Some('y'),
+            // C: eat.c floorfood asks `ynqchars` with 'n'
+            MagicAsk::Offer { .. } => Some('n'),
+            _ => (self.kind() == QuestionKind::YesNo).then_some('n'), // `y_n`
+        }
+    }
+
     /// Whether the line it waits for is the one key of C `getdir`.
     pub fn asks_direction(&self) -> bool {
         matches!(
@@ -176,10 +187,12 @@ impl MagicQuestion {
             kind: self.ask.kind(),
             rows: self.rows.clone(),
             heads: self.heads.clone(),
+            default: self.ask.default_key(),
             browse: match &self.ask {
                 MagicAsk::Browse { view } => Some(view.clone()),
                 _ => None,
             },
+            ticked: None,
         }
     }
 }
@@ -292,6 +305,8 @@ impl SimulationWorld {
         let dir = self.getdir_reply(reply, events);
         if let Some(dir) = dir {
             self.mirror_towards(mirror, dir, events);
+        } else {
+            self.command_failed();
         }
         self.applied(mirror, dir.is_some(), events);
     }

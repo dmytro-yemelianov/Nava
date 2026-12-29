@@ -242,7 +242,7 @@ impl SimulationWorld {
             return false;
         }
         for line in Messages::irradiate_yourself(self.locale) {
-            say(events, line);
+            self.say_urgent(events, line);
         }
         let killer = Killer {
             format: KillerFormat::NoKillerPrefix,

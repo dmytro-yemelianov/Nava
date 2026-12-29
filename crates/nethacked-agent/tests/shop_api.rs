@@ -123,7 +123,7 @@ fn pay_is_a_menu_in_the_engines_order_and_a_drop_asks_the_offer() {
         panic!("the offer is asked")
     };
     assert_eq!(p.text, q.text);
-    assert!(matches!(p.kind, PromptKind::YesNo { ref choices } if choices == "ynaq"));
+    assert_eq!(p.kind, PromptKind::yes_no("ynaq", Some('n')));
 }
 
 // C: shk.c menu_pick_pay_items
@@ -404,4 +404,22 @@ fn a_stage_with_items_and_an_unpaid_one_bills_that_one() {
     let rows: Vec<&str> = q.rows.iter().map(|r| r.text.as_str()).collect();
     assert_eq!(rows.len(), 1, "{rows:?}");
     assert!(rows[0].contains("dagger"), "{rows:?}");
+}
+
+// C: invent.c currency, a draw; decided: a client's lists make none
+#[test]
+fn reading_the_pack_draws_nothing() {
+    let mut s = shop(true);
+    let w = s.world_mut();
+    w.hero.afflictions.transient.hallucinating = 50;
+    assert!(w.hallucination());
+    let rng = |s: &AgentSession| serde_json::to_string(&s.world().rng).unwrap();
+    let before = rng(&s);
+    for _ in 0..2 {
+        let unpaid = |name: &str| name.contains("(unpaid, ") && name.contains(" zorkmid");
+        assert!(s.inventory().iter().any(|c| unpaid(&c.name)));
+        assert!(s.inventory_rows().iter().any(|r| unpaid(&r.text)));
+        s.get_observation();
+    }
+    assert_eq!(rng(&s), before);
 }

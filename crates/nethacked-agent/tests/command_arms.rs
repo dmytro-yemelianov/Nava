@@ -274,12 +274,7 @@ fn pray_asks_first() {
     let p = ask(s.command(Command::Pray, &[]));
     assert_eq!(p.id, "yn_function:pray");
     assert_eq!(p.text, "Are you sure you want to pray?");
-    assert_eq!(
-        p.kind,
-        PromptKind::YesNo {
-            choices: "yn".into()
-        }
-    );
+    assert_eq!(p.kind, PromptKind::yes_no("yn", Some('n')));
     assert_eq!(refused(s.command(Command::Pray, &[Answer::YesNo('n')])), "");
     assert_eq!(serde_json::to_value(s.world()).unwrap(), before);
     let w = world_with(&[]);
@@ -303,6 +298,7 @@ fn a_rider_is_asked_whether_she_kicks_her_steed() {
         (p.id.as_str(), p.text.as_str()),
         ("yn_function:kick", "Kick your steed?")
     );
+    assert_eq!(p.kind, PromptKind::yes_no("yn", Some('y')));
     assert_eq!(refused(s.command(Command::Kick, &[Answer::YesNo('n')])), "");
     let kick = ActionAst::Kick(HERO);
     assert_done_like(ride(), Command::Kick, &[Answer::YesNo('y')], kick);
@@ -465,4 +461,22 @@ fn hands_when_already_empty() {
     let mut s = session(w);
     let gloved = refused(s.command(Command::Wield, &hands));
     assert_eq!(gloved, "You are already empty handed.");
+}
+
+// F252. C: cmd.c getdir; lock.c doclose; dokick.c dokick
+#[test]
+fn a_stunned_hero_keeps_a_way_up_and_kicks_some_way_for_her_own_square() {
+    let run = |command, dir| {
+        let mut s = AgentSession::new(1).unwrap();
+        s.start_clock(0);
+        s.world_mut().hero.afflictions.transient.stunned = 50;
+        let turn = s.world().scheduler.turn;
+        let reply = s.command(command, &[Answer::Direction(dir)]);
+        (format!("{reply:?}"), s.world().scheduler.turn - turn)
+    };
+    let (said, turns) = run(Command::Close, Direction::Up);
+    assert!(said.contains("You are in the way!"), "{said}");
+    assert_eq!(turns, 1);
+    assert_eq!(run(Command::Kick, Direction::None).1, 1);
+    assert_eq!(run(Command::Kick, Direction::Down).1, 0);
 }

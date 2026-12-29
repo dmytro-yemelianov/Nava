@@ -78,7 +78,7 @@ fn each_kind_is_asked_as_its_prompt_and_answered_through_the_engine() {
         let p = ask(&mut s);
         assert_eq!(p.text, *text, "{kind}: the engine's words");
         let answer = match (&p.kind, qk) {
-            (PromptKind::YesNo { choices }, QuestionKind::YesNoQuit) => {
+            (PromptKind::YesNo { choices, .. }, QuestionKind::YesNoQuit) => {
                 assert_eq!(choices, "ynq");
                 Answer::YesNo('y')
             }
@@ -171,7 +171,10 @@ fn mcp_carries_each_kind_and_takes_its_answer() {
             if *kind == "identify" { 2 } else { 0 }
         );
         let answer = match qk {
-            QuestionKind::YesNo | QuestionKind::YesNoQuit | QuestionKind::YesNoAllQuit => "y",
+            QuestionKind::YesNo
+            | QuestionKind::YesNoQuit
+            | QuestionKind::YesNoAllQuit
+            | QuestionKind::YesNoQuitMenu => "y",
             QuestionKind::Text => "an axe",
             QuestionKind::Menu => "1:0 0",
             QuestionKind::Position => "3,4",
@@ -184,6 +187,52 @@ fn mcp_carries_each_kind_and_takes_its_answer() {
         let mut s = staged(kind, text);
         let obs = mcp(&mut s, json!({"action": "answer_quit"}));
         assert!(obs["question"].is_null(), "{kind}: quit");
+    }
+}
+
+// C: options.c optfn_versinfo (do_handler): the answer is every row ticked at the end
+#[test]
+fn mcp_ticks_unticks_and_leaves_the_menu_of_versinfo() {
+    let mut s = AgentSession::new(42).unwrap();
+    let mut act = |args: Value| mcp(&mut s, args);
+    let row = |obs: &Value, start: &str| {
+        let rows = obs["question"]["rows"].as_array().expect("a menu");
+        let at = rows
+            .iter()
+            .position(|r| r["text"].as_str().unwrap().starts_with(start));
+        at.unwrap_or_else(|| panic!("no {start}: {rows:?}"))
+            .to_string()
+    };
+    let obs = act(json!({"action": "options"}));
+    let mut menu = act(json!({"action": "answer", "text": row(&obs, "Advanced")}));
+    for (on, action, line) in [
+        (
+            json!([0]),
+            json!({"action": "answer", "text": "0 1"}),
+            "changed to 3.",
+        ),
+        (
+            json!([0, 1]),
+            json!({"action": "answer", "text": "1"}),
+            "changed to 2.",
+        ),
+        (
+            json!([1]),
+            json!({"action": "answer", "text": ""}),
+            "not changed, still 2.",
+        ),
+        (
+            json!([1]),
+            json!({"action": "answer_quit"}),
+            "not changed, still 2.",
+        ),
+    ] {
+        let obs = act(json!({"action": "answer", "text": row(&menu, "versinfo ")}));
+        assert_eq!(obs["question"]["ticked"], on);
+        menu = act(action);
+        let said = menu["last_events"].to_string();
+        assert_eq!(said.matches("'versinfo' ").count(), 1, "{said}");
+        assert!(said.contains(line), "{said}");
     }
 }
 
@@ -291,9 +340,7 @@ fn a_potion_asks_before_it_takes_her_out_of_the_dungeon() {
     ] {
         let mut s = quaffed_on_the_first_stairs();
         let p = ask(&mut s);
-        let yn = PromptKind::YesNo {
-            choices: "yn".into(),
-        };
+        let yn = PromptKind::yes_no("yn", Some('n'));
         assert_eq!((p.text.as_str(), p.kind), (NO_RETURN, yn));
         assert!(matches!(
             s.command(Command::Answer, &[Answer::YesNo('q')]),

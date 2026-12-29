@@ -239,6 +239,10 @@ pub struct EndState {
     /// her start, which the engine does not number.
     #[serde(default)]
     pub gold_oid: Option<u32>,
+    /// C's `dknown` of the hero's coins, which `oid_price_adjustment` asks;
+    /// false while she has none.
+    #[serde(default)]
+    pub gold_dknown: bool,
     /// Set when the game has ended.
     #[serde(default)]
     pub game: Option<GameEnd>,
@@ -395,7 +399,7 @@ impl SimulationWorld {
         }
         let form = self.hero.upolyd();
         if self.ending.game.is_none() && self.damage_hero(n, true, events) {
-            say(events, Messages::you_die(self.locale));
+            self.say_urgent(events, Messages::you_die(self.locale));
             events.extend(self.end_game(EndHow::Died, killer));
         } else if n > 0 && self.ending.game.is_none() {
             self.wails_when_low(form, events);

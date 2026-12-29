@@ -12,7 +12,7 @@ use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
 use crate::turn_rest::TurnStage;
 use crate::wear::Slips;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 /// The turn at which the game ends of itself, so that C's `moves` never wraps.
 // C: allmain.c moveloop_core
@@ -129,7 +129,7 @@ impl SimulationWorld {
         self.allot_movement(wtcap, moved, owed, events);
         self.scheduler.turn += 1;
         if self.scheduler.turn >= MOST_TURNS {
-            say(events, Messages::dungeon_capitulates(self.locale));
+            self.say_urgent(events, Messages::dungeon_capitulates(self.locale));
             events.extend(self.end_game(EndHow::Escaped, Killer::default()));
             return;
         }

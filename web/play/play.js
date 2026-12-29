@@ -5,7 +5,8 @@
 import { wasm, term, pixel, params, LANG } from './env.js';
 import { state } from './state.js';
 import { COLS, STR, ROLES, PETS } from './strings.js';
-import { moreKey, overKey, commandOf, itemList, showPages, openPages, nextPage, arrowKey, keyLabel, runCommand, askPending, promptKey, runNamed, spaceKey, extKey, startExt, prevMessage } from './prompt.js';
+import { moreKey, overKey, commandOf, itemList, showPages, openPages, nextPage, runCommand, askPending, promptKey, runNamed, spaceKey, extKey, startExt, prevMessage, unknownKey, eraseCount } from './prompt.js';
+import { arrowKey, byteOf, padded } from './keys.js';
 import { draw } from './draw.js';
 import { keepOptions, storedOptions, toggleDrawn, toggleTutorial } from './options.js';
 import { pagesOf, queueWindows } from './windows.js';
@@ -95,6 +96,7 @@ function typing() {
 function keyOf(e) {
   if (e.metaKey) return null;
   if (e.altKey) {
+    if (/^Digit\d$/.test(e.code)) return String.fromCharCode(e.code.charCodeAt(5) | 0x80);
     if (!/^Key[A-Z]$/.test(e.code)) return null;
     const c = e.shiftKey ? e.code[3] : e.code[3].toLowerCase();
     return String.fromCharCode(c.charCodeAt(0) | 0x80);
@@ -198,18 +200,24 @@ const packed = (lines) => JSON.parse(state.session.packJson(JSON.stringify(lines
 
 function playKey(key) {
   state.message = '';
-  const cmd = commandOf(key);
+  if (key === 'Escape') return state.session.escapeKey();
+  const byte = byteOf(key);
+  if ((byte === '\x7f' || byte === '\x08') && eraseCount(byte)) return;
+  if (key === 'Delete') return;
+  const typed = padded(byte, true);
+  if (typed === '') return;
+  const cmd = typed && commandOf(typed);
   // C binds Space to nothing unless rest_on_space makes it wait
-  if (key === ' ') spaceKey(commandOf('.'));
-  else if (!cmd && key === '#') startExt();
+  if (typed === ' ') spaceKey(commandOf('.'));
+  else if (!cmd && typed === '#') startExt();
   else if (cmd) fpCommand(cmd, () => runCommand(cmd), draw);
-  else if (key !== 'Escape') state.message = STR.unknown(keyLabel(key));
+  else unknownKey(byte);
 }
 
 function modalKey(key) {
   if (state.messages.length) {
-    // --More--: any key advances.
-    moreKey();
+    // --More--: any key advances; Escape drops the rest of the turn's lines.
+    moreKey(key);
   } else if (state.mode === 'keep') keepSaveKey(key);
   else if (state.mode === 'saved') {
     endGame();
@@ -233,9 +241,12 @@ function endGame() {
   state.session = null;
 }
 
+// Enter on a button or a link that has the focus presses it
+const pressing = (e) => e.key === 'Enter' && e.target.closest?.('button, a[href]');
+
 function onKey(e) {
   // the touch bar's line types for itself; the sound's controls have keys of their own
-  if (soundKey(e) || e.target.closest?.('.project-links a') || e.target.id === 'touch-line') return;
+  if (soundKey(e) || e.target.closest?.('.project-links a') || e.target.id === 'touch-line' || pressing(e)) return;
   if (splashKey(e, draw)) return;
   if (!e.metaKey && fpDying()) {
     e.preventDefault();
@@ -273,9 +284,12 @@ function onKey(e) {
     return;
   }
   const key = byFacing ?? keyOf(e);
-  const named = ['Escape', 'Enter', 'Backspace', ...(itemList() ? ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'] : [])];
+  const typedAt = state.mode === 'play' || state.mode === 'prev' ? ['Delete'] : [];
+  const named = ['Escape', 'Enter', 'Backspace', ...typedAt, ...(itemList() ? ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'] : [])];
   if (key === null || (key.length > 1 && !named.includes(key))) return;
   e.preventDefault();
+  // no typed character for number_pad: an arrow, a facing, a button's synthetic event
+  state.plain = byFacing != null || e.key.startsWith('Arrow') || e.isTrusted === false;
   if (state.mode === 'pick') pickKey(key);
   else if (state.mode === 'scores') {
     if (!nextPage(key)) state.mode = 'pick';

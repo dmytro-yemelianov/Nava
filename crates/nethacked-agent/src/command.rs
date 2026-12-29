@@ -6,14 +6,19 @@
 //! ([`Reply::Done`]). It builds the [`ActionAst`] that `parse_action` builds
 //! for the same choice and adds no mechanics.
 
+use std::borrow::Cow;
+
 use nethacked_data::WandDir;
 use nethacked_i18n::Messages;
+use nethacked_sim::ecmd::Typed;
+use nethacked_sim::options::MessageShow;
 use nethacked_sim::{invletter_value, ActionAst, GameEvent, SimulationWorld};
 use nethacked_types::{Direction, ItemClass, Locale};
 
 use crate::commands::ZAP_ENERGY;
 use crate::count::repeats;
 use crate::getobj::{ask_item, carried, carried_ids, Answers, Fit, ItemPick, ItemQuery};
+use crate::messages::Paged;
 use crate::session::{observe_world, AgentSession};
 
 mod frontend;
@@ -62,10 +67,51 @@ pub(crate) enum Plan {
     Quit(nethacked_sim::Quitting),
 }
 
+/// How a command is counted and remembered.
+#[derive(Clone, Copy)]
+struct Counting {
+    count: u32,
+    /// Run again for the rest of its count.
+    rerun: bool,
+    /// Run by `^A`.
+    repeated: bool,
+}
+
 impl AgentSession {
     /// Run `cmd` with `answers` to its prompts, in the order they are asked.
-    /// A count typed before it ([`Command::Count`]) waits while it asks.
+    /// A count typed before it ([`Command::Count`]) waits while it asks. A menu
+    /// or a list comes dressed as the options of `O` have it.
     pub fn command(&mut self, cmd: Command, answers: &[Answer]) -> Reply {
+        self.urgent_said.clear();
+        // the answer to the prompt shown last, which `^P` keeps with it
+        let shown = self.shown_prompt.take();
+        // `^A` of a command of the session's runs that command, which stays recorded
+        let again = (cmd == Command::Repeat).then(|| self.repeated_command());
+        let again = again.flatten();
+        let repeated = again.is_some();
+        let (cmd, answers) = match again {
+            Some((cmd, mut kept)) => {
+                kept.extend_from_slice(answers);
+                (cmd, Cow::Owned(kept))
+            }
+            None => (cmd, Cow::Borrowed(answers)),
+        };
+        let answered = shown.zip(answers.last());
+        if let Some(line) = answered.and_then(|(p, a)| self.answered_line(&p, a)) {
+            self.remember_lines(&[line]);
+        }
+        if !matches!(cmd, Command::Count(_)) {
+            self.end_count_mode();
+        }
+        let mut reply = self.asked(cmd, &answers, repeated);
+        crate::dress::dress(self.world(), &mut reply);
+        if let Reply::Ask(prompt) = &reply {
+            self.shown_prompt = Some(prompt.clone());
+        }
+        reply
+    }
+
+    fn asked(&mut self, cmd: Command, answers: &[Answer], repeated: bool) -> Reply {
         if let Command::Count(digit) = cmd {
             return self.count_digit(digit);
         }
@@ -89,26 +135,70 @@ impl AgentSession {
                 return self.open_options();
             }
             Command::ExtendedList => return self.extended_list(),
+            // the window scrolls; the arm below says why when there is none
+            Command::Perminv => self.standing_page += 1,
             _ => {}
         }
         let count = std::mem::take(&mut self.count);
-        let repeat = if repeats(&cmd, answers) { count } else { 0 };
+        let repeat = if repeats(&cmd) { count } else { 0 };
         self.prefix = count;
-        let mut reply = self.run(cmd, answers, repeat);
+        let rerun = self.rerun.as_ref() == Some(&cmd);
+        if !repeated && cmd != Command::Answer {
+            self.record_command(&cmd, answers);
+        }
+        let how = Counting {
+            count: repeat,
+            rerun,
+            repeated,
+        };
+        let mut reply = self.run(cmd, answers, how);
         self.drop_asked_line(&mut reply);
         self.with_cursor_lines(&mut reply);
         self.sync_drawn();
         self.prefix = 0;
+        if rerun {
+            self.end_rerun(&reply);
+        }
+        if !matches!(reply, Reply::Ask(_)) {
+            self.rerun = None;
+        }
         if matches!(reply, Reply::Ask(_)) {
             self.count = count;
         }
         reply
     }
 
+    /// [`Plan::Felt`].
+    fn felt(&mut self, messages: Vec<String>, events: Vec<GameEvent>) -> Reply {
+        self.set_last_events(events);
+        // C: invent.c dolook, hide_unhide_msgtypes
+        let messages = self.tell(messages, true);
+        Reply::Done {
+            events: self.last_events.clone(),
+            messages,
+            observation: self.get_observation(),
+        }
+    }
+
+    /// The count to give the engine with `action`; `None` leaves the count there is.
+    fn count_of(
+        &self,
+        cmd: &Command,
+        asked: bool,
+        action: &ActionAst,
+        how: Counting,
+    ) -> Option<(Typed, u32)> {
+        if how.rerun || matches!(action, ActionAst::Answer(_)) {
+            return None;
+        }
+        let typed = self.counted_as(cmd, asked, Typed::Action(action.clone()));
+        Some((typed, how.count))
+    }
+
     /// [`Self::command`] once its count is known (0: none).
-    fn run(&mut self, cmd: Command, answers: &[Answer], count: u32) -> Reply {
+    fn run(&mut self, cmd: Command, answers: &[Answer], how: Counting) -> Reply {
         let mut cursor = Answers::new(answers);
-        let plan = self.plan(cmd, &mut cursor);
+        let plan = self.plan(cmd.clone(), &mut cursor);
         if !cursor.is_spent() {
             return refuse("");
         }
@@ -120,32 +210,36 @@ impl AgentSession {
         };
         // a queued step's lines were printed before the direction was asked
         let queued = matches!(plan, Ok(Plan::Queue { .. }));
-        if let Some(said) = stray.as_ref().filter(|_| !queued) {
-            self.remember_events(said);
-        }
+        let before = stray.as_ref().filter(|_| !queued);
+        let before = before.map(|said| self.hear(said));
+        // the engine tells of its own commands
+        let engines = matches!(plan, Ok(Plan::Act(_)));
+        // C restores the queue of a command that `^A` ran
+        let failed = cursor.failed && !engines && !how.repeated;
         let reply = match plan {
-            Ok(Plan::Act(action)) if requested => {
-                self.act_counted(ActionAst::Request(Box::new(action)), count)
+            Ok(Plan::Act(action)) => {
+                let action = match requested {
+                    true => ActionAst::Request(Box::new(action)),
+                    false => action,
+                };
+                let counted = self.count_of(&cmd, !answers.is_empty(), &action, how);
+                self.act_counted(action, counted)
             }
-            Ok(Plan::Act(action)) => self.act_counted(action, count),
-            Ok(Plan::Queue { steps, shotlimit }) => self.act_queue(steps, shotlimit),
+            Ok(Plan::Queue { steps, shotlimit }) => {
+                self.act_repeatable(steps, shotlimit, how.repeated)
+            }
             Ok(Plan::Tell(messages)) => {
-                self.remember_lines(&messages);
+                let messages = self.tell(messages, false);
                 self.show(messages)
             }
-            Ok(Plan::Felt(messages, events)) => {
-                self.remember_lines(&messages);
-                self.set_last_events(events);
-                Reply::Done {
-                    events: self.last_events.clone(),
-                    messages,
-                    observation: self.get_observation(),
-                }
+            Ok(Plan::Felt(messages, events)) => self.felt(messages, events),
+            Ok(Plan::Show(messages)) => {
+                self.stop_after.clear();
+                self.show(messages)
             }
-            Ok(Plan::Show(messages)) => self.show(messages),
             Ok(Plan::Save) => {
                 let said = self.world_mut().before_dosave();
-                self.remember_events(&said);
+                self.hear(&said);
                 Reply::Saved {
                     bytes: self.save_bytes(),
                 }
@@ -153,28 +247,51 @@ impl AgentSession {
             Ok(Plan::Quit(said)) => self.quit(said),
             Err(reply) => self.remember(reply, cursor.said()),
         };
+        if failed {
+            self.world_mut().forget_command();
+        }
         match stray {
-            Some(events) => self.with_stray(events, reply, queued),
+            Some(events) => self.with_stray(events, before, reply),
             None => reply,
         }
     }
 
     /// C `remember_topl` keeps every line it prints: what an `Ask` shows
     /// before its prompt and a refusal's text go to the ring.
-    fn remember(&mut self, reply: Reply, said: &[String]) -> Reply {
+    fn remember(&mut self, mut reply: Reply, said: &[String]) -> Reply {
         let mut lines = said.to_vec();
-        if let Reply::Refused { message } = &reply {
-            lines.extend((!message.is_empty()).then(|| message.clone()));
+        if let Reply::Refused { message } = &mut reply {
+            let line = (!message.is_empty()).then(|| std::mem::take(message));
+            let shown = self.sift(Paged::plain(line.into_iter().collect())).lines;
+            message.push_str(&shown.concat());
+            lines.extend(shown);
+        }
+        if let Reply::Ask(prompt) = &mut reply {
+            self.sift_said(&mut prompt.text, said);
         }
         self.remember_lines(&lines);
         reply
     }
 
+    /// The lines said before a prompt pass the message types: a hidden one
+    /// leaves the prompt's line.
+    // C: pline.c vpline
+    fn sift_said(&self, text: &mut String, said: &[String]) {
+        let options = &self.world().options;
+        for line in said {
+            if options.message_show(line, false) == MessageShow::Hide {
+                *text = text.replacen(&format!("{line}  "), "", 1);
+            }
+        }
+    }
+
     fn show(&self, messages: Vec<String>) -> Reply {
+        let mut observation = observe_world(self.world(), &[]);
+        observation.stop_after.clone_from(&self.stop_after);
         Reply::Done {
             events: Vec::new(),
             messages,
-            observation: observe_world(self.world(), &[]),
+            observation,
         }
     }
 
@@ -187,6 +304,8 @@ impl AgentSession {
             .into_iter()
             .enumerate()
             .map(|(index, id)| ItemChoice {
+                symbol: None,
+                style: None,
                 letter: w.inv_letter(id),
                 index: Some(index),
                 name: w.doname_with_cgender(id, puzzling.as_ref()),
@@ -199,6 +318,8 @@ impl AgentSession {
     // C: part of `getobj` (invent.c), sortedinvent
     pub(crate) fn pack_choices(&self) -> Vec<ItemChoice> {
         let purse = self.world().purse_name().map(|name| ItemChoice {
+            symbol: None,
+            style: None,
             letter: '$',
             index: None,
             name,
@@ -321,6 +442,12 @@ pub(crate) fn ask_direction(
     ask_direction_of(cmd, Messages::in_what_direction(locale), answers)
 }
 
+/// Whether the command `cmd` ends with `ECMD_CANCEL` without a direction.
+// C: lock.c doopen_indir, trap.c dountrap and zap.c dozap do not
+fn getdir_cancels(cmd: &str) -> bool {
+    !matches!(cmd, "open" | "untrap" | "zap")
+}
+
 /// [`ask_direction`] with C's own question.
 #[allow(clippy::result_large_err)]
 pub(crate) fn ask_direction_of(
@@ -340,8 +467,12 @@ pub(crate) fn ask_direction_of(
             kind: PromptKind::Direction,
         })),
         Some(Answer::Direction(dir)) => Ok(Some(*dir)),
-        Some(Answer::Cancel) => Ok(None),
+        Some(Answer::Cancel) => {
+            answers.failed = getdir_cancels(cmd);
+            Ok(None)
+        }
         Some(Answer::Text(key)) => {
+            answers.failed = getdir_cancels(cmd);
             // C getdir returns 0 for it as for Escape
             answers.stray = Some(key.clone());
             Ok(None)

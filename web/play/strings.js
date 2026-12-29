@@ -3,7 +3,7 @@ import { LANG, UI } from './env.js';
 export const COLS = 80;
 export const ROWS = 24;
 
-export const ROLE = { text: 0, hero: 1, monster: 2, gold: 3, item: 4, stairs: 5, door: 6, wall: 7, water: 8, message: 9, accent: 10, dim: 11 };
+export const ROLE = { text: 0, hero: 1, monster: 2, gold: 3, item: 4, stairs: 5, door: 6, wall: 7, water: 8, message: 9, accent: 10, dim: 11, color: 16 }; // color + C's colour index
 
 // Text the page draws itself (engine messages are localized by the engine).
 export const STR = {
@@ -50,7 +50,6 @@ export const STR = {
       askKeys: [['↑ ↓ Enter', 'pick from the list of things; a letter or a click picks at once'], ['0-9', 'before a thing: how many'], ['* ?', 'everything you carry, only what fits']],
       mapKeys: [['h j k l', 'west, south, north, east'], ['y u b n', 'north-west, north-east, south-west, south-east'], ['arrows', 'west, south, north, east']],
     },
-    unknown: (k) => `Unknown command '${k}'.  (? for help)`,
     packFail: (e) => `Could not load pack: ${e}`,
     saveFail: (e) => `Could not store the save: ${e}`,
     recordFail: (e) => `Cannot write record file: ${e}`,
@@ -98,7 +97,6 @@ export const STR = {
       askKeys: [['↑ ↓ Enter', 'вибрати зі списку речей; літера чи клацання вибирає одразу'], ['0-9', 'перед річчю: скільки'], ['* ?', 'усе, що несете; лише те, що підходить']],
       mapKeys: [['h j k l', 'захід, південь, північ, схід'], ['y u b n', 'північний захід, північний схід, південний захід, південний схід'], ['стрілки', 'захід, південь, північ, схід']],
     },
-    unknown: (k) => `Невідома команда '${k}'.  (? — довідка)`,
     packFail: (e) => `Не вдалося завантажити набір правил: ${e}`,
     saveFail: (e) => `Не вдалося зберегти гру: ${e}`,
     recordFail: (e) => `Не вдалося записати файл рекордів: ${e}`,

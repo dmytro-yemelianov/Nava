@@ -190,8 +190,8 @@ impl SimulationWorld {
     }
 
     /// The names of the options, and what those with a value are for.
-    // not modelled: the names of the configuration file and of the environment's variable,
-    // which are the command line's, and the options of C's screen (F237)
+    // decided: C names its configuration file and the environment's variable NETHACKOPTIONS:
+    // this game's options are kept by its program, which has its own help
     // C: options.c option_help
     fn option_help(&mut self, events: &mut Vec<GameEvent>) {
         let (words, loc) = (Words::HelpHeading, self.locale);

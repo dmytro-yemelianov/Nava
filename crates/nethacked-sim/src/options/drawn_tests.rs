@@ -57,3 +57,20 @@ fn showdamage_tells_each_damage_and_what_is_left() {
     assert!(w.set_option("showdamage").accepted);
     assert!(told(&mut w));
 }
+
+// C: display.c magic_map_background, newsym
+#[test]
+fn a_corridor_mapped_by_magic_is_dark_until_she_sees_it() {
+    let (mut w, hall) = world();
+    assert!(w.set_option("lit_corridor").accepted);
+    let far = Coord::new_unchecked(1, 1);
+    w.level.lit = Some(vec![vec![false; 21]; 80]);
+    for corridor in [hall, far] {
+        w.level.set_tile(corridor, Tile::Corr);
+    }
+    w.do_mapping(&mut Vec::new());
+    assert!(w.cansee(hall) && !w.cansee(far));
+    assert_eq!(w.terrain_sym(hall), S_litcorr);
+    assert_eq!(w.terrain_sym(far), S_corr);
+    assert_eq!(w.lastseen_sym(far), Some(S_corr), "she remembers it dark");
+}

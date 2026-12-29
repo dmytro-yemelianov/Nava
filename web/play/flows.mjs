@@ -13,7 +13,9 @@ import { runMagicFlows } from './magic-flows.mjs';
 import { runPageFlows } from './pages-flows.mjs';
 import { runOptionFlows } from './option-flows.mjs';
 import { runRepairFlows } from './repair-flows.mjs';
+import { runKeyFlows } from './key-flows.mjs';
 import { runNameFlows } from './name-flows.mjs';
+import { runU1Flows, runU1MenuFlows, runU1RayFlows } from './u1-flows.mjs';
 
 export async function setup(lang) {
   const web = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -21,7 +23,7 @@ export async function setup(lang) {
   // just enough of an element for draw.js and the touch bar it brings
   const element = () => ({
     style: {}, dataset: {}, innerHTML: '', classList: { add() {}, toggle() {} },
-    setAttribute() {}, addEventListener() {}, append() {}, replaceChildren() {},
+    setAttribute() {}, addEventListener() {}, append() {}, replaceChildren() {}, focus() {},
     getBoundingClientRect: () => ({ width: 800, height: 600 }),
   });
   globalThis.fakeTerm = element();
@@ -34,7 +36,12 @@ export async function setup(lang) {
     documentElement: {},
     body: { classList: { add() {}, toggle() {}, contains: () => false }, append() {} },
   };
-  globalThis.window = { addEventListener() {}, innerWidth: 800, innerHeight: 600 };
+  // what the page's modules listen for, so that a test can type at its own key handler
+  const listeners = {};
+  globalThis.window = {
+    addEventListener: (name, heard) => (listeners[name] ??= []).push(heard),
+    dispatchEvent() {}, innerWidth: 800, innerHeight: 600,
+  };
   const stored = new Map([['nethacked.name', 'Tester']]); // no name question on the way
   globalThis.localStorage = { getItem: (k) => stored.get(k) ?? null, setItem: (k, v) => stored.set(k, String(v)) };
   globalThis.location = { search: lang === 'uk' ? '?splash=0&lang=uk' : '?splash=0' }; // no title picture over the map
@@ -42,12 +49,13 @@ export async function setup(lang) {
   globalThis.fetch = async (url) =>
     new Response(fs.readFileSync(fileURLToPath(String(url).split('?')[0])), { headers: { 'content-type': 'application/wasm' } });
   console.warn = () => {};
+  globalThis.requestAnimationFrame = () => 0;
   const { wasm } = await import('./env.js');
   const { state } = await import('./state.js');
   const prompt = await import('./prompt.js');
   // the keys and what C says of each, as the help's window lists them
   const helpPages = () => [JSON.parse(wasm.help_json(lang)).map(([k, t]) => `${prompt.keyLabel(k).padEnd(4)}${t}`)];
-  const page = { wasm, state, ...prompt, helpPages };
+  const page = { wasm, state, ...prompt, helpPages, listeners };
   return { ...page, ...harness(page, lang) };
 }
 
@@ -84,7 +92,7 @@ function games(wasm) {
   return { newGame, seedFor };
 }
 
-function harness({ wasm, state, commandOf, runCommand, promptKey, extKey, startExt, nextPage, menuLines, askPending, moreKey, overKey, spaceKey }, lang) {
+function harness({ wasm, state, commandOf, runCommand, promptKey, extKey, startExt, nextPage, menuLines, menuDress, askPending, moreKey, overKey, spaceKey }, lang) {
   const { newGame, seedFor } = games(wasm);
   // A new hero; `stage` JSON puts items and questions in place. She has no pet,
   // which would stand or walk on the staged squares, unless a test asks for one.
@@ -135,7 +143,7 @@ function harness({ wasm, state, commandOf, runCommand, promptKey, extKey, startE
   const through = () => {
     while (state.messages.length) press(' ');
   };
-  return { hero, press, keys, id, seen, through };
+  return { hero, press, keys, id, seen, through, menuDress };
 }
 
 // ---- the flows ------------------------------------------------------------
@@ -161,7 +169,11 @@ export async function runFlows(lang) {
   runPageFlows(t, lang);
   runOptionFlows(t, lang);
   runRepairFlows(t, lang);
+  runKeyFlows(t, lang);
   runNameFlows(t, lang);
+  runU1Flows(t, lang);
+  runU1MenuFlows(t, lang);
+  runU1RayFlows(t, lang);
   const { wasm, state, hero, keys, id, seen, menuLines, menuHeadings, through } = t;
   const carried = () => JSON.parse(state.session.get_inventory_json());
   const names = () => carried().map((r) => r.name || r.display_name || '').join('\n');

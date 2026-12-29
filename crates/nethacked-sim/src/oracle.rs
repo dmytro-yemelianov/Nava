@@ -17,6 +17,7 @@ mod compare;
 mod deeds;
 mod endgame;
 mod ending;
+mod excuses;
 mod header;
 mod hero;
 mod hero_forms;
@@ -118,8 +119,9 @@ pub enum TraceEvent {
 }
 
 /// The tags of [`TraceEvent::State`].
-pub const STATE_TAGS: [&str; 11] = [
+pub const STATE_TAGS: [&str; 12] = [
     "level", "sq", "mon", "mongone", "hero", "vitals", "call", "poss", "ret", "seen", "achieved",
+    "known",
 ];
 
 /// `rng <func>(<args>)=<result> @<caller> <file>:<line>`.

@@ -4,6 +4,7 @@
 //! (`tests/fixtures/t19/*.jsonl`, written before the move).
 
 use nethacked_arena::ItemId;
+use nethacked_core::vertical::Vertical;
 use nethacked_core::{ActionAst as A, EngravingMedium, GoldUse, Reply};
 use nethacked_sim::question::PendingQuestion;
 use nethacked_sim::SimulationWorld;
@@ -165,6 +166,7 @@ fn every_action(item: ItemId) -> Vec<A> {
         A::Gold(GoldUse::Read),
         A::Gold(GoldUse::Flip),
         A::Gold(GoldUse::Eat),
+        A::Gold(GoldUse::Engrave { text: None }),
         // card X1
         A::Chat(D::North),
         A::Run(D::East, nethacked_core::RunMode::Run),
@@ -229,6 +231,14 @@ fn every_action(item: ItemId) -> Vec<A> {
         // M8c
         A::LookHere,
         A::EngraveAsk(Some(2)),
+        // M8e
+        A::NameMonster {
+            at,
+            name: "Rex".into(),
+        },
+        A::AnnotateLevel { dnum: 0, dlevel: 3 },
+        A::SortDiscoveries('s'),
+        A::Vertical(Vertical::Close, D::Up),
     ]
 }
 
@@ -346,6 +356,10 @@ fn variant(action: &A) -> usize {
         A::Glance(_) => 107,
         A::LookHere => 108,
         A::EngraveAsk(_) => 109,
+        A::NameMonster { .. } => 110,
+        A::AnnotateLevel { .. } => 111,
+        A::SortDiscoveries(_) => 112,
+        A::Vertical(..) => 113,
     }
 }
 
@@ -402,8 +416,8 @@ fn the_json_of_every_action_is_what_it_was() {
     let item = serde_json::from_str(r#"{"idx":10,"version":1}"#).unwrap();
     let actions = every_action(item);
     let seen: std::collections::BTreeSet<_> = actions.iter().map(variant).collect();
-    assert_eq!(seen.len(), 110, "an action is missing from the list");
-    assert_eq!(seen.last(), Some(&109));
+    assert_eq!(seen.len(), 114, "an action is missing from the list");
+    assert_eq!(seen.last(), Some(&113));
     let want: Vec<&str> = ACTIONS.lines().collect();
     assert_eq!(actions.len(), want.len());
     for (action, line) in actions.iter().zip(&want) {

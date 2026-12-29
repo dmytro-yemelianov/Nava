@@ -291,7 +291,7 @@ impl SimulationWorld {
             actor: t.mtmp,
             item: otmp,
         });
-        say(events, &line);
+        self.say_urgent(events, &line);
         self.encumber_msg(events);
         let item = &self.arena.items[otmp];
         let corpse = self.otyp(otmp) == Some(K::CORPSE);

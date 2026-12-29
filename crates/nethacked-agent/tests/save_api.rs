@@ -95,12 +95,7 @@ fn save_asks_first() {
         Reply::Ask(p) => {
             assert_eq!(p.id, "yn_function:save");
             assert_eq!(p.text, "Really save?");
-            assert_eq!(
-                p.kind,
-                PromptKind::YesNo {
-                    choices: "yn".into()
-                }
-            );
+            assert_eq!(p.kind, PromptKind::yes_no("yn", Some('n')));
         }
         other => panic!("expected Ask, got {other:?}"),
     }
@@ -164,19 +159,6 @@ fn restore_names_the_missing_pack() {
     let bytes = s.save_bytes();
     assert!(restore_err(&bytes).contains("test-pack"));
     assert!(AgentSession::restore_with_ruleset(&bytes, Ruleset::vanilla(), &rref).is_ok());
-}
-
-#[test]
-fn old_world_without_progress_loads() {
-    let mut s = session(42);
-    run(&mut s, 0..5);
-    let mut env = envelope(&saved(&mut s));
-    env["world"].as_object_mut().unwrap().remove("progress");
-    assert!(AgentSession::restore(env.to_string().as_bytes()).is_ok());
-
-    env.as_object_mut().unwrap().remove("session");
-    let (restored, _) = AgentSession::restore(env.to_string().as_bytes()).unwrap();
-    assert!(restored.messages().is_empty());
 }
 
 #[test]

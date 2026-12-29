@@ -43,7 +43,12 @@ impl TipQuestion {
             },
             rows: self.rows.clone(),
             heads: self.heads.clone(),
+            default: match self.stage {
+                TipStage::Here(_) => Some('q'),
+                _ => None,
+            },
             browse: None,
+            ticked: None,
         }
     }
 }

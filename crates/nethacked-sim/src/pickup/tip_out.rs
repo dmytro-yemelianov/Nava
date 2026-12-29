@@ -180,7 +180,7 @@ impl SimulationWorld {
         // explicitly mention what item is triggering the explosion
         let (name, plural) = (self.doname_observe(otmp), self.is_plural(otmp));
         let line = Messages::tumbles_and_blasts(&name, plural, self.locale);
-        say(events, &line);
+        self.say_urgent(events, &line);
         // keep the bag until it's used up below
         self.arena.items[target].obj.in_use = true;
         if self.otyp(otmp) == Some(K::BAG_OF_HOLDING) {

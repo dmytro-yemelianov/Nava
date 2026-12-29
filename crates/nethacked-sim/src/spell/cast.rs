@@ -51,14 +51,14 @@ impl SimulationWorld {
                 events,
                 Messages::caster_line(CasterLine::NoSpells, self.locale),
             );
-            return;
+            return self.command_failed();
         }
         if self.rejectcasting(events) {
-            return; // no spell chosen
+            return self.command_failed(); // no spell chosen
         }
         let Some(otyp) = self.spells.spl_book.get(spell).map(|s| s.sp_id) else {
             say(events, Messages::never_mind(self.locale));
-            return;
+            return self.command_failed();
         };
         if self.spelleffects_aimed(otyp, aim, false, events) != 0 {
             self.scheduler.hero_act(NORMAL_SPEED);

@@ -37,52 +37,74 @@ const RING_COLUMNS: usize = 80;
 /// (C: `lock.c:906`, `:1040`); a broken door prints nothing here (the kick
 /// says its own line). Level changes and every other event print nothing.
 pub fn messages_for(events: &[GameEvent], locale: Locale) -> Vec<String> {
-    paged_messages(events, locale).0
+    paged(events, locale).lines
 }
 
-/// [`messages_for`], and for each window how many of the lines
-/// are said before its window (C tty `display_nhwindow`).
-fn paged_messages(events: &[GameEvent], locale: Locale) -> (Vec<String>, Vec<usize>) {
+/// [`messages_for`] with what stands around the lines.
+pub(crate) struct Paged {
+    pub(crate) lines: Vec<String>,
+    /// For each window, how many of the lines are said before it (C tty `display_nhwindow`).
+    pub(crate) before: Vec<usize>,
+    /// The lines, by number, that nothing hides or drops ([`GameEvent::Urgent`]).
+    pub(crate) urgent: Vec<usize>,
+    /// The lines, by number, that no message type hides ([`GameEvent::Unhidden`]).
+    pub(crate) unhidden: Vec<usize>,
+}
+
+impl Paged {
+    /// `lines` alone.
+    pub(crate) fn plain(lines: Vec<String>) -> Self {
+        Paged {
+            lines,
+            before: Vec::new(),
+            urgent: Vec::new(),
+            unhidden: Vec::new(),
+        }
+    }
+}
+
+fn paged(events: &[GameEvent], locale: Locale) -> Paged {
     let text = |i: Option<usize>| match i.and_then(|i| events.get(i)) {
         Some(GameEvent::LogMessage { text }) => Some(text.as_str()),
         _ => None,
     };
-    let (mut lines, mut before) = (Vec::new(), Vec::new());
+    let mut out = Paged::plain(Vec::new());
     for (i, ev) in events.iter().enumerate() {
         if matches!(
             ev,
             GameEvent::Page { .. } | GameEvent::ShowFile { .. } | GameEvent::PrevMessages
         ) {
-            before.push(lines.len());
+            out.before.push(out.lines.len());
+        }
+        match ev {
+            GameEvent::Urgent => out.urgent.push(out.lines.len()),
+            GameEvent::Unhidden => out.unhidden.push(out.lines.len()),
+            _ => {}
         }
         let around = Around {
             prev: text(i.checked_sub(1)),
             next: text(Some(i + 1)),
         };
-        lines.extend(event_line(ev, around, locale));
+        out.lines.extend(event_line(ev, around, locale));
     }
-    (lines, before)
+    out
 }
 
 /// [`messages_for`] of a step of the game whose hero is `hero`. The generic
 /// miss line is the hero's; a monster's
 /// blow says C's lines (mhitu.c `hitmsg`, `missmu`), so its event gets none.
 pub fn step_messages(events: &[GameEvent], hero: ActorId, locale: Locale) -> Vec<String> {
-    step_paged_messages(events, hero, locale).0
+    paged_messages(events, hero, locale).lines
 }
 
-/// [`step_messages`] with the lines before each window.
-pub(crate) fn step_paged_messages(
-    events: &[GameEvent],
-    hero: ActorId,
-    locale: Locale,
-) -> (Vec<String>, Vec<usize>) {
+/// [`step_messages`] with what stands around the lines.
+pub(crate) fn paged_messages(events: &[GameEvent], hero: ActorId, locale: Locale) -> Paged {
     let theirs = |e: &&GameEvent| {
         matches!(e, GameEvent::AttackLanded { attacker, .. }
             | GameEvent::AttackMissed { attacker, .. } if *attacker != hero)
     };
     let kept: Vec<GameEvent> = events.iter().filter(|e| !theirs(e)).cloned().collect();
-    paged_messages(&kept, locale)
+    paged(&kept, locale)
 }
 
 /// The engine lines just before and after an event.
@@ -169,7 +191,8 @@ fn matches_template(text: &str, template: &str) -> bool {
 /// `remember_topl`).
 #[derive(Debug, Clone, Default)]
 pub struct MessageRing {
-    lines: VecDeque<String>,
+    /// Each line, and whether a message type hid it: only the dump log tells those.
+    lines: VecDeque<(String, bool)>,
 }
 
 impl MessageRing {
@@ -184,14 +207,29 @@ impl MessageRing {
 
     /// Keep one top line as it is.
     pub fn push(&mut self, line: String) {
-        self.lines.push_back(line);
-        while self.lines.len() > RING_CAPACITY {
+        self.lines.push_back((line, false));
+        while self.lines.iter().filter(|line| !line.1).count() > RING_CAPACITY {
             self.lines.pop_front();
         }
     }
 
+    /// Keep a line that was not shown.
+    // C: pline.c vpline, dumplogmsg
+    pub(crate) fn push_hidden(&mut self, line: String) {
+        self.lines.push_back((line, true));
+        if self.lines.len() > 2 * RING_CAPACITY {
+            self.lines.pop_front();
+        }
+    }
+
+    /// The lines with those not shown.
+    pub(crate) fn all_lines(&self) -> Vec<String> {
+        self.lines.iter().map(|line| line.0.clone()).collect()
+    }
+
     pub fn lines(&self) -> Vec<String> {
-        self.lines.iter().cloned().collect()
+        let shown = self.lines.iter().filter(|line| !line.1);
+        shown.map(|line| line.0.clone()).collect()
     }
 
     pub fn clear(&mut self) {
@@ -209,8 +247,28 @@ impl MessageRing {
 /// one row, `topl.c:285-298`, so `cw->cury != 0`). A word longer than a page
 /// stays whole. No text is dropped; lengths count characters.
 pub fn pack_messages(lines: &[String], width: usize, locale: Locale) -> Vec<String> {
+    pack_stopping(lines, &[], width, locale)
+}
+
+/// [`pack_messages`] with a wait after the first `n` lines for each `n` of
+/// `stops`, ascending, though the page has room. After a stop on the last line
+/// an empty page follows it.
+// C: pline.c vpline, MSGTYP_STOP
+pub(crate) fn pack_stopping(
+    lines: &[String],
+    stops: &[usize],
+    width: usize,
+    locale: Locale,
+) -> Vec<String> {
     let more = format!(" {}", Messages::more_label(locale));
-    let mut pages = pack_pages(lines, width, more.chars().count());
+    let (mut pages, mut from) = (Vec::new(), 0);
+    for &to in stops.iter().chain([&lines.len()]) {
+        pages.extend(pack_pages(&lines[from..to], width, more.chars().count()));
+        from = to;
+    }
+    if stops.last() == Some(&lines.len()) {
+        pages.push(String::new());
+    }
     let last = pages.len().saturating_sub(1);
     for page in &mut pages[..last] {
         page.push_str(&more);

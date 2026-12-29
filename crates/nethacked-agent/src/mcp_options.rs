@@ -27,10 +27,10 @@ pub(crate) fn files_tools() -> [Value; 2] {
     [
         json!({
             "name": "nethacked_give_files",
-            "description": "Give the game bones files, by the key of their level ('bonesid'), and the record of scores (the text of NetHack's 'record' file), as nethacked_get_files returned them from an earlier game. A reset game has none until it is given them.",
+            "description": "Give the game bones files, by the key of their level ('bonesid'), the record of scores (the text of NetHack's 'record' file) and the extended log ('xlogfile'), as nethacked_get_files returned them from an earlier game. A reset game has none until it is given them.",
             "inputSchema": {
                 "type": "object",
-                "properties": { "bones": bones, "record": { "type": "string" } }
+                "properties": { "bones": bones, "record": { "type": "string" }, "xlog": { "type": "string" } }
             }
         }),
         json!({

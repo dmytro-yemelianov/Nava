@@ -14,6 +14,7 @@ use super::Arm;
 use crate::command::{ask_direction, refuse, Answer, Plan, Prompt, PromptKind, Reply};
 use crate::filters::{self, is_worn, otyp};
 use crate::getobj::{ask_item, carried_ids, Answers, ItemPick};
+use crate::keymap::direction_under;
 use crate::naming::{is_ammo, obj_name};
 use crate::queue::{ahead, Ahead};
 use crate::session::AgentSession;
@@ -40,6 +41,7 @@ impl AgentSession {
     pub(super) fn wield(&self, answers: &mut Answers) -> Arm {
         let w = self.world();
         if cantwield(w) {
+            answers.failed = true;
             return Err(refuse(Messages::dont_be_ridiculous(w.locale)));
         }
         let ids = carried_ids(w);
@@ -94,7 +96,40 @@ impl AgentSession {
             true => Messages::nothing_for_your_quiver(w.locale),
             false => Messages::have_no_ammunition(w.locale),
         });
-        self.ready("fire", answers)
+        let picked = self.ready("fire", answers);
+        // C: the quiver stays empty, and `f` ends with ECMD_CANCEL
+        answers.failed |= matches!(picked, Err(Reply::Refused { .. }) | Ok(Err(_)));
+        picked
+    }
+
+    /// What `f` does with nothing quivered before it throws: the refill, or the plan that ends
+    /// it.
+    // C: part of dothrow.c dofire
+    fn refill(
+        &self,
+        shotlimit: Option<u32>,
+        answers: &mut Answers,
+    ) -> Result<Result<ActionAst, Plan>, Reply> {
+        let w = self.world();
+        if w.fireassist(Direction::None).is_some() {
+            // C queues `x` and `f` (which applies the polearm), as the engine does
+            return Ok(Err(Plan::Act(ActionAst::Fire(Direction::None))));
+        }
+        let (item, count) = match self.ready_to_fire(answers)? {
+            Ok(Ready::Item(item, count)) => (item, count),
+            Ok(Ready::Hands) => return Ok(Err(Plan::Act(ActionAst::QuiverEmpty))),
+            Err(plan) => return Ok(Err(plan)),
+        };
+        let refill = ActionAst::FireRefill {
+            item,
+            count,
+            shotlimit,
+            dir: None,
+        };
+        Ok(match applies_once_readied(w, item, count) {
+            true => Err(Plan::Act(refill)),
+            false => Ok(refill),
+        })
     }
 
     /// C `doquiver_core(verb)`'s questions: `Ok` is what to ready, `Err`
@@ -117,7 +152,11 @@ impl AgentSession {
             ItemPick::Index(i) => (i, 0),
             ItemPick::Count(i, count) => (i, count),
             ItemPick::Purse(count) => {
-                return Ok(Err(Plan::Act(ActionAst::Gold(GoldUse::Ready { count }))))
+                let gold = match verb {
+                    "fire" => GoldUse::Fire { count },
+                    _ => GoldUse::Ready { count },
+                };
+                return Ok(Err(Plan::Act(ActionAst::Gold(gold))));
             }
         };
         let id = carried_ids(w)[index];
@@ -129,7 +168,8 @@ impl AgentSession {
             _ if w.uquiver() == Some(id) => None,
             // The engine says "You cannot ready that!"; only `ready` is its verb.
             _ if is_worn(w, id) && verb != "ready" => {
-                return Err(refuse(Messages::cannot_wield_that(verb, w.locale)))
+                answers.failed = verb == "wield";
+                return Err(refuse(Messages::cannot_wield_that(verb, w.locale)));
             }
             _ if w.uwep() == Some(id) && !w.welded(Some(id)) => Some(Stack::Wielded),
             _ if w.uswapwep() == Some(id) => Some(Stack::Alternate(w.worn().twoweap())),
@@ -201,28 +241,14 @@ impl AgentSession {
         // C skip_fireassist: the wielded aklys or Mjollnir is thrown as is
         let assist = fired(w).is_none_or(|id| uwep != Some(id));
         let mut steps = Vec::new();
+        let filled = w.uquiver().is_some() || returns;
+        let key = filled.then(|| key_of_refill(w, answers)).flatten();
         if w.fire_applies().is_some() {
             return Ok(Plan::Act(ActionAst::Fire(Direction::None)));
         }
-        if w.uquiver().is_none() && !returns {
-            if w.fireassist(Direction::None).is_some() {
-                // C queues `x` and `f` (which applies the polearm), as the engine does
-                return Ok(Plan::Act(ActionAst::Fire(Direction::None)));
-            }
-            match self.ready_to_fire(answers)? {
-                Ok(Ready::Hands) => return Ok(Plan::Act(ActionAst::QuiverEmpty)),
-                Ok(Ready::Item(item, count)) => {
-                    let refill = ActionAst::FireRefill {
-                        item,
-                        count,
-                        shotlimit,
-                        dir: None,
-                    };
-                    if applies_once_readied(w, item, count) {
-                        return Ok(Plan::Act(refill));
-                    }
-                    steps.push(refill);
-                }
+        if !filled {
+            match self.refill(shotlimit, answers)? {
+                Ok(refill) => steps.push(refill),
                 Err(plan) => return Ok(plan),
             }
         }
@@ -231,12 +257,16 @@ impl AgentSession {
             // C rhack clears the queue: the queued `f` never runs
             return Ok(Plan::Queue { steps, shotlimit });
         }
-        let dir = match ask_direction("fire", loc, answers) {
+        let dir = match key.map_or_else(|| ask_direction("fire", loc, answers), Ok) {
             Err(Reply::Ask(p)) => return Err(Reply::Ask(said_first(&lines, p))),
             dir => dir?,
         };
         let Some(dir) = dir else {
-            // C throw_obj's cancel: what ran before it stays
+            // C throw_obj's cancel: what ran before it stays, and so does `f` for `^A` if the
+            // refill took the turn
+            if let [ActionAst::FireRefill { item, count, .. }] = steps[..] {
+                answers.failed &= !refill_takes_time(w, item, count);
+            }
             return match steps.is_empty() {
                 true => Err(refuse("")),
                 false => Ok(Plan::Queue { steps, shotlimit }),
@@ -260,6 +290,49 @@ fn with_throw(mut steps: Vec<ActionAst>, dir: Direction) -> Vec<ActionAst> {
         _ => steps.push(ActionAst::Fire(dir)),
     }
     steps
+}
+
+/// Whether `f` asks what to ready: for `^A` too, which then has none of the answers it had.
+// C: dothrow.c dofire (in_doagain)
+pub(crate) fn fire_asks_what(w: &SimulationWorld) -> bool {
+    let fills = w.options.autoquiver && w.autoquiver_pick().is_some();
+    fired(w).is_none() && !fills
+}
+
+/// Whether to ready `count` of `item` (0: all of it) empties her hands or ends her fight with
+/// two weapons.
+// C: wield.c doquiver_core
+fn refill_takes_time(w: &SimulationWorld, item: ItemId, count: u32) -> bool {
+    let second = w.uswapwep() == Some(item) && w.worn().twoweap();
+    count == 0 && (w.uwep() == Some(item) || second)
+}
+
+/// `^A` of an `f` that filled the quiver has its keys still, and C's `getdir` reads the first,
+/// the letter of the thing, as the way: the direction it is, or a key that names none. A count
+/// typed with the letter comes before it, and `getdir` ends there without a word.
+// C: cmd.c getdir (CQ_REPEAT), invent.c getobj
+fn key_of_refill(w: &SimulationWorld, answers: &mut Answers) -> Option<Option<Direction>> {
+    let is_item = |a: &Answer| matches!(a, Answer::Item(_) | Answer::ItemCount(..));
+    if !answers.clone().take().is_some_and(is_item) {
+        return None;
+    }
+    let typed: Vec<&Answer> = std::iter::from_fn(|| answers.take()).collect();
+    // C keeps no key that named nothing and was asked again
+    let carried = |letter: &char| w.invent().iter().any(|&id| w.inv_letter(id) == *letter);
+    let kept = typed.iter().find(|a| match a {
+        Answer::Item(letter) | Answer::ItemCount(letter, _) => carried(letter),
+        _ => false,
+    });
+    let Some(Answer::Item(key)) = kept.or(typed.first()) else {
+        answers.failed = true;
+        return Some(None);
+    };
+    let dir = direction_under(&w.options, *key);
+    if dir.is_none() {
+        answers.stray = Some(key.to_string());
+        answers.failed = true;
+    }
+    Some(dir)
 }
 
 /// Whether `f` applies the polearm in her hands once `count` of `item` is quivered: then it
@@ -324,9 +397,7 @@ pub(super) fn ynq(cmd: &str, text: String, answers: &mut Answers) -> Result<char
             Err(Reply::Ask(Prompt {
                 id: format!("yn_function:{cmd}"),
                 text: format!("{said}{text}"),
-                kind: PromptKind::YesNo {
-                    choices: "ynq".into(),
-                },
+                kind: PromptKind::yes_no("ynq", Some('q')),
             }))
         }
         Some(Answer::YesNo(c)) => Ok(*c),

@@ -6,8 +6,9 @@ use std::path::{Path, PathBuf};
 
 use nethacked_agent::{Answer, Prompt, PromptKind};
 
-use crate::app::{ask_key, draw, read_key, show_messages, App};
+use crate::app::{ask_key, draw, read_key, App};
 use crate::bones_files;
+use crate::more::show_messages;
 
 /// `$XDG_DATA_HOME/nethacked`, else `~/.local/share/nethacked`.
 pub(crate) fn data_dir() -> PathBuf {
@@ -47,9 +48,7 @@ pub(crate) fn greet(
     let prompt = Prompt {
         id: "keep_save".into(),
         text,
-        kind: PromptKind::YesNo {
-            choices: "yn".into(),
-        },
+        kind: PromptKind::yes_no("yn", Some('n')),
     };
     if ask_key(stdout, app, &prompt)? != Answer::YesNo('y') {
         std::fs::remove_file(&app.save_file)?;

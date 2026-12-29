@@ -36,6 +36,7 @@ impl SimulationWorld {
                 saw.object = None;
                 saw.ground = Some(SeenGround {
                     sym,
+                    moat: false,
                     altar: (sym as usize == S_altar).then(|| self.mimic_altar(mon)),
                     lit: self.level.lit_at(c),
                     engraving: false,
@@ -132,6 +133,7 @@ impl SimulationWorld {
         let altar = self.level.get_tile(c).altar_of();
         SeenGround {
             sym: self.terrain_sym_from(c, seenv) as u32,
+            moat: self.level.get_tile(c).is_moat(),
             altar,
             lit: self.level.lit_at(c),
             engraving: self.engr_at(c).is_some_and(|ep| ep.erevealed),

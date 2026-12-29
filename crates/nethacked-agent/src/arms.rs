@@ -7,14 +7,17 @@
 
 use nethacked_arena::ItemId;
 use nethacked_core::engraving::EngravingMedium;
+use nethacked_core::vertical::Vertical as V;
 use nethacked_data::{ItemKindId as K, WornMask};
-use nethacked_i18n::{Locale, Messages};
+use nethacked_i18n::Messages;
 use nethacked_sim::options::{PARANOID_CONFIRM, PARANOID_PRAY, PARANOID_REMOVE};
 use nethacked_sim::{ActionAst, GoldUse, SimulationWorld};
 use nethacked_types::{Coord, Direction, ItemClass, Tile};
 
 use crate::actions::corpse_here;
-use crate::command::{ask_direction, refuse, Answer, Command, MenuMode, Plan, Reply};
+use crate::command::{
+    ask_direction, refuse, Answer, Command, MenuMode, Plan, Prompt, PromptKind, Reply,
+};
 use crate::filters::{self, is_worn, otyp};
 use crate::getobj::{ask_item, carried, carried_ids, Answers, Fit, ItemPick, ItemQuery};
 use crate::menus::{heading, line, MenuAsk};
@@ -32,11 +35,11 @@ mod tip;
 mod travel;
 mod typeinv;
 mod weapons;
-mod worn;
+pub(crate) mod worn;
 
 pub(crate) use agree::agreed;
 pub(crate) use enhance::skill_lines;
-pub(crate) use weapons::fired;
+pub(crate) use weapons::{fire_asks_what, fired};
 
 type Arm = Result<Plan, Reply>;
 
@@ -117,6 +120,7 @@ impl AgentSession {
             Command::Conduct => Ok(Plan::Act(ActionAst::Conduct)),
             Command::Vanquished => Ok(Plan::Act(ActionAst::Vanquished)),
             Command::Chronicle => Ok(Plan::Act(ActionAst::Chronicle)),
+            Command::Perminv => Ok(perminv(w)),
             Command::Quiver => self.quiver(answers),
             Command::Engrave => self.engrave(answers),
             Command::Fire => self.fire(answers),
@@ -125,11 +129,9 @@ impl AgentSession {
             Command::Fight => toward(w, "fight", "", answers, |c, _| ActionAst::MeleeAttack(c)),
             Command::Kick if w.hero.mount.is_some() => kick_from_the_saddle(w, answers),
             Command::Kick => toward(w, "kick", "", answers, |c, _| ActionAst::Kick(c)),
-            Command::Open => toward(w, "open", never_mind, answers, |c, _| {
-                ActionAst::OpenDoor(c)
-            }),
-            Command::Close => toward(w, "close", "", answers, |c, _| ActionAst::CloseDoor(c)),
-            Command::Untrap => toward(w, "untrap", "", answers, |c, _| ActionAst::Untrap(c)),
+            Command::Open => toward_or_vertical(w, "open", never_mind, answers, V::Open),
+            Command::Close => toward_or_vertical(w, "close", "", answers, V::Close),
+            Command::Untrap => toward_or_vertical(w, "untrap", "", answers, V::Untrap),
             Command::ShowTrap => toward(w, "showtrap", "", answers, |_, d| ActionAst::ShowTrap(d)),
             Command::Pray | Command::Cast | Command::Jump => magic_arm(w, cmd, answers),
             Command::Turn | Command::KnownSpells => magic_arm(w, cmd, answers),
@@ -302,26 +304,25 @@ impl AgentSession {
     // C: engrave.c doengrave
     fn engrave(&self, answers: &mut Answers) -> Arm {
         if let Some(why) = self.world().engrave_refusal() {
+            answers.failed = true;
             return Err(refuse(why));
         }
-        let stylus = match ask_item(self, "engrave", &filters::STYLUS, answers)? {
-            ItemPick::Hands => None,
-            ItemPick::Index(index) | ItemPick::Count(index, _) => Some(index),
-            // not modelled: coins write like fingers; the purse is no object (F237)
-            ItemPick::Purse(_) => return Err(refuse("")),
-        };
+        let pick = ask_item(self, "engrave", &filters::STYLUS, answers)?;
         let text = match answers.take() {
-            None => return Ok(Plan::Act(ActionAst::EngraveAsk(stylus))),
-            Some(Answer::Text(text)) => text.clone(),
+            None => None,
+            Some(Answer::Text(text)) => Some(text.clone()),
             // C goes on with no text: a wand has spent its charge
-            Some(Answer::Cancel) => String::new(),
+            Some(Answer::Cancel) => Some(String::new()),
             Some(_) => return Err(refuse("")),
         };
-        Ok(Plan::Act(match stylus {
-            Some(item_index) => ActionAst::EngraveWith { item_index, text },
-            None => {
-                let medium = EngravingMedium::Dust;
-                ActionAst::Engrave { text, medium }
+        let medium = EngravingMedium::Dust;
+        Ok(Plan::Act(match (pick, text) {
+            (ItemPick::Purse(_), text) => ActionAst::Gold(GoldUse::Engrave { text }),
+            (ItemPick::Hands, None) => ActionAst::EngraveAsk(None),
+            (ItemPick::Hands, Some(text)) => ActionAst::Engrave { text, medium },
+            (ItemPick::Index(at) | ItemPick::Count(at, _), None) => ActionAst::EngraveAsk(Some(at)),
+            (ItemPick::Index(item_index) | ItemPick::Count(item_index, _), Some(text)) => {
+                ActionAst::EngraveWith { item_index, text }
             }
         }))
     }
@@ -349,16 +350,36 @@ fn toward(
 ) -> Arm {
     match ask_direction(cmd, w.locale, answers)? {
         Some(dir) => match at_self(w, cmd, dir) {
-            Some(refusal) => Err(refusal),
+            Some(refusal) => {
+                answers.failed = matches!(cmd, "fight" | "kick");
+                Err(refusal)
+            }
             None => Ok(Plan::Act(act(neighbour(w, dir), dir))),
         },
         None => Err(refuse(cancel)),
     }
 }
 
+/// `toward` of a command that keeps `<` and `>` apart from her own square.
+fn toward_or_vertical(
+    w: &SimulationWorld,
+    cmd: &str,
+    cancel: &str,
+    answers: &mut Answers,
+    command: V,
+) -> Arm {
+    toward(w, cmd, cancel, answers, |at, dir| match (dir, command) {
+        (Direction::Up | Direction::Down, _) => ActionAst::Vertical(command, dir),
+        (_, V::Open) => ActionAst::OpenDoor(at),
+        (_, V::Close) => ActionAst::CloseDoor(at),
+        (_, V::Kick) => ActionAst::Kick(at),
+        (_, V::Untrap) => ActionAst::Untrap(at),
+    })
+}
+
 /// C's answer when the direction leaves the hero where she is (`.`, `s`, and
-/// for fight, kick and close also `<` and `>`). C's close spends the turn; here it
-/// passes none. Open (C switches to `#loot`) and untrap go on to the core.
+/// for fight and kick also `<` and `>`). Open (C switches to `#loot`), close (which
+/// takes the turn) and untrap go on to the core.
 fn at_self(w: &SimulationWorld, cmd: &str, dir: Direction) -> Option<Reply> {
     let loc = w.locale;
     let level = matches!(dir, Direction::None | Direction::Up | Direction::Down);
@@ -368,10 +389,9 @@ fn at_self(w: &SimulationWorld, cmd: &str, dir: Direction) -> Option<Reply> {
             let vertical = matches!(dir, Direction::Up | Direction::Down);
             Some(refuse(Messages::fight_prefix_needs_move(vertical, loc)))
         }
-        // C: dokick.c dokick
+        // C: dokick.c dokick. A confused or a stunned hero may kick some other way
+        "kick" if dir == Direction::None && w.dizzy() => None,
         "kick" if level => Some(refuse("")),
-        // C: lock.c doclose
-        "close" if level => Some(refuse(Messages::you_are_in_the_way(loc))),
         _ => None,
     }
 }
@@ -404,31 +424,30 @@ fn kick_from_the_saddle(w: &SimulationWorld, answers: &mut Answers) -> Arm {
     if !w.can_kick_a_steed() {
         return Ok(Plan::Act(kick)); // the engine says why
     }
-    confirmed(w, "kick", Messages::kick_your_steed, kick, answers)
-}
-
-/// C `yn_function(query, ynchars, ...) == 'y'` before a command.
-fn confirmed(
-    w: &SimulationWorld,
-    id: &str,
-    query: fn(Locale) -> &'static str,
-    action: ActionAst,
-    answers: &mut Answers,
-) -> Arm {
-    agreed(w, id, query, false, answers)?;
-    Ok(Plan::Act(action))
+    match answers.take() {
+        None => Err(Reply::Ask(Prompt {
+            id: "yn_function:kick".into(),
+            text: Messages::kick_your_steed(w.locale).into(),
+            kind: PromptKind::yes_no("yn", Some('y')),
+        })),
+        Some(Answer::YesNo('y')) => Ok(Plan::Act(kick)),
+        Some(_) => Err(refuse("")),
+    }
 }
 
 // C: spell.c docast -> getspell; the engine asks where the spell goes
 fn cast(w: &SimulationWorld, answers: &mut Answers) -> Arm {
     let loc = w.locale;
     if w.spells.spl_book.is_empty() {
+        answers.failed = true;
         return Err(refuse(Messages::no_spells_known(loc)));
     }
     if let Some(why) = w.casting_refused() {
+        answers.failed = true;
         return Err(refuse(Messages::caster_line(why, loc)));
     }
     let picked = spell_menu(w, answers)?;
+    answers.failed = picked.is_none();
     picked
         .map(|spell| Plan::Act(ActionAst::CastAsk(spell)))
         .ok_or_else(|| refuse(""))
@@ -457,4 +476,17 @@ fn ride(w: &SimulationWorld, answers: &mut Answers) -> Arm {
         return Err(refuse(""));
     };
     Ok(Plan::Act(ActionAst::Ride(Some(dir))))
+}
+
+/// Why `|` scrolls nothing; a window that is there scrolled already.
+// C: invent.c doperminv
+fn perminv(w: &SimulationWorld) -> Plan {
+    let line = if !w.options.screen.perm_invent {
+        Some(Messages::standing_not_enabled(w.locale))
+    } else {
+        w.invent()
+            .is_empty()
+            .then(|| Messages::standing_is_empty(w.locale))
+    };
+    Plan::Tell(line.into_iter().map(String::from).collect())
 }

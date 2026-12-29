@@ -246,6 +246,20 @@ fn amulet_of_change_changes_sex_and_is_used_up() {
     assert_eq!(w.uamul(), None);
 }
 
+// F57: her sex is the recorded one, whatever her role is. C: polyself.c change_sex;
+// botl.c rank_of
+#[test]
+fn a_valkyrie_may_become_a_man() {
+    let mut w = naked_as(RoleId::Valkyrie, Gender::Female);
+    let amulet = carry(&mut w, K::AMULET_OF_CHANGE, Buc::Uncursed);
+    let got = lines(&put_on(&mut w, amulet, None));
+    assert_eq!(got[1], "You are suddenly very masculine!");
+    assert!(!w.hero_female());
+    let json = w.to_save_json().unwrap();
+    let back = SimulationWorld::from_save_json(&json, w.ruleset.clone(), &w.ruleset_ref).unwrap();
+    assert!(!back.hero_female());
+}
+
 #[test]
 fn gain_strength_ring_adds_spe() {
     let mut w = naked();

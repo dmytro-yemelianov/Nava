@@ -1184,7 +1184,8 @@ def main():
         "lore.rs": render_lore({k: load("lore.toml", k) for k in ("oracle_lines", "titles", "passage_lines")}),
         "option_defaults.rs": gen_options.render_options(
             {k: load("options.toml", k) for k in ("options", "paranoia", "unlock_types", "burden_types",
-                                                  "sortloot_types", "option_consts")}, HEADER),
+                                                  "sortloot_types", "objsym_modes", "perminv_modes", "color_names", "attr_names",
+                                              "option_consts")}, HEADER),
         "rumors.rs": render_rumors({k: load("rumors.toml", k) for k in ("true_rumors", "false_rumors", "engravings")}),
         TYPES_OUT / "circles.rs": render_circles({k: load("circles.toml", k) for k in ("circle_data", "circle_start")}),
         "object_tables.rs": render_object_tables(tables, objs),

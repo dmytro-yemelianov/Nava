@@ -86,7 +86,9 @@ impl LootQuestion {
                 LootStage::Which(_) => vec![(last, String::new())],
                 LootStage::Step(_) => Vec::new(),
             },
+            default: None,
             browse: None,
+            ticked: None,
         }
     }
 }

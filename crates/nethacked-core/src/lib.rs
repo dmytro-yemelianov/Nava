@@ -32,6 +32,7 @@ pub mod ranged;
 pub mod raycast;
 pub mod religion;
 pub mod tournament;
+pub mod vertical;
 
 pub use ac::{arm_bonus, armor_base_ac, armor_slot, find_ac, ArmorSlot, AC_MAX};
 pub use artifacts_wands::{recharge_wand, zap_wand};
@@ -58,8 +59,7 @@ pub use inventory_interaction::{
     reverse_price_id, sell_factor, sell_price, shk_sell_lowball, DilutionState,
 };
 pub use lighting::{
-    can_detect_monster, tick_light_fuel, LightSource, CANDLE_RADIUS, DEFAULT_LAMP_FUEL,
-    LANTERN_RADIUS, OIL_LAMP_RADIUS,
+    tick_light_fuel, LightSource, CANDLE_RADIUS, DEFAULT_LAMP_FUEL, LANTERN_RADIUS, OIL_LAMP_RADIUS,
 };
 pub use mines::{
     clamp_luck, luck_decay_period, priest_donation_outcome, priest_donation_quan,

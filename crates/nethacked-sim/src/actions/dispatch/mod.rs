@@ -26,7 +26,7 @@ impl SimulationWorld {
     pub(super) fn dispatch(&mut self, action: A, u: &mut UDir, events: &mut Vec<GameEvent>) {
         match action {
             A::Move(_) | A::Run(..) | A::Travel(_) | A::Retravel => self.move_command(action, u, events),
-            A::MeleeAttack(_) | A::OpenDoor(_) | A::CloseDoor(_) | A::Kick(_)
+            A::MeleeAttack(_) | A::OpenDoor(_) | A::CloseDoor(_) | A::Kick(_) | A::Vertical(..)
             | A::Descend | A::Ascend | A::Search | A::Untrap(_) | A::Wait | A::Ride(_)
             | A::Monster | A::Sit | A::Force | A::Loot | A::Tip
             | A::Teleport => self.dispatch_travel(action, u.menu_requested, events),
@@ -35,6 +35,7 @@ impl SimulationWorld {
             | A::Gold(_) | A::PutInContainer { .. } | A::TakeFromContainer { .. } | A::Eat(_) | A::Pay
             => self.dispatch_pack(action, u.menu_requested, events),
             A::CallType { .. } | A::NameItem { .. } | A::CallFloor { .. }
+            | A::NameMonster { .. } | A::AnnotateLevel { .. } | A::SortDiscoveries(_)
             | A::RenameDiscovery { .. } | A::Adjust { .. } | A::Engrave { .. }
             | A::Answer(_) | A::Overview | A::Annotate => self.dispatch_names(action, events),
             A::Wield(_) | A::Wear(_) | A::Remove(_) | A::Quiver(_) | A::Fire(_)

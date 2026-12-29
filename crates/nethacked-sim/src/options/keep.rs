@@ -39,8 +39,10 @@ impl SimulationWorld {
                 let now = self.option_value(o.name)?;
                 // typed: an option's name, as a configuration file has it
                 let hers = !self.progress.tutorial.script_options.contains(o.name);
+                let screen = &self.options.screen;
                 let changed = default.value(o.name).as_ref() != Some(&now) && !now.is_empty();
-                let changed = changed && hers;
+                let changed = (changed || screen.off_is_said(o.name)) && hers;
+                let now = screen.config_value(o.name).unwrap_or(now);
                 Some((o.name, changed.then(|| statement(o.name, o.compound, &now))))
             })
             .collect()

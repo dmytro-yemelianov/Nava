@@ -22,6 +22,8 @@ pub enum Words {
     HelpHeading,
     /// What the setter of an option says.
     Setter,
+    /// The words of `botl.c weapon_status`, `armor_status` and `terrain_descr[]`.
+    StatusField,
 }
 
 impl Words {
@@ -34,6 +36,7 @@ impl Words {
             Self::SquareMenu => include_str!("../data/words/square_menu.tbl"),
             Self::HelpHeading => include_str!("../data/words/help_headings.tbl"),
             Self::Setter => include_str!("../data/words/setter.tbl"),
+            Self::StatusField => include_str!("../data/words/status_fields.tbl"),
         }
     }
 

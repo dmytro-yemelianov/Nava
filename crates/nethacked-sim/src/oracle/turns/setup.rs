@@ -1,17 +1,18 @@
 //! The world of [`super::replay_turns`] before the first command and after a command of
 //! the driver.
 
-use nethacked_data::{props::Prop, MonsterSpeciesId};
+use nethacked_data::{mondata, props::Prop, MonsterSpeciesId};
 
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
 use nethacked_core::NORMAL_SPEED;
-use nethacked_types::{Coord, Tile, TrapType};
+use nethacked_types::{BranchId, Coord, Tile, TrapType};
 
 use super::super::deeds;
 use super::Draw;
 use crate::mkobj::species::Mndx;
 use crate::mon_types::MmFlags;
+use crate::mvitals::G_EXTINCT;
 use crate::object_timers::{ObjectTimerKind, ObjectTimerTarget};
 use crate::props::accessible_at;
 use crate::props::effects::Teleds;
@@ -72,6 +73,7 @@ pub(super) fn is_setup(cmd: &str) -> bool {
         "beside portal",
         "jump ",
         "key ^F",
+        "mklv ",
     ]
     .iter()
     .any(|p| cmd.starts_with(p))
@@ -95,6 +97,9 @@ pub(super) fn set_up(exp: &SimulationWorld, group: &[String], draws: Vec<Draw>) 
     }
     for line in group.iter().filter_map(|g| g.strip_prefix("mkmon ")) {
         mkmon(&mut w, line, &mut draws);
+    }
+    for line in group.iter().filter_map(|g| g.strip_prefix("mklv ")) {
+        mklv(&mut w, line, &mut draws);
     }
     let mut there = group.iter().filter_map(|g| staged_at(&w, g));
     if let Some(at) = there.next_back() {
@@ -166,6 +171,7 @@ fn staged_at(w: &SimulationWorld, line: &str) -> Option<Coord> {
 pub(super) fn left_behind(
     exp: &mut SimulationWorld,
     played: Option<SimulationWorld>,
+    group: &[String],
 ) -> Option<SimulationWorld> {
     let levels = played.iter().flat_map(|w| &w.stored_levels);
     for (key, level) in levels {
@@ -175,7 +181,13 @@ pub(super) fn left_behind(
             a.mon.mtrapseen |= saw.map_or(0, |(_, m)| m.mon.mtrapseen);
         }
     }
-    in_tutorial(played)
+    // `mklv` makes its level in the world as it was: the lines of its command already tell of
+    // the level made (a bones level's block, its births), and no line has the record and
+    // bones files that it reads
+    match group.iter().any(|g| g.starts_with("mklv ")) {
+        true => played,
+        false => in_tutorial(played),
+    }
 }
 
 /// The world `there` of a hero in the tutorial: what is put aside and the scripts' part of it
@@ -201,6 +213,71 @@ pub(super) fn rerolled(exp: &SimulationWorld, group: &[String], draws: &[Draw]) 
     };
     let used = made(0).ident;
     made(exp.ident.saturating_sub(used))
+}
+
+/// `mklv NAME [N]`: the level discarded, and the one N below the special level NAME, or
+/// level N of the dungeon NAME, made with her off the map.
+// C: scripts/oracle/orclevel.h oracle_mklv; cmd.c makemap_prepost
+fn mklv(w: &mut SimulationWorld, line: &str, draws: &mut Option<Vec<Draw>>) {
+    let mut words = line.split(' ');
+    let name = words.next().unwrap_or("");
+    let n: i16 = words.next().and_then(|n| n.parse().ok()).unwrap_or(0);
+    let Some((branch, depth)) = place_named(w, name, n) else {
+        return;
+    };
+    let left = (w.current_branch, w.depth);
+    unmake_monsters(w);
+    w.pack_current_level(&[]);
+    w.stored_levels.retain(|(k, _)| *k != left);
+    w.current_branch = branch;
+    w.depth = depth;
+    w.level_reached();
+    if let Some(hero) = w.arena.actors.get_mut(w.player_id) {
+        hero.coord = Coord::new_unchecked(0, 0);
+    }
+    w.attach_soft_tape(draws.take().unwrap_or_default());
+    // the scene's own `noflip` stays in C's `gc.coder` (sp_lev.c create_des_coder)
+    w.coder_mut().allow_flips = 0;
+    w.mklev(&mut Vec::new());
+}
+
+/// The births of the monsters of a level that is made again: each may be born once more. A
+/// pet beside her is kept, and its birth with it.
+// C: wizcmds.c makemap_unmakemon; dog.c keepdogs
+fn unmake_monsters(w: &mut SimulationWorld) {
+    let hero = w.hero_coord();
+    for mon in w.fmon() {
+        if w.arena.actors[mon].is_tame && w.monnear(mon, hero) {
+            continue;
+        }
+        let Some(def) = w.mdat(mon) else {
+            continue;
+        };
+        let (Some(species), unique) = (def.id, mondata::unique_corpstat(def)) else {
+            continue;
+        };
+        if unique {
+            w.clear_mvflags(species, G_EXTINCT);
+        }
+        if let Some(born) = w.births.get_mut(&species) {
+            *born = born.saturating_sub(1);
+        }
+    }
+}
+
+// C: scripts/oracle/orclevel.h orc_find_place
+fn place_named(w: &SimulationWorld, name: &str, n: i16) -> Option<(BranchId, usize)> {
+    let d = &w.dungeon;
+    let (dnum, level) = match d.sp_levchn.iter().find(|s| s.proto == name) {
+        Some(s) => (s.dlevel.dnum, s.dlevel.dlevel + n),
+        None => {
+            let named = |def: &crate::dungeon::DungeonDef| def.dname.replace(' ', "_") == name;
+            let i = d.dungeons.iter().position(named)?;
+            let last = d.dungeons[i].num_dunlevs;
+            (i as i16, if n < 0 { last + 1 + n } else { n })
+        }
+    };
+    Some((*BranchId::ALL.get(dnum as usize)?, level as usize))
 }
 
 /// `mkmon KIND X Y FLAGS`: C's lines tell of the monster only after the next

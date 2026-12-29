@@ -24,6 +24,8 @@ pub struct MenuLine<T> {
     pub heading: bool,
     /// The window gives it a letter, before its `keys`.
     pub auto: bool,
+    /// The symbol and colour of the object the line stands for (C `add_menu`'s glyph).
+    pub symbol: Option<(char, u8)>,
 }
 
 impl<T> MenuLine<T> {
@@ -34,6 +36,7 @@ impl<T> MenuLine<T> {
             keys: keys.into(),
             heading: false,
             auto: false,
+            symbol: None,
         }
     }
 
@@ -45,6 +48,7 @@ impl<T> MenuLine<T> {
             keys: String::new(),
             heading: false,
             auto: false,
+            symbol: None,
         }
     }
 }

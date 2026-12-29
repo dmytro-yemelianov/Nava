@@ -63,8 +63,9 @@ pub enum Queued {
     UserInput,
     /// `f` from the item menu, which asks its way when its turn comes.
     Fire,
-    /// The command that `^A` repeats.
+    /// The command that `^A` repeats; one that only the frontend has.
     Again(ActionAst, Named),
+    Client(String),
     /// An answer of it.
     Reply(Reply),
 }
@@ -458,8 +459,7 @@ impl SimulationWorld {
         if asked || self.asks_beside_the_queue() {
             return None;
         }
-        // a command behind the question waits for the player's answer, and so does what
-        // a command takes once its object is named
+        // a command, and what it takes once its object is named, waits for her answer
         let queue = &self.moveloop.queue;
         if self.names_canned_object()
             || matches!(

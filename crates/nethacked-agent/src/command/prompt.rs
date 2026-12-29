@@ -16,6 +16,12 @@ pub struct ItemChoice {
     pub index: Option<usize>,
     /// The localized inventory line after `<letter> - `.
     pub name: String,
+    /// The object's symbol and colour, in place of the `-` (`menu_objsyms`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub symbol: Option<(char, u8)>,
+    /// The colour and the attribute `menucolors` gives the line.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub style: Option<(u8, u8)>,
 }
 
 /// One line of a menu: `keys[0]` is shown; any key in `keys` selects it.
@@ -36,6 +42,16 @@ pub struct MenuItem {
     /// the `-` (C `wintty.c`). Picking it is the client's as any row's.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub preselected: bool,
+    /// The same flag in a menu that takes any number: the row is ticked when the window
+    /// opens, and the answer has it unless it is unticked.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub ticked: bool,
+    /// The object's symbol and colour, in place of the `-` (`menu_objsyms`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub symbol: Option<(char, u8)>,
+    /// The colour and the attribute `menucolors` gives the line.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub style: Option<(u8, u8)>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -59,8 +75,14 @@ pub enum PromptKind {
     Direction,
     /// C `getpos`.
     Position,
-    /// C `yn_function`.
-    YesNo { choices: String },
+    /// C `yn_function`: `choices` are the keys it takes, none of them for any key.
+    /// `default` is the key C's own call takes for the space, Return and an escape that
+    /// `choices` has no `q` and no `n` for; `None`: none of them answers.
+    YesNo {
+        choices: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        default: Option<char>,
+    },
     /// C `getlin`.
     Text,
     /// C `select_menu`.
@@ -70,6 +92,16 @@ pub enum PromptKind {
     },
     /// C text window (`NHW_TEXT`); any key answers [`Answer::Cancel`].
     Page { lines: Vec<String> },
+}
+
+impl PromptKind {
+    /// C `yn_function(query, choices, default, ...)`.
+    pub fn yes_no(choices: &str, default: Option<char>) -> Self {
+        Self::YesNo {
+            choices: choices.into(),
+            default,
+        }
+    }
 }
 
 /// A question to the player. `id` is `<C function>:<command>`.
@@ -125,6 +157,9 @@ pub struct EndSummary {
     pub score: i64,
     /// The hero's line of the record (C `topten.c outentry`).
     pub record_line: String,
+    /// The line of C's `xlogfile` for this game, its newline included.
+    #[serde(default)]
+    pub xlog_line: String,
     /// C `dumplog` text.
     pub dumplog: String,
     /// What C prints after its windows are gone, when an answer ended the disclosure: only

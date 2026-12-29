@@ -42,7 +42,7 @@ fn bolt(less_motion: bool) -> Vec<u8> {
     let wand = s.inventory().last().unwrap().letter;
     s.command(Command::Zap, &[Answer::Item(wand), direction('l')]);
     let mut out = Vec::new();
-    draw_effects(&mut out, &s.effects(), (0, 0), (80, 24)).unwrap();
+    draw_effects(&mut out, &s.effects(), (0, 0), (80, (0, 22))).unwrap();
     out
 }
 

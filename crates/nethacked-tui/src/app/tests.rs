@@ -9,6 +9,7 @@ fn app_saving_to(file: PathBuf) -> App {
         done: false,
         farewell: None,
         keeper: Default::default(),
+        clip: Default::default(),
     }
 }
 
@@ -47,6 +48,7 @@ fn save_keeps_the_engine_farewell_for_after_the_screen_closes() {
         done: false,
         farewell: None,
         keeper: Default::default(),
+        clip: Default::default(),
     };
     save_and_exit(&mut std::io::stdout(), &mut app, b"x").unwrap();
     assert!(app.done);
@@ -116,7 +118,17 @@ fn escape_answers_every_question_kind_with_cancel_which_is_quit() {
             panic!("{kind}");
         };
         let a = answer_by_keys(&prompt, &[KeyCode::Esc], "");
-        assert_eq!(a, Answer::Cancel, "{kind}");
+        // C: topl.c tty_yn_function, an escape at [ynq] is `q`
+        let escaped = if kind == "lift" {
+            Answer::YesNo('q')
+        } else {
+            Answer::Cancel
+        };
+        assert_eq!(a, escaped, "{kind}");
+        let Reply::Done { .. } = s.command(Command::Answer, &[a]) else {
+            panic!("{kind}: not answered");
+        };
+        assert!(s.pending_question().is_none(), "{kind}");
     }
     // a text prompt's Esc: read_line gives None, which is Cancel
     assert_eq!(

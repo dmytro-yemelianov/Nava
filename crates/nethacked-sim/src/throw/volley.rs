@@ -89,8 +89,9 @@ impl SimulationWorld {
         split: Option<(ItemId, ItemId)>,
         events: &mut Vec<GameEvent>,
     ) -> (bool, Option<ItemId>) {
-        // C: no direction specified, so cancel the throw (ECMD_CANCEL)
+        // C: no direction specified, so cancel the throw
         let Some(dir) = dir.and_then(|dir| self.getdir(dir, events)) else {
+            self.command_failed();
             return (false, Some(obj));
         };
         if !self.canletgo(obj, "throw", events) {

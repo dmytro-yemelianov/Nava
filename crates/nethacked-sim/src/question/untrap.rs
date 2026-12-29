@@ -32,8 +32,9 @@ pub struct UntrapQuestion {
 /// What the answer goes on with.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum UntrapStage {
-    /// `untrap`: the trap at `at`, where boxes lie too?
-    Floor { at: Coord },
+    /// `untrap`: the trap at `at`, where boxes lie too? `trapdescr`: what C called it when
+    /// it asked.
+    Floor { at: Coord, trapdescr: String },
     /// `untrap`: this box?
     Box { b: ItemId, at: Coord },
     /// `untrap_box`: disarm the trap she found?
@@ -64,7 +65,12 @@ impl UntrapQuestion {
             },
             rows: Vec::new(),
             heads: Vec::new(),
+            default: match self.stage {
+                UntrapStage::Tool { .. } => None,
+                _ => Some('q'),
+            },
             browse: None,
+            ticked: None,
         }
     }
 }
@@ -117,7 +123,10 @@ impl SimulationWorld {
         };
         match (invoked, self.asks_to_untrap()) {
             (Some(obj), true) => self.untrap_is_invoked(obj),
-            (Some(obj), false) if took == 0 => self.set_invoke_age(obj, 0),
+            (Some(obj), false) if took == 0 => {
+                self.set_invoke_age(obj, 0);
+                self.command_failed();
+            }
             _ => {}
         }
         if took != 0 && !moving && !self.asks_to_untrap() {
@@ -138,16 +147,8 @@ impl SimulationWorld {
         let (yes, quit) = (reply == Reply::Yes, reply == Reply::Quit);
         match stage {
             UntrapStage::Floor { .. } | UntrapStage::Box { .. } if quit => 0,
-            UntrapStage::Floor { at } => match self.seen_trap(at).filter(|_| yes) {
-                Some(ttyp) => {
-                    // not modelled: C keeps the name that the question has; a
-                    // hallucinating hero reads another one here (F237)
-                    let name = match self.plight.utrap {
-                        0 => String::new(),
-                        _ => self.trapname(ttyp),
-                    };
-                    self.untrap_floor(at, (ttyp, &name), force, events)
-                }
+            UntrapStage::Floor { at, trapdescr } => match self.seen_trap(at).filter(|_| yes) {
+                Some(ttyp) => self.untrap_floor(at, (ttyp, &trapdescr), force, events),
                 None => self.untrap_next_box(at, None, force, events),
             },
             UntrapStage::Box { b, at } if !yes => self.untrap_next_box(at, Some(b), force, events),

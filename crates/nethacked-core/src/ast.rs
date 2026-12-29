@@ -8,6 +8,7 @@ use crate::combat::Combatant;
 use crate::energy::NORMAL_SPEED;
 use crate::engraving::EngravingMedium;
 use crate::grid::{Coord, Tile};
+use crate::vertical::Vertical;
 use serde::{Deserialize, Serialize};
 
 pub use nethacked_types::{ActorId, Direction, RingHand, Skill, SlotId};
@@ -66,14 +67,18 @@ pub enum GoldUse {
         count: Option<u32>,
         dir: Option<Direction>,
     },
-    /// `Q`, or `f` with nothing quivered, and `$` (C `doquiver_core`).
+    /// `Q` and `$` (C `doquiver_core`).
     Ready { count: Option<u32> },
+    /// `f` with nothing quivered, and `$` (C `dofire`, `doquiver_core`).
+    Fire { count: Option<u32> },
     /// `r` and `$` (C `doread`).
     Read,
     /// `a` and `$` (C `flip_coin`).
     Flip,
     /// `e` and `$` (C `doeat`), of who lives on metal.
     Eat,
+    /// `E` and `$` (C `doengrave`); a question asks for the `text` that is not given.
+    Engrave { text: Option<String> },
     /// The menu of what can be done with it (C `itemactions`).
     Menu,
 }
@@ -139,6 +144,8 @@ pub enum ActionAst {
     OpenDoor(Coord),
     CloseDoor(Coord),
     Kick(Coord),
+    /// One of these or `#untrap`, answered `<` or `>`.
+    Vertical(Vertical, Direction),
     PickUp,
     Drop(usize),
     Wield(usize),
@@ -356,6 +363,19 @@ pub enum ActionAst {
         item: usize,
         name: String,
     },
+    /// `#name` monster: the one at `at` gets `name` (empty: nothing) (C `do_mgivenname`).
+    NameMonster {
+        at: Coord,
+        name: String,
+    },
+    /// `^O` after `m`: asks for the name of the level picked there (C `query_annotation`).
+    AnnotateLevel {
+        dnum: i16,
+        dlevel: i16,
+    },
+    /// `\` or `` ` `` after `m`: the order of their lists from now on, by its letter
+    /// (C `choose_disco_sort`).
+    SortDiscoveries(char),
     /// `#name` floor object: call the type of the object remembered at `at`, or
     /// under the hero when `at` is `None` (C `namefloorobj`: getpos, then the
     /// `u_at` branch or `object_from_map`).

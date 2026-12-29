@@ -11,7 +11,7 @@ use crate::endpages::{
 };
 use crate::rip::{death_text, hero_name, summary, tombstone};
 use crate::session::AgentSession;
-use crate::status::lines_of;
+use crate::status::classic_lines;
 use nethacked_sim::greeting::Greeting;
 use nethacked_types::COLNO;
 
@@ -35,9 +35,9 @@ impl AgentSession {
         out.extend([self.dates(end), String::new()]);
         out.extend([self.who(), String::new()]);
         out.extend(self.screen().to_text().lines().map(str::to_string));
-        out.extend(lines_of(w, COLNO, false, false));
+        out.extend(classic_lines(w, COLNO, false, false));
         out.push(String::new());
-        out.extend(self.messages());
+        out.extend(self.ring.all_lines());
         out.extend([
             String::new(),
             Messages::dump_heading("inventory", loc).into(),

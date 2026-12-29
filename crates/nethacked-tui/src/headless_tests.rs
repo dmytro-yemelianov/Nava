@@ -81,7 +81,7 @@ fn a_breath_is_drawn_square_by_square_over_the_map() {
     let squares: Vec<_> = fx.iter().flat_map(|e| e.squares()).collect();
     assert!(!squares.is_empty(), "the dragon breathed");
     let mut out = Vec::new();
-    crate::render::draw_effects(&mut out, &fx, (0, 0), (80, 24)).unwrap();
+    crate::render::draw_effects(&mut out, &fx, (0, 0), (80, (0, 22))).unwrap();
     let text = String::from_utf8(out).unwrap();
     // fire is bright red (C zapcolors); each square is one MoveTo and one symbol
     assert!(text.contains("\x1b[38;5;9m"), "{text:?}");

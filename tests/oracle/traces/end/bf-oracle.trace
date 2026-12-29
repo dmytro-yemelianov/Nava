@@ -243,6 +243,7 @@ vitals 166 born=1 died=0 flags=0
 vitals 240 born=1 died=0 flags=16
 vitals 274 born=1 died=0 flags=1
 vitals 287 born=1 died=0 flags=16
+level buried list=[{"o_id":131,"otyp":438,"quan":58,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":2}]
 ret bones got
 cmd key \s
 msg Unknown command ' '.

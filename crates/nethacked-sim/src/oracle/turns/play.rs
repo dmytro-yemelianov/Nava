@@ -58,7 +58,8 @@ fn answered_here(
         }
         Command::NameMonster => {
             if let Some((at, name)) = magic_keys::square_and_name(replies) {
-                actual.do_mgivenname(at, name, &mut events);
+                let name = name.to_string();
+                events = actual.step_player_action(ActionAst::NameMonster { at, name });
             }
         }
         Command::Discoveries => events.push(list_keys::discoveries(actual)),

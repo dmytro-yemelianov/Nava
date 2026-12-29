@@ -113,7 +113,7 @@ impl SimulationWorld {
         let loc = self.locale;
         if new_sex != orig_sex {
             // not modelled: newsym and disp.botl (the frontends draw each step)
-            say(events, Messages::suddenly_very(self.flags_female(), loc));
+            say(events, Messages::suddenly_very(self.hero_female(), loc));
         } else {
             // a form of one sex: only her own sex changed
             say(events, Messages::not_like_yourself(loc));
@@ -147,13 +147,6 @@ impl SimulationWorld {
         true
     }
 
-    /// C `flags.female` as the hero's record has it. `hero_female` calls a
-    /// Valkyrie female always, also after an amulet of change.
-    pub(crate) fn flags_female(&self) -> bool {
-        let sex = self.arena.actors.get(self.player_id).and_then(|p| p.sex);
-        sex.map_or_else(|| self.hero_female(), |s| s == ActorSex::Female)
-    }
-
     /// Sets C `flags.female`.
     pub(crate) fn set_flags_female(&mut self, female: bool) {
         if let Some(hero) = self.arena.actors.get_mut(self.player_id) {
@@ -173,17 +166,17 @@ impl SimulationWorld {
         let upolyd = self.hero.upolyd();
         let fixed = |d: &_| is_male(d) || is_female(d) || is_neuter(d);
         if !upolyd || !self.youmonst_data().is_some_and(fixed) {
-            self.set_flags_female(!self.flags_female());
+            self.set_flags_female(!self.hero_female());
         }
-        // not modelled: max_rank_sz and svp.pl_character; the rank title
-        // reads hero_female (none)
+        // max_rank_sz is superfluous, as C says itself. svp.pl_character is only
+        // saved: what names the role reads the sex (`innate_female`)
         if !upolyd {
             return; // u.umonnum = u.umonster is the same form
         }
         self.hero.mfemale = !self.hero.mfemale;
         let form = self.youmonst_data().and_then(|d| d.id);
         if form == Some(nethacked_data::MonsterSpeciesId::AMOROUS_DEMON) {
-            self.set_flags_female(!self.flags_female());
+            self.set_flags_female(!self.hero_female());
             self.set_uasmon(events);
         }
     }

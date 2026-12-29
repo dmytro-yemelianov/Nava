@@ -8,7 +8,7 @@ use std::sync::Arc;
 use nethacked_data::ruleset::{Ruleset, RulesetRef};
 use nethacked_i18n::{DebugLine, Messages};
 use nethacked_sim::options::PlayMode;
-use nethacked_sim::{GameEvent, LoadError, SimulationWorld};
+use nethacked_sim::{LoadError, SimulationWorld};
 use nethacked_types::{Locale, Tile, COLNO, ROWNO};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -20,7 +20,7 @@ use crate::session::AgentSession;
 /// The envelope format [`AgentSession::save_bytes`] writes and
 /// [`AgentSession::restore`] reads. Another is refused, as C refuses the save of another version
 /// (version.c `uptodate`): 2 since the port follows NetHack 5.0.1.
-pub const SAVE_FORMAT_VERSION: u32 = 2;
+pub const SAVE_FORMAT_VERSION: u32 = 3;
 
 const MAGIC: &str = "NetHackED-save";
 
@@ -32,14 +32,12 @@ struct Envelope {
     #[serde(default)]
     version: String,
     world: Value,
-    #[serde(default)]
     session: SessionState,
 }
 
 /// What the session keeps beside the world.
-#[derive(Default, Serialize, Deserialize)]
+#[derive(Serialize, Deserialize)]
 struct SessionState {
-    #[serde(default)]
     ring: Vec<String>,
 }
 
@@ -105,14 +103,11 @@ impl AgentSession {
             session.ring.push(line);
         }
         let mut greeting = session.greeted(false);
-        // C restore.c:948-949: welcome(FALSE), then check_special_room(FALSE)
+        // C: restore.c dorecover (welcome(FALSE), check_special_room(FALSE))
         let here = session.world().hero_coord();
         let mut events = session.world_mut().check_special_room(false, here, here);
         session.world().wd_message(&mut events);
-        greeting.extend(events.into_iter().filter_map(|e| match e {
-            GameEvent::LogMessage { text } => Some(text),
-            _ => None,
-        }));
+        greeting.extend(session.heard(&events).lines);
         Ok((session, greeting))
     }
 
@@ -151,9 +146,7 @@ impl AgentSession {
             None => Err(Reply::Ask(Prompt {
                 id: "yn_function:save".into(),
                 text: Messages::really_save(self.world().locale).into(),
-                kind: PromptKind::YesNo {
-                    choices: "yn".into(),
-                },
+                kind: PromptKind::yes_no("yn", Some('n')),
             })),
             Some(Answer::YesNo('y')) => Ok(Plan::Save),
             Some(_) => Err(refuse("")),

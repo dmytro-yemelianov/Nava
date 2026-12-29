@@ -78,6 +78,32 @@ fruit               the name of a fruit you enjoy                   [slime mold]
 showrace            show your race rather than your role            [off]
 boulder             another symbol for a boulder
 
+The screen:
+statuslines         two or three lines of status                    [2]
+hitpointbar         show your hit points as a colored bar           [off]
+armorstatus         a status field of the armor you wear            [off]
+weaponstatus        a status field of the weapon you wield          [off]
+terrainstatus       a status field of where you stand               [off]
+showvers            show the version in the status                  [off]
+versinfo            what showvers shows, a sum of:
+                    1 number (the default), 2 name, 4 branch
+perm_invent         keep the inventory in a window                  [off]
+perminv_mode        what that window shows: none (the default),
+                    all, full (gold too) or in-use
+force_invmenu       ask for an item with a menu                     [off]
+query_menu          ask yes or no with a menu                       [off]
+menu_objsyms        symbols of objects in menus: none, headers,
+                    entries, both, one-or-other, or conditional:
+                    in entries if there are no headers              [conditional]
+menucolors          use the colors of menu lines                    [off]
+MENUCOLOR           "pattern"=color&attribute
+                    for the lines of menus
+MSGTYPE             show, hide, stop or norep "pattern"
+                    for messages
+number_pad          walk with digits: 0 no, 1 to 4 yes,
+                    -1 swaps y and z                                [0=off]
+altmeta             ESC and a key mean Alt with the key             [off]
+
 The end of a game:
 disclose            what is shown at the end, and if asked           [ni na nv ng nc no]
 scores              the top scores, those about yours, or your own   [3 top/2 around]
@@ -96,5 +122,5 @@ legacy              show the introductory message                   [on]
 catname, dogname, horsename
                     the name of your starting pet
 
-Colors, fonts, the status line and other matters of the screen belong to the
-terminal or the web page, which have settings of their own.
+Fonts and other matters of the screen belong to the terminal or the web page,
+which have settings of their own.

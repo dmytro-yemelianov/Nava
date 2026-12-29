@@ -38,6 +38,9 @@ fn row<T>(line: MenuLine<T>) -> Row<T> {
         heading: line.heading,
         auto: line.auto,
         preselected: false,
+        ticked: false,
+        symbol: line.symbol,
+        style: None,
     };
     (line.pick, item)
 }

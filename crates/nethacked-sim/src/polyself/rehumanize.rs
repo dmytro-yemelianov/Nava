@@ -107,7 +107,7 @@ impl SimulationWorld {
             you.m_ap_type = MApType::Nothing;
             you.mappearance = 0;
         }
-        say(events, line);
+        self.say_urgent(events, line);
         self.polyman_genocided(events);
         if self.ending.game.is_none() {
             self.polyman_settles(was_blind, events);

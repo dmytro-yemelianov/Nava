@@ -76,7 +76,7 @@ impl SimulationWorld {
             return 1;
         }
         let line = Messages::whip_wraps(vismon, &the_weapon, false, self.locale);
-        say(events, &line); // C urgent_pline
+        self.say_urgent(events, &line);
         if self.welded_learn(Some(obj)) {
             let bknown = self.arena.items[obj].obj.bknown;
             let line = Messages::whip_welded(self.is_plural(obj), hands, bknown, self.locale);

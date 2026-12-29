@@ -28,10 +28,10 @@ s1-knockback	whole	30
 s1-landmine	whole	2
 s1-lava	whole	1
 s1-loot-confused-1	whole	4
-s1-loot-confused-2	differs Object	2
+s1-loot-confused-2	whole	4
 s1-loot-confused-3	whole	4
 s1-loot-confused-drop	whole	6
-s1-loot-confused-throne	differs Mon	1
+s1-loot-confused-throne	whole	8
 s1-loot-cursed	whole	1
 s1-loot-down	whole	1
 s1-loot-none	whole	1

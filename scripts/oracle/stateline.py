@@ -11,7 +11,7 @@ import json
 import re
 
 TAGS = ("level", "sq", "mon", "mongone", "hero", "vitals", "call", "poss",
-        "ret", "seen", "achieved")
+        "ret", "seen", "achieved", "known")
 
 
 # the lines a table file adds to the state lines (sight, names)

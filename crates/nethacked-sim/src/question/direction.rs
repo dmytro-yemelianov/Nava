@@ -72,7 +72,9 @@ impl DirectionQuestion {
             kind: QuestionKind::Text,
             rows: Vec::new(),
             heads: Vec::new(),
+            default: None,
             browse: None,
+            ticked: None,
         }
     }
 }
@@ -118,6 +120,7 @@ impl SimulationWorld {
                 let way = |to: usize, from: usize| (to as i64 - from as i64).signum() as i32;
                 self.plight.set_udir(way(at.x, u.x), way(at.y, u.y), 0);
             }
+            ActionAst::Vertical(_, dir) => self.plight.face(*dir),
             ActionAst::Descend => self.plight.face(Direction::Down),
             ActionAst::Ascend => self.plight.face(Direction::Up),
             _ => {}
@@ -240,6 +243,9 @@ impl SimulationWorld {
         // C draws it before its getdir
         let drowned = q.aim == Aim::Stethoscope && self.stethoscope_interferes();
         let dir = self.getdir_reply(reply, &mut events);
+        if dir.is_none() && q.aim.cancels() {
+            self.command_failed();
+        }
         let took = match (q.aim, q.obj) {
             (Aim::Stethoscope, Some(obj)) => {
                 self.use_stethoscope_aimed(obj, dir, drowned, &mut events)

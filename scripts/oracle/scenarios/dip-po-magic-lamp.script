@@ -4,6 +4,7 @@
 @want change|nothing|Nothing|form| - |shudder
 @runs 5
 @retry 30
+@names
 yn-default n
 setup
 identify

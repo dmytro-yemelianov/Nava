@@ -2,7 +2,7 @@
 
 *NetHackED — from Yemelianov (Emelyanov Dmytro)*
 
-NetHackED is a Rust reimplementation of selected **NetHack** mechanics (derived from the NetHack 5.0.1 source), accompanied by **Lean 4** models of those mechanics in `NetMechanics/`.
+NetHackED is a Rust reimplementation of **NetHack** 5.0.1 (derived from its source), accompanied by **Lean 4** models of those mechanics in `NetMechanics/`.
 
 **Play now:** [nethacked.yemelianov.dev](https://nethacked.yemelianov.dev/) (clean keyboard terminal) · [developer web client](https://dmytro-yemelianov.github.io/NetHackED/) · [pack manager](https://dmytro-yemelianov.github.io/NetHackED/packs.html) · terminal and SSH: see [Playing NetHackED](docs/playing-nethacked.md)
 
@@ -11,13 +11,23 @@ NetHackED is a Rust reimplementation of selected **NetHack** mechanics (derived 
 ![NetHackED in the browser](docs/images/play-pixel.png)
 
 
-**Status: work in progress.** Of 543 player-visible NetHack 5.0 features audited against the C source, 525 work as in C, 13 are partial and 5 are missing. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md).
+**Version 1.0.0.** Of 544 player-visible NetHack 5.0 features audited against the C source, 540 work as in C and 4 are left out by decision. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md). This is an independent port: a difference that no test or trace has met can still be in it.
 
-**Latest release: [v0.20.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.20.0) (M8d, NetHack 5.0.1).** The port follows NetHack 5.0.1 in place of 5.0.0 with 30 of its later fixes, and nothing else is new. Among what a player meets: a thrown or swung aklys on its tether, explosions of bags, wands destroyed while they are zapped, wishes counted with the refused ones, questions that name the container, monsters that change shape over water or lava, and three wands that are rarer or commoner. Games saved by an earlier version are not supported.
+**1.0.0 (M8e).** `number_pad` and the inventory window that stays open (`perm_invent`) work in the terminal and the page, and `O` has the options that change the status line, the colours of menus and the message types. A tap or click on the map does what C's mouse does. `^A` and `^P` behave as C's, `nethacked -s` lists the scores, and the Ukrainian game has the quest, the Wizard's insults and the arrival messages in Ukrainian. Games saved by an earlier version are not supported.
+
+**What of NetHack 1.0 leaves out:**
+
+- The encyclopedia and the rumors are English in the Ukrainian game.
+- Shell escape, suspending the game, the bug report, mail and its scroll.
+- `^R` (the frontends redraw by themselves), the mouse's menu of actions, and `altmeta` as a way to type Meta keys (Alt does that).
+- Sound hooks and the status line's highlights.
+- The debug-mode commands that are tools for NetHack's developers.
+- C's other menu styles: there is only the full one.
+- The symbol sets (`symset`, `roguesymset`) and the options `runmode`, `msghistory` and `use_inverse`.
+
+**[v0.20.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.20.0) (M8d, NetHack 5.0.1).** The port follows NetHack 5.0.1 in place of 5.0.0 with 30 of its later fixes, and nothing else is new. Among what a player meets: a thrown or swung aklys on its tether, explosions of bags, wands destroyed while they are zapped, wishes counted with the refused ones, questions that name the container, monsters that change shape over water or lava, and three wands that are rarer or commoner. Games saved by an earlier version are not supported.
 
 **[v0.19.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.19.0) (M8c, the end and the bones).** A death or a quit asks what to disclose, draws the tombstone and writes the list of scores (`#` on the start screen). A dead hero's level stays as bones, as in C, for a later hero to find, in the terminal, the page and the APIs. A new player is offered the tutorial, and `!` on the start screen (`-X` in the terminal) begins the explore mode. Blows, rays and explosions show briefly on the map (less motion in the browser turns them off), the cursor takes the keys of C's, `O` has more options of the screen (`color`, `dark_room`, `hilite_pile`, `lit_corridor`, `showdamage`), and the page asks for the hero's name.
-
-What is left for 1.0 is in the [roadmap](docs/roadmap.md#what-10-still-needs).
 
 **[v0.18.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.18.0) (M8b, options, interface and help).** `O` opens C's menu of options and `@` turns autopickup on and off. The options rule what is picked up and what is left (exceptions by pattern included), the order of the pack and its letters, the paranoid questions, what `f` fires with (fire-assist), what a locked door or box asks (autounlock) and what is said on the way, and they are kept for the next game. A hero can start blind, deaf, nudist or pauper, or be rerolled. An object, a square and a class of things each have their menu, `D` drops by kind, `^A` repeats the last command and the prefix `m` asks first. `/` and `;` tell what is on the map and look it up in C's encyclopedia, and `?`, `&`, `#history`, `#version` and `#lookaround` work.
 
@@ -39,7 +49,7 @@ What is and is not claimed:
 
 * The Lean 4 models of selected mechanics are machine-checked (`lake build`). They are simplified abstractions, not a transcription of NetHack 5.0.
 * The Rust engine is an **independent, hand-written implementation**, tested against those models with property tests (`proptest`). The Lean models and the Rust code are **not formally linked**; nothing machine-checks that the Rust code satisfies the Lean theorems.
-* Fidelity to the NetHack C source is **partial**; known divergences are listed in [docs/formal-mechanics-spec.md](docs/formal-mechanics-spec.md).
+* Fidelity to the NetHack C source is **tested, not proven**; known divergences are listed in [docs/formal-mechanics-spec.md](docs/formal-mechanics-spec.md).
 
 Frontends: a **WebAssembly (WASM)** browser terminal, a human **terminal TUI**, a **Model Context Protocol (MCP)** server, a line-delimited **JSON** stdio stream, and a **GraphQL** API for autonomous agents and reinforcement learning.
 
@@ -234,6 +244,7 @@ claude mcp add --transport http nethacked http://127.0.0.1:4001/mcp
 claude mcp add --transport http nethacked http://127.0.0.1:4001/mcp --header "Authorization: Bearer $NETHACKED_TOKEN"
 ```
 * One process holds one game: every client plays it, and `initialize` does not reset it. No session id is given out.
+* At most 64 connections are served at once (the next waits), and one the server has sent nothing to for 30 seconds is closed: a request that does not end, a reply nobody reads, an idle client.
 * A POST takes one JSON-RPC message of at most 64 KiB. A request is answered with JSON (no SSE), a notification or a response with 202; GET and DELETE are 405.
 * Protocol versions `2025-11-25`, `2025-06-18` and `2025-03-26` (stdio also `2024-11-05`).
 * `--bind <addr>` or `NETHACKED_BIND` changes the address (the flag wins). With `NETHACKED_TOKEN` set, every request needs `Authorization: Bearer <token>`; without it, the server refuses to start on an address that is not loopback.

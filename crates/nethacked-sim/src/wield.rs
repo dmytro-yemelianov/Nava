@@ -9,7 +9,6 @@ use nethacked_data::{ItemKindId as K, MonsterDef, MonsterSize, MonsterSpeciesId,
 use nethacked_i18n::Messages;
 use nethacked_types::{Buc, ItemClass, SlotId};
 
-use crate::cmdq::Cq;
 use crate::events::GameEvent;
 use crate::weapon::{is_weptool, WeaponObj};
 use crate::world::{say, SimulationWorld};
@@ -66,11 +65,14 @@ impl SimulationWorld {
             if count > 0 {
                 let time = self.dowield(Some(obj), &mut events);
                 self.end_wield(time);
+            } else {
+                self.command_failed();
             }
             return events;
         }
         if self.welded_learn(self.uwep()) {
             self.weldmsg(self.uwep(), &mut events);
+            self.command_failed();
             return events;
         }
         let wep = self.splitobj(obj, count);
@@ -91,8 +93,6 @@ impl SimulationWorld {
     fn end_wield(&mut self, time: bool) {
         if time {
             self.scheduler.hero_act(NORMAL_SPEED);
-        } else {
-            self.cmdq_clear(Cq::Canned); // C: cmd.c rhack, a command that failed
         }
     }
 
@@ -102,11 +102,12 @@ impl SimulationWorld {
     /// command's list, A1).
     // C: wield.c dowield
     fn dowield(&mut self, wep: Option<ItemId>, events: &mut Vec<GameEvent>) -> bool {
-        // not modelled: gm.multi = 0, the count prefix's repeat (none: no repeat)
+        self.moveloop.multi = 0;
         // The counted split, its `unsplitobj` and the questions for the quivered stack are the
         // agent's (`arms/weapons.rs`) and the item menu's (`invent/itemactions/run/stack.rs`)
         if self.cantwield() {
             say(events, Messages::dont_be_ridiculous(self.locale));
+            self.command_failed();
             return false;
         }
         if wep.is_some() && wep == self.uwep() {
@@ -116,9 +117,11 @@ impl SimulationWorld {
             if tool || self.is_wet_towel(w) {
                 self.marks.unweapon = false;
             }
+            self.command_failed();
             return false;
         } else if self.welded_learn(self.uwep()) {
             self.weldmsg(self.uwep(), events);
+            self.command_failed();
             return false;
         }
         if let Some(w) = wep {
@@ -129,6 +132,7 @@ impl SimulationWorld {
                 self.set_uquiver(None);
             } else if self.owornmask(w).bits() & WORN_NOT_WEAPON != 0 {
                 say(events, &Messages::cannot_wield_that("wield", self.locale));
+                self.command_failed();
                 return false;
             }
         }
@@ -174,6 +178,7 @@ impl SimulationWorld {
         if obj.otyp == Some(K::CORPSE) && self.cant_wield_corpse(wep, events) {
             return true;
         } else if self.shield_bars(&obj, events) {
+            self.command_failed();
             return false;
         } else if !self.retouch_object(&mut Some(wep), false, events) {
             return true; // takes a turn even though it doesn't get wielded

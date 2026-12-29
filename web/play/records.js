@@ -3,6 +3,7 @@
 // and a missing or garbled record is a fresh one.
 import { wasm, LANG } from './env.js';
 import { writeWithRoom } from './bones.js';
+import { appendXlog } from './xlog.js';
 
 const KEY = 'nethacked.record';
 
@@ -19,6 +20,14 @@ export function readRecord() {
 export function addRecord(line) {
   if (!line) return null;
   return writeWithRoom(() => localStorage.setItem(KEY, wasm.recordUpdate(readRecord(), line)));
+}
+
+// C `topten`: the record, and the extended log beside it. The reason when the browser cannot
+// store one of them, else null.
+export function keepScore({ record_line: line, xlog_line: xlog }) {
+  const failed = addRecord(line);
+  if (failed || !xlog) return failed;
+  return writeWithRoom(() => appendXlog(xlog));
 }
 
 // The lines of the list of every score, which the start screen opens (C `nethack -s all`).

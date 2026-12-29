@@ -11,11 +11,16 @@ impl AgentSession {
     pub(super) fn menu_prefix_typed(&mut self) -> Reply {
         self.menu_prefix = !self.menu_prefix;
         if self.menu_prefix {
+            self.stop_after.clear();
             return self.show(Vec::new());
         }
         let line = Messages::double_m_prefix(self.world().locale).to_string();
-        self.remember_lines(std::slice::from_ref(&line));
-        self.show(vec![line])
+        // C: a `Norep`, which the same line shown last silences
+        let lines = match line == self.prevmsg {
+            true => Vec::new(),
+            false => self.tell(vec![line], false),
+        };
+        self.show(lines)
     }
 
     /// A command named after `#` that does not take the `m` before it: C says that `m`
@@ -25,14 +30,14 @@ impl AgentSession {
     pub fn typed_by_name(&mut self, cmd: &Command) -> Option<String> {
         let (name, _) = self.unwanted_prefix(cmd)?;
         let line = Messages::m_prefix_no_effect(name, self.world().locale);
-        self.remember_lines(std::slice::from_ref(&line));
-        Some(line)
+        self.tell(vec![line], false).pop()
     }
 
     /// A key's command that does not take the `m` before it: both are forgotten.
     // C: cmd.c rhack, accept_menu_prefix
     pub(super) fn refuse_prefixed(&mut self, cmd: &Command) -> Option<Reply> {
         let (_, message) = self.unwanted_prefix(cmd)?;
+        self.world_mut().forget_command();
         Some(self.remember(refuse(message), &[]))
     }
 

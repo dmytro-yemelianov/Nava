@@ -1705,6 +1705,8 @@ oracle_log_off(void)
     orc_saved_wizard = -1;
 }
 
+static void orc_buried(void); /* orclevel.h */
+
 /* O1 (M8c): the whole level as savebones writes it, and as getbones has read
    it (bones.c, patched): `call bones saved|got`, the block, `ret bones ...`.
    A named record of the kit; the game is not touched. */
@@ -1719,6 +1721,7 @@ oracle_bones(const char *what)
     snprintf(buf, sizeof buf, "call bones %s", what);
     orc_emit(buf);
     oracle_full();
+    orc_buried(); /* K1 (M8e): the block names no buried object */
     snprintf(buf, sizeof buf, "ret bones %s", what);
     orc_emit(buf);
 }

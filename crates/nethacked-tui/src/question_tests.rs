@@ -3,13 +3,13 @@
 //! `pending` answers as `app::run` does.
 
 use crate::cursor::cursor_key;
-use crate::flow_tests::{session, Played};
+use crate::flow_tests::{play_question, session, Played};
 use crate::prompts::{answer_for_input, key_char, PromptInput, PromptStep};
 use crate::render::screen_lines;
 use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 use nethacked_agent::{
     command_for_key, command_for_name, AgentSession, Answer, CellKind, Command, GetposCursor,
-    PromptKind, Reply,
+    Prompt, PromptKind, Reply,
 };
 use nethacked_data::symbols::MAP_SYMS;
 use nethacked_sim::question::PendingQuestion;
@@ -446,4 +446,47 @@ fn a_stray_key_at_a_zap_costs_the_charge() {
     let said = played.messages.join("|");
     assert!(said.contains("glows and fades."), "{said}");
     assert_eq!(s.world().scheduler.turn, turn + 1);
+}
+
+// C: options.c handler_versinfo: a tick only marks its row, Enter takes them, Escape drops them
+#[test]
+fn the_menu_of_versinfo_ticks_and_is_answered_once() {
+    for (keys, last, line) in [
+        (
+            "g\n",
+            "n * version number\n  g * game name",
+            "changed to 3.",
+        ),
+        (
+            "ng\n",
+            "n - version number\n  g * game name",
+            "changed to 2.",
+        ),
+        ("n\n", "n - version number", "not changed, still 1."),
+        // the group accelerators, the bits themselves
+        (
+            "14\n",
+            "n - version number\n  g - game name\n  b * (not applicable)",
+            "changed to 4.",
+        ),
+        ("2\n", "g * game name", "changed to 3."),
+        ("g\x1b", "g * game name", "not changed, still 1."),
+    ] {
+        let mut s = session(Locale::En, "{}");
+        s.world_mut().ask_options(&[], true);
+        let Reply::Ask(Prompt {
+            kind: PromptKind::Menu { items, .. },
+            ..
+        }) = s.command(Command::Answer, &[])
+        else {
+            panic!("the options")
+        };
+        let at = items.iter().position(|r| r.text.starts_with("versinfo "));
+        let pick = Answer::Menu(vec![at.unwrap()]);
+        s.command(Command::Answer, &[pick]);
+        let played = play_question(&mut s, &[keys, "\x1b"]);
+        assert_eq!(played.messages, [format!("'versinfo' {line}")]);
+        let shown = played.screens.iter().filter(|text| text.contains(last));
+        assert!(shown.count() > 0, "{:?}", played.screens);
+    }
 }

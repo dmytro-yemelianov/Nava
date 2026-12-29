@@ -6,7 +6,7 @@ use nethacked_i18n::words::{help_text, Words};
 use nethacked_i18n::{Messages, StuckIn};
 use nethacked_types::Locale;
 
-const TABLES: [Words; 7] = [
+const TABLES: [Words; 8] = [
     Words::OptionName,
     Words::OptionDescription,
     Words::OptionValue,
@@ -14,6 +14,7 @@ const TABLES: [Words; 7] = [
     Words::SquareMenu,
     Words::HelpHeading,
     Words::Setter,
+    Words::StatusField,
 ];
 
 #[test]

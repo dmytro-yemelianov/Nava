@@ -42,7 +42,8 @@ impl SimulationWorld {
     /// ([`PositionPurpose::TeleportDrowning`]): C is inside `getpos`.
     pub(crate) fn drown_waits(&self) -> bool {
         use PositionPurpose::TeleportDrowning;
-        let Some(PendingQuestion::Position(q)) = &self.pending else {
+        let last = self.moveloop.asks_behind.last();
+        let Some(PendingQuestion::Position(q)) = last.or(self.pending.as_ref()) else {
             return false;
         };
         matches!(q.purpose, TeleportDrowning { .. })
@@ -188,9 +189,10 @@ impl SimulationWorld {
             self.liquid_line(LiquidLine::TeleportFails, events);
             return false;
         }
-        let asked = self.pending.is_some(); // by someone else
+        let asked = self.asks_open(); // by someone else
         self.dotele(false, events);
-        if let (false, Some(PendingQuestion::Position(q))) = (asked, &mut self.pending) {
+        let asks = self.asks_open() > asked;
+        if let (true, Some(PendingQuestion::Position(q))) = (asks, self.last_asked()) {
             // C: teleport.c dotele, `if (!trap) morehungry(100)`
             let by_trap = q.purpose == PositionPurpose::TeleportByTrap;
             q.purpose = PositionPurpose::TeleportDrowning { by_trap };
@@ -234,7 +236,7 @@ impl SimulationWorld {
     // C: trap.c drown
     fn drowns(&mut self, events: &mut Vec<GameEvent>) -> bool {
         self.set_uinwater(true, events);
-        self.liquid_line(LiquidLine::Drown, events);
+        self.say_urgent(events, LiquidLine::Drown.text(self.locale));
         // the first pass is survivable by an amulet of life saving
         for _ in 0..2 {
             let killer = match self.waterbody_name(self.hero_coord()) {

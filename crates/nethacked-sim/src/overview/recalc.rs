@@ -56,11 +56,11 @@ impl SimulationWorld {
         if let Some(mon) = pose {
             if let Some(Posed::Furniture(sym)) = posed_as(&self.arena.actors[mon].mon) {
                 let altar = (sym as usize == S_altar).then(|| self.mimic_altar(mon));
-                (now.sym, now.altar) = (sym, altar);
+                (now.sym, now.moat, now.altar) = (sym, false, altar);
             }
         }
         let old = self.level.last_seen.get(&at).and_then(|s| s.ground);
-        if old.is_none_or(|g| (g.sym, g.altar) != (now.sym, now.altar)) {
+        if old.is_none_or(|g| (g.sym, g.moat, g.altar) != (now.sym, now.moat, now.altar)) {
             self.level.last_seen.entry(at).or_default().ground = Some(now);
         }
     }

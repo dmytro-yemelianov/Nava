@@ -37,7 +37,12 @@ impl MusicQuestion {
             },
             rows: Vec::new(),
             heads: Vec::new(),
+            default: match self.stage {
+                MusicStage::Improvise | MusicStage::Passtune => Some('q'),
+                MusicStage::Tune => None,
+            },
             browse: None,
+            ticked: None,
         }
     }
 }

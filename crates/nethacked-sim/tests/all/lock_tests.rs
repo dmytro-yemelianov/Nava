@@ -2,8 +2,9 @@
 //! that no trace reaches.
 
 use nethacked_arena::{ActorId, ItemId, MApType};
-use nethacked_core::{ActionAst, Reply};
-use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
+use nethacked_core::vertical::Vertical as V;
+use nethacked_core::{ActionAst, Direction, Reply};
+use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop};
 use nethacked_i18n::LockAct;
 use nethacked_sim::occupation::Occupation;
 use nethacked_sim::oracle::{self, replay_turns};
@@ -343,4 +344,56 @@ fn the_watch_warns_a_picker_once_and_then_arrests_her() {
     let (lines, peaceful) = caught();
     assert!(lines.contains(&"\"Halt, thief!  You're under arrest!\"".into()));
     assert!(!peaceful);
+}
+
+// F252. C: cmd.c getdir (no `confdir` with a `u.dz`); lock.c doopen_indir, doclose;
+// trap.c untrap; dokick.c dokick
+#[test]
+fn a_way_up_or_down_is_not_lost_on_a_stunned_hero() {
+    let run = |stunned: u32, command, dir| {
+        let mut w = room();
+        w.hero.afflictions.transient.stunned = stunned;
+        let turn = w.scheduler.turn;
+        let lines = act(&mut w, ActionAst::Vertical(command, dir));
+        (lines, w.scheduler.turn - turn, w.rng)
+    };
+    let here = "You don't find anything here to loot.";
+    for (command, line, turns) in [
+        (V::Open, Some(here), 0),
+        (V::Close, Some("You are in the way!"), 1),
+        (V::Kick, None, 0),
+        (V::Untrap, Some("You know of no traps there."), 0),
+    ] {
+        for dir in [Direction::Up, Direction::Down] {
+            let (lines, took, rng) = run(50, command, dir);
+            assert_eq!(lines.first().map(String::as_str), line, "{command:?}");
+            assert_eq!(took, turns, "{command:?}");
+            assert_eq!(rng, run(0, command, dir).2, "{command:?} draws no way");
+        }
+    }
+}
+
+// C: lock.c doopen_indir: `u.dz > 0 || !closed_door(u.ux, u.uy)`
+#[test]
+fn a_door_that_she_stands_in_is_looted_below_and_opened_above() {
+    for (dir, loots) in [(Direction::Down, true), (Direction::Up, false)] {
+        let mut w = room();
+        walk::grant(&mut w, Prop::PassesWalls);
+        let door = Tile::Door {
+            state: DoorState::Closed,
+            trapped: false,
+        };
+        w.level.set_tile(at(HERO.0, HERO.1), door);
+        let lines = act(&mut w, ActionAst::Vertical(V::Open, dir));
+        let looted = lines.iter().any(|l| l.contains("here to loot"));
+        assert_eq!(looted, loots, "{lines:?}");
+        let opened = matches!(
+            w.level.get_tile(at(HERO.0, HERO.1)),
+            Tile::Door {
+                state: DoorState::Open,
+                ..
+            }
+        );
+        assert_eq!(opened, !loots, "{dir:?}");
+    }
 }

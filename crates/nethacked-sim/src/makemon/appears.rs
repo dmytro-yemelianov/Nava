@@ -11,6 +11,7 @@ use super::Birth;
 use crate::events::GameEvent;
 use crate::memory::played_otyp;
 use crate::mon_types::MmFlags;
+use crate::options::MessageShow;
 use crate::props::effects::dist2;
 use crate::world::{say, SimulationWorld};
 
@@ -155,9 +156,14 @@ impl SimulationWorld {
     /// C `Norep(line)`: the line, unless it is the one shown last.
     // C: pline.c Norep
     pub(crate) fn norep(&self, events: &mut Vec<GameEvent>, text: &str) {
+        // a type of the line's own comes before the call's
+        if self.options.message_show(text, true) != MessageShow::Norep {
+            return say(events, text);
+        }
         let mut shown = events.iter().rev().chain(self.event_log.iter().rev());
+        let hidden = |line| self.options.message_show(line, false) == MessageShow::Hide;
         let last = shown.find_map(|e| match e {
-            GameEvent::LogMessage { text } => Some(text),
+            GameEvent::LogMessage { text } if !hidden(text) => Some(text),
             _ => None,
         });
         if last.is_none_or(|last| last != text) {

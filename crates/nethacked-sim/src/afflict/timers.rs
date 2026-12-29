@@ -88,7 +88,7 @@ impl SimulationWorld {
         let i = self.stoned_left();
         if (1..=5).contains(&i) {
             let text = Messages::stoned_text(i, self.hero_nolimbs(), self.locale);
-            say(events, &text);
+            self.say_urgent(events, &text);
         }
         match i {
             5 => {
@@ -149,7 +149,7 @@ impl SimulationWorld {
             };
             if i != 4 || !self.blind() {
                 let text = Messages::slime_text(i, &what, self.hero_nolimbs(), self.locale);
-                say(events, &text);
+                self.say_urgent(events, &text);
             }
         }
         match i {
@@ -186,7 +186,7 @@ impl SimulationWorld {
                 }
             });
             let text = Messages::sickness_text(i, food, inviting.as_deref(), self.locale);
-            say(events, &text);
+            self.say_urgent(events, &text);
         }
         self.exercise(Attr::Con, false, events);
     }
@@ -240,7 +240,7 @@ impl SimulationWorld {
         self.done_timeout(EndHow::TurnedSlime, Prop::Slimed, killer, events);
         if genocided && self.ending.game.is_none() {
             // life-saved; even so, hero still has turned into green slime
-            say(events, Messages::slime_genocided(self.locale));
+            self.say_urgent(events, Messages::slime_genocided(self.locale));
             // die again; no possibility of amulet this time
             events.extend(self.end_game(EndHow::Genocided, Killer::by("slimicide")));
         }
@@ -258,7 +258,7 @@ impl SimulationWorld {
             events.extend(lines);
             return;
         }
-        say(events, Messages::illness_ends(true, self.locale));
+        self.say_urgent(events, Messages::illness_ends(true, self.locale));
         let kptr = self.dealloc_killer(Prop::Sick);
         // done() takes deaths[POISONING] for an empty name
         let kptr = kptr.filter(|k| !k.name.is_empty()).unwrap_or_default();

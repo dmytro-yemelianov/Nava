@@ -344,3 +344,71 @@ fn the_gold_in_the_world_is_constant() {
         assert_eq!(total(&w), 500, "{n}");
     }
 }
+
+// engine-4. C: mkobj.c splitobj (nextoid takes the price class of the stack), shk.c
+// oid_price_adjustment, which only an unseen thing has
+#[test]
+fn a_part_of_the_gold_is_numbered_by_what_she_has_seen_of_it() {
+    for (seen, number) in [(false, 104), (true, 101)] {
+        let mut w = rich(30);
+        w.ending.gold_oid = Some(4);
+        w.ident = 101;
+        if seen {
+            w.display_inventory(None);
+        }
+        gold(&mut w, GoldUse::Drop { count: Some(10) });
+        let coins = &w.arena.items[w.arena.items_at_floor(HERE)[0]];
+        assert_eq!((coins.obj.o_id, coins.quantity), (number, 10), "{seen}");
+        assert_eq!(
+            w.ending.gold_dknown, seen,
+            "the drop names what is split off"
+        );
+    }
+}
+
+// engine-4. C: o_init.c observe_object, called by objnam.c xname; invent.c
+// learn_unseen_invent
+#[test]
+fn only_a_hero_who_sees_the_gold_knows_its_look() {
+    let mut w = rich(30);
+    let lists = |w: &SimulationWorld| (w.purse_name(), w.display_pickinv(None, None));
+    lists(&w);
+    assert!(!w.ending.gold_dknown, "a frontend's list is not C's");
+    w.hero.afflictions.transient.hallucinating = 10;
+    w.display_inventory(None);
+    assert!(!w.ending.gold_dknown);
+    w.hero.afflictions.transient.hallucinating = 0;
+    w.hero.afflictions.transient.blinded = 10;
+    w.display_inventory(None);
+    assert!(!w.ending.gold_dknown);
+    w.hero.afflictions.transient.blinded = 0;
+    w.learn_unseen_invent(&mut Vec::new());
+    assert!(w.ending.gold_dknown);
+    let json = w.to_save_json().unwrap();
+    let back = SimulationWorld::from_save_json(&json, w.ruleset.clone(), &w.ruleset_ref).unwrap();
+    assert!(back.ending.gold_dknown);
+    gold(&mut w, GoldUse::Drop { count: None });
+    assert!(!w.ending.gold_dknown, "an empty purse has no flag");
+}
+
+// engine-4. C: shk.c obfree: the number of the dearer part, each by its own dknown; the
+// stack keeps its flag
+#[test]
+fn merged_gold_keeps_the_dearer_number_and_the_stacks_look() {
+    for (stack, joins, number) in [
+        ((5, true), (8, false), 8),
+        ((5, true), (8, true), 5),
+        ((4, false), (8, false), 4),
+        ((4, true), (8, false), 8),
+    ] {
+        let mut w = rich(30);
+        (w.ending.gold_oid, w.ending.gold_dknown) = (Some(stack.0), stack.1);
+        let coins = floor(&mut w, K::GOLD_PIECE, 10, HERE);
+        let obj = &mut w.arena.items[coins].obj;
+        (obj.o_id, obj.dknown) = joins;
+        w.addinv(coins, &mut Vec::new());
+        assert_eq!(w.player_gold, 40);
+        assert_eq!(w.ending.gold_oid, Some(number), "{stack:?} {joins:?}");
+        assert_eq!(w.ending.gold_dknown, stack.1);
+    }
+}

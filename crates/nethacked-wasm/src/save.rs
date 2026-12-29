@@ -81,6 +81,12 @@ impl WasmGameSession {
         serde_json::to_string(&self.session.cursor_tip(prompt_id, text)).unwrap_or_default()
     }
 
+    /// The line over the map as a cursor opens with no tip.
+    #[wasm_bindgen(js_name = cursorLine)]
+    pub fn cursor_line(&self, text: &str) -> String {
+        self.session.cursor_line(text)
+    }
+
     /// C's text for an empty inventory, localized.
     #[wasm_bindgen(js_name = emptyInventoryText)]
     pub fn empty_inventory_text(&self) -> String {

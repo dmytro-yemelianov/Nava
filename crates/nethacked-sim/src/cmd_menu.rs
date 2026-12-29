@@ -14,7 +14,6 @@ use nethacked_i18n::Messages;
 use nethacked_types::{Coord, DoorState, ItemClass, Tile, TrapType};
 use serde::{Deserialize, Serialize};
 
-use crate::cmdq::Cq;
 use crate::events::GameEvent;
 use crate::identify::is_container;
 use crate::monmove::isok;
@@ -105,7 +104,7 @@ impl SimulationWorld {
     // C: cmd.c getdir, dotherecmdmenu
     pub(crate) fn there_way_told(&mut self, said: Said, events: &mut Vec<GameEvent>) {
         let Said::Line(key) = said else {
-            return self.cmdq_clear(Cq::Repeat);
+            return self.command_failed();
         };
         if key.trim() != "_" {
             return self.there_clicked(Reply::Text(key), events);
@@ -129,7 +128,7 @@ impl SimulationWorld {
         let at = way.and_then(|(dx, dy, ..)| isok(u.x as i32 + dx, u.y as i32 + dy));
         match at {
             Some(at) => self.there_cmd_menu(at, events),
-            None => self.cmdq_clear(Cq::Repeat), // ECMD_CANCEL
+            None => self.command_failed(),
         }
     }
 

@@ -18,7 +18,7 @@ const loadMarks = () => (state.marks = JSON.parse(state.session.cursorMarksJson(
 export function cursorOpened(prompt) {
   cursorStart(prompt);
   const tip = JSON.parse(state.session.cursorTipJson(prompt.id, prompt.text));
-  if (!tip) return prompt;
+  if (!tip) return { ...prompt, text: state.session.cursorLine(prompt.text) };
   openPages(pagesOf(tip.window));
   return { ...prompt, text: tip.line };
 }
@@ -26,7 +26,8 @@ export function cursorOpened(prompt) {
 // One key. `to.answer` ends the question, `to.openMenu` shows a menu over it.
 export function cursorKey(key, to) {
   const { x, y } = state.cursor;
-  stepped(state.session.cursorKeyJson(key, x, y), to);
+  // under number_pad the engine reads a typed key by the bindings
+  stepped(state.session.cursorKeyJson(key, x, y, !state.plain), to);
 }
 
 // The menu over the cursor is answered: the cursor's question is asked on.

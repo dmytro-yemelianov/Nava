@@ -912,6 +912,201 @@ min_match = 5
 alias = ""
 src = "include/optlist.h:665"
 
+[[options]]
+name = "altmeta"
+kind = "bool"
+section = "Advanced"
+default = "false"
+flag = "iflags.altmeta"
+description = "treat \"ESC c\" as M-c (Meta+c, 8th bit set)"
+negate_ok = true
+start_only = false
+min_match = 4
+alias = ""
+src = "include/optlist.h:160"
+
+[[options]]
+name = "armorstatus"
+kind = "bool"
+section = "Advanced"
+default = "false"
+flag = "flags.armorstatus"
+description = "summarize currently worn armor in a status field"
+negate_ok = true
+start_only = false
+min_match = 3
+alias = ""
+src = "include/optlist.h:172"
+
+[[options]]
+name = "force_invmenu"
+kind = "bool"
+section = "Advanced"
+default = "false"
+flag = "iflags.force_invmenu"
+description = "commands asking for inventory item show a menu"
+negate_ok = true
+start_only = false
+min_match = 3
+alias = ""
+src = "include/optlist.h:343"
+
+[[options]]
+name = "hitpointbar"
+kind = "bool"
+section = "Status"
+default = "false"
+flag = "iflags.wc2_hitpointbar"
+description = "show colored bar for hit points"
+negate_ok = true
+start_only = false
+min_match = 3
+alias = ""
+src = "include/optlist.h:390"
+
+[[options]]
+name = "menucolors"
+kind = "bool"
+section = "Advanced"
+default = "false"
+flag = "iflags.use_menu_color"
+description = "use colors in menus"
+negate_ok = true
+start_only = false
+min_match = 5
+alias = ""
+src = "include/optlist.h:490"
+
+[[options]]
+name = "query_menu"
+kind = "bool"
+section = "Advanced"
+default = "false"
+flag = "iflags.query_menu"
+description = "use a menu for yes/no queries"
+negate_ok = true
+start_only = false
+min_match = 3
+alias = ""
+src = "include/optlist.h:615"
+
+[[options]]
+name = "showvers"
+kind = "bool"
+section = "Advanced"
+default = "false"
+flag = "flags.showvers"
+description = "show version info on status line"
+negate_ok = true
+start_only = false
+min_match = 5
+alias = ""
+src = "include/optlist.h:683"
+
+[[options]]
+name = "terrainstatus"
+kind = "bool"
+section = "Advanced"
+default = "false"
+flag = "flags.terrainstatus"
+description = "show hero's location as a status field"
+negate_ok = true
+start_only = false
+min_match = 4
+alias = ""
+src = "include/optlist.h:761"
+
+[[options]]
+name = "weaponstatus"
+kind = "bool"
+section = "Advanced"
+default = "false"
+flag = "flags.weaponstatus"
+description = "show currently wielded weapon in a status field"
+negate_ok = true
+start_only = false
+min_match = 3
+alias = ""
+src = "include/optlist.h:876"
+
+[[options]]
+name = "menu_objsyms"
+kind = "compound"
+section = "Advanced"
+default = "4"
+flag = ""
+description = "show object symbols in menus"
+negate_ok = true
+start_only = false
+min_match = 7
+alias = "use_menu_glyphs"
+src = "include/optlist.h:462"
+
+[[options]]
+name = "number_pad"
+kind = "compound"
+section = "General"
+default = "0"
+flag = ""
+description = "use the number pad for movement"
+negate_ok = false
+start_only = false
+min_match = 3
+alias = ""
+src = "include/optlist.h:546"
+
+[[options]]
+name = "perminv_mode"
+kind = "compound"
+section = "Advanced"
+default = "0"
+flag = ""
+description = "what to show in persistent inventory window"
+negate_ok = true
+start_only = false
+min_match = 5
+alias = ""
+src = "include/optlist.h:576"
+
+[[options]]
+name = "perm_invent"
+kind = "bool"
+section = "Advanced"
+default = "false"
+flag = "iflags.perm_invent"
+description = "show persistent inventory window"
+negate_ok = true
+start_only = false
+min_match = 5
+alias = ""
+src = "include/optlist.h:573"
+
+[[options]]
+name = "statuslines"
+kind = "compound"
+section = "Status"
+default = "2"
+flag = ""
+description = "2 or 3 lines for status display"
+negate_ok = false
+start_only = false
+min_match = 7
+alias = ""
+src = "include/optlist.h:745"
+
+[[options]]
+name = "versinfo"
+kind = "compound"
+section = "Advanced"
+default = "1"
+flag = ""
+description = "extra information for 'showvers'"
+negate_ok = false
+start_only = false
+min_match = 4
+alias = ""
+src = "include/optlist.h:827"
+
 [[paranoia]]
 name = "Confirm"
 min_len = 1
@@ -1098,6 +1293,306 @@ src = "src/options.c"
 [[sortloot_types]]
 value = "full"
 src = "src/options.c"
+
+[[objsym_modes]]
+name = "none"
+help = "don't show object symbols in menus"
+src = "src/options.c"
+
+[[objsym_modes]]
+name = "headers"
+help = "show object symbols in menu header lines"
+src = "src/options.c"
+
+[[objsym_modes]]
+name = "entries"
+help = "show object symbols in individual menu entries"
+src = "src/options.c"
+
+[[objsym_modes]]
+name = "both"
+help = "show object symbols in headers and menu entries"
+src = "src/options.c"
+
+[[objsym_modes]]
+name = "conditional"
+help = "show objsyms in entries if no headers are shown"
+src = "src/options.c"
+
+[[objsym_modes]]
+name = "one-or-other"
+help = "show objsyms in header, in entries if no header"
+src = "src/options.c"
+
+[[perminv_modes]]
+name = "none"
+synonym = "off"
+help = "no permanent inventory window"
+src = "src/options.c"
+
+[[perminv_modes]]
+name = "all"
+synonym = "on"
+help = "all inventory except for gold"
+src = "src/options.c"
+
+[[perminv_modes]]
+name = "full"
+synonym = "gold"
+help = "full inventory including gold"
+src = "src/options.c"
+
+[[perminv_modes]]
+name = ""
+synonym = ""
+help = ""
+src = "src/options.c"
+
+[[perminv_modes]]
+name = ""
+synonym = ""
+help = ""
+src = "src/options.c"
+
+[[perminv_modes]]
+name = ""
+synonym = ""
+help = ""
+src = "src/options.c"
+
+[[perminv_modes]]
+name = ""
+synonym = ""
+help = ""
+src = "src/options.c"
+
+[[perminv_modes]]
+name = ""
+synonym = ""
+help = ""
+src = "src/options.c"
+
+[[perminv_modes]]
+name = "in-use"
+synonym = "inuse-only"
+help = "subset: items currently in use"
+src = "src/options.c"
+
+[[color_names]]
+name = "black"
+value = 0
+alias = false
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "red"
+value = 1
+alias = false
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "green"
+value = 2
+alias = false
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "brown"
+value = 3
+alias = false
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "blue"
+value = 4
+alias = false
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "magenta"
+value = 5
+alias = false
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "cyan"
+value = 6
+alias = false
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "gray"
+value = 7
+alias = false
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "orange"
+value = 9
+alias = false
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "light green"
+value = 10
+alias = false
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "yellow"
+value = 11
+alias = false
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "light blue"
+value = 12
+alias = false
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "light magenta"
+value = 13
+alias = false
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "light cyan"
+value = 14
+alias = false
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "white"
+value = 15
+alias = false
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "no color"
+value = 8
+alias = false
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "transparent"
+value = 8
+alias = true
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "purple"
+value = 5
+alias = true
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "light purple"
+value = 13
+alias = true
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "bright purple"
+value = 13
+alias = true
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "grey"
+value = 7
+alias = true
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "bright red"
+value = 9
+alias = true
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "bright green"
+value = 10
+alias = true
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "bright blue"
+value = 12
+alias = true
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "bright magenta"
+value = 13
+alias = true
+src = "src/coloratt.c"
+
+[[color_names]]
+name = "bright cyan"
+value = 14
+alias = true
+src = "src/coloratt.c"
+
+[[attr_names]]
+name = "none"
+value = 0
+alias = false
+src = "src/coloratt.c"
+
+[[attr_names]]
+name = "bold"
+value = 1
+alias = false
+src = "src/coloratt.c"
+
+[[attr_names]]
+name = "dim"
+value = 2
+alias = false
+src = "src/coloratt.c"
+
+[[attr_names]]
+name = "italic"
+value = 3
+alias = false
+src = "src/coloratt.c"
+
+[[attr_names]]
+name = "underline"
+value = 4
+alias = false
+src = "src/coloratt.c"
+
+[[attr_names]]
+name = "blink"
+value = 5
+alias = false
+src = "src/coloratt.c"
+
+[[attr_names]]
+name = "inverse"
+value = 7
+alias = false
+src = "src/coloratt.c"
+
+[[attr_names]]
+name = "normal"
+value = 0
+alias = true
+src = "src/coloratt.c"
+
+[[attr_names]]
+name = "uline"
+value = 4
+alias = true
+src = "src/coloratt.c"
+
+[[attr_names]]
+name = "reverse"
+value = 7
+alias = true
+src = "src/coloratt.c"
 
 [[option_consts]]
 name = "PARANOID_CONFIRM"

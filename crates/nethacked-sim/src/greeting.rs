@@ -61,7 +61,7 @@ impl SimulationWorld {
             if !self.move_ctx.legend.is_empty() {
                 events.push(GameEvent::Page {
                     title: String::new(),
-                    lines: self.move_ctx.legend.clone(),
+                    lines: self.legend_lines(),
                 });
             }
         } else if let Some(how) = self.doomed_inside() {

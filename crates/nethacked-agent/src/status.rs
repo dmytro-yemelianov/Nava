@@ -17,6 +17,10 @@ use serde::{Deserialize, Serialize};
 use crate::rip::dnum;
 use crate::session::AgentSession;
 
+mod lines;
+pub(crate) use lines::classic_lines;
+pub use lines::{BarSpan, StatusLines};
+
 /// The hero's status, as C's status lines show it; texts are localized.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Status {
@@ -46,10 +50,44 @@ pub struct Status {
     pub encumbrance: String,
     /// The other conditions C shows, in C's order (`Stone`, `Blind`, ...).
     pub conditions: Vec<String>,
+    /// `weaponstatus`: "Sword" (C `weapon_status`); none while the option is off.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub weapon: Option<String>,
+    /// `armorstatus`: "GCAH" (C `armor_status`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub armor: Option<String>,
+    /// `terrainstatus`: "Floor" (C `classify_terrain`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub terrain: Option<String>,
+    /// `showvers`, as `versinfo` has it (C `status_version`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub version: Option<String>,
+    /// `hitpointbar`: how much of the title the bar takes.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hp_bar: Option<HpBar>,
 }
 
-/// The columns of the first line, C's `COLNO` terminal.
-const LINE_WIDTH: usize = 80;
+/// The bar of the hit points, which C draws over the title.
+// C: wintty.c tty_status_update, `hpbar_percent` and `hpbar_crit_hp`
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct HpBar {
+    /// From 0 to 100.
+    pub percent: u8,
+    /// C `critically_low_hp(TRUE)`: the bar warns, whatever its length.
+    pub critical: bool,
+}
+
+// C: botl.c percentage
+fn hp_bar(w: &SimulationWorld, hp: i32, hpmax: i32) -> HpBar {
+    let percent = match i64::from(hp.max(0)) * 100 / i64::from(hpmax.max(1)) {
+        0 if hp > 0 => 1,
+        percent => percent.min(100),
+    };
+    HpBar {
+        percent: percent as u8,
+        critical: w.critically_low_hp(true),
+    }
+}
 
 /// C `BOTL_NSIZ`: the longest name the first line shows.
 const BOTL_NSIZ: usize = 16;
@@ -63,7 +101,13 @@ impl AgentSession {
     /// C's classic two status lines, fitted to `width` columns: `show_time`
     /// is C's `time` option (`T:`), `show_exp` its `showexp` (`Xp:1/0`).
     pub fn status_lines(&self, width: usize, show_time: bool, show_exp: bool) -> [String; 2] {
-        lines_of(self.world(), width, show_time, show_exp)
+        lines::classic_lines(self.world(), width, show_time, show_exp)
+    }
+
+    /// The status as the screen shows it: two lines, or three under
+    /// `statuslines:3`, with the fields and the bar the options of `O` ask.
+    pub fn screen_status(&self, width: usize, show_time: bool, show_exp: bool) -> StatusLines {
+        lines::screen_lines(self.world(), width, show_time, show_exp)
     }
 }
 
@@ -74,14 +118,18 @@ pub(crate) fn status_of(w: &SimulationWorld) -> Status {
     let align = hero.map_or(Alignment::Neutral, |p| p.alignment);
     let (fatal, others) = conditions(w);
     let word = |c| Messages::status_condition(c, loc).to_string();
+    let shows = &w.options.screen;
+    let (hp, hpmax) = [hp, hpmax]
+        .map(|n| i32::try_from(n).unwrap_or(i32::MAX))
+        .into();
     Status {
         title: title(w),
         attrs: Attr::ALL.map(|a| attr_text(a, w.acurr(a))),
         align: t_align(align, loc).into(),
         dlvl: describe_level(w).trim_end().into(),
         gold: i64::from(w.player_gold),
-        hp: i32::try_from(hp).unwrap_or(i32::MAX),
-        hpmax: i32::try_from(hpmax).unwrap_or(i32::MAX),
+        hp,
+        hpmax,
         pw: i32::try_from(w.player_pw).unwrap_or(i32::MAX),
         pwmax: i32::try_from(w.player_max_pw).unwrap_or(i32::MAX),
         ac,
@@ -92,103 +140,12 @@ pub(crate) fn status_of(w: &SimulationWorld) -> Status {
         hunger: hunger(w).map_or_else(String::new, word),
         encumbrance: encumbrance(w).map_or_else(String::new, word),
         conditions: fatal.into_iter().chain(others).map(word).collect(),
+        weapon: shows.weaponstatus.then(|| w.weapon_status()),
+        armor: shows.armorstatus.then(|| w.armor_status()),
+        terrain: shows.terrainstatus.then(|| w.terrain_status()),
+        version: shows.showvers.then(|| w.status_version(false)),
+        hp_bar: shows.hitpointbar.then(|| hp_bar(w, hp, hpmax)),
     }
-}
-
-// C: botl.c do_statusline1, do_statusline2. Trailing blanks are dropped (the
-// tty clears to the end of the line), then each line is cut to `width`.
-pub(crate) fn lines_of(w: &SimulationWorld, width: usize, time: bool, exp: bool) -> [String; 2] {
-    let s = status_of(w);
-    [line1(w, &s), line2(w, &s, width, time, exp)].map(|line| cut(&line, width))
-}
-
-/// C pads the title to `mrank_sz + 15`; the labels of a language longer than
-/// C's make the line pass 80 columns (`LINE_WIDTH`), so the pad gives way first (F90), never
-/// below the title and its two blanks.
-// C: botl.c do_statusline1
-fn line1(w: &SimulationWorld, s: &Status) -> String {
-    let loc = w.locale;
-    let mut line = format!("{}  ", s.title);
-    let label = |c| Messages::status_label(c, loc);
-    let at = |a: Attr| &s.attrs[a.index()];
-    let attrs = [
-        ("St", Attr::Str),
-        ("Dx", Attr::Dex),
-        ("Co", Attr::Con),
-        ("In", Attr::Int),
-        ("Wi", Attr::Wis),
-        ("Ch", Attr::Cha),
-    ];
-    let attrs = attrs.map(|(c, a)| format!("{}:{}", label(c), at(a)));
-    let tail = format!("{}  {}", attrs.join(" "), s.align);
-    let room = LINE_WIDTH.saturating_sub(tail.chars().count());
-    let pad = (max_rank_len(w, loc) + 15).min(room);
-    while line.chars().count() < pad {
-        line.push(' ');
-    }
-    format!("{line}{tail}")
-}
-
-// C: botl.c do_statusline2 (no `showvers`; the gold symbol is `$`)
-fn line2(w: &SimulationWorld, s: &Status, width: usize, time: bool, exp: bool) -> String {
-    let label = |c| Messages::status_label(c, w.locale);
-    let dloc = format!("{} $:{:<2}", describe_level(w), s.gold.clamp(0, 999_999));
-    let (hp, pw) = (s.hp.min(9999), s.pw.min(9999));
-    let (hpmax, pwmax) = (s.hpmax.min(9999), s.pwmax.min(9999));
-    let (hp_l, pw_l, ac_l) = (label("HP"), label("Pw"), label("AC"));
-    let hlth = format!(
-        "{hp_l}:{hp}({hpmax}) {pw_l}:{pw}({pwmax}) {ac_l}:{:<2}",
-        s.ac
-    );
-    let expr = if let Some(hd) = s.hd {
-        format!("{}:{hd}", label("HD"))
-    } else if exp {
-        format!("{}:{}/{}", label("Xp"), s.xl, s.exp)
-    } else {
-        format!("{}:{}", label("Xp"), s.xl)
-    };
-    let tmmv = if time {
-        format!("{}:{}", label("T"), s.turn)
-    } else {
-        String::new()
-    };
-    let mut cond = condition_text(w, s);
-    if w.options.autopickup {
-        cond.push_str(" @"); // ours: that the hero picks up by herself
-    }
-    let len = |p: &str| p.chars().count();
-    let (dln, hln, xln, tln, cln) = (len(&dloc), len(&hlth), len(&expr), len(&tmmv), len(&cond));
-    if dln + 1 + hln + 1 + xln + 1 + tln + 1 + cln <= width {
-        return format!("{dloc} {hlth} {expr} {tmmv} {cond}");
-    }
-    let line = if dln + 1 + hln + 1 + xln + 1 + cln <= width {
-        format!("{dloc} {hlth} {expr} {cond} {tmmv}")
-    } else if dln + 1 + hln + 1 + cln <= width {
-        format!("{dloc} {hlth} {cond} {expr} {tmmv}")
-    } else {
-        format!("{hlth} {cond} {dloc} {expr} {tmmv}")
-    };
-    mungspaces(&line)
-}
-
-/// C's condition text: each word after a space, hunger padded as C's
-/// `hu_stat[]` is.
-fn condition_text(w: &SimulationWorld, s: &Status) -> String {
-    let fatal = conditions(w).0.len();
-    let mut text = String::new();
-    for c in &s.conditions[..fatal] {
-        text.push_str(&format!(" {c}"));
-    }
-    if !s.hunger.is_empty() {
-        text.push_str(&format!(" {:<8}", s.hunger));
-    }
-    if !s.encumbrance.is_empty() {
-        text.push_str(&format!(" {}", s.encumbrance));
-    }
-    for c in &s.conditions[fatal..] {
-        text.push_str(&format!(" {c}"));
-    }
-    text
 }
 
 /// The conditions the core tracks, by C's word, in C's order: the fatal
@@ -279,7 +236,7 @@ fn title(w: &SimulationWorld) -> String {
     };
     let rank = match w.form_shown() {
         Some((form, _)) => capitalized(&t_monster(form, w.locale)),
-        None => Messages::rank_title(w.rank(), w.locale),
+        None => Messages::rank_title_by(w.rank(), w.hero_female(), w.locale),
     };
     Messages::status_title(&name, &rank, w.locale)
 }
@@ -298,11 +255,11 @@ fn capitalized(name: &str) -> String {
 /// C `max_rank_sz`: the longest rank title of the hero's role, either gender.
 fn max_rank_len(w: &SimulationWorld, loc: Locale) -> usize {
     let ranks = role_stats(w.role_name()).map_or(&[][..], |r| &r.ranks[..]);
-    let titles = ranks
-        .iter()
-        .flat_map(|r| [Some(r.male), r.female])
-        .flatten();
-    let lens = titles.map(|t| Messages::rank_title(t, loc).chars().count());
+    let titles = ranks.iter().flat_map(|r| {
+        let female = r.female.unwrap_or(r.male);
+        [(r.male, false), (female, true)]
+    });
+    let lens = titles.map(|(t, f)| Messages::rank_title_by(t, f, loc).chars().count());
     lens.max().unwrap_or(0)
 }
 
@@ -322,15 +279,4 @@ fn describe_level(w: &SimulationWorld) -> String {
         _ => LevelPlace::Level(depth, None),
     };
     Messages::status_level(place, loc)
-}
-
-/// C `hacklib.c mungspaces`: runs of blanks to one, none at either end.
-fn mungspaces(s: &str) -> String {
-    s.split_whitespace().collect::<Vec<_>>().join(" ")
-}
-
-/// The line without trailing blanks, cut to `width` characters.
-fn cut(line: &str, width: usize) -> String {
-    let cut: String = line.chars().take(width).collect();
-    cut.trim_end().to_string()
 }

@@ -177,7 +177,7 @@ impl SimulationWorld {
             if self.stone_golem_instead(events) {
                 return None;
             }
-            say(events, Messages::petrification_death(self.locale)); // urgent_pline
+            self.say_urgent(events, Messages::petrification_death(self.locale));
             let ptr = self.mdat(mon);
             let name = crate::monnam::mon_pmname(ptr, &self.arena.actors[mon]);
             events.extend(self.end_game(EndHow::Stoning, Killer::by(name)));

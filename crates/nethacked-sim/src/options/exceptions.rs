@@ -61,7 +61,7 @@ fn add(options: &mut Options, mapping: &str, locale: Locale) -> SetOutcome {
         out.complain("syntax error in AUTOPICKUP_EXCEPTION", &[]);
         return out;
     };
-    // not modelled: C's own words for a bad expression, its library's (F237)
+    // decided: C gives the words of its system's regex library: this game gives its library's
     if let Err(error) = Regex::new(text) {
         out.complain(
             "regex error in AUTOPICKUP_EXCEPTION: %s",

@@ -143,6 +143,7 @@ impl SimulationWorld {
             };
             let floor = SeenGround {
                 sym: sym as u32,
+                moat: false,
                 altar: None,
                 lit: false,
                 engraving: false,

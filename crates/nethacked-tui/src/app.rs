@@ -1,25 +1,30 @@
 //! The terminal's game loop: keys to commands on the engine's command API,
 //! its prompts asked on the top line, its messages paged with `--More--`.
 
+use crate::clip::Clip;
 use crate::cursor::ask_position;
 use crate::endgame::run_end_flow;
 use crate::keep::Keeper;
-use crate::keys::{local_key, LocalKey};
-use crate::modals::{draw_menu_items, menu_page_lines, show_help_modal, show_item_list, show_page};
-use crate::prompts::{answer_for_input, key_char, PromptInput, PromptStep};
-use crate::render::{render, top_width};
+use crate::modals::{draw_menu_items, menu_page_lines, show_item_list, show_page};
+use crate::more::{show_prev_messages, show_step};
+use crate::pad::direction_step;
+use crate::prompts::{answer_for_input, PromptInput, PromptStep};
+use crate::render::{render, terminal_size, top_width};
 use crate::saves::write_game;
+use crate::standing::check_room;
+use crate::top::handle_key;
 use crossterm::{
     event::{Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers},
     execute,
     terminal::{Clear, ClearType},
 };
 use nethacked_agent::{
-    command_for_key, command_for_name, pack_messages, unknown_command_text, AgentSession, Answer,
-    Command, GameObservation, Prompt, PromptKind, Reply,
+    command_for_name, pack_messages, unknown_command_text, yn_line, AgentSession, Answer, Command,
+    Prompt, PromptKind, Reply,
 };
-use nethacked_i18n::{t, Locale, Messages};
-use std::io::{self, Stdout};
+use nethacked_i18n::{Locale, Messages};
+use std::cell::Cell;
+use std::io::{self, Stdout, Write};
 use std::path::PathBuf;
 
 pub(crate) struct App {
@@ -35,6 +40,8 @@ pub(crate) struct App {
     pub farewell: Option<String>,
     /// The options kept for the next game.
     pub keeper: Keeper,
+    /// The map rows a short terminal shows.
+    pub clip: Cell<Clip>,
 }
 
 impl App {
@@ -57,7 +64,7 @@ impl App {
 }
 
 /// The next key press; a resize clears the screen and redraws through `redraw`.
-pub(crate) fn read_key(stdout: &mut Stdout) -> io::Result<KeyEvent> {
+pub(crate) fn read_key(stdout: &mut impl Write) -> io::Result<KeyEvent> {
     loop {
         match crate::input::read_event()? {
             Event::Key(key) if key.kind == KeyEventKind::Press => return Ok(key),
@@ -68,14 +75,15 @@ pub(crate) fn read_key(stdout: &mut Stdout) -> io::Result<KeyEvent> {
 }
 
 /// Draw the map with `top` on the top line.
-pub(crate) fn draw(stdout: &mut Stdout, app: &App, top: &str) -> io::Result<()> {
-    render(stdout, &app.session, top, app.seed, None)
+pub(crate) fn draw(stdout: &mut impl Write, app: &App, top: &str) -> io::Result<()> {
+    render(stdout, &app.session, &app.clip, top, app.seed)
 }
 
 /// The game loop: draw, read a key, handle it, until the session is done.
 pub(crate) fn run(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
     while !app.done {
         app.keep();
+        check_room(stdout, app, terminal_size())?;
         if app.is_dead() {
             run_end_flow(stdout, app)?;
             continue;
@@ -99,72 +107,13 @@ pub(crate) fn run(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
 
 /// C tty `yn_function` and `select_menu`: a line still unread on the top line is
 /// shown with `--More--` before the question takes its place.
-fn more_before_question(app: &mut App) -> Option<String> {
+pub(crate) fn more_before_question(app: &mut App) -> Option<String> {
     let line = std::mem::take(&mut app.message);
     (!line.is_empty()).then(|| format!("{line} {}", app.session.more_label()))
 }
 
-/// Key to local key or command. `Esc` at the top level does nothing.
-fn handle_key(stdout: &mut Stdout, app: &mut App, key: KeyEvent) -> io::Result<()> {
-    if key.code == KeyCode::F(1) {
-        // the terminal's own keys, which C's help does not list
-        return show_help_modal(stdout, app.locale(), app.seed);
-    }
-    let Some(c) = key_char(key) else {
-        return Ok(());
-    };
-    app.message.clear();
-    if c == '\x03' {
-        return run_command(stdout, app, Command::Quit);
-    }
-    if let Some(local) = local_key(c) {
-        return run_local(stdout, app, local);
-    }
-    if c == ' ' {
-        let reply = app.session.space_key();
-        if let Reply::Done {
-            messages,
-            observation,
-            ..
-        } = reply
-        {
-            show_step(stdout, app, &messages, &observation)?;
-        }
-        return Ok(());
-    }
-    match command_for_key(c) {
-        Some(cmd) => run_command(stdout, app, cmd),
-        None => Ok(()),
-    }
-}
-
-fn run_local(stdout: &mut Stdout, app: &mut App, local: LocalKey) -> io::Result<()> {
-    match local {
-        LocalKey::Language => toggle_language(app),
-        LocalKey::Extended => run_extended(stdout, app)?,
-        LocalKey::ToggleExp => {
-            let not = if app.session.draws("showexp") {
-                "!"
-            } else {
-                ""
-            };
-            app.session.set_option(&format!("{not}showexp"));
-        }
-    }
-    Ok(())
-}
-
-fn toggle_language(app: &mut App) {
-    let new_loc = match app.locale() {
-        Locale::Uk => Locale::En,
-        _ => Locale::Uk,
-    };
-    let _ = app.session.set_locale(new_loc);
-    app.message = t("tui.lang_switched", new_loc).into();
-}
-
 /// `#`: read a name, then run the command it names (C `doextcmd`).
-fn run_extended(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
+pub(crate) fn run_extended(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
     let Some(line) = read_line(stdout, app, "#")? else {
         return Ok(());
     };
@@ -189,9 +138,19 @@ fn run_named(stdout: &mut Stdout, app: &mut App, cmd: Command) -> io::Result<()>
     run_command(stdout, app, cmd)
 }
 
+/// Whether `cmd` is `^P`, typed or run again by `^A`, which the terminal shows itself.
+// C: cmd.c rhack records doprev_message as any command
+pub(crate) fn shows_prevmsg(app: &mut App, cmd: &Command) -> bool {
+    if *cmd == Command::PrevMsg {
+        app.session.record_command(cmd, &[]);
+        return true;
+    }
+    *cmd == Command::Repeat && app.session.repeats_prevmsg()
+}
+
 /// Run `cmd`, answering its prompts in order, then show what it said.
-fn run_command(stdout: &mut Stdout, app: &mut App, cmd: Command) -> io::Result<()> {
-    if cmd == Command::PrevMsg {
+pub(crate) fn run_command(stdout: &mut Stdout, app: &mut App, mut cmd: Command) -> io::Result<()> {
+    if shows_prevmsg(app, &cmd) {
         return show_prev_messages(stdout, app);
     }
     let mut answers = Vec::new();
@@ -206,9 +165,18 @@ fn run_command(stdout: &mut Stdout, app: &mut App, cmd: Command) -> io::Result<(
             } => {
                 show_step(stdout, app, &messages, &observation)?;
                 if observation.is_game_over {
-                    run_end_flow(stdout, app)?;
+                    return run_end_flow(stdout, app);
                 }
-                return Ok(());
+                // the rest of a count
+                let Some(next) = app.session.take_client_again() else {
+                    return Ok(());
+                };
+                cmd = next;
+                answers.clear();
+                if let Some(top) = more_before_question(app) {
+                    draw(stdout, app, &top)?;
+                    read_key(stdout)?;
+                }
             }
             Reply::Refused { message } => {
                 app.message = message;
@@ -221,31 +189,6 @@ fn run_command(stdout: &mut Stdout, app: &mut App, cmd: Command) -> io::Result<(
             }
         }
     }
-}
-
-/// A step's lines and windows in C's order: the lines said before a window
-/// wait at `--More--`, then it opens (C tty `display_nhwindow`).
-fn show_step(
-    stdout: &mut Stdout,
-    app: &mut App,
-    messages: &[String],
-    observation: &GameObservation,
-) -> io::Result<()> {
-    let more = app.session.more_label();
-    let mut from = 0;
-    for (i, page) in observation.pages.iter().enumerate() {
-        let to = observation.page_after.get(i).map_or(from, |&n| n);
-        show_messages(stdout, app, &messages[from..to])?;
-        if !app.message.is_empty() {
-            let waiting = format!("{} {more}", app.message);
-            draw(stdout, app, &waiting)?;
-            read_key(stdout)?;
-            app.message.clear();
-        }
-        show_page(stdout, page, &more)?;
-        from = to;
-    }
-    show_messages(stdout, app, &messages[from..])
 }
 
 /// C `dosave`: write the engine's save, then leave. A failed write keeps the
@@ -299,38 +242,6 @@ fn answer_no(app: &mut App) {
             answers.push(crate::endgame::refusal(&prompt.kind));
         }
     }
-}
-
-/// Show a step's lines as top-line pages; a page that ends in `--More--` waits
-/// for a key, the last page stays on the top line.
-pub(crate) fn show_messages(
-    stdout: &mut Stdout,
-    app: &mut App,
-    lines: &[String],
-) -> io::Result<()> {
-    let pages = pack_messages(lines, top_width(), app.locale());
-    app.message.clear();
-    for (i, page) in pages.iter().enumerate() {
-        if i + 1 == pages.len() {
-            app.message = page.clone();
-        } else {
-            draw(stdout, app, page)?;
-            read_key(stdout)?;
-        }
-    }
-    Ok(())
-}
-
-/// C tty `^P` (`msg_window` single): each `^P` shows the next older line.
-fn show_prev_messages(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
-    let lines = app.session.messages();
-    for line in lines.iter().rev() {
-        draw(stdout, app, line)?;
-        if key_char(read_key(stdout)?) != Some('\x10') {
-            break;
-        }
-    }
-    Ok(())
 }
 
 /// Ask one prompt on the top line until a key (or a line) answers it.
@@ -390,13 +301,23 @@ fn read_to_question(stdout: &mut Stdout, app: &App, text: &str) -> io::Result<St
 /// prompt's choices.
 fn top_text(prompt: &Prompt) -> String {
     match &prompt.kind {
-        PromptKind::YesNo { choices } if choices.is_empty() => format!("{} ", prompt.text),
-        PromptKind::YesNo { choices } => format!("{} [{}] ", prompt.text, choices),
+        PromptKind::YesNo { choices, default } => yn_line(&prompt.text, choices, *default),
         _ => prompt.text.clone(),
     }
 }
 
-pub(crate) fn ask_key(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Result<Answer> {
+/// Reads the answer to `prompt`; with `query_menu` a yes-or-no question is
+/// answered in its menu.
+pub(crate) fn ask_key(stdout: &mut Stdout, app: &mut App, prompt: &Prompt) -> io::Result<Answer> {
+    if let Some(rows) = app.session.yn_menu(prompt) {
+        let menu = crate::prompts::yn_as_menu(prompt, rows.clone());
+        let answer = read_answer(stdout, app, &menu)?;
+        return Ok(crate::prompts::yn_answer(prompt, &rows, answer));
+    }
+    read_answer(stdout, app, prompt)
+}
+
+fn read_answer(stdout: &mut Stdout, app: &mut App, prompt: &Prompt) -> io::Result<Answer> {
     let mut input = PromptInput::default();
     let question = read_to_question(stdout, app, &top_text(prompt))?;
     loop {
@@ -410,7 +331,10 @@ pub(crate) fn ask_key(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Re
         if let Some(window) = input.menu(&prompt.kind) {
             draw_menu_items(stdout, window, app.locale())?;
         }
-        let step = match answer_for_input(&prompt.kind, read_key(stdout)?, &mut input) {
+        let key = read_key(stdout)?;
+        let step = match direction_step(app, prompt, key)
+            .unwrap_or_else(|| answer_for_input(&prompt.kind, key, &mut input))
+        {
             PromptStep::Search => {
                 let line = read_line(stdout, app, &Messages::search_for(app.locale()))?;
                 input.searched(line.as_deref())

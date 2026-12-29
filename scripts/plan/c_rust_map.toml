@@ -385,6 +385,9 @@ ini_inv_mkobj_filter = { rust = "SimulationWorld::ini_inv_mkobj_filter", seen = 
 rcfile_only_this_option = { rust = "SimulationWorld::decor_settled", seen = "crates/nethacked-sim/src/tutorial.rs decor_settled" }
 # From the `map:` lines of report T1T2
 calc_othrow_ranges = { rust = "othrow_ranges", seen = "crates/nethacked-sim/src/throw/range.rs othrow_ranges" }
+# From the `map:` lines of report E1
+donamelevel = { rust = "ActionAst::AnnotateLevel", seen = "crates/nethacked-core/src/ast.rs AnnotateLevel" }
+do_mgivenname = { rust = "ActionAst::NameMonster", seen = "crates/nethacked-core/src/ast.rs NameMonster" }
 
 [call]
 # M4 object state (X1)
@@ -497,7 +500,7 @@ mhitm_ad_were = { rust = "self.mhitm_ad_were({0}, {1}, {2}, {3}, events)", seen 
 mhitm_ad_wrap = { rust = "self.mhitm_ad_wrap({0}, {1}, {2}, {3}, events)", seen = "crates/nethacked-sim/src/mhitm_ad/engulf.rs mhitm_ad_wrap" }
 mhitm_knockback = { rust = "self.mhitm_knockback({0}, {1}, {2}, {3}, {4}, events)", seen = "crates/nethacked-sim/src/missile/knockback.rs mhitm_knockback" }
 mhitm_really_poison = { rust = "self.mhitm_really_poison({0}, {1}, {2}, {3}, events)", seen = "crates/nethacked-sim/src/afflict.rs mhitm_really_poison" }
-mhurtle = { rust = "self.mhurtle({0}, {1}, {2}, {3}, events)", seen = "crates/nethacked-sim/src/throw/hurtle.rs mhurtle" }
+mhurtle = { rust = "self.mhurtle({0}, {1}, {2}, {3}, events)", seen = "crates/nethacked-sim/src/throw/mhurtle.rs mhurtle" }
 mintrap = { rust = "self.mintrap({0}, {1}, events)", seen = "crates/nethacked-sim/src/mtrap.rs mintrap" }
 mon_consume_unstone = { rust = "self.mon_consume_unstone({0}, {1}, {2}, {3}, events)", seen = "crates/nethacked-sim/src/muse/misc/stone.rs mon_consume_unstone" }
 mon_explodes = { rust = "self.mon_explodes({0}, {1}, events)", seen = "crates/nethacked-sim/src/explode.rs mon_explodes" }
@@ -924,6 +927,20 @@ my_your_name = { rust = "self.my_your_name_observe({0})", seen = "crates/nethack
 tally_wish = { rust = "self.tally_wish({0}, {1})", seen = "crates/nethacked-sim/src/actions/wish.rs tally_wish" }
 maybe_reset_magic_key = { rust = "self.maybe_reset_magic_key({0})", seen = "crates/nethacked-sim/src/lock/context.rs maybe_reset_magic_key" }
 doname_with_cgender = { rust = "self.doname_with_cgender({0}, {1})", seen = "crates/nethacked-sim/src/objnam/puzzling.rs doname_with_cgender" }
+# From the `map:` lines of report E0
+msgtype_type = { rust = "self.options.message_show({0})", seen = "crates/nethacked-sim/src/options/patterns.rs message_show" }
+get_menu_coloring = { rust = "self.options.menu_coloring({0})", seen = "crates/nethacked-sim/src/options/patterns.rs menu_coloring" }
+urgent_pline = { rust = "self.say_urgent({0})", seen = "crates/nethacked-sim/src/options/patterns.rs say_urgent" }
+status_version = { rust = "self.status_version()", seen = "crates/nethacked-sim/src/options/patterns.rs status_version" }
+weapon_status = { rust = "self.weapon_status()", seen = "crates/nethacked-sim/src/status_fields.rs weapon_status" }
+armor_status = { rust = "self.armor_status()", seen = "crates/nethacked-sim/src/status_fields.rs armor_status" }
+classify_terrain = { rust = "self.terrain_status()", seen = "crates/nethacked-sim/src/status_fields.rs terrain_status" }
+# From the `map:` lines of report E2
+reset_cmd_vars = { rust = "self.forget_command()", seen = "crates/nethacked-sim/src/ecmd.rs forget_command" }
+ECMD_CANCEL = { rust = "self.command_failed()", seen = "crates/nethacked-sim/src/ecmd.rs command_failed" }
+ECMD_FAIL = { rust = "self.command_failed()", seen = "crates/nethacked-sim/src/ecmd.rs command_failed" }
+# From the `map:` lines of report U1
+getobj_hands_txt = { rust = "self.getobj_hands_row({0})", seen = "crates/nethacked-sim/src/invent/hands_row.rs getobj_hands_row" }
 
 [field."struct monst *"]
 # ActorRecord (crates/nethacked-arena/src/lib.rs) through the arena handle

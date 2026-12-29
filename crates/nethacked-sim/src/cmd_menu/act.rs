@@ -96,10 +96,7 @@ impl SimulationWorld {
     // C: part of cmd.c act_on_act
     fn show_or_ask(&mut self, act: MenuCmd, at: Coord, events: &mut Vec<GameEvent>) {
         match act {
-            MenuCmd::Name => match self.mgivenname_prompt(at) {
-                Some(prompt) => self.ask(prompt, AskForm::Line, Then::NameMonster { at }),
-                None => self.do_mgivenname(at, "", events), // it says why not
-            },
+            MenuCmd::Name => self.ask_monster_name(at, events),
             MenuCmd::PreviousMessages => events.push(GameEvent::PrevMessages),
             MenuCmd::Inventory => {
                 let lines = match self.display_inventory(None) {
@@ -119,6 +116,15 @@ impl SimulationWorld {
                 }
             }
             _ => self.ask_spell_to_cast(events),
+        }
+    }
+
+    /// What to call the monster at `at`; or why she cannot name it.
+    // C: do_name.c do_mgivenname
+    pub(crate) fn ask_monster_name(&mut self, at: Coord, events: &mut Vec<GameEvent>) {
+        match self.mgivenname_prompt(at) {
+            Some(prompt) => self.ask(prompt, AskForm::Line, Then::NameMonster { at }),
+            None => self.do_mgivenname(at, "", events), // it says why not
         }
     }
 

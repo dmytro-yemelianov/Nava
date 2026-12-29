@@ -15,6 +15,7 @@ mod endpages;
 mod enlightenment; // the page of ^X and of the end (M8a E1)
 mod equipment;
 mod gait;
+mod getobj_menu;
 pub mod grammar;
 pub mod handbook;
 mod hero;
@@ -28,6 +29,7 @@ mod monster_lines;
 mod moon;
 pub mod naming;
 mod pack_lines; // `$`, `#wipe`, belongings, the prefix `m` (M8b I2)
+pub use getobj_menu::HandState;
 pub use naming::NameWhat;
 pub use religion::glow::{AltarWater, GlowingRing, HeroGlow};
 pub use religion::offering::{OfferLine, Rite, Turning};
@@ -35,9 +37,11 @@ pub use religion::prayer::{Contentment, PrayerLine, ProgressGift};
 pub use religion::wrath::{EngulferStruck, WrathLine};
 pub mod objnam;
 mod pager;
+pub mod quest;
 mod religion;
 pub mod role_choice;
 pub mod stairs;
+mod standing;
 mod status;
 mod weapon_prompts;
 mod weapons;
@@ -1240,7 +1244,7 @@ pub fn t_monster(name: &str, locale: Locale) -> String {
         "master kaen" => "майстер Каен".into(),
         "master of thieves" => "Майстер Злодіїв".into(),
         "cyclops" => "Циклоп".into(),
-        "minion of huhetotl" => "Слуга Хухетотля".into(),
+        "minion of huhetotl" => "Слуга Уеуетотля".into(),
         "student" => "студент".into(),
         "chieftain" => "вождь".into(),
         "attendant" => "санітар".into(),

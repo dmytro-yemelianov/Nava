@@ -1,7 +1,7 @@
 //! What the hero is told of herself when she looks at her own square (C
 //! pager.c `self_lookat` and its part of `lookat`).
 
-use nethacked_arena::{ActorSex, MApType};
+use nethacked_arena::MApType;
 use nethacked_data::mondata::hides_under;
 use nethacked_data::role_tables::race_stats;
 use nethacked_data::symbols::MAP_SYMS;
@@ -20,11 +20,11 @@ impl SimulationWorld {
     // C: pager.c self_lookat
     pub fn self_lookat(&mut self) -> String {
         let loc = self.locale;
-        let hero = &self.arena.actors[self.player_id];
-        let gender = match hero.sex {
-            Some(ActorSex::Female) => MonGender::Female,
-            _ => MonGender::Male,
+        let gender = match self.hero_female() {
+            true => MonGender::Female,
+            false => MonGender::Male,
         };
+        let hero = &self.arena.actors[self.player_id];
         let (plname, here) = (hero.name.clone(), hero.coord);
         let data = self.youmonst_data();
         let form = data.map_or(plname.clone(), |d| match d.id {

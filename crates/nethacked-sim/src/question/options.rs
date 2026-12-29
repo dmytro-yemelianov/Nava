@@ -7,7 +7,8 @@
 //! where the frontend reads them ([`SimulationWorld::drawn_options`]).
 
 mod choices;
-mod exceptions;
+mod lists;
+mod screen;
 mod state;
 
 use nethacked_arena::ItemId;
@@ -38,6 +39,8 @@ const ADVANCED: &str = "Advanced";
 // (`set_gameview`): each frontend keeps its own log
 // decided: C's `use_inverse` shows a detected monster in inverse: the screen of this game
 // marks a pet or a pile so, and no detected monster
+// decided: C's `symset` and `roguesymset` pick a set of symbols from the file `symbols`, the
+// second for the Rogue level: each frontend draws the map with its own symbols, and no set is read
 /// The options a frontend draws, each with its section and C's description.
 // C: include/optlist.h
 const DRAWN: [(&str, &str, &str); 4] = [
@@ -133,6 +136,19 @@ impl SimulationWorld {
         }
     }
 
+    /// The rows ticked when the menu that is up was opened; `None` if it takes no ticks.
+    pub(super) fn ticked_rows(&self) -> Option<Vec<usize>> {
+        let Some(PendingQuestion::Ask(q)) = &self.pending else {
+            return None;
+        };
+        let Then::Options { names } = &q.then else {
+            return None;
+        };
+        // typed: an option's name, options.c:489 parseoptions
+        let versions = State::read(names.last()?).sub.as_deref() == Some("versinfo");
+        versions.then(|| self.version_ticks())
+    }
+
     fn show_options(&mut self, state: State) {
         let loc = self.locale;
         let mut menu = Menu::default();
@@ -181,7 +197,7 @@ impl SimulationWorld {
                 action: format!("d:{name}"),
             });
         }
-        entries.push(self.exceptions_entry());
+        entries.extend(self.list_entries());
         entries.sort_by_key(|e| e.name.to_ascii_lowercase());
         entries
     }
@@ -256,13 +272,19 @@ impl SimulationWorld {
         let Some(mut state) = names.last().map(|last| State::read(last)) else {
             return;
         };
+        // typed: an option's name, options.c:489 parseoptions
+        if state.sub.as_deref() == Some("versinfo") {
+            state.sub = None;
+            self.versions_ticked(&said, events);
+            return self.show_options(state);
+        }
         let row = match &said {
             Said::Picks(picks) => picks.first().map(|&(row, _)| row),
             _ => None,
         };
         let action = row.and_then(|row| names[..names.len() - 1].get(row));
         let Some(action) = action else {
-            if let Some(menu) = self.exceptions_left(&state, &said) {
+            if let Some(menu) = self.list_left(&mut state, &said, events) {
                 state.sub = Some(menu);
                 return self.show_options(state);
             }
@@ -284,13 +306,15 @@ impl SimulationWorld {
             Some("?help") => state.help = !state.help,
             Some("?more") => (state.advanced, state.from_simple) = (true, true),
             Some("d") => state.flip(name),
-            Some("e") => return self.exceptions_picked(state, name, &said),
+            Some("l") => {
+                return self.list_picked(state, (name, statement), &said, events);
+            }
             Some("o") => return self.open_option(state, name, events),
             Some("s") => {
                 state.sub = None;
-                self.set_said(statement, events);
+                self.handler_set(name, statement, events);
             }
-            Some("t") => self.set_said(statement, events),
+            Some("t") => self.handler_set(name, statement, events),
             _ => {}
         }
         self.show_options(state);
@@ -322,8 +346,8 @@ impl SimulationWorld {
     // C: options.c doset_simple_menu
     pub(super) fn option_typed(&mut self, name: &str, said: Said, events: &mut Vec<GameEvent>) {
         let (name, state) = name.split_once('\n').unwrap_or((name, ""));
-        if name == exceptions::EXCEPTIONS {
-            return self.exception_typed(State::read(state), said, events);
+        if lists::is_list(name) {
+            return self.pattern_typed(name, State::read(state), said, events);
         }
         if let Said::Line(value) = said {
             self.set_said(&format!("{name}:{value}"), events);

@@ -1,15 +1,18 @@
 //! What a replay of an end needs beyond the trace's own lines: the record and the bones
 //! the host gives, C's end questions, and the level C keeps in its bones file.
 
-use nethacked_arena::{ActorId, DLevel, ItemId};
+use nethacked_arena::{ActorId, DLevel, ItemId, ItemLocation};
 use nethacked_data::achievements::{ACH_AMUL, ACH_ASTR, ACH_ENDG};
 use nethacked_data::ItemKindId as K;
 use nethacked_dungeon::level::Cemetery;
 use nethacked_i18n::{Locale, Messages};
+use nethacked_types::Coord;
 
 use super::calls::{DiffKind, Touched};
 use super::compare::compare_state;
 use super::loader::{scenario_file, script_of, Loader};
+use super::objects::spawn_chain;
+use super::state::StateLine;
 use super::turns::pages::compared;
 use super::turns::replies::without_debug;
 use super::{Trace, TraceEvent};
@@ -207,6 +210,26 @@ fn bones_left(t: &Trace) -> Option<&str> {
     Some(name.strip_suffix(".Z").unwrap_or(name))
 }
 
+/// The `level buried` line of a bones block, which the loader of a turn's blocks leaves to
+/// the level replays.
+// C: scripts/oracle/orclevel.h orc_buried
+fn bury(loader: &mut Loader, block: &[TraceEvent]) {
+    for e in block {
+        let TraceEvent::State { tag, text } = e else {
+            continue;
+        };
+        let Some(list) = text.strip_prefix("buried ").filter(|_| tag == "level") else {
+            continue;
+        };
+        let line = StateLine::parse("level", list).unwrap_or_else(|m| panic!("buried: {m}"));
+        let list = line.fields.get("list").and_then(|v| v.as_array());
+        // the block does not say where each lies
+        let at = ItemLocation::Buried(Coord::new_unchecked(1, 0));
+        let list = list.cloned().unwrap_or_default();
+        spawn_chain(&mut loader.world, &list, &at, &mut loader.skipped);
+    }
+}
+
 /// The level as C's `savebones` kept it in the trace, and what its lines name.
 // C: bones.c savebones
 fn saved_level(t: &Trace) -> Option<(Loader, Touched)> {
@@ -224,6 +247,7 @@ fn saved_level(t: &Trace) -> Option<(Loader, Touched)> {
         }
     }
     loader.end_group();
+    bury(&mut loader, &t.events[from + 1..to]);
     // C's level has no hero: her line is not the level's
     (touched.hero, loader.hero) = (false, Default::default());
     Some((loader, touched))

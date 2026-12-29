@@ -1,5 +1,6 @@
 use crate::app::App;
 use crate::keys::help_lines;
+use crate::menu_style::{print_row, Dress};
 use crate::pager::Pager;
 use crate::render::{screen_offsets, VIEW_ROWS};
 use crossterm::{
@@ -18,7 +19,7 @@ use std::io::{self, Stdout, Write};
 fn draw_page(
     stdout: &mut Stdout,
     title: &str,
-    rows: &[String],
+    rows: &[(String, Dress)],
     page: usize,
     locale: Locale,
 ) -> io::Result<()> {
@@ -37,13 +38,8 @@ fn draw_page(
         ResetColor
     )?;
     for (idx, row) in shown.iter().enumerate() {
-        queue!(
-            stdout,
-            MoveTo(ox + 2, oy + 3 + idx as u16),
-            SetForegroundColor(Color::White),
-            Print(clip(row, room)),
-            ResetColor
-        )?;
+        queue!(stdout, MoveTo(ox + 2, oy + 3 + idx as u16))?;
+        print_row(stdout, &clip(&row.0, room), row.1)?;
     }
     if pages > 1 {
         let footer = Messages::inventory_page_footer(page + 1, pages, locale);
@@ -59,7 +55,12 @@ fn draw_page(
 }
 
 /// Show `rows` page by page; `>` and `<` turn the page, any other key ends.
-fn show_rows(stdout: &mut Stdout, title: &str, rows: &[String], locale: Locale) -> io::Result<()> {
+fn show_rows(
+    stdout: &mut Stdout,
+    title: &str,
+    rows: &[(String, Dress)],
+    locale: Locale,
+) -> io::Result<()> {
     let mut pager = Pager::default();
     loop {
         draw_page(stdout, title, rows, pager.page, locale)?;
@@ -80,7 +81,7 @@ fn show_rows(stdout: &mut Stdout, title: &str, rows: &[String], locale: Locale) 
 /// A `PromptKind::Page`: the lines in a full-screen window; a key turns the
 /// page and Escape closes the window (C `process_text_window`). Then the
 /// screen is erased (C `tty_dismiss_nhwindow`, `erase_menu_or_text`).
-pub(crate) fn show_page(stdout: &mut Stdout, lines: &[String], more: &str) -> io::Result<()> {
+pub(crate) fn show_page(stdout: &mut impl Write, lines: &[String], more: &str) -> io::Result<()> {
     let (cols, rows) = crossterm::terminal::size().unwrap_or((80, 24));
     let room = usize::from(rows.saturating_sub(1)).max(1);
     for chunk in lines.chunks(room) {
@@ -104,7 +105,11 @@ pub(crate) fn show_page(stdout: &mut Stdout, lines: &[String], more: &str) -> io
 
 /// C `getdir`: after `?` it shows its help and asks again.
 // C: cmd.c getdir
-pub(crate) fn ask_direction(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Result<Answer> {
+pub(crate) fn ask_direction(
+    stdout: &mut Stdout,
+    app: &mut App,
+    prompt: &Prompt,
+) -> io::Result<Answer> {
     loop {
         match crate::app::ask_key(stdout, app, prompt)? {
             Answer::Text(key) if key == "?" => {
@@ -142,13 +147,17 @@ pub(crate) fn show_item_list(
     empty: &str,
     locale: Locale,
 ) -> io::Result<()> {
-    let rows: Vec<String> = if items.is_empty() {
-        vec![empty.to_string()]
+    let rows: Vec<(String, Dress)> = if items.is_empty() {
+        vec![(empty.to_string(), Dress::default())]
     } else {
-        items
-            .iter()
-            .map(|i| format!("{} - {}", i.letter, i.name))
-            .collect()
+        let row = |i: &ItemChoice| {
+            let dress = Dress {
+                symbol: i.symbol,
+                style: i.style,
+            };
+            (format!("{} - {}", i.letter, i.name), dress)
+        };
+        items.iter().map(row).collect()
     };
     show_rows(stdout, title, &rows, locale)
 }
@@ -159,6 +168,10 @@ pub(crate) fn show_help_modal(stdout: &mut Stdout, locale: Locale, seed: u64) ->
     rows.push(String::new());
     rows.push(t("tui.help_quit", locale).to_string());
     rows.push(format!("{}: {}", t("tui.seed", locale), seed));
+    let rows: Vec<(String, Dress)> = rows
+        .into_iter()
+        .map(|row| (row, Dress::default()))
+        .collect();
     show_rows(stdout, t("tui.help_title", locale), &rows, locale)
 }
 
@@ -260,16 +273,16 @@ fn draw_menu_items_at(
     for (i, row) in page.enumerate() {
         drawn = i + 1;
         queue!(stdout, MoveTo(left, oy + 1 + i as u16))?;
-        if items[row].heading {
+        let item = &items[row];
+        let line = format!("{:<width$}", lines[row]);
+        if item.heading {
             queue!(stdout, SetAttribute(Attribute::Reverse))?;
         }
-        queue!(
-            stdout,
-            SetForegroundColor(Color::White),
-            Print(format!("{:<width$}", lines[row])),
-            SetAttribute(Attribute::Reset),
-            ResetColor
-        )?;
+        let dress = Dress {
+            symbol: item.symbol,
+            style: item.style,
+        };
+        print_row(stdout, &line, dress)?;
     }
     let footer = clip(
         &menu_footer(window.page_label(), locale),

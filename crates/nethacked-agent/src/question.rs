@@ -14,7 +14,7 @@ use nethacked_types::{Coord, Direction};
 
 use crate::command::MenuItem;
 use crate::command::{Answer, MenuMode, Plan, Prompt, PromptKind, Reply as CommandReply};
-use crate::getobj::{item_prompt, Answers, Fit, ItemQuery};
+use crate::getobj::{item_prompt, next_answer, Answers, Fit, ItemQuery};
 use crate::menus::{heading, line, MenuAsk, Row};
 use crate::session::AgentSession;
 
@@ -33,18 +33,11 @@ const HIDE_SPIN_CHARS: &str = "hsq";
 fn prompt_of(q: &QuestionView, direction: bool, keys: Option<&str>) -> Option<Prompt> {
     let kind = match q.kind {
         _ if direction => PromptKind::Direction,
-        _ if keys.is_some() => PromptKind::YesNo {
-            choices: keys.unwrap_or_default().into(),
-        },
-        QuestionKind::YesNo => PromptKind::YesNo {
-            choices: "yn".into(),
-        },
-        QuestionKind::YesNoQuit => PromptKind::YesNo {
-            choices: "ynq".into(),
-        },
-        QuestionKind::YesNoAllQuit => PromptKind::YesNo {
-            choices: "ynaq".into(),
-        },
+        _ if keys.is_some() => PromptKind::yes_no(keys.unwrap_or_default(), q.default),
+        QuestionKind::YesNo => PromptKind::yes_no("yn", q.default),
+        QuestionKind::YesNoQuit => PromptKind::yes_no("ynq", q.default),
+        QuestionKind::YesNoAllQuit => PromptKind::yes_no("ynaq", q.default),
+        QuestionKind::YesNoQuitMenu => PromptKind::yes_no("ynqm", q.default),
         QuestionKind::Text => PromptKind::Text,
         QuestionKind::Position => PromptKind::Position,
         QuestionKind::Menu => return None,
@@ -104,6 +97,10 @@ pub(crate) fn menu_rows(w: &SimulationWorld, q: &QuestionView) -> Vec<Row<usize>
         let keys = [Some(row.letter), group_key(w, i)].into_iter().flatten();
         let mut item = line(row.text.clone(), String::from_iter(keys));
         item.preselected = in_use(w) == Some(i);
+        item.ticked = q.ticked.as_ref().is_some_and(|on| on.contains(&i));
+        item.symbol = (class.is_some())
+            .then(|| w.menu_glyph(Some(row.item)))
+            .flatten();
         rows.push((Some(i), item));
     }
     let below = q.heads.iter().filter(|(at, _)| *at >= q.rows.len());
@@ -144,8 +141,8 @@ fn in_use(w: &SimulationWorld) -> Option<usize> {
     modes.iter().position(|m| *m == w.options.vanq_sortmode)
 }
 
-/// The second key of row `i` of `/`'s menu (C `gch` of `add_menu`).
-// C: pager.c do_look
+/// The second key of row `i` of `/`'s menu and of `versinfo`'s (C `gch` of `add_menu`).
+// C: pager.c do_look, options.c handler_versinfo
 fn group_key(w: &SimulationWorld, i: usize) -> Option<char> {
     match &w.pending {
         Some(PendingQuestion::Ask(q)) => match &q.then {
@@ -154,6 +151,7 @@ fn group_key(w: &SimulationWorld, i: usize) -> Option<char> {
             Then::ExtList { list } if i == 1 => {
                 Some(if list.search.is_empty() { 's' } else { ':' })
             }
+            Then::Options { .. } => w.version_key(i),
             _ => None,
         },
         _ => None,
@@ -179,9 +177,10 @@ fn yes_no_reply(kind: QuestionKind, key: char) -> Option<nethacked_core::Reply> 
     use nethacked_core::Reply;
     use QuestionKind as K;
     Some(match (kind, key) {
-        (K::YesNo | K::YesNoQuit | K::YesNoAllQuit, 'y') => Reply::Yes,
-        (K::YesNo | K::YesNoQuit | K::YesNoAllQuit, 'n') => Reply::No,
-        (K::YesNoQuit | K::YesNoAllQuit, 'q') => Reply::Quit,
+        (K::YesNo | K::YesNoQuit | K::YesNoAllQuit | K::YesNoQuitMenu, 'y') => Reply::Yes,
+        (K::YesNo | K::YesNoQuit | K::YesNoAllQuit | K::YesNoQuitMenu, 'n') => Reply::No,
+        (K::YesNoQuit | K::YesNoAllQuit | K::YesNoQuitMenu, 'q') => Reply::Quit,
+        (K::YesNoQuitMenu, 'm') => Reply::Text("m".into()),
         (K::YesNoAllQuit, 'a') => Reply::All,
         _ => return None,
     })
@@ -225,12 +224,16 @@ pub fn reply_of(kind: QuestionKind, answer: &Answer) -> Option<nethacked_core::R
 fn reply_from_text(kind: QuestionKind, text: &str) -> Result<nethacked_core::Reply, String> {
     use nethacked_core::Reply;
     match kind {
-        QuestionKind::YesNo | QuestionKind::YesNoQuit | QuestionKind::YesNoAllQuit => {
+        QuestionKind::YesNo
+        | QuestionKind::YesNoQuit
+        | QuestionKind::YesNoAllQuit
+        | QuestionKind::YesNoQuitMenu => {
             let quits = kind != QuestionKind::YesNo;
             match text.trim().to_ascii_lowercase().as_str() {
                 "y" | "yes" => Ok(Reply::Yes),
                 "n" | "no" => Ok(Reply::No),
                 "q" | "quit" if quits => Ok(Reply::Quit),
+                "m" if kind == QuestionKind::YesNoQuitMenu => Ok(Reply::Text("m".into())),
                 other if quits => Err(format!("answer y, n or q, not '{other}'")),
                 other => Err(format!("answer y or n, not '{other}'")),
             }
@@ -331,8 +334,9 @@ impl AgentSession {
         };
         if let Some(at) = messages.iter().rposition(|line| *line == q.text) {
             messages.remove(at);
-            let after = observation.page_after.iter_mut().filter(|n| **n > at);
-            after.for_each(|n| *n -= 1);
+            let places = observation.page_after.iter_mut();
+            let places = places.chain(&mut observation.stop_after);
+            places.filter(|n| **n > at).for_each(|n| *n -= 1);
         }
     }
 
@@ -393,46 +397,45 @@ impl AgentSession {
             None => prompt_of(&q, direction, keys).map(|p| self.named_getdir(p)),
         };
         let Some(prompt) = prompt else {
+            let how = match q.ticked {
+                Some(_) => MenuMode::Any,
+                None => self.menu_mode(),
+            };
             let menu = MenuAsk {
                 id: "question",
                 title: q.text.clone(),
-                how: self.menu_mode(),
+                how,
             };
             let picks = menu.select(menu_rows(self.world(), &q), answers)?;
             let reply = picks.map_or(nethacked_core::Reply::Quit, nethacked_core::Reply::Picks);
             return Ok(Plan::Act(ActionAst::Answer(reply)));
         };
-        match self.take_answer(query, answers) {
-            None => {
-                let said: String = answers.said().iter().map(|l| format!("{l}  ")).collect();
-                let text = format!("{said}{}", prompt.text);
-                Err(CommandReply::Ask(Prompt { text, ..prompt }))
-            }
-            Some(a) => {
-                let typed = typed_answer(a, direction, keys.is_some(), query.is_some());
-                match reply_of(q.kind, typed.as_ref().unwrap_or(a)) {
-                    Some(r) => Ok(Plan::Act(ActionAst::Answer(r))),
-                    None => Err(crate::command::refuse("")),
-                }
-            }
+        let a = self.take_answer(query, &prompt, answers)?;
+        let typed = typed_answer(&a, direction, keys.is_some(), query.is_some());
+        match reply_of(q.kind, typed.as_ref().unwrap_or(&a)) {
+            Some(r) => Ok(Plan::Act(ActionAst::Answer(r))),
+            None => Err(crate::command::refuse("")),
         }
     }
 
-    /// The next answer. At an item prompt that takes no count, one typed with
-    /// a count is told so and passed over.
+    /// The next answer; `Err` asks `prompt`. At an item prompt that takes no
+    /// count, one typed with a count is told so and passed over.
     // C: invent.c getobj, without GETOBJ_ALLOWCNT
-    fn take_answer<'a>(
+    #[allow(clippy::result_large_err)]
+    fn take_answer(
         &self,
         query: Option<&ItemQuery>,
-        answers: &mut Answers<'a>,
-    ) -> Option<&'a Answer> {
+        prompt: &Prompt,
+        answers: &mut Answers,
+    ) -> Result<Answer, CommandReply> {
         let countless = query.is_some_and(|q| !q.allow_count);
+        let hands = query.map_or(Fit::Exclude, |q| q.hands);
         loop {
-            match answers.take()? {
-                Answer::ItemCount(_, count) if countless && *count > 0 => {
+            match next_answer(self.world(), prompt, hands, answers)? {
+                Answer::ItemCount(_, count) if countless && count > 0 => {
                     answers.say(Messages::no_count_allowed(self.world().locale));
                 }
-                answer => return Some(answer),
+                answer => return Ok(answer),
             }
         }
     }

@@ -11,7 +11,9 @@ pickup_thrown pickup_types pile_limit price_quotes pushweapon quick_farsight res
 safe_wait showrace sortdiscoveries sortloot sortpack sortvanquished spot_monsters tips travel verbose
 whatis_coord whatis_filter whatis_menu whatis_moveskip blind deaf nudist pauper reroll legacy
 catname dogname horsename bones disclose playmode scores tombstone toptenwin tutorial color dark_room
-hilite_pile lit_corridor showdamage""".split()
+hilite_pile lit_corridor showdamage altmeta armorstatus force_invmenu hitpointbar menucolors query_menu
+showvers terrainstatus weaponstatus menu_objsyms number_pad perminv_mode perm_invent statuslines
+versinfo""".split()
 
 TEXTS = ["help", "hh", "keyhelp", "opthelp", "optmenu", "history", "license"]
 
@@ -116,6 +118,12 @@ def compound_defaults(c, classes):
         "whatis_coord": {"NONE": "n"}[need(r"iflags\.getpos_coords = GPCOORDS_(\w+);")],
         # no line sets it at the start: `iflags` is zeroed, and that is GFILTER_NONE
         "whatis_filter": {"0": "n"}[re.search(r"GFILTER_NONE = (\d+),", (c / "include" / "flag.h").read_text())[1]],
+        "menu_objsyms": need(r"set_menuobjsyms_flags\((\d+)\);\s*return optn_ok;"),
+        # `iflags` is zeroed: the keys of letters, and InvOptNone
+        "number_pad": "0", "perminv_mode": "0",
+        "statuslines": need(r"iflags\.wc2_statuslines = (\d+);"),
+        # this game has no branch of its own to name
+        "versinfo": str(define(c, "include/flag.h", need(r"dflt = have_branch \? VI_BRANCH : (VI_NUMBER);"))["value"]),
     }
 
 
@@ -149,6 +157,21 @@ def option_tables(c, classes):
     return {"options": options, **value_tables(c)}
 
 
+def style_names(c):
+    """`colornames[]` and `attrnames[]` of coloratt.c: the names in C's order, the aliases last."""
+    src = (c / "src" / "coloratt.c").read_text()
+    values = {n: int(v) for f in ("color.h", "wintype.h") for n, v in
+              re.findall(r"^#define ((?:CLR|ATR)_\w+|NO_COLOR)\s+(\d+)", (c / "include" / f).read_text(), re.M)}
+    out = {}
+    for table, decl in (("color_names", "colornames"), ("attr_names", "attrnames")):
+        body = re.search(rf"{decl}\[\] = \{{(.*?)\n\}};", src, re.S)[1]
+        listed, _, aliases = body.partition("(const char *) 0")
+        out[table] = [{"name": n, "value": values[v], "alias": alias, "src": "src/coloratt.c"}
+                      for part, alias in ((listed, False), (aliases, True))
+                      for n, v in re.findall(r'\{ "([^"]*)", (\w+) \}', part)]
+    return out
+
+
 def value_tables(c):
     """The values of the compound options, from the tables of options.c."""
     src = (c / "src" / "options.c").read_text()
@@ -163,6 +186,17 @@ def value_tables(c):
         paranoia.append({"name": literal(a[0]), "min_len": int(a[1]), "synonym": syn,
                          "syn_len": int(a[3]), "mask": mask, "help": literal(a[4]), "src": "src/options.c"})
 
+    def columns(decl, count):
+        body = re.search(rf"{decl} = \{{(.*?)\n\}};", re.sub(r"/\*.*?\*/", "", src, flags=re.S), re.S)[1]
+        body = re.sub(r"#ifdef TTY_PERM_INVENT.*?#else(.*?)#endif", r"\1", body, flags=re.S)
+        rows = [split_args("(" + r + ")", 0) for r in re.findall(r"\{(.*?)\}", body, re.S)]
+        return [[literal(f) for f in row[-count:]] for row in rows]
+
+    names = {"objsym_modes": [{"name": n, "help": h, "src": "src/options.c"}
+                              for n, h in columns(r"objsymvals\[\]", 2)],
+             "perminv_modes": [{"name": n, "synonym": s, "help": h, "src": "src/options.c"}
+                               for n, s, h in columns(r"\*perminv_modes\[\]\[3\]", 3)]}
+
     def strings(decl):
         body = re.search(rf"{decl}\[\](?:\[2\])? = \{{(.*?)\n\}};", src, re.S)[1]
         rows = re.findall(r'\{\s*"([^"]*)",\s*"([^"]*)"\s*\}', body)
@@ -173,7 +207,7 @@ def value_tables(c):
                           ("sortloot_types", r"\*sortltype"))}
     consts = flag_bits(flag_h, "PARANOID") + flag_bits(flag_h, "AUTOUNLOCK") + [
         define(c, "src/options.c", "PILE_LIMIT_DFLT"), define(c, "include/sym.h", "WARNCOUNT")]
-    return {"paranoia": paranoia, **lists, "option_consts": consts}
+    return {"paranoia": paranoia, **lists, **names, **style_names(c), "option_consts": consts}
 
 
 def encyclopedia(c):

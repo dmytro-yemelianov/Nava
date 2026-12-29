@@ -29,6 +29,8 @@ pub enum AskForm {
     YesNoQuit,
     /// `nyaq`.
     YesNoAllQuit,
+    /// `yn_function` with "ynq m": [`Said::Line`] is the `m`.
+    YesNoQuitMenu,
     /// A line of text (`getlin`).
     Line,
     /// A menu of rows.
@@ -204,6 +206,9 @@ pub struct AskQuestion {
     pub prompt: String,
     pub form: AskForm,
     pub then: Then,
+    /// The default of the `yn_function` that asks it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub default: Option<char>,
     /// The energy the command spent before it asked.
     pub spent: u32,
 }
@@ -214,6 +219,7 @@ impl AskQuestion {
             AskForm::YesNo => (QuestionKind::YesNo, Vec::new(), Vec::new()),
             AskForm::YesNoQuit => (QuestionKind::YesNoQuit, Vec::new(), Vec::new()),
             AskForm::YesNoAllQuit => (QuestionKind::YesNoAllQuit, Vec::new(), Vec::new()),
+            AskForm::YesNoQuitMenu => (QuestionKind::YesNoQuitMenu, Vec::new(), Vec::new()),
             AskForm::Line => (QuestionKind::Text, Vec::new(), Vec::new()),
             AskForm::Menu { rows, heads } => (QuestionKind::Menu, rows.clone(), heads.clone()),
         };
@@ -222,7 +228,9 @@ impl AskQuestion {
             kind,
             rows,
             heads,
+            default: self.default,
             browse: None,
+            ticked: None,
         }
     }
 }
@@ -232,9 +240,10 @@ fn said(form: &AskForm, reply: Reply) -> Option<Said> {
     use AskForm as F;
     Some(match (form, reply) {
         (F::YesNo, Reply::Quit) => Said::No,
-        (F::YesNo | F::YesNoQuit | F::YesNoAllQuit, Reply::Yes) => Said::Yes,
-        (F::YesNo | F::YesNoQuit | F::YesNoAllQuit, Reply::No) => Said::No,
-        (F::YesNoQuit | F::YesNoAllQuit, Reply::Quit) => Said::Quit,
+        (F::YesNo | F::YesNoQuit | F::YesNoAllQuit | F::YesNoQuitMenu, Reply::Yes) => Said::Yes,
+        (F::YesNo | F::YesNoQuit | F::YesNoAllQuit | F::YesNoQuitMenu, Reply::No) => Said::No,
+        (F::YesNoQuit | F::YesNoAllQuit | F::YesNoQuitMenu, Reply::Quit) => Said::Quit,
+        (F::YesNoQuitMenu, Reply::Text(key)) if key == "m" => Said::Line(key),
         (F::YesNoAllQuit, Reply::All) => Said::All,
         (F::Line, Reply::Text(line)) => Said::Line(line),
         (F::Line, Reply::Quit) => Said::Quit,
@@ -247,12 +256,27 @@ fn said(form: &AskForm, reply: Reply) -> Option<Said> {
 impl SimulationWorld {
     /// Asks `prompt` in `form`; `then` goes on with the answer.
     pub(crate) fn ask(&mut self, prompt: String, form: AskForm, then: Then) {
+        // C: hack.h y_n, ynq, nyaq
+        let default = match form {
+            AskForm::YesNo | AskForm::YesNoAllQuit => Some('n'),
+            AskForm::YesNoQuit | AskForm::YesNoQuitMenu => Some('q'),
+            AskForm::Line | AskForm::Menu { .. } => None,
+        };
         self.pending = Some(PendingQuestion::Ask(AskQuestion {
             prompt,
             form,
             then,
+            default,
             spent: 0,
         }));
+    }
+
+    /// [`Self::ask`] for a `yn_function` that is not C's macro: `default` is its own.
+    pub(crate) fn ask_or(&mut self, default: char, prompt: String, form: AskForm, then: Then) {
+        self.ask(prompt, form, then);
+        if let Some(PendingQuestion::Ask(q)) = &mut self.pending {
+            q.default = Some(default);
+        }
     }
 
     /// The answer to [`PendingQuestion::Ask`].

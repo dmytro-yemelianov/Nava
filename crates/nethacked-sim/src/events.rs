@@ -104,6 +104,13 @@ pub enum GameEvent {
     MsgHistory {
         text: String,
     },
+    /// The next `LogMessage` is C's `urgent_pline`: no `MSGTYPE` hides it, and an Escape at
+    /// `--More--` does not drop it.
+    Urgent,
+    /// The next `LogMessage` is a line of `:`: no `MSGTYPE` hides it. Said only while there
+    /// are message types.
+    // C: invent.c look_here, hide_unhide_msgtypes
+    Unhidden,
     /// C `doprev_message` (`^P`) from a queue: the host, which keeps the last lines, shows them.
     PrevMessages,
     /// A page C shows in a window: its title and lines.

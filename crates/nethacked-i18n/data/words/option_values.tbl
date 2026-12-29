@@ -80,3 +80,70 @@ by monster class, high to low level within class|за класом монстр�
 by monster class, low to high level within class|за класом монстра, у межах класу від нижчого рівня
 by count, high to low, by internal index within tied count|за кількістю від більшої, при рівності за внутрішнім номером
 by count, low to high, by internal index within tied count|за кількістю від меншої, при рівності за внутрішнім номером
+headers|заголовки
+entries|рядки
+both|обидва
+conditional|за потреби
+one-or-other|одне з двох
+don't show object symbols in menus|не показувати символів предметів у меню
+show object symbols in menu header lines|показувати символи в заголовках меню
+show object symbols in individual menu entries|показувати символи в рядках меню
+show object symbols in headers and menu entries|показувати символи в заголовках і рядках
+show objsyms in entries if no headers are shown|показувати символи в рядках, якщо немає заголовків
+show objsyms in header, in entries if no header|показувати символи в заголовках, а без них у рядках
+0=off|0=вимкнено
+1=on|1=увімкнено
+2=on, MSDOS compatible|2=увімкнено, як у MSDOS
+3=on, phone-style layout|3=увімкнено, як на телефоні
+4=on, phone layout, MSDOS compatible|4=увімкнено, як на телефоні, як у MSDOS
+-1=off, y & z swapped|-1=вимкнено, y та z переставлено
+ 0 (off)| 0 (вимкнено)
+ 1 (on)| 1 (увімкнено)
+ 2 (on, MSDOS compatible)| 2 (увімкнено, як у MSDOS)
+ 3 (on, phone-style digit layout)| 3 (увімкнено, цифри як на телефоні)
+ 4 (on, phone-style layout, MSDOS compatible)| 4 (увімкнено, як на телефоні, як у MSDOS)
+-1 (off, 'z' to move upper-left, 'y' to zap wands)|-1 (вимкнено, «z» веде вгору ліворуч, «y» змахує жезлом)
+in-use|вжиток
+no permanent inventory window|без постійного вікна речей
+all inventory except for gold|усі речі, крім золота
+full inventory including gold|усі речі разом із золотом
+subset: items currently in use|частина: речі, що зараз у вжитку
+all invent except for gold ('perm_invent' is Off)|усі речі, крім золота («perm_invent» вимкнено)
+full invent including gold ('perm_invent' is Off)|усі речі разом із золотом («perm_invent» вимкнено)
+subset: items in use ('perm_invent' is Off)|частина: речі у вжитку («perm_invent» вимкнено)
+name|назва
+branch|гілка
+number|номер
+name+branch|назва+гілка
+name+number|назва+номер
+branch+number|гілка+номер
+name+branch+number|назва+гілка+номер
+version number|номер версії
+game name|назва гри
+(not applicable)|(немає)
+black|чорний
+red|червоний
+green|зелений
+brown|коричневий
+blue|синій
+magenta|пурпуровий
+cyan|бірюзовий
+gray|сірий
+orange|помаранчевий
+light green|світло-зелений
+yellow|жовтий
+light blue|світло-синій
+light magenta|світло-пурпуровий
+light cyan|світло-бірюзовий
+white|білий
+no color|без кольору
+bold|жирний
+dim|тьмяний
+italic|курсив
+underline|підкреслений
+blink|блимання
+inverse|обернений
+Show message normally|Показувати як звичайно
+Hide message|Не показувати
+Prompt for more after the message|Чекати клавіші після повідомлення
+Do not repeat the message|Не повторювати

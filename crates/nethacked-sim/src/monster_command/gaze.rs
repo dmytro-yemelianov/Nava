@@ -219,7 +219,7 @@ impl SimulationWorld {
         if id == Some(M::MEDUSA) {
             self.gaze_line(GazeLine::BadIdea, mtmp, events);
             // as if gazing at a sleeping anything is fruitful...
-            say(events, Messages::petrification_death(self.locale));
+            self.say_urgent(events, Messages::petrification_death(self.locale));
             let killer = Killer::by("deliberately meeting Medusa's gaze");
             events.extend(self.end_game(EndHow::Stoning, killer));
         }
