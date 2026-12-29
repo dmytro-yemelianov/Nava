@@ -148,6 +148,7 @@ jobs:
       - run: python3 scripts/tests/test_find_data_copies.py
       - run: python3 scripts/tests/test_find_name_tests.py
       - run: python3 scripts/tests/test_check_parity_evidence.py
+      - run: python3 scripts/tests/test_parity_summary.py
       - run: python3 scripts/tests/test_clean_targets.py
       - run: python3 scripts/tests/test_gen_mondata.py
       - run: python3 scripts/tests/test_check_lane.py
