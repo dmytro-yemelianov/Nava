@@ -122,14 +122,11 @@ impl SimulationWorld {
         self.arena.items[obj].obj.ghostly = false;
     }
 
-    /// Whether the file's level is one that a game can hold: its map has C's size, its worms
-    /// have their numbers, its texts stand on a line, and no container is in itself.
+    /// Whether the file's level is one that a game can hold (its map has C's size by its
+    /// reading): its worms have their numbers, its texts stand on a line, and no container is in itself.
     pub(super) fn is_whole(body: &BonesBody) -> bool {
         let level = &body.level;
-        let columns = &level.level.tiles;
-        if columns.len() != nethacked_types::COLNO
-            || columns.iter().any(|c| c.len() != nethacked_types::ROWNO)
-            || body.worms.segments.len() != crate::worm::Worms::default().segments.len()
+        if body.worms.segments.len() != crate::worm::Worms::default().segments.len()
             || body.worms.growtime.len() != body.worms.segments.len()
         {
             return false;
