@@ -6,7 +6,7 @@
 use nethacked_arena::{ActorId, ItemLocation};
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop, WornMask};
-use nethacked_sim::oracle::{hero_diff, load_mhitm_table, replay_mhitm, MhitmRow};
+use nethacked_replay::{hero_diff, load_mhitm_table, replay_mhitm, MhitmRow};
 use nethacked_sim::progress::{A_CON, A_DEX, A_INT, A_STR, A_WIS};
 use nethacked_sim::{Buc, SimulationWorld};
 use nethacked_types::{AttackType, DamageType, Skill, SkillLevel};

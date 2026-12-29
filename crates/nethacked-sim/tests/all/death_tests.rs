@@ -13,8 +13,8 @@ use death::{agrees, deaths, Death};
 use gear::{give_worn, monster, said};
 use nethacked_arena::{ActorId, ActorSpecies, ItemLocation};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as Pm, WornMask};
+use nethacked_replay::{sq_diff, sq_fields};
 use nethacked_sim::mdeath::{KilledHow, XKILL_GIVEMSG};
-use nethacked_sim::oracle::{sq_diff, sq_fields};
 use nethacked_sim::{Buc, Coord, SimulationWorld};
 use nethacked_types::DamageType;
 use pack_hero::hero;
@@ -97,7 +97,7 @@ fn every_kill_of_a_pet_in_the_death_traces_agrees() {
             let [m_id] = gone.as_slice() else {
                 continue; // which newt it was is not known
             };
-            let Some(mon) = nethacked_sim::oracle::mon_by_id(&d.world, *m_id) else {
+            let Some(mon) = nethacked_replay::mon_by_id(&d.world, *m_id) else {
                 continue;
             };
             let how = KilledHow::Attack(DamageType::Phys);
@@ -186,8 +186,8 @@ fn a_pet_lets_go_of_all_but_what_it_wears_and_wields() {
 }
 
 /// Draws of the shape of [`gear::tape`].
-fn w_tape(draws: &[(&str, i64, i64)]) -> Vec<nethacked_sim::oracle::Draw> {
-    let draw = |(func, arg, result): &(&str, i64, i64)| nethacked_sim::oracle::Draw {
+fn w_tape(draws: &[(&str, i64, i64)]) -> Vec<nethacked_replay::Draw> {
+    let draw = |(func, arg, result): &(&str, i64, i64)| nethacked_replay::Draw {
         func: (*func).into(),
         args: vec![*arg],
         result: *result,

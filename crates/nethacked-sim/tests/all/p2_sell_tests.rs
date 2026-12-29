@@ -83,7 +83,7 @@ fn gold_given_pays_the_debt_and_the_rest_is_credit() {
 
 /// The draws of a call in C's order: function, argument, result.
 fn tape(w: &mut SimulationWorld, draws: &[(&str, i64, i64)]) {
-    let draw = |(func, arg, result): &(&str, i64, i64)| nethacked_sim::oracle::Draw {
+    let draw = |(func, arg, result): &(&str, i64, i64)| nethacked_replay::Draw {
         func: (*func).into(),
         args: vec![*arg],
         result: *result,

@@ -8,7 +8,7 @@
 use nethacked_agent::{AgentSession, Answer, Command, Reply};
 use nethacked_arena::ItemLocation;
 use nethacked_data::ItemKindId as K;
-use nethacked_sim::oracle::{self, TraceEvent};
+use nethacked_replay::{self as oracle, TraceEvent};
 use nethacked_sim::SimulationWorld;
 use nethacked_types::{Buc, Locale};
 

@@ -6,7 +6,7 @@
 use nethacked_arena::{CorpseSpecies, ItemId, ItemLocation, ItemRecord};
 use nethacked_data::{item_archetype_by_name, objclass, ItemKindId, MonsterSpeciesId, ObjIdx};
 use nethacked_data::{CharacterConfig, RaceId, RoleId};
-use nethacked_sim::oracle::{self, probe_field, Draw, Trace, TraceEvent};
+use nethacked_replay::{self as oracle, probe_field, Draw, Trace, TraceEvent};
 use nethacked_sim::SimulationWorld;
 use nethacked_types::{generated::grammar::SIR_TERRY_NOVELS, Buc};
 

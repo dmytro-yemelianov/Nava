@@ -7,7 +7,7 @@ use nethacked_data::symbols::cmap::{S_altar, S_hcdoor, S_ndoor, S_tree, S_vcdoor
 use nethacked_data::{
     create_item_record, create_monster_record, ItemKindId as K, MonsterSpeciesId as Pm, Prop,
 };
-use nethacked_sim::oracle::{load_table, SightRow, Table, TableGroup};
+use nethacked_replay::{load_table, SightRow, Table, TableGroup};
 use nethacked_sim::sight::{
     UTrapType, MONSEEN_DETECT, MONSEEN_INFRAVIS, MONSEEN_NORMAL, MONSEEN_SEEINVIS, MONSEEN_TELEPAT,
     MONSEEN_XRAYVIS,

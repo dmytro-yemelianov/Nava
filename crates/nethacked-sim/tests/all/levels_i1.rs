@@ -2,7 +2,7 @@
 //! whole, a test for each file; every level file of the game loaded at its own place; and the
 //! errors of a broken file.
 
-use nethacked_sim::oracle::LevelMode;
+use nethacked_replay::LevelMode;
 
 use super::levels_l4::assert_agrees;
 use super::levels_m2::assert_ransacked;

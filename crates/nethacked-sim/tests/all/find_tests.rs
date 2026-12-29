@@ -6,7 +6,7 @@
 use nethacked_arena::{ActorId, MApType};
 use nethacked_core::{ActionAst, Reply};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
-use nethacked_sim::oracle::{self, replay_turns};
+use nethacked_replay::{self as oracle, replay_turns};
 use nethacked_sim::{GameEvent, SimulationWorld};
 use nethacked_types::{Coord, Direction};
 

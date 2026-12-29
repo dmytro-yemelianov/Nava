@@ -107,10 +107,10 @@ class Fields(Tree):
     def build(self, hero_rs, mon_rs):
         self.put("docs/superpowers/plans/2026-12-19-m5b-x.md", "### Task S9: r\n")
         self.put("scripts/oracle/oraclestate.h", self.H + self.M)
-        self.put("crates/nethacked-sim/src/oracle/hero.rs", hero_rs)
-        self.put("crates/nethacked-sim/src/oracle/hero_state.rs", 'const HELD: [&str; 1] = [\n    "multi_reason",\n];\n')
-        self.put("crates/nethacked-sim/src/oracle/mon_fields.rs", mon_rs)
-        self.put("crates/nethacked-sim/src/oracle/shop_state.rs", 'const NUMS3: [(&str, Get, Set); 0] = [\n];\nconst ROOM_LISTS: [&str; 0] = [];\n')
+        self.put("crates/nethacked-replay/src/hero.rs", hero_rs)
+        self.put("crates/nethacked-replay/src/hero_state.rs", 'const HELD: [&str; 1] = [\n    "multi_reason",\n];\n')
+        self.put("crates/nethacked-replay/src/mon_fields.rs", mon_rs)
+        self.put("crates/nethacked-replay/src/shop_state.rs", 'const NUMS3: [(&str, Get, Set); 0] = [\n];\nconst ROOM_LISTS: [&str; 0] = [];\n')
         return [(a, b) for a, b, _ in load("check-oracle-fields").find(self.root)]
 
     NUMS = 'const NUMS: [(&str, Get, Set); 2] = [\n    ("x", a, b),\n    ("multi", a, b),\n];\nconst NUMS2: [(&str, Get, Set); 1] = [\n    ("ulevel", a, b),\n];\n'

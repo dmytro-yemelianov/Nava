@@ -3,7 +3,9 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use nethacked_sim::oracle::{self, replay_calls, stub_call, CallArgs, CallOutcome, CallReport};
+use nethacked_replay::{
+    self as oracle, replay_calls, stub_call, CallArgs, CallOutcome, CallReport,
+};
 use nethacked_sim::SimulationWorld;
 
 /// What the replay of one function over many traces gave.

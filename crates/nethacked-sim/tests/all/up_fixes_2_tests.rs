@@ -7,10 +7,10 @@ use nethacked_core::{ActionAst, Reply};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop};
 use nethacked_dungeon::room::{rtype::SHOPBASE, Room};
 use nethacked_dungeon::{Rect, RoomType};
+use nethacked_replay::{self as oracle, replay_turns};
 use nethacked_sim::mdeath::XKILL_GIVEMSG;
 use nethacked_sim::mon_types::DogFood;
 use nethacked_sim::object_timers::{ObjectTimerKind, ObjectTimerTarget};
-use nethacked_sim::oracle::{self, replay_turns};
 use nethacked_sim::{GameEvent, Killer, SimulationWorld};
 use nethacked_types::{Direction, Locale, Tile, TrapType};
 

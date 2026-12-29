@@ -3,8 +3,8 @@
 
 use nethacked_arena::ItemLocation;
 use nethacked_data::{item_color, objclass, ItemKindId as K, Material, ObjIdx};
+use nethacked_replay::{self as oracle, probe_field, Draw, Trace, TraceEvent};
 use nethacked_sim::obj_classes::ObjClasses;
-use nethacked_sim::oracle::{self, probe_field, Draw, Trace, TraceEvent};
 use nethacked_sim::{Buc, SimulationWorld};
 use nethacked_types::ItemClass;
 

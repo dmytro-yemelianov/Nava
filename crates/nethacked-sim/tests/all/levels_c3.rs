@@ -4,7 +4,7 @@
 use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_core::ActionAst;
 use nethacked_data::{create_item_record, ItemKindId as K, MonsterSpeciesId as Pm};
-use nethacked_sim::oracle::{self, Draw, TraceEvent};
+use nethacked_replay::{self as oracle, Draw, TraceEvent};
 use nethacked_sim::world::SimulationWorld;
 use nethacked_types::{BranchId, Buc, Coord};
 

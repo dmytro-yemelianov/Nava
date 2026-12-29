@@ -7,9 +7,9 @@ use std::panic::{catch_unwind, AssertUnwindSafe};
 use nethacked_arena::{ActorId, ItemId, ItemLocation};
 use nethacked_dungeon::room::rtype::*;
 use nethacked_dungeon::Room;
+use nethacked_replay::{level_diffs, Draw, LevelMode, LevelTrace, Mark, Reach, Seg, TapeMiss};
 use nethacked_sim::object_timers::ObjectTimerTarget;
 use nethacked_sim::options::PlayMode;
-use nethacked_sim::oracle::{level_diffs, Draw, LevelMode, LevelTrace, Mark, Reach, Seg, TapeMiss};
 use nethacked_sim::SimulationWorld;
 use nethacked_types::{Coord, Tile};
 

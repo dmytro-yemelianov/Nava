@@ -28,4 +28,5 @@ oracle = []
 
 [dev-dependencies]
 nethacked-sim = { path = ".", features = ["oracle"] }
+nethacked-replay = { path = "../nethacked-replay" }
 proptest = "1.5"

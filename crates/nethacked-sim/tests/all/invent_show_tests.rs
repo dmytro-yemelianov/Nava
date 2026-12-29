@@ -7,7 +7,8 @@ mod support;
 use nethacked_arena::{CorpseSpecies, ItemId, ItemLocation};
 use nethacked_data::{item_color, monster_color, ItemKindId as K, MonsterSpeciesId as M, NO_COLOR};
 use nethacked_i18n::Messages;
-use nethacked_sim::{oracle, InvRow, InvView, SimulationWorld};
+use nethacked_replay as oracle;
+use nethacked_sim::{InvRow, InvView, SimulationWorld};
 use nethacked_types::{ItemClass, Locale};
 use support::{carry, floor, hero, letters, set_look, steps, texts, HERE};
 #[allow(dead_code)]

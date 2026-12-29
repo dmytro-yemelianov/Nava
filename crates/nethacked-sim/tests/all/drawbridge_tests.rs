@@ -3,7 +3,7 @@
 use nethacked_arena::ItemLocation;
 use nethacked_data::{create_item_record, create_monster_record};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
-use nethacked_sim::oracle::{load, replay_turns};
+use nethacked_replay::{load, replay_turns};
 use nethacked_sim::{ActionAst, GameEvent, Tile, WornMask};
 use nethacked_types::{Buc, Coord, Direction};
 use rand::SeedableRng;

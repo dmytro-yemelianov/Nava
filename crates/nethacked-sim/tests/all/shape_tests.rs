@@ -346,7 +346,7 @@ fn a_shapeshifter_takes_a_nasty_form_or_the_one_below_it() {
     ] {
         let mut w = hero();
         let mon = shifter(&mut w, cham.c_name(), cham);
-        let rn2 = |arg, result| nethacked_sim::oracle::Draw {
+        let rn2 = |arg, result| nethacked_replay::Draw {
             func: "rn2".into(),
             args: vec![arg],
             result,

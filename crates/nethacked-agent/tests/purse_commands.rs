@@ -6,7 +6,7 @@ use nethacked_agent::{AgentSession, Answer, Command, Prompt, PromptKind, Reply};
 use nethacked_arena::ItemLocation;
 use nethacked_data::{ItemKindId as K, RoleId};
 use nethacked_i18n::Messages;
-use nethacked_sim::oracle::{self, Draw, TraceEvent};
+use nethacked_replay::{self as oracle, Draw, TraceEvent};
 use nethacked_sim::{Buc, Direction, SimulationWorld, Tile};
 use nethacked_types::{Coord, Locale};
 

@@ -3,8 +3,8 @@
 use nethacked_arena::{ActorId, ItemId, ItemLocation};
 use nethacked_core::QuestProgress;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
+use nethacked_replay::Draw;
 use nethacked_sim::mon_types::MmFlags;
-use nethacked_sim::oracle::Draw;
 use nethacked_sim::{ActionAst, SimulationWorld};
 use nethacked_types::{Alignment, BranchId, Coord, Direction};
 

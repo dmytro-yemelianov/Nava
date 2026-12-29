@@ -72,6 +72,7 @@ graph TD
     agent --> wasm
     data --> pack[nethacked-pack<br/>rule pack format and CLI]
     sim --> handbook[nethacked-handbook<br/>the handbook's data]
+    sim --> replay[nethacked-replay<br/>the replay of C traces, tests only]
 ```
 
 | Crate | Lines | Role |
@@ -89,6 +90,7 @@ graph TD
 | [nethacked-wasm](../crates/nethacked-wasm/src/lib.rs) | 3,736 | `wasm-bindgen` API used by `web/index.html` |
 | [nethacked-pack](../crates/nethacked-pack/src/) | 2,937 | The rule pack format and the `nethacked-pack` CLI |
 | [nethacked-handbook](../crates/nethacked-handbook/src/) | 966 | Makes the data of the handbook (`web/handbook/data`) from the engine's tables and generated levels |
+| [nethacked-replay](../crates/nethacked-replay/src/) | 13,000 | Replays C oracle traces against the engine; a dev-dependency only, and not a default member |
 
 ### 3.2 Layering rules
 
@@ -320,7 +322,7 @@ The [formal mechanics spec](formal-mechanics-spec.md#known-divergences-from-neth
 ### 7.3 Structural simplifications
 
 - **Turns.** Each monster has its own movement, set by `mcalcmove` with its random rounding, and the hero's gain follows C's `u_calc_moveamt` ([turns.rs](../crates/nethacked-sim/src/turns.rs)).
-- **RNG streams.** NetHackED does not try to reproduce C's random number stream: it uses ChaCha8 where C uses ISAAC64. Fidelity is at the level of formulas and distributions, and the code aims to draw a random number only where C draws one, with C's bound, and traces recorded from C are replayed against those draws ([oracle/](../crates/nethacked-sim/src/oracle.rs)).
+- **RNG streams.** NetHackED does not try to reproduce C's random number stream: it uses ChaCha8 where C uses ISAAC64. Fidelity is at the level of formulas and distributions, and the code aims to draw a random number only where C draws one, with C's bound, and traces recorded from C are replayed against those draws ([nethacked-replay](../crates/nethacked-replay/src/), with the tape in [oracle.rs](../crates/nethacked-sim/src/oracle.rs)).
 
 ### 7.4 Determinism, replay and save compatibility
 

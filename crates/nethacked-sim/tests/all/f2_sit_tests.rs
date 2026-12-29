@@ -12,7 +12,7 @@ mod walk;
 use nethacked_arena::{ActorSex, CorpseSpecies};
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop, RoleId, WornMask};
-use nethacked_sim::oracle::{self, replay_turns};
+use nethacked_replay::{self as oracle, replay_turns};
 use nethacked_sim::question::PendingQuestion;
 use nethacked_sim::sight::UTrapType;
 use nethacked_sim::{ActionAst, GameEvent, SimulationWorld};

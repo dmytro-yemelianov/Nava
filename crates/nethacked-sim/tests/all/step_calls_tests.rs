@@ -12,7 +12,7 @@ mod stacks;
 mod walk;
 
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop, WornMask};
-use nethacked_sim::oracle::Draw;
+use nethacked_replay::Draw;
 use nethacked_sim::{ActionAst, RunMode, SimulationWorld};
 use nethacked_types::{Coord, Direction, DoorState, Tile};
 use stacks::{act, carry, hero, HERE};

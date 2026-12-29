@@ -6,8 +6,8 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 use nethacked_arena::ActorSex;
 use nethacked_data::{get_patron_deity, CharacterConfig, Gender, RaceId, RoleId};
+use nethacked_replay::{self as oracle, Draw, Trace, TraceEvent};
 use nethacked_sim::mon_types::MmFlags;
-use nethacked_sim::oracle::{self, Draw, Trace, TraceEvent};
 use nethacked_sim::{SimulationWorld, WornMask};
 use nethacked_types::{Alignment, Skill, Tile};
 

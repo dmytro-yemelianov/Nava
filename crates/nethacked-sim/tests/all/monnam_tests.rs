@@ -7,7 +7,7 @@ use nethacked_data::{create_monster_record, MonsterSpeciesId as Pm, Prop, WornMa
 use nethacked_i18n::monnam::{
     self, x_monnam, Article, MonsterView, AUGMENT_IT, EXACT_NAME, SUPPRESS_IT, SUPPRESS_NAME,
 };
-use nethacked_sim::oracle::{load_table, StateLine};
+use nethacked_replay::{load_table, StateLine};
 use nethacked_sim::{ActionAst, GameEvent, SimulationWorld};
 use nethacked_types::{BranchId, Coord, Direction, Locale, Tile, COLNO, ROWNO};
 #[allow(dead_code)]

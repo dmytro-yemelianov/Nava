@@ -4,7 +4,7 @@
 use nethacked_data::map_glyph;
 use nethacked_data::symbols::{cmap::*, MAP_SYMS};
 use nethacked_dungeon::{DungeonLevel, WM_MASK};
-use nethacked_sim::oracle::{self, plane, StateLine, TraceEvent};
+use nethacked_replay::{self as oracle, plane, StateLine, TraceEvent};
 use nethacked_sim::walls::wall_angle;
 use nethacked_sim::SimulationWorld;
 use nethacked_types::{Coord, DbDir, DbUnder, DoorState, Tile, WallType, COLNO, ROWNO};

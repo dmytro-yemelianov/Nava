@@ -1,13 +1,14 @@
-//! M5a X3: the loader of monster traces (`nethacked_sim::oracle`).
+//! M5a X3: the loader of monster traces (`nethacked_replay`).
 //!
 //! The twelve `*_replays_*` tests show how a card calls `replay_calls` for its
 //! function; the stubs of X1 stand in until the card ports the function.
 
 use std::collections::BTreeSet;
 
-use nethacked_sim::oracle::{
-    self, block_of, load_table, mon_diff, replay_calls, replay_turns, stub_call, world_from_trace,
-    CallReport, DiffKind, MonLine, StateLine, Trace, TraceEvent, SKIPPED_MON_FIELDS,
+use nethacked_replay::{
+    self as oracle, block_of, load_table, mon_diff, replay_calls, replay_turns, stub_call,
+    world_from_trace, CallReport, DiffKind, MonLine, StateLine, Trace, TraceEvent,
+    SKIPPED_MON_FIELDS,
 };
 
 /// The monsters of a trace's first block, each as its first line.

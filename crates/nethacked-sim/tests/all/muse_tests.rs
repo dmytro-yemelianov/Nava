@@ -23,10 +23,10 @@ use nethacked_data::items::OBJCLASSES;
 use nethacked_data::mondata::{is_animal, mindless, nohands};
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::{objclass, ItemKindId as K, MonsterSpeciesId as Pm, ObjIdx, Prop, WornMask};
+use nethacked_replay::{CallArgs, CallOutcome, CallRet, Draw};
 use nethacked_sim::monmove::lined::{
     M_SEEN_ACID, M_SEEN_COLD, M_SEEN_ELEC, M_SEEN_FIRE, M_SEEN_MAGR, M_SEEN_REFL, M_SEEN_SLEEP,
 };
-use nethacked_sim::oracle::{CallArgs, CallOutcome, CallRet, Draw};
 use nethacked_sim::{Buc, Coord, SimulationWorld, Tile};
 use nethacked_types::{BranchId, DoorState, TrapRecord, TrapType};
 use pack_hero::{carry_spe, hero, new_object};

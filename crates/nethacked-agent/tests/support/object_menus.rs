@@ -4,7 +4,7 @@
 use nethacked_agent::{AgentSession, Answer, Command, Prompt, PromptKind, Reply};
 use nethacked_arena::{CorpseSpecies, ItemId, ItemLocation};
 use nethacked_data::{ItemKindId as K, ObjIdx, RoleId};
-use nethacked_sim::oracle::{self, TraceEvent};
+use nethacked_replay::{self as oracle, TraceEvent};
 use nethacked_sim::{Buc, SimulationWorld};
 
 #[allow(unused_imports)] // pack_hero reaches the hero of the test through `super::one_hero`

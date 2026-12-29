@@ -6,7 +6,7 @@
 use nethacked_arena::ItemId;
 use nethacked_core::Reply;
 use nethacked_data::{ItemKindId as K, Prop, WornMask};
-use nethacked_sim::oracle;
+use nethacked_replay as oracle;
 use nethacked_sim::{ActionAst, Attr, SimulationWorld};
 use nethacked_types::Buc;
 

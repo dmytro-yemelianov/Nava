@@ -16,7 +16,7 @@ mod pack_hero;
 use nethacked_arena::ActorId;
 use nethacked_data::{ItemKindId as K, WornMask};
 use nethacked_dungeon::room::rtype::VAULT;
-use nethacked_sim::oracle::{mon_fields, Draw, Loader, StateLine, TraceEvent};
+use nethacked_replay::{mon_fields, Draw, Loader, StateLine, TraceEvent};
 use nethacked_sim::{Buc, SimulationWorld, Tile};
 use nethacked_types::Coord;
 use serde_json::Value;

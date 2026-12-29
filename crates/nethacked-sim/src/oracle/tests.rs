@@ -1,5 +1,5 @@
-use super::header::strength;
 use super::*;
+use crate::SimulationWorld;
 
 const THREE: &str = "# scenario: door-open-07\n\
     # end-moves: 2\n\
@@ -139,14 +139,6 @@ fn a_startup_trace_marks_the_steps_of_newgame() {
 }
 
 #[test]
-fn strength_reads_as_x_prints_it() {
-    let got: Vec<i32> = ["3", "18", "18/03", "18/**", "19", "25"]
-        .map(strength)
-        .into();
-    assert_eq!(got, [3, 18, 21, 118, 119, 125]);
-}
-
-#[test]
 fn a_tape_returns_c_results_and_counts_down() {
     let mut w = SimulationWorld::new_with_seed(5);
     let t = parse("rng rnl(20)=16 @a lock.c:1\nrng rn2(19)=3 @b attrib.c:2").unwrap();
@@ -174,50 +166,8 @@ fn a_used_up_tape_panics() {
 }
 
 #[test]
-fn the_sex_of_a_neuter_is_not_compared() {
-    use nethacked_data::MonsterSpeciesId as M;
-    let line = |species: M, female: i64| {
-        let mut f = super::state::Fields::new();
-        f.insert("species".into(), species.0.into());
-        f.insert("female".into(), female.into());
-        f
-    };
-    let diff = |m| super::monsters::compare_mon(&line(m, 0), &line(m, 1));
-    assert!(diff(M::EARTH_ELEMENTAL).is_empty());
-    assert_eq!(diff(M::HILL_ORC), ["female"]);
-}
-
-#[test]
 fn a_draw_through_a_pointer_to_rn2_is_read_as_rn2() {
     let t = parse("rng RND(2834)=277 @? ?:0\n").unwrap();
     let d = &draws(&t)[0];
     assert_eq!((d.func.as_str(), d.args[0], d.result), ("rn2", 2834, 277));
-}
-
-/// The display stream answers the word helpers from the `word` records, in their order, and
-/// tells what it could not answer or was not asked for.
-#[test]
-fn a_word_record_is_read_and_replayed() {
-    use nethacked_i18n::monnam::display::{DisplaySource, Helper};
-    let t = parse("word rndmonnam \"a \\\"quoted\\\" \\\\name\" code=- @ x(y.c:1)\n").unwrap();
-    let TraceEvent::Word(helper, word) = &t.events[0] else {
-        panic!("{:?}", t.events)
-    };
-    assert_eq!(
-        (*helper, word.text.as_str()),
-        (Helper::RndMonNam, "a \"quoted\" \\name")
-    );
-    assert_eq!(word.code, None);
-    let w = SimulationWorld::new_with_seed(5);
-    w.display.replay_words(vec![(*helper, word.clone())]);
-    let left = super::words::words_left(&w).expect("a record not asked for");
-    assert!(left.contains("C made 1 imagined words"), "{left}");
-    let other = w
-        .display
-        .handle()
-        .recorded(Helper::HColor)
-        .expect("replayed");
-    assert!(other.text.is_empty());
-    let asked = super::words::words_left(&w).expect("another helper's record");
-    assert!(asked.contains("the engine asks hcolor"), "{asked}");
 }

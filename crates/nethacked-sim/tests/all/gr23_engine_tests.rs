@@ -1,6 +1,6 @@
 //! The engine after the gate 1 review of M6b (GR23), against C.
 
-use nethacked_sim::oracle::Draw;
+use nethacked_replay::Draw;
 use nethacked_sim::world::SimulationWorld;
 use nethacked_types::{Coord, Tile};
 

@@ -32,7 +32,7 @@ thread_local! {
 }
 
 /// A stub that has no world to report to says so here. None is left but in the tests.
-#[cfg(all(test, feature = "oracle"))]
+#[cfg(feature = "oracle")]
 pub(crate) fn entered_stub(name: &'static str) {
     FREE.with_borrow_mut(|f| f.entered.push((name, f.draws)));
 }

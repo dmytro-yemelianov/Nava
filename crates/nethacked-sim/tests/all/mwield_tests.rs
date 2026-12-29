@@ -11,9 +11,9 @@ mod replay;
 use gear::{blind_hero, give, give_worn, monster, of_species, said, worn};
 use nethacked_arena::{ActorId, ActorSex, ActorSpecies, ItemId, ItemLocation};
 use nethacked_data::{ItemKindId as K, WornMask};
+use nethacked_replay::Draw;
 use nethacked_sim::mgear::*;
 use nethacked_sim::mon_types::Launcher;
-use nethacked_sim::oracle::Draw;
 use nethacked_sim::{Buc, SimulationWorld};
 use pack_hero::hero;
 #[allow(dead_code)]

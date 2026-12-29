@@ -4,7 +4,7 @@
 
 use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_data::{objclass, CharacterConfig, ItemKindId as K, ObjIdx, RoleId};
-use nethacked_sim::oracle::{Draw, Trace, TraceEvent};
+use nethacked_replay::{Draw, Trace, TraceEvent};
 use nethacked_sim::{ActionAst, GameEvent, InvRow, SimulationWorld, ALL_WORN};
 use nethacked_types::{Buc, Coord, Locale, Tile};
 

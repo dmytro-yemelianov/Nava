@@ -8,7 +8,7 @@
 mod support_made;
 use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_data::{objclass, CharacterConfig, ItemKindId as K, ObjIdx, Prop, RaceId, RoleId};
-use nethacked_sim::oracle::{self, Trace};
+use nethacked_replay::{self as oracle, Trace};
 use nethacked_sim::{ActionAst, Attr, Buc, GameEvent, ItemClass, SimulationWorld, ALL_WORN};
 use nethacked_sim::{Coord, Gender, Tile, WornMask};
 use nethacked_types::{Alignment, Locale, RingHand};

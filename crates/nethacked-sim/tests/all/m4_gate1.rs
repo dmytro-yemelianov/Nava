@@ -9,8 +9,8 @@ mod objects;
 use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_data::{objclass, CharacterConfig, ItemKindId as K, ObjIdx, RaceId, RoleId, WandDir};
 use nethacked_i18n::Messages;
+use nethacked_replay::{self as oracle, probe_field, Draw, Trace, TraceEvent};
 use nethacked_sim::obj_classes::ObjClasses;
-use nethacked_sim::oracle::{self, probe_field, Draw, Trace, TraceEvent};
 use nethacked_sim::{ActionAst, Buc, GameEvent, SimulationWorld, ALL_WORN};
 use nethacked_types::{ItemClass, Locale, RingHand, Tile};
 

@@ -5,8 +5,8 @@ use std::collections::BTreeSet;
 
 use nethacked_core::engraving::{Engraving, EngravingMedium};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
+use nethacked_replay::{self as oracle, Draw, Trace, TraceEvent};
 use nethacked_sim::mon_types::MmFlags;
-use nethacked_sim::oracle::{self, Draw, Trace, TraceEvent};
 use nethacked_sim::{ActionAst, SimulationWorld};
 use nethacked_types::{Alignment, Buc, Coord, DoorState, Tile};
 use rand::SeedableRng;

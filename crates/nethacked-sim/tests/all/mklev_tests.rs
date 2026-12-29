@@ -6,8 +6,8 @@ mod isaac64;
 use isaac64::Isaac64;
 use nethacked_arena::ItemLocation;
 use nethacked_dungeon::DungeonLevel;
-use nethacked_sim::oracle::isaac64::splitmix;
-use nethacked_sim::oracle::{self, Loader, TraceEvent};
+use nethacked_replay::isaac64::splitmix;
+use nethacked_replay::{self as oracle, Loader, TraceEvent};
 use nethacked_sim::SimulationWorld;
 use nethacked_types::Tile;
 

@@ -3,8 +3,8 @@
 //! these draws included.
 
 use nethacked_data::{objclass, ItemKindId as K, MonGender, MonsterSpeciesId as M, ObjIdx};
+use nethacked_replay::Draw;
 use nethacked_sim::obj_classes::ObjClasses;
-use nethacked_sim::oracle::Draw;
 use nethacked_sim::wish::{Parsed, TinContents, WishData};
 use nethacked_sim::SimulationWorld;
 use nethacked_types::ItemClass;

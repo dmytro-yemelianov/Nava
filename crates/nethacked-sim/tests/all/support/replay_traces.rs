@@ -3,8 +3,8 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use nethacked_sim::oracle::{self, replay_calls, stub_call, CallDiff, CallReport};
-use nethacked_sim::oracle::{StateLine, Trace, TraceEvent};
+use nethacked_replay::{self as oracle, replay_calls, stub_call, CallDiff, CallReport};
+use nethacked_replay::{StateLine, Trace, TraceEvent};
 
 /// What the traces say of one function.
 #[derive(Debug, Default)]

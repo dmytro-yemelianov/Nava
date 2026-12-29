@@ -6,8 +6,8 @@ use std::sync::Arc;
 
 use nethacked_arena::{ActorId, ActorSex, ItemId, ItemLocation};
 use nethacked_data::{ruleset::PackManifest, ItemKindId as K, MonsterSpeciesId as M};
-use nethacked_sim::oracle::{self, hero_diff, load_mhitm_table, replay_calls, replay_mhitm};
-use nethacked_sim::oracle::{CallOutcome, CallRet, MhitmRow};
+use nethacked_replay::{self as oracle, hero_diff, load_mhitm_table, replay_calls, replay_mhitm};
+use nethacked_replay::{CallOutcome, CallRet, MhitmRow};
 use nethacked_sim::{ActionAst, Buc, GameEvent, Ruleset, SimulationWorld};
 use nethacked_types::{Attack, AttackType, DamageType, Locale};
 

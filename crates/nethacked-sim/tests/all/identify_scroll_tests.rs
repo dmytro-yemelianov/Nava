@@ -8,7 +8,7 @@ use nethacked_core::Reply;
 use nethacked_data::object_tables::DEF_INV_ORDER;
 use nethacked_data::{ItemKindId as K, ObjIdx, Prop, RoleId, WornMask};
 use nethacked_i18n::Messages;
-use nethacked_sim::oracle::{self, Draw, Trace, TraceEvent};
+use nethacked_replay::{self as oracle, Draw, Trace, TraceEvent};
 use nethacked_sim::question::{IdentifyQuestion, PendingQuestion, QuestionKind};
 use nethacked_sim::{ActionAst, Buc, Coord, Direction, SimulationWorld, Tile};
 use nethacked_types::{Alignment, Locale};

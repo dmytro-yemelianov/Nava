@@ -3,7 +3,7 @@
 use nethacked_core::Reply;
 use nethacked_data::choice::{CharacterPicks, Pick};
 use nethacked_data::{CharacterConfig, Gender, PetType, RaceId, RoleId};
-use nethacked_sim::oracle::{parse, replay_role_init};
+use nethacked_replay::{parse, replay_role_init};
 use nethacked_sim::{CharacterChoice, ChoiceAsk, SimulationWorld};
 use nethacked_types::{Alignment, Locale};
 use rand::Rng;

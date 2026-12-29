@@ -4,11 +4,12 @@
 
 use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_data::{CharacterConfig, ItemKindId as K, RaceId, RoleId};
+use nethacked_replay::{
+    self as oracle, load_mhitm_table, replay_calls, replay_mhitm, CallArgs, CallOutcome, CallRet,
+    Draw,
+};
 use nethacked_sim::elements::ErodeType;
 use nethacked_sim::mhitm_ad::MhitmData;
-use nethacked_sim::oracle::{
-    self, load_mhitm_table, replay_calls, replay_mhitm, CallArgs, CallOutcome, CallRet, Draw,
-};
 use nethacked_sim::{Buc, GameEvent, Gender, SimulationWorld, WornMask, ALL_WORN};
 use nethacked_types::{Attack, AttackType, DamageType, Locale};
 

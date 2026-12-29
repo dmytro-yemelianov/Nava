@@ -7,7 +7,7 @@ use nethacked_agent::{
 use nethacked_arena::{CorpseSpecies, ItemId, ItemLocation};
 use nethacked_data::{ItemKindId as K, Prop};
 use nethacked_i18n::Messages;
-use nethacked_sim::oracle::{self, TraceEvent};
+use nethacked_replay::{self as oracle, TraceEvent};
 use nethacked_sim::{ActionAst, Buc, SimulationWorld, WornMask};
 use nethacked_types::{Alignment, DoorState, Locale, Tile};
 

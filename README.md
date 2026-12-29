@@ -71,7 +71,7 @@ The repository includes a comprehensive, formal architectural reference suite in
 
 3. **[docs/c-to-rust-migration-architecture.md](docs/c-to-rust-migration-architecture.md)**:
    * **Architectural Blueprint**: Eliminating global ambient state (`ga`..`gz`, `sv*`, `u`), transitioning from intrusive pointers (`union vptrs`) to generational handle arenas (`slotmap`), event-driven presentation decoupling, and a single seeded ChaCha8 RNG (cross-platform replay not yet tested).
-   * **Crate Graph**: Multi-crate workspace organization (`nethacked-types`, `nethacked-core`, `nethacked-arena`, `nethacked-data`, `nethacked-dungeon`, `nethacked-lua`, `nethacked-sim`, `nethacked-agent`, `nethacked-tui`, `nethacked-wasm`, plus `nethacked-i18n`, `nethacked-pack` and `nethacked-handbook`).
+   * **Crate Graph**: Multi-crate workspace organization (`nethacked-types`, `nethacked-core`, `nethacked-arena`, `nethacked-data`, `nethacked-dungeon`, `nethacked-lua`, `nethacked-sim`, `nethacked-agent`, `nethacked-tui`, `nethacked-wasm`, plus `nethacked-i18n`, `nethacked-pack`, `nethacked-handbook` and the tests' `nethacked-replay`).
 
 4. **[docs/lean4-verification-guide.md](docs/lean4-verification-guide.md)**:
    * **Verification Reference**: Formal catalog of machine-checked theorems in Lean 4.
@@ -131,6 +131,7 @@ NetHackED/
 │   ├── nethacked-wasm/                      # WebAssembly bindings and browser simulation runner
 │   ├── nethacked-pack/                      # Rule pack format and CLI
 │   ├── nethacked-handbook/                  # Makes the handbook's data from the engine's tables
+│   ├── nethacked-replay/                    # Replays C oracle traces; tests only
 │   └── nethacked-i18n/                      # Localized strings (English, Ukrainian)
 ├── web/                                   # Browser client
 │   ├── index.html                         # Playable client + agent telemetry inspector

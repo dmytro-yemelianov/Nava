@@ -10,7 +10,7 @@ use nethacked_data::{
     create_item_record, create_monster_record, role_skill_max, CharacterConfig, ItemKindId as K,
     MonsterSpeciesId, RoleId,
 };
-use nethacked_sim::oracle::{self, TraceEvent};
+use nethacked_replay::{self as oracle, TraceEvent};
 use nethacked_sim::{ActionAst, GameEvent, SimulationWorld};
 use nethacked_types::{Buc, Coord, ItemClass, Locale, Skill, SkillLevel, Tile};
 

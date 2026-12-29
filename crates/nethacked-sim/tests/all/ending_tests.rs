@@ -12,8 +12,8 @@ mod walk;
 use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_core::{ActionAst, Reply};
 use nethacked_data::ItemKindId as K;
+use nethacked_replay::{self as oracle, replay_turns_from, TurnReport};
 use nethacked_sim::end::EndHow;
-use nethacked_sim::oracle::{self, replay_turns_from, TurnReport};
 use nethacked_sim::{GameEvent, SimulationWorld};
 use nethacked_types::{BranchId, Coord, Direction, Tile, TrapType};
 

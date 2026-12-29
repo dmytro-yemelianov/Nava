@@ -4,7 +4,7 @@
 use nethacked_arena::ItemId;
 use nethacked_core::{GoldUse, Reply};
 use nethacked_data::ItemKindId as K;
-use nethacked_sim::oracle::{self, TraceEvent};
+use nethacked_replay::{self as oracle, TraceEvent};
 use nethacked_sim::{ActionAst, SimulationWorld};
 use nethacked_types::Buc;
 

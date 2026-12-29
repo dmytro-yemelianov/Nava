@@ -7,7 +7,7 @@ mod stacks;
 use nethacked_arena::{CorpseSpecies, ItemId, ItemLocation};
 use nethacked_core::Reply;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId};
-use nethacked_sim::oracle::{self, Draw, TraceEvent};
+use nethacked_replay::{self as oracle, Draw, TraceEvent};
 use nethacked_sim::{ActionAst, SimulationWorld};
 use nethacked_types::{Buc, Tile};
 use stacks::{act, carry, floor, hero, hero_with_kit, pack, HERE};

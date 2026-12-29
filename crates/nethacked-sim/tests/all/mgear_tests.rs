@@ -4,7 +4,7 @@
 
 use nethacked_arena::{ActorId, HowLost, ItemId, ItemLocation, MSpeed};
 use nethacked_data::{ItemKindId as K, MResist, WornMask};
-use nethacked_sim::oracle::Draw;
+use nethacked_replay::Draw;
 use nethacked_sim::{Buc, SimulationWorld};
 
 #[path = "support/bill.rs"]

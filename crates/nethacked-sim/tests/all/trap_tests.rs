@@ -1,7 +1,7 @@
 //! M6a T1: the traps that shoot, squeak, close, put to sleep, rust, burn and
 //! do magic (C trap.c), against C's traces and C's lines.
 
-use nethacked_sim::oracle::{self, replay_turns};
+use nethacked_replay::{self as oracle, replay_turns};
 
 /// The traces of T1's traps, sprung by the hero and by monsters.
 const TRACES: [&str; 25] = [

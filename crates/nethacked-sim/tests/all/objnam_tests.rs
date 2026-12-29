@@ -3,7 +3,7 @@
 use nethacked_arena::{CorpseSpecies, ItemId, ItemLocation};
 use nethacked_data::{create_item_record, objclass, ItemKindId as K, ObjIdx, WornMask};
 use nethacked_i18n::objnam;
-use nethacked_sim::oracle::{self, TraceEvent};
+use nethacked_replay::{self as oracle, TraceEvent};
 use nethacked_sim::{ActionAst, Buc, EndHow, GameEvent, Killer, SimulationWorld};
 use nethacked_types::{Direction, ItemClass, Locale};
 #[allow(dead_code)]

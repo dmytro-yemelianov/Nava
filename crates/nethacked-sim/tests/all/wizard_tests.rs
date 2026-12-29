@@ -14,11 +14,11 @@ use nethacked_data::mflags::{
 };
 use nethacked_data::monster_tables::NASTIES;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop, WornMask, WIZAPP};
+use nethacked_replay::{self as oracle, replay_calls, CallOutcome, CallReport, CallRet, Draw};
 use nethacked_sim::makemon::{
     STRAT_GOAL, STRAT_GROUND, STRAT_HEAL, STRAT_MONSTR, STRAT_NONE, STRAT_PLAYER, STRAT_STRATMASK,
     STRAT_WAITFORU,
 };
-use nethacked_sim::oracle::{self, replay_calls, CallOutcome, CallReport, CallRet, Draw};
 use nethacked_sim::{GameEvent, SimulationWorld};
 use nethacked_types::{AttackType, BranchId, Coord, Tile};
 use rand::SeedableRng;

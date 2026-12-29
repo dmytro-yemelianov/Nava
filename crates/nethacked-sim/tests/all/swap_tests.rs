@@ -8,7 +8,7 @@ use nethacked_arena::ActorId;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
 use nethacked_dungeon::room::{rtype, Rect, Room, RoomType, ROOMOFFSET};
 use nethacked_dungeon::SqRoom;
-use nethacked_sim::oracle::Draw;
+use nethacked_replay::Draw;
 use nethacked_sim::{ActionAst, GameEvent, SimulationWorld};
 use nethacked_types::{Coord, Direction, Tile, TrapType};
 use walk::{at, drop_at, room, set_trap, spawn, HERO};

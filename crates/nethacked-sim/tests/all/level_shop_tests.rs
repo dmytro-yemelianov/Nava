@@ -8,7 +8,7 @@ use nethacked_dungeon::{DungeonLevel, Rect, Room, RoomType};
 #[path = "support/made.rs"]
 mod support_made;
 
-use nethacked_sim::oracle::{self, Loader, TraceEvent};
+use nethacked_replay::{self as oracle, Loader, TraceEvent};
 use nethacked_sim::{ActionAst, SimulationWorld};
 use nethacked_types::{Alignment, Coord, DoorState, Tile};
 

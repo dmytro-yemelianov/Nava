@@ -1,8 +1,8 @@
 //! Card M2: caves, the Rogue level, drawbridges and worn engravings, replayed against C's
 //! traces and on levels of their own.
 
+use nethacked_replay::{replay_level_with, Draw, LevelMode, Reach};
 use nethacked_sim::events::GameEvent;
-use nethacked_sim::oracle::{replay_level_with, Draw, LevelMode, Reach};
 use nethacked_sim::world::SimulationWorld;
 use nethacked_types::{Coord, DbDir, DbUnder, DoorState, Tile, TrapType};
 
