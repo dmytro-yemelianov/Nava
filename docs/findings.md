@@ -1213,18 +1213,18 @@ Four readers and four refuters on the diff `v0.20.0..96837e288`: 16 findings, 12
 
 | ID | Where | What | Severity | Status |
 |---|---|---|---|---|
-| GR42-1 | web/play/play.js; crates/nethacked-wasm/src/command.rs | `number_pad` does nothing on the page: nothing calls `padKey` | high | slice Y1 |
-| GR42-2 | crates/nethacked-tui/src/app.rs; web/play/play.js | Escape cancels neither a typed count nor a pending `m` | medium | slice Y1 |
-| GR42-3 | crates/nethacked-tui/src/more.rs | An Escape at `--More--` also drops the lines after a text window of the same step | medium | slice Y1 |
-| GR42-4 | crates/nethacked-tui; web/play | The refusal of `perm_invent` overwrites unread lines and a question that waits | medium | slice Y1 |
+| GR42-1 | web/play/play.js; crates/nethacked-wasm/src/command.rs | `number_pad` does nothing on the page: nothing calls `padKey` | high | fixed (Y1, 6b196407e) |
+| GR42-2 | crates/nethacked-tui/src/app.rs; web/play/play.js | Escape cancels neither a typed count nor a pending `m` | medium | fixed (Y1, 6b196407e) |
+| GR42-3 | crates/nethacked-tui/src/more.rs | An Escape at `--More--` also drops the lines after a text window of the same step | medium | fixed (Y1, 6b196407e) |
+| GR42-4 | crates/nethacked-tui; web/play | The refusal of `perm_invent` overwrites unread lines and a question that waits | medium | fixed (Y1, 6b196407e) |
 | GR42-5 | crates/nethacked-agent/src/click.rs | A far tap still says "Where do you want to travel to?" | medium | slice Y2 |
 | GR42-6 | crates/nethacked-sim/src/options/patterns.rs | Without a message type Escape at `--More--` drops urgent lines, "You die..." too | medium (in part) | slice Y2 |
-| GR42-7 | crates/nethacked-tui/src/app.rs; web/play/prompt.js | `^A` after `^P` repeats an older command on the page and pages through the whole ring in the terminal | low | slice Y1 |
-| GR42-8 | crates/nethacked-tui/src/app.rs; web/play/play.js | An unbound key keeps the count and the memory of `^A`, and the terminal says nothing | low | slice Y1 |
-| GR42-9 | crates/nethacked-tui/src/pad.rs | With `number_pad` letters at a direction question are read as commands | low (in part) | slice Y1 |
-| GR42-10 | crates/nethacked-tui/src/prompts.rs | Space and Enter do nothing at the question for an object | low | slice Y1 |
-| GR42-11 | crates/nethacked-agent/src/session.rs; save.rs | A hidden message type does not hide the lines of the clock and of a restored game | low | slice Y1 |
-| GR42-12 | crates/nethacked-agent/src/getobj/forced.rs | With `force_invmenu` a menu closed without a pick says "Never mind." | low | slice Y1 |
+| GR42-7 | crates/nethacked-tui/src/app.rs; web/play/prompt.js | `^A` after `^P` repeats an older command on the page and pages through the whole ring in the terminal | low | fixed (Y1, 6b196407e) |
+| GR42-8 | crates/nethacked-tui/src/app.rs; web/play/play.js | An unbound key keeps the count and the memory of `^A`, and the terminal says nothing | low | fixed (Y1, 6b196407e) |
+| GR42-9 | crates/nethacked-tui/src/pad.rs | With `number_pad` letters at a direction question are read as commands | low (in part) | fixed (Y1, 6b196407e) |
+| GR42-10 | crates/nethacked-tui/src/prompts.rs | Space and Enter do nothing at the question for an object | low | fixed (Y1, 6b196407e) |
+| GR42-11 | crates/nethacked-agent/src/session.rs; save.rs | A hidden message type does not hide the lines of the clock and of a restored game | low | fixed (Y1, 6b196407e) |
+| GR42-12 | crates/nethacked-agent/src/getobj/forced.rs | With `force_invmenu` a menu closed without a pick says "Never mind." | low | fixed (Y1, 6b196407e) |
 | GR42-13 | crates/nethacked-sim/src/eat/hungry.rs | The rest of a count survives the helplessness of too large a meal | low | slice Y2 |
 | GR42-14 | crates/nethacked-sim/src/throw.rs; crates/nethacked-agent/src/arms/weapons.rs | `f` with an empty quiver does not remember and forget for `^A` as C's `dofire` | low (in part) | slice Y2 |
 | GR42-15 | crates/nethacked-i18n/data/ranks.uk.tsv | A woman's Sorceress and Wizard have the same Ukrainian title | low | fixed (gate 1) |
