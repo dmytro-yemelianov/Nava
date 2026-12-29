@@ -8,6 +8,7 @@ import { cursorOpened, cursorKey, cursorMenu } from './cursor.js';
 import { dirOf } from './dirs.js';
 import { asMenu, ynAnswer, ynKey, ynLine } from './yn-menu.js';
 import { escapeMore, keepLine } from './more.js';
+import { arrowKey, keyLabel, padded } from './keys.js';
 import { dressOf } from './menu-style.js';
 import { moved, pickRows, windowed } from './pick-list.js';
 import { writeSave } from './saves.js';
@@ -16,36 +17,19 @@ import { hostNow } from './clock.js';
 import { keepScore, setEndContext } from './records.js';
 import { openPages, pagesOf, queueWindows, nextPage } from './windows.js';
 
-export { openPages, pagesOf, nextPage };
+export { openPages, pagesOf, nextPage, arrowKey, keyLabel };
 
 // A key's command from the engine's table (C `parse`: count digits too).
 export const commandOf = (key) => JSON.parse(wasm.commandForKey(key));
-const ARROWS = { ArrowLeft: 'h', ArrowDown: 'j', ArrowUp: 'k', ArrowRight: 'l' };
-// An arrow is a move on the map, in a direction and in a position prompt only.
-// A menu, a text line, an any-key or a letter prompt ignores it (the tty reads
-// an arrow there as ESC first, never as a letter): it stays 'Arrow...' and the
-// page drops it.
-export function arrowKey(k) {
-  if (!ARROWS[k]) return k;
-  const p = state.mode === 'prompt' && state.pending;
-  return !p || p.kind === 'Direction' || p.kind === 'Position' ? ARROWS[k] : k;
-}
-
 // C getlin adds a character only if ' ' <= c and c != DEL.
 const lineChar = (key) => key.length === 1 && key >= ' ' && key !== '\x7f';
-
-// A key as C shows it: ^P for a control key, M-p for a meta key.
-export function keyLabel(k) {
-  const c = k.charCodeAt(0);
-  if (c < 0x20) return `^${String.fromCharCode(c + 64)}`;
-  if (c >= 0x80 && c <= 0xff) return `M-${String.fromCharCode(c & 0x7f)}`;
-  return k;
-}
 
 // A command from a key or the # line. ^P is shown by the page: the engine's
 // reply for it is the whole ring.
 export function runCommand(cmd) {
-  if (cmd === 'prevmsg') {
+  // C rhack records doprev_message as any command, so ^A shows the message again
+  if (cmd === 'prevmsg') state.session.recordCommand?.(JSON.stringify(cmd));
+  if (cmd === 'prevmsg' || (cmd === 'repeat' && state.session.repeatsPrevmsg?.())) {
     state.prev = null;
     prevMessage();
   } else run(cmd);
@@ -62,6 +46,11 @@ export function run(command, answers = []) {
   freshenBones(state.session); // and opens a bones file when the level is made
   const out = state.session.command_json(JSON.stringify(command), JSON.stringify(answers), COLS);
   replied(out, command, answers);
+}
+
+// A key bound to nothing: the engine says so, and drops the count and `m` (C rhack).
+export function unknownKey(key) {
+  replied(state.session.unknownKey(keyLabel(key), COLS), null, []);
 }
 
 // Space: the engine says whether it waits or is no command (C rest_on_space).
@@ -375,7 +364,7 @@ export function menuTapKey(line) {
 }
 
 // Digits before the letter are C getobj's count: ItemCount(letter, n).
-// not modelled: C getobj takes Enter and a space as Esc (quitchars); here Enter picks the row (ui)
+// decided: C getobj takes Enter as Esc (quitchars): here it picks the row the arrows are on
 function itemKey(key, item) {
   const p = state.pending, list = itemList();
   const to = list && moved(key, list.at, list.rows.length);
@@ -383,6 +372,8 @@ function itemKey(key, item) {
     p.pick.at = to;
   } else if (key === 'Enter') {
     if (list) itemKey(list.rows[list.at].key, item);
+  } else if (key === ' ') {
+    answer('Cancel'); // C getobj quitchars
   } else if (key === '?' || key === '*') {
     p.pick = { whole: key === '*' || !item.candidates.length, at: 0 };
   } else if (/^[0-9]$/.test(key)) {
@@ -400,7 +391,9 @@ function itemKey(key, item) {
 function dirKey(key) {
   // C getdir: `?` shows its help, and the question stays
   if (key === '?') return openPages(pagesOf(JSON.parse(state.session.directionHelpJson())));
-  const d = key.length === 1 ? dirOf(key) : null;
+  // C getdir: the bindings name a way, the raw key is what else is told
+  const typed = padded(key, false);
+  const d = typed?.length === 1 ? dirOf(typed) : null;
   // C getdir: its quitchars leave; any other key is told it is no direction
   const stray = key.length === 1 && key !== ' ' ? { Text: key } : 'Cancel';
   answer(d ? { Direction: d[0] } : stray);

@@ -190,6 +190,33 @@ impl WasmGameSession {
         self.reply_json(&reply, width)
     }
 
+    /// A key bound to nothing (`label`: as C shows it), in the form of [`Self::command_json`].
+    #[wasm_bindgen(js_name = unknownKey)]
+    pub fn unknown_key(&mut self, label: &str, width: u32) -> String {
+        let reply = self.session.unknown_key(label);
+        self.reply_json(&reply, width)
+    }
+
+    /// Escape at the top level: no count, no `m`, nothing for `^A`.
+    #[wasm_bindgen(js_name = escapeKey)]
+    pub fn escape_key(&mut self) {
+        self.session.escape_key();
+    }
+
+    /// `command`, which the page runs itself, is what `^A` repeats.
+    #[wasm_bindgen(js_name = recordCommand)]
+    pub fn record_command(&mut self, command: &str) {
+        if let Ok(command) = serde_json::from_str::<Command>(command) {
+            self.session.record_command(&command, &[]);
+        }
+    }
+
+    /// Whether `^A` would run `^P`.
+    #[wasm_bindgen(js_name = repeatsPrevmsg)]
+    pub fn repeats_prevmsg(&self) -> bool {
+        self.session.repeats_prevmsg()
+    }
+
     /// The question the engine waits on, as JSON (`QuestionView`), or `null`.
     #[wasm_bindgen(js_name = pendingQuestionJson)]
     pub fn pending_question_json(&self) -> String {

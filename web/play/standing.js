@@ -4,6 +4,7 @@ import { canvas, term, pixel } from './env.js';
 import { state } from './state.js';
 import { cellBox } from './cells.js';
 import { COLS } from './strings.js';
+import { keepLine } from './more.js';
 
 export const ROOM = 240; // the least width of the list, in CSS pixels
 const ROWS = 26;
@@ -42,10 +43,15 @@ export function standingDraw() {
   const room = window.innerWidth - rect.right;
   const no = refusal(room, rect, cellBox(rect));
   if (no) {
-    const lines = JSON.parse(state.session.refuseStandingJson(...no));
-    state.messages = JSON.parse(state.session.packJson(JSON.stringify(lines), COLS));
-    state.message = state.messages.pop() ?? '';
     if (root) root.hidden = true;
+    if (state.mode === 'prompt') return; // the question stands: the refusal waits for its answer
+    // C: two plines, behind --More-- of a line still unread
+    const lines = JSON.parse(state.session.refuseStandingJson(...no));
+    const pages = JSON.parse(state.session.packJson(JSON.stringify(lines), COLS));
+    keepLine(state);
+    const said = pages.pop() ?? '';
+    state.messages = [...state.messages, ...pages];
+    state.message = said;
     requestAnimationFrame(() => window.dispatchEvent(new CustomEvent('nh-redraw')));
     return;
   }
