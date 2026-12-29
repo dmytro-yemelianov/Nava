@@ -5,7 +5,7 @@
 
 scripts/oracle/oraclestate.h writes a `hero` line (orc_hero_text) and a `mon` line (orc_mon_text). Each key
 is compared when the engine's side has it: the hero's by compare_hero (the NUMS and NUMS2 tables of
-crates/nethacked-sim/src/oracle/hero.rs, minus the fields its loop skips, the HELD keys of hero_state.rs,
+crates/nethacked-replay/src/hero.rs, minus the fields its loop skips, the HELD keys of hero_state.rs,
 the tables of hero_magic.rs,
 `track` and `pack`), the monster's by compare_mon (every key, but SKIPPED_MON_FIELDS of mon_fields.rs). A
 key that is not compared is fine only if the comment above its entry in a skip table names an owner (an F,
@@ -23,7 +23,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OWNER = re.compile(r"\b(?:F\d+|GR\d+(?:-\d+)?|T\d+|M[67][abc]?|M8)\b")
 TASK = re.compile(r"^### Task ([A-Za-z0-9-]+):", re.M)
-ORACLE = "crates/nethacked-sim/src/oracle/"
+ORACLE = "crates/nethacked-replay/src/"
 
 
 def c_function(text, marker):

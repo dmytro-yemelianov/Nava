@@ -3,11 +3,11 @@
 use std::collections::BTreeSet;
 
 use nethacked_core::ActionAst;
-use nethacked_sim::carry_over::DigInfo;
-use nethacked_sim::oracle::{
-    self, block_of, hero_diff, hero_fields, level_diff, sq_diff, sq_fields, world_from_trace,
-    Fields, Loader, StateLine, Trace, TraceEvent,
+use nethacked_replay::{
+    self as oracle, block_of, hero_diff, hero_fields, level_diff, sq_diff, sq_fields,
+    world_from_trace, Fields, Loader, StateLine, Trace, TraceEvent,
 };
+use nethacked_sim::carry_over::DigInfo;
 use nethacked_types::{Coord, Tile, TrapVl};
 use serde_json::{json, Value};
 

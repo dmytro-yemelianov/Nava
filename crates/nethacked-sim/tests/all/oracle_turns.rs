@@ -10,7 +10,7 @@ mod isaac64;
 use nethacked_arena::{ItemLocation, ItemRecord};
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::Prop;
-use nethacked_sim::oracle::{self, Trace, TraceEvent};
+use nethacked_replay::{self as oracle, Trace, TraceEvent};
 use nethacked_sim::{ActionAst, Buc, CharacterConfig, Coord, GameEvent, ItemClass};
 use nethacked_sim::{Direction, Gender, RaceId, RoleId, SimulationWorld, Tile};
 use nethacked_types::{Alignment, Locale};

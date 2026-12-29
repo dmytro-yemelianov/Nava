@@ -3,7 +3,7 @@
 use nethacked_core::Reply;
 use nethacked_data::ruleset::{Ruleset, RulesetRef};
 use nethacked_data::{CharacterConfig, ItemKindId as K, PetType, RoleId};
-use nethacked_sim::oracle::{self, Draw};
+use nethacked_replay::{self as oracle, Draw};
 use nethacked_sim::question::QuestionKind;
 use nethacked_sim::world::Stream;
 use nethacked_sim::{ActionAst, GameEvent, SimulationWorld};

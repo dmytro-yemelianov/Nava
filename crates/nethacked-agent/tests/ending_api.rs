@@ -15,9 +15,9 @@ use nethacked_agent::{
 };
 use nethacked_arena::{DLevel, ItemId, ItemLocation};
 use nethacked_data::{ItemKindId, MonsterSpeciesId};
+use nethacked_replay::{self as oracle, Trace, TraceEvent};
 use nethacked_sim::actions::equipment::Dressing;
 use nethacked_sim::helpless::{DynamicReason, MultiReason};
-use nethacked_sim::oracle::{self, Trace, TraceEvent};
 use nethacked_sim::progress::{A_CON, A_DEX, A_STR, A_WIS};
 use nethacked_sim::{
     CharacterConfig, EndHow, Gender, Killer, RaceId, RoleId, SimulationWorld, Tile,

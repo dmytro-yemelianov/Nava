@@ -14,7 +14,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
 
 use nethacked_data::{get_pantheon_for_role, ItemKindId as K, RoleId, WornMask};
-use nethacked_sim::oracle::{self, replay_turns_from, Trace, TurnReport};
+use nethacked_replay::{self as oracle, replay_turns_from, Trace, TurnReport};
 use nethacked_sim::world::SimulationWorld;
 
 use crate::m7b_choice_tests::parts;

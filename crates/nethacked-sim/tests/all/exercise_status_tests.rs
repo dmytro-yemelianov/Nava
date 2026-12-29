@@ -4,7 +4,8 @@
 
 use nethacked_data::props::intrinsic::{FROMFORM, FROMOUTSIDE};
 use nethacked_data::{Prop, WornMask};
-use nethacked_sim::{oracle, Attr, SimulationWorld};
+use nethacked_replay as oracle;
+use nethacked_sim::{Attr, SimulationWorld};
 use nethacked_types::MountState;
 #[allow(dead_code)]
 #[path = "support/one_hero.rs"]

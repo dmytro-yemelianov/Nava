@@ -9,9 +9,10 @@
 //! See `a_shop_scene_replays_from_its_first_block`, and
 //! `every_new_trace_replay_stops_where_a_card_owns_the_stop` for where each trace stops.
 
-use nethacked_sim::oracle::{
-    self, block_of, hero_diff, hero_fields, level_diff, mon_diff, mon_fields, replay_turns,
-    sq_diff, sq_fields, DiffKind, Fields, Loader, MonLine, StateLine, Trace, TraceEvent,
+use nethacked_replay::{
+    self as oracle, block_of, hero_diff, hero_fields, level_diff, mon_diff, mon_fields,
+    replay_turns, sq_diff, sq_fields, DiffKind, Fields, Loader, MonLine, StateLine, Trace,
+    TraceEvent,
 };
 use nethacked_sim::SimulationWorld;
 use nethacked_types::{Coord, DoorState, Tile};

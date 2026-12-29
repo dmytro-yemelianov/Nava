@@ -320,15 +320,12 @@ fn a_bitten_human_gets_up_as_a_zombie() {
     }
 }
 
-/// `level.traps` changes only in `maketrap`, `deltrap` and the oracle's
-/// loader.
+/// In the engine `level.traps` changes only in `maketrap` and `deltrap` (the replay's
+/// loader is in `nethacked-replay`).
 #[test]
 fn traps_come_and_go_only_through_maketrap_and_deltrap() {
     /// The files that may, each with its owner.
-    const MAY: [&str; 2] = [
-        "trap/make.rs",        // maketrap and deltrap
-        "oracle/sq_things.rs", // the loader of a trace
-    ];
+    const MAY: [&str; 1] = ["trap/make.rs"]; // maketrap and deltrap
     fn walk(dir: &std::path::Path, found: &mut Vec<String>) {
         for entry in std::fs::read_dir(dir).unwrap() {
             let path = entry.unwrap().path();

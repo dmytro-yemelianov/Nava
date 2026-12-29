@@ -3,8 +3,8 @@
 
 use nethacked_arena::{ActorId, ActorSpecies};
 use nethacked_data::MonsterSpeciesId as M;
+use nethacked_replay::Draw;
 use nethacked_sim::mdeath::XKILL_GIVEMSG;
-use nethacked_sim::oracle::Draw;
 use nethacked_sim::Killer;
 
 use crate::shk_keeper_tests::{empty_spot, keeper_at_post, said};

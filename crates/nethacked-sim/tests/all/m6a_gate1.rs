@@ -5,7 +5,7 @@ use nethacked_arena::{ActorId, ItemId, ItemLocation};
 use nethacked_core::{ActionAst, Reply};
 use nethacked_data::{create_item_record, ItemKindId as K, MonsterSpeciesId as M, Prop};
 use nethacked_dungeon::region::NhRect;
-use nethacked_sim::oracle::{self, replay_turns, world_from_trace};
+use nethacked_replay::{self as oracle, replay_turns, world_from_trace};
 use nethacked_sim::sight::UTrapType;
 use nethacked_sim::{Buc, GameEvent, ObjectTimerKind, ObjectTimerTarget, SimulationWorld};
 use nethacked_types::{BranchId, Coord, Direction, Tile, TrapType, TrapVl};

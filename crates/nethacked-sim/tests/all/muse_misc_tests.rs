@@ -4,8 +4,8 @@
 
 use nethacked_arena::{ActorId, ActorSex, ItemId, ItemLocation, MSpeed};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as Pm, WornMask};
+use nethacked_replay::{self as oracle, CallArgs, CallOutcome, CallRet, DiffKind, Draw};
 use nethacked_sim::helpless::NoMoveMsg;
-use nethacked_sim::oracle::{self, CallArgs, CallOutcome, CallRet, DiffKind, Draw};
 use nethacked_sim::{Buc, Coord, SimulationWorld};
 use nethacked_types::{TrapRecord, TrapType};
 
@@ -655,7 +655,7 @@ fn munslime_shuffles_the_squares_as_c_does() {
         (m.hp, m.max_hp) = (30, 30);
         // then the fire trap of trap.c:1730: its damage, the most hit points
         // lost, burnarmor's body and destroy_items
-        let draw = |func: &str, args: Vec<i64>, result| nethacked_sim::oracle::Draw {
+        let draw = |func: &str, args: Vec<i64>, result| nethacked_replay::Draw {
             func: func.into(),
             args,
             result,

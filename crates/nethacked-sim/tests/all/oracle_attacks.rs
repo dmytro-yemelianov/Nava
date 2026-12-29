@@ -2,11 +2,11 @@
 //! as the trace has them; a planted difference in each is found; every row of
 //! `mhitm` loads. `replay_calls` and `replay_mhitm` each have an example.
 
-use nethacked_sim::mhitm_ad::MhitmData;
-use nethacked_sim::oracle::{
-    self, hero_diff, load_mhitm_table, mon_diff, replay_calls, replay_mhitm, sq_diff,
+use nethacked_replay::{
+    self as oracle, hero_diff, load_mhitm_table, mon_diff, replay_calls, replay_mhitm, sq_diff,
     world_with_skipped, CallOutcome, CallRet, Fields, MonLine, StateLine, TraceEvent,
 };
+use nethacked_sim::mhitm_ad::MhitmData;
 use nethacked_types::{Coord, DamageType};
 
 /// The state lines of one tag in the trace's first block, in order.

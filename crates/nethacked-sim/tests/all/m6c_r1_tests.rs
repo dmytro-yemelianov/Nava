@@ -17,7 +17,7 @@ use nethacked_arena::ItemId;
 use nethacked_core::{ActionAst, Reply};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
 use nethacked_dungeon::room::rtype::CANDLESHOP;
-use nethacked_sim::oracle::{self, replay_turns_from, Trace, TurnReport};
+use nethacked_replay::{self as oracle, replay_turns_from, Trace, TurnReport};
 use nethacked_sim::question::PendingQuestion;
 use nethacked_sim::{Buc, GameEvent, SimulationWorld};
 use nethacked_types::{BranchId, Coord, Direction, DoorState, Tile, TrapType};

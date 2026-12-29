@@ -7,8 +7,8 @@ use nethacked_data::{
     CharacterConfig, Gender, ItemKindId as K, MonsterSpeciesId as M, PetType, RaceId, RoleId,
     WornMask,
 };
+use nethacked_replay::{self as oracle, mon_by_id, mon_fields, Draw, Loader, Trace, TraceEvent};
 use nethacked_sim::mon_types::DogFood;
-use nethacked_sim::oracle::{self, mon_by_id, mon_fields, Draw, Loader, Trace, TraceEvent};
 use nethacked_sim::{ActionAst, Buc, Coord, Direction, SimulationWorld};
 use nethacked_types::{Alignment, Locale};
 

@@ -3,8 +3,8 @@
 
 use nethacked_core::engraving::{Engraving, EngravingMedium};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as Pm, Prop, WornMask};
+use nethacked_replay::Draw;
 use nethacked_sim::mon_types::MAttk;
-use nethacked_sim::oracle::Draw;
 use nethacked_sim::{Buc, SimulationWorld};
 use nethacked_types::{Attack, AttackType, DamageType};
 

@@ -8,7 +8,7 @@
 
 use std::ffi::c_int;
 
-pub use nethacked_sim::oracle::isaac64::Isaac64;
+pub use nethacked_replay::isaac64::Isaac64;
 
 // C: rnd.c RND
 fn rnd_raw(g: &mut Isaac64, x: c_int) -> c_int {

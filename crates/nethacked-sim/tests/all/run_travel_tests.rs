@@ -1,7 +1,7 @@
 //! R1: the hero's runs, rushes and travel (hack.c `domove`, `lookaround`, `findtravelpath`,
 //! `end_running`; cmd.c `set_move_cmd`, `do_run`, `do_rush`, `dotravel`, `dotravel_target`).
 
-use nethacked_sim::oracle::{self, replay_turns};
+use nethacked_replay::{self as oracle, replay_turns};
 use nethacked_sim::{ActionAst, GameEvent, RunMode, SimulationWorld};
 use nethacked_types::{Direction, DoorState, Tile};
 

@@ -12,7 +12,7 @@ use nethacked_arena::{ActorId, ItemId};
 use nethacked_core::Reply;
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop, WornMask};
-use nethacked_sim::oracle::{self, replay_turns};
+use nethacked_replay::{self as oracle, replay_turns};
 use nethacked_sim::question::PendingQuestion;
 use nethacked_sim::sight::UTrapType;
 use nethacked_sim::{ActionAst, Attr, GameEvent, SimulationWorld};

@@ -8,7 +8,7 @@ mod stacks;
 use nethacked_arena::{ActorId, ItemLocation};
 use nethacked_core::engraving::EngravingMedium;
 use nethacked_data::{ItemKindId as K, WornMask};
-use nethacked_sim::oracle::{self, Draw, Trace, TraceEvent};
+use nethacked_replay::{self as oracle, Draw, Trace, TraceEvent};
 use nethacked_sim::progress::A_DEX;
 use nethacked_sim::{ActionAst, GoldUse, SimulationWorld};
 use nethacked_types::{Buc, Coord, Direction, Tile};

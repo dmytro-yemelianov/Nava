@@ -5,7 +5,7 @@ use nethacked_arena::ItemLocation;
 use nethacked_core::EngravingMedium;
 use nethacked_dungeon::room::rtype::{FOODSHOP, OROOM, THEMEROOM};
 use nethacked_dungeon::room::{MAXNROFROOMS, ROOMOFFSET, SHARED};
-use nethacked_sim::oracle::Draw;
+use nethacked_replay::Draw;
 use nethacked_sim::SimulationWorld;
 use nethacked_types::{BranchId, Coord, DoorState, Tile, TrapType, TrapVl, COLNO, ROWNO};
 

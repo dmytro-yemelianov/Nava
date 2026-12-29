@@ -3,8 +3,8 @@
 
 use nethacked_data::MonsterSpeciesId as M;
 use nethacked_i18n::grammar::s_suffix;
+use nethacked_replay::{self as oracle, replay_calls, CallOutcome, CallRet};
 use nethacked_sim::mdeath::XKILL_GIVEMSG;
-use nethacked_sim::oracle::{self, replay_calls, CallOutcome, CallRet};
 use nethacked_sim::{GameEvent, SimulationWorld};
 
 #[path = "support/walk.rs"]

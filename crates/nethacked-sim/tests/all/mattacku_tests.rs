@@ -15,8 +15,9 @@ use std::collections::BTreeSet;
 use c_attack::call_attack;
 use nethacked_arena::ActorId;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop};
-use nethacked_sim::oracle::{
-    self, load_mhitm_table, replay_calls, replay_mhitm, CallDiff, CallOutcome, CallReport, CallRet,
+use nethacked_replay::{
+    self as oracle, load_mhitm_table, replay_calls, replay_mhitm, CallDiff, CallOutcome,
+    CallReport, CallRet,
 };
 use nethacked_sim::{GameEvent, SimulationWorld};
 use nethacked_types::{Attack, AttackType, DamageType};

@@ -10,7 +10,7 @@ mod pack_hero;
 
 use nethacked_data::ItemKindId as K;
 use nethacked_dungeon::region::NhRegion;
-use nethacked_sim::oracle::{self, replay_turns, world_from_trace};
+use nethacked_replay::{self as oracle, replay_turns, world_from_trace};
 use nethacked_sim::{ActionAst, Buc, SimulationWorld};
 
 use crate::temple_tests::said;

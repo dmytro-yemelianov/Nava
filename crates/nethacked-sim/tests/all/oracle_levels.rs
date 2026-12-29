@@ -8,9 +8,9 @@ mod isaac64;
 use std::path::Path;
 
 use nethacked_arena::{ItemLocation, ItemRecord};
-use nethacked_sim::oracle::{
-    self, level_diffs, replay_dungeon, replay_dungeon_with, replay_level, replay_level_with, Draw,
-    LevelMode, LevelReport, LevelTrace, Reach, Seg,
+use nethacked_replay::{
+    self as oracle, level_diffs, replay_dungeon, replay_dungeon_with, replay_level,
+    replay_level_with, Draw, LevelMode, LevelReport, LevelTrace, Reach, Seg,
 };
 use nethacked_sim::world::SimulationWorld;
 use nethacked_types::{Coord, Tile, WallType, COLNO, ROWNO};

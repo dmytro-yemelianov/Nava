@@ -2,8 +2,8 @@
 //! draws, and the whole of it must be C's: the themed rooms, and ordinary levels at their place
 //! in C's dungeon.
 
+use nethacked_replay::{replay_level_with, LevelMode, Reach};
 use nethacked_sim::events::GameEvent;
-use nethacked_sim::oracle::{replay_level_with, LevelMode, Reach};
 use nethacked_sim::world::SimulationWorld;
 
 use super::oracle_levels::{names, raws, trace};

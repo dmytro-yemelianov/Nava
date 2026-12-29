@@ -6,7 +6,7 @@ use nethacked_arena::{ActorId, ItemLocation, MApType};
 use nethacked_core::{Engraving, EngravingMedium};
 use nethacked_data::symbols::cmap::S_hcdoor;
 use nethacked_data::{create_item_record, ItemKindId as K, MonsterSpeciesId as M};
-use nethacked_sim::oracle::{self, replay_calls, stub_call, Draw};
+use nethacked_replay::{self as oracle, replay_calls, stub_call, Draw};
 use nethacked_sim::{Buc, GameEvent, SimulationWorld};
 use nethacked_types::{Coord, Tile};
 

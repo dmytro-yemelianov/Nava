@@ -1,7 +1,7 @@
 //! A C attack of a trace's `call` line (monattk.h `AT_*`, `AD_*`) as the
 //! engine's [`Attack`].
 
-use nethacked_sim::oracle::CallArgs;
+use nethacked_replay::CallArgs;
 use nethacked_types::{Attack, AttackType, DamageType};
 
 /// C `AT_*` (monattk.h) as the engine's type.

@@ -3,7 +3,7 @@
 //! vanquished, the genocided and the conducts.
 
 use nethacked_agent::{AgentSession, Answer, Command, PromptKind, Reply};
-use nethacked_sim::oracle::{self, Trace, TraceEvent};
+use nethacked_replay::{self as oracle, Trace, TraceEvent};
 use nethacked_sim::{EndHow, Killer};
 
 /// One question of the trace, what it was answered, and what it showed.

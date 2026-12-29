@@ -9,7 +9,7 @@ use nethacked_data::props::intrinsic::{FROMEXPER, FROMOUTSIDE};
 use nethacked_data::{objclass, ItemKindId, ObjIdx, Prop};
 use nethacked_dungeon::level::DungeonLevel;
 use nethacked_dungeon::room::{DestArea, Rect, Room, RoomType};
-use nethacked_sim::oracle::{self, Draw, Trace};
+use nethacked_replay::{self as oracle, Draw, Trace};
 use nethacked_sim::StoredLevel;
 use nethacked_sim::{ActionAst, Buc, CharacterConfig, Coord, GameEvent, ItemClass};
 use nethacked_sim::{Direction, Gender, MonsterSpeciesId, RaceId, RoleId, SimulationWorld, Tile};

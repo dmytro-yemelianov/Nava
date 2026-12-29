@@ -11,7 +11,7 @@ use std::sync::Arc;
 
 use nethacked_arena::ItemLocation;
 use nethacked_data::{objclass, objclass_of, ItemKindId as K, ObjIdx, Ruleset, RulesetRef};
-use nethacked_sim::oracle::{self, Trace};
+use nethacked_replay::{self as oracle, Trace};
 use nethacked_sim::{ActionAst, SimulationWorld};
 use nethacked_types::{BranchId, ItemClass};
 

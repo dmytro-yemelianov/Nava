@@ -8,7 +8,7 @@ use nethacked_agent::{
 use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_data::{ItemKindId as K, RoleId};
 use nethacked_i18n::Messages;
-use nethacked_sim::oracle::{self, TraceEvent};
+use nethacked_replay::{self as oracle, TraceEvent};
 use nethacked_sim::{Buc, Coord, SimulationWorld, Tile, WornMask};
 use nethacked_types::Locale;
 

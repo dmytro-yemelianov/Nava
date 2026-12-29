@@ -12,7 +12,7 @@ use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_core::Reply;
 use nethacked_data::attack_tables::{ZT_COLD, ZT_FIRE};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop};
-use nethacked_sim::oracle::{self, replay_turns};
+use nethacked_replay::{self as oracle, replay_turns};
 use nethacked_sim::question::PendingQuestion;
 use nethacked_sim::{ActionAst, GameEvent, ObjectTimerKind, ObjectTimerTarget, SimulationWorld};
 use nethacked_types::{Coord, Direction, Tile, TrapType};

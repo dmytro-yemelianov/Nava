@@ -4,7 +4,7 @@
 use nethacked_arena::ItemId;
 use nethacked_core::{ActionAst, Reply};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop, WornMask};
-use nethacked_sim::oracle::{self, replay_turns};
+use nethacked_replay::{self as oracle, replay_turns};
 use nethacked_sim::{GameEvent, SimulationWorld};
 use nethacked_types::{Alignment, Coord, Direction, TrapType};
 

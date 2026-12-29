@@ -6,7 +6,7 @@ use nethacked_arena::ItemId;
 use nethacked_core::Reply;
 use nethacked_data::{ItemKindId as K, ObjIdx, RoleId};
 use nethacked_i18n::Messages;
-use nethacked_sim::oracle::{self, Trace, TraceEvent};
+use nethacked_replay::{self as oracle, Trace, TraceEvent};
 use nethacked_sim::{ActionAst, Buc, DiscoClass, DiscoLine, SimulationWorld};
 use nethacked_types::{ItemClass, Locale, RingHand};
 

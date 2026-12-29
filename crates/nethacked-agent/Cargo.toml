@@ -32,6 +32,7 @@ async-graphql-value = "=7.0.2"
 [dev-dependencies]
 # C oracle traces for the ending tests; never in the non-test build.
 nethacked-sim = { path = "../nethacked-sim", features = ["oracle"] }
+nethacked-replay = { path = "../nethacked-replay" }
 
 [[bin]]
 name = "nethacked-mcp"

@@ -68,7 +68,7 @@ pub fn worn(w: &SimulationWorld, id: ItemId) -> u32 {
 /// The draws of a call in C's order: function, argument, result. The test then
 /// asks `tape_left() == 0`.
 pub fn tape(w: &mut SimulationWorld, draws: &[(&str, i64, i64)]) {
-    let draw = |(func, arg, result): &(&str, i64, i64)| nethacked_sim::oracle::Draw {
+    let draw = |(func, arg, result): &(&str, i64, i64)| nethacked_replay::Draw {
         func: (*func).into(),
         args: vec![*arg],
         result: *result,

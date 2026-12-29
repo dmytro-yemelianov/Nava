@@ -1,7 +1,7 @@
 //! M1: C's `sort_rooms`, against its traces. `fixup_special` is proved by the whole replays
 //! of levels_i1.rs.
 
-use nethacked_sim::oracle::{self, LevelTrace};
+use nethacked_replay::{self as oracle, LevelTrace};
 use nethacked_sim::world::SimulationWorld;
 
 /// The rooms of every recorded level that C sorted, put back in the order they were made in

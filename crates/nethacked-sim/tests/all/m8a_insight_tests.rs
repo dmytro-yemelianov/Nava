@@ -3,8 +3,8 @@
 //! of the end, and what the replay cannot set.
 
 use nethacked_core::ActionAst;
+use nethacked_replay::{self as oracle, Loader};
 use nethacked_sim::insight::Final;
-use nethacked_sim::oracle::{self, Loader};
 use nethacked_sim::sight::UTrapType;
 use nethacked_sim::world::SimulationWorld;
 use nethacked_sim::GameEvent;

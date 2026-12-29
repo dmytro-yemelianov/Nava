@@ -9,7 +9,7 @@ use nethacked_core::Reply;
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::{create_monster_record, CharacterConfig, ItemKindId as K};
 use nethacked_data::{MonsterSpeciesId, Prop, RaceId, RoleId};
-use nethacked_sim::oracle::{self, Trace};
+use nethacked_replay::{self as oracle, Trace};
 use nethacked_sim::{
     ActionAst, Attr, Buc, Coord, GameEvent, Gender, SimulationWorld, Tile, WornMask,
 };

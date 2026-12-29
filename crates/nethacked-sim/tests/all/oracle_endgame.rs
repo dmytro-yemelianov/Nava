@@ -2,7 +2,7 @@
 //! `level bubbles` (scripts/oracle/oraclestate.h orc_endgame). The world gets
 //! them from oracle/endgame.rs; a test that compares a later line reads it here.
 
-use nethacked_sim::oracle::{self, world_from_trace, StateLine, Trace, TraceEvent};
+use nethacked_replay::{self as oracle, world_from_trace, StateLine, Trace, TraceEvent};
 
 /// C: you.h u_event, decl.h svt.tune and svi.inv_pos
 #[derive(Debug, PartialEq)]

@@ -7,8 +7,8 @@ mod walk;
 
 use nethacked_arena::{ActorId, ActorSex, ActorSpecies, MApType};
 use nethacked_data::{ItemKindId as K, MonsterSound, MonsterSpeciesId as M, Prop, WornMask};
+use nethacked_replay::Draw;
 use nethacked_sim::mon_types::{MAttk, MMove};
-use nethacked_sim::oracle::Draw;
 use nethacked_sim::{ActionAst, Coord, GameEvent, SimulationWorld};
 use nethacked_types::{BranchId, Locale, Tile};
 use walk::{at, give, grant, room, spawn, HERO};

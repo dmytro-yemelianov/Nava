@@ -7,7 +7,7 @@ mod replay;
 
 use std::collections::BTreeMap;
 
-use nethacked_sim::oracle::{self, replay_calls, stub_call};
+use nethacked_replay::{self as oracle, replay_calls, stub_call};
 #[allow(dead_code)]
 #[path = "support/one_hero.rs"]
 mod one_hero;
@@ -76,9 +76,9 @@ mod walk;
 use nethacked_arena::ActorId;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
 use nethacked_dungeon::Stairway;
+use nethacked_replay::Draw;
 use nethacked_sim::mon_types::{DoorTools, MMove};
 use nethacked_sim::mturn::post::{SEEN, SPOTTED};
-use nethacked_sim::oracle::Draw;
 use nethacked_sim::{GameEvent, SimulationWorld};
 use nethacked_types::{Coord, DoorState, Tile, TrapType, ROWNO};
 use walk::{at, drop_at, give, room, set_trap, spawn};

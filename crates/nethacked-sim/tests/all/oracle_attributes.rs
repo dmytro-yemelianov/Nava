@@ -4,7 +4,7 @@
 //! `step_player_action(ActionAst::Quaff)`.
 
 use nethacked_arena::{ItemLocation, ItemRecord, ObjState};
-use nethacked_sim::oracle::{self, Draw, Trace};
+use nethacked_replay::{self as oracle, Draw, Trace};
 use nethacked_sim::{attr_text, ActionAst, Attr, Buc, Coord, GameEvent, ItemClass};
 use nethacked_sim::{SimulationWorld, Tile};
 use nethacked_types::Locale;

@@ -108,6 +108,8 @@ pub mod options;
 #[cfg(feature = "oracle")]
 pub mod oracle;
 mod overview;
+#[cfg(feature = "oracle")]
+pub mod replay_access;
 pub use overview::OverviewRow;
 mod pager;
 pub mod peace;

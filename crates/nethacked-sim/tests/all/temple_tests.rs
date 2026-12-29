@@ -6,8 +6,8 @@
 //! lines and the priest's record with C's.
 
 use nethacked_arena::ActorId;
+use nethacked_replay::{self as oracle, mon_fields, Draw, Loader, StateLine, Trace, TraceEvent};
 use nethacked_sim::events::GameEvent;
-use nethacked_sim::oracle::{self, mon_fields, Draw, Loader, StateLine, Trace, TraceEvent};
 use nethacked_sim::{SimulationWorld, Tile};
 use nethacked_types::{Alignment, Coord};
 use serde_json::Value;

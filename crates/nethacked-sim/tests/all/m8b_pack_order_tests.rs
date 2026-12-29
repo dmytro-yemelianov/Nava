@@ -5,7 +5,8 @@
 mod support;
 
 use nethacked_data::ItemKindId as K;
-use nethacked_sim::{oracle, ActionAst, InvView, SimulationWorld};
+use nethacked_replay as oracle;
+use nethacked_sim::{ActionAst, InvView, SimulationWorld};
 use nethacked_types::Direction;
 use support::{act, carry, floor, hero, letters, pack, steps, texts, HERE};
 #[allow(dead_code)]

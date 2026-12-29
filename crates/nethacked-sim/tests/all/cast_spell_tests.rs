@@ -21,11 +21,7 @@ fn hp(w: &nethacked_sim::SimulationWorld) -> u32 {
 
 /// A level-10 kobold shaman's spell of level `spellval`, cast at her with
 /// `rn2(100)` 50 and `d(6, 6)` = `dmg`, then `more`.
-fn wizard(
-    spellval: i64,
-    dmg: i64,
-    more: &[(&str, &[i64], i64)],
-) -> Vec<nethacked_sim::oracle::Draw> {
+fn wizard(spellval: i64, dmg: i64, more: &[(&str, &[i64], i64)]) -> Vec<nethacked_replay::Draw> {
     let mut tape = vec![
         draw("rn2", &[10], spellval),
         draw("rn2", &[100], 50),

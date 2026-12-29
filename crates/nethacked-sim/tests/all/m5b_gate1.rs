@@ -19,7 +19,7 @@ mod walk;
 
 use nethacked_arena::{ActorId, ItemId, ItemLocation};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
-use nethacked_sim::oracle::{self, replay_calls, CallOutcome, CallRet};
+use nethacked_replay::{self as oracle, replay_calls, CallOutcome, CallRet};
 use nethacked_sim::{Buc, GameEvent, SimulationWorld};
 use nethacked_types::AttackType;
 use rand::SeedableRng;

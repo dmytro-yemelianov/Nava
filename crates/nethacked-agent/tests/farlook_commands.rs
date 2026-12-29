@@ -7,7 +7,7 @@ use nethacked_arena::ItemLocation;
 use nethacked_core::Reply;
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::{ItemKindId as K, Prop};
-use nethacked_sim::oracle::{self, Draw, TraceEvent};
+use nethacked_replay::{self as oracle, Draw, TraceEvent};
 use nethacked_sim::{ActionAst, Buc, SimulationWorld, Tile};
 use nethacked_types::{Coord, DoorState, ItemClass, Locale};
 

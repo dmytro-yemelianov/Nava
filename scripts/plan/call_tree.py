@@ -226,7 +226,7 @@ CITE_DOC = re.compile(r"\bC:?[ \t]+`([A-Za-z_]\w*)")  # C `savelife(how)` (end.c
 # `mon_nam`) are ported there (MESSAGES).
 NOT_PORTS = ("nethacked-tui/", "nethacked-wasm/", "nethacked-agent/",
              "nethacked-persistence/",
-             "nethacked-sim/src/oracle")  # the trace loader cites the C it reads, and ports none of it
+             "nethacked-sim/src/oracle", "nethacked-replay/")  # the trace loader cites the C it reads, and ports none of it
 GENERIC = {"new", "get", "set", "init", "run", "main", "done", "reset", "update", "clear", "find", "next", "add",
            "remove", "insert", "push", "pop", "len", "is_empty", "contains", "default", "from", "into", "fmt"}
 # A fn of the message crate ports a C text builder (returns `char *`); a tag of it that names any other C

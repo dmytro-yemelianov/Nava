@@ -11,7 +11,7 @@ mod stacks;
 use nethacked_arena::{CorpseSpecies, HowLost, ItemId, ItemLocation};
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId, Prop};
-use nethacked_sim::oracle::{self, Draw, TraceEvent};
+use nethacked_replay::{self as oracle, Draw, TraceEvent};
 use nethacked_sim::{ActionAst, SimulationWorld, WornMask};
 use nethacked_types::{Buc, Coord, Direction, ItemClass};
 use rand::{Rng, SeedableRng};

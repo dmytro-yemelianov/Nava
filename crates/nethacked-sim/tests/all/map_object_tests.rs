@@ -5,7 +5,7 @@
 
 use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_data::ItemKindId as K;
-use nethacked_sim::oracle::Draw;
+use nethacked_replay::Draw;
 use nethacked_sim::{ActionAst, Buc, Coord, SimulationWorld, Tile};
 
 #[path = "support/pack_hero.rs"]

@@ -5,7 +5,7 @@
 
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
-use nethacked_sim::oracle::{self, Draw, Loader, StateLine, TraceEvent};
+use nethacked_replay::{self as oracle, Draw, Loader, StateLine, TraceEvent};
 use nethacked_sim::{Coord, GameEvent, SimulationWorld};
 
 /// The callers of the draws that come after a death: the hero's passive, the

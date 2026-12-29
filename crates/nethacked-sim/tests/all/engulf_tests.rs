@@ -13,9 +13,9 @@ mod walk;
 
 use nethacked_arena::{ActorId, ItemLocation};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop};
+use nethacked_replay::{self as oracle, load_mhitm_table, replay_calls, replay_mhitm};
+use nethacked_replay::{CallArgs, CallOutcome, CallReport, CallRet};
 use nethacked_sim::mon_types::{DoorTools, MAttk, MMove};
-use nethacked_sim::oracle::{self, load_mhitm_table, replay_calls, replay_mhitm};
-use nethacked_sim::oracle::{CallArgs, CallOutcome, CallReport, CallRet};
 use nethacked_sim::{ActionAst, Buc, GameEvent, SimulationWorld};
 use nethacked_types::{Attack, AttackType, Coord, DamageType};
 
