@@ -8,7 +8,6 @@
 //! 5. Moloch's Sanctum & real Amulet of Yendor acquisition
 //! 6. Astral Plane High Altar sacrifice & Ascension Victory!
 
-use nethacked_agent::screen::screen_of;
 use nethacked_arena::ItemLocation;
 use nethacked_core::{ActionAst, Buc, Coord, Direction};
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
@@ -16,6 +15,7 @@ use nethacked_data::{
     create_item_record, create_monster_record, CharacterConfig, Gender, ItemKindId,
     MonsterSpeciesId, Prop, RaceId, RoleId,
 };
+use nethacked_sim::screen::screen_of;
 use nethacked_sim::{GameEvent, SimulationWorld};
 use nethacked_types::{BranchId, Tile};
 
