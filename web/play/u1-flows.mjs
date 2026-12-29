@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 export function runU1Flows(t, lang) {
-  const { state, hero, keys, menuLines, menuDress } = t;
+  const { wasm, state, hero, keys, menuLines, menuDress } = t;
   const tag = (s) => `${lang}: ${s}`;
 
   test(tag('statuslines:3 and hitpointbar give three lines and a bar'), async () => {
@@ -24,15 +24,29 @@ export function runU1Flows(t, lang) {
       '[<span class="c-blink"><span class="c-pet">abc</span>defghij                    </span>] x');
   });
 
-  test(tag('a menu colour dresses its line, and without heads the entries show symbols'), () => {
-    const s = hero();
+  test(tag('a menu colour dresses its line, and without heads the entries show symbols'), async () => {
+    const { draw } = await import('./draw.js');
+    // a new game takes the kept statement, which turns `menucolors` on
+    const c = new wasm.WasmChoice(7n, 'Tester', 'none', lang, '');
+    c.setOptions('MENUCOLOR="battle-axe|бойова сокира"=red&inverse\n');
+    c.key('y');
+    c.key('a');
+    const s = c.intoSession();
     s.setOption('!sortpack');
+    Object.assign(state, { session: s, mode: 'play', pending: null, overlay: null, overlayRest: [], messages: [], message: '' });
     keys('i');
-    const at = menuDress().findIndex((d) => d?.symbol);
+    const at = menuLines().findIndex((l) => /battle-axe|бойова сокира/.test(l));
     assert.ok(at >= 0, menuLines().join('\n'));
+    assert.deepEqual(menuDress()[at].style, [1, 7]); // CLR_RED, ATR_INVERSE
     assert.equal(menuDress()[at].symbol[0].length, 1);
+    const plain = menuDress().filter((d) => d?.symbol && !d.style);
+    assert.ok(plain.length > 0, 'the other lines have no style');
+    draw();
+    const row = globalThis.fakeTerm.innerHTML.split('\n')[at + 1];
+    assert.ok(row.includes('class="k1 c-pet"'), row);
     keys('<Escape>');
   });
+
 }
 
 // The two options that turn a question into a menu.
