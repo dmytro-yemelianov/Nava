@@ -88,8 +88,8 @@ impl SimulationWorld {
     }
 
     /// `doquiver_core(verb)` after getobj (`None`: cancelled). Returns
-    /// whether time passes. Not modelled: `gm.multi = 0` (no repeat) and
-    /// `reset_remarm` (the `A` command's list, A1).
+    /// whether time passes. Not modelled: `reset_remarm` (the `A` command's
+    /// list, A1).
     // C: wield.c doquiver_core
     pub(crate) fn doquiver_core(
         &mut self,
@@ -97,13 +97,17 @@ impl SimulationWorld {
         pick: Option<Readied>,
         events: &mut Vec<GameEvent>,
     ) -> bool {
+        self.moveloop.multi = 0;
         let was_twoweap = self.worn().twoweap();
         if self.pack_is_empty() {
             say(events, Messages::nothing_to_ready(self.locale));
             return false;
         }
         let newquiver = match pick {
-            None => return false,
+            None => {
+                self.command_failed();
+                return false;
+            }
             Some(Readied::Hands) => {
                 let already = self.uquiver().is_none();
                 say(

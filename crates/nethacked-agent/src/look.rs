@@ -99,7 +99,10 @@ pub(crate) fn ask_position(cmd: &str, text: &str, answers: &mut Answers) -> Resu
             kind: PromptKind::Position,
         })),
         Some(Answer::Position(c) | Answer::Pick(c, _)) => Ok(*c),
-        Some(_) => Err(refuse("")),
+        Some(_) => {
+            answers.failed = cmd == "travel"; // C: cmd.c dotravel
+            Err(refuse(""))
+        }
     }
 }
 

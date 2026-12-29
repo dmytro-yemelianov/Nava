@@ -217,7 +217,11 @@ impl SimulationWorld {
         self.worn.takeoff.what = WornMask::W_SWAPWEP.bits();
         self.worn.takeoff.mask = WornMask::W_SWAPWEP.bits();
         self.do_takeoff(events);
-        (self.uswapwep()).is_none_or(|o| self.arena.items[o].obj.bknown != bknown)
+        let told = (self.uswapwep()).is_none_or(|o| self.arena.items[o].obj.bknown != bknown);
+        if !told {
+            self.command_failed();
+        }
+        told
     }
 
     // C: do_name.c docallcmd, do_oname
@@ -304,6 +308,7 @@ impl SimulationWorld {
         let digits = line.trim().chars().take_while(char::is_ascii_digit);
         let digits: String = digits.collect();
         if digits.is_empty() {
+            self.command_failed();
             return say(events, Messages::never_mind(self.locale));
         }
         self.split_deed(obj, Some(digits.parse().unwrap_or(u32::MAX)), events);

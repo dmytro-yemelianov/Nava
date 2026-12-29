@@ -304,6 +304,7 @@ impl AgentSession {
     // C: engrave.c doengrave
     fn engrave(&self, answers: &mut Answers) -> Arm {
         if let Some(why) = self.world().engrave_refusal() {
+            answers.failed = true;
             return Err(refuse(why));
         }
         let pick = ask_item(self, "engrave", &filters::STYLUS, answers)?;
@@ -349,7 +350,10 @@ fn toward(
 ) -> Arm {
     match ask_direction(cmd, w.locale, answers)? {
         Some(dir) => match at_self(w, cmd, dir) {
-            Some(refusal) => Err(refusal),
+            Some(refusal) => {
+                answers.failed = matches!(cmd, "fight" | "kick");
+                Err(refusal)
+            }
             None => Ok(Plan::Act(act(neighbour(w, dir), dir))),
         },
         None => Err(refuse(cancel)),
@@ -419,12 +423,15 @@ fn kick_from_the_saddle(w: &SimulationWorld, answers: &mut Answers) -> Arm {
 fn cast(w: &SimulationWorld, answers: &mut Answers) -> Arm {
     let loc = w.locale;
     if w.spells.spl_book.is_empty() {
+        answers.failed = true;
         return Err(refuse(Messages::no_spells_known(loc)));
     }
     if let Some(why) = w.casting_refused() {
+        answers.failed = true;
         return Err(refuse(Messages::caster_line(why, loc)));
     }
     let picked = spell_menu(w, answers)?;
+    answers.failed = picked.is_none();
     picked
         .map(|spell| Plan::Act(ActionAst::CastAsk(spell)))
         .ok_or_else(|| refuse(""))

@@ -67,6 +67,7 @@ impl SimulationWorld {
             None => {}
         }
         let Some(dir) = self.getdir(dir, events) else {
+            self.command_failed();
             return Ecmd::Ok;
         };
         let here = self.hero_coord();

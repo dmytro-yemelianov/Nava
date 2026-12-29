@@ -282,6 +282,7 @@ impl SimulationWorld {
             return events;
         }
         let Some((dx, dy)) = self.getdir_toward(target) else {
+            self.command_failed();
             return events;
         };
         let here = self.hero_coord();

@@ -37,6 +37,8 @@ pub struct AgentSession {
     pub(crate) end_attributes: Option<(nethacked_types::Locale, Vec<String>)>,
     /// C `gc.command_count`: the digits typed before the next command.
     pub(crate) count: u32,
+    /// What [`Self::take_client_again`] gives.
+    pub(crate) client_again: Option<String>,
     /// The `m` prefix was typed before the next command.
     pub(crate) menu_prefix: bool,
     /// The values of the options the frontend draws (`set_drawn`).
@@ -125,6 +127,7 @@ impl AgentSession {
             end_context: EndContext::default(),
             end_attributes: None,
             count: 0,
+            client_again: None,
             menu_prefix: false,
             drawn: Vec::new(),
             named: Default::default(),
@@ -259,6 +262,9 @@ impl AgentSession {
 
     /// Step the world once; return the step's lines, also kept in the ring.
     pub(crate) fn advance(&mut self, action: ActionAst) -> Vec<String> {
+        if matches!(action, ActionAst::Answer(_)) && self.world.moveloop.multi > 0 {
+            return self.step_through(action); // the rest of a count
+        }
         let lines = self.step_lines(action);
         self.remember_lines(&lines);
         lines

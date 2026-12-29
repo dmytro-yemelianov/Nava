@@ -25,7 +25,7 @@ pub(crate) fn at(x: usize, y: usize) -> Coord {
 
 /// The hero at (10, 5) in the shop of Asidonhopo, whose walls are the squares
 /// x 8 to 12 and y 3 to 7; he stands in its corner, off his post.
-fn shop() -> (SimulationWorld, ActorId) {
+pub(crate) fn shop() -> (SimulationWorld, ActorId) {
     let mut w = hero();
     for (x, y) in (8..=12).flat_map(|x| (3..=7).map(move |y| (x, y))) {
         if x == 8 || x == 12 || y == 3 || y == 7 {
@@ -48,7 +48,7 @@ fn shop() -> (SimulationWorld, ActorId) {
 }
 
 /// An object of the shop's in the hero's pack, 10 zorkmids on the bill.
-fn unpaid(w: &mut SimulationWorld, shk: ActorId, kind: K, buc: Buc, spe: i8) -> ItemId {
+pub(crate) fn unpaid(w: &mut SimulationWorld, shk: ActorId, kind: K, buc: Buc, spe: i8) -> ItemId {
     let obj = carry_spe(w, kind, buc, spe);
     w.arena.items[obj].obj.o_id = w.next_ident();
     on_bill(w, shk, obj, 10);
@@ -62,7 +62,7 @@ fn entries(w: &SimulationWorld, shk: ActorId) -> Vec<(i64, bool)> {
 }
 
 /// `(following, surcharge, robbed, debit)` of `shk`'s record.
-fn anger(w: &SimulationWorld, shk: ActorId) -> (bool, bool, i64, i64) {
+pub(crate) fn anger(w: &SimulationWorld, shk: ActorId) -> (bool, bool, i64, i64) {
     let e = w.arena.actors[shk].mon.eshk.as_ref().unwrap();
     (e.following, e.surcharge, e.robbed, e.debit)
 }

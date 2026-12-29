@@ -54,6 +54,12 @@ pub struct MoveLoop {
     /// C `gm.multi` while positive: the repeats a count has left. The caller
     /// of a counted command sets it; `interrupt_multi` clears it.
     pub multi: u32,
+    /// The command that the rest of the count runs again.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub(crate) counted: Option<crate::ecmd::Counted>,
+    /// The command of this step ended with C's `ECMD_FAIL` or `ECMD_CANCEL`.
+    #[serde(skip)]
+    pub(crate) failed: bool,
     /// C `iflags.debug_mongen`: no random monsters (oracle traces; off in play).
     pub debug_mongen: bool,
     /// C `iflags.debug_hunger`: no hunger (oracle traces; off in play).

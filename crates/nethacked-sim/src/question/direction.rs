@@ -241,6 +241,9 @@ impl SimulationWorld {
         // C draws it before its getdir
         let drowned = q.aim == Aim::Stethoscope && self.stethoscope_interferes();
         let dir = self.getdir_reply(reply, &mut events);
+        if dir.is_none() && q.aim.cancels() {
+            self.command_failed();
+        }
         let took = match (q.aim, q.obj) {
             (Aim::Stethoscope, Some(obj)) => {
                 self.use_stethoscope_aimed(obj, dir, drowned, &mut events)

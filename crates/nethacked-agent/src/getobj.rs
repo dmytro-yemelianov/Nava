@@ -73,6 +73,8 @@ pub struct Answers<'a> {
     said: Vec<String>,
     /// A key that answered a question of a direction and names none.
     pub(crate) stray: Option<String>,
+    /// C's command ends with `ECMD_FAIL` or `ECMD_CANCEL`: `^A` forgets it.
+    pub(crate) failed: bool,
 }
 
 impl<'a> Answers<'a> {
@@ -81,6 +83,7 @@ impl<'a> Answers<'a> {
             list,
             next: 0,
             stray: None,
+            failed: false,
             said: Vec::new(),
         }
     }
@@ -151,7 +154,8 @@ pub(crate) fn ask_item_as(
     let loc = world.locale;
     let all = s.pack_choices();
     let fits: Vec<Fit> = all.iter().map(|c| fit_of(world, q, c)).collect();
-    let prompt = item_prompt(cmd, title, q, all.clone(), &fits, loc)?;
+    let prompt = item_prompt(cmd, title, q, all.clone(), &fits, loc)
+        .inspect_err(|_| answers.failed = cancels(cmd))?;
     loop {
         let (letter, count) = match answers.take() {
             None => {
@@ -161,7 +165,10 @@ pub(crate) fn ask_item_as(
             }
             Some(Answer::Item(letter)) => (*letter, 0),
             Some(Answer::ItemCount(letter, count)) => (*letter, *count),
-            Some(Answer::Cancel) => return Err(refuse(Messages::never_mind(loc))),
+            Some(Answer::Cancel) => {
+                answers.failed = cancels(cmd);
+                return Err(refuse(Messages::never_mind(loc)));
+            }
             Some(_) => return Err(refuse("")),
         };
         if count > 0 && !q.allow_count {
@@ -170,22 +177,37 @@ pub(crate) fn ask_item_as(
         }
         match letter {
             '-' if q.hands != Fit::Exclude => return Ok(ItemPick::Hands),
-            '-' => return Err(refuse(Messages::mime(q.verb, loc))),
+            '-' => {
+                answers.failed = cancels(cmd);
+                return Err(refuse(Messages::mime(q.verb, loc)));
+            }
             // The menu is the frontend's; nothing picked there asks again.
             '?' | '*' => {}
             // the first `#` of several
             _ => match all.iter().position(|c| c.letter == letter) {
                 // C: `throw` with a count and no such object returns NULL
-                None if count > 0 && q.verb == "throw" => return Err(refuse("")),
+                None if count > 0 && q.verb == "throw" => {
+                    answers.failed = true;
+                    return Err(refuse(""));
+                }
                 None => answers.say(Messages::no_such_object(loc)),
                 Some(i) => match counted_pick(world, q, &all[i], fits[i], count) {
                     Picked::Pick(pick) => return Ok(pick),
                     Picked::Again(line) => answers.say(line),
-                    Picked::End(reply) => return Err(*reply),
+                    Picked::End(reply) => {
+                        answers.failed = cancels(cmd);
+                        return Err(*reply);
+                    }
                 },
             },
         }
     }
+}
+
+/// Whether the command `cmd` ends with `ECMD_CANCEL` or `ECMD_FAIL` without its object.
+// C: eat.c doeat, pray.c dosacrifice and do_name.c docallcmd give `ECMD_OK`
+fn cancels(cmd: &str) -> bool {
+    !matches!(cmd, "eat" | "offer" | "name" | "call")
 }
 
 /// What `getobj` makes of a picked letter.

@@ -102,6 +102,7 @@ impl SimulationWorld {
             return Some(self.use_pick_axe(id, events));
         }
         say(events, Messages::dont_know_how_to_use_that(self.locale));
+        self.command_failed();
         None
     }
 

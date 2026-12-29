@@ -304,6 +304,8 @@ impl SimulationWorld {
         let dir = self.getdir_reply(reply, events);
         if let Some(dir) = dir {
             self.mirror_towards(mirror, dir, events);
+        } else {
+            self.command_failed();
         }
         self.applied(mirror, dir.is_some(), events);
     }
