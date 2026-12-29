@@ -1,21 +1,18 @@
-//! A level's squares as a save and a bones file write them: runs of equal squares, column by
-//! column, each `[count, square]`. A square is its variant and values without the names of the
-//! fields. `Tile`'s own serde form is public JSON and is another.
+//! A level's squares as a save and a bones file write them ([`crate::runs`]). A square is its
+//! variant and values without the names of the fields. `Tile`'s own serde form is public JSON
+//! and is another.
 
-use std::fmt;
-
+use nethacked_types::ROWNO;
 use nethacked_types::{Alignment, BranchId, DbDir, DbUnder, DoorState, Tile, WallType};
-use nethacked_types::{COLNO, ROWNO};
-use serde::de::{Error, SeqAccess, Visitor};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-const AREA: usize = COLNO * ROWNO;
+use crate::runs;
 
 /// `Square` and its two conversions, from one list of `Tile`'s variants: a variant that the
 /// list lacks does not compile.
 macro_rules! squares {
     (plain: $($plain:ident)*; with: $($name:ident($($field:ident: $type:ty),+))*) => {
-        #[derive(Serialize, Deserialize)]
+        #[derive(Clone, Serialize, Deserialize)]
         enum Square {
             $($plain,)*
             $($name($($type),+),)*
@@ -58,52 +55,20 @@ squares! {
 }
 
 pub(crate) fn serialize<S: Serializer>(columns: &[Vec<Tile>], s: S) -> Result<S::Ok, S::Error> {
-    let mut runs: Vec<(usize, &Tile)> = Vec::new();
-    for tile in columns.iter().flatten() {
-        match runs.last_mut() {
-            Some((count, same)) if *same == tile => *count += 1,
-            _ => runs.push((1, tile)),
-        }
-    }
-    s.collect_seq(runs.into_iter().map(|(count, t)| (count, square(t))))
+    runs::write(columns.iter().flatten(), square, s)
 }
 
-/// `COLNO` columns of `ROWNO` squares. Runs that do not fill them exactly are refused; a
-/// count is checked against the room left before a square is written, so no count is trusted
-/// with memory.
+/// `COLNO` columns of `ROWNO` squares.
 pub(crate) fn deserialize<'de, D: Deserializer<'de>>(d: D) -> Result<Vec<Vec<Tile>>, D::Error> {
-    d.deserialize_seq(Runs)
-}
-
-struct Runs;
-
-impl<'de> Visitor<'de> for Runs {
-    type Value = Vec<Vec<Tile>>;
-
-    fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "runs of squares that fill the map")
-    }
-
-    fn visit_seq<A: SeqAccess<'de>>(self, mut seq: A) -> Result<Self::Value, A::Error> {
-        let mut squares: Vec<Tile> = Vec::with_capacity(AREA);
-        while let Some((count, run)) = seq.next_element::<(usize, Square)>()? {
-            if count == 0 || count > AREA - squares.len() {
-                return Err(A::Error::custom(
-                    "a run of squares that does not fit the map",
-                ));
-            }
-            squares.resize(squares.len() + count, tile(run));
-        }
-        if squares.len() != AREA {
-            return Err(A::Error::custom("the runs of squares do not fill the map"));
-        }
-        Ok(squares.chunks(ROWNO).map(<[Tile]>::to_vec).collect())
-    }
+    let squares: Vec<Tile> = runs::read::<Square, D>(d)?.into_iter().map(tile).collect();
+    Ok(squares.chunks(ROWNO).map(<[Tile]>::to_vec).collect())
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::runs::AREA;
+    use nethacked_types::COLNO;
 
     #[derive(Debug, Serialize, Deserialize)]
     struct Map(#[serde(with = "super")] Vec<Vec<Tile>>);

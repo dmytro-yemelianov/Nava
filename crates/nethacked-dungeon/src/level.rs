@@ -155,7 +155,11 @@ pub struct DungeonLevel {
     #[serde(default, skip_serializing_if = "Grid::is_empty")]
     pub imagined_objects: Grid<Option<Shown>>,
     /// What the hero last saw of each square of `memory`: written and forgotten with its glyph.
-    #[serde(default, skip_serializing_if = "Grid::is_empty")]
+    #[serde(
+        default,
+        skip_serializing_if = "Grid::is_empty",
+        with = "crate::runs::sparse"
+    )]
     pub last_seen: Grid<Option<LastSeen>>,
     /// C `svu.updest`: where a hero arriving from below by other means than
     /// stairs lands (inclusive bounds); `None` (C `lx == 0`) is anywhere.
@@ -172,7 +176,11 @@ pub struct DungeonLevel {
     pub utrack: Utrack,
     /// C `levl[x][y].lit` as a grid (`[x][y]`): present for a level staged from
     /// a trace; without it [`DungeonLevel::lit_at`] derives the answer.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        with = "crate::square_runs::lit"
+    )]
     pub lit: Option<Vec<Vec<bool>>>,
     /// The squares with a remembered unseen monster (C `GLYPH_INVISIBLE`);
     /// empty until V3.
@@ -191,7 +199,11 @@ pub struct DungeonLevel {
     #[serde(default, skip_serializing_if = "is_zero_usize")]
     pub nroom: usize,
     /// C `levl[x][y].roomno`, `.edge`, `.horizontal` of the squares that have any.
-    #[serde(default, skip_serializing_if = "Grid::is_empty")]
+    #[serde(
+        default,
+        skip_serializing_if = "Grid::is_empty",
+        with = "crate::square_runs::sq"
+    )]
     pub sq: Grid<Option<SqRoom>>,
     /// C `level.flags` of `struct levelflags` that tell what the level holds.
     #[serde(default, skip_serializing_if = "LevelFlags::is_default")]

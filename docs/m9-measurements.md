@@ -34,7 +34,7 @@ Hashing takes about a sixth of the samples by itself and building short lists ab
 | 9 levels visited | 1.49 MB | 0.10 MB | 13 ms | 47 ms |
 | 10 levels visited | 1.79 MB | 0.11 MB | 16 ms | 42 ms |
 
-A level takes about 160 KB, because each square is written with the names of its fields. The current level is written twice (`level` and `levels`).
+A level takes about 160 KB. Of the 1.79 MB save, what is kept per square about rooms (`sq`) is 641 KB, the terrain (`tiles`) 174 KB, `lit` 99 KB and `last_seen` 90 KB, all written square by square, most with the names of their fields. A copy of the first level (`levels`, which nothing reads) is another 97 KB.
 
 ## Build and tests
 
