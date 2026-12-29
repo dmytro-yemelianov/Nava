@@ -45,8 +45,10 @@ pub(crate) struct Paged {
     pub(crate) lines: Vec<String>,
     /// For each window, how many of the lines are said before it (C tty `display_nhwindow`).
     pub(crate) before: Vec<usize>,
-    /// The lines, by number, that no message type hides ([`GameEvent::Urgent`]).
+    /// The lines, by number, that nothing hides or drops ([`GameEvent::Urgent`]).
     pub(crate) urgent: Vec<usize>,
+    /// The lines, by number, that no message type hides ([`GameEvent::Unhidden`]).
+    pub(crate) unhidden: Vec<usize>,
 }
 
 impl Paged {
@@ -56,6 +58,7 @@ impl Paged {
             lines,
             before: Vec::new(),
             urgent: Vec::new(),
+            unhidden: Vec::new(),
         }
     }
 }
@@ -65,28 +68,26 @@ fn paged(events: &[GameEvent], locale: Locale) -> Paged {
         Some(GameEvent::LogMessage { text }) => Some(text.as_str()),
         _ => None,
     };
-    let (mut lines, mut before, mut urgent) = (Vec::new(), Vec::new(), Vec::new());
+    let mut out = Paged::plain(Vec::new());
     for (i, ev) in events.iter().enumerate() {
         if matches!(
             ev,
             GameEvent::Page { .. } | GameEvent::ShowFile { .. } | GameEvent::PrevMessages
         ) {
-            before.push(lines.len());
+            out.before.push(out.lines.len());
         }
-        if *ev == GameEvent::Urgent {
-            urgent.push(lines.len());
+        match ev {
+            GameEvent::Urgent => out.urgent.push(out.lines.len()),
+            GameEvent::Unhidden => out.unhidden.push(out.lines.len()),
+            _ => {}
         }
         let around = Around {
             prev: text(i.checked_sub(1)),
             next: text(Some(i + 1)),
         };
-        lines.extend(event_line(ev, around, locale));
+        out.lines.extend(event_line(ev, around, locale));
     }
-    Paged {
-        lines,
-        before,
-        urgent,
-    }
+    out
 }
 
 /// [`messages_for`] of a step of the game whose hero is `hero`. The generic

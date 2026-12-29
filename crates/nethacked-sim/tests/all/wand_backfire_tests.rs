@@ -129,6 +129,12 @@ fn before_the_end(mut events: Vec<GameEvent>) -> Vec<GameEvent> {
     events
 }
 
+/// The blast and her death (C hack.c losehp: `urgent_pline`).
+fn killed() -> [GameEvent; 5] {
+    let (hurt, die) = (GameEvent::HeroHurt, log("You die..."));
+    [explosion(1), hurt, GameEvent::Urgent, die, log(GO)]
+}
+
 fn explosion(q: u32) -> GameEvent {
     // The q>1 plural keeps C's fixed verb: Rust-only, no C oracle.
     log(if q == 1 {
@@ -364,15 +370,7 @@ fn f_b1_pre_03_half_physical_survives_where_control_dies() {
     pin_tier(&mut w);
     w.rng = rng.clone();
     let events = w.step_player_action(zap());
-    assert_eq!(
-        before_the_end(events),
-        vec![
-            explosion(1),
-            GameEvent::HeroHurt,
-            log("You die..."),
-            log(GO)
-        ]
-    );
+    assert_eq!(before_the_end(events), killed());
     assert_eq!(w.arena.actors[pid].hp, 0);
     assert!(w.arena.actors[pid].is_dead);
     // the end uses up what was in use (end.c done_object_cleanup)
@@ -393,15 +391,7 @@ fn f_b1_pre_04_fatal_backfire_stops_before_retirement_exercise_and_time() {
 
     let events = w.step_player_action(zap());
 
-    assert_eq!(
-        before_the_end(events),
-        vec![
-            explosion(1),
-            GameEvent::HeroHurt,
-            log("You die..."),
-            log(GO)
-        ]
-    );
+    assert_eq!(before_the_end(events), killed());
     assert_eq!(w.arena.actors[pid].hp, 0);
     assert!(w.arena.actors[pid].is_dead);
     // backfire marks it in use, in case losehp() is fatal: the end uses it
@@ -475,11 +465,10 @@ fn f_b1_pre_06_rehumanize_under_s5_guard_rereads_live_form() {
 
     let events = w.step_player_action(zap());
 
+    // C: polyself.c polyman, urgent_pline
     let revert = log("You return to human form!");
-    assert_eq!(
-        events[..3],
-        [explosion(1), GameEvent::HeroHurt, revert.clone()]
-    );
+    let said = [explosion(1), GameEvent::HeroHurt, GameEvent::Urgent, revert];
+    assert_eq!(events[..4], said);
     assert!(!w.hero.upolyd());
     assert_eq!(w.hero.base_hp, 20);
     assert!(w.arena.items.get(id).is_none());
@@ -493,12 +482,7 @@ fn f_b1_pre_06_rehumanize_under_s5_guard_rereads_live_form() {
     });
     // C rehumanize: nomul(0) stops what she was about
     w.moveloop.interrupted = twin.0.moveloop.interrupted;
-    assert_twin(
-        &w,
-        &events,
-        &[explosion(1), GameEvent::HeroHurt, revert],
-        &twin,
-    );
+    assert_twin(&w, &events, &said, &twin);
 }
 
 #[test]
@@ -821,16 +805,9 @@ fn f09_zero_cursed_fatal_backfire_stops_before_retirement_exercise_and_time() {
 
     let events = w.step_player_action(zap());
 
-    assert_eq!(
-        before_the_end(events),
-        vec![
-            log(WREST),
-            explosion(1),
-            GameEvent::HeroHurt,
-            log("You die..."),
-            log(GO)
-        ]
-    );
+    let events = before_the_end(events);
+    assert_eq!(events[0], log(WREST));
+    assert_eq!(events[1..], killed());
     assert!(w.arena.actors[pid].is_dead);
     // no dust: the end uses up what was in use (end.c done_object_cleanup)
     assert!(w.arena.items.get(id).is_none());
