@@ -92,7 +92,7 @@ fn aliased(key: char) -> Option<char> {
 /// `keys`, a line that names walk letters, with the keys that walk under `pad`;
 /// only the letters standing as `quoted` are changed, or every one without it.
 // C: getpos.c getpos_help, cmd.c show_direction_keys (visctrl of the bound key)
-pub(crate) fn named_keys(pad: i8, line: &str, quoted: bool) -> String {
+pub fn named_keys(pad: i8, line: &str, quoted: bool) -> String {
     let name = |i: usize, run: bool| -> Option<String> {
         let letter = SDIR.chars().nth(i)?;
         match pad {

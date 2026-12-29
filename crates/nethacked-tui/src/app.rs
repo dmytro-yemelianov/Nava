@@ -7,7 +7,7 @@ use crate::endgame::run_end_flow;
 use crate::keep::Keeper;
 use crate::modals::{draw_menu_items, menu_page_lines, show_item_list, show_page};
 use crate::more::{show_prev_messages, show_step};
-use crate::pad::{direction_step, way_key};
+use crate::pad::direction_step;
 use crate::prompts::{answer_for_input, PromptInput, PromptStep};
 use crate::render::{render, terminal_size, top_width};
 use crate::saves::write_game;
@@ -332,9 +332,9 @@ fn read_answer(stdout: &mut Stdout, app: &mut App, prompt: &Prompt) -> io::Resul
             draw_menu_items(stdout, window, app.locale())?;
         }
         let key = read_key(stdout)?;
-        let step = match direction_step(app, prompt, key).unwrap_or_else(|| {
-            answer_for_input(&prompt.kind, way_key(app, prompt, key), &mut input)
-        }) {
+        let step = match direction_step(app, prompt, key)
+            .unwrap_or_else(|| answer_for_input(&prompt.kind, key, &mut input))
+        {
             PromptStep::Search => {
                 let line = read_line(stdout, app, &Messages::search_for(app.locale()))?;
                 input.searched(line.as_deref())

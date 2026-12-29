@@ -4,7 +4,6 @@
 use crate::app::{ask_answer, read_key, App};
 use crate::modals::show_page;
 use crate::more::show_messages;
-use crate::pad::way_key;
 use crate::prompts::key_char;
 use crate::render::render_marked;
 use crossterm::event::{KeyCode, KeyEvent};
@@ -36,11 +35,13 @@ pub(crate) fn ask_position(
         let at = Some(cursor.at());
         let marked = (at, cursor.marks());
         render_marked(stdout, &app.session, &app.clip, &top, app.seed, marked)?;
-        let event = way_key(app, prompt, read_key(stdout)?);
+        let event = read_key(stdout)?;
         let Some(key) = cursor_key(event) else {
             continue;
         };
-        let mut step = cursor.key(&mut app.session, key);
+        // the arrows walk under any `number_pad`
+        let typed = matches!(event.code, KeyCode::Char(_));
+        let mut step = cursor.press(&mut app.session, key, typed);
         if let Some(menu) = &step.menu {
             let answer = ask_answer(stdout, app, menu)?;
             step = cursor.menu_picked(&mut app.session, &answer);

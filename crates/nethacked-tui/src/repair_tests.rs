@@ -244,3 +244,25 @@ fn enter_and_backspace_do_what_c_binds_to_them() {
     assert_eq!(messages, ["Unknown command '^J'."]);
     assert!(matches!(run(&[], "", KeyCode::Delete), TopKey::Nothing));
 }
+
+// GR43-1: the terminal gives the cursor the key as typed, and says which is one
+#[test]
+fn the_cursor_reads_a_typed_letter_and_an_arrow_under_number_pad() {
+    let mut a = app(&["number_pad:1", "!tips"]);
+    a.session.world_mut().options.getpos.moveskip = false;
+    let glance = nethacked_agent::command_for_name("glance").unwrap();
+    let Reply::Ask(prompt) = a.session.command(glance, &[]) else {
+        panic!("a square is asked")
+    };
+    let x = a.session.world().hero_coord().x;
+    // C reads `h` and `y` raw: no way; `6` and the arrow move one square each
+    let keys = "hy6".chars().map(KeyCode::Char);
+    let keys: Vec<_> = keys.chain([KeyCode::Right, KeyCode::Char('.')]).collect();
+    typed::keys(&keys);
+    let mut stdout = std::io::stdout();
+    let answer = crate::cursor::ask_position(&mut stdout, &mut a, &prompt).unwrap();
+    let Answer::Position(at) = answer else {
+        panic!("{answer:?}")
+    };
+    assert_eq!((at.x, typed::left()), (x + 2, 0));
+}

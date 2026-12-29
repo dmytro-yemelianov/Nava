@@ -89,6 +89,8 @@ pub enum GetposLine<'a> {
     UnknownKey {
         key: &'a str,
         force: bool,
+        /// The keys that walk west, south, north and east.
+        ways: [&'a str; 4],
     },
     Done,
     /// The menu of the things has no row.
@@ -386,16 +388,15 @@ impl GetposLine<'_> {
             Self::Autodescribe { verbose, on } => describing(verbose, on, locale),
             Self::NoSuchFeature(sym) if en => format!("Can't find dungeon feature '{sym}'."),
             Self::NoSuchFeature(sym) => format!("Такої місцевості, як '{sym}', не знайдено."),
-            Self::UnknownKey { key, force } => {
-                let (en, uk) = match force {
-                    true => (
-                        "use 'h', 'j', 'k', 'l' or '.'",
-                        "є 'h', 'j', 'k', 'l' чи '.'",
-                    ),
-                    false => ("aborted", "скасовано"),
+            Self::UnknownKey { key, force, ways } => {
+                let [w, s, n, e] = ways;
+                let note = match (force, en) {
+                    (true, true) => format!("use '{w}', '{s}', '{n}', '{e}' or '.'"),
+                    (true, false) => format!("є '{w}', '{s}', '{n}', '{e}' чи '.'"),
+                    (false, _) => say(locale, "aborted", "скасовано").to_string(),
                 };
                 let opening = say(locale, "Unknown direction", "Невідомий напрямок");
-                format!("{opening}: '{key}' ({}).", say(locale, en, uk))
+                format!("{opening}: '{key}' ({note}).")
             }
             Self::NoTargets(gloc, filter) => {
                 let seen = filter == Gfilter::View;

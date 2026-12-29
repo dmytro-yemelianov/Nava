@@ -47,6 +47,21 @@ export function runU1Flows(t, lang) {
     keys('<Escape>');
   });
 
+  test(tag('under number_pad the cursor reads a typed letter as itself'), () => {
+    const s = hero();
+    s.setOption('number_pad:1');
+    keys(';');
+    const { x, y } = state.cursor;
+    for (const key of ['h', 'y']) {
+      keys(key);
+      assert.deepEqual([state.cursor.x, state.cursor.y, state.overlay], [x, y, null]);
+      assert.match(state.message, new RegExp(`'${key}' \\(.*'4', '2', '8', '6'`));
+    }
+    keys('4');
+    assert.equal(state.cursor.x, x - 1);
+    keys('?');
+    assert.ok(state.overlay, 'the help');
+  });
 }
 
 // The two options that turn a question into a menu.
