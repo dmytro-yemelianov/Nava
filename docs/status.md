@@ -17,9 +17,9 @@ The board of M8d is in the git history (`a0e839372`).
 | Q3 | book | Sonnet | running | `ff5cf8a15` | translated; an Opus reviewer reads it |
 | E1 | rest | Opus | running | | |
 | E2 | rest | Opus | running | | |
-| U1 | surface | Sonnet | waits | |  |
-| U2 | surface | Sonnet | waits | |  |
-| U3 | surface | Sonnet | waits | |  |
+| U1 | surface | Sonnet | running | | |
+| U2 | surface | Sonnet | running | | |
+| U3 | surface | Sonnet | running | | |
 | Z1 | sim | Sonnet | waits | |  |
 
 ## Open, for later milestones
