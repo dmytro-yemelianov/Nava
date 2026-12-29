@@ -79,7 +79,11 @@ fn a_quest_leaders_first_words_open_a_window() {
         );
         let played = play(&mut s, "#", &["chat", "l"]);
         let text = window(&played);
-        assert!(text.contains("Shrine of Destiny\nat last."), "{text}");
-        assert!(text.contains("\"Let me read your fate..."), "{text}");
+        let (home, fate) = match loc {
+            Locale::En => ("Shrine of Destiny\nat last.", "\"Let me read your fate..."),
+            Locale::Uk => ("Святилище Долі. Нам", "Дай-но прочитаю твою долю..."),
+        };
+        assert!(text.contains(home), "{text}");
+        assert!(text.contains(fate), "{text}");
     }
 }
