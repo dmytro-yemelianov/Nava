@@ -351,7 +351,7 @@ fn toward(
     match ask_direction(cmd, w.locale, answers)? {
         Some(dir) => match at_self(w, cmd, dir) {
             Some(refusal) => {
-                answers.failed = cmd == "kick";
+                answers.failed = matches!(cmd, "fight" | "kick");
                 Err(refusal)
             }
             None => Ok(Plan::Act(act(neighbour(w, dir), dir))),

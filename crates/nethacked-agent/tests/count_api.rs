@@ -208,6 +208,8 @@ fn an_escaped_prompt_is_forgotten_but_not_that_of_eating() {
         (Command::Wield, true),
         (Command::Kick, true),
         (Command::Open, false),
+        (Command::Travel, true),
+        (Command::Fight, true),
         (Command::Cast, true),
     ] {
         done(s.command(Command::Search, &[]));
