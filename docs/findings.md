@@ -371,8 +371,8 @@ and the M3 slices. `#n` is the row in `SKELETON.md`.
 | F246 | topl.c `tty_yn_function` | crates/nethacked-tui/src/prompts.rs `answer_for_input` | A yes/no question of the terminal takes the listed letters and Esc; C also takes Space and Enter for the default answer | low | v1.0 | fixed (U2, c4817c42f) |
 | F247 | dungeon.c `mapseen`, the overview of the levels she left | scripts/oracle, crates/nethacked-sim/src/oracle | Scenes whose trace starts away from level 1 are not compared whole: the trace does not say what she knows of the levels she left. Found by the review of the plan of 1.0 (2026-12-29) | low | v1.0 | fixed (K1, 7ebe8bc38) |
 | F248 | wizard.c `cuss` (`random_insult`, `random_malediction`); dat/air.lua, dat/earth.lua, dat/water.lua, dat/astral.lua `des.message` | crates/nethacked-sim/src/wizard/cuss.rs, crates/nethacked-sim/src/splev/frame/mod.rs | In the Ukrainian game the Wizard's insults and the arrival messages of the Planes are English. Found by the review of the plan of 1.0 (2026-12-29) | low | v1.0 | fixed (Q1, 4916e4b40) |
-| F249 | dothrow.c `mhurtle` | `throw/hurtle.rs`: after a question asked in the flight | The last trap or water check of a creature knocked back runs before the answer, not after it: only a rider in a cursed saddle whose steed a trap changes, and who lands where she is asked, can meet it | low | v1.0 | open |
-| F250 | lock.c `doclose`; cmd.c `rhack` | crates/nethacked-agent/src/arms.rs `at_self` | `#close` toward herself takes a turn in C and none here; a command that the agent refuses itself where C returns ECMD_OK (nothing to take off, `P` with every slot full) is not recorded, so `^A` repeats the command before it | low | v1.0 | open |
+| F249 | dothrow.c `mhurtle` | `throw/hurtle.rs`: after a question asked in the flight | The last trap or water check of a creature knocked back runs before the answer, not after it: only a rider in a cursed saddle whose steed a trap changes, and who lands where she is asked, can meet it | low | v1.0 | slice Y2 |
+| F250 | lock.c `doclose`; cmd.c `rhack` | crates/nethacked-agent/src/arms.rs `at_self` | `#close` toward herself takes a turn in C and none here; a command that the agent refuses itself where C returns ECMD_OK (nothing to take off, `P` with every slot full) is not recorded, so `^A` repeats the command before it | low | v1.0 | slice Y2 |
 | A26 | dothrow.c dofire (refill time passes after the throw) | crates/nethacked-agent/src/queue.rs `ahead` | With fire-assist, an unwielding refill may show monster turns before "In what direction?"; C passes that time after the throw | api | wontfix: C does the same, dothrow.c:568-579 queues `dowield` and `dofire` on `CQ_CANNED`, so the wield's turn passes before the direction is asked (`agent/queue.rs` `ahead`) |
 | A27 | crates/nethacked-tui menu modal | `MenuItem.heading` rows (A0, 38d6c4f) are drawn and selected like ordinary rows; a heading should be drawn apart and skipped | api | fixed (T1) |
 
@@ -1205,3 +1205,26 @@ Wave 3 of M6b (`m6b-gate-2`..`e5a9ccda`), read by one agent a part (the engine, 
 | GR29-10 | crates/nethacked-wasm/src/prayer_calc.rs | The prayer calculator puts the luckstone's part into `u.uluck`, whose clamp then raises a Luck below -10. | low (in part) | fixed (Y4, b6cb0abb) |
 | GR29-11 | crates/nethacked-agent/src/arms.rs | `F` with a direction that is no step is refused without C's words. | low | fixed (Y4, 0dd7097b) |
 | GR29-12 | scripts/oracle/record.py | `@want` is searched in the trace's header too, so 18 scenes of M7a and `fall-pet` pass by their own name; several do not show their subject. | low | fixed (Y4, a2153132) |
+
+## Gate 1 review of 1.0 (GR42)
+
+Four readers and four refuters on the diff `v0.20.0..96837e288`: 16 findings, 12 confirmed, 4 in part, none refuted.
+
+| ID | Where | What | Severity | Status |
+|---|---|---|---|---|
+| GR42-1 | web/play/play.js; crates/nethacked-wasm/src/command.rs | `number_pad` does nothing on the page: nothing calls `padKey` | high | slice Y1 |
+| GR42-2 | crates/nethacked-tui/src/app.rs; web/play/play.js | Escape cancels neither a typed count nor a pending `m` | medium | slice Y1 |
+| GR42-3 | crates/nethacked-tui/src/more.rs | An Escape at `--More--` also drops the lines after a text window of the same step | medium | slice Y1 |
+| GR42-4 | crates/nethacked-tui; web/play | The refusal of `perm_invent` overwrites unread lines and a question that waits | medium | slice Y1 |
+| GR42-5 | crates/nethacked-agent/src/click.rs | A far tap still says "Where do you want to travel to?" | medium | slice Y2 |
+| GR42-6 | crates/nethacked-sim/src/options/patterns.rs | Without a message type Escape at `--More--` drops urgent lines, "You die..." too | medium (in part) | slice Y2 |
+| GR42-7 | crates/nethacked-tui/src/app.rs; web/play/prompt.js | `^A` after `^P` repeats an older command on the page and pages through the whole ring in the terminal | low | slice Y1 |
+| GR42-8 | crates/nethacked-tui/src/app.rs; web/play/play.js | An unbound key keeps the count and the memory of `^A`, and the terminal says nothing | low | slice Y1 |
+| GR42-9 | crates/nethacked-tui/src/pad.rs | With `number_pad` letters at a direction question are read as commands | low (in part) | slice Y1 |
+| GR42-10 | crates/nethacked-tui/src/prompts.rs | Space and Enter do nothing at the question for an object | low | slice Y1 |
+| GR42-11 | crates/nethacked-agent/src/session.rs; save.rs | A hidden message type does not hide the lines of the clock and of a restored game | low | slice Y1 |
+| GR42-12 | crates/nethacked-agent/src/getobj/forced.rs | With `force_invmenu` a menu closed without a pick says "Never mind." | low | slice Y1 |
+| GR42-13 | crates/nethacked-sim/src/eat/hungry.rs | The rest of a count survives the helplessness of too large a meal | low | slice Y2 |
+| GR42-14 | crates/nethacked-sim/src/throw.rs; crates/nethacked-agent/src/arms/weapons.rs | `f` with an empty quiver does not remember and forget for `^A` as C's `dofire` | low (in part) | slice Y2 |
+| GR42-15 | crates/nethacked-i18n/data/ranks.uk.tsv | A woman's Sorceress and Wizard have the same Ukrainian title | low | fixed (gate 1) |
+| GR42-16 | crates/nethacked-i18n/data/quest/pri.txt | A verb with a case it does not take | low (in part) | fixed (gate 1) |
