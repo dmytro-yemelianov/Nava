@@ -22,7 +22,7 @@ The board of M8d is in the git history (`a0e839372`).
 | U3 | surface | Sonnet | done | `49e427750` | the tap, `-s`, the extended log, limits of MCP over HTTP |
 | Y1 | surface | Sonnet | done | | the review's repairs in the frontends |
 | Y2 | rest | Opus | running | | the review's repairs in the engine |
-| Z1 | sim | Sonnet | running | |  |
+| Z1 | sim | Sonnet | done | `c95ba67e4` | version 1.0.0, README, the last leftovers; old saves and bones are refused |
 
 ## Open, for later milestones
 
