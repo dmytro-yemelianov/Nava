@@ -1,14 +1,15 @@
 //! What `^A` and a count do with a command that failed, that asks, or that only a frontend
-//! has (F237, F239).
+//! has (F237, F239), and the end of `learn` behind a question (F224).
 
 use nethacked_core::Reply;
-use nethacked_data::{ItemKindId as K, WornMask};
+use nethacked_data::{ItemKindId as K, Prop, WornMask};
 use nethacked_sim::cmdq::Cq;
 use nethacked_sim::ecmd::Typed;
 use nethacked_sim::{ActionAst, Buc, Coord, SimulationWorld};
 
 use crate::m8b_gate1_pack_tests::{answer, asked, loaded};
 use crate::y1_form_tests::pack_hero;
+use crate::y4_shop_calls_tests::{anger, shop, unpaid};
 use pack_hero::{act, carry_spe, hero, index};
 
 fn repeats(w: &SimulationWorld) -> bool {
@@ -133,4 +134,21 @@ fn a_frontends_own_command_is_counted_and_repeated() {
     w.record_client("zap a".into());
     w.forget_command();
     assert_eq!(w.repeated_client(), None);
+}
+
+// F224. C: spell.c learn: `check_unpaid` comes after `cursed_book`, whose teleport asks
+#[test]
+fn a_book_cursed_as_she_learns_is_charged_after_the_teleport() {
+    let (mut w, shk) = shop();
+    let book = unpaid(&mut w, shk, K::SPE_FORCE_BOLT, Buc::Cursed, 0);
+    w.hero_props.get_mut(Prop::TeleportControl).extrinsic = 1;
+    (w.spells.spbook.book, w.spells.spbook.delay) = (Some(book), -1);
+    let i = index(&w, book);
+    act(&mut w, ActionAst::Read(i));
+    assert_eq!(asked(&w), "Where do you want to be teleported?");
+    assert_eq!((anger(&w, shk).3, w.spells.spl_book.len()), (0, 1));
+    let mut w = loaded(&w);
+    answer(&mut w, Reply::Quit);
+    assert!(anger(&w, shk).3 > 0, "the fee of the library");
+    assert_eq!(w.spells.spbook.book, None);
 }
