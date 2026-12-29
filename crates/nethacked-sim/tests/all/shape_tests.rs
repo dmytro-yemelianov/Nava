@@ -41,7 +41,7 @@ fn species(w: &SimulationWorld, mon: ActorId) -> Pm {
 /// A monster that is a shapeshifter of `cham` in the shape `name`.
 fn shifter(w: &mut SimulationWorld, name: &str, cham: Pm) -> ActorId {
     let mon = monster(w, name, 11);
-    w.arena.actors[mon].mon.cham = Some(ActorSpecies::Vanilla(cham.c_name().into()));
+    w.arena.actors[mon].mon.cham = Some(ActorSpecies::Vanilla(cham));
     mon
 }
 
@@ -325,7 +325,7 @@ fn a_shapeshifter_rests_after_it_changes() {
         if rest > 0 {
             changed += 1;
             assert!((3..=12).contains(&rest), "seed {seed}: {rest}");
-            let before = w.arena.actors[cham].species.clone();
+            let before = w.arena.actors[cham].species;
             said(&mut w, |w, ev| w.decide_to_shapeshift(cham, ev));
             assert_eq!(w.arena.actors[cham].species, before, "it rests");
         }

@@ -373,7 +373,7 @@ fn vlad_with_a_special_item_keeps_his_form() {
     for k in specials {
         let mut w = room();
         let bat = spawn(&mut w, M::VAMPIRE_BAT, at(8, 8));
-        let vlad = nethacked_arena::ActorSpecies::Vanilla(M::VLAD_THE_IMPALER.c_name().into());
+        let vlad = nethacked_arena::ActorSpecies::Vanilla(M::VLAD_THE_IMPALER);
         w.arena.actors[bat].mon.cham = Some(vlad);
         give(&mut w, bat, k);
         let index = |m: M| w.ruleset.monsters.iter().position(|d| d.id == Some(m));

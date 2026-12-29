@@ -262,7 +262,7 @@ fn death_inflicted_by_names_a_unique_with_the_and_a_shifter_with_imitating() {
     let oracle = crate::cast_tests::spawn(&mut w, Pm::ORACLE, at(10));
     let medusa = crate::cast_tests::spawn(&mut w, Pm::MEDUSA, at(12));
     let lich = crate::cast_tests::spawn(&mut w, Pm::LICH, at(14));
-    w.arena.actors[lich].mon.cham = Some(ActorSpecies::Vanilla(Pm::CHAMELEON.c_name().into()));
+    w.arena.actors[lich].mon.cham = Some(ActorSpecies::Vanilla(Pm::CHAMELEON));
     let by =
         |w: &mut nethacked_sim::SimulationWorld, m| w.death_inflicted_by("the touch of death", m);
     assert_eq!(by(&mut w, None), "the touch of death");

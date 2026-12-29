@@ -309,7 +309,7 @@ fn a_monster_is_never_on_two_lists() {
 /// A chameleon in the shape of a jackal, with `m_id`.
 fn chameleon(w: &mut SimulationWorld, c: Coord, m_id: u32) -> ActorId {
     let id = mon(w, M::JACKAL, c, m_id);
-    let cham = nethacked_arena::ActorSpecies::Vanilla(M::CHAMELEON.c_name().into());
+    let cham = nethacked_arena::ActorSpecies::Vanilla(M::CHAMELEON);
     w.arena.actors[id].mon.cham = Some(cham);
     id
 }

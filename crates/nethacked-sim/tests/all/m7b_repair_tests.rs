@@ -186,7 +186,10 @@ fn corpse_of(w: &mut SimulationWorld, pm: M) -> ItemId {
     let name = w.ruleset.monsters[mndx(w, pm)].name.to_uppercase();
     let corpse = w.mksobj(K::CORPSE, false, false);
     let item = &mut w.arena.items[corpse];
-    item.corpse_species = Some(CorpseSpecies::Vanilla(name.replace(' ', "_")));
+    item.corpse_species = Some(CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::from_c_name(&name.replace(' ', "_"))
+            .expect("a C species"),
+    ));
     w.addinv(corpse, &mut Vec::new())
 }
 

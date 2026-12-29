@@ -141,5 +141,7 @@ fn mkundead_revives_the_corpses_where_it_would_put_its_own() {
 
 fn newt_corpse(w: &mut SimulationWorld, c: Coord) {
     let id = drop_at(w, c, K::CORPSE);
-    w.arena.items[id].corpse_species = Some(CorpseSpecies::Vanilla("NEWT".into()));
+    w.arena.items[id].corpse_species = Some(CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::NEWT,
+    ));
 }

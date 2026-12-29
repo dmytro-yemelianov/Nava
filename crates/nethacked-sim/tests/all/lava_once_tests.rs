@@ -38,7 +38,7 @@ fn gloved_in_lava(w: &mut SimulationWorld) {
     let you = &mut w.arena.actors[pid];
     (you.hp, you.max_hp) = (50, 50);
     let corpse = give(w, pid, K::CORPSE);
-    let of = nethacked_arena::CorpseSpecies::Vanilla(M::COCKATRICE.c_name().into());
+    let of = nethacked_arena::CorpseSpecies::Vanilla(M::COCKATRICE);
     w.arena.items[corpse].corpse_species = Some(of);
     let gloves = give(w, pid, K::LEATHER_GLOVES); // before the corpse in her pack
     w.setworn(Some(gloves), WornMask::W_ARMG);

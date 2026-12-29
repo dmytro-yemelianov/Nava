@@ -443,7 +443,9 @@ fn configured(p: Policy, seed: u64) -> SimulationWorld {
             .iter_mut()
             .find(|r| r.id == RoleId::Healer)
             .unwrap()
-            .original_monster = Some(ActorSpecies::Custom("wall original".into()));
+            .original_monster = Some(nethacked_data::ruleset::SpeciesKey::Custom(
+            "wall original".into(),
+        ));
         rs.reindex();
     }
     let mut w = world(rs, seed);
@@ -547,7 +549,9 @@ fn actual_zap_literal_gate_and_all_raw_counts_at_hero_one_through_five() {
             for (_, a) in actors(&w) {
                 assert_eq!(
                     a.species,
-                    Some(ActorSpecies::Custom("owned candidate".into()))
+                    Some(ActorSpecies::Custom(
+                        w.ruleset.monster("owned candidate").unwrap().slot.0
+                    ))
                 );
             }
         }
@@ -586,7 +590,12 @@ fn disabled_group_and_renamed_canonical_selected_species_have_source_native_iden
         zap(&mut w);
         verify(&w, &trace, &[]);
         for (_, a) in actors(&w) {
-            assert_eq!(a.species, Some(ActorSpecies::Vanilla("GIANT_ANT".into())));
+            assert_eq!(
+                a.species,
+                Some(ActorSpecies::Vanilla(
+                    nethacked_data::MonsterSpeciesId::GIANT_ANT
+                ))
+            );
         }
         if !enabled {
             assert!(trace.gates.is_empty());

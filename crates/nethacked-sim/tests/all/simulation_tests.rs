@@ -26,7 +26,9 @@ fn corpse_of(sim: &mut SimulationWorld, pm: &str) -> nethacked_arena::ItemId {
     let at = nethacked_arena::ItemLocation::CarriedBy(sim.player_id);
     let item = sim.ruleset.create_item_record("corpse", at, Buc::Uncursed);
     let mut item = item.unwrap();
-    item.corpse_species = Some(nethacked_arena::CorpseSpecies::Vanilla(pm.into()));
+    item.corpse_species = Some(nethacked_arena::CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::from_c_name(pm).expect("a C species"),
+    ));
     item.obj.age = sim.scheduler.turn as i64;
     sim.arena.spawn_item(item)
 }
@@ -3578,7 +3580,9 @@ fn t22_the_corpse_is_known_by_its_species_not_its_name() {
         ItemLocation::CarriedBy(sim.player_id),
         Buc::Uncursed,
     );
-    rec.corpse_species = Some(nethacked_arena::CorpseSpecies::Vanilla("LIZARD".into()));
+    rec.corpse_species = Some(nethacked_arena::CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::LIZARD,
+    ));
     rec.name = "the thing the cat left".into();
     let id = sim.arena.spawn_item(rec);
     let idx = sim.invent().iter().position(|&c| c == id).unwrap();
@@ -3592,7 +3596,9 @@ fn t22_the_corpse_is_known_by_its_species_not_its_name() {
         ItemLocation::CarriedBy(sim.player_id),
         Buc::Uncursed,
     );
-    rec.corpse_species = Some(nethacked_arena::CorpseSpecies::Vanilla("NEWT".into()));
+    rec.corpse_species = Some(nethacked_arena::CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::NEWT,
+    ));
     rec.name = "lizard-green newt corpse".into();
     let id = sim.arena.spawn_item(rec);
     let idx = sim.invent().iter().position(|&c| c == id).unwrap();

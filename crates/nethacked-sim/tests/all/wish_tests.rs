@@ -277,7 +277,7 @@ fn name(item: &ItemRecord) -> String {
 
 fn species(item: &ItemRecord) -> Option<String> {
     match item.corpse_species.as_ref().or(item.obj.corpsenm.as_ref()) {
-        Some(CorpseSpecies::Vanilla(key)) => Some(key.clone()),
+        Some(CorpseSpecies::Vanilla(id)) => Some(id.c_name().to_owned()),
         _ => None,
     }
 }

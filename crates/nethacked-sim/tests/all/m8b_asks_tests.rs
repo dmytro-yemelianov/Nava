@@ -128,7 +128,9 @@ fn gloves_stay_on_over_a_petrifying_corpse_without_the_whole_word() {
         assert!(w.pending_question().is_none() && w.owornmask(gloves) == WornMask(0));
         w.setworn(Some(gloves), WornMask::W_ARMG);
         let corpse = carry(&mut w, K::CORPSE, 1);
-        w.arena.items[corpse].corpse_species = Some(CorpseSpecies::Vanilla("COCKATRICE".into()));
+        w.arena.items[corpse].corpse_species = Some(CorpseSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::COCKATRICE,
+        ));
         let i = index(&w);
         w.step_player_action(ActionAst::TakeOff(i));
         let (text, how) = asked(&w);

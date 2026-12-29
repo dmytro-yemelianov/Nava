@@ -462,7 +462,9 @@ fn selected_create_count_one_two_eight_preserves_native_draw_and_scheduler_order
             assert_eq!(actor.name, "Owned candidate");
             assert_eq!(
                 actor.species,
-                Some(ActorSpecies::Custom("owned candidate".into()))
+                Some(ActorSpecies::Custom(
+                    w.ruleset.monster("owned candidate").unwrap().slot.0
+                ))
             );
             assert_eq!(actor.sex, Some(ActorSex::Female));
             assert!(!actor.is_peaceful);

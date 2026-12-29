@@ -65,7 +65,9 @@ fn a_new_form_that_its_own_corpse_petrifies_is_dead() {
     let mut w = room();
     let golem = spawn(&mut w, M::STONE_GOLEM, at(28, 14));
     let corpse = give(&mut w, golem, K::CORPSE);
-    w.arena.items[corpse].corpse_species = Some(CorpseSpecies::Vanilla("COCKATRICE".into()));
+    w.arena.items[corpse].corpse_species = Some(CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::COCKATRICE,
+    ));
     w.arena.actors[golem].mon.mw = Some(corpse);
     change(&mut w, golem, M::HILL_ORC);
     assert_eq!(w.arena.actors[golem].hp, 0);

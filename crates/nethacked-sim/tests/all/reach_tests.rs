@@ -481,7 +481,9 @@ fn what_it_must_not_touch() {
     let mut w = room();
     let corpse_of = |w: &mut SimulationWorld, species: &str| {
         let o = drop_at(w, at(10, 10), K::CORPSE);
-        w.arena.items[o].corpse_species = Some(CorpseSpecies::Vanilla(species.into()));
+        w.arena.items[o].corpse_species = Some(CorpseSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::from_c_name(species).expect("a C species"),
+        ));
         o
     };
     let cockatrice = corpse_of(&mut w, "COCKATRICE");
@@ -573,7 +575,9 @@ fn what_does_not_go_under_a_door() {
     // a corpse: only of a tiny one
     let corpse = give(&mut w, ooze, K::CORPSE);
     for (species, stops) in [("NEWT", false), ("JACKAL", true)] {
-        w.arena.items[corpse].corpse_species = Some(CorpseSpecies::Vanilla(species.into()));
+        w.arena.items[corpse].corpse_species = Some(CorpseSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::from_c_name(species).expect("a C species"),
+        ));
         assert_eq!(w.stuff_prevents_passage(ooze), stops, "{species}");
     }
     let jackal = spawn(&mut w, M::JACKAL, at(10, 10));
@@ -586,7 +590,9 @@ fn a_vampire_can_become_a_fog() {
     let mut w = room();
     let vampire = spawn(&mut w, M::VAMPIRE, at(10, 10));
     assert!(!w.can_fog(vampire), "a vampire that does not change shape");
-    w.arena.actors[vampire].mon.cham = Some(ActorSpecies::Vanilla("VAMPIRE".into()));
+    w.arena.actors[vampire].mon.cham = Some(ActorSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::VAMPIRE,
+    ));
     assert!(w.can_fog(vampire));
     w.level.set_tile(at(10, 4), door(DoorState::Locked));
     w.arena.actors[vampire].coord = at(10, 5);
@@ -594,7 +600,9 @@ fn a_vampire_can_become_a_fog() {
     give(&mut w, vampire, K::LONG_SWORD);
     assert!(!w.can_fog(vampire));
     let other = spawn(&mut w, M::VAMPIRE, at(10, 10));
-    w.arena.actors[other].mon.cham = Some(ActorSpecies::Vanilla("VAMPIRE".into()));
+    w.arena.actors[other].mon.cham = Some(ActorSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::VAMPIRE,
+    ));
     grant(&mut w, Prop::ProtFromShapeChangers);
     assert!(!w.can_fog(other));
 }
@@ -788,7 +796,9 @@ fn what_scares_whom() {
     assert!(scared(&mut w, M::VAMPIRE, at(14, 10)));
     assert!(!scared(&mut w, M::JACKAL, at(14, 10)));
     let shifted = spawn(&mut w, M::FOG_CLOUD, at(12, 10));
-    w.arena.actors[shifted].mon.cham = Some(ActorSpecies::Vanilla("VAMPIRE".into()));
+    w.arena.actors[shifted].mon.cham = Some(ActorSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::VAMPIRE,
+    ));
     assert!(w.onscary(at(14, 10), shifted));
 }
 

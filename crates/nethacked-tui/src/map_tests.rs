@@ -60,7 +60,7 @@ fn a_statue_that_lies_there_is_its_monsters_letter() {
     let world = s.world_mut();
     let named = |(_, i): &(_, &nethacked_arena::ItemRecord)| i.name == "statue";
     let id = world.arena.items.iter().find(named).unwrap().0;
-    let newt = nethacked_arena::CorpseSpecies::Vanilla("NEWT".into());
+    let newt = nethacked_arena::CorpseSpecies::Vanilla(nethacked_data::MonsterSpeciesId::NEWT);
     world.arena.items[id].obj.corpsenm = Some(newt);
     let at = here(&s);
     s.command(Command::Drop, &[Answer::Item(statue)]);

@@ -277,9 +277,7 @@ fn different_buc_age_or_name_does_not_merge() {
         (K::DAGGER, |i| i.obj.greased = true),
         (K::DAGGER, |i| i.proofed = true),
         (K::TIN, |i| {
-            i.obj.corpsenm = Some(CorpseSpecies::Vanilla(
-                MonsterSpeciesId::NEWT.c_name().into(),
-            ))
+            i.obj.corpsenm = Some(CorpseSpecies::Vanilla(MonsterSpeciesId::NEWT))
         }),
         (K::WAX_CANDLE, |i| i.obj.age += 25),
         (K::DAGGER, |i| i.obj.oname = Some("Sting".into())),
@@ -312,7 +310,7 @@ fn different_buc_age_or_name_does_not_merge() {
     // an egg that may hatch, a corpse that may rise, two species
     let of = |w: &mut SimulationWorld, kind, species: MonsterSpeciesId| {
         let id = floor(w, kind, 1, HERE);
-        let species = Some(CorpseSpecies::Vanilla(species.c_name().into()));
+        let species = Some(CorpseSpecies::Vanilla(species));
         match kind {
             K::CORPSE => w.arena.items[id].corpse_species = species,
             _ => w.arena.items[id].obj.corpsenm = species,
@@ -671,7 +669,8 @@ fn water_potion(w: &mut SimulationWorld, buc: nethacked_types::Buc) -> ItemId {
 fn the_timer_queue_hatches_an_egg_and_burns_a_lamp_out() {
     let mut w = hero();
     let egg = carry(&mut w, K::EGG, 1);
-    let species = nethacked_arena::CorpseSpecies::Vanilla("CHICKATRICE".into());
+    let species =
+        nethacked_arena::CorpseSpecies::Vanilla(nethacked_data::MonsterSpeciesId::CHICKATRICE);
     w.arena.items[egg].obj.corpsenm = Some(species);
     let lamp = carry(&mut w, K::OIL_LAMP, 1);
     set_hatching(&mut w, egg);

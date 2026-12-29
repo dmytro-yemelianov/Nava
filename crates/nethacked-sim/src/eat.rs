@@ -7,7 +7,7 @@ use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_core::HungerState;
 use nethacked_data::items::Material;
 use nethacked_data::ruleset::MonsterDef;
-use nethacked_data::{ItemKindId as K, MonsterSpeciesId};
+use nethacked_data::ItemKindId as K;
 use nethacked_i18n::{MealLine, Messages};
 use nethacked_types::{Buc, ItemClass};
 use serde::{Deserialize, Serialize};
@@ -285,10 +285,8 @@ impl SimulationWorld {
     /// The species of a corpse: its C name, else its display name.
     pub(crate) fn corpse_def(&self, item: &ItemRecord) -> Option<&MonsterDef> {
         match &item.corpse_species {
-            Some(CorpseSpecies::Vanilla(c)) => self
-                .ruleset
-                .monster_by_id(MonsterSpeciesId::from_c_name(c)?),
-            Some(CorpseSpecies::Custom(name)) => self.ruleset.monster(name),
+            Some(CorpseSpecies::Vanilla(id)) => self.ruleset.monster_by_id(*id),
+            Some(CorpseSpecies::Custom(slot)) => self.ruleset.own_species(*slot),
             _ => self.ruleset.monster(item.name.strip_suffix(" corpse")?),
         }
     }

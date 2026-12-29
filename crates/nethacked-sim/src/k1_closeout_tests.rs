@@ -322,7 +322,7 @@ fn done_in_by_names_ghosts_priests_and_uniques_as_c() {
 // C: end.c done_in_by
 #[test]
 fn done_in_by_names_who_imitates_whom() {
-    let of = |id: MonsterSpeciesId| ActorSpecies::Vanilla(id.c_name().into());
+    let of = |id: MonsterSpeciesId| ActorSpecies::Vanilla(id);
     for (cham, shape, text) in [
         (
             MonsterSpeciesId::DOPPELGANGER,

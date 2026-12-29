@@ -1,6 +1,7 @@
 //! Which role, race, gender and alignment go together, and which the filter leaves: the tests
 //! of role.c on the four picks. The draws are the engine's.
 
+use crate::roles::RaceAllowed;
 use nethacked_types::Alignment;
 
 use crate::choice::{CharacterPicks, Pick, RoleFilter};

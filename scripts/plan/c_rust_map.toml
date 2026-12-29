@@ -1231,7 +1231,7 @@ skip = ["ART_"]
 
 [[rule]]
 type = "species"
-file = "crates/nethacked-data/src/generated/monsters.rs"
+file = "crates/nethacked-types/src/generated/monster_id.rs"
 impl = "MonsterSpeciesId"
 c = "PM_{name}"
 rust = "MonsterSpeciesId::{name}"

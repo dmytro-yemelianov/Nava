@@ -109,7 +109,7 @@ impl SimulationWorld {
                 dog.apport = dog.apport.max(1); // to prevent rn2(0)
             }
             let cham = m.cham.as_ref();
-            let cham = cham.and_then(|c| self.ruleset.monster_for_species(c)?.id);
+            let cham = cham.and_then(|c| self.ruleset.species_def(*c)?.id);
             let mndx = cham.and_then(|c| self.species_index(c));
             let mndx = mndx.or_else(|| self.monsndx(mon));
             if mndx.is_some_and(|m| !self.propagate(m, true, true)) {

@@ -152,7 +152,9 @@ fn a_corpse_rots_and_an_egg_does_not_hatch_on_the_way() {
     let egg = give(&mut w, gnome, K::EGG);
     for (obj, name) in [(corpse, "NEWT"), (egg, "COCKATRICE")] {
         let item = &mut w.arena.items[obj];
-        item.corpse_species = Some(CorpseSpecies::Vanilla(name.into()));
+        item.corpse_species = Some(CorpseSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::from_c_name(name).expect("a C species"),
+        ));
     }
     for (obj, kind) in [
         (corpse, ObjectTimerKind::RotCorpse),

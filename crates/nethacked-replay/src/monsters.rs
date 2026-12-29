@@ -19,10 +19,8 @@ use nethacked_sim::world::SimulationWorld;
 
 /// C's species number of the record, -1 for a species of a pack.
 pub(super) fn species_of(a: &ActorRecord) -> i64 {
-    match &a.species {
-        Some(ActorSpecies::Vanilla(n)) => {
-            MonsterSpeciesId::from_c_name(n).map_or(-1, |m| m.0 as i64)
-        }
+    match a.species {
+        Some(ActorSpecies::Vanilla(m)) => m.0.into(),
         _ => -1,
     }
 }
@@ -226,8 +224,7 @@ impl Loader {
         }
         if has("cham") {
             let c = f.get("cham").and_then(Value::as_i64).unwrap_or(0);
-            let name = |m: i64| MonsterSpeciesId(m as u16).c_name().to_owned();
-            a.mon.cham = (c >= 0).then(|| ActorSpecies::Vanilla(name(c)));
+            a.mon.cham = (c >= 0).then_some(ActorSpecies::Vanilla(MonsterSpeciesId(c as u16)));
         }
         if has("mtrack") {
             let t = f.get("mtrack").and_then(Value::as_array);
@@ -321,11 +318,10 @@ pub fn mon_fields(w: &SimulationWorld, id: ActorId) -> Fields {
     let a = &w.arena.actors[id];
     let mut f = Fields::new();
     let species = species_of(a);
-    let cham = a.mon.cham.as_ref();
-    let cham = cham.map_or(-1, |c| match c {
-        ActorSpecies::Vanilla(n) => MonsterSpeciesId::from_c_name(n).map_or(-1, |m| m.0 as i64),
-        ActorSpecies::Custom(_) => -1,
-    });
+    let cham: i64 = match a.mon.cham {
+        Some(ActorSpecies::Vanilla(m)) => m.0.into(),
+        _ => -1,
+    };
     f.insert("mnum".into(), species.into());
     f.insert("species".into(), species.into());
     f.insert("cham".into(), cham.into());

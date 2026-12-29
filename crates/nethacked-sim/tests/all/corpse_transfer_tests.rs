@@ -426,7 +426,9 @@ fn authored_custom_policies_override_names_canonical_families_and_saved_body_cho
         Some(M::JACKAL),
         ItemLocation::CarriedBy(player),
     );
-    w.arena.items[id].corpse_species = Some(CorpseSpecies::Custom("PACK ICE IMPOSTOR".into()));
+    w.arena.items[id].corpse_species = Some(CorpseSpecies::Custom(
+        w.ruleset.monster("pack ice impostor").unwrap().slot.0,
+    ));
     let before_rng = w.rng.clone();
     let t0 = w.scheduler.turn;
     put(&mut w, id, ice);
@@ -551,13 +553,14 @@ fn unknown_saved_and_supplied_body_keys_are_unsupported_without_identity_guesses
                     .as_mut()
                     .unwrap()
                     .actor
-                    .species = Some(ActorSpecies::Vanilla("NOT_A_SPECIES".into()))
+                    .species = Some(ActorSpecies::Custom(u16::MAX))
             }
-            2 => {
-                w.arena.items[id].corpse_species =
-                    Some(CorpseSpecies::Vanilla("NOT_A_SPECIES".into()))
-            }
-            _ => w.arena.items[id].corpse_species = Some(CorpseSpecies::Custom("jackal".into())), // not a custom definition
+            2 => w.arena.items[id].corpse_species = Some(CorpseSpecies::Custom(u16::MAX)),
+            _ => {
+                w.arena.items[id].corpse_species = Some(CorpseSpecies::Custom(
+                    w.ruleset.monster("jackal").unwrap().slot.0,
+                ))
+            } // not a custom definition
         }
         let expected_rng = w.rng.clone();
         let t0 = w.scheduler.turn;
@@ -583,8 +586,8 @@ fn unspecified_and_race_only_thaw_use_ordinary_compatibility_without_species_inv
         } else {
             Some(CorpseSpecies::Unspecified)
         };
-        w.arena.items[id].corpse_race = Some("human".into());
-        let expected_species = w.arena.items[id].corpse_species.clone();
+        w.arena.items[id].corpse_race = Some(nethacked_data::RaceId::Human);
+        let expected_species = w.arena.items[id].corpse_species;
         let mut expected_rng = w.rng.clone();
         let t0 = w.scheduler.turn;
         let (_, delay, _) = c_thaw_sample(&mut expected_rng, 7, false);

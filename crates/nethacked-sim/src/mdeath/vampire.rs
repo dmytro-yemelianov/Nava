@@ -34,9 +34,9 @@ impl SimulationWorld {
         how: Dying,
         events: &mut Vec<GameEvent>,
     ) -> (bool, bool) {
-        let cham = self.arena.actors[mon].mon.cham.clone();
+        let cham = self.arena.actors[mon].mon.cham;
         let rules = std::sync::Arc::clone(&self.ruleset);
-        let own = cham.as_ref().and_then(|c| rules.monster_for_species(c));
+        let own = cham.as_ref().and_then(|c| rules.species_def(*c));
         let Some(mndx) = own.and_then(|d| rules.monsters.iter().position(|e| std::ptr::eq(d, e)))
         else {
             return (false, false);
@@ -130,7 +130,7 @@ impl SimulationWorld {
     /// The index of a shapeshifter's own species (C `mtmp->cham`).
     fn cham_index(&self, mon: ActorId) -> Option<Mndx> {
         let cham = self.arena.actors[mon].mon.cham.as_ref()?;
-        let own = self.ruleset.monster_for_species(cham)?;
+        let own = self.ruleset.species_def(*cham)?;
         self.ruleset
             .monsters
             .iter()
@@ -223,9 +223,9 @@ impl SimulationWorld {
     /// a vampire bat, a wolf for a lord, its own shape at times.
     // C: mon.c pickvampshape
     pub(crate) fn pickvampshape(&mut self, mon: ActorId) -> Option<Mndx> {
-        let cham = self.arena.actors[mon].mon.cham.clone();
+        let cham = self.arena.actors[mon].mon.cham;
         let rules = std::sync::Arc::clone(&self.ruleset);
-        let own = cham.as_ref().and_then(|c| rules.monster_for_species(c));
+        let own = cham.as_ref().and_then(|c| rules.species_def(*c));
         let own_id = own.and_then(|d| d.id);
         let own = own.and_then(|d| rules.monsters.iter().position(|e| std::ptr::eq(d, e)));
         let uppercase_only = self.is_rogue_level();
@@ -287,8 +287,8 @@ impl SimulationWorld {
             return self.validspecmon(mon, *mndx);
         }
         let rules = std::sync::Arc::clone(&self.ruleset);
-        let cham = self.arena.actors[mon].mon.cham.clone();
-        let own = cham.as_ref().and_then(|c| rules.monster_for_species(c));
+        let cham = self.arena.actors[mon].mon.cham;
+        let own = cham.as_ref().and_then(|c| rules.species_def(*c));
         let (own_id, own) = (
             own.and_then(|d| d.id),
             own.and_then(|d| rules.monsters.iter().position(|e| std::ptr::eq(d, e))),

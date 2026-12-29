@@ -193,7 +193,7 @@ impl SimulationWorld {
         };
         let mut text = format!("{state}{} <{x},{y}>", mon_pmname(def, mon));
         let cham = mon.mon.cham.as_ref();
-        if let Some(def) = cham.and_then(|cham| self.ruleset.monster_for_species(cham)) {
+        if let Some(def) = cham.and_then(|cham| self.ruleset.species_def(*cham)) {
             text += &format!("{{{}}}", mon_pmname(Some(def), mon));
         }
         text

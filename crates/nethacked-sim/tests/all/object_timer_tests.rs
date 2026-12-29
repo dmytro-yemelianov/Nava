@@ -87,7 +87,9 @@ fn literal_due_and_newest_first_ties_dispatch_through_wait() {
     assert_eq!(w.arena.items[a].corpse_age, 8);
     assert_eq!(
         w.arena.items[a].corpse_species,
-        Some(CorpseSpecies::Vanilla("HUMAN".into()))
+        Some(CorpseSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::HUMAN
+        ))
     );
     let second = expired(&w.step_player_action(ActionAst::Wait));
     assert_eq!(
@@ -131,7 +133,9 @@ fn literal_due_and_newest_first_ties_dispatch_through_wait() {
     assert_eq!(w.arena.items[c].corpse_age, 9);
     assert_eq!(
         w.arena.items[c].corpse_species,
-        Some(CorpseSpecies::Vanilla("HUMAN".into()))
+        Some(CorpseSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::HUMAN
+        ))
     );
 }
 

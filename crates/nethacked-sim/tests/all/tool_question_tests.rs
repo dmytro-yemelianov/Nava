@@ -81,8 +81,9 @@ fn a_known_cursed_opener_is_asked_about_before_it_is_wielded() {
 fn a_held_figurine_has_its_timer_while_it_is_cursed() {
     let mut w = room();
     let figurine = carried(&mut w, K::FIGURINE, 'f');
-    w.arena.items[figurine].obj.corpsenm =
-        Some(nethacked_arena::CorpseSpecies::Vanilla("GNOME".into()));
+    w.arena.items[figurine].obj.corpsenm = Some(nethacked_arena::CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::GNOME,
+    ));
     let timed = |w: &SimulationWorld| w.to_save_json().unwrap().contains("FigTransform");
     w.curse(figurine);
     assert!(timed(&w));

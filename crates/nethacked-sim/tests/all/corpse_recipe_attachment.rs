@@ -597,7 +597,8 @@ fn public_descend_generates_troll_trial_successes_and_failures() {
         for id in corpses {
             // a closed niche (mklev.c:786), a trap's victim (:1851) and a themed room may
             // have a corpse that is not one of the trial's trolls
-            let troll = nethacked_arena::CorpseSpecies::Vanilla("TROLL".into());
+            let troll =
+                nethacked_arena::CorpseSpecies::Vanilla(nethacked_data::MonsterSpeciesId::TROLL);
             if world.arena.items[id].corpse_species != Some(troll) {
                 continue;
             }

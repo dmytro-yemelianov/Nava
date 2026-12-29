@@ -177,13 +177,16 @@ def id_table(ty, doc, ids):
 
 def render_monsters(mons, colors):
     names = monster_names(mons)
-    return (HEADER + id_table("MonsterSpeciesId", "Monster species ids: C `PM_*` names (prefix dropped), `mons[]` order.",
-                              [m["id"] for m in mons])
-            + "/// The bestiary, generated from `data/" + nhv.data_name() + "/monsters.toml`; index = id.\n"
+    return (HEADER + "/// The bestiary, generated from `data/" + nhv.data_name() + "/monsters.toml`; index = id.\n"
             "pub static BESTIARY: &[MonsterArchetype] = &[\n"
             + "".join(monster_entry(m, names[m["id"]]) for m in mons) + "];\n"
             + color_table("MONSTER_COLORS", "C `mons[].mcolor`", mons, colors)
             + pmnames_table(mons))
+
+
+def render_monster_ids(mons):
+    return HEADER + id_table("MonsterSpeciesId", "Monster species ids: C `PM_*` names (prefix dropped), `mons[]` order.",
+                             [m["id"] for m in mons])
 
 
 def pmnames_table(mons):
@@ -413,7 +416,7 @@ def render_role_ids(roles, races, monsters):
     out += "    /// C `roles[].allow`.\n    pub fn allowed(self) -> Allowed {\n        match self {\n"
     out += "".join(f"            RoleId::{i} => {allow_lists(r)},\n" for i, r in zip(ids, roles))
     out += "        }\n    }\n}\n\n"
-    out += "impl RaceId {\n    /// C `races[].allow`.\n    pub fn allowed(self) -> Allowed {\n        match self {\n"
+    out += "impl RaceAllowed for RaceId {\n    fn allowed(self) -> Allowed {\n        match self {\n"
     out += "".join(f"            RaceId::{r['id'].title()} => {allow_lists(r)},\n" for r in races)
     out += "        }\n    }\n}\n\n"
     out += "/// C `urole.mnum`: the monster that stands for a hero of the role.\n// C: role.c roles\n"
@@ -1159,6 +1162,7 @@ def main():
     files = {
         "artifacts.rs": render_artifacts(load("artifacts.toml", "artifact")),
         "monsters.rs": render_monsters(load("monsters.toml", "monster"), colors),
+        TYPES_OUT / "monster_id.rs": render_monster_ids(load("monsters.toml", "monster")),
         "commands.rs": render_commands(load("commands.toml", "command"), load("directions.toml", "direction")),
         "roles.rs": render_roles(load("roles.toml", "role"), load("races.toml", "race")),
         "role_ids.rs": render_role_ids(load("roles.toml", "role"), load("races.toml", "race"),

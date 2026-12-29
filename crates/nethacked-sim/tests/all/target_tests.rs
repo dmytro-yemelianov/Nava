@@ -165,7 +165,9 @@ fn a_vampire_in_a_bats_shape_weighs_itself_as_a_vampire() {
     w.attach_tape(vec![fuzz(1)]);
     assert_eq!(w.score_targ(bat, jackal), worth - (13 - 2) * 20 + 1);
     // a vampire (level 10) in the bat's shape: rn2(10 / 2 + 1) more
-    w.arena.actors[bat].mon.cham = Some(ActorSpecies::Vanilla("VAMPIRE".into()));
+    w.arena.actors[bat].mon.cham = Some(ActorSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::VAMPIRE,
+    ));
     assert!(w.is_vampshifter(bat));
     w.attach_tape(vec![draw("rn2", 6, 0, "score_targ dogmove.c:813"), fuzz(1)]);
     assert_eq!(w.score_targ(bat, jackal), worth + 1);

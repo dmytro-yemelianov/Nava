@@ -288,8 +288,8 @@ impl SimulationWorld {
         let at = m.coord;
         let tile = self.level.get_tile(at);
         let wet = tile.is_ice() || self.is_pool(at) || tile.is_lava();
-        let cham = match &m.mon.cham {
-            Some(ActorSpecies::Vanilla(c)) => Pm::from_c_name(c),
+        let cham = match m.mon.cham {
+            Some(ActorSpecies::Vanilla(c)) => Some(c),
             _ => None,
         };
         let vlad = mdat.id == Some(Pm::VLAD_THE_IMPALER) || cham == Some(Pm::VLAD_THE_IMPALER);

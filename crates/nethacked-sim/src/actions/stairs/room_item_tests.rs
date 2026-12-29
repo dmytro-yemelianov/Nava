@@ -217,7 +217,9 @@ fn an_ice_boxs_corpse_is_of_the_level_and_keeps_no_timer() {
         let corpse = corpses.next().expect("a corpse in the ice box");
         assert_eq!(
             corpse.corpse_species,
-            Some(nethacked_arena::CorpseSpecies::Vanilla(made.into()))
+            Some(nethacked_arena::CorpseSpecies::Vanilla(
+                nethacked_data::MonsterSpeciesId::from_c_name(made).expect("a C species")
+            ))
         );
         assert_eq!(corpse.obj.age, 0);
         assert!(w.object_timers.entries().is_empty());

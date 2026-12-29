@@ -448,9 +448,7 @@ fn a_dropped_crysknife_is_billed_aloud() {
 fn an_unpaid_corpse_that_rots_away_stays_on_the_bill() {
     let (mut w, shk) = shop();
     let c = carry_spe(&mut w, K::CORPSE, Buc::Uncursed, 0);
-    w.arena.items[c].corpse_species = Some(nethacked_arena::CorpseSpecies::Vanilla(
-        M::JACKAL.c_name().into(),
-    ));
+    w.arena.items[c].corpse_species = Some(nethacked_arena::CorpseSpecies::Vanilla(M::JACKAL));
     on_bill(&mut w, shk, c, 10);
     let owed = w.addupbill(shk);
     let timer = nethacked_sim::ObjectTimerTarget::Active(c);

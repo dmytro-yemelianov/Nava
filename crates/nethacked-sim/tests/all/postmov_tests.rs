@@ -579,8 +579,7 @@ fn a_monster_dead_of_its_meal_goes_on_to_pick_up() {
     let ghoul = spawn(&mut w, M::GHOUL, at(12, 10));
     let corpse = drop_at(&mut w, at(12, 10), K::CORPSE);
     drop_at(&mut w, at(12, 10), K::DAGGER);
-    w.arena.items[corpse].corpse_species =
-        Some(nethacked_arena::CorpseSpecies::Vanilla("jackal".into()));
+    w.arena.items[corpse].corpse_species = Some(nethacked_arena::CorpseSpecies::Custom(u16::MAX));
     (w.arena.actors[ghoul].hp, w.arena.actors[ghoul].is_dead) = (0, true);
     let (r, _) = after_step(&mut w, ghoul, at(11, 10), MMove::Done, DoorTools::default());
     assert_eq!(r, MMove::Done);

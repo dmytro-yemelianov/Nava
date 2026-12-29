@@ -32,7 +32,7 @@ fn a_statue_has_the_letter_of_its_monster() {
     let mut w = room();
     let c = at(HERO.0 + 2, HERO.1);
     let id = drop_at(&mut w, c, ItemKindId::STATUE);
-    let newt = CorpseSpecies::Vanilla("NEWT".into());
+    let newt = CorpseSpecies::Vanilla(nethacked_data::MonsterSpeciesId::NEWT);
     w.arena.items[id].obj.corpsenm = Some(newt);
     w.update_memory();
     assert_eq!(w.remembered_glyph(c).map(|g| g.0), Some(':'));

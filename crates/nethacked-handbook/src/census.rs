@@ -98,7 +98,7 @@ pub(crate) fn census(
             continue;
         }
         if let Some(ActorSpecies::Vanilla(species)) = &actor.species {
-            add(&mut monsters, species.clone());
+            add(&mut monsters, species.c_name().to_owned());
         }
     }
     for (_, item) in world.arena.items.iter() {

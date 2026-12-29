@@ -216,7 +216,7 @@ fn a_dead_monster_stays_in_the_walk_until_the_round_ends() {
 #[test]
 fn a_killed_chameleon_counts_as_a_chameleon() {
     let (mut w, cham) = hero_and("jackal");
-    w.arena.actors[cham].mon.cham = Some(ActorSpecies::Vanilla(Pm::CHAMELEON.c_name().into()));
+    w.arena.actors[cham].mon.cham = Some(ActorSpecies::Vanilla(Pm::CHAMELEON));
     said(&mut w, |w, ev| w.xkilled(cham, XKILL_GIVEMSG, ev));
     assert_eq!(species(&w, cham), Pm::CHAMELEON);
     assert_eq!(w.arena.actors[cham].mon.cham, None);
@@ -239,7 +239,7 @@ fn a_zombie_leaves_an_old_corpse_of_its_kind() {
     );
     let corpse = w.arena.items_at_floor(at)[0];
     assert_eq!(w.otyp(corpse), Some(K::CORPSE));
-    let human = nethacked_arena::CorpseSpecies::Vanilla(Pm::HUMAN.c_name().into());
+    let human = nethacked_arena::CorpseSpecies::Vanilla(Pm::HUMAN);
     assert_eq!(w.arena.items[corpse].corpse_species, Some(human));
     assert_eq!(w.arena.items[corpse].obj.age, moves - 101);
 }

@@ -124,7 +124,9 @@ fn a_silver_weapon_is_refused_by_a_demon() {
     let (orc, ids) = armed(&mut w, "hill orc", &[K::SILVER_SABER, K::DAGGER]);
     assert_eq!(w.select_hwep(orc), Some(ids[0]));
     // a vampire in the shape of an orc hates it still
-    let vampire = Some(ActorSpecies::Vanilla("VAMPIRE".into()));
+    let vampire = Some(ActorSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::VAMPIRE,
+    ));
     w.arena.actors[orc].mon.cham = vampire;
     assert_eq!(w.select_hwep(orc), Some(ids[1]));
 }
