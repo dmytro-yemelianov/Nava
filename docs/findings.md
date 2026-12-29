@@ -375,6 +375,7 @@ and the M3 slices. `#n` is the row in `SKELETON.md`.
 | F250 | lock.c `doclose`; cmd.c `rhack` | crates/nethacked-agent/src/arms.rs `at_self` | `#close` toward herself takes a turn in C and none here; a command that the agent refuses itself where C returns ECMD_OK (nothing to take off, `P` with every slot full) is not recorded, so `^A` repeats the command before it | low | v1.0 | fixed (Y2, f6060a12d) |
 | F251 | cmd.c `get_count`, `rhack` | crates/nethacked-tui/src/top.rs `top_key`; web/play/keys.js `padded`, web/play/play.js `playKey` | Backspace and Delete do not shorten a typed count in either frontend; Enter and Backspace at the top level: the page says "Unknown command 'Enter'", the terminal does nothing | low | v1.0 | fixed (Y1, 2fdaa5422) |
 | F252 | cmd.c `getdir`; lock.c `doclose`, `doopen_indir` | crates/nethacked-sim/src/lock/door.rs `getdir_toward` | `#open` and `#close` answered `<` or `>` while confused or stunned draw `confdir`, which C does only without a `u.dz` | low | v1.0 | fixed (Y2, 8c0d4dd73) |
+| F253 | dothrow.c:547 `dofire`; options.c:6616 `handler_versinfo` | crates/nethacked-sim/src/throw.rs `fire`; question/options/screen.rs `version_rows` | `^A` of an `f` that threw the last quivered missile says that no ammunition is readied, where C asks what to fire; the rows of `versinfo` do not take C's `1`, `2` and `4` | low | v1.0 | open (V2) |
 | A26 | dothrow.c dofire (refill time passes after the throw) | crates/nethacked-agent/src/queue.rs `ahead` | With fire-assist, an unwielding refill may show monster turns before "In what direction?"; C passes that time after the throw | api | wontfix: C does the same, dothrow.c:568-579 queues `dowield` and `dofire` on `CQ_CANNED`, so the wield's turn passes before the direction is asked (`agent/queue.rs` `ahead`) |
 | A27 | crates/nethacked-tui menu modal | `MenuItem.heading` rows (A0, 38d6c4f) are drawn and selected like ordinary rows; a heading should be drawn apart and skipped | api | fixed (T1) |
 
@@ -1242,13 +1243,13 @@ Four readers (Fable) at `2e92188a6`, each finding tried by a refuter (Opus): wha
 | GR43-3 | crates/nethacked-agent/src/status/lines.rs | The second of three status lines has blanks that the tty of C does not draw | medium | fixed (V1, 50a6a2dbd) |
 | GR43-4 | crates/nethacked-sim/src/options/keypad.rs | Under `number_pad` the key `0` shows the inventory; C binds it to nothing | low | fixed (V1, a97c60cf4) |
 | GR43-5 | web/play/u1-flows.mjs | The page test of menu colours sets and checks no colour | low | fixed (V1, e7bbb4de6) |
-| GR43-6 | crates/nethacked-sim/src/question/options/screen.rs | The `versinfo` menu says a line for every tick and none on leaving; C says one | low (in part) | open (V2) |
+| GR43-6 | crates/nethacked-sim/src/question/options/screen.rs | The `versinfo` menu says a line for every tick and none on leaving; C says one | low (in part) | fixed (V2, a65918f28) |
 | GR43-7 | docs/parity/flow-ui.md; scripts/parity-summary.py | The row of `perminv` was MISSING and not counted | low | fixed (V3, a0cd9451e) |
 | GR43-8 | docs/playing-nethacked.md | The guide said that `number_pad`, `color` and `statuslines` are not obeyed | low | fixed (V3, a0cd9451e) |
 | GR43-9 | README.md | The lists of what is left out did not name `symset`, `runmode`, `msghistory` and `use_inverse` | low | fixed (V3, a0cd9451e) |
 | GR43-10 | docs/parity/README.md | Statements that 1.0 makes false | low | fixed (V3, a0cd9451e) |
 | GR43-11 | docs/roadmap.md | Rules that 1.0 does not keep: old saves, counts in the notes | low | fixed (V3, a0cd9451e) |
 | GR43-12 | crates/nethacked-agent/src/command.rs | The count that `n` starts is not ended by an arrow, a button or a facing | medium | fixed (V1, c5739a8e9) |
-| GR43-13 | crates/nethacked-sim/src/doagain.rs; crates/nethacked-agent/src/arms/weapons.rs | `^A` after an `f` that asked for its ammunition throws again; C reads the letter as the way | medium (in part) | open (V2) |
+| GR43-13 | crates/nethacked-sim/src/doagain.rs; crates/nethacked-agent/src/arms/weapons.rs | `^A` after an `f` that asked for its ammunition throws again; C reads the letter as the way | medium (in part) | fixed (V2, 709021f25) |
 | GR43-14 | crates/nethacked-agent/src/keymap.rs | The run and rush keys name no way at a direction question | low (in part) | fixed (V1, 7d2020a59) |
 | GR43-15 | crates/nethacked-agent/src/getpos_keys.rs | GR43-1 again, found by another reader | low (in part) | fixed (V1, 498f99f3e) |
