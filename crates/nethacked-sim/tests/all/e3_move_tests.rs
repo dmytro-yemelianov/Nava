@@ -1,15 +1,16 @@
 //! M9 E3: what the monster's move did otherwise than C (F242), and what comes after a question
 //! asked inside it (F234).
 
-use nethacked_arena::{ActorId, ActorSpecies};
+use nethacked_arena::{ActorId, ActorSex, ActorSpecies};
 use nethacked_core::Reply;
 use nethacked_data::mondata::hides_under;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop, WornMask};
 use nethacked_sim::mon_types::MMove;
+use nethacked_sim::question::PendingQuestion;
 use nethacked_sim::{ActionAst, SimulationWorld};
 use nethacked_types::{AttackType, Buc, DamageType, MountState, TrapType};
 
-use crate::theft_tests::{attacker, heroine, lines};
+use crate::theft_tests::{attacker, carry, heroine, lines};
 
 #[allow(dead_code)]
 #[path = "support/one_hero.rs"]
@@ -237,4 +238,36 @@ fn a_steed_that_loses_her_in_its_flight_is_stunned_after_the_answer_only() {
         assert!(w.arena.actors[giant].hp > 0);
     }
     assert!(asked > 4 && (1..asked).contains(&again), "{asked} {again}");
+}
+
+// C: mhitu.c doseduce, monmove.c dochugw
+#[test]
+fn a_demon_that_asks_for_a_second_piece_keeps_the_rest_of_its_turn() {
+    let mut twice = 0;
+    for seed in 0..60 {
+        let mut w = heroine();
+        one_hero::dice(&mut w, seed);
+        let (species, at) = (M::AMOROUS_DEMON, AttackType::Claw);
+        let demon = attacker(&mut w, species, at, DamageType::SeduceSex);
+        w.arena.actors[demon].sex = Some(ActorSex::Male);
+        let worn = [
+            (K::CLOAK_OF_PROTECTION, WornMask::W_ARMC),
+            (K::HIGH_BOOTS, WornMask::W_ARMF),
+        ];
+        for (kind, mask) in worn {
+            let piece = carry(&mut w, kind, false);
+            w.setworn(Some(piece), mask);
+        }
+        w.step_menu_requested(ActionAst::Wait);
+        let Some(PendingQuestion::Monster(first)) = w.pending.clone() else {
+            continue;
+        };
+        assert!(first.resume.chugw.is_some());
+        w.step_player_action(ActionAst::Answer(Reply::No));
+        if let Some(PendingQuestion::Monster(next)) = &w.pending {
+            twice += 1;
+            assert_eq!(next.resume, first.resume, "{seed}");
+        }
+    }
+    assert!(twice > 3, "{twice}");
 }

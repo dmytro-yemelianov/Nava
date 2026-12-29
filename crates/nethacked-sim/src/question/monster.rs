@@ -227,6 +227,9 @@ impl SimulationWorld {
         let rest = self.movemon_rest_of_pass(q.mon);
         self.attack.mon_moving = true;
         let Some(ret) = self.finish_monster_question(reply, &mut events) else {
+            if let Some(r) = self.monster_resume() {
+                *r = q.resume; // its next question: the same frames wait on
+            }
             self.attack.mon_moving = false;
             return events;
         };
