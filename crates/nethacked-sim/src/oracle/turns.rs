@@ -174,7 +174,7 @@ impl Turns<'_> {
             self.cursor = Some(self.group.len());
         }
         // the frontend shows the count that is typed
-        if !browses && !m.starts_with("Count: ") {
+        if !browses && !m.starts_with("Count: ") && !pages::of_the_kit(m) {
             self.msgs.push(m.to_string());
         }
     }
@@ -270,7 +270,7 @@ impl Turns<'_> {
             let group = with_all_sets(&mut self.sets, group);
             self.touched = Touched::default();
             self.words.clear();
-            let there = left_behind(&mut self.exp.world, self.actual.take());
+            let there = left_behind(&mut self.exp.world, self.actual.take(), &group);
             set_up(there.as_ref().unwrap_or(&self.exp.world), &group, draws)
         });
     }

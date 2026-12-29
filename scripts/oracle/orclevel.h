@@ -168,6 +168,19 @@ orc_level_rooms(OSB *b)
 }
 
 static void
+orc_buried(void)
+{
+    OSB *b = &orc_line;
+
+    if (svl.level.buriedobjlist) {
+        osb_clear(b);
+        osb_put(b, "level buried list=");
+        orc_chain(b, svl.level.buriedobjlist, FALSE);
+        orc_emit(b->p);
+    }
+}
+
+static void
 orc_level_extras(void)
 {
     OSB *b = &orc_line;
@@ -198,12 +211,7 @@ orc_level_extras(void)
                       (int) levl[x][y].typ, (int) levl[x][y].drawbridgemask);
                 orc_emit(b->p);
             }
-    if (svl.level.buriedobjlist) {
-        osb_clear(b);
-        osb_put(b, "level buried list=");
-        orc_chain(b, svl.level.buriedobjlist, FALSE);
-        orc_emit(b->p);
-    }
+    orc_buried();
 }
 
 /* the whole block of the level being made */
