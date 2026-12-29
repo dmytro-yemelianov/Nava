@@ -20,6 +20,7 @@ fn app(options: &[&str]) -> App {
         done: false,
         farewell: None,
         keeper: Default::default(),
+        clip: Default::default(),
     };
     for option in options {
         assert!(app.session.set_option(option).accepted, "{option}");

@@ -250,6 +250,7 @@ mod tests {
             done: false,
             farewell: None,
             keeper: Default::default(),
+            clip: Default::default(),
         }
     }
 

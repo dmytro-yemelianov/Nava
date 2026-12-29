@@ -34,7 +34,8 @@ pub(crate) fn ask_position(
     }
     loop {
         let at = Some(cursor.at());
-        render_marked(stdout, &app.session, &top, app.seed, at, cursor.marks())?;
+        let marked = (at, cursor.marks());
+        render_marked(stdout, &app.session, &app.clip, &top, app.seed, marked)?;
         let event = way_key(app, prompt, read_key(stdout)?);
         let Some(key) = cursor_key(event) else {
             continue;

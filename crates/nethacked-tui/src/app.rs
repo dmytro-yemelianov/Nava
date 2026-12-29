@@ -1,6 +1,7 @@
 //! The terminal's game loop: keys to commands on the engine's command API,
 //! its prompts asked on the top line, its messages paged with `--More--`.
 
+use crate::clip::Clip;
 use crate::cursor::ask_position;
 use crate::endgame::run_end_flow;
 use crate::keep::Keeper;
@@ -22,6 +23,7 @@ use nethacked_agent::{
     Prompt, PromptKind, Reply,
 };
 use nethacked_i18n::{Locale, Messages};
+use std::cell::Cell;
 use std::io::{self, Stdout, Write};
 use std::path::PathBuf;
 
@@ -38,6 +40,8 @@ pub(crate) struct App {
     pub farewell: Option<String>,
     /// The options kept for the next game.
     pub keeper: Keeper,
+    /// The map rows a short terminal shows.
+    pub clip: Cell<Clip>,
 }
 
 impl App {
@@ -72,7 +76,7 @@ pub(crate) fn read_key(stdout: &mut impl Write) -> io::Result<KeyEvent> {
 
 /// Draw the map with `top` on the top line.
 pub(crate) fn draw(stdout: &mut impl Write, app: &App, top: &str) -> io::Result<()> {
-    render(stdout, &app.session, top, app.seed, None)
+    render(stdout, &app.session, &app.clip, top, app.seed)
 }
 
 /// The game loop: draw, read a key, handle it, until the session is done.

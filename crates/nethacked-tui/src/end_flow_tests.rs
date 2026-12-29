@@ -79,6 +79,7 @@ fn run(session: AgentSession, name: &str, answer: KeyCode) -> Vec<Shown> {
         done: false,
         farewell: None,
         keeper: Default::default(),
+        clip: Default::default(),
     };
     let mut shown = Vec::new();
     end_questions(&mut app, &dir, |_, prompt| {
@@ -183,6 +184,7 @@ fn a_hang_up_deletes_the_bones_the_game_took() {
         done: false,
         farewell: None,
         keeper,
+        clip: Default::default(),
     };
     crate::app::end_after_hangup(&mut app, &dir).unwrap();
     assert!(app.save_file.exists() && !folder.join("D0.3").exists());
