@@ -11,9 +11,9 @@ Latest release: [v1.0.0](https://github.com/dmytro-yemelianov/NetHackED/releases
 | O1 | oracle | Sonnet | done | `6780b80e9` | the crate `nethacked-replay`; 4793 tests before and after, the replay tables unchanged |
 | W1 | surface | Sonnet | done | `a53b8acce` | `Session::view()`, 149 lines, gives out no world and no engine id |
 | W2 | surface | Sonnet | done | `3ca46043a` | the page and the terminal read the view; the page's JSON is byte for byte the same |
-| I1 | sim | Sonnet | running | | |
-| I2 | sim | Sonnet | running | | |
-| W3 | surface | Sonnet | ready | | |
+| I1 | sim | Sonnet | done | `51cc98232` | species are ids; 1560 batch games give the same save |
+| I2 | sim | Sonnet | done | `2b10edfcb` | `Grid<T>`; the same 1560 games; 5732 tests; the benchmark takes about 17% less CPU |
+| W3 | surface | Sonnet | running | | |
 | S1 | sim | Sonnet | ready | | |
 | Z1 | sim | Sonnet | ready | | |
 
