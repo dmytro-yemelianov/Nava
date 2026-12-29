@@ -11,11 +11,11 @@ NetHackED is a Rust reimplementation of **NetHack** 5.0.1 (derived from its sour
 ![NetHackED in the browser](docs/images/play-pixel.png)
 
 
-**Version 1.0.0.** Of 544 player-visible NetHack 5.0 features audited against the C source, 540 work as in C and 4 are left out by decision. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md). This is an independent port: a difference that no test or trace has met can still be in it.
+**Version 1.1.0.** Of 544 player-visible NetHack 5.0 features audited against the C source, 540 work as in C and 4 are left out by decision. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md). This is an independent port: a difference that no test or trace has met can still be in it.
 
-**Latest release: [v1.0.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.0.0) (M8e).** `number_pad` and the inventory window that stays open (`perm_invent`) work in the terminal and the page, and `O` has the options that change the status line, the colours of menus and the message types. A tap or click on the map does what C's mouse does. `^A` and `^P` behave as C's, `nethacked -s` lists the scores, and the Ukrainian game has the quest, the Wizard's insults and the arrival messages in Ukrainian. Games saved by an earlier version are not supported.
+**Latest release: [v1.1.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.1.0) (M9a, the API and the replay).** Nothing changes in play. A save is about half as big and loads about twice as fast. For programmers: the frontends read a view of the game and can no longer reach the engine's world, the replay of C's traces is the crate `nethacked-replay`, monster species are numbers, the maps of a level are arrays, and `nethacked-py` with the Gym environment is gone.
 
-**What of NetHack 1.0 leaves out:**
+**What of NetHack 1.1 leaves out:**
 
 - The encyclopedia and the rumors are English in the Ukrainian game.
 - Shell escape, suspending the game, the bug report, mail and its scroll.
@@ -25,7 +25,9 @@ NetHackED is a Rust reimplementation of **NetHack** 5.0.1 (derived from its sour
 - C's other menu styles: there is only the full one.
 - The symbol sets (`symset`, `roguesymset`) and the options `runmode`, `msghistory` and `use_inverse`.
 
-**[v0.20.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.20.0) (M8d, NetHack 5.0.1).** The port follows NetHack 5.0.1 in place of 5.0.0 with 30 of its later fixes, and nothing else is new. Among what a player meets: a thrown or swung aklys on its tether, explosions of bags, wands destroyed while they are zapped, wishes counted with the refused ones, questions that name the container, monsters that change shape over water or lava, and three wands that are rarer or commoner. Games saved by an earlier version are not supported.
+**[v1.0.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.0.0) (M8e, release 1.0).** `number_pad` and the inventory window that stays open (`perm_invent`) work in the terminal and the page, and `O` has the options that change the status line, the colours of menus and the message types. A tap or click on the map does what C's mouse does. `^A` and `^P` behave as C's, `nethacked -s` lists the scores, and the Ukrainian game has the quest, the Wizard's insults and the arrival messages in Ukrainian.
+
+**[v0.20.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.20.0) (M8d, NetHack 5.0.1).** The port follows NetHack 5.0.1 in place of 5.0.0 with 30 of its later fixes, and nothing else is new. Among what a player meets: a thrown or swung aklys on its tether, explosions of bags, wands destroyed while they are zapped, wishes counted with the refused ones, questions that name the container, monsters that change shape over water or lava, and three wands that are rarer or commoner.
 
 **[v0.19.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.19.0) (M8c, the end and the bones).** A death or a quit asks what to disclose, draws the tombstone and writes the list of scores (`#` on the start screen). A dead hero's level stays as bones, as in C, for a later hero to find, in the terminal, the page and the APIs. A new player is offered the tutorial, and `!` on the start screen (`-X` in the terminal) begins the explore mode. Blows, rays and explosions show briefly on the map (less motion in the browser turns them off), the cursor takes the keys of C's, `O` has more options of the screen (`color`, `dark_room`, `hilite_pile`, `lit_corridor`, `showdamage`), and the page asks for the hero's name.
 

@@ -15,7 +15,8 @@ Latest release: [v1.0.0](https://github.com/dmytro-yemelianov/NetHackED/releases
 | I2 | sim | Sonnet | done | `2b10edfcb` | `Grid<T>`; the same 1560 games; 5732 tests; the benchmark takes about 17% less CPU |
 | W3 | surface | Sonnet | done | `c396db1df` | the world is public only with `staging`; a CI step guards it; 1080 tests of the four crates |
 | S1 | sim | Sonnet | done | `89ceeac36` | the squares as runs, `levels` gone; a 10-level save 1.79 -> 0.88 MB; 5749 tests, 1560 games end in the same world |
-| Z1 | sim | Sonnet | running | | |
+| Final review | orchestrator | Fable | done | `9dc69c9bd` | 1 finding, in the save's runs, repaired with tests |
+| Z1 | sim | Sonnet | done | `2b6a05712` | version 1.1.0; a bot's turn 78 -> 63 µs of CPU; the build after a changed line is no faster |
 
 ## Open, for later milestones
 

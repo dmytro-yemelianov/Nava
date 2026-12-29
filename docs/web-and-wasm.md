@@ -97,6 +97,7 @@ The page finds its assets through a single `<meta name="nethacked-base">` tag. I
 | The end and the bones (v0.19.0, `--release`) | 15.6 MB | 5.6 MB |
 | NetHack 5.0.1 (v0.20.0, `--release`) | 15.7 MB | 5.6 MB |
 | Release 1.0 (v1.0.0, `--release`) | 16.4 MB | 5.8 MB |
+| M9a, the API and the replay (v1.1.0, `--release`) | 16.4 MB | 5.8 MB |
 
 The growth up to v0.3.0 comes from `toml` and `toml_edit`, `sha2`, and the `Deserialize` impls for every data table. These are needed to build and verify packs in the browser. If first-load time becomes a problem, the pack tooling can be split into a second, lazily loaded wasm module. The clean game page would then only download the engine.
 
