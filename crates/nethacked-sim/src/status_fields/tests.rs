@@ -78,9 +78,7 @@ fn the_ground_is_the_one_she_saw_here() {
     }
     // the ground went under her unseen
     w.level.set_tile(here, Tile::IronBars);
-    assert_eq!(
-        w.terrain_status(),
-        "Pool",
-        "C remembers the moat; its symbol is a pool's"
-    );
+    assert_eq!(w.terrain_status(), "Moat");
+    w.level.set_tile(here, Tile::Pool);
+    assert_eq!(w.terrain_status(), "Moat", "a pool's symbol is a moat's");
 }
