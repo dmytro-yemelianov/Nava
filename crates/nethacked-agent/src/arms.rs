@@ -7,6 +7,7 @@
 
 use nethacked_arena::ItemId;
 use nethacked_core::engraving::EngravingMedium;
+use nethacked_core::vertical::Vertical as V;
 use nethacked_data::{ItemKindId as K, WornMask};
 use nethacked_i18n::Messages;
 use nethacked_sim::options::{PARANOID_CONFIRM, PARANOID_PRAY, PARANOID_REMOVE};
@@ -128,11 +129,9 @@ impl AgentSession {
             Command::Fight => toward(w, "fight", "", answers, |c, _| ActionAst::MeleeAttack(c)),
             Command::Kick if w.hero.mount.is_some() => kick_from_the_saddle(w, answers),
             Command::Kick => toward(w, "kick", "", answers, |c, _| ActionAst::Kick(c)),
-            Command::Open => toward(w, "open", never_mind, answers, |c, _| {
-                ActionAst::OpenDoor(c)
-            }),
-            Command::Close => toward(w, "close", "", answers, |c, _| ActionAst::CloseDoor(c)),
-            Command::Untrap => toward(w, "untrap", "", answers, |c, _| ActionAst::Untrap(c)),
+            Command::Open => toward_or_vertical(w, "open", never_mind, answers, V::Open),
+            Command::Close => toward_or_vertical(w, "close", "", answers, V::Close),
+            Command::Untrap => toward_or_vertical(w, "untrap", "", answers, V::Untrap),
             Command::ShowTrap => toward(w, "showtrap", "", answers, |_, d| ActionAst::ShowTrap(d)),
             Command::Pray | Command::Cast | Command::Jump => magic_arm(w, cmd, answers),
             Command::Turn | Command::KnownSpells => magic_arm(w, cmd, answers),
@@ -361,6 +360,23 @@ fn toward(
     }
 }
 
+/// `toward` of a command that keeps `<` and `>` apart from her own square.
+fn toward_or_vertical(
+    w: &SimulationWorld,
+    cmd: &str,
+    cancel: &str,
+    answers: &mut Answers,
+    command: V,
+) -> Arm {
+    toward(w, cmd, cancel, answers, |at, dir| match (dir, command) {
+        (Direction::Up | Direction::Down, _) => ActionAst::Vertical(command, dir),
+        (_, V::Open) => ActionAst::OpenDoor(at),
+        (_, V::Close) => ActionAst::CloseDoor(at),
+        (_, V::Kick) => ActionAst::Kick(at),
+        (_, V::Untrap) => ActionAst::Untrap(at),
+    })
+}
+
 /// C's answer when the direction leaves the hero where she is (`.`, `s`, and
 /// for fight and kick also `<` and `>`). Open (C switches to `#loot`), close (which
 /// takes the turn) and untrap go on to the core.
@@ -373,7 +389,8 @@ fn at_self(w: &SimulationWorld, cmd: &str, dir: Direction) -> Option<Reply> {
             let vertical = matches!(dir, Direction::Up | Direction::Down);
             Some(refuse(Messages::fight_prefix_needs_move(vertical, loc)))
         }
-        // C: dokick.c dokick
+        // C: dokick.c dokick. A confused or a stunned hero may kick some other way
+        "kick" if dir == Direction::None && w.dizzy() => None,
         "kick" if level => Some(refuse("")),
         _ => None,
     }

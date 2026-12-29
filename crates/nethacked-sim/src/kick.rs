@@ -58,11 +58,11 @@ fn kicked_terrain(tile: Option<&Tile>) -> &'static str {
 }
 
 impl SimulationWorld {
-    /// The `#kick` command toward `target`, next to the hero; whether it took
+    /// The `#kick` command, `way`; whether it took
     /// her turn.
     // The session asks "Kick your steed?" before it sends the command.
     // C: dokick.c dokick
-    pub(crate) fn dokick(&mut self, target: Coord, events: &mut Vec<GameEvent>) -> bool {
+    pub(crate) fn dokick(&mut self, way: Option<Direction>, events: &mut Vec<GameEvent>) -> bool {
         if let Err(why) = self.can_kick() {
             if let Some(why) = why {
                 self.say_cannot_kick(why, events);
@@ -73,7 +73,7 @@ impl SimulationWorld {
         if self.kicks_the_steed(events) {
             return true;
         }
-        let Some(dir) = self.getdir_toward(target).filter(|d| *d != (0, 0)) else {
+        let Some(dir) = self.getdir_way(way, events).filter(|d| *d != (0, 0)) else {
             self.command_failed();
             return false;
         };

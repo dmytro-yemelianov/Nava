@@ -8,6 +8,7 @@ use crate::combat::Combatant;
 use crate::energy::NORMAL_SPEED;
 use crate::engraving::EngravingMedium;
 use crate::grid::{Coord, Tile};
+use crate::vertical::Vertical;
 use serde::{Deserialize, Serialize};
 
 pub use nethacked_types::{ActorId, Direction, RingHand, Skill, SlotId};
@@ -143,6 +144,8 @@ pub enum ActionAst {
     OpenDoor(Coord),
     CloseDoor(Coord),
     Kick(Coord),
+    /// One of these or `#untrap`, answered `<` or `>`.
+    Vertical(Vertical, Direction),
     PickUp,
     Drop(usize),
     Wield(usize),

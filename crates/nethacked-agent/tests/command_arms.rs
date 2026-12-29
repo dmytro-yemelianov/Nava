@@ -462,3 +462,21 @@ fn hands_when_already_empty() {
     let gloved = refused(s.command(Command::Wield, &hands));
     assert_eq!(gloved, "You are already empty handed.");
 }
+
+// F252. C: cmd.c getdir; lock.c doclose; dokick.c dokick
+#[test]
+fn a_stunned_hero_keeps_a_way_up_and_kicks_some_way_for_her_own_square() {
+    let run = |command, dir| {
+        let mut s = AgentSession::new(1).unwrap();
+        s.start_clock(0);
+        s.world_mut().hero.afflictions.transient.stunned = 50;
+        let turn = s.world().scheduler.turn;
+        let reply = s.command(command, &[Answer::Direction(dir)]);
+        (format!("{reply:?}"), s.world().scheduler.turn - turn)
+    };
+    let (said, turns) = run(Command::Close, Direction::Up);
+    assert!(said.contains("You are in the way!"), "{said}");
+    assert_eq!(turns, 1);
+    assert_eq!(run(Command::Kick, Direction::None).1, 1);
+    assert_eq!(run(Command::Kick, Direction::Down).1, 0);
+}
