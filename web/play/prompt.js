@@ -13,7 +13,7 @@ import { moved, pickRows, windowed } from './pick-list.js';
 import { writeSave } from './saves.js';
 import { freshenBones, keepBones } from './bones.js';
 import { hostNow } from './clock.js';
-import { addRecord, setEndContext } from './records.js';
+import { keepScore, setEndContext } from './records.js';
 import { openPages, pagesOf, queueWindows, nextPage } from './windows.js';
 
 export { openPages, pagesOf, nextPage };
@@ -159,7 +159,7 @@ export function beginEnd() {
 
 // C `topten`: the record is updated and the dumplog offered; a key starts over.
 function ended(summary) {
-  const failed = addRecord(summary.record_line); // C: topten.c "Cannot write record file"
+  const failed = keepScore(summary); // C: topten.c "Cannot write record file"
   if (failed) state.messages = [...state.messages, `${STR.recordFail(failed)} ${state.session.moreLabel()}`];
   state.over = { dumplog: summary.dumplog, name: heroName() };
   state.overlay = null;

@@ -96,7 +96,7 @@ pub use command::{
 };
 pub use commands::{parse_action, parse_character, role_of, ActionArgs, ZAP_ENERGY};
 pub use getobj::{ask_item, Answers, Fit, ItemPick, ItemQuery};
-pub use host_store::{score_list, BonesChange, HostFiles};
+pub use host_store::{score_list, scores_asked, BonesChange, HostFiles};
 pub use jsonrpc::{handle_jsonrpc_request, run_jsonrpc_server};
 pub use kept::KeptOptions;
 pub use keymap::{

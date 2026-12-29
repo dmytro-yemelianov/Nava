@@ -47,6 +47,8 @@ pub struct AgentSession {
     pub(crate) count: u32,
     /// What [`Self::take_client_again`] gives.
     pub(crate) client_again: Option<String>,
+    /// The lines of C's `xlogfile` the host keeps, and those written since.
+    pub(crate) xlog: String,
     /// The command running again for the rest of its count.
     pub(crate) rerun: Option<crate::command::Command>,
     /// The `m` prefix was typed before the next command.
@@ -143,6 +145,7 @@ impl AgentSession {
             count: 0,
             client_again: None,
             rerun: None,
+            xlog: String::new(),
             menu_prefix: false,
             drawn: Vec::new(),
             named: Default::default(),
@@ -241,6 +244,7 @@ impl AgentSession {
             event => event,
         });
         self.last_events = shown.collect();
+        self.keep_xlog();
         self.page_after.clear();
         self.stop_after.clear();
         self.effects_drawn.store(false, Ordering::Relaxed);

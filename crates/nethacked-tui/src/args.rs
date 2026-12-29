@@ -18,6 +18,8 @@ pub struct TuiArgs {
     pub explore: bool,
     /// `--no-motion`: the effects a step draws for a moment are not shown.
     pub no_motion: bool,
+    /// `-s` or `--scores`, with what follows it: the scores are listed and no game starts.
+    pub scores: Option<Vec<String>>,
 }
 
 /// The login name, which C takes for hers when `-u` gives none.
@@ -80,7 +82,21 @@ impl Switches {
     }
 }
 
+/// The arguments before `-s` or `--scores`, and what prscore reads after it.
+// C: sys/unix/unixmain.c early_options, topten.c prscore ("-s<anything>" too)
+fn split_scores(args: &[String]) -> (&[String], Option<Vec<String>>) {
+    let of_scores = |a: &String| a == "--scores" || a.starts_with("-s");
+    let Some(at) = args.iter().position(of_scores) else {
+        return (args, None);
+    };
+    let glued = args[at].strip_prefix("-s").filter(|g| !g.is_empty());
+    let rest = glued.map(String::from).into_iter();
+    let rest = rest.chain(args[at + 1..].iter().cloned()).collect();
+    (&args[..at], Some(rest))
+}
+
 pub fn parse_args(args: &[String]) -> Result<TuiArgs, String> {
+    let (args, scores) = split_scores(args);
     let mut locale = Locale::En;
     let mut seed = None;
     let mut pack_path = None;
@@ -88,9 +104,7 @@ pub fn parse_args(args: &[String]) -> Result<TuiArgs, String> {
         dev: nethacked_agent::stage::dev_from_env(),
         ..Default::default()
     };
-    let mut stage = None;
-    let mut pet = None;
-    let mut name = None;
+    let (mut stage, mut pet, mut name) = (None, None, None);
     let mut i = 1;
     while i < args.len() {
         match args[i].as_str() {
@@ -98,9 +112,8 @@ pub fn parse_args(args: &[String]) -> Result<TuiArgs, String> {
                 locale = Locale::parse(value(args, i, "Missing language code after --lang")?);
                 i += 1;
             }
-            "--uk" => locale = Locale::Uk,
-            "--en" => locale = Locale::En,
-            "--seed" | "-s" => {
+            "--uk" | "--en" => locale = Locale::parse(&args[i][2..]),
+            "--seed" => {
                 seed = Some(seed_of(value(args, i, "--seed requires a numeric value")?)?);
                 i += 1;
             }
@@ -138,6 +151,7 @@ pub fn parse_args(args: &[String]) -> Result<TuiArgs, String> {
         name: name.unwrap_or_else(login_name),
         explore: switches.explore,
         no_motion: switches.no_motion,
+        scores,
     })
 }
 
@@ -214,5 +228,18 @@ mod tests {
         std::env::remove_var("NETHACKED_PACKS_DIR");
         let parsed = res.expect("installed id resolves");
         assert_eq!(parsed.pack_path.as_deref(), Some(inst.path.as_path()));
+    }
+
+    // C: sys/unix/unixmain.c early_options, topten.c prscore
+    #[test]
+    fn scores_take_the_rest_of_the_line_and_seed_keeps_its_long_name() {
+        let parse = |line: &[&str]| parse_args(&s(line)).unwrap();
+        let of = |line: &[&str]| parse(line).scores.map(|v| v.join(" "));
+        assert_eq!(of(&["nethacked", "-s"]), Some("".into()));
+        assert_eq!(of(&["nethacked", "-sall"]), Some("all".into()));
+        let long = ["nethacked", "-u", "Ann", "--scores", "-v", "Bo"];
+        assert_eq!(of(&long), Some("-v Bo".into()));
+        assert_eq!(parse(&long).name, "Ann");
+        assert_eq!(of(&["nethacked", "--seed", "3"]), None);
     }
 }

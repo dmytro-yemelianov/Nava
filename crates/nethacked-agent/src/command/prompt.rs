@@ -153,6 +153,9 @@ pub struct EndSummary {
     pub score: i64,
     /// The hero's line of the record (C `topten.c outentry`).
     pub record_line: String,
+    /// The line of C's `xlogfile` for this game, its newline included.
+    #[serde(default)]
+    pub xlog_line: String,
     /// C `dumplog` text.
     pub dumplog: String,
     /// What C prints after its windows are gone, when an answer ended the disclosure: only
