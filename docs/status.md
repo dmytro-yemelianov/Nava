@@ -14,7 +14,7 @@ The board of M8d is in the git history (`a0e839372`).
 | E3 | beasts | Opus | running | |  |
 | K1 | oracle | Sonnet | running | |  |
 | Q2 | lore | Sonnet | done | `fd086a3e0` | six roles in Ukrainian, read by an Opus reviewer: 107 corrections |
-| Q3 | book | Sonnet | running | `ff5cf8a15` | translated; an Opus reviewer reads it |
+| Q3 | book | Sonnet | done | `2cb89126c` | seven roles in Ukrainian, read by an Opus reviewer: about 230 corrections |
 | E1 | rest | Opus | running | | |
 | E2 | rest | Opus | running | | |
 | U1 | surface | Sonnet | running | | |
