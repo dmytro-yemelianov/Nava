@@ -105,7 +105,11 @@ pub(crate) fn show_page(stdout: &mut Stdout, lines: &[String], more: &str) -> io
 
 /// C `getdir`: after `?` it shows its help and asks again.
 // C: cmd.c getdir
-pub(crate) fn ask_direction(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Result<Answer> {
+pub(crate) fn ask_direction(
+    stdout: &mut Stdout,
+    app: &mut App,
+    prompt: &Prompt,
+) -> io::Result<Answer> {
     loop {
         match crate::app::ask_key(stdout, app, prompt)? {
             Answer::Text(key) if key == "?" => {

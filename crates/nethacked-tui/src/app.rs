@@ -7,6 +7,7 @@ use crate::keep::Keeper;
 use crate::keys::{local_key, LocalKey};
 use crate::modals::{draw_menu_items, menu_page_lines, show_help_modal, show_item_list, show_page};
 use crate::more::{show_prev_messages, show_step};
+use crate::pad::{typed, way_key};
 use crate::prompts::{answer_for_input, key_char, PromptInput, PromptStep};
 use crate::render::{render, top_width};
 use crate::saves::write_game;
@@ -115,6 +116,9 @@ fn handle_key(stdout: &mut Stdout, app: &mut App, key: KeyEvent) -> io::Result<(
         return Ok(());
     };
     app.message.clear();
+    let Some(c) = typed(app, key, c, true) else {
+        return Ok(());
+    };
     if c == '\x03' {
         return run_command(stdout, app, Command::Quit);
     }
@@ -341,7 +345,7 @@ fn top_text(prompt: &Prompt) -> String {
 
 /// Reads the answer to `prompt`; with `query_menu` a yes-or-no question is
 /// answered in its menu.
-pub(crate) fn ask_key(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Result<Answer> {
+pub(crate) fn ask_key(stdout: &mut Stdout, app: &mut App, prompt: &Prompt) -> io::Result<Answer> {
     if let Some(rows) = app.session.yn_menu(prompt) {
         let menu = crate::prompts::yn_as_menu(prompt, rows.clone());
         let answer = read_answer(stdout, app, &menu)?;
@@ -350,7 +354,7 @@ pub(crate) fn ask_key(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Re
     read_answer(stdout, app, prompt)
 }
 
-fn read_answer(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Result<Answer> {
+fn read_answer(stdout: &mut Stdout, app: &mut App, prompt: &Prompt) -> io::Result<Answer> {
     let mut input = PromptInput::default();
     let question = read_to_question(stdout, app, &top_text(prompt))?;
     loop {
@@ -364,7 +368,11 @@ fn read_answer(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Result<An
         if let Some(window) = input.menu(&prompt.kind) {
             draw_menu_items(stdout, window, app.locale())?;
         }
-        let step = match answer_for_input(&prompt.kind, read_key(stdout)?, &mut input) {
+        let step = match answer_for_input(
+            &prompt.kind,
+            way_key(app, prompt, read_key(stdout)?),
+            &mut input,
+        ) {
             PromptStep::Search => {
                 let line = read_line(stdout, app, &Messages::search_for(app.locale()))?;
                 input.searched(line.as_deref())

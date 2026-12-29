@@ -1,5 +1,6 @@
 //! The help of the cursor (C getpos.c `getpos_help`).
 
+use crate::options::named_keys;
 use nethacked_i18n::{GetposHelp as Line, Gfilter, Gloc};
 
 use crate::detect::{TER_MAP, TER_MON, TER_OBJ};
@@ -89,7 +90,8 @@ impl SimulationWorld {
         if !ask.force {
             lines.push(Line::Leave);
         }
-        let text = |line: Line| line.text(self.locale);
+        let pad = self.options.screen.number_pad;
+        let text = |line: Line| named_keys(pad, &line.text(self.locale), true);
         let mut window: Vec<String> = lines.into_iter().map(text).collect();
         window.push(String::new());
         window

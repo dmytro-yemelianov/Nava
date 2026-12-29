@@ -27,6 +27,8 @@ pub struct AgentSession {
     pub(crate) stop_after: Vec<usize>,
     /// C `gp.prevmsg`: the line shown last.
     pub(crate) prevmsg: String,
+    /// The count prefix `n` of `number_pad` was typed.
+    pub(crate) counting: bool,
     /// The urgent lines of the last command.
     pub(crate) urgent_said: Vec<String>,
     /// The prompt the last reply asked.
@@ -126,6 +128,7 @@ impl AgentSession {
             prevmsg: String::new(),
             shown_prompt: None,
             urgent_said: Vec::new(),
+            counting: false,
             ring: MessageRing::default(),
             bones_held: Default::default(),
             end_context: EndContext::default(),

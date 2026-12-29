@@ -1,6 +1,7 @@
 //! The command API for the browser: `AgentSession::command` and the key map,
 //! as JSON. The page holds no key table and no game text.
 
+use nethacked_agent::PadKey;
 use nethacked_agent::{
     command_for_key, command_for_name, command_help, default_keymap, unknown_command_text,
     ActionArgs, AgentSession, Answer, CellKind, Command, Reply,
@@ -193,6 +194,23 @@ impl WasmGameSession {
     pub fn after_escape_json(&self, rest: &str) -> String {
         let rest: Vec<String> = serde_json::from_str(rest).unwrap_or_default();
         serde_json::to_string(&self.session.after_escape(&rest)).unwrap_or_default()
+    }
+
+    /// The key of the default map that does what `key` does under `number_pad`; `""`:
+    /// nothing to do yet (the count prefix); `null`: the key is bound to nothing.
+    #[wasm_bindgen(js_name = padKey)]
+    pub fn pad_key_json(&mut self, key: &str, command: bool) -> String {
+        let mut chars = key.chars();
+        let typed = match (chars.next(), chars.next()) {
+            (Some(c), None) => self.session.pad_key(c, command),
+            _ => return serde_json::to_string(key).unwrap_or_default(),
+        };
+        let typed = match typed {
+            PadKey::Key(c) => Some(c.to_string()),
+            PadKey::Taken => Some(String::new()),
+            PadKey::Unbound => None,
+        };
+        serde_json::to_string(&typed).unwrap_or_default()
     }
 
     /// The `^P` ring, oldest first.

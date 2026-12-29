@@ -1,5 +1,6 @@
 //! C `getdir` with a key that is no direction: its help window, or its one line.
 
+use crate::options::named_keys;
 use nethacked_data::commands::{DIRECTION_KEYS, EXT_COMMANDS};
 use nethacked_i18n::{Locale, Messages};
 
@@ -113,7 +114,8 @@ impl SimulationWorld {
         }
         let nodiag = self.youmonst_data().is_some_and(nodiag);
         lines.push(Messages::valid_direction_keys(nodiag, loc).into());
-        lines.extend(show_direction_keys(nodiag).map(String::from));
+        let pad = self.options.screen.number_pad;
+        lines.extend(show_direction_keys(nodiag).map(|line| named_keys(pad, line, false)));
         lines.push(String::new());
         lines.extend(Messages::direction_keys_beyond(loc).map(String::from));
         if msg.is_some() {

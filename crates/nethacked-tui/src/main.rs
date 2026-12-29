@@ -44,6 +44,7 @@ mod map_tests;
 mod menu_style;
 mod modals;
 mod more;
+mod pad;
 #[cfg(test)]
 mod page_tests;
 mod pager;
