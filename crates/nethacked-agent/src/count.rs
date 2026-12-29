@@ -3,11 +3,11 @@
 //! up to that many times, a step each, in one `Done`.
 
 use nethacked_i18n::Messages;
-use nethacked_sim::{ActionAst, SimulationWorld};
+use nethacked_sim::ecmd::Typed;
+use nethacked_sim::ActionAst;
 use nethacked_types::LARGEST_INT;
 
 use crate::command::{refuse, Answer, Command, Reply};
-use crate::ending::game_over;
 use crate::message_types::Said;
 use crate::session::AgentSession;
 
@@ -26,37 +26,57 @@ impl AgentSession {
         refuse(text.unwrap_or_default())
     }
 
-    /// The command again and again (C `parse` sets `multi` to the count;
-    /// each step takes one off) until C's loop stops: the count is used up,
+    /// The command and what is left of its count (C `parse` sets `multi`; each
+    /// step takes one off) until C's loop stops: the count is used up,
     /// `nomul(0)` cut it short (an attack, `stop_occupation`,
-    /// `interrupt_multi`), the command took no time (`rhack` calls
-    /// `reset_cmd_vars`) or the game ended. C's `lookaround` returns at once
-    /// for a count (`context.run` is 0), and its `monster_nearby` check is
-    /// the occupation's, inside the step. One `Done` carries every line.
+    /// `interrupt_multi`), the command took no time or failed, or the game
+    /// ended. C's `lookaround` returns at once for a count (`context.run` is
+    /// 0), and its `monster_nearby` check is the occupation's, inside the
+    /// step. A question ends the `Done`, and the rest runs after its answer.
     // C: allmain.c moveloop_core
     pub(crate) fn act_counted(&mut self, action: ActionAst, count: u32) -> Reply {
-        self.world_mut().moveloop.multi = count;
-        let (mut events, mut said) = (Vec::new(), Said::default());
-        loop {
-            let before = clock(self.world());
-            let lines = self.step_lines(action.clone());
-            said.extend(self.with_places(lines));
-            // the window of a pile the engine's `check_here` looked at
-            said.lines.extend(self.world_mut().here_window());
-            events.append(&mut self.last_events);
-            if !repeat_due(self.world(), before) {
-                break;
-            }
+        if !matches!(action, ActionAst::Answer(_)) {
+            let typed = Typed::Action(action.clone());
+            self.world_mut().count_command(typed, count);
         }
-        self.world_mut().moveloop.multi = 0;
-        self.set_last_events(events);
-        let messages = self.keep_places(said);
-        self.remember_lines(&messages);
+        let messages = self.step_through(action);
         Reply::Done {
             events: self.last_events.clone(),
             messages,
             observation: self.get_observation(),
         }
+    }
+
+    /// `action`, and then the counted command as often as is left of its count.
+    // C: allmain.c moveloop_core
+    pub(crate) fn step_through(&mut self, mut action: ActionAst) -> Vec<String> {
+        let (mut events, mut said) = (Vec::new(), Said::default());
+        loop {
+            let lines = self.step_lines(action);
+            said.extend(self.with_places(lines));
+            // the window of a pile the engine's `check_here` looked at
+            said.lines.extend(self.world_mut().here_window());
+            events.append(&mut self.last_events);
+            match self.world_mut().counted_again() {
+                Some(Typed::Action(next)) => action = next,
+                Some(Typed::Client(command)) => {
+                    self.client_again = Some(command);
+                    break;
+                }
+                None => break,
+            }
+        }
+        self.set_last_events(events);
+        let messages = self.keep_places(said);
+        self.remember_lines(&messages);
+        messages
+    }
+
+    /// The frontend's own command that the rest of its count runs once more, given once: the
+    /// frontend runs it as if it were typed, but does not count it again.
+    // C: allmain.c moveloop_core
+    pub fn take_client_again(&mut self) -> Option<String> {
+        self.client_again.take()
     }
 }
 
@@ -69,14 +89,4 @@ pub(crate) fn repeats(cmd: &Command, answers: &[Answer]) -> bool {
     use Command::*;
     let once = matches!(cmd, Pickup | Pay | Swap | Wield | Quiver | Throw | Fire);
     answers.is_empty() && !once
-}
-
-/// Whether C's loop runs the command again after a step from `before`.
-fn repeat_due(w: &SimulationWorld, before: (u64, u32)) -> bool {
-    w.moveloop.multi > 0 && !w.interrupted() && clock(w) != before && !game_over(w)
-}
-
-/// The turn and the hero's energy: unchanged when a step took no time.
-fn clock(w: &SimulationWorld) -> (u64, u32) {
-    (w.scheduler.turn, w.scheduler.hero_energy)
 }

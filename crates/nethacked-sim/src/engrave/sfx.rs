@@ -69,6 +69,7 @@ impl SimulationWorld {
             Some(ItemClass::Weapon) => self.engrave_with_weapon(de, otmp, events),
             Some(ItemClass::Tool) if self.worn.ublindf == Some(otmp) => {
                 say(events, EngraveLine::BitDifficult.text(loc));
+                self.command_failed();
                 return Err(false);
             }
             Some(ItemClass::Tool) => match self.otyp(otmp) {

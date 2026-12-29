@@ -41,10 +41,12 @@ impl SimulationWorld {
             return false;
         }
         let Some(gold) = self.getobj_gold(count) else {
+            self.command_failed();
             return false;
         };
         let Some(dir) = dir.and_then(|dir| self.getdir(dir, events)) else {
             self.unsplit_purse(gold); // dothrow.c:239, a cancelled direction
+            self.command_failed();
             return false;
         };
         self.throw_gold(gold, dir, events)
@@ -56,6 +58,7 @@ impl SimulationWorld {
     fn throw_gold(&mut self, obj: ItemId, dir: Direction, events: &mut Vec<GameEvent>) -> bool {
         if dir == Direction::None {
             say(events, Messages::cannot_throw_gold_at_yourself(self.locale));
+            self.command_failed();
             self.unsplit_purse(obj);
             return false;
         }

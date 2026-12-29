@@ -45,7 +45,7 @@ impl SimulationWorld {
             (&mut ActionAst::ZapSelectedWand { item_index, .. }, None) => {
                 action = ActionAst::ZapNowhere { item_index };
             }
-            (_, None) => return,
+            (_, None) => return self.command_failed(),
             (
                 ActionAst::Throw { dir, .. } | ActionAst::Gold(GoldUse::Throw { dir, .. }),
                 Some(way),

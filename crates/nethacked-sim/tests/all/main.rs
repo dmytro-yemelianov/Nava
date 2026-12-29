@@ -48,6 +48,7 @@ mod drop_line_tests;
 mod e0_defaults_tests;
 mod e0_settings_tests;
 mod e1_teleport_tests;
+mod ecmd_tests;
 mod elements_tests;
 mod encumbrance_tests;
 mod end_tests;

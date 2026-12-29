@@ -122,7 +122,10 @@ impl SimulationWorld {
         };
         match (invoked, self.asks_to_untrap()) {
             (Some(obj), true) => self.untrap_is_invoked(obj),
-            (Some(obj), false) if took == 0 => self.set_invoke_age(obj, 0),
+            (Some(obj), false) if took == 0 => {
+                self.set_invoke_age(obj, 0);
+                self.command_failed();
+            }
             _ => {}
         }
         if took != 0 && !moving && !self.asks_to_untrap() {

@@ -67,12 +67,14 @@ impl SimulationWorld {
             if let Some(why) = why {
                 self.say_cannot_kick(why, events);
             }
+            self.command_failed();
             return false;
         }
         if self.kicks_the_steed(events) {
             return true;
         }
         let Some(dir) = self.getdir_toward(target).filter(|d| *d != (0, 0)) else {
+            self.command_failed();
             return false;
         };
         let u = self.hero_coord();

@@ -224,6 +224,7 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) -> bool {
         if !self.u_can_engrave(events) {
+            self.command_failed();
             return false;
         }
         self.moveloop.multi = 0; // moves consumed

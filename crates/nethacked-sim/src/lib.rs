@@ -70,6 +70,7 @@ pub use memory::CLR_GRAY;
 mod cmd_menu;
 pub mod cmdq;
 mod doagain;
+pub mod ecmd;
 pub mod fruit;
 mod help;
 pub use help::EXT_LIST_HEADING;

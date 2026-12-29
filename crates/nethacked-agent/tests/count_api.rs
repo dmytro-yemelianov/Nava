@@ -2,10 +2,12 @@
 //! number_pad off); the next command runs that many times in one `Done`
 //! (allmain.c moveloop_core's `multi` part) and stops where C stops it.
 
-use nethacked_agent::{command_for_key, AgentSession, Command, Reply};
+use nethacked_agent::{command_for_key, AgentSession, Answer, Command, Reply};
+use nethacked_arena::ItemLocation;
+use nethacked_data::ItemKindId as K;
 use nethacked_i18n::Messages;
 use nethacked_sim::{Coord, MonsterSpeciesId, SimulationWorld, Tile};
-use nethacked_types::{Direction, Locale};
+use nethacked_types::{Buc, Direction, Locale};
 
 const HERE: Coord = Coord::new_unchecked(10, 10);
 
@@ -148,4 +150,73 @@ fn death_during_count_ends_once() {
     count(&mut s, "20");
     let (after, _) = done(s.command(Command::Search, &[]));
     assert!(after.is_empty() && turn(&s) == end, "{after:?}");
+}
+
+// F239. C: cmd.c parse, do_repeat: the count is not recorded, and one before `^A` repeats it
+#[test]
+fn a_count_before_the_repeat_key_repeats_the_command_so_often() {
+    let mut s = AgentSession::new_with_world(world()).unwrap();
+    count(&mut s, "20");
+    done(s.command(Command::Search, &[]));
+    let start = turn(&s);
+    done(s.command(Command::Repeat, &[]));
+    assert_eq!(turn(&s), start + 1);
+    count(&mut s, "5");
+    done(s.command(Command::Repeat, &[]));
+    assert_eq!(turn(&s), start + 6);
+    done(s.command(Command::Move(Direction::East), &[]));
+    count(&mut s, "3");
+    done(s.command(Command::Repeat, &[]));
+    assert_eq!(s.player_coord().unwrap().x, HERE.x + 4);
+}
+
+/// `n` daggers in her pack, and their letter.
+fn daggers(w: &mut SimulationWorld, n: u32) -> char {
+    let mut dagger =
+        nethacked_data::create_item_record(K::DAGGER, ItemLocation::Limbo, Buc::Uncursed);
+    dagger.quantity = n;
+    let id = w.arena.items.insert(dagger);
+    let id = w.addinv_nomerge(id, &mut Vec::new());
+    w.inv_letter(id)
+}
+
+// C: invent.c getobj, whose count is recorded with the letter
+#[test]
+fn a_count_at_the_prompt_is_repeated() {
+    let mut w = world();
+    let letter = daggers(&mut w, 9);
+    let mut s = AgentSession::new_with_world(w).unwrap();
+    let held = |s: &AgentSession| {
+        let ids = s.world().arena.items_carried_by(s.world().player_id);
+        ids.iter()
+            .map(|i| s.world().arena.items[*i].quantity)
+            .sum::<u32>()
+    };
+    let before = held(&s);
+    done(s.command(Command::Drop, &[Answer::ItemCount(letter, 3)]));
+    done(s.command(Command::Repeat, &[]));
+    assert_eq!(held(&s), before - 6);
+}
+
+// F237. C: cmd.c rhack after `ECMD_CANCEL`: a prompt of the agent's that is escaped
+#[test]
+fn an_escaped_prompt_is_forgotten_but_not_that_of_eating() {
+    let mut w = world();
+    daggers(&mut w, 1);
+    let mut s = AgentSession::new_with_world(w).unwrap();
+    for (command, forgotten) in [
+        (Command::Wield, true),
+        (Command::Kick, true),
+        (Command::Open, false),
+        (Command::Cast, true),
+    ] {
+        done(s.command(Command::Search, &[]));
+        let asks = matches!(s.command(command.clone(), &[]), Reply::Ask(_));
+        if asks {
+            s.command(command.clone(), &[Answer::Cancel]);
+        }
+        let start = turn(&s);
+        done(s.command(Command::Repeat, &[]));
+        assert_eq!(turn(&s) == start, forgotten, "{command:?}");
+    }
 }

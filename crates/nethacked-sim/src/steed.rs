@@ -36,6 +36,7 @@ impl SimulationWorld {
             return self.scheduler.hero_act(NORMAL_SPEED);
         }
         let Some(dir) = dir.and_then(|dir| self.getdir(dir, events)) else {
+            self.command_failed();
             return;
         };
         let (u, (dx, dy)) = (self.hero_coord(), dir.delta());
