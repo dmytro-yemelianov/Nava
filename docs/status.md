@@ -17,9 +17,9 @@ The board of M8d is in the git history (`a0e839372`).
 | Q3 | book | Sonnet | done | `2cb89126c` | seven roles in Ukrainian, read by an Opus reviewer: about 230 corrections |
 | E1 | rest | Opus | done | `fc0726a96` | names, coins, the hero's recorded sex, questions one after another |
 | E2 | rest | Opus | done | `3f0eceaca` | `^A` and counts in the engine, the cursed book's charge, a game saved at "Die?" |
-| U1 | surface | Sonnet | running | | |
-| U2 | surface | Sonnet | running | | |
-| U3 | surface | Sonnet | running | | |
+| U1 | surface | Sonnet | done | `49e427750` | status in two or three lines, menu colours and symbols, `force_invmenu`, `query_menu` |
+| U2 | surface | Sonnet | done | `49e427750` | defaults, `--More--`, `number_pad`, `perm_invent`, `^A` in both frontends |
+| U3 | surface | Sonnet | done | `49e427750` | the tap, `-s`, the extended log, limits of MCP over HTTP |
 | Z1 | sim | Sonnet | waits | |  |
 
 ## Open, for later milestones

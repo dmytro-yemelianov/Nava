@@ -939,6 +939,8 @@ classify_terrain = { rust = "self.terrain_status()", seen = "crates/nethacked-si
 reset_cmd_vars = { rust = "self.forget_command()", seen = "crates/nethacked-sim/src/ecmd.rs forget_command" }
 ECMD_CANCEL = { rust = "self.command_failed()", seen = "crates/nethacked-sim/src/ecmd.rs command_failed" }
 ECMD_FAIL = { rust = "self.command_failed()", seen = "crates/nethacked-sim/src/ecmd.rs command_failed" }
+# From the `map:` lines of report U1
+getobj_hands_txt = { rust = "self.getobj_hands_row({0})", seen = "crates/nethacked-sim/src/invent/hands_row.rs getobj_hands_row" }
 
 [field."struct monst *"]
 # ActorRecord (crates/nethacked-arena/src/lib.rs) through the arena handle
