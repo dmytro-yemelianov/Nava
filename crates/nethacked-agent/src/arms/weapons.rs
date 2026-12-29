@@ -7,7 +7,6 @@
 
 use nethacked_data::{ItemKindId as K, MonsterDef, MonsterSize};
 use nethacked_i18n::{Messages, Stack};
-use nethacked_sim::options::Options;
 use nethacked_sim::{ActionAst, GoldUse, SimulationWorld, INVLET_BASIC};
 use nethacked_types::{Buc, Direction, ItemClass, ItemId};
 
@@ -243,7 +242,7 @@ impl AgentSession {
         let assist = fired(w).is_none_or(|id| uwep != Some(id));
         let mut steps = Vec::new();
         let filled = w.uquiver().is_some() || returns;
-        let key = filled.then(|| key_of_refill(answers, &w.options)).flatten();
+        let key = filled.then(|| key_of_refill(w, answers)).flatten();
         if w.fire_applies().is_some() {
             return Ok(Plan::Act(ActionAst::Fire(Direction::None)));
         }
@@ -293,6 +292,13 @@ fn with_throw(mut steps: Vec<ActionAst>, dir: Direction) -> Vec<ActionAst> {
     steps
 }
 
+/// Whether `f` asks what to ready: for `^A` too, which then has none of the answers it had.
+// C: dothrow.c dofire (in_doagain)
+pub(crate) fn fire_asks_what(w: &SimulationWorld) -> bool {
+    let fills = w.options.autoquiver && w.autoquiver_pick().is_some();
+    fired(w).is_none() && !fills
+}
+
 /// Whether to ready `count` of `item` (0: all of it) empties her hands or ends her fight with
 /// two weapons.
 // C: wield.c doquiver_core
@@ -302,14 +308,26 @@ fn refill_takes_time(w: &SimulationWorld, item: ItemId, count: u32) -> bool {
 }
 
 /// `^A` of an `f` that filled the quiver has its keys still, and C's `getdir` reads the first,
-/// the letter of the thing, as the way: the direction it is, or a key that names none.
-// C: cmd.c getdir (CQ_REPEAT)
-fn key_of_refill(answers: &mut Answers, options: &Options) -> Option<Option<Direction>> {
-    let Some(Answer::Item(key)) = answers.clone().take() else {
+/// the letter of the thing, as the way: the direction it is, or a key that names none. A count
+/// typed with the letter comes before it, and `getdir` ends there without a word.
+// C: cmd.c getdir (CQ_REPEAT), invent.c getobj
+fn key_of_refill(w: &SimulationWorld, answers: &mut Answers) -> Option<Option<Direction>> {
+    let is_item = |a: &Answer| matches!(a, Answer::Item(_) | Answer::ItemCount(..));
+    if !answers.clone().take().is_some_and(is_item) {
         return None;
+    }
+    let typed: Vec<&Answer> = std::iter::from_fn(|| answers.take()).collect();
+    // C keeps no key that named nothing and was asked again
+    let carried = |letter: &char| w.invent().iter().any(|&id| w.inv_letter(id) == *letter);
+    let kept = typed.iter().find(|a| match a {
+        Answer::Item(letter) | Answer::ItemCount(letter, _) => carried(letter),
+        _ => false,
+    });
+    let Some(Answer::Item(key)) = kept.or(typed.first()) else {
+        answers.failed = true;
+        return Some(None);
     };
-    while answers.take().is_some() {}
-    let dir = direction_under(options, *key);
+    let dir = direction_under(&w.options, *key);
     if dir.is_none() {
         answers.stray = Some(key.to_string());
         answers.failed = true;

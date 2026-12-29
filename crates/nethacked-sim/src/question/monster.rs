@@ -126,6 +126,7 @@ impl MonsterQuestion {
             heads: Vec::new(),
             default: (self.kind == QuestionKind::YesNo).then_some('n'),
             browse: None,
+            ticked: None,
         }
     }
 }

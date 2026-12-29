@@ -39,7 +39,7 @@ pub(crate) mod worn;
 
 pub(crate) use agree::agreed;
 pub(crate) use enhance::skill_lines;
-pub(crate) use weapons::fired;
+pub(crate) use weapons::{fire_asks_what, fired};
 
 type Arm = Result<Plan, Reply>;
 

@@ -3,7 +3,9 @@
 //! keeps with the command and gives again.
 
 use nethacked_sim::ecmd::Typed;
+use nethacked_sim::ActionAst;
 
+use crate::arms::fire_asks_what;
 use crate::command::{Answer, Command, Reply};
 use crate::session::AgentSession;
 
@@ -32,7 +34,28 @@ impl AgentSession {
     pub(crate) fn repeated_command(&mut self) -> Option<(Command, Vec<Answer>)> {
         let (cmd, menu, answers) = self.world().repeated_client().and_then(parsed)?;
         self.menu_prefix |= menu;
-        Some((cmd, answers))
+        let anew = cmd == Command::Fire && fire_asks_what(self.world());
+        Some((cmd, if anew { Vec::new() } else { answers }))
+    }
+
+    /// [`Self::act_queue`]; `^A` leaves what it repeats as it was, unless fire-assist queued
+    /// commands, which come after it and are recorded themselves.
+    // C: cmd.c do_repeat (repeat_copy)
+    pub(crate) fn act_repeatable(
+        &mut self,
+        steps: Vec<ActionAst>,
+        shotlimit: Option<u32>,
+        repeated: bool,
+    ) -> Reply {
+        let throws = |a: &ActionAst| matches!(a, ActionAst::Fire(_) | ActionAst::FireRefill { .. });
+        let stays = repeated && steps.iter().all(throws);
+        let kept = self.world().repeated_client().filter(|_| stays);
+        let kept = kept.map(str::to_owned);
+        let reply = self.act_queue(steps, shotlimit);
+        if let Some(words) = kept {
+            self.world_mut().record_client(words);
+        }
+        reply
     }
 
     /// Whether `^A` would run `^P`, which the frontend shows itself.

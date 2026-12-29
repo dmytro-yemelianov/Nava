@@ -4,10 +4,18 @@ use nethacked_data::option_defaults as d;
 use nethacked_i18n::words::Words;
 
 use super::choices::mark;
-use super::Menu;
+use super::{Menu, Said};
 use crate::events::GameEvent;
 use crate::options::{VI_BRANCH, VI_NAME, VI_NUMBER};
 use crate::world::{say, SimulationWorld};
+
+/// The rows of `versinfo`'s menu: each one's letter, bit and text.
+// C: options.c handler_versinfo
+const VERSIONS: [(char, u8, &str); 3] = [
+    ('n', VI_NUMBER, "version number"),
+    ('g', VI_NAME, "game name"),
+    ('b', VI_BRANCH, "(not applicable)"),
+];
 
 impl SimulationWorld {
     fn value_word(&self, en: &'static str) -> &'static str {
@@ -79,22 +87,42 @@ impl SimulationWorld {
 
     // C: options.c handler_versinfo
     fn version_rows(&self, menu: &mut Menu) {
-        let bits = self.options.screen.versinfo;
-        let rows = [
-            ('n', VI_NUMBER, "version number"),
-            ('g', VI_NAME, "game name"),
-            ('b', VI_BRANCH, "(not applicable)"),
-        ];
-        for (letter, bit, text) in rows {
-            // C keeps the value when nothing is ticked
-            let next = if bits == bit { bits } else { bits ^ bit };
-            let text = format!("{} {}", mark(bits & bit != 0), self.value_word(text));
-            menu.row(Some(letter), text, format!("t:versinfo:versinfo:{next}"));
+        for (letter, _, text) in VERSIONS {
+            menu.row(Some(letter), self.value_word(text).into(), String::new());
         }
     }
 
+    /// The rows of `versinfo`'s menu that are ticked when it opens.
+    pub(super) fn version_ticks(&self) -> Vec<usize> {
+        let bits = self.options.screen.versinfo;
+        let rows = VERSIONS.iter().enumerate();
+        let on = rows.filter(|(_, row)| bits & row.1 != 0);
+        on.map(|(at, _)| at).collect()
+    }
+
+    /// What was ticked when `versinfo`'s menu was left. An escape, or no tick, keeps the value;
+    /// the one line comes in each case.
+    // C: options.c handler_versinfo, optfn_versinfo (do_handler)
+    pub(super) fn versions_ticked(&mut self, said: &Said, events: &mut Vec<GameEvent>) {
+        let before = self.options.screen.versinfo;
+        if let Said::Picks(picks) = said {
+            let ticked = picks.iter().filter_map(|&(row, _)| VERSIONS.get(row));
+            let bits = ticked.fold(0, |bits, row| bits | row.1);
+            if bits != 0 {
+                self.set_said(&format!("versinfo:{bits}"), events);
+            }
+        }
+        let now = self.options.screen.versinfo;
+        let template = match now == before {
+            true => "'versinfo' not changed, still %s.",
+            false => "'versinfo' changed to %s.",
+        };
+        let line = Words::Setter.fill(template, &[&now.to_string()], self.locale);
+        say(events, &line);
+    }
+
     /// Sets what a menu picked, and says what C's `handler_` of the option says of it.
-    // C: options.c handler_perminv_mode, optfn_versinfo (do_handler)
+    // C: options.c handler_perminv_mode
     pub(super) fn handler_set(&mut self, name: &str, text: &str, events: &mut Vec<GameEvent>) {
         let before = self.options.screen.clone();
         self.set_said(text, events);
@@ -108,14 +136,6 @@ impl SimulationWorld {
                 };
                 let mode = d::PERMINV_MODES[usize::from(screen.perminv_mode)];
                 Words::Setter.fill(template, &[mode.0, self.value_word(mode.2)], self.locale)
-            }
-            "versinfo" => {
-                let template = match screen.versinfo == before.versinfo {
-                    true => "'versinfo' not changed, still %s.",
-                    false => "'versinfo' changed to %s.",
-                };
-                let bits = screen.versinfo.to_string();
-                Words::Setter.fill(template, &[&bits], self.locale)
             }
             _ => return,
         };

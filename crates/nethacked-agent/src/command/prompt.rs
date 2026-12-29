@@ -42,6 +42,10 @@ pub struct MenuItem {
     /// the `-` (C `wintty.c`). Picking it is the client's as any row's.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub preselected: bool,
+    /// The same flag in a menu that takes any number: the row is ticked when the window
+    /// opens, and the answer has it unless it is unticked.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub ticked: bool,
     /// The object's symbol and colour, in place of the `-` (`menu_objsyms`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub symbol: Option<(char, u8)>,

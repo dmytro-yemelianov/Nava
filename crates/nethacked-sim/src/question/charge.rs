@@ -37,6 +37,7 @@ impl ChargeQuestion {
             heads: Vec::new(),
             default: None,
             browse: None,
+            ticked: None,
         }
     }
 }

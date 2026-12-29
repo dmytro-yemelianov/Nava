@@ -192,6 +192,7 @@ impl MagicQuestion {
                 MagicAsk::Browse { view } => Some(view.clone()),
                 _ => None,
             },
+            ticked: None,
         }
     }
 }

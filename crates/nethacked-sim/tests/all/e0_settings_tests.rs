@@ -120,13 +120,6 @@ fn the_menus_of_the_settings_set_them() {
     let line = "'perminv_mode' changed to 'in-use' (subset: items currently in use).";
     assert_eq!(said, [line]);
     assert!(w.options.screen.perm_invent);
-    pick(&mut w, "versinfo ");
-    assert_eq!(
-        pick(&mut w, "[X] version number"),
-        ["'versinfo' not changed, still 1."]
-    );
-    assert_eq!(pick(&mut w, "[ ] game name"), ["'versinfo' changed to 3."]);
-    answer(&mut w, Reply::Quit);
     pick(&mut w, "altmeta ");
     assert!(w.options.screen.altmeta);
     pick(&mut w, "menu_objsyms ");
@@ -140,6 +133,32 @@ fn the_menus_of_the_settings_set_them() {
     pick(&mut w, "statuslines ");
     answer(&mut w, Reply::Text("3".into()));
     assert_eq!(w.options.screen.statuslines, 3);
+}
+
+// C: options.c optfn_versinfo (do_handler), handler_versinfo: one menu, and one line after it
+#[test]
+fn the_menu_of_versinfo_is_answered_once_and_says_one_line() {
+    let mut w = world();
+    w.ask_options(&[], true);
+    let ticks = |picks: &[usize]| Reply::Picks(picks.iter().map(|&row| (row, 0)).collect());
+    // n is the first row, g the second, b the third
+    let answers: [(&[usize], Reply, u8, &str); 6] = [
+        (&[0], Reply::Quit, 1, "not changed, still 1."),
+        (&[0], ticks(&[0, 1, 2]), 7, "changed to 7."),
+        (&[0, 1, 2], ticks(&[0, 2, 1]), 7, "not changed, still 7."),
+        (&[0, 1, 2], ticks(&[1]), 2, "changed to 2."),
+        (&[1], ticks(&[]), 2, "not changed, still 2."),
+        (&[1], ticks(&[0, 9]), 1, "changed to 1."),
+    ];
+    for (on, reply, bits, line) in answers {
+        assert_eq!(w.pending_question().unwrap().ticked, None);
+        assert!(pick(&mut w, "versinfo ").is_empty());
+        let menu = w.pending_question().expect("the menu");
+        assert_eq!(menu.ticked.as_deref(), Some(on));
+        assert_eq!(answer(&mut w, reply), [format!("'versinfo' {line}")]);
+        assert_eq!(w.options.screen.versinfo, bits);
+    }
+    row(&w, "versinfo ");
 }
 
 // C: coloratt.c add_menu_coloring, match_str2clr, match_str2attr; windows.c get_menu_coloring

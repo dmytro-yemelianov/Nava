@@ -97,6 +97,7 @@ pub(crate) fn menu_rows(w: &SimulationWorld, q: &QuestionView) -> Vec<Row<usize>
         let keys = [Some(row.letter), group_key(w, i)].into_iter().flatten();
         let mut item = line(row.text.clone(), String::from_iter(keys));
         item.preselected = in_use(w) == Some(i);
+        item.ticked = q.ticked.as_ref().is_some_and(|on| on.contains(&i));
         item.symbol = (class.is_some())
             .then(|| w.menu_glyph(Some(row.item)))
             .flatten();
@@ -395,10 +396,14 @@ impl AgentSession {
             None => prompt_of(&q, direction, keys).map(|p| self.named_getdir(p)),
         };
         let Some(prompt) = prompt else {
+            let how = match q.ticked {
+                Some(_) => MenuMode::Any,
+                None => self.menu_mode(),
+            };
             let menu = MenuAsk {
                 id: "question",
                 title: q.text.clone(),
-                how: self.menu_mode(),
+                how,
             };
             let picks = menu.select(menu_rows(self.world(), &q), answers)?;
             let reply = picks.map_or(nethacked_core::Reply::Quit, nethacked_core::Reply::Picks);

@@ -190,6 +190,52 @@ fn mcp_carries_each_kind_and_takes_its_answer() {
     }
 }
 
+// C: options.c optfn_versinfo (do_handler): the answer is every row ticked at the end
+#[test]
+fn mcp_ticks_unticks_and_leaves_the_menu_of_versinfo() {
+    let mut s = AgentSession::new(42).unwrap();
+    let mut act = |args: Value| mcp(&mut s, args);
+    let row = |obs: &Value, start: &str| {
+        let rows = obs["question"]["rows"].as_array().expect("a menu");
+        let at = rows
+            .iter()
+            .position(|r| r["text"].as_str().unwrap().starts_with(start));
+        at.unwrap_or_else(|| panic!("no {start}: {rows:?}"))
+            .to_string()
+    };
+    let obs = act(json!({"action": "options"}));
+    let mut menu = act(json!({"action": "answer", "text": row(&obs, "Advanced")}));
+    for (on, action, line) in [
+        (
+            json!([0]),
+            json!({"action": "answer", "text": "0 1"}),
+            "changed to 3.",
+        ),
+        (
+            json!([0, 1]),
+            json!({"action": "answer", "text": "1"}),
+            "changed to 2.",
+        ),
+        (
+            json!([1]),
+            json!({"action": "answer", "text": ""}),
+            "not changed, still 2.",
+        ),
+        (
+            json!([1]),
+            json!({"action": "answer_quit"}),
+            "not changed, still 2.",
+        ),
+    ] {
+        let obs = act(json!({"action": "answer", "text": row(&menu, "versinfo ")}));
+        assert_eq!(obs["question"]["ticked"], on);
+        menu = act(action);
+        let said = menu["last_events"].to_string();
+        assert_eq!(said.matches("'versinfo' ").count(), 1, "{said}");
+        assert!(said.contains(line), "{said}");
+    }
+}
+
 #[test]
 fn a_bad_answer_text_is_an_error() {
     let mut s = staged("lift", "Continue lifting?");

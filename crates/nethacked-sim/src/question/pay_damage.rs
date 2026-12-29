@@ -38,6 +38,7 @@ impl PayDamageQuestion {
             heads: Vec::new(),
             default: Some('n'),
             browse: None,
+            ticked: None,
         }
     }
 }

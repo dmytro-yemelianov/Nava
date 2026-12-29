@@ -48,6 +48,7 @@ impl TipQuestion {
                 _ => None,
             },
             browse: None,
+            ticked: None,
         }
     }
 }

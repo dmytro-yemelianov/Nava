@@ -44,6 +44,7 @@ impl LiftQuestion {
             // C: pickup.c lift_object `ynq`
             default: Some('q'),
             browse: None,
+            ticked: None,
         }
     }
 }

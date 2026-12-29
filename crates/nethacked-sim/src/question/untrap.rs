@@ -70,6 +70,7 @@ impl UntrapQuestion {
                 _ => Some('q'),
             },
             browse: None,
+            ticked: None,
         }
     }
 }

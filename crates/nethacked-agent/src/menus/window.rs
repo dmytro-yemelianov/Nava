@@ -49,7 +49,8 @@ impl MenuWindow {
     /// `per_page` rows to a page (C `lmax`); 0 puts every row on one page.
     pub fn new(items: Vec<MenuItem>, mode: MenuMode, per_page: usize) -> Self {
         let mut window = MenuWindow {
-            ticked: vec![None; items.len()],
+            // C: wintty.c tty_add_menu, `item->selected = preselected`
+            ticked: items.iter().map(|i| i.ticked.then_some(0)).collect(),
             letters: Vec::new(),
             gacc: Vec::new(),
             items,

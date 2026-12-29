@@ -39,6 +39,8 @@ const ADVANCED: &str = "Advanced";
 // (`set_gameview`): each frontend keeps its own log
 // decided: C's `use_inverse` shows a detected monster in inverse: the screen of this game
 // marks a pet or a pile so, and no detected monster
+// decided: C's `symset` and `roguesymset` pick a set of symbols from the file `symbols`, the
+// second for the Rogue level: each frontend draws the map with its own symbols, and no set is read
 /// The options a frontend draws, each with its section and C's description.
 // C: include/optlist.h
 const DRAWN: [(&str, &str, &str); 4] = [
@@ -132,6 +134,19 @@ impl SimulationWorld {
             Then::OptionValue { name } => name.split_once('\n').map(|(_, s)| State::read(s).drawn),
             _ => None,
         }
+    }
+
+    /// The rows ticked when the menu that is up was opened; `None` if it takes no ticks.
+    pub(super) fn ticked_rows(&self) -> Option<Vec<usize>> {
+        let Some(PendingQuestion::Ask(q)) = &self.pending else {
+            return None;
+        };
+        let Then::Options { names } = &q.then else {
+            return None;
+        };
+        // typed: an option's name, options.c:489 parseoptions
+        let versions = State::read(names.last()?).sub.as_deref() == Some("versinfo");
+        versions.then(|| self.version_ticks())
     }
 
     fn show_options(&mut self, state: State) {
@@ -257,6 +272,12 @@ impl SimulationWorld {
         let Some(mut state) = names.last().map(|last| State::read(last)) else {
             return;
         };
+        // typed: an option's name, options.c:489 parseoptions
+        if state.sub.as_deref() == Some("versinfo") {
+            state.sub = None;
+            self.versions_ticked(&said, events);
+            return self.show_options(state);
+        }
         let row = match &said {
             Said::Picks(picks) => picks.first().map(|&(row, _)| row),
             _ => None,

@@ -34,6 +34,27 @@ fn autos(n: usize) -> Vec<MenuItem> {
     (0..n).map(|i| auto(&format!("row {i}"))).collect()
 }
 
+// C: wintty.c tty_add_menu with MENU_ITEMFLAGS_SELECTED, process_menu_window
+#[test]
+fn a_row_ticked_from_the_start_is_in_the_answer_until_it_is_unticked() {
+    let on = |mut item: MenuItem| {
+        item.ticked = true;
+        item
+    };
+    let rows = vec![on(fixed("one", "n")), fixed("two", "g")];
+    for (keys, answer) in [
+        ("\n", Answer::Menu(vec![0])),
+        ("g\n", Answer::Menu(vec![0, 1])),
+        ("ng\n", Answer::Menu(vec![1])),
+        ("n\n", Answer::Menu(vec![])),
+        ("g\x1b", Answer::Cancel),
+    ] {
+        let mut w = MenuWindow::new(rows.clone(), MenuMode::Any, 0);
+        assert_eq!((w.ticked(0), w.ticked(1)), (Some(0), None));
+        assert_eq!(press(&mut w, keys), done(answer), "{keys:?}");
+    }
+}
+
 #[test]
 fn letters_start_again_on_each_page() {
     let mut rows = vec![heading("Weapons")];

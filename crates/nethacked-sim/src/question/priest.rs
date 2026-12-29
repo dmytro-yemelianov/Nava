@@ -28,6 +28,7 @@ impl PriestQuestion {
             heads: Vec::new(),
             default: None,
             browse: None,
+            ticked: None,
         }
     }
 }

@@ -74,6 +74,7 @@ impl DirectionQuestion {
             heads: Vec::new(),
             default: None,
             browse: None,
+            ticked: None,
         }
     }
 }

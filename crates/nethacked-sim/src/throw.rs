@@ -269,7 +269,8 @@ impl SimulationWorld {
         }
         // C obj = uquiver: nothing readied ends `f`, and so does a plan of
         // fire-assist's (it queues its steps and returns res)
-        let altres = match self.uquiver() {
+        let readied = self.uquiver();
+        let altres = match readied {
             Some(obj) if self.fireassist(Direction::None).is_none() => {
                 self.throw_obj(obj, shotlimit.unwrap_or(0), dir, None, &mut events)
             }
@@ -277,7 +278,7 @@ impl SimulationWorld {
         };
         if res {
             self.moveloop.failed = false; // C returns `res`, whatever became of the throw
-        } else if self.uquiver().is_none() {
+        } else if readied.is_none() {
             self.command_failed(); // C: altres = ECMD_CANCEL
         }
         if res || altres {

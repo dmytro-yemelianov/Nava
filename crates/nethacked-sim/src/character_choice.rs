@@ -183,6 +183,7 @@ impl CharacterChoice {
             // C: role.c genl_player_setup, `ynaqchars` with 'y'
             default: (q.ask == ChoiceAsk::PickForMe).then_some('y'),
             browse: None,
+            ticked: None,
         })
     }
 

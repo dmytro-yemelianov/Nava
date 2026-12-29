@@ -137,9 +137,9 @@ impl SimulationWorld {
         if matches!(action, ActionAst::SortDiscoveries(_)) {
             return; // the first question of a list that the client shows
         }
-        // C: dothrow.c dofire. The way was escaped after the refill: what is repeated is the
-        // frontend's `f`, with the answers it had
-        let refill = matches!(action, ActionAst::FireRefill { dir: None, .. });
+        // C: dothrow.c dofire. The refill is a part of `f`: what is repeated is the frontend's
+        // `f`, with the answers it had
+        let refill = matches!(action, ActionAst::FireRefill { .. });
         if refill && self.repeated_client().is_some() {
             return;
         }

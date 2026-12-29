@@ -220,6 +220,11 @@ pub struct QuestionView {
     /// What a `Browse` question shows; `None` for every other question.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub browse: Option<BrowseView>,
+    /// A menu that opens with rows ticked: their numbers. Its answer is every row that is
+    /// ticked at the end; `None` for every other question.
+    // C: windows.c select_menu, PICK_ANY with MENU_ITEMFLAGS_SELECTED
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ticked: Option<Vec<usize>>,
 }
 
 impl SimulationWorld {
@@ -255,7 +260,10 @@ impl SimulationWorld {
             PendingQuestion::Items(q) => q.view(),
             PendingQuestion::Pages(q) => q.view(),
         };
-        Some(self.view_in_words(view))
+        Some(QuestionView {
+            ticked: self.ticked_rows(),
+            ..self.view_in_words(view)
+        })
     }
 
     /// The ordering rule of a pending question, ahead of any state change
