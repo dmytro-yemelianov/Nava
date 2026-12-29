@@ -48,6 +48,7 @@ claude mcp add --transport http nethacked http://127.0.0.1:4001/mcp
 claude mcp add --transport http nethacked http://127.0.0.1:4001/mcp --header "Authorization: Bearer $NETHACKED_TOKEN"
 ```
 * One process holds one game: every client plays it, and `initialize` does not reset it. No session id is given out.
+* At most 64 connections are served at once (the next waits), and one the server has sent nothing to for 30 seconds is closed: a request that does not end, a reply nobody reads, an idle client.
 * A POST takes one JSON-RPC message of at most 64 KiB. A request is answered with JSON (no SSE), a notification or a response with 202; GET and DELETE are 405.
 * Protocol versions `2025-11-25`, `2025-06-18` and `2025-03-26` (stdio also `2024-11-05`).
 * `--bind <addr>` or `NETHACKED_BIND` changes the address (the flag wins). With `NETHACKED_TOKEN` set, every request needs `Authorization: Bearer <token>`; without it, the server refuses to start on an address that is not loopback.
