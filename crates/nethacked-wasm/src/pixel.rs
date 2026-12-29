@@ -11,6 +11,8 @@ use pixel_ssh_view::{ColorPalette, PaletteMode, ResolutionMode, VisualEffects};
 /// Grid the game draws: NetHack's 80x24 (message line, 21 map rows, 2 status rows).
 pub const GRID_COLS: u16 = 80;
 pub const GRID_ROWS: u16 = 24;
+/// With `statuslines:3` there is one row more.
+pub const TALL_ROWS: u16 = 25;
 /// Glyph cell width in pixels.
 const CELL_W: u16 = 8;
 
@@ -58,6 +60,8 @@ pub fn effect_presets() -> [(&'static str, VisualEffects); 6] {
 /// consistent colors whichever palette is active.
 pub mod role {
     pub const TEXT: u8 = 0;
+    /// From here on a role is one of C's 16 colours.
+    pub const COLOR: u8 = 16;
     pub const HERO: u8 = 1;
     pub const MONSTER: u8 = 2;
     pub const GOLD: u8 = 3;
@@ -112,6 +116,8 @@ pub struct PixelGrid {
     pub fb: Framebuffer,
     pub system: usize,
     pub palette: ColorPalette,
+    /// The rows of the game's grid as last drawn, 24 or 25.
+    rows: u16,
 }
 
 impl Default for PixelGrid {
@@ -126,6 +132,7 @@ impl PixelGrid {
             fb: Framebuffer::new(640, 400),
             system: 0,
             palette: default_palette(SYSTEMS[0]),
+            rows: GRID_ROWS,
         };
         grid.apply_system();
         grid
@@ -158,11 +165,11 @@ impl PixelGrid {
         self.fb.set_color_palette(self.palette);
     }
 
-    /// Top-left pixel of the 80x24 game grid, centered in the system's text grid.
+    /// Top-left pixel of the game grid, centered in the system's text grid.
     pub fn origin(&self) -> (u16, u16) {
         let (cols, rows) = self.mode().char_grid();
         let x = cols.saturating_sub(GRID_COLS) / 2 * CELL_W;
-        let y = rows.saturating_sub(GRID_ROWS) / 2 * self.mode().line_height();
+        let y = rows.saturating_sub(self.rows) / 2 * self.mode().line_height();
         (x, y)
     }
 
@@ -174,13 +181,15 @@ impl PixelGrid {
         [x, y, CELL_W, lh, self.fb.width, self.fb.height]
     }
 
-    /// Draw `text` (up to 24 lines of up to 80 chars) with one color role per
+    /// Draw `text` (up to 25 lines of up to 80 chars) with one color role per
     /// cell (`roles[row * 80 + col]`; missing roles default to plain text).
     pub fn draw(&mut self, text: &str, roles: &[u8]) {
         self.fb.clear(0);
+        let lines = text.split('\n').count();
+        self.rows = u16::try_from(lines).map_or(TALL_ROWS, |n| n.clamp(GRID_ROWS, TALL_ROWS));
         let (ox, oy) = self.origin();
         let lh = self.mode().line_height();
-        for (row, line) in text.split('\n').take(GRID_ROWS as usize).enumerate() {
+        for (row, line) in text.split('\n').take(self.rows.into()).enumerate() {
             for (col, ch) in line.chars().take(GRID_COLS as usize).enumerate() {
                 if ch == ' ' {
                     continue;
@@ -189,11 +198,16 @@ impl PixelGrid {
                     .get(row * GRID_COLS as usize + col)
                     .copied()
                     .unwrap_or(role::TEXT);
+                // C's black (0) is shown dark grey, as the text page has it
+                let color = match r.checked_sub(role::COLOR) {
+                    Some(c) => ansi_index(self.palette, if c == 0 { 8 } else { c }),
+                    None => palette_index(r),
+                };
                 self.fb.draw_char(
                     ox + col as u16 * CELL_W,
                     oy + row as u16 * lh,
                     ch,
-                    palette_index(r),
+                    color,
                     None,
                 );
             }
@@ -204,6 +218,7 @@ impl PixelGrid {
     /// row, a foreground and a background per cell.
     pub fn draw_ansi(&mut self, chars: &str, fg: &[u8], bg: &[u8]) {
         self.fb.clear(0);
+        self.rows = GRID_ROWS;
         let (ox, oy) = self.origin();
         let lh = self.mode().line_height();
         let cells = GRID_COLS as usize * GRID_ROWS as usize;
@@ -243,7 +258,7 @@ mod tests {
         let mut g = PixelGrid::new();
         for _ in 0..SYSTEMS.len() {
             let (cols, rows) = g.mode().char_grid();
-            assert!(cols >= GRID_COLS && rows >= GRID_ROWS, "{:?}", g.mode());
+            assert!(cols >= GRID_COLS && rows >= TALL_ROWS, "{:?}", g.mode());
             let (ox, oy) = g.origin();
             assert!(ox + GRID_COLS * CELL_W <= g.fb.width);
             assert!(oy + GRID_ROWS * g.mode().line_height() <= g.fb.height);

@@ -14,6 +14,7 @@ import { runPageFlows } from './pages-flows.mjs';
 import { runOptionFlows } from './option-flows.mjs';
 import { runRepairFlows } from './repair-flows.mjs';
 import { runNameFlows } from './name-flows.mjs';
+import { runU1Flows, runU1MenuFlows, runU1RayFlows } from './u1-flows.mjs';
 
 export async function setup(lang) {
   const web = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -84,7 +85,7 @@ function games(wasm) {
   return { newGame, seedFor };
 }
 
-function harness({ wasm, state, commandOf, runCommand, promptKey, extKey, startExt, nextPage, menuLines, askPending, moreKey, overKey, spaceKey }, lang) {
+function harness({ wasm, state, commandOf, runCommand, promptKey, extKey, startExt, nextPage, menuLines, menuDress, askPending, moreKey, overKey, spaceKey }, lang) {
   const { newGame, seedFor } = games(wasm);
   // A new hero; `stage` JSON puts items and questions in place. She has no pet,
   // which would stand or walk on the staged squares, unless a test asks for one.
@@ -135,7 +136,7 @@ function harness({ wasm, state, commandOf, runCommand, promptKey, extKey, startE
   const through = () => {
     while (state.messages.length) press(' ');
   };
-  return { hero, press, keys, id, seen, through };
+  return { hero, press, keys, id, seen, through, menuDress };
 }
 
 // ---- the flows ------------------------------------------------------------
@@ -162,6 +163,9 @@ export async function runFlows(lang) {
   runOptionFlows(t, lang);
   runRepairFlows(t, lang);
   runNameFlows(t, lang);
+  runU1Flows(t, lang);
+  runU1MenuFlows(t, lang);
+  runU1RayFlows(t, lang);
   const { wasm, state, hero, keys, id, seen, menuLines, menuHeadings, through } = t;
   const carried = () => JSON.parse(state.session.get_inventory_json());
   const names = () => carried().map((r) => r.name || r.display_name || '').join('\n');

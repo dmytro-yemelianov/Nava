@@ -6,8 +6,9 @@ use std::path::{Path, PathBuf};
 
 use nethacked_agent::{Answer, Prompt, PromptKind};
 
-use crate::app::{ask_key, draw, read_key, show_messages, App};
+use crate::app::{ask_key, draw, read_key, App};
 use crate::bones_files;
+use crate::more::show_messages;
 
 /// `$XDG_DATA_HOME/nethacked`, else `~/.local/share/nethacked`.
 pub(crate) fn data_dir() -> PathBuf {

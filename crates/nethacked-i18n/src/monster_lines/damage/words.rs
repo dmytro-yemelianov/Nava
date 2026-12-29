@@ -3,7 +3,7 @@
 //! `mhitm_ad_ench` and zap.c `maybe_destroy_item`. A verb handed to
 //! `aobjnam` or `yobjnam2` comes localized (the rule of `wish_falls_verb`).
 
-use nethacked_types::Locale;
+use nethacked_types::{ItemClass, Locale};
 
 use super::Erosion;
 use crate::Messages;
@@ -54,12 +54,19 @@ impl Messages {
     }
 
     /// C maybe_destroy_item (zap.c:5903-5908): `mult` of the line, from the
-    /// number destroyed and the stack, in Ukrainian.
-    pub(super) fn destroyed_count_uk(cnt: u32, quan: u32) -> &'static str {
+    /// number destroyed and the stack, in Ukrainian. The count words agree with
+    /// the noun of `class`: зілля is neuter, a сувій and a жезл masculine, a
+    /// книга, a каблучка and a грудка (the only food that bursts) feminine.
+    pub(super) fn destroyed_count_uk(cnt: u32, quan: u32, class: ItemClass) -> &'static str {
+        use ItemClass as C;
+        let feminine = matches!(class, C::Spellbook | C::Ring | C::Food);
         match (cnt, quan) {
             (1, 1) => "",
+            (1, _) if class == C::Potion => "одне з них ",
+            (1, _) if feminine => "одна з них ",
             (1, _) => "один із них ",
             _ if cnt < quan => "деякі з них ",
+            (_, 2) if feminine => "обидві ",
             (_, 2) => "обидва ",
             _ => "усі ",
         }

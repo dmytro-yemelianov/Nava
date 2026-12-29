@@ -15,6 +15,9 @@ use nethacked_types::{ItemClass, Locale};
 use crate::command::{refuse, Answer, ItemChoice, Prompt, PromptKind, Reply};
 use crate::session::AgentSession;
 
+mod forced;
+pub(crate) use forced::next_answer;
+
 /// C `GETOBJ_*` callback results.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Fit {
@@ -157,19 +160,14 @@ pub(crate) fn ask_item_as(
     let prompt = item_prompt(cmd, title, q, all.clone(), &fits, loc)
         .inspect_err(|_| answers.failed = cancels(cmd))?;
     loop {
-        let (letter, count) = match answers.take() {
-            None => {
-                let said: String = answers.said().iter().map(|l| format!("{l}  ")).collect();
-                let text = format!("{said}{}", prompt.text);
-                return Err(Reply::Ask(Prompt { text, ..prompt }));
-            }
-            Some(Answer::Item(letter)) => (*letter, 0),
-            Some(Answer::ItemCount(letter, count)) => (*letter, *count),
-            Some(Answer::Cancel) => {
+        let (letter, count) = match next_answer(world, &prompt, q.hands, answers)? {
+            Answer::Item(letter) => (letter, 0),
+            Answer::ItemCount(letter, count) => (letter, count),
+            Answer::Cancel => {
                 answers.failed = cancels(cmd);
                 return Err(refuse(Messages::never_mind(loc)));
             }
-            Some(_) => return Err(refuse("")),
+            _ => return Err(refuse("")),
         };
         if count > 0 && !q.allow_count {
             answers.say(Messages::no_count_allowed(loc));

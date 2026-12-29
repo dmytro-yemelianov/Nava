@@ -41,7 +41,10 @@ mod keys;
 mod level_tests;
 #[cfg(test)]
 mod map_tests;
+mod menu_style;
 mod modals;
+mod more;
+mod pad;
 #[cfg(test)]
 mod page_tests;
 mod pager;
@@ -50,6 +53,8 @@ mod prompts;
 mod question_tests;
 mod render;
 mod saves;
+mod standing;
+mod status_draw;
 
 struct TerminalGuard;
 
@@ -278,9 +283,25 @@ fn play(
     }
 }
 
+/// `nethack -s`: the lines, on the terminal as it is; false when it was not asked for.
+// C: topten.c prscore
+fn print_scores(args: &TuiArgs) -> bool {
+    let Some(asked) = &args.scores else {
+        return false;
+    };
+    let name = saved_name(&args.name);
+    for line in endgame::asked_scores(&saves::data_dir(), asked, name, args.locale) {
+        println!("{line}");
+    }
+    true
+}
+
 fn main() -> io::Result<()> {
     let args: Vec<String> = std::env::args().collect();
     let tui_args = parse_args(&args).unwrap_or_else(|msg| fail(msg));
+    if print_scores(&tui_args) {
+        return Ok(());
+    }
     let (ruleset, ruleset_ref) = load_ruleset(&tui_args);
     install_panic_hook();
     // Before the terminal changes: a hangup during the start-up is caught too.
@@ -331,9 +352,7 @@ fn main() -> io::Result<()> {
     if let Some(message) = refused.or(not_saved) {
         fail(message);
     }
-    if let Some(line) = farewell {
-        println!("{line}");
-    }
+    farewell.iter().for_each(|line| println!("{line}"));
     Ok(())
 }
 

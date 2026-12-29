@@ -1,9 +1,10 @@
 //! The command API for the browser: `AgentSession::command` and the key map,
 //! as JSON. The page holds no key table and no game text.
 
+use nethacked_agent::PadKey;
 use nethacked_agent::{
-    command_for_key, command_for_name, command_help, default_keymap, pack_messages,
-    unknown_command_text, ActionArgs, Answer, CellKind, Command, Reply,
+    command_for_key, command_for_name, command_help, default_keymap, unknown_command_text,
+    ActionArgs, AgentSession, Answer, CellKind, Command, Reply,
 };
 use nethacked_types::{Coord, Locale};
 use wasm_bindgen::prelude::*;
@@ -108,8 +109,12 @@ fn error_json(msg: impl std::fmt::Display) -> String {
 
 /// The top-line pages of a reply: those said before each of its windows, and
 /// those after the last (all of them when it has none).
-fn pages_of(reply: &Reply, width: usize, locale: Locale) -> (Vec<Vec<String>>, Vec<String>) {
-    let pack = |lines: &[String]| pack_messages(lines, width, locale);
+fn pages_of(
+    session: &AgentSession,
+    reply: &Reply,
+    width: usize,
+) -> (Vec<Vec<String>>, Vec<String>) {
+    let pack = |lines: &[String]| session.pack_shown(lines, width);
     match reply {
         Reply::Done {
             messages,
@@ -118,7 +123,9 @@ fn pages_of(reply: &Reply, width: usize, locale: Locale) -> (Vec<Vec<String>>, V
         } => {
             let mut from = 0;
             let before = observation.page_after.iter().map(|&to| {
-                let lines = pack(&messages[from..to]);
+                let mut lines = pack(&messages[from..to]);
+                // the window waits itself
+                lines.pop_if(|line| line.is_empty());
                 from = to;
                 lines
             });
@@ -136,8 +143,7 @@ fn pages_of(reply: &Reply, width: usize, locale: Locale) -> (Vec<Vec<String>>, V
 
 impl WasmGameSession {
     fn reply_json(&self, reply: &Reply, width: u32) -> String {
-        let locale = self.session.world().get_locale();
-        let (before, pages) = pages_of(reply, width as usize, locale);
+        let (before, pages) = pages_of(&self.session, reply, width as usize);
         serde_json::json!({ "reply": reply, "before": before, "pages": pages }).to_string()
     }
 }
@@ -160,6 +166,22 @@ impl WasmGameSession {
         self.reply_json(&reply, width)
     }
 
+    /// The command that the rest of its count runs once more, as JSON, or `null`.
+    #[wasm_bindgen(js_name = takeClientAgain)]
+    pub fn take_client_again(&mut self) -> String {
+        serde_json::to_string(&self.session.take_client_again()).unwrap_or_else(|_| "null".into())
+    }
+
+    /// A click on the map square (`x`, `y`) as `{"command", "answers"}` (C `domouseaction`);
+    /// `null` outside the map.
+    #[wasm_bindgen(js_name = clickJson)]
+    pub fn click_json(&mut self, x: u32, y: u32) -> String {
+        let at = nethacked_types::Coord::new(x as usize, y as usize);
+        let click = at.map(|at| self.session.click_command(at));
+        let json = click.map(|(c, a)| serde_json::json!({ "command": c, "answers": a }));
+        serde_json::to_string(&json).unwrap_or_else(|_| "null".into())
+    }
+
     /// Space, in the form of [`Self::command_json`]: a wait with `rest_on_space` on, else
     /// no command (C `rest_on_space`).
     #[wasm_bindgen(js_name = spaceKey)]
@@ -179,8 +201,44 @@ impl WasmGameSession {
     #[wasm_bindgen(js_name = packJson)]
     pub fn pack_json(&self, lines: &str, width: u32) -> String {
         let lines: Vec<String> = serde_json::from_str(lines).unwrap_or_default();
-        let locale = self.session.world().get_locale();
-        serde_json::to_string(&pack_messages(&lines, width as usize, locale)).unwrap_or_default()
+        serde_json::to_string(&self.session.pack_shown(&lines, width as usize)).unwrap_or_default()
+    }
+
+    /// The pages of `rest`, a JSON list, still shown after an escape at
+    /// `--More--`.
+    #[wasm_bindgen(js_name = afterEscapeJson)]
+    pub fn after_escape_json(&self, rest: &str) -> String {
+        let rest: Vec<String> = serde_json::from_str(rest).unwrap_or_default();
+        serde_json::to_string(&self.session.after_escape(&rest)).unwrap_or_default()
+    }
+
+    /// The key of the default map that does what `key` does under `number_pad`; `""`:
+    /// nothing to do yet (the count prefix); `null`: the key is bound to nothing.
+    #[wasm_bindgen(js_name = padKey)]
+    pub fn pad_key_json(&mut self, key: &str, command: bool) -> String {
+        let mut chars = key.chars();
+        let typed = match (chars.next(), chars.next()) {
+            (Some(c), None) => self.session.pad_key(c, command),
+            _ => return serde_json::to_string(key).unwrap_or_default(),
+        };
+        let typed = match typed {
+            PadKey::Key(c) => Some(c.to_string()),
+            PadKey::Taken => Some(String::new()),
+            PadKey::Unbound => None,
+        };
+        serde_json::to_string(&typed).unwrap_or_default()
+    }
+
+    /// The permanent inventory window, `null` when there is none.
+    #[wasm_bindgen(js_name = standingJson)]
+    pub fn standing_json(&self) -> String {
+        serde_json::to_string(&self.session.standing()).unwrap_or_default()
+    }
+
+    /// C's two lines for a window with no room; `perm_invent` goes off.
+    #[wasm_bindgen(js_name = refuseStandingJson)]
+    pub fn refuse_standing_json(&mut self, needs: &str, yours: &str) -> String {
+        serde_json::to_string(&self.session.refuse_standing(needs, yours)).unwrap_or_default()
     }
 
     /// The `^P` ring, oldest first.

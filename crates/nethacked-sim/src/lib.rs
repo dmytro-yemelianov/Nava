@@ -16,6 +16,7 @@ pub mod bones;
 pub mod calendar;
 pub mod carry_over;
 mod character_choice;
+pub mod click;
 pub mod combat;
 mod consult;
 mod corpse_revival;

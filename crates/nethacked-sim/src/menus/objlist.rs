@@ -92,8 +92,13 @@ impl SimulationWorld {
                 false => (c.symbol().to_string(), true),
             };
             first = false;
+            let id = match obj {
+                MenuObj::Purse => None,
+                MenuObj::Item(id) => Some(id),
+            };
             rows.push(MenuLine {
                 auto,
+                symbol: self.menu_glyph(id),
                 ..MenuLine::choice(obj, text, keys)
             });
         }

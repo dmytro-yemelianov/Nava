@@ -2,7 +2,10 @@
 // Pure decisions only. A row's `key` is what the prompt takes for it, `thing` the inventory
 // letter whose picture the first-person view draws.
 
-const row = (it) => ({ key: it.letter, thing: it.letter, text: `${it.letter} - ${it.name}` });
+// A row keeps what `menu_objsyms` and `menucolors` gave the item (menu-style.js).
+const row = ({ letter, name, symbol, style }) => ({
+  key: letter, thing: letter, text: `${letter} - ${name}`, ...(symbol && { symbol }), ...(style && { style }),
+});
 
 // What fits, or with `whole` all that is carried; then the row that turns to the other list. Bare
 // hands are a row when C's brackets begin with them.

@@ -7,7 +7,7 @@ use nethacked_sim::ecmd::Typed;
 use nethacked_sim::ActionAst;
 use nethacked_types::LARGEST_INT;
 
-use crate::command::{refuse, Answer, Command, Reply};
+use crate::command::{refuse, Command, Reply};
 use crate::message_types::Said;
 use crate::session::AgentSession;
 
@@ -34,9 +34,8 @@ impl AgentSession {
     /// 0), and its `monster_nearby` check is the occupation's, inside the
     /// step. A question ends the `Done`, and the rest runs after its answer.
     // C: allmain.c moveloop_core
-    pub(crate) fn act_counted(&mut self, action: ActionAst, count: u32) -> Reply {
-        if !matches!(action, ActionAst::Answer(_)) {
-            let typed = Typed::Action(action.clone());
+    pub(crate) fn act_counted(&mut self, action: ActionAst, count: Option<(Typed, u32)>) -> Reply {
+        if let Some((typed, count)) = count {
             self.world_mut().count_command(typed, count);
         }
         let messages = self.step_through(action);
@@ -71,22 +70,12 @@ impl AgentSession {
         self.remember_lines(&messages);
         messages
     }
-
-    /// The frontend's own command that the rest of its count runs once more, given once: the
-    /// frontend runs it as if it were typed, but does not count it again.
-    // C: allmain.c moveloop_core
-    pub fn take_client_again(&mut self) -> Option<String> {
-        self.client_again.take()
-    }
 }
 
 /// Whether a count applies to `cmd`. C's `dopickup`, `dopay`,
 /// `doswapweapon`, `dowield`, `doquiver_core` and `ok_to_throw` (`t`, `f`:
-/// the count is the shot limit) set `multi = 0`. A command that asked
-/// something runs once: C would ask again for each repeat, and one call
-/// has one set of answers.
-pub(crate) fn repeats(cmd: &Command, answers: &[Answer]) -> bool {
+/// the count is the shot limit) set `multi = 0`.
+pub(crate) fn repeats(cmd: &Command) -> bool {
     use Command::*;
-    let once = matches!(cmd, Pickup | Pay | Swap | Wield | Quiver | Throw | Fire);
-    answers.is_empty() && !once
+    !matches!(cmd, Pickup | Pay | Swap | Wield | Quiver | Throw | Fire)
 }

@@ -177,6 +177,8 @@ pub enum Command {
     History,
     /// C `do_repeat`.
     Repeat,
+    /// C `doperminv` (`|`): the permanent window scrolls.
+    Perminv,
     /// C `itemactions` of the carried object.
     Itemmenu(usize),
     /// C `doherecmdmenu`.

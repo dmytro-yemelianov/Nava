@@ -4,6 +4,7 @@
 //! and the hero's gold (`purse`).
 
 mod adjust;
+mod hands_row;
 pub(crate) mod here;
 pub(crate) mod hold;
 pub(crate) mod itemactions;

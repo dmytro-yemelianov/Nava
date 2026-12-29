@@ -9,7 +9,7 @@ Referenced is not the same as ported exactly.
 
 |  | Functions | Mechanics | Referenced | Tested |
 |---|---:|---:|---:|---:|
-| all | 5132 | 1666 | 1559 | 905 |
+| all | 5132 | 1666 | 1562 | 908 |
 
 ## By area
 
@@ -17,8 +17,8 @@ Referenced is not the same as ported exactly.
 |---|---:|---:|---:|---:|
 | combat | 251 | 169 | 169 | 113 |
 | hero | 232 | 90 | 89 | 37 |
-| interface | 1643 | 233 | 153 | 88 |
-| items | 1315 | 541 | 523 | 274 |
+| interface | 1643 | 233 | 155 | 90 |
+| items | 1315 | 541 | 524 | 275 |
 | levelgen | 577 | 127 | 122 | 42 |
 | monsters | 464 | 184 | 184 | 138 |
 | world | 650 | 322 | 319 | 213 |
@@ -37,7 +37,7 @@ Referenced is not the same as ported exactly.
 | botl.c | interface | 76 | 9 | 0 | 0 |
 | calendar.c | interface | 11 | 0 | 0 | 0 |
 | cfgfiles.c | interface | 95 | 4 | 1 | 0 |
-| cmd.c | interface | 149 | 36 | 25 | 19 |
+| cmd.c | interface | 149 | 36 | 26 | 20 |
 | coloratt.c | interface | 24 | 2 | 1 | 1 |
 | date.c | interface | 2 | 0 | 0 | 0 |
 | dbridge.c | world | 28 | 8 | 8 | 4 |
@@ -71,7 +71,7 @@ Referenced is not the same as ported exactly.
 | hackperm.c | interface | 5 | 0 | 0 | 0 |
 | iactions.c | interface | 5 | 1 | 1 | 1 |
 | insight.c | interface | 46 | 8 | 8 | 2 |
-| invent.c | items | 121 | 37 | 31 | 19 |
+| invent.c | items | 121 | 37 | 32 | 20 |
 | isaac64.c | interface | 8 | 0 | 0 | 0 |
 | light.c | items | 29 | 0 | 0 | 0 |
 | lock.c | world | 21 | 11 | 11 | 8 |
@@ -152,7 +152,7 @@ Referenced is not the same as ported exactly.
 | weapon.c | items | 40 | 13 | 13 | 7 |
 | were.c | combat | 8 | 5 | 5 | 5 |
 | wield.c | items | 26 | 14 | 14 | 8 |
-| windows.c | interface | 73 | 5 | 2 | 2 |
+| windows.c | interface | 73 | 5 | 3 | 3 |
 | wizard.c | monsters | 21 | 10 | 10 | 9 |
 | wizcmds.c | interface | 49 | 22 | 3 | 1 |
 | worm.c | combat | 27 | 3 | 3 | 3 |

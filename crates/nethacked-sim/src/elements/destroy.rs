@@ -360,10 +360,9 @@ impl SimulationWorld {
             false => self.yname_observe(obj),
         };
         let how = DESTROY_STRINGS[dindx][usize::from(cnt > 1)];
-        say(
-            events,
-            &Messages::items_destroyed(cnt, quan, &name, dindx, how, self.locale),
-        );
+        let class = self.arena.items[obj].class;
+        let line = Messages::items_destroyed(cnt, quan, &name, dindx, how, class, self.locale);
+        say(events, &line);
     }
 
     /// C maybe_destroy_item (zap.c:5913-5928): the hero breathes the vapors,

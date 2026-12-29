@@ -117,6 +117,9 @@ pub struct MoveContext {
     /// The legend a new game opens with (C `com_pager("legacy")`), once it has begun.
     #[serde(skip)]
     pub legend: Vec<String>,
+    /// The line `^P` gets for the legend (C `putmsghistory` of its synopsis).
+    #[serde(skip)]
+    pub legend_synopsis: Option<String>,
     /// C `ga.already_found_flag` and `gd.did_nothing_flag`: `cmd_safety_prevention` told of
     /// the prefix, for a search and for a rest (never saved).
     #[serde(skip)]

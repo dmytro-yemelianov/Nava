@@ -68,8 +68,12 @@ export function runPageFlows(t, lang) {
     hero({ monsters: [{ name: 'Norn', dx: 1, peaceful: true }] });
     keys('#', 'chat', '<Enter>', 'l');
     through();
-    assert.ok(window().includes('Shrine of Destiny\nat last.'), seen());
-    assert.ok(window().includes('"Let me read your fate...'), seen());
+    const [home, fate] =
+      lang === 'uk'
+        ? ['Святилища Долі. Нам', 'Дай-но прочитаю твою долю...']
+        : ['Shrine of Destiny\nat last.', '"Let me read your fate...'];
+    assert.ok(window().includes(home), seen());
+    assert.ok(window().includes(fate), seen());
     close();
   });
 

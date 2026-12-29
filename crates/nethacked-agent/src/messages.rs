@@ -246,8 +246,28 @@ impl MessageRing {
 /// one row, `topl.c:285-298`, so `cw->cury != 0`). A word longer than a page
 /// stays whole. No text is dropped; lengths count characters.
 pub fn pack_messages(lines: &[String], width: usize, locale: Locale) -> Vec<String> {
+    pack_stopping(lines, &[], width, locale)
+}
+
+/// [`pack_messages`] with a wait after the first `n` lines for each `n` of
+/// `stops`, ascending, though the page has room. After a stop on the last line
+/// an empty page follows it.
+// C: pline.c vpline, MSGTYP_STOP
+pub(crate) fn pack_stopping(
+    lines: &[String],
+    stops: &[usize],
+    width: usize,
+    locale: Locale,
+) -> Vec<String> {
     let more = format!(" {}", Messages::more_label(locale));
-    let mut pages = pack_pages(lines, width, more.chars().count());
+    let (mut pages, mut from) = (Vec::new(), 0);
+    for &to in stops.iter().chain([&lines.len()]) {
+        pages.extend(pack_pages(&lines[from..to], width, more.chars().count()));
+        from = to;
+    }
+    if stops.last() == Some(&lines.len()) {
+        pages.push(String::new());
+    }
     let last = pages.len().saturating_sub(1);
     for page in &mut pages[..last] {
         page.push_str(&more);

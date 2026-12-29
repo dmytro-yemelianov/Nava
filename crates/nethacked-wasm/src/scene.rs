@@ -14,7 +14,7 @@ impl WasmGameSession {
     /// draws the messages itself.
     #[wasm_bindgen(js_name = sceneJson)]
     pub fn scene_json(&mut self, show_time: bool, show_exp: bool) -> String {
-        let status = self.session.status_lines(WIDTH, show_time, show_exp);
+        let status = self.session.screen_status(WIDTH, show_time, show_exp).lines;
         let scene = self.scenes.translate_session(&self.session, &[], &status);
         serde_json::to_string(&scene).unwrap_or_default()
     }

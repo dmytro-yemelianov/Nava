@@ -125,7 +125,7 @@ fn tool_in_use(w: &SimulationWorld, id: ItemId) -> bool {
 }
 
 /// C `is_inuse`: worn, wielded, readied or a tool in use.
-fn in_use(w: &SimulationWorld, id: ItemId) -> bool {
+pub(crate) fn in_use(w: &SimulationWorld, id: ItemId) -> bool {
     let mask = WornMask(WornMask::W_ARMOR.0 | WornMask::W_ACCESSORY.0 | WornMask::W_WEAPONS.0);
     w.owornmask(id).intersects(mask) || tool_in_use(w, id)
 }

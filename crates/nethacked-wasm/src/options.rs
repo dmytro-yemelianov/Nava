@@ -62,6 +62,15 @@ impl WasmGameSession {
         serde_json::to_string(&said).unwrap_or_default()
     }
 
+    /// The rows of the menu `query_menu` asks a yes-or-no `prompt` in, as
+    /// JSON; "null" when the question is a line.
+    #[wasm_bindgen(js_name = ynMenuJson)]
+    pub fn yn_menu_json(&self, prompt: &str) -> String {
+        let prompt = serde_json::from_str(prompt).ok();
+        let rows = prompt.and_then(|p| self.session.yn_menu(&p));
+        serde_json::to_string(&rows).unwrap_or_default()
+    }
+
     /// Whether the option the page or the terminal draws is on.
     pub fn draws(&self, name: &str) -> bool {
         self.session.draws(name)

@@ -27,6 +27,14 @@ pub struct AgentSession {
     pub(crate) stop_after: Vec<usize>,
     /// C `gp.prevmsg`: the line shown last.
     pub(crate) prevmsg: String,
+    /// The count prefix `n` of `number_pad` was typed.
+    pub(crate) counting: bool,
+    /// The page of the permanent inventory window.
+    pub(crate) standing_page: usize,
+    /// The urgent lines of the last command.
+    pub(crate) urgent_said: Vec<String>,
+    /// The prompt the last reply asked.
+    pub(crate) shown_prompt: Option<crate::command::Prompt>,
     /// The `^P` ring: every step's lines.
     pub(crate) ring: MessageRing,
     /// The bones the host has, by `bonesid`: each file's header ([`Self::bones_changes`]).
@@ -39,6 +47,10 @@ pub struct AgentSession {
     pub(crate) count: u32,
     /// What [`Self::take_client_again`] gives.
     pub(crate) client_again: Option<String>,
+    /// The lines of C's `xlogfile` the host keeps, and those written since.
+    pub(crate) xlog: String,
+    /// The command running again for the rest of its count.
+    pub(crate) rerun: Option<crate::command::Command>,
     /// The `m` prefix was typed before the next command.
     pub(crate) menu_prefix: bool,
     /// The values of the options the frontend draws (`set_drawn`).
@@ -122,12 +134,18 @@ impl AgentSession {
             page_after: Vec::new(),
             stop_after: Vec::new(),
             prevmsg: String::new(),
+            shown_prompt: None,
+            urgent_said: Vec::new(),
+            counting: false,
+            standing_page: 0,
             ring: MessageRing::default(),
             bones_held: Default::default(),
             end_context: EndContext::default(),
             end_attributes: None,
             count: 0,
             client_again: None,
+            rerun: None,
+            xlog: String::new(),
             menu_prefix: false,
             drawn: Vec::new(),
             named: Default::default(),
@@ -226,6 +244,7 @@ impl AgentSession {
             event => event,
         });
         self.last_events = shown.collect();
+        self.keep_xlog();
         self.page_after.clear();
         self.stop_after.clear();
         self.effects_drawn.store(false, Ordering::Relaxed);
@@ -355,6 +374,11 @@ impl AgentSession {
     /// noon; [`SimulationWorld::set_time`] moves the clock after it.
     // C: allmain.c moveloop_preamble
     pub fn start_clock(&mut self, now: i64) -> Vec<String> {
+        // the legend's line stands in `^P` once the game starts
+        let synopsis = self.world.legend_synopsis();
+        if let Some(line) = synopsis {
+            self.ring.push(line);
+        }
         let events = self.world.start_session(now);
         let mut lines = step_messages(&events, self.world.player_id, self.world.locale);
         lines.extend(self.world.here_window()); // of the first pickup

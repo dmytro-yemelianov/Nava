@@ -167,6 +167,7 @@ impl AgentSession {
             how: death_text(self.world()),
             score: end.score,
             record_line: end.record_line.clone(),
+            xlog_line: self.xlog_line(),
             dumplog: self.dumplog(&end),
             lines,
         }))

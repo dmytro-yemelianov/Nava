@@ -1,6 +1,7 @@
 //! `&`: what a key does (pager.c `dowhatdoes`), in the words C's table of commands gives.
 //! The keys are C's own by default: a frontend that binds others tells them itself.
 
+use crate::options::pad_key;
 use nethacked_data::commands::{ExtCommand, DIRECTION_KEYS, EXT_COMMANDS};
 use nethacked_i18n::Messages;
 
@@ -52,8 +53,8 @@ fn movement(key: u8) -> Option<String> {
 }
 
 /// The command `key` is bound to.
-// Decided (GR36-24): `&` tells of the shell, suspend, redraw and perminv as C does, though this
-// game has none of them; the recorded scenes of `&` hold these lines.
+// Decided (GR36-24): `&` tells of the shell, suspend and redraw as C does, though this game has
+// none of them; the recorded scenes of `&` hold these lines.
 // C: cmd.c cmdbind_get
 fn bound(key: u8) -> Option<&'static ExtCommand> {
     let named = |name: &str| EXT_COMMANDS.iter().find(|c| c.name == name);
@@ -171,13 +172,26 @@ impl SimulationWorld {
     }
 
     /// The description of `key`.
-    // not modelled: the keys that `number_pad` gives the digits, which no frontend takes yet (F235)
     // C: cmd.c key2extcmddesc
     fn key2extcmddesc(&self, key: u8) -> Option<String> {
         let loc = self.locale;
-        if key.is_ascii_digit() {
+        let pad = self.options.screen.number_pad;
+        if key.is_ascii_digit() && pad <= 0 {
             return Some(Messages::digit_key(loc).into());
         }
+        // C: cmd.c key2extcmddesc: the digits' own words under `number_pad`
+        let pc_hack = pad == 2 || pad == 4;
+        match (pad > 0, key) {
+            (true, b'5' | 0xb5) => {
+                let run = pc_hack ^ (key == 0xb5);
+                return Some(Messages::pad_prefix(run, loc).into());
+            }
+            (true, b'0') => return Some(Messages::synonym_for_i(loc).into()),
+            (true, 0xb0) if pc_hack => return Some(Messages::synonym_for_i(loc).into()),
+            (true, b'n') => return Some(Messages::digit_key(loc).into()),
+            _ => {}
+        }
+        let key = u8::try_from(pad_key(pad, key.into())?).ok()?;
         if key == ESCAPE {
             return Some(Messages::escape_key(loc).into());
         }

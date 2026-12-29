@@ -53,7 +53,7 @@ impl SimulationWorld {
     }
 
     /// C `fobj`, each object with its square.
-    pub(super) fn floor_objects(&self) -> Vec<(ItemId, Coord)> {
+    pub(crate) fn floor_objects(&self) -> Vec<(ItemId, Coord)> {
         let place = |id: ItemId| match self.arena.items[id].location {
             ItemLocation::Floor(at) => Some((id, at)),
             _ => None,

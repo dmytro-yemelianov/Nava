@@ -5,7 +5,7 @@
 mod afflict;
 mod words;
 
-use nethacked_types::Locale;
+use nethacked_types::{ItemClass, Locale};
 
 use crate::grammar::{cap_the, s_suffix, vtense};
 use crate::monnam::{mon_nam, monnam_cap, MonsterView};
@@ -284,6 +284,7 @@ impl Messages {
         name: &str,
         dindx: usize,
         how: &str,
+        class: ItemClass,
         locale: Locale,
     ) -> String {
         match locale {
@@ -298,7 +299,7 @@ impl Messages {
                 format!("{mult}{name} {how}!")
             }
             Locale::Uk => {
-                let count = Self::destroyed_count_uk(cnt, quan);
+                let count = Self::destroyed_count_uk(cnt, quan, class);
                 let how = Self::destroyed_how_uk(dindx, cnt > 1);
                 match count.is_empty() {
                     true => format!("{name} {how}!"),

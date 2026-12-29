@@ -15,7 +15,11 @@ impl AgentSession {
             return self.show(Vec::new());
         }
         let line = Messages::double_m_prefix(self.world().locale).to_string();
-        let lines = self.tell(vec![line], false);
+        // C: a `Norep`, which the same line shown last silences
+        let lines = match line == self.prevmsg {
+            true => Vec::new(),
+            false => self.tell(vec![line], false),
+        };
         self.show(lines)
     }
 

@@ -116,7 +116,17 @@ fn escape_answers_every_question_kind_with_cancel_which_is_quit() {
             panic!("{kind}");
         };
         let a = answer_by_keys(&prompt, &[KeyCode::Esc], "");
-        assert_eq!(a, Answer::Cancel, "{kind}");
+        // C: topl.c tty_yn_function, an escape at [ynq] is `q`
+        let escaped = if kind == "lift" {
+            Answer::YesNo('q')
+        } else {
+            Answer::Cancel
+        };
+        assert_eq!(a, escaped, "{kind}");
+        let Reply::Done { .. } = s.command(Command::Answer, &[a]) else {
+            panic!("{kind}: not answered");
+        };
+        assert!(s.pending_question().is_none(), "{kind}");
     }
     // a text prompt's Esc: read_line gives None, which is Cancel
     assert_eq!(

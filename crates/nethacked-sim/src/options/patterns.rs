@@ -134,7 +134,7 @@ impl Options {
     }
 
     /// Whether `pattern` is an expression; if not, the complaint under C's `heading`.
-    // not modelled: C's own words for a bad expression, its library's (F237)
+    // decided: C gives the words of its system's regex library: this game gives its library's
     // C: options.c test_regex_pattern
     pub(crate) fn test_pattern(pattern: &str, heading: &str, out: &mut SetOutcome) -> bool {
         match Regex::new(pattern) {

@@ -208,8 +208,8 @@ function playKey(key) {
 
 function modalKey(key) {
   if (state.messages.length) {
-    // --More--: any key advances.
-    moreKey();
+    // --More--: any key advances; Escape drops the rest of the turn's lines.
+    moreKey(key);
   } else if (state.mode === 'keep') keepSaveKey(key);
   else if (state.mode === 'saved') {
     endGame();

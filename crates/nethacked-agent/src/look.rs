@@ -67,8 +67,24 @@ impl AgentSession {
             || text.to_string(),
             |g| Messages::move_cursor_to(g.text(locale), locale),
         );
+        let line = match self.world().options.verbose {
+            true => format!("{}  {line}", Messages::cursor_instructions(locale)),
+            false => line,
+        };
         self.remember_lines(std::slice::from_ref(&line));
         Some(CursorTip { window, line })
+    }
+
+    /// The line over the map as a cursor opens with no tip: the question's `text`, then,
+    /// unless `verbose` is off, where its instructions are.
+    // C: getpos.c getpos
+    pub fn cursor_line(&self, text: &str) -> String {
+        let note = Messages::cursor_instructions(self.world().locale);
+        match self.world().options.verbose {
+            true if text.is_empty() => note.to_string(),
+            true => format!("{text}  {note}"),
+            false => text.to_string(),
+        }
     }
 
     /// What the prompt `prompt_id` asks for, where its line does not name it.

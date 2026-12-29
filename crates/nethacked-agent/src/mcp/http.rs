@@ -16,7 +16,7 @@ use axum::{
 use serde_json::{json, Value};
 use tokio::sync::oneshot;
 
-use super::{handle_mcp_line, HTTP_PROTOCOL_VERSIONS};
+use super::{gate, handle_mcp_line, HTTP_PROTOCOL_VERSIONS};
 use crate::graphql::MAX_BODY_BYTES;
 use crate::netconfig::{bearer_ok, check_bind};
 use crate::rpc::parse_request;
@@ -119,7 +119,12 @@ pub fn run_http_server(
             .map_err(|e| format!("failed to bind {bind}: {e}"))?;
         let local = listener.local_addr().map_err(|e| e.to_string())?;
         eprintln!("nethacked-mcp listening on http://{local}/mcp");
-        axum::serve(listener, app)
+        let inner = tokio::net::TcpListener::bind("127.0.0.1:0")
+            .await
+            .map_err(|e| format!("failed to bind the loopback listener: {e}"))?;
+        let inner_addr = inner.local_addr().map_err(|e| e.to_string())?;
+        tokio::spawn(gate::serve(listener, inner_addr, gate::LIMITS));
+        axum::serve(inner, app)
             .await
             .map_err(|e| format!("HTTP server error: {e}"))
     })

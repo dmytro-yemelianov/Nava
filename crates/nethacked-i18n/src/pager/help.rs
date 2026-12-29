@@ -39,6 +39,23 @@ impl Messages {
         }
     }
 
+    pub fn pad_prefix(run: bool, locale: Locale) -> &'static str {
+        match (locale, run) {
+            (Locale::Uk, true) => "префікс «бігти»",
+            (Locale::Uk, false) => "префікс «мчати»",
+            (_, true) => "run prefix",
+            (_, false) => "rush prefix",
+        }
+    }
+
+    // C: cmd.c key2extcmddesc
+    pub fn synonym_for_i(locale: Locale) -> &'static str {
+        match locale {
+            Locale::Uk => "те саме, що 'i'",
+            _ => "synonym for 'i'",
+        }
+    }
+
     pub fn digit_key(locale: Locale) -> &'static str {
         either(
             locale,

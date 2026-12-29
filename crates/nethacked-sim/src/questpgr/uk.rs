@@ -73,6 +73,21 @@ impl SimulationWorld {
         }
     }
 
+    /// The line of the legend for `^P`, in the session's language; `None` without one.
+    // C: questpgr.c com_pager_core, putmsghistory
+    pub fn legend_synopsis(&self) -> Option<String> {
+        let pauper = self.progress.history.roleplay.pauper;
+        let id = if pauper { "pauper_legacy" } else { "legacy" };
+        let english = self.move_ctx.legend_synopsis.as_ref()?;
+        let entry = (self.locale == Locale::Uk)
+            .then(|| quest::entry("common", id, None))
+            .flatten();
+        Some(match entry.and_then(|e| e.synopsis) {
+            Some(own) => quest::render(own, &self.quest_facts()),
+            None => english.clone(),
+        })
+    }
+
     /// What C's `convert_arg` reads, for the translation's codes.
     // C: questpgr.c convert_arg
     pub(super) fn quest_facts(&self) -> Facts<'_> {
