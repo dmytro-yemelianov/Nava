@@ -171,3 +171,75 @@ fn space_and_enter_leave_the_question_for_an_object() {
         assert_eq!(step, PromptStep::Answer(Answer::Cancel), "{code:?}");
     }
 }
+
+/// The turns a search takes after `count` is typed and `erase` pressed.
+fn after_erasing(options: &[&str], count: &str, erase: &[KeyCode]) -> u64 {
+    let mut a = app(options);
+    for c in count.chars() {
+        top(&mut a, c);
+    }
+    for &code in erase {
+        match top_key(&mut a, press(code)) {
+            TopKey::Said(reply) => assert!(matches!(*reply, Reply::Refused { .. }), "{reply:?}"),
+            other => panic!("{other:?}"),
+        }
+    }
+    searched(&mut a, &[])
+}
+
+// F251. C: cmd.c get_count
+#[test]
+fn backspace_and_delete_shorten_a_count() {
+    for code in [KeyCode::Backspace, KeyCode::Delete] {
+        assert_eq!(after_erasing(&[], "32", &[code]), 3, "{code:?}");
+        assert_eq!(after_erasing(&[], "3", &[code]), 1);
+        assert_eq!(after_erasing(&["number_pad:1"], "n32", &[code]), 3);
+    }
+    let mut a = app(&[]);
+    top(&mut a, '2');
+    let TopKey::Said(reply) = top_key(&mut a, press(KeyCode::Backspace)) else {
+        panic!("not erased");
+    };
+    let Reply::Refused { message } = *reply else {
+        panic!("{reply:?}");
+    };
+    assert_eq!(message, "Count: ");
+}
+
+// F251. C: cmd.c reset_commands (`^J` rushes south, DEL is #terrain), get_count
+#[test]
+fn enter_and_backspace_do_what_c_binds_to_them() {
+    let run = |options: &[&str], keys: &str, code| {
+        let mut a = app(options);
+        for c in keys.chars() {
+            top(&mut a, c);
+        }
+        top_key(&mut a, press(code))
+    };
+    let rush = run(&[], "", KeyCode::Enter);
+    let south = nethacked_types::Direction::South;
+    assert!(
+        matches!(rush, TopKey::Run(Command::RushMove(d)) if d == south),
+        "{rush:?}"
+    );
+    for keys in ["", "n"] {
+        let options: &[&str] = if keys.is_empty() {
+            &[]
+        } else {
+            &["number_pad:1"]
+        };
+        let terrain = run(options, keys, KeyCode::Backspace);
+        assert!(
+            matches!(terrain, TopKey::Run(Command::Terrain)),
+            "{terrain:?}"
+        );
+    }
+    let TopKey::Said(reply) = run(&["number_pad:1"], "", KeyCode::Enter) else {
+        panic!("bound");
+    };
+    let Reply::Done { messages, .. } = *reply else {
+        panic!("{reply:?}");
+    };
+    assert_eq!(messages, ["Unknown command '^J'."]);
+    assert!(matches!(run(&[], "", KeyCode::Delete), TopKey::Nothing));
+}

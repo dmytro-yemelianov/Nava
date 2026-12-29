@@ -25,6 +25,10 @@ impl AgentSession {
         if pad > 0 && command {
             // C: cmd.c get_count, the digits after `n`, Backspace and Delete with them
             let counts = key.is_ascii_digit() || matches!(key, '\x08' | '\x7f');
+            let erases = matches!(key, '\x08' | '\x7f');
+            if erases && self.count == 0 {
+                self.counting = false; // get_count gives the key back as a command
+            }
             if self.counting && counts {
                 return PadKey::Key(key);
             }

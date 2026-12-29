@@ -90,4 +90,32 @@ export function runKeyFlows(t, lang) {
     assert.ok(state.messages[0].startsWith('A line not yet read. '), seen());
     assert.equal(state.session.standingJson(), 'null', 'the option goes off');
   });
+
+  // F251. C cmd.c get_count, reset_commands
+  test(tag('Backspace and Delete shorten a count'), async () => {
+    for (const key of ['Backspace', 'Delete']) {
+      hero();
+      assert.equal(await took('3', '2', key, 's'), 3, key);
+      assert.equal(await took('3', key, 's'), 1);
+      state.session.setOption('number_pad:1');
+      assert.equal(await took('n', '3', '2', key, 's'), 3);
+    }
+    hero();
+    await type('2', 'Backspace');
+    assert.equal(state.message.trim(), lang === 'uk' ? 'Кількість:' : 'Count:');
+  });
+
+  test(tag('Enter is ^J and Backspace is DEL, as C binds them'), async () => {
+    hero();
+    await type('Backspace');
+    assert.equal(state.mode, 'prompt', `#terrain asks: ${seen()}`);
+    await type('Escape');
+    hero().setOption('number_pad:1');
+    await type('Enter');
+    assert.match(seen(), lang === 'uk' ? /Невідома команда '\^J'/ : /Unknown command '\^J'/);
+    // a focused button keeps its Enter
+    const before = state.message;
+    listeners.keydown.forEach((heard) => heard({ key: 'Enter', code: '', isTrusted: true, target: { closest: (q) => q.startsWith('button') }, preventDefault: () => assert.fail('taken') }));
+    assert.equal(state.message, before);
+  });
 }

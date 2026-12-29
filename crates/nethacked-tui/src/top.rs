@@ -34,13 +34,27 @@ pub(crate) fn top_key(app: &mut App, key: KeyEvent) -> TopKey {
         }
         _ => {}
     }
-    let Some(c) = key_char(key) else {
+    // C: unixtty.c setftty leaves ICRNL on, so Enter arrives as `^J`; Backspace is DEL
+    // decided: C's tty gets `ESC [ 3 ~` from the Delete key, no command: here it only erases
+    // a count
+    let c = match key.code {
+        KeyCode::Enter => Some('\n'),
+        KeyCode::Backspace | KeyCode::Delete => Some('\x7f'),
+        _ => key_char(key),
+    };
+    let Some(c) = c else {
         return TopKey::Nothing;
     };
     app.message.clear();
+    if let Some(reply) = app.session.erase_count(c) {
+        return TopKey::Said(Box::new(reply));
+    }
+    if key.code == KeyCode::Delete {
+        return TopKey::Nothing;
+    }
     // the arrows are the terminal's own and walk under any `number_pad`
     let typed = match key.code {
-        KeyCode::Char(_) => app.session.pad_key(c, true),
+        KeyCode::Char(_) | KeyCode::Enter | KeyCode::Backspace => app.session.pad_key(c, true),
         _ => PadKey::Key(c),
     };
     let unknown = |app: &mut App| TopKey::Said(Box::new(app.session.unknown_key(&key_label(c))));
@@ -69,6 +83,10 @@ pub(crate) fn handle_key(stdout: &mut Stdout, app: &mut App, key: KeyEvent) -> i
                 observation,
                 ..
             } => show_step(stdout, app, &messages, &observation),
+            Reply::Refused { message } => {
+                app.message = message;
+                Ok(())
+            }
             _ => Ok(()),
         },
     }
