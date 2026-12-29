@@ -13,7 +13,9 @@ pub mod raycast;
 pub mod reach;
 pub mod region;
 pub mod room;
+mod runs;
 mod seen_state;
+mod square_runs;
 mod tile_runs;
 pub mod vision;
 
