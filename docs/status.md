@@ -7,8 +7,8 @@ Latest release: [v1.0.0](https://github.com/dmytro-yemelianov/NetHackED/releases
 |---|---|---|---|---|---|
 | P | orchestrator | Opus | done | | |
 | P review | orchestrator | Opus | done | | 15 findings, all put into the plan |
-| P1 | book | Sonnet | running | | |
-| O1 | oracle | Sonnet | ready | | |
+| P1 | book | Sonnet | done | `7a7531689` | the Python module and the Gym environment are gone |
+| O1 | oracle | Sonnet | running | | |
 | W1 | surface | Sonnet | running | | |
 | W2 | surface | Sonnet | running | | |
 | I1 | sim | Sonnet | ready | | |
