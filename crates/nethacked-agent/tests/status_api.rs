@@ -272,9 +272,13 @@ fn direction_self_keys() {
         refused(&mut s, Command::Fire),
         "You cannot throw an object at yourself."
     );
-    // C doclose: the hero's own spot.
-    assert_eq!(refused(&mut s, Command::Close), "You are in the way!");
     assert_eq!(s.status().turn, 1);
+    // C doclose: the hero's own spot, which takes the turn.
+    let Reply::Done { messages, .. } = s.command(Command::Close, &me) else {
+        panic!("close is done");
+    };
+    assert_eq!(messages, ["You are in the way!"]);
+    assert_eq!(s.status().turn, 2);
 
     // C dozap: a wand zapped at no direction is zapped at the hero.
     let w = s.world_mut();

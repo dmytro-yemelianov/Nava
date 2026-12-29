@@ -362,8 +362,8 @@ fn toward(
 }
 
 /// C's answer when the direction leaves the hero where she is (`.`, `s`, and
-/// for fight, kick and close also `<` and `>`). C's close spends the turn; here it
-/// passes none. Open (C switches to `#loot`) and untrap go on to the core.
+/// for fight and kick also `<` and `>`). Open (C switches to `#loot`), close (which
+/// takes the turn) and untrap go on to the core.
 fn at_self(w: &SimulationWorld, cmd: &str, dir: Direction) -> Option<Reply> {
     let loc = w.locale;
     let level = matches!(dir, Direction::None | Direction::Up | Direction::Down);
@@ -375,8 +375,6 @@ fn at_self(w: &SimulationWorld, cmd: &str, dir: Direction) -> Option<Reply> {
         }
         // C: dokick.c dokick
         "kick" if level => Some(refuse("")),
-        // C: lock.c doclose
-        "close" if level => Some(refuse(Messages::you_are_in_the_way(loc))),
         _ => None,
     }
 }

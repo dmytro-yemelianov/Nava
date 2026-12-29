@@ -3,7 +3,7 @@
 
 use nethacked_arena::{ItemId, MApType};
 use nethacked_core::energy::NORMAL_SPEED;
-use nethacked_data::mondata::{passes_walls, verysmall};
+use nethacked_data::mondata::verysmall;
 use nethacked_data::{ItemKindId as K, Prop, RoleId};
 use nethacked_dungeon::room::rtype::SHOPBASE;
 use nethacked_i18n::monnam::some_monnam_cap;
@@ -292,7 +292,7 @@ impl SimulationWorld {
                 say(&mut events, text);
                 false
             }
-            Some(at) if at == here && !self.youmonst_data().is_some_and(passes_walls) => {
+            Some(at) if at == here && !self.hero_passes_walls() => {
                 say(&mut events, Messages::you_are_in_the_way(self.locale));
                 true
             }
