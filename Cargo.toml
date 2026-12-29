@@ -9,7 +9,6 @@ members = [
     "crates/nethacked-agent",
     "crates/nethacked-tui",
     "crates/nethacked-wasm",
-    "crates/nethacked-py",
     "crates/nethacked-i18n",
     "crates/nethacked-pack",
     "crates/nethacked-lua",
