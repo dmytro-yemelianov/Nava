@@ -64,8 +64,12 @@ impl Messages {
         match (locale, killed) {
             (Locale::En, true) => "\"So thou thought thou couldst kill me, fool.\"".into(),
             (Locale::En, false) => "\"So thou thought thou couldst elude me, fool.\"".into(),
-            (Locale::Uk, true) => "\"То ти гадав, що зможеш мене вбити, дурню.\"".into(),
-            (Locale::Uk, false) => "\"То ти гадав, що зможеш від мене втекти, дурню.\"".into(),
+            (Locale::Uk, true) => {
+                "\"То здавалося тобі, що зможеш мене вбити, дурна голово.\"".into()
+            }
+            (Locale::Uk, false) => {
+                "\"То здавалося тобі, що зможеш від мене втекти, дурна голово.\"".into()
+            }
         }
     }
 

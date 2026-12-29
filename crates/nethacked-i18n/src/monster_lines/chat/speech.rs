@@ -284,8 +284,8 @@ fn silver_sheen(young: bool, en: bool) -> String {
     match (young, en) {
         (false, true) => "Fool!  Your silver sheen does not frighten me!".into(),
         (true, true) => "Young Fool!  Your silver sheen does not frighten me!".into(),
-        (false, false) => "Дурню!  Твій срібний полиск мене не лякає!".into(),
-        (true, false) => "Молодий дурню!  Твій срібний полиск мене не лякає!".into(),
+        (false, false) => "Дурна голово!  Твій срібний полиск мене не лякає!".into(),
+        (true, false) => "Молода дурна голово!  Твій срібний полиск мене не лякає!".into(),
     }
 }
 
