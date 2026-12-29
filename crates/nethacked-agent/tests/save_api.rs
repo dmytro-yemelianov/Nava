@@ -162,19 +162,6 @@ fn restore_names_the_missing_pack() {
 }
 
 #[test]
-fn old_world_without_progress_loads() {
-    let mut s = session(42);
-    run(&mut s, 0..5);
-    let mut env = envelope(&saved(&mut s));
-    env["world"].as_object_mut().unwrap().remove("progress");
-    assert!(AgentSession::restore(env.to_string().as_bytes()).is_ok());
-
-    env.as_object_mut().unwrap().remove("session");
-    let (restored, _) = AgentSession::restore(env.to_string().as_bytes()).unwrap();
-    assert!(restored.messages().is_empty());
-}
-
-#[test]
 fn restore_greets_welcome_back() {
     let greet = |name: &str, role, locale| {
         let config = CharacterConfig {

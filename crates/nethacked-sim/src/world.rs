@@ -191,7 +191,6 @@ pub struct SimulationWorld {
     #[serde(default)]
     pub conducts: nethacked_types::ConductTracker,
     /// Hero attributes and experience (C `u.acurr`, `u.uexp`, `u.uhpinc`).
-    #[serde(default)]
     pub progress: crate::progress::HeroProgress,
     /// C `u.umoney0`, `u.umortality`, `mvitals[].died` and the end of the game.
     #[serde(default)]

@@ -20,7 +20,7 @@ use crate::session::AgentSession;
 /// The envelope format [`AgentSession::save_bytes`] writes and
 /// [`AgentSession::restore`] reads. Another is refused, as C refuses the save of another version
 /// (version.c `uptodate`): 2 since the port follows NetHack 5.0.1.
-pub const SAVE_FORMAT_VERSION: u32 = 2;
+pub const SAVE_FORMAT_VERSION: u32 = 3;
 
 const MAGIC: &str = "NetHackED-save";
 
@@ -32,14 +32,12 @@ struct Envelope {
     #[serde(default)]
     version: String,
     world: Value,
-    #[serde(default)]
     session: SessionState,
 }
 
 /// What the session keeps beside the world.
-#[derive(Default, Serialize, Deserialize)]
+#[derive(Serialize, Deserialize)]
 struct SessionState {
-    #[serde(default)]
     ring: Vec<String>,
 }
 
