@@ -12,6 +12,7 @@ mod hurtle;
 mod kicked;
 mod leader;
 mod liquid;
+mod mhurtle;
 mod range;
 mod skip;
 mod thit;
