@@ -1,7 +1,7 @@
 //! The calculator against a real shop: a general store staged in the engine
 //! quotes an object, and its type is among the answers to that price.
 
-use nethacked_agent::AgentSession;
+use crate::session::AgentSession;
 use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_data::{objclass, ItemKindId as K, ObjIdx, RoleId};
 use nethacked_sim::{Attr, SimulationWorld};

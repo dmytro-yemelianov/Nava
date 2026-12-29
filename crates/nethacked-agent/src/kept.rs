@@ -161,14 +161,16 @@ impl KeptOptions {
     }
 
     /// Takes the game's values as they are: only what changes from them is kept.
-    pub fn watch(&mut self, world: &SimulationWorld) {
+    pub fn watch(&mut self, session: &AgentSession) {
+        let world = session.world();
         self.seen = world.option_statements();
         self.seen_lists = pattern_lines(world);
     }
 
     /// Keeps what changed since [`Self::watch`] or the last call, and the drawn values;
     /// true if the text differs.
-    pub fn note(&mut self, world: &SimulationWorld, drawn: &[(String, bool)]) -> bool {
+    pub fn note(&mut self, session: &AgentSession, drawn: &[(String, bool)]) -> bool {
+        let world = session.world();
         let before = sorted(&self.lines);
         let lists = pattern_lines(world);
         let colored = lists[1] != self.seen_lists[1];
@@ -242,13 +244,13 @@ mod tests {
         assert!(!start.options.safe_pet);
         assert_eq!(kept.drawn()[3], ("time".to_string(), false));
 
-        let mut world = SimulationWorld::new_with_seed(1);
-        kept.watch(&world);
-        world.set_option("safe_pet");
-        world.set_option("!safe_pet");
-        assert!(!kept.note(&world, &[]));
-        world.set_option("safe_pet");
-        assert!(kept.note(&world, &[("time".into(), true)]));
+        let mut s = AgentSession::new(1).unwrap();
+        kept.watch(&s);
+        s.world_mut().set_option("safe_pet");
+        s.world_mut().set_option("!safe_pet");
+        assert!(!kept.note(&s, &[]));
+        s.world_mut().set_option("safe_pet");
+        assert!(kept.note(&s, &[("time".into(), true)]));
         assert_eq!(kept.text(), "nudist\nnosuch\n");
     }
 }

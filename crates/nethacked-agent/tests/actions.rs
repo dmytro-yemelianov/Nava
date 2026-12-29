@@ -49,7 +49,7 @@ fn a_door_beside_her_opens_and_closes_when_she_knows_of_it() {
     let mut s = valkyrie("{}");
     let at = s.world().hero_coord();
     // Her pet starts beside her, and a door it stands in cannot be closed.
-    let scene = SceneTracker::new().translate(s.world(), &[], &[]);
+    let scene = SceneTracker::new().translate_session(&s, &[], &[]);
     let taken = |c: &Coord| {
         let mut all = scene.creatures.iter();
         all.any(|m| (usize::from(m.at.x), usize::from(m.at.y)) == (c.x, c.y))

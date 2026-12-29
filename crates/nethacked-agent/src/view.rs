@@ -1,0 +1,149 @@
+//! What a frontend reads of the game, in the hero's terms: no method gives out the world,
+//! the arena or an engine id.
+
+use nethacked_sim::{Coord, COST_CONTENTS};
+use nethacked_types::Locale;
+
+use crate::naming::InventoryRow;
+use crate::screen::Screen;
+use crate::session::AgentSession;
+
+/// A row of the pack with what a shopkeeper is owed for it.
+#[derive(Debug, Clone)]
+pub struct PackRow {
+    pub row: InventoryRow,
+    /// The price of an unpaid object with what it holds; none for a paid one, a heading
+    /// and the purse.
+    pub unpaid_cost: Option<i64>,
+}
+
+/// A borrowed look at a session's game ([`AgentSession::view`]).
+#[derive(Clone, Copy)]
+pub struct View<'a> {
+    session: &'a AgentSession,
+}
+
+impl AgentSession {
+    /// What a frontend may read of the game.
+    pub fn view(&self) -> View<'_> {
+        View { session: self }
+    }
+}
+
+impl<'a> View<'a> {
+    pub fn hero_coord(self) -> Coord {
+        self.session.world().hero_coord()
+    }
+
+    /// Her name; empty without a hero.
+    pub fn hero_name(self) -> &'a str {
+        let w = self.session.world();
+        w.arena.actors.get(w.player_id).map_or("", |p| &p.name)
+    }
+
+    pub fn nutrition(self) -> i32 {
+        self.session.world().player_nutrition
+    }
+
+    pub fn turn(self) -> u64 {
+        self.session.world().scheduler.turn
+    }
+
+    /// The gold in her purse.
+    pub fn purse(self) -> u32 {
+        self.session.world().player_gold
+    }
+
+    pub fn locale(self) -> Locale {
+        self.session.world().locale
+    }
+
+    /// Whether the game has ended.
+    pub fn game_over(self) -> bool {
+        self.session.world().game_end().is_some()
+    }
+
+    /// Whether C's "Die?" waits for its answer.
+    pub fn asks_die(self) -> bool {
+        self.session.world().asks_die()
+    }
+
+    /// Whether she is dead. While "Die?" waits she may still live (C `end.c done`).
+    pub fn is_dead(self) -> bool {
+        let w = self.session.world();
+        !w.asks_die() && w.arena.actors.get(w.player_id).is_none_or(|p| p.is_dead)
+    }
+
+    /// Whether the game is in explore mode (C `discover`).
+    pub fn discover(self) -> bool {
+        self.session.world().discover()
+    }
+
+    /// C `statuslines`: how many lines the status has.
+    pub fn statuslines(self) -> u8 {
+        self.session.world().options.screen.statuslines
+    }
+
+    /// C `perminv_mode` where `perm_invent` asks for the window; none without it.
+    pub fn pack_window(self) -> Option<u8> {
+        self.session.world().options.screen.pack_window()
+    }
+
+    /// The id of the rule pack (`vanilla` or a pack's).
+    pub fn ruleset_id(self) -> &'a str {
+        &self.session.world().ruleset_ref.id
+    }
+
+    pub fn ruleset_hash(self) -> &'a str {
+        &self.session.world().ruleset_ref.hash
+    }
+
+    /// The map as the hero sees and remembers it.
+    pub fn map(self) -> Screen {
+        self.session.screen()
+    }
+
+    /// The number of the level as the status line shows it.
+    pub fn shown_level(self) -> i32 {
+        self.session.world().shown_level()
+    }
+
+    /// The pack's rows in the order of the list, each with what is owed for it.
+    pub fn pack(self) -> Vec<PackRow> {
+        let w = self.session.world();
+        let ids = w.invent();
+        let owed = |row: &InventoryRow| {
+            let Some(index) = row.index else {
+                return Some(None);
+            };
+            let id = *ids.get(index)?;
+            let item = w.arena.items.get(id)?;
+            Some(item.obj.unpaid.then(|| w.unpaid_cost(id, COST_CONTENTS)))
+        };
+        let rows = self.session.inventory_rows().into_iter();
+        rows.filter_map(|row| {
+            let unpaid_cost = owed(&row)?;
+            Some(PackRow { row, unpaid_cost })
+        })
+        .collect()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_view_tells_the_hero() {
+        let s = AgentSession::new(42).unwrap();
+        let view = s.view();
+        let w = s.world();
+        assert_eq!(view.hero_coord(), w.hero_coord());
+        assert_eq!(view.turn(), 1);
+        assert_eq!(view.purse(), w.player_gold);
+        assert_eq!(view.ruleset_id(), "vanilla");
+        assert!(!view.game_over() && !view.asks_die() && !view.is_dead());
+        assert!(view.pack().iter().all(|p| p.unpaid_cost.is_none()));
+        assert_eq!(view.pack().len(), s.inventory_rows().len());
+    }
+}

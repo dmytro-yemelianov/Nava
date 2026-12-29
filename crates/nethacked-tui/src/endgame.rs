@@ -140,13 +140,8 @@ fn write_dumplog(dir: &Path, name: &str, turn: u64, text: &str) -> io::Result<()
 
 /// Keep what the end produced; a failed write is said on the top line.
 fn keep_results(app: &mut App, dir: &Path, summary: &EndSummary) {
-    let world = app.session.world();
-    let name = world
-        .arena
-        .actors
-        .get(world.player_id)
-        .map_or(String::new(), |p| p.name.clone());
-    let turn = world.scheduler.turn;
+    let view = app.session.view();
+    let (name, turn) = (view.hero_name().to_owned(), view.turn());
     let results = update_record(dir, &summary.record_line)
         .and_then(|()| append_xlog(dir, &summary.xlog_line))
         .and_then(|()| write_dumplog(dir, &name, turn, &summary.dumplog));

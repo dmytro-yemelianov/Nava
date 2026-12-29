@@ -148,7 +148,7 @@ fn map_glyph(n: usize) -> (char, u8, CellKind) {
 }
 
 /// The effects of the events of a step, in order.
-pub fn effects_of(events: &[GameEvent], world: &SimulationWorld) -> Vec<ScreenEffect> {
+pub(crate) fn effects_of(events: &[GameEvent], world: &SimulationWorld) -> Vec<ScreenEffect> {
     events
         .iter()
         .filter_map(|e| match e {

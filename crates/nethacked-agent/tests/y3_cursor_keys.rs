@@ -55,7 +55,7 @@ fn the_settings_are_told_and_last_as_options() {
     assert!(options.getpos.menu && options.getpos.moveskip && !options.getpos.autodescribe);
     assert_eq!(options.getpos.filter, 'v');
     let mut kept = nethacked_agent::KeptOptions::default();
-    assert!(kept.note(s.world(), s.drawn()));
+    assert!(kept.note(&s, s.drawn()));
     let kept = kept.text();
     assert!(
         kept.contains("whatis_filter") && kept.contains("whatis_menu"),

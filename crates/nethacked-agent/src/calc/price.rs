@@ -11,11 +11,10 @@ use nethacked_data::{objclass, ItemKindId as K, Material, RoleId, WornMask};
 use nethacked_sim::{Attr, SimulationWorld, ALL_WORN};
 use nethacked_types::{Buc, ItemClass, MAXULEV};
 use serde::{Deserialize, Serialize};
-use wasm_bindgen::prelude::*;
 
 /// Weapons and armor are tried with an enchantment from 0 to this.
 const MAX_ENCHANTMENT: i32 = 7;
-/// What the form lets in; `priceLimits` gives it to the page. The price asked
+/// What the form lets in; `limits` gives it to the page. The price asked
 /// of the calculator may be above `MAX_PRICE` when it is that of one of a stack
 /// multiplied by the number.
 const CHARISMA: (i32, i32) = (3, 25);
@@ -264,7 +263,8 @@ fn dealt_in(kind: K) -> bool {
     !no_class && !matches!(kind, K::CORPSE | K::TIN | K::EGG)
 }
 
-fn answer(query: &str) -> Result<String, String> {
+/// The answer to `query`, both JSON.
+pub fn answer(query: &str) -> Result<String, String> {
     let q: Query = serde_json::from_str(query).map_err(|e| e.to_string())?;
     let mut shop = Shop::new(&q)?;
     // C shk.c sellobj: an angry keeper takes what is dropped and pays nothing
@@ -289,7 +289,8 @@ fn answer(query: &str) -> Result<String, String> {
     serde_json::to_string(&answer).map_err(|e| e.to_string())
 }
 
-fn limits() -> String {
+/// The least and the most of each number of the query, as JSON.
+pub fn limits() -> String {
     let range = |min: i64, max: i64| serde_json::json!({ "min": min, "max": max });
     serde_json::json!({
         "price": range(1, MAX_PRICE),
@@ -298,18 +299,6 @@ fn limits() -> String {
         "level": range(1, MAXULEV.into()),
     })
     .to_string()
-}
-
-/// The least and the most of each number of the query, as JSON.
-#[wasm_bindgen(js_name = priceLimits)]
-pub fn price_limits() -> String {
-    limits()
-}
-
-/// The types of item that a shop's price fits, as JSON; `query` is JSON too.
-#[wasm_bindgen(js_name = priceCandidates)]
-pub fn price_candidates(query: &str) -> Result<String, JsError> {
-    answer(query).map_err(|e| JsError::new(&e))
 }
 
 #[cfg(test)]

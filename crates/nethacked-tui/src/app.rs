@@ -46,7 +46,7 @@ pub(crate) struct App {
 
 impl App {
     fn locale(&self) -> Locale {
-        self.session.world().locale
+        self.session.view().locale()
     }
 
     /// Keeps the options changed since the last call.
@@ -57,9 +57,7 @@ impl App {
     }
 
     fn is_dead(&self) -> bool {
-        let w = self.session.world();
-        // while "Die?" waits she may still live (C end.c done)
-        !w.asks_die() && w.arena.actors.get(w.player_id).is_none_or(|p| p.is_dead)
+        self.session.view().is_dead()
     }
 }
 
@@ -217,7 +215,7 @@ pub(crate) fn end_after_hangup(app: &mut App, data_dir: &std::path::Path) -> Res
     }
     // C: end.c done: after a hangup "Die?" is answered no, and the game is saved
     answer_no(app);
-    let over = app.is_dead() || app.session.world().game_end().is_some();
+    let over = app.is_dead() || app.session.view().game_over();
     if over {
         crate::endgame::end_without_input(app, data_dir);
         return Ok(());
@@ -236,7 +234,7 @@ pub(crate) fn end_after_hangup(app: &mut App, data_dir: &std::path::Path) -> Res
 
 /// Says no to a "Die?" that waits.
 fn answer_no(app: &mut App) {
-    while app.session.world().asks_die() {
+    while app.session.view().asks_die() {
         let mut answers = Vec::new();
         while let Reply::Ask(prompt) = app.session.command(Command::Answer, &answers) {
             answers.push(crate::endgame::refusal(&prompt.kind));

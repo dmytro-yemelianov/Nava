@@ -9,9 +9,8 @@ use nethacked_data::ItemKindId as K;
 use nethacked_sim::SimulationWorld;
 use nethacked_types::{Alignment, BranchId, Tile};
 use serde::Deserialize;
-use wasm_bindgen::prelude::*;
 
-/// What the form lets in; `prayerLimits` gives it to the page.
+/// What the form lets in; `limits` gives it to the page.
 const RECORD: (i32, i32) = (-100, 1000);
 /// C `LUCKMIN` and `LUCKMAX`, with the 3 of a luckstone.
 const LUCK: (i32, i32) = (-13, 13);
@@ -123,13 +122,15 @@ fn hero(q: &Query) -> Result<SimulationWorld, String> {
     Ok(world)
 }
 
-fn answer(query: &str) -> Result<String, String> {
+/// The answer to `query`, both JSON.
+pub fn answer(query: &str) -> Result<String, String> {
     let q: Query = serde_json::from_str(query).map_err(|e| e.to_string())?;
     let said = hero(&q)?.prayer_forecast();
     serde_json::to_string(&said).map_err(|e| e.to_string())
 }
 
-fn limits() -> String {
+/// The least and the most of each number of the query, as JSON.
+pub fn limits() -> String {
     let range = |(min, max): (i32, i32)| serde_json::json!({ "min": min, "max": max });
     serde_json::json!({
         "record": range(RECORD),
@@ -140,18 +141,6 @@ fn limits() -> String {
     .to_string()
 }
 
-/// The least and the most of each number of the query, as JSON.
-#[wasm_bindgen(js_name = prayerLimits)]
-pub fn prayer_limits() -> String {
-    limits()
-}
-
-/// What the prayer brings, as JSON; `query` is JSON too.
-#[wasm_bindgen(js_name = prayerForecast)]
-pub fn prayer_forecast(query: &str) -> Result<String, JsError> {
-    answer(query).map_err(|e| JsError::new(&e))
-}
-
 #[cfg(test)]
-#[path = "prayer_calc_tests.rs"]
+#[path = "prayer_tests.rs"]
 mod tests;

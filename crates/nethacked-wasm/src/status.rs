@@ -11,8 +11,7 @@ pub(crate) const WIDTH: usize = 80;
 impl WasmGameSession {
     /// `{"lines": [l1, l2, (l3)], "bar", "status": <Status>, "name", "depth", "nutrition"}`.
     pub(crate) fn status_value(&self, show_time: bool, show_exp: bool) -> serde_json::Value {
-        let w = self.session.world();
-        let name = w.arena.actors.get(w.player_id).map(|p| p.name.clone());
+        let view = self.session.view();
         let shown = self.session.screen_status(WIDTH, show_time, show_exp);
         let bar = shown
             .bar
@@ -21,9 +20,9 @@ impl WasmGameSession {
             "lines": shown.lines,
             "bar": bar,
             "status": self.session.status(),
-            "name": name.unwrap_or_default(),
-            "depth": w.shown_level(),
-            "nutrition": w.player_nutrition,
+            "name": view.hero_name(),
+            "depth": view.shown_level(),
+            "nutrition": view.nutrition(),
         })
     }
 }
