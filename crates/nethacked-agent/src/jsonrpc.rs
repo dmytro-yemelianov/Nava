@@ -35,9 +35,7 @@ fn dispatch(
 ) -> Result<Value, (i64, String)> {
     match method {
         "nethacked.getObservation" => Ok(json!(session.get_observation())),
-        "nethacked.renderAscii" => {
-            Ok(json!({ "ascii": crate::ascii::render_ascii_map(session.world()) }))
-        }
+        "nethacked.renderAscii" => Ok(json!({ "ascii": crate::ascii::render_ascii_map(session) })),
         "nethacked.step" => {
             let action_str = params
                 .get("action")

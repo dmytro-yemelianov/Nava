@@ -121,7 +121,7 @@ fn run_session(mut session: AgentSession, rx: std::sync::mpsc::Receiver<SessionR
                 let _ = respond.send(session.discovery_rows(class));
             }
             SessionRequest::AsciiMap(respond) => {
-                let _ = respond.send(render_ascii_map(session.world()));
+                let _ = respond.send(render_ascii_map(&session));
             }
             SessionRequest::InspectTile { x, y, respond } => {
                 let _ = respond.send(session.inspect_tile(x, y));
@@ -139,7 +139,7 @@ fn run_session(mut session: AgentSession, rx: std::sync::mpsc::Receiver<SessionR
                 args.player = session.player_coord();
                 let result = session
                     .step_named(&name, &args)
-                    .map(|obs| (obs, render_ascii_map(session.world())));
+                    .map(|obs| (obs, render_ascii_map(&session)));
                 let _ = respond.send(result);
             }
             SessionRequest::Reset { seed, respond } => {
@@ -157,7 +157,7 @@ fn run_session(mut session: AgentSession, rx: std::sync::mpsc::Receiver<SessionR
                 let result = match AgentSession::new_with_choice(*choice, rs, rref) {
                     Ok(fresh) => {
                         session = fresh.replacing(&session);
-                        Ok((session.get_observation(), render_ascii_map(session.world())))
+                        Ok((session.get_observation(), render_ascii_map(&session)))
                     }
                     Err(e) => Err(e),
                 };

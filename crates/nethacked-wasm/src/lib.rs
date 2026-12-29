@@ -131,7 +131,7 @@ impl WasmGameSession {
     /// Render 80x21 ASCII viewport with FOV shading.
     #[wasm_bindgen]
     pub fn render_ascii(&self) -> String {
-        render_ascii_map(self.session.world())
+        render_ascii_map(&self.session)
     }
 
     /// Return full JSON observation payload for LLM/Agent interfaces.

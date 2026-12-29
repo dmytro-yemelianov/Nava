@@ -12,7 +12,7 @@ impl WasmGameSession {
     /// Gives the session the drawn options of `kept` and keeps what changes from now on.
     pub(crate) fn keep(&mut self, mut kept: KeptOptions) {
         self.session.set_drawn(kept.drawn());
-        kept.watch(self.session.world());
+        kept.watch(&self.session);
         self.kept = kept;
     }
 
@@ -51,7 +51,7 @@ impl WasmGameSession {
     /// The text to store if the options changed since the last call.
     #[wasm_bindgen(js_name = changedOptions)]
     pub fn changed_options(&mut self) -> Option<String> {
-        let changed = self.kept.note(self.session.world(), self.session.drawn());
+        let changed = self.kept.note(&self.session, self.session.drawn());
         changed.then(|| self.kept.text())
     }
 

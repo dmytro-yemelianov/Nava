@@ -11,7 +11,7 @@ fn tutorial(kept: &mut KeptOptions) -> AgentSession {
     let mut s = AgentSession::new_with_options(3, config, start).unwrap();
     s.opening();
     s.start_clock(1_797_336_000);
-    kept.watch(s.world());
+    kept.watch(&s);
     s.command(Command::Answer, &[Answer::Menu(vec![0])]);
     assert!(s.world().quit_leaves_tutorial(), "in the tutorial");
     s
@@ -23,12 +23,12 @@ fn a_scripts_option_is_not_kept() {
     let mut kept = KeptOptions::default();
     let mut s = tutorial(&mut kept);
     assert!(s.world().options.mention_walls);
-    assert!(!kept.note(s.world(), &[]));
+    assert!(!kept.note(&s, &[]));
     assert_eq!(kept.text(), "");
     // once she sets it herself it is hers
     assert!(s.set_named_option("!mention_walls").accepted);
     assert!(s.set_named_option("mention_walls").accepted);
-    assert!(kept.note(s.world(), &[]));
+    assert!(kept.note(&s, &[]));
     assert_eq!(kept.text(), "mention_walls\n");
 }
 
@@ -37,10 +37,10 @@ fn a_scripts_option_is_not_kept() {
 fn an_option_she_had_stays_kept() {
     let mut kept = KeptOptions::default();
     let mut s = AgentSession::new(3).unwrap();
-    kept.watch(s.world());
+    kept.watch(&s);
     s.set_named_option("mention_walls");
-    assert!(kept.note(s.world(), &[]));
+    assert!(kept.note(&s, &[]));
     let s = tutorial(&mut kept);
-    assert!(!kept.note(s.world(), &[]));
+    assert!(!kept.note(&s, &[]));
     assert_eq!(kept.text(), "mention_walls\n");
 }

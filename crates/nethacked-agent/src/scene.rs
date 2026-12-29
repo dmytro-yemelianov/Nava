@@ -48,7 +48,7 @@ impl SceneTracker {
     }
 
     /// Translate `world` into a [`Scene`] with the supplied HUD lines.
-    pub fn translate(
+    pub(crate) fn translate(
         &mut self,
         world: &SimulationWorld,
         messages: &[String],

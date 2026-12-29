@@ -59,6 +59,11 @@ impl AgentSession {
         self.start_clock(local_now())
     }
 
+    /// The host's zone is `seconds` ahead of UTC, beside the local time it gives.
+    pub fn set_utc_offset(&mut self, seconds: i64) {
+        self.world_mut().set_utc_offset(seconds);
+    }
+
     /// The time now is `now`, for a session that was given a clock; one
     /// without stays so.
     pub fn set_time(&mut self, now: i64) {

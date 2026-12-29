@@ -71,6 +71,7 @@ pub mod status;
 pub mod stdio;
 mod topten;
 mod valuables;
+mod view;
 
 #[cfg(not(target_arch = "wasm32"))]
 pub mod graphql;
@@ -117,6 +118,7 @@ pub use save::SAVE_FORMAT_VERSION;
 pub use session::AgentSession;
 pub use status::{BarSpan, HpBar, Status, StatusLines};
 pub use topten::{insert_entry, parse_record, prscore, record_text, TopTenEntry};
+pub use view::{PackRow, View};
 
 #[cfg(test)]
 mod tests {
