@@ -924,6 +924,14 @@ my_your_name = { rust = "self.my_your_name_observe({0})", seen = "crates/nethack
 tally_wish = { rust = "self.tally_wish({0}, {1})", seen = "crates/nethacked-sim/src/actions/wish.rs tally_wish" }
 maybe_reset_magic_key = { rust = "self.maybe_reset_magic_key({0})", seen = "crates/nethacked-sim/src/lock/context.rs maybe_reset_magic_key" }
 doname_with_cgender = { rust = "self.doname_with_cgender({0}, {1})", seen = "crates/nethacked-sim/src/objnam/puzzling.rs doname_with_cgender" }
+# From the `map:` lines of report E0
+msgtype_type = { rust = "self.options.message_show({0})", seen = "crates/nethacked-sim/src/options/patterns.rs message_show" }
+get_menu_coloring = { rust = "self.options.menu_coloring({0})", seen = "crates/nethacked-sim/src/options/patterns.rs menu_coloring" }
+urgent_pline = { rust = "self.say_urgent({0})", seen = "crates/nethacked-sim/src/options/patterns.rs say_urgent" }
+status_version = { rust = "self.status_version()", seen = "crates/nethacked-sim/src/options/patterns.rs status_version" }
+weapon_status = { rust = "self.weapon_status()", seen = "crates/nethacked-sim/src/status_fields.rs weapon_status" }
+armor_status = { rust = "self.armor_status()", seen = "crates/nethacked-sim/src/status_fields.rs armor_status" }
+classify_terrain = { rust = "self.terrain_status()", seen = "crates/nethacked-sim/src/status_fields.rs terrain_status" }
 
 [field."struct monst *"]
 # ActorRecord (crates/nethacked-arena/src/lib.rs) through the arena handle
