@@ -148,6 +148,7 @@ mod skills;
 mod sounds;
 pub mod spell;
 pub mod splev;
+mod status_fields;
 mod steal;
 mod stubs;
 mod teleport;

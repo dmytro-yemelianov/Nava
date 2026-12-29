@@ -34,10 +34,8 @@ impl AgentSession {
         if self.world().blind() {
             return Plan::Act(ActionAst::LookHere);
         }
-        match self.look_here_felt() {
-            (lines, events) if events.is_empty() => Plan::Tell(lines),
-            (lines, events) => Plan::Felt(lines, events),
-        }
+        let (lines, events) = self.look_here_felt();
+        Plan::Felt(lines, events)
     }
 
     /// [`Self::look_here`] with the events of a cockatrice corpse the hero

@@ -59,8 +59,14 @@ pub enum PromptKind {
     Direction,
     /// C `getpos`.
     Position,
-    /// C `yn_function`.
-    YesNo { choices: String },
+    /// C `yn_function`: `choices` are the keys it takes, none of them for any key.
+    /// `default` is the key C's own call takes for the space, Return and an escape that
+    /// `choices` has no `q` and no `n` for; `None`: none of them answers.
+    YesNo {
+        choices: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        default: Option<char>,
+    },
     /// C `getlin`.
     Text,
     /// C `select_menu`.
@@ -70,6 +76,16 @@ pub enum PromptKind {
     },
     /// C text window (`NHW_TEXT`); any key answers [`Answer::Cancel`].
     Page { lines: Vec<String> },
+}
+
+impl PromptKind {
+    /// C `yn_function(query, choices, default, ...)`.
+    pub fn yes_no(choices: &str, default: Option<char>) -> Self {
+        Self::YesNo {
+            choices: choices.into(),
+            default,
+        }
+    }
 }
 
 /// A question to the player. `id` is `<C function>:<command>`.

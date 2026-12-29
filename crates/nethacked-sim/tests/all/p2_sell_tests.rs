@@ -196,6 +196,7 @@ fn a_shopkeeper_short_of_gold_offers_what_he_has_then_credit() {
             assert_eq!(drop_it(&mut w, axe), ["You drop a pick-axe.", present]);
             let ask = "Will you accept 22 zorkmids in credit for a pick-axe?";
             assert_eq!(asked(&w), ask);
+            assert_eq!(w.pending_question().unwrap().default, Some('y'));
             let lines = answer(&mut w, if sold { Reply::Yes } else { Reply::No });
             let line = format!("You traded a pick-axe for 22 zorkmids in {more}credit.");
             assert_eq!(lines.contains(&line), sold, "{lines:?}");

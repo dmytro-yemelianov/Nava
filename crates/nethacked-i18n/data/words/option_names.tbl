@@ -73,3 +73,20 @@ hilite_pile|виділяти купи
 lit_corridor|освітлені коридори
 showdamage|показувати шкоду
 dark_room|темні кімнати
+altmeta|Esc замість Alt
+armorstatus|обладунки в стані
+force_invmenu|завжди меню речей
+hitpointbar|смуга здоров'я
+menucolors|кольори меню
+query_menu|запитання як меню
+showvers|показувати версію
+terrainstatus|місцевість у стані
+weaponstatus|зброя в стані
+menu_objsyms|символи речей у меню
+number_pad|цифрова клавіатура
+perminv_mode|вміст вікна речей
+perm_invent|постійне вікно речей
+statuslines|рядків стану
+versinfo|склад версії
+menu colors|барви рядків меню
+message types|види повідомлень

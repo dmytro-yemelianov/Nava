@@ -26,3 +26,20 @@ Doing that so many times isn't very fruitful.|Стільки разів міня
 Fruit is now "%s".|Тепер ваш фрукт — "%s".
 Values for %s:top and %s:around must not be negative|Значення %s:top і %s:around не можуть бути від'ємними
 Invalid value for "%s":%s|Неправильне значення "%s":%s
+Illegal %s parameter '%s'|Недопустиме значення опції %s: '%s'
+'%s:%s' is invalid; must be 2 or 3|'%s:%s' не годиться: має бути 2 або 3
+'%s' requires a value; defaulting to %s|'%s' потребує значення; звичайно це %s
+'%s' must be one of 1, 2, 4, or the sum of two or all three of those|'%s' має бути 1, 2, 4 або сумою двох чи всіх трьох
+'perminv_mode' changed to '%s' (%s).|'perminv_mode' змінено на '%s' (%s).
+'perminv_mode' is still '%s' (%s).|'perminv_mode' і далі '%s' (%s).
+'versinfo' changed to %s.|'versinfo' змінено на %s.
+'versinfo' not changed, still %s.|'versinfo' не змінено, і далі %s.
+Malformed MENUCOLOR|Хибний запис MENUCOLOR
+Unknown color '%s'|Невідомий колір '%s'
+Unknown text attribute '%s'|Невідоме накреслення '%s'
+Menucolor regex error: %s|Помилка регулярного виразу кольору меню: %s
+MENUCOLORS regex: %s|Регулярний вираз MENUCOLORS: %s
+Malformed MSGTYPE|Хибний запис MSGTYPE
+Unknown message type '%s'|Невідомий вид повідомлень '%s'
+MSGTYPE regex error: %s|Помилка регулярного виразу MSGTYPE: %s
+MSGTYPE regex: %s|Регулярний вираз MSGTYPE: %s

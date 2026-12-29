@@ -57,13 +57,11 @@ struct Question {
     choices: &'static str,
 }
 
-fn yes_no(id: &str, text: &str, choices: &str) -> Reply {
+fn yes_no(id: &str, text: &str, choices: &str, default: char) -> Reply {
     Reply::Ask(Prompt {
         id: id.into(),
         text: text.into(),
-        kind: PromptKind::YesNo {
-            choices: choices.into(),
-        },
+        kind: PromptKind::yes_no(choices, Some(default)),
     })
 }
 
@@ -182,10 +180,16 @@ impl AgentSession {
         for q in self.questions() {
             let c = match self.world().should_query_disclose_option(q.key) {
                 (false, answer) => answer,
-                (true, _) => match answers.take() {
+                (true, defquery) => match answers.take() {
                     None => {
                         let text = self.disclose_text(q.key, end);
-                        return Err(yes_no("yn_function:disclose", text, q.choices));
+                        // C: insight.c list_vanquished, of one kind
+                        let default = match (q.key, defquery) {
+                            ('v', 'a') if !q.choices.contains('a') => 'y',
+                            _ => defquery,
+                        };
+                        let id = "yn_function:disclose";
+                        return Err(yes_no(id, text, q.choices, default));
                     }
                     Some(Answer::YesNo(c))
                         if q.choices.contains(*c) || (*c == 'a' && matches!(q.key, 'v' | 'g')) =>

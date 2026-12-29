@@ -78,7 +78,7 @@ fn each_kind_is_asked_as_its_prompt_and_answered_through_the_engine() {
         let p = ask(&mut s);
         assert_eq!(p.text, *text, "{kind}: the engine's words");
         let answer = match (&p.kind, qk) {
-            (PromptKind::YesNo { choices }, QuestionKind::YesNoQuit) => {
+            (PromptKind::YesNo { choices, .. }, QuestionKind::YesNoQuit) => {
                 assert_eq!(choices, "ynq");
                 Answer::YesNo('y')
             }
@@ -291,9 +291,7 @@ fn a_potion_asks_before_it_takes_her_out_of_the_dungeon() {
     ] {
         let mut s = quaffed_on_the_first_stairs();
         let p = ask(&mut s);
-        let yn = PromptKind::YesNo {
-            choices: "yn".into(),
-        };
+        let yn = PromptKind::yes_no("yn", Some('n'));
         assert_eq!((p.text.as_str(), p.kind), (NO_RETURN, yn));
         assert!(matches!(
             s.command(Command::Answer, &[Answer::YesNo('q')]),

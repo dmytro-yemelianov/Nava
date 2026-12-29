@@ -33,18 +33,10 @@ const HIDE_SPIN_CHARS: &str = "hsq";
 fn prompt_of(q: &QuestionView, direction: bool, keys: Option<&str>) -> Option<Prompt> {
     let kind = match q.kind {
         _ if direction => PromptKind::Direction,
-        _ if keys.is_some() => PromptKind::YesNo {
-            choices: keys.unwrap_or_default().into(),
-        },
-        QuestionKind::YesNo => PromptKind::YesNo {
-            choices: "yn".into(),
-        },
-        QuestionKind::YesNoQuit => PromptKind::YesNo {
-            choices: "ynq".into(),
-        },
-        QuestionKind::YesNoAllQuit => PromptKind::YesNo {
-            choices: "ynaq".into(),
-        },
+        _ if keys.is_some() => PromptKind::yes_no(keys.unwrap_or_default(), q.default),
+        QuestionKind::YesNo => PromptKind::yes_no("yn", q.default),
+        QuestionKind::YesNoQuit => PromptKind::yes_no("ynq", q.default),
+        QuestionKind::YesNoAllQuit => PromptKind::yes_no("ynaq", q.default),
         QuestionKind::Text => PromptKind::Text,
         QuestionKind::Position => PromptKind::Position,
         QuestionKind::Menu => return None,
@@ -331,8 +323,9 @@ impl AgentSession {
         };
         if let Some(at) = messages.iter().rposition(|line| *line == q.text) {
             messages.remove(at);
-            let after = observation.page_after.iter_mut().filter(|n| **n > at);
-            after.for_each(|n| *n -= 1);
+            let places = observation.page_after.iter_mut();
+            let places = places.chain(&mut observation.stop_after);
+            places.filter(|n| **n > at).for_each(|n| *n -= 1);
         }
     }
 

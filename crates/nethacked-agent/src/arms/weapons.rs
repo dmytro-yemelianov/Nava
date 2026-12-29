@@ -324,9 +324,7 @@ pub(super) fn ynq(cmd: &str, text: String, answers: &mut Answers) -> Result<char
             Err(Reply::Ask(Prompt {
                 id: format!("yn_function:{cmd}"),
                 text: format!("{said}{text}"),
-                kind: PromptKind::YesNo {
-                    choices: "ynq".into(),
-                },
+                kind: PromptKind::yes_no("ynq", Some('q')),
             }))
         }
         Some(Answer::YesNo(c)) => Ok(*c),

@@ -41,6 +41,10 @@ pub struct GameObservation {
     /// For each page, how many of the step's lines are said before its window.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub page_after: Vec<usize>,
+    /// The numbers of lines of the step after which the game waits at `--More--`, though
+    /// the top line has room (a `MSGTYPE` of `stop`).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub stop_after: Vec<usize>,
     /// The question the engine waits on; answer it with the `answer` action.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub question: Option<Box<nethacked_sim::question::QuestionView>>,

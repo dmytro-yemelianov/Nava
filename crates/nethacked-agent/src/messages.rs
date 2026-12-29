@@ -37,17 +37,35 @@ const RING_COLUMNS: usize = 80;
 /// (C: `lock.c:906`, `:1040`); a broken door prints nothing here (the kick
 /// says its own line). Level changes and every other event print nothing.
 pub fn messages_for(events: &[GameEvent], locale: Locale) -> Vec<String> {
-    paged_messages(events, locale).0
+    paged(events, locale).lines
 }
 
-/// [`messages_for`], and for each window how many of the lines
-/// are said before its window (C tty `display_nhwindow`).
-fn paged_messages(events: &[GameEvent], locale: Locale) -> (Vec<String>, Vec<usize>) {
+/// [`messages_for`] with what stands around the lines.
+pub(crate) struct Paged {
+    pub(crate) lines: Vec<String>,
+    /// For each window, how many of the lines are said before it (C tty `display_nhwindow`).
+    pub(crate) before: Vec<usize>,
+    /// The lines, by number, that no message type hides ([`GameEvent::Urgent`]).
+    pub(crate) urgent: Vec<usize>,
+}
+
+impl Paged {
+    /// `lines` alone.
+    pub(crate) fn plain(lines: Vec<String>) -> Self {
+        Paged {
+            lines,
+            before: Vec::new(),
+            urgent: Vec::new(),
+        }
+    }
+}
+
+fn paged(events: &[GameEvent], locale: Locale) -> Paged {
     let text = |i: Option<usize>| match i.and_then(|i| events.get(i)) {
         Some(GameEvent::LogMessage { text }) => Some(text.as_str()),
         _ => None,
     };
-    let (mut lines, mut before) = (Vec::new(), Vec::new());
+    let (mut lines, mut before, mut urgent) = (Vec::new(), Vec::new(), Vec::new());
     for (i, ev) in events.iter().enumerate() {
         if matches!(
             ev,
@@ -55,34 +73,37 @@ fn paged_messages(events: &[GameEvent], locale: Locale) -> (Vec<String>, Vec<usi
         ) {
             before.push(lines.len());
         }
+        if *ev == GameEvent::Urgent {
+            urgent.push(lines.len());
+        }
         let around = Around {
             prev: text(i.checked_sub(1)),
             next: text(Some(i + 1)),
         };
         lines.extend(event_line(ev, around, locale));
     }
-    (lines, before)
+    Paged {
+        lines,
+        before,
+        urgent,
+    }
 }
 
 /// [`messages_for`] of a step of the game whose hero is `hero`. The generic
 /// miss line is the hero's; a monster's
 /// blow says C's lines (mhitu.c `hitmsg`, `missmu`), so its event gets none.
 pub fn step_messages(events: &[GameEvent], hero: ActorId, locale: Locale) -> Vec<String> {
-    step_paged_messages(events, hero, locale).0
+    paged_messages(events, hero, locale).lines
 }
 
-/// [`step_messages`] with the lines before each window.
-pub(crate) fn step_paged_messages(
-    events: &[GameEvent],
-    hero: ActorId,
-    locale: Locale,
-) -> (Vec<String>, Vec<usize>) {
+/// [`step_messages`] with what stands around the lines.
+pub(crate) fn paged_messages(events: &[GameEvent], hero: ActorId, locale: Locale) -> Paged {
     let theirs = |e: &&GameEvent| {
         matches!(e, GameEvent::AttackLanded { attacker, .. }
             | GameEvent::AttackMissed { attacker, .. } if *attacker != hero)
     };
     let kept: Vec<GameEvent> = events.iter().filter(|e| !theirs(e)).cloned().collect();
-    paged_messages(&kept, locale)
+    paged(&kept, locale)
 }
 
 /// The engine lines just before and after an event.
@@ -169,7 +190,8 @@ fn matches_template(text: &str, template: &str) -> bool {
 /// `remember_topl`).
 #[derive(Debug, Clone, Default)]
 pub struct MessageRing {
-    lines: VecDeque<String>,
+    /// Each line, and whether a message type hid it: only the dump log tells those.
+    lines: VecDeque<(String, bool)>,
 }
 
 impl MessageRing {
@@ -184,14 +206,29 @@ impl MessageRing {
 
     /// Keep one top line as it is.
     pub fn push(&mut self, line: String) {
-        self.lines.push_back(line);
-        while self.lines.len() > RING_CAPACITY {
+        self.lines.push_back((line, false));
+        while self.lines.iter().filter(|line| !line.1).count() > RING_CAPACITY {
             self.lines.pop_front();
         }
     }
 
+    /// Keep a line that was not shown.
+    // C: pline.c vpline, dumplogmsg
+    pub(crate) fn push_hidden(&mut self, line: String) {
+        self.lines.push_back((line, true));
+        if self.lines.len() > 2 * RING_CAPACITY {
+            self.lines.pop_front();
+        }
+    }
+
+    /// The lines with those not shown.
+    pub(crate) fn all_lines(&self) -> Vec<String> {
+        self.lines.iter().map(|line| line.0.clone()).collect()
+    }
+
     pub fn lines(&self) -> Vec<String> {
-        self.lines.iter().cloned().collect()
+        let shown = self.lines.iter().filter(|line| !line.1);
+        shown.map(|line| line.0.clone()).collect()
     }
 
     pub fn clear(&mut self) {

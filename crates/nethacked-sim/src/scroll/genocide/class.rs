@@ -157,7 +157,7 @@ impl SimulationWorld {
             self.set_form_hp(-1, max);
             if self.unchanging() {
                 if !std::mem::replace(feel_dead, true) {
-                    say(events, Messages::genocided_you_die(self.locale));
+                    self.say_urgent(events, Messages::genocided_you_die(self.locale));
                 }
                 // finish genociding this class of monsters before ultimately
                 // dying
@@ -180,7 +180,7 @@ impl SimulationWorld {
                 }
             } else {
                 if first {
-                    say(events, Messages::genocided_you_die(self.locale));
+                    self.say_urgent(events, Messages::genocided_you_die(self.locale));
                 }
                 *gameover = true;
             }

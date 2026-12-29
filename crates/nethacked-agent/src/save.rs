@@ -151,9 +151,7 @@ impl AgentSession {
             None => Err(Reply::Ask(Prompt {
                 id: "yn_function:save".into(),
                 text: Messages::really_save(self.world().locale).into(),
-                kind: PromptKind::YesNo {
-                    choices: "yn".into(),
-                },
+                kind: PromptKind::yes_no("yn", Some('n')),
             })),
             Some(Answer::YesNo('y')) => Ok(Plan::Save),
             Some(_) => Err(refuse("")),

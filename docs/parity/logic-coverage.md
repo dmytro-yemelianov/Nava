@@ -9,7 +9,7 @@ Referenced is not the same as ported exactly.
 
 |  | Functions | Mechanics | Referenced | Tested |
 |---|---:|---:|---:|---:|
-| all | 5132 | 1666 | 1550 | 900 |
+| all | 5132 | 1666 | 1559 | 904 |
 
 ## By area
 
@@ -17,7 +17,7 @@ Referenced is not the same as ported exactly.
 |---|---:|---:|---:|---:|
 | combat | 251 | 169 | 169 | 113 |
 | hero | 232 | 90 | 89 | 37 |
-| interface | 1643 | 233 | 144 | 84 |
+| interface | 1643 | 233 | 153 | 88 |
 | items | 1315 | 541 | 523 | 273 |
 | levelgen | 577 | 127 | 122 | 42 |
 | monsters | 464 | 184 | 184 | 138 |
@@ -37,8 +37,8 @@ Referenced is not the same as ported exactly.
 | botl.c | interface | 76 | 9 | 0 | 0 |
 | calendar.c | interface | 11 | 0 | 0 | 0 |
 | cfgfiles.c | interface | 95 | 4 | 1 | 0 |
-| cmd.c | interface | 149 | 36 | 25 | 18 |
-| coloratt.c | interface | 24 | 2 | 0 | 0 |
+| cmd.c | interface | 149 | 36 | 25 | 19 |
+| coloratt.c | interface | 24 | 2 | 1 | 1 |
 | date.c | interface | 2 | 0 | 0 | 0 |
 | dbridge.c | world | 28 | 8 | 8 | 4 |
 | decl.c | interface | 4 | 0 | 0 | 0 |
@@ -102,7 +102,7 @@ Referenced is not the same as ported exactly.
 | o_init.c | items | 27 | 7 | 7 | 5 |
 | objects.c | items | 1 | 0 | 0 | 0 |
 | objnam.c | items | 90 | 9 | 8 | 2 |
-| options.c | interface | 227 | 33 | 16 | 8 |
+| options.c | interface | 227 | 33 | 24 | 10 |
 | pager.c | interface | 46 | 10 | 10 | 6 |
 | pickup.c | items | 66 | 32 | 28 | 19 |
 | pline.c | interface | 31 | 11 | 4 | 1 |

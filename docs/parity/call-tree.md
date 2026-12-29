@@ -10,13 +10,13 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3241 | 2867 | 374 | 9,533 | 394 | 834 |
+| done | 3241 | 2869 | 372 | 9,440 | 394 | 837 |
 | M6b | 340 | 322 | 18 | 541 | 8 | 54 |
 | M6c | 72 | 70 | 2 | 30 | 4 | 28 |
 | M8 | 215 | 159 | 56 | 1,356 | 2 | 62 |
-| ui | 1252 | 303 | 949 | 25,139 | 29 | 111 |
+| ui | 1252 | 340 | 912 | 23,694 | 31 | 113 |
 | ? | 6 | 0 | 6 | 132 | 0 | 0 |
-| **all** | 5126 | 3721 | 1405 | 36,731 | 437 | 1089 |
+| **all** | 5126 | 3760 | 1366 | 35,193 | 439 | 1094 |
 
 ## The plan's tree (M8e)
 
@@ -154,7 +154,7 @@ Silent calls are in italics.
 | bones.c `no_bones_level` | *`In_hell`*, *`assign_level`*, *`dunlevs_in_dungeon`*, *`ledger_no`* |
 | bones.c `resetobjs` | *`artifact_exists`*, *`exist_artifact`*, *`get_obj_location`*, *`sanitize_name`* |
 | bones.c `savebones` | *`iter_mons`*, *`ledger_no`* |
-| botl.c `bot_via_windowport` | *`acurr`*, *`money_cnt`*, *`unconscious`*, `near_capacity` |
+| botl.c `bot_via_windowport` | *`acurr`*, *`classify_terrain`*, *`money_cnt`*, *`unconscious`*, `near_capacity` |
 | botl.c `describe_level` | *`In_quest`*, *`dunlev`*, *`on_level`* |
 | botl.c `do_statusline1` | *`acurr`* |
 | botl.c `do_statusline2` | *`money_cnt`*, `near_capacity` |
@@ -380,11 +380,13 @@ Silent calls are in italics.
 | hack.c `avoid_moving_on_liquid` | *`is_pool_or_lava`* |
 | hack.c `avoid_trap_andor_region` | *`t_at`* |
 | hack.c `carrying_too_much` | *`on_level`* |
+| hack.c `classify_terrain` | *`on_level`* |
 | hack.c `domove_core` | `domove_bump_mon` |
 | hack.c `domove_fight_empty` | *`on_level`* |
 | hack.c `domove_fight_web` | *`t_at`* |
 | hack.c `domove_swap_with_pet` | *`experience`*, *`more_experienced`*, *`place_monster`* |
 | hack.c `doorless_door` | *`on_level`* |
+| hack.c `end_running` | *`classify_terrain`* |
 | hack.c `escape_from_sticky_mon` | *`sticks`* |
 | hack.c `handle_tip` | `cmd_from_func` |
 | hack.c `is_valid_travelpt` | *`isok`* |
@@ -397,6 +399,7 @@ Silent calls are in italics.
 | hack.c `pooleffects` | *`is_pool_or_lava`*, *`on_level`* |
 | hack.c `spoteffects` | *`t_at`* |
 | hack.c `still_chewing` | *`assign_level`*, *`block_point`*, *`in_town`* |
+| hack.c `switch_terrain` | *`classify_terrain`* |
 | hack.c `test_move` | *`is_pool_or_lava`*, *`passes_bars`*, *`xytodir`*, `dokick` (callback) |
 | hack.c `u_rooted` | *`on_level`* |
 | hack.c `u_simple_floortyp` | *`is_waterwall`* |
@@ -606,10 +609,12 @@ Silent calls are in italics.
 | objnam.c `readobjnam_postparse1` | `trapname` |
 | options.c `doset_simple_menu` | *`on_level`* |
 | options.c `fruitadd` | *`name_to_mon`* |
+| options.c `handler_number_pad` | `reset_commands` |
 | options.c `handler_paranoid_confirmation` | `cmd_from_func`, `do_reqmenu` (callback) |
 | options.c `initoptions_finish` | *`on_level`*, `update_rest_on_space` |
-| options.c `optfn_boolean` | *`reassign`*, `update_rest_on_space`, `vision_recalc` |
+| options.c `optfn_boolean` | *`classify_terrain`*, *`reassign`*, `update_rest_on_space`, `vision_recalc` |
 | options.c `optfn_boulder` | *`on_level`* |
+| options.c `optfn_number_pad` | `reset_commands` |
 | options.c `optfn_sortdiscoveries` | `choose_disco_sort` |
 | options.c `optfn_sortvanquished` | `set_vanq_order` |
 | pager.c `add_cmap_descr` | *`on_level`* |

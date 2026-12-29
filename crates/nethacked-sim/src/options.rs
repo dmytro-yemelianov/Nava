@@ -16,6 +16,8 @@ mod exceptions;
 mod getpos;
 mod keep;
 mod paranoia;
+mod patterns;
+mod screen;
 mod set;
 mod shows;
 mod toggle;
@@ -25,6 +27,9 @@ pub use end::{EndOptions, DISCLOSURE_OPTIONS};
 pub use exceptions::AutopickupException;
 pub use getpos::GetposOptions;
 pub(crate) use keep::BURDEN_LETTERS;
+pub(crate) use patterns::MESSAGE_SHOWS;
+pub use patterns::{MenuColor, MessageShow, MessageType, NO_COLOR};
+pub use screen::{ScreenOptions, VI_BRANCH, VI_NAME, VI_NUMBER};
 pub use set::{option_of, NewGameOptions, SetOutcome};
 pub use shows::Shows;
 
@@ -60,6 +65,8 @@ pub struct Options {
     pub cmdassist: bool,
     /// What the options of the screen and of its messages say.
     pub shows: Shows,
+    /// What the options of a frontend's screen, keys and menus say.
+    pub screen: ScreenOptions,
     /// `flags.confirm`: ask before hitting the tame or peaceful.
     pub confirm: bool,
     /// `flags.nopick_dropped`: leave what she dropped.
@@ -134,8 +141,6 @@ pub struct Options {
     pub sortloot: char,
     /// `sortvanquished`, C `flags.vanq_sortmode` (`VANQ_*`, 0 is by monster level).
     pub vanq_sortmode: u8,
-    /// `iflags.getpos_coords`: `n` none, `c` compass, `f` full compass, `m` map, `s` screen.
-    pub whatis_coord: char,
     /// What the keys of the cursor change.
     pub getpos: GetposOptions,
     /// `gc.catname`. Start only.
@@ -169,6 +174,7 @@ impl Default for Options {
             autoquiver: d::AUTOQUIVER,
             cmdassist: d::CMDASSIST,
             shows: Shows::default(),
+            screen: ScreenOptions::default(),
             confirm: d::CONFIRM,
             dropped_nopick: d::DROPPED_NOPICK,
             fireassist: d::FIREASSIST,
@@ -206,7 +212,6 @@ impl Default for Options {
             discosort: d::SORTDISCOVERIES,
             sortloot: d::SORTLOOT,
             vanq_sortmode: d::SORTVANQUISHED,
-            whatis_coord: d::WHATIS_COORD,
             getpos: GetposOptions::default(),
             catname: d::CATNAME.into(),
             dogname: d::DOGNAME.into(),

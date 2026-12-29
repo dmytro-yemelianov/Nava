@@ -86,9 +86,7 @@ pub(super) fn ring_hand(
                 return Err(Reply::Ask(Prompt {
                     id: format!("yn_function:{cmd}"),
                     text: Messages::which_ring_finger(ring, finger, w.locale),
-                    kind: PromptKind::YesNo {
-                        choices: "rl".into(),
-                    },
+                    kind: PromptKind::yes_no("rl", None),
                 }))
             }
             Some(Answer::YesNo('l' | 'L')) => return Ok(RingHand::Left),

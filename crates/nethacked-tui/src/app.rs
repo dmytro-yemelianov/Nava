@@ -390,8 +390,8 @@ fn read_to_question(stdout: &mut Stdout, app: &App, text: &str) -> io::Result<St
 /// prompt's choices.
 fn top_text(prompt: &Prompt) -> String {
     match &prompt.kind {
-        PromptKind::YesNo { choices } if choices.is_empty() => format!("{} ", prompt.text),
-        PromptKind::YesNo { choices } => format!("{} [{}] ", prompt.text, choices),
+        PromptKind::YesNo { choices, .. } if choices.is_empty() => format!("{} ", prompt.text),
+        PromptKind::YesNo { choices, .. } => format!("{} [{}] ", prompt.text, choices),
         _ => prompt.text.clone(),
     }
 }

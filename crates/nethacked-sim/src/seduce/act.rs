@@ -63,7 +63,7 @@ impl SimulationWorld {
         }
         // by this point you have discovered mon's identity, blind or not...
         let who = noit_mon_nam(&self.monster_view(mon), self.locale);
-        say(events, &Messages::time_stands_still(&who, self.locale));
+        self.say_urgent(events, &Messages::time_stands_still(&who, self.locale));
         // a total over 32 counts as 32: a bad end at 2/35 at best
         let attr_tot = self.acurr(Attr::Cha) + self.acurr(Attr::Int);
         if self.rn2(35) as i32 > attr_tot.min(32) {

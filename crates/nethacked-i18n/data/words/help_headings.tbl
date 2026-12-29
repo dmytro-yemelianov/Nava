@@ -71,3 +71,22 @@ If not on last page, advance one page;|Якщо сторінка не остан
 when on last page, treat like Return|на останній сторінці діє як Return
 Cancel menu without making any choice(s)|Закрити меню без вибору
 Other |Інше 
+Set object symbols in menus to what?|Де показувати символи предметів у меню?
+Select number_pad mode:|Виберіть режим цифрової клавіатури:
+Choose permanent inventory mode:|Виберіть вміст постійного вікна речей:
+Select version information flags:|Виберіть, що показувати про версію:
+add new menucolor|додати колір рядків меню
+list menucolors|показати кольори рядків меню
+remove existing menucolor|прибрати колір рядків меню
+What new menucolor pattern?|Який новий шаблон рядка меню?
+List of menu colors|Кольори рядків меню
+Remove which menu colors|Які кольори рядків меню прибрати
+add new message type|додати вид повідомлень
+list message types|показати види повідомлень
+remove existing message type|прибрати вид повідомлень
+What new message pattern?|Який новий шаблон повідомлення?
+List of message types|Види повідомлень
+Remove which message types|Які види повідомлень прибрати
+Pick a color|Виберіть колір
+Pick an attribute|Виберіть накреслення
+How to show the message|Як показувати повідомлення

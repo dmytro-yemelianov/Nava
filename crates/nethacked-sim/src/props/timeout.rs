@@ -283,13 +283,15 @@ impl SimulationWorld {
         if i > 0 && i <= 5 {
             let neck = self.body_part(self.player_id, Part::Neck);
             if self.breathless() || self.rn2(50) == 0 {
-                say(events, &Messages::choke_text2(i, neck, self.locale));
+                self.say_urgent(events, &Messages::choke_text2(i, neck, self.locale));
             } else {
                 let line = Messages::choke_text(i, self.locale);
+                let from = events.len();
                 match i == 2 {
                     true => self.say_hcolor(line, "blue", events),
                     false => say(events, line),
                 }
+                self.urgent_from(from, events);
                 self.stop_occupation(events);
             }
         }
@@ -341,7 +343,7 @@ impl SimulationWorld {
                 let danger = (pool_or_lava && !self.is_waterlevel()).then(|| self.surface(here));
                 Messages::wobble_unsteadily(danger, self.locale)
             };
-            say(events, &line);
+            self.say_urgent(events, &line);
             self.stop_occupation(events);
         }
     }
@@ -394,7 +396,7 @@ impl SimulationWorld {
         if self.stone_golem_instead(events) {
             return;
         }
-        say(events, Messages::petrification_death(self.locale));
+        self.say_urgent(events, Messages::petrification_death(self.locale));
         events.extend(self.end_game(EndHow::Stoning, Killer::by(killer)));
     }
 }

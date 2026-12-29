@@ -12,7 +12,8 @@ use crate::arms::fired;
 use crate::command::Reply;
 use crate::ending::game_over;
 use crate::getobj::carried_ids;
-use crate::messages::{step_messages, step_paged_messages};
+use crate::message_types::Said;
+use crate::messages::step_messages;
 use crate::session::AgentSession;
 
 impl AgentSession {
@@ -23,9 +24,7 @@ impl AgentSession {
     /// `reset_cmd_vars`), and so does the game's end.
     // C: cmd.c rhack (CQ_CANNED); dothrow.c dofire
     pub(crate) fn act_queue(&mut self, steps: Vec<ActionAst>, shotlimit: Option<u32>) -> Reply {
-        let locale = self.world().locale;
-        let (mut events, mut messages) = (Vec::new(), Vec::new());
-        let mut page_after = Vec::new();
+        let (mut events, mut said) = (Vec::new(), Said::default());
         let w = self.world_mut();
         w.cmdq_clear(Cq::Canned);
         for action in steps.iter().filter(|a| is_command(a)) {
@@ -41,9 +40,7 @@ impl AgentSession {
                 action => action,
             };
             let (mut step, go_on) = queued_step(self.world_mut(), action);
-            let (lines, before) = step_paged_messages(&step, self.world().player_id, locale);
-            page_after.extend(before.iter().map(|n| messages.len() + n));
-            messages.extend(lines);
+            said.extend(self.heard(&step));
             events.append(&mut step);
             if !go_on {
                 self.world_mut().cmdq_clear(Cq::Canned);
@@ -52,7 +49,7 @@ impl AgentSession {
         }
         self.remember_history(&events);
         self.set_last_events(events);
-        self.set_page_after(page_after);
+        let messages = self.keep_places(said);
         self.remember_lines(&messages);
         Reply::Done {
             events: self.last_events.clone(),

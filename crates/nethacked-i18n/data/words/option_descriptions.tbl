@@ -72,3 +72,20 @@ highlight piles of items|виділяти купи предметів
 show dark corridors as lit if in sight|темні коридори в полі зору показувати освітленими
 show damage hero takes in message line|повідомляти, скільки шкоди зазнає герой
 show floor outside line of sight differently|підлогу поза полем зору показувати інакше
+treat "ESC c" as M-c (Meta+c, 8th bit set)|«Esc c» означає M-c (клавішу з Alt)
+summarize currently worn armor in a status field|коротко показувати в стані вдягнені обладунки
+commands asking for inventory item show a menu|команди, що питають про річ, показують меню
+show colored bar for hit points|показувати здоров'я кольоровою смугою
+use colors in menus|кольори в меню
+use a menu for yes/no queries|запитання «так/ні» показувати як меню
+show version info on status line|показувати версію в рядку стану
+show hero's location as a status field|показувати в стані, де стоїть герой
+show currently wielded weapon in a status field|показувати в стані зброю в руках
+show object symbols in menus|показувати символи предметів у меню
+use the number pad for movement|ходити цифрами
+what to show in persistent inventory window|що показувати в постійному вікні речей
+show persistent inventory window|показувати постійне вікно речей
+2 or 3 lines for status display|два чи три рядки стану
+extra information for 'showvers'|що саме показує «showvers»
+change colors used in menus|змінити кольори рядків меню
+edit message types|змінити види повідомлень

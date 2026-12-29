@@ -1,0 +1,100 @@
+//! The player's message types (`MSGTYPE`) applied to the lines of a step.
+
+use nethacked_sim::options::MessageShow;
+use nethacked_sim::GameEvent;
+
+use crate::messages::{paged_messages, Paged};
+use crate::session::AgentSession;
+
+/// The lines of a step as the player reads them.
+#[derive(Debug, Default)]
+pub(crate) struct Said {
+    pub(crate) lines: Vec<String>,
+    /// For each window, the number of the lines before it.
+    pub(crate) pages: Vec<usize>,
+    /// The numbers of lines after which the game waits at `--More--`.
+    pub(crate) stops: Vec<usize>,
+}
+
+impl Said {
+    /// `more` after the lines there are.
+    pub(crate) fn extend(&mut self, more: Said) {
+        let base = self.lines.len();
+        self.lines.extend(more.lines);
+        self.pages.extend(more.pages.iter().map(|n| base + n));
+        self.stops.extend(more.stops.iter().map(|n| base + n));
+    }
+}
+
+impl AgentSession {
+    /// The lines of `events` that the message types leave.
+    pub(crate) fn heard(&mut self, events: &[GameEvent]) -> Said {
+        let paged = paged_messages(events, self.world().player_id, self.world().locale);
+        self.sift(paged)
+    }
+
+    /// [`Self::heard`], and its lines into the `^P` ring.
+    pub(crate) fn hear(&mut self, events: &[GameEvent]) -> Said {
+        let said = self.heard(events);
+        self.remember_lines(&said.lines);
+        said
+    }
+
+    /// Hides, stops at and does not repeat lines as C's `pline` does. An urgent line is
+    /// always shown, but may stop.
+    // C: pline.c vpline
+    pub(crate) fn sift(&mut self, paged: Paged) -> Said {
+        let Paged {
+            lines,
+            before,
+            urgent,
+        } = paged;
+        let mut said = Said {
+            pages: before,
+            ..Said::default()
+        };
+        if self.world().options.screen.message_types.is_empty() {
+            self.prevmsg = lines
+                .last()
+                .cloned()
+                .unwrap_or(std::mem::take(&mut self.prevmsg));
+            said.lines = lines;
+            return said;
+        }
+        let ends = std::mem::take(&mut said.pages);
+        let mut ends = ends.into_iter().peekable();
+        for (n, line) in lines.into_iter().enumerate() {
+            while ends.next_if(|end| *end <= n).is_some() {
+                said.pages.push(said.lines.len());
+            }
+            let show = self.world().options.message_show(&line, false);
+            let hidden = match show {
+                MessageShow::Hide => true,
+                MessageShow::Norep => line == self.prevmsg,
+                MessageShow::Show | MessageShow::Stop => false,
+            };
+            if hidden && !urgent.contains(&n) {
+                self.ring.push_hidden(line);
+                continue;
+            }
+            self.prevmsg.clone_from(&line);
+            said.lines.push(line);
+            if show == MessageShow::Stop {
+                said.stops.push(said.lines.len());
+            }
+        }
+        said.pages.extend(ends.map(|_| said.lines.len()));
+        said
+    }
+
+    /// Lines the session says itself, through the message types and into the `^P` ring; `urgent`
+    /// ones are never hidden.
+    pub(crate) fn tell(&mut self, lines: Vec<String>, urgent: bool) -> Vec<String> {
+        let mut paged = Paged::plain(lines);
+        paged.urgent = (0..paged.lines.len()).filter(|_| urgent).collect();
+        let said = self.sift(paged);
+        self.stop_after = said.stops;
+        self.remember_lines(&said.lines);
+        said.lines
+    }
+}

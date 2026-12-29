@@ -73,6 +73,10 @@ impl LockQuestion {
             },
             rows: Vec::new(),
             heads: Vec::new(),
+            default: match self.stage {
+                LockStage::Disarm => Some('n'),
+                _ => Some('q'),
+            },
             browse: None,
         }
     }

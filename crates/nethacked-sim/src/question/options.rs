@@ -7,7 +7,8 @@
 //! where the frontend reads them ([`SimulationWorld::drawn_options`]).
 
 mod choices;
-mod exceptions;
+mod lists;
+mod screen;
 mod state;
 
 use nethacked_arena::ItemId;
@@ -181,7 +182,7 @@ impl SimulationWorld {
                 action: format!("d:{name}"),
             });
         }
-        entries.push(self.exceptions_entry());
+        entries.extend(self.list_entries());
         entries.sort_by_key(|e| e.name.to_ascii_lowercase());
         entries
     }
@@ -262,7 +263,7 @@ impl SimulationWorld {
         };
         let action = row.and_then(|row| names[..names.len() - 1].get(row));
         let Some(action) = action else {
-            if let Some(menu) = self.exceptions_left(&state, &said) {
+            if let Some(menu) = self.list_left(&mut state, &said, events) {
                 state.sub = Some(menu);
                 return self.show_options(state);
             }
@@ -284,13 +285,15 @@ impl SimulationWorld {
             Some("?help") => state.help = !state.help,
             Some("?more") => (state.advanced, state.from_simple) = (true, true),
             Some("d") => state.flip(name),
-            Some("e") => return self.exceptions_picked(state, name, &said),
+            Some("l") => {
+                return self.list_picked(state, (name, statement), &said, events);
+            }
             Some("o") => return self.open_option(state, name, events),
             Some("s") => {
                 state.sub = None;
-                self.set_said(statement, events);
+                self.handler_set(name, statement, events);
             }
-            Some("t") => self.set_said(statement, events),
+            Some("t") => self.handler_set(name, statement, events),
             _ => {}
         }
         self.show_options(state);
@@ -322,8 +325,8 @@ impl SimulationWorld {
     // C: options.c doset_simple_menu
     pub(super) fn option_typed(&mut self, name: &str, said: Said, events: &mut Vec<GameEvent>) {
         let (name, state) = name.split_once('\n').unwrap_or((name, ""));
-        if name == exceptions::EXCEPTIONS {
-            return self.exception_typed(State::read(state), said, events);
+        if lists::is_list(name) {
+            return self.pattern_typed(name, State::read(state), said, events);
         }
         if let Said::Line(value) = said {
             self.set_said(&format!("{name}:{value}"), events);

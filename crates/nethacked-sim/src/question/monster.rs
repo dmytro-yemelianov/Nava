@@ -120,6 +120,7 @@ impl MonsterQuestion {
             kind: self.kind,
             rows: Vec::new(),
             heads: Vec::new(),
+            default: (self.kind == QuestionKind::YesNo).then_some('n'),
             browse: None,
         }
     }

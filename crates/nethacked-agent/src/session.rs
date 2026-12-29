@@ -2,13 +2,14 @@
 
 use nethacked_data::roles::CharacterConfig;
 use nethacked_i18n::Messages;
-use nethacked_sim::options::NewGameOptions;
+use nethacked_sim::options::{MessageShow, NewGameOptions};
 use nethacked_sim::world::Stream;
 use nethacked_sim::{ActionAst, Coord, GameEvent, SimulationWorld};
 use nethacked_sim::{Ruleset, RulesetRef};
 
 use crate::ending::{game_over, EndContext};
-use crate::messages::{step_messages, step_paged_messages, MessageRing};
+use crate::message_types::Said;
+use crate::messages::{step_messages, MessageRing};
 use crate::observation::{ActorObservation, GameObservation, TileInspection};
 use crate::screen::{screen_of, screen_with, Screen};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -22,6 +23,10 @@ pub struct AgentSession {
     pub last_events: Vec<GameEvent>,
     /// For each window of the last step, the lines of the step said before it.
     page_after: Vec<usize>,
+    /// The numbers of lines of the last step after which it waits.
+    pub(crate) stop_after: Vec<usize>,
+    /// C `gp.prevmsg`: the line shown last.
+    pub(crate) prevmsg: String,
     /// The `^P` ring: every step's lines.
     pub(crate) ring: MessageRing,
     /// The bones the host has, by `bonesid`: each file's header ([`Self::bones_changes`]).
@@ -113,6 +118,8 @@ impl AgentSession {
             world,
             last_events: Vec::new(),
             page_after: Vec::new(),
+            stop_after: Vec::new(),
+            prevmsg: String::new(),
             ring: MessageRing::default(),
             bones_held: Default::default(),
             end_context: EndContext::default(),
@@ -217,6 +224,7 @@ impl AgentSession {
         });
         self.last_events = shown.collect();
         self.page_after.clear();
+        self.stop_after.clear();
         self.effects_drawn.store(false, Ordering::Relaxed);
         self.steps += 1;
     }
@@ -229,6 +237,7 @@ impl AgentSession {
     pub fn get_observation(&self) -> GameObservation {
         let mut observation = observe_world(&self.world, &self.last_events);
         observation.page_after.clone_from(&self.page_after);
+        observation.stop_after.clone_from(&self.stop_after);
         observation
     }
 
@@ -266,13 +275,11 @@ impl AgentSession {
     /// The lines of the step's events; where its windows come among them is
     /// kept for the observation.
     pub(crate) fn said(&mut self) -> Vec<String> {
-        let hero = self.world.player_id;
-        let (lines, before) = step_paged_messages(&self.last_events, hero, self.world.locale);
-        self.page_after = before;
         let events = std::mem::take(&mut self.last_events);
+        let said = self.heard(&events);
         self.remember_history(&events);
         self.last_events = events;
-        lines
+        self.keep_places(said)
     }
 
     /// Keep the lines that only `^P` tells.
@@ -285,12 +292,19 @@ impl AgentSession {
         }
     }
 
-    pub(crate) fn set_page_after(&mut self, page_after: Vec<usize>) {
-        self.page_after = page_after;
+    /// The lines of `said`; where it has windows and stops is kept for the observation.
+    pub(crate) fn keep_places(&mut self, said: Said) -> Vec<String> {
+        (self.page_after, self.stop_after) = (said.pages, said.stops);
+        said.lines
     }
 
-    pub(crate) fn page_after(&self) -> &[usize] {
-        &self.page_after
+    /// The step's `lines` with the places kept of them.
+    pub(crate) fn with_places(&self, lines: Vec<String>) -> Said {
+        Said {
+            lines,
+            pages: self.page_after.clone(),
+            stops: self.stop_after.clone(),
+        }
     }
 
     /// Keep one command's lines in the ring as C's top lines.
@@ -324,7 +338,8 @@ impl AgentSession {
             GameEvent::Page { lines, .. } => Some(lines.clone()),
             _ => None,
         });
-        let greeting = step_messages(&events, w.player_id, w.locale);
+        let mut greeting = step_messages(&events, w.player_id, w.locale);
+        greeting.retain(|line| w.options.message_show(line, false) != MessageShow::Hide);
         (legend.unwrap_or_default(), greeting)
     }
 
@@ -444,6 +459,7 @@ pub(crate) fn observe_world(world: &SimulationWorld, last_events: &[GameEvent]) 
         is_game_over,
         pages: crate::observation::pages_of(last_events, world.locale),
         page_after: Vec::new(),
+        stop_after: Vec::new(),
         question: world.pending_question().map(Box::new),
     }
 }
