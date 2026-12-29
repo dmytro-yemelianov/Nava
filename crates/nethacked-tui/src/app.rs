@@ -4,25 +4,25 @@
 use crate::cursor::ask_position;
 use crate::endgame::run_end_flow;
 use crate::keep::Keeper;
-use crate::keys::{local_key, LocalKey};
-use crate::modals::{draw_menu_items, menu_page_lines, show_help_modal, show_item_list, show_page};
+use crate::modals::{draw_menu_items, menu_page_lines, show_item_list, show_page};
 use crate::more::{show_prev_messages, show_step};
-use crate::pad::{typed, way_key};
-use crate::prompts::{answer_for_input, key_char, PromptInput, PromptStep};
-use crate::render::{render, top_width};
+use crate::pad::{direction_step, way_key};
+use crate::prompts::{answer_for_input, PromptInput, PromptStep};
+use crate::render::{render, terminal_size, top_width};
 use crate::saves::write_game;
 use crate::standing::check_room;
+use crate::top::handle_key;
 use crossterm::{
     event::{Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers},
     execute,
     terminal::{Clear, ClearType},
 };
 use nethacked_agent::{
-    command_for_key, command_for_name, pack_messages, unknown_command_text, yn_line, AgentSession,
-    Answer, Command, Prompt, PromptKind, Reply,
+    command_for_name, pack_messages, unknown_command_text, yn_line, AgentSession, Answer, Command,
+    Prompt, PromptKind, Reply,
 };
-use nethacked_i18n::{t, Locale, Messages};
-use std::io::{self, Stdout};
+use nethacked_i18n::{Locale, Messages};
+use std::io::{self, Stdout, Write};
 use std::path::PathBuf;
 
 pub(crate) struct App {
@@ -60,7 +60,7 @@ impl App {
 }
 
 /// The next key press; a resize clears the screen and redraws through `redraw`.
-pub(crate) fn read_key(stdout: &mut Stdout) -> io::Result<KeyEvent> {
+pub(crate) fn read_key(stdout: &mut impl Write) -> io::Result<KeyEvent> {
     loop {
         match crate::input::read_event()? {
             Event::Key(key) if key.kind == KeyEventKind::Press => return Ok(key),
@@ -71,7 +71,7 @@ pub(crate) fn read_key(stdout: &mut Stdout) -> io::Result<KeyEvent> {
 }
 
 /// Draw the map with `top` on the top line.
-pub(crate) fn draw(stdout: &mut Stdout, app: &App, top: &str) -> io::Result<()> {
+pub(crate) fn draw(stdout: &mut impl Write, app: &App, top: &str) -> io::Result<()> {
     render(stdout, &app.session, top, app.seed, None)
 }
 
@@ -79,7 +79,7 @@ pub(crate) fn draw(stdout: &mut Stdout, app: &App, top: &str) -> io::Result<()> 
 pub(crate) fn run(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
     while !app.done {
         app.keep();
-        check_room(stdout, app)?;
+        check_room(stdout, app, terminal_size())?;
         if app.is_dead() {
             run_end_flow(stdout, app)?;
             continue;
@@ -103,75 +103,13 @@ pub(crate) fn run(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
 
 /// C tty `yn_function` and `select_menu`: a line still unread on the top line is
 /// shown with `--More--` before the question takes its place.
-fn more_before_question(app: &mut App) -> Option<String> {
+pub(crate) fn more_before_question(app: &mut App) -> Option<String> {
     let line = std::mem::take(&mut app.message);
     (!line.is_empty()).then(|| format!("{line} {}", app.session.more_label()))
 }
 
-/// Key to local key or command. `Esc` at the top level does nothing.
-fn handle_key(stdout: &mut Stdout, app: &mut App, key: KeyEvent) -> io::Result<()> {
-    if key.code == KeyCode::F(1) {
-        // the terminal's own keys, which C's help does not list
-        return show_help_modal(stdout, app.locale(), app.seed);
-    }
-    let Some(c) = key_char(key) else {
-        return Ok(());
-    };
-    app.message.clear();
-    let Some(c) = typed(app, key, c, true) else {
-        return Ok(());
-    };
-    if c == '\x03' {
-        return run_command(stdout, app, Command::Quit);
-    }
-    if let Some(local) = local_key(c) {
-        return run_local(stdout, app, local);
-    }
-    if c == ' ' {
-        let reply = app.session.space_key();
-        if let Reply::Done {
-            messages,
-            observation,
-            ..
-        } = reply
-        {
-            show_step(stdout, app, &messages, &observation)?;
-        }
-        return Ok(());
-    }
-    match command_for_key(c) {
-        Some(cmd) => run_command(stdout, app, cmd),
-        None => Ok(()),
-    }
-}
-
-fn run_local(stdout: &mut Stdout, app: &mut App, local: LocalKey) -> io::Result<()> {
-    match local {
-        LocalKey::Language => toggle_language(app),
-        LocalKey::Extended => run_extended(stdout, app)?,
-        LocalKey::ToggleExp => {
-            let not = if app.session.draws("showexp") {
-                "!"
-            } else {
-                ""
-            };
-            app.session.set_option(&format!("{not}showexp"));
-        }
-    }
-    Ok(())
-}
-
-fn toggle_language(app: &mut App) {
-    let new_loc = match app.locale() {
-        Locale::Uk => Locale::En,
-        _ => Locale::Uk,
-    };
-    let _ = app.session.set_locale(new_loc);
-    app.message = t("tui.lang_switched", new_loc).into();
-}
-
 /// `#`: read a name, then run the command it names (C `doextcmd`).
-fn run_extended(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
+pub(crate) fn run_extended(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
     let Some(line) = read_line(stdout, app, "#")? else {
         return Ok(());
     };
@@ -196,10 +134,19 @@ fn run_named(stdout: &mut Stdout, app: &mut App, cmd: Command) -> io::Result<()>
     run_command(stdout, app, cmd)
 }
 
+/// Whether `cmd` is `^P`, typed or run again by `^A`, which the terminal shows itself.
+// C: cmd.c rhack records doprev_message as any command
+pub(crate) fn shows_prevmsg(app: &mut App, cmd: &Command) -> bool {
+    if *cmd == Command::PrevMsg {
+        app.session.record_command(cmd, &[]);
+        return true;
+    }
+    *cmd == Command::Repeat && app.session.repeats_prevmsg()
+}
+
 /// Run `cmd`, answering its prompts in order, then show what it said.
-fn run_command(stdout: &mut Stdout, app: &mut App, mut cmd: Command) -> io::Result<()> {
-    if cmd == Command::PrevMsg {
-        app.session.record_command(&cmd, &[]);
+pub(crate) fn run_command(stdout: &mut Stdout, app: &mut App, mut cmd: Command) -> io::Result<()> {
+    if shows_prevmsg(app, &cmd) {
         return show_prev_messages(stdout, app);
     }
     let mut answers = Vec::new();
@@ -380,11 +327,10 @@ fn read_answer(stdout: &mut Stdout, app: &mut App, prompt: &Prompt) -> io::Resul
         if let Some(window) = input.menu(&prompt.kind) {
             draw_menu_items(stdout, window, app.locale())?;
         }
-        let step = match answer_for_input(
-            &prompt.kind,
-            way_key(app, prompt, read_key(stdout)?),
-            &mut input,
-        ) {
+        let key = read_key(stdout)?;
+        let step = match direction_step(app, prompt, key).unwrap_or_else(|| {
+            answer_for_input(&prompt.kind, way_key(app, prompt, key), &mut input)
+        }) {
             PromptStep::Search => {
                 let line = read_line(stdout, app, &Messages::search_for(app.locale()))?;
                 input.searched(line.as_deref())

@@ -380,8 +380,9 @@ impl AgentSession {
             self.ring.push(line);
         }
         let events = self.world.start_session(now);
-        let mut lines = step_messages(&events, self.world.player_id, self.world.locale);
-        lines.extend(self.world.here_window()); // of the first pickup
+        let said = self.heard(&events); // hidden and repeated lines
+        let mut lines = self.keep_places(said);
+        lines.extend(self.world.here_window()); // of the first pickup, which no pline says
         lines
     }
 

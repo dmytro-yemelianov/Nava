@@ -8,7 +8,7 @@ use std::sync::Arc;
 use nethacked_data::ruleset::{Ruleset, RulesetRef};
 use nethacked_i18n::{DebugLine, Messages};
 use nethacked_sim::options::PlayMode;
-use nethacked_sim::{GameEvent, LoadError, SimulationWorld};
+use nethacked_sim::{LoadError, SimulationWorld};
 use nethacked_types::{Locale, Tile, COLNO, ROWNO};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -105,14 +105,11 @@ impl AgentSession {
             session.ring.push(line);
         }
         let mut greeting = session.greeted(false);
-        // C restore.c:948-949: welcome(FALSE), then check_special_room(FALSE)
+        // C: restore.c dorecover (welcome(FALSE), check_special_room(FALSE))
         let here = session.world().hero_coord();
         let mut events = session.world_mut().check_special_room(false, here, here);
         session.world().wd_message(&mut events);
-        greeting.extend(events.into_iter().filter_map(|e| match e {
-            GameEvent::LogMessage { text } => Some(text),
-            _ => None,
-        }));
+        greeting.extend(session.heard(&events).lines);
         Ok((session, greeting))
     }
 

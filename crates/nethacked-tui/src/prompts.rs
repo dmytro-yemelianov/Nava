@@ -194,6 +194,10 @@ fn item_input_step(key: KeyEvent, c: Option<char>, input: &mut PromptInput) -> P
         input.count /= 10;
         return PromptStep::Ignore;
     }
+    // C: invent.c getobj (quitchars)
+    if key.code == KeyCode::Enter || matches!(c, Some(' ' | '\n' | '\r')) {
+        return PromptStep::Answer(Answer::Cancel);
+    }
     if let Some(d) = c.and_then(|c| c.to_digit(10)) {
         input.count = (input.count * 10 + d).min(LARGEST_INT);
         return PromptStep::Ignore;

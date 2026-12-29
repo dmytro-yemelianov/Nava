@@ -52,9 +52,12 @@ mod prompts;
 #[cfg(test)]
 mod question_tests;
 mod render;
+#[cfg(test)]
+mod repair_tests;
 mod saves;
 mod standing;
 mod status_draw;
+mod top;
 
 struct TerminalGuard;
 

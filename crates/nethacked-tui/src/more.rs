@@ -7,12 +7,12 @@ use crate::prompts::key_char;
 use crate::render::top_width;
 use crossterm::event::KeyCode;
 use nethacked_agent::GameObservation;
-use std::io::{self, Stdout};
+use std::io::{self, Write};
 
 /// A step's lines and windows in C's order: the lines said before a window
 /// wait at `--More--`, then it opens (C tty `display_nhwindow`).
 pub(crate) fn show_step(
-    stdout: &mut Stdout,
+    stdout: &mut impl Write,
     app: &mut App,
     messages: &[String],
     observation: &GameObservation,
@@ -25,10 +25,12 @@ pub(crate) fn show_step(
         if !app.message.is_empty() {
             let waiting = format!("{} {more}", app.message);
             draw(stdout, app, &waiting)?;
-            stopped |= read_key(stdout)?.code == KeyCode::Esc;
+            read_key(stdout)?;
             app.message.clear();
         }
         show_page(stdout, page, &more)?;
+        // C: wintty.c tty_nhgetch: the key that closed the window cleared WIN_STOP
+        stopped = false;
         from = to;
     }
     show_lines(stdout, app, &messages[from..], &mut stopped)
@@ -37,7 +39,7 @@ pub(crate) fn show_step(
 /// Show a step's lines as top-line pages; a page that ends in `--More--` waits
 /// for a key, the last page stays on the top line.
 pub(crate) fn show_messages(
-    stdout: &mut Stdout,
+    stdout: &mut impl Write,
     app: &mut App,
     lines: &[String],
 ) -> io::Result<()> {
@@ -48,7 +50,7 @@ pub(crate) fn show_messages(
 /// only what an urgent line brings back is shown.
 // C: win/tty/topl.c more, update_topl (WIN_STOP)
 fn show_lines(
-    stdout: &mut Stdout,
+    stdout: &mut impl Write,
     app: &mut App,
     lines: &[String],
     stopped: &mut bool,
@@ -75,7 +77,7 @@ fn show_lines(
 }
 
 /// C tty `^P` (`msg_window` single): each `^P` shows the next older line.
-pub(crate) fn show_prev_messages(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
+pub(crate) fn show_prev_messages(stdout: &mut impl Write, app: &mut App) -> io::Result<()> {
     let lines = app.session.messages();
     for line in lines.iter().rev() {
         draw(stdout, app, line)?;

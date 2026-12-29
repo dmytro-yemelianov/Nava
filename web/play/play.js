@@ -5,7 +5,8 @@
 import { wasm, term, pixel, params, LANG } from './env.js';
 import { state } from './state.js';
 import { COLS, STR, ROLES, PETS } from './strings.js';
-import { moreKey, overKey, commandOf, itemList, showPages, openPages, nextPage, arrowKey, keyLabel, runCommand, askPending, promptKey, runNamed, spaceKey, extKey, startExt, prevMessage } from './prompt.js';
+import { moreKey, overKey, commandOf, itemList, showPages, openPages, nextPage, runCommand, askPending, promptKey, runNamed, spaceKey, extKey, startExt, prevMessage, unknownKey } from './prompt.js';
+import { arrowKey, padded } from './keys.js';
 import { draw } from './draw.js';
 import { keepOptions, storedOptions, toggleDrawn, toggleTutorial } from './options.js';
 import { pagesOf, queueWindows } from './windows.js';
@@ -198,12 +199,15 @@ const packed = (lines) => JSON.parse(state.session.packJson(JSON.stringify(lines
 
 function playKey(key) {
   state.message = '';
-  const cmd = commandOf(key);
+  if (key === 'Escape') return state.session.escapeKey();
+  const typed = padded(key, true);
+  if (typed === '') return;
+  const cmd = typed && commandOf(typed);
   // C binds Space to nothing unless rest_on_space makes it wait
-  if (key === ' ') spaceKey(commandOf('.'));
-  else if (!cmd && key === '#') startExt();
+  if (typed === ' ') spaceKey(commandOf('.'));
+  else if (!cmd && typed === '#') startExt();
   else if (cmd) fpCommand(cmd, () => runCommand(cmd), draw);
-  else if (key !== 'Escape') state.message = STR.unknown(keyLabel(key));
+  else unknownKey(key);
 }
 
 function modalKey(key) {
@@ -276,6 +280,8 @@ function onKey(e) {
   const named = ['Escape', 'Enter', 'Backspace', ...(itemList() ? ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'] : [])];
   if (key === null || (key.length > 1 && !named.includes(key))) return;
   e.preventDefault();
+  // no typed character for number_pad: an arrow, a facing, a button's synthetic event
+  state.plain = byFacing != null || e.key.startsWith('Arrow') || e.isTrusted === false;
   if (state.mode === 'pick') pickKey(key);
   else if (state.mode === 'scores') {
     if (!nextPage(key)) state.mode = 'pick';

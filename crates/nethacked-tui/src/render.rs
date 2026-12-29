@@ -14,7 +14,7 @@ use crossterm::{
 use nethacked_agent::{goodpos_cell, AgentSession, Cell, CellKind, MarkStyle, Screen};
 use nethacked_i18n::t;
 use nethacked_sim::{Coord, SimulationWorld};
-use std::io::{self, Stdout, Write};
+use std::io::{self, Write};
 
 use crate::status_draw::draw_status;
 
@@ -97,7 +97,7 @@ pub fn screen_lines(screen: &Screen, cols: u16, rows: u16) -> Vec<String> {
 
 /// Draw everything. `cursor` marks a map cell (a `Position` prompt).
 pub(crate) fn render(
-    stdout: &mut Stdout,
+    stdout: &mut impl Write,
     session: &AgentSession,
     top: &str,
     seed: u64,
@@ -111,7 +111,7 @@ pub(crate) const NO_MARKS: (MarkStyle, &[Coord]) = (MarkStyle::Hidden, &[]);
 
 /// [`render`] with the squares a cursor's question marks.
 pub(crate) fn render_marked(
-    stdout: &mut Stdout,
+    stdout: &mut impl Write,
     session: &AgentSession,
     top: &str,
     seed: u64,
