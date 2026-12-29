@@ -9,6 +9,7 @@ use nethacked_data::{ItemKindId as K, Prop};
 use nethacked_i18n::{objnam, Messages};
 
 use super::itemactions::PURSE;
+use crate::engrave::Stylus;
 use crate::events::GameEvent;
 use crate::world::{say, SimulationWorld};
 use crate::Attr;
@@ -44,6 +45,34 @@ impl SimulationWorld {
         (self.player_gold > 0).then(|| name(self.player_gold))
     }
 
+    /// C `yname` of the `$` stack: "your gold pieces".
+    // C: objnam.c yname
+    pub(crate) fn purse_yname_observe(&mut self) -> String {
+        self.observe_purse();
+        let whose = objnam::Whose {
+            carried: true,
+            ..Default::default()
+        };
+        objnam::yname(&self.gold_view(self.player_gold), whose, self.locale)
+    }
+
+    /// The hero sees her coins, as C's `xname` and `sortloot` do with every
+    /// object they come to.
+    // C: o_init.c observe_object
+    pub(crate) fn observe_purse(&mut self) {
+        if self.player_gold > 0 && self.observes() {
+            self.ending.gold_dknown = true;
+            self.discover_object_at(K::GOLD_PIECE.obj_index(), false, true, false);
+        }
+    }
+
+    /// [`Self::purse_name`] where C names the object, and so observes it.
+    // C: objnam.c doname
+    pub(crate) fn purse_name_observe(&mut self) -> Option<String> {
+        self.observe_purse();
+        self.purse_name()
+    }
+
     /// What a command does with the gold, once getobj has the answer `$`.
     pub(crate) fn use_gold(&mut self, gold: GoldUse, events: &mut Vec<GameEvent>) {
         if self.player_gold == 0 {
@@ -57,6 +86,10 @@ impl SimulationWorld {
             GoldUse::Flip => self.flip_coin(events),
             GoldUse::Menu => return self.itemactions(PURSE()),
             GoldUse::Eat => return self.eat_gold(events),
+            GoldUse::Engrave { text } => {
+                let took = self.doengrave(Stylus::Coins, text.as_deref(), events);
+                return self.command_time(took);
+            }
         };
         if time {
             self.scheduler.hero_act(NORMAL_SPEED);
@@ -65,17 +98,23 @@ impl SimulationWorld {
 
     /// The gold of `obj`, an object no one holds, joins the purse: the one way
     /// in. `obj` is gone then.
-    // C: part of `addinv_core0` and `merged` (invent.c)
+    // C: part of `addinv_core0` and `merged` (invent.c); shk.c obfree
     pub(crate) fn fill_purse(&mut self, obj: ItemId) {
         let Some(coins) = self.arena.items.get(obj) else {
             return;
         };
-        // the stack's o_id, or the dearer one of what joins it (C obfree)
-        let dear = |oid| self.oid_price_adjustment(coins, oid);
+        // the stack's o_id, or the dearer one of what joins it (C obfree), each
+        // by its own `dknown`; the merged stack keeps its flag
         let oid = coins.obj.o_id;
-        let keeps = |stack| dear(stack) || !dear(oid);
-        let stack = self.ending.gold_oid.filter(|_| self.player_gold > 0);
-        if self.player_gold == 0 || stack.is_some_and(|stack| !keeps(stack)) {
+        let dearer = |stack| {
+            let mut held = coins.clone();
+            held.obj.dknown = self.ending.gold_dknown;
+            self.oid_price_adjustment(coins, oid) && !self.oid_price_adjustment(&held, stack)
+        };
+        if self.player_gold == 0 {
+            self.ending.gold_oid = Some(oid);
+            self.ending.gold_dknown = coins.obj.dknown;
+        } else if self.ending.gold_oid.is_some_and(dearer) {
             self.ending.gold_oid = Some(oid);
         }
         self.progress.purse_picked |= coins.obj.pickup_prev;
@@ -92,11 +131,12 @@ impl SimulationWorld {
 
     /// `coins` of the purse as an object that no one holds. If gold is left
     /// there, C splits them off its stack: a new object, with one draw for its
-    /// `o_id`, as dear as the stack's.
+    /// `o_id`, as dear as the stack's. Both have the stack's `dknown`.
     // C: part of `splitobj` (mkobj.c)
     pub(super) fn out_of_purse(&mut self, mut coins: ItemRecord) -> ItemId {
         self.player_gold -= coins.quantity;
         coins.obj.pickup_prev = self.progress.purse_picked;
+        coins.obj.dknown = self.ending.gold_dknown;
         if self.player_gold > 0 {
             coins.obj.o_id = match self.ending.gold_oid {
                 Some(stack) => {
@@ -138,7 +178,6 @@ impl SimulationWorld {
             known: true,
             age: 1,
             invlet: super::letters::GOLD_SYM,
-            dknown: false,
             bknown: false,
             rknown: false,
             cknown: false,

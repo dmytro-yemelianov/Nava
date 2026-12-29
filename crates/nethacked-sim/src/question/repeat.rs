@@ -231,6 +231,9 @@ pub(crate) fn unasked(mut action: ActionAst) -> ActionAst {
         ActionAst::Glance(_) => ActionAst::Glance(None),
         ActionAst::Engrave { .. } => ActionAst::EngraveAsk(None),
         ActionAst::EngraveWith { item_index, .. } => ActionAst::EngraveAsk(Some(item_index)),
+        ActionAst::Gold(GoldUse::Engrave { .. }) => {
+            ActionAst::Gold(GoldUse::Engrave { text: None })
+        }
         ActionAst::CastAt { spell_index, .. } => ActionAst::CastAsk(spell_index),
         action => action,
     }

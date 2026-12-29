@@ -4,10 +4,10 @@
 //! (tests/oracle/magic/G1.tsv) replay the rest.
 
 use nethacked_arena::ItemId;
-use nethacked_core::{EngravingMedium, Reply};
+use nethacked_core::{EngravingMedium, GoldUse, Reply};
 use nethacked_data::{create_monster_record, ItemKindId as K, MonsterSpeciesId as M, Prop};
 use nethacked_sim::{ActionAst, Buc, SimulationWorld};
-use nethacked_types::{Direction, Locale};
+use nethacked_types::{Direction, Locale, Tile};
 
 #[allow(dead_code)]
 #[path = "support/one_hero.rs"]
@@ -264,4 +264,28 @@ fn her_blows_wear_no_writing_while_she_is_held() {
     };
     assert_eq!(fights(true), "Vlad was here");
     assert_ne!(fights(false), "Vlad was here");
+}
+
+// C: engrave.c doengrave, doengrave_sfx_item (COIN_CLASS), disturb_grave
+#[test]
+fn coins_write_in_the_dust_and_disturb_a_grave() {
+    let mut w = hero();
+    w.player_gold = 30;
+    let coins = |text: &str| {
+        let text = Some(text.into());
+        ActionAst::Gold(GoldUse::Engrave { text })
+    };
+    let said = act(&mut w, coins("x"));
+    assert_eq!(said[0], "You write in the dust with 30 gold pieces.");
+    assert_eq!((text_here(&w).as_str(), w.player_gold), ("x", 30));
+    let at = w.arena.actors[w.player_id].coord;
+    let grave = |disturbed| Tile::Grave {
+        disturbed,
+        empty: false,
+    };
+    w.level.engravings.clear();
+    w.level.set_tile(at, grave(false));
+    act(&mut w, coins("x"));
+    assert_eq!(*w.level.get_tile(at), grave(true), "a finger would not");
+    assert_eq!(text_here(&w), "");
 }

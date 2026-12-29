@@ -306,3 +306,15 @@ fn a_load_too_great_asks_nothing() {
         assert_eq!(s.world().scheduler.turn, turn);
     }
 }
+
+// C: engrave.c stylus_ok, doengrave
+#[test]
+fn she_writes_with_her_coins() {
+    let mut w = stage();
+    w.player_gold = 30;
+    let mut s = session(w);
+    let lines = said(s.command(Command::Engrave, &[Answer::Item('$')]));
+    assert_eq!(lines, ["You write in the dust with 30 gold pieces."]);
+    let asked = s.pending_question().unwrap().text;
+    assert_eq!(asked, "What do you want to write in the dust here?");
+}

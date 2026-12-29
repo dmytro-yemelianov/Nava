@@ -3,6 +3,7 @@
 use nethacked_arena::DLevel;
 use nethacked_core::ActionAst;
 
+use crate::engrave::Stylus;
 use crate::events::GameEvent;
 use crate::world::SimulationWorld;
 
@@ -26,7 +27,7 @@ impl SimulationWorld {
             }
             // with her fingers; what they write in is C's to say
             ActionAst::Engrave { text, .. } => {
-                let took = self.doengrave(None, Some(&text), events);
+                let took = self.doengrave(Stylus::Fingers, Some(&text), events);
                 self.command_time(took);
             }
             ActionAst::Answer(reply) => events.extend(self.handle_answer(reply)),

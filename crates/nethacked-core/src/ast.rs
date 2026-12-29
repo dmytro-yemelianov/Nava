@@ -74,6 +74,8 @@ pub enum GoldUse {
     Flip,
     /// `e` and `$` (C `doeat`), of who lives on metal.
     Eat,
+    /// `E` and `$` (C `doengrave`); a question asks for the `text` that is not given.
+    Engrave { text: Option<String> },
     /// The menu of what can be done with it (C `itemactions`).
     Menu,
 }

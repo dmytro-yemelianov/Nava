@@ -165,6 +165,7 @@ fn every_action(item: ItemId) -> Vec<A> {
         A::Gold(GoldUse::Read),
         A::Gold(GoldUse::Flip),
         A::Gold(GoldUse::Eat),
+        A::Gold(GoldUse::Engrave { text: None }),
         // card X1
         A::Chat(D::North),
         A::Run(D::East, nethacked_core::RunMode::Run),

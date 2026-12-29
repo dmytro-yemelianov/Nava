@@ -62,12 +62,25 @@ fn wipes_out(kind: i32) -> bool {
     matches!(kind, DUST | ENGR_BLOOD | MARK)
 }
 
+/// What she writes with.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Stylus {
+    /// C's `hands_obj`.
+    Fingers,
+    /// The gold of her purse, C's `$` stack.
+    Coins,
+    Thing(ItemId),
+}
+
 /// C `struct _doengrave_ctx`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Doengrave {
     at: Coord,
-    /// C `otmp`; `None` is C's `hands_obj`, her fingers.
+    /// C `otmp`; `None` is C's `hands_obj`, her fingers, or her gold.
     otmp: Option<ItemId>,
+    /// C's `otmp` is the `$` stack.
+    #[serde(default)]
+    coins: bool,
     /// C `writer`.
     writer: String,
     /// C `type`; 0 is a random one.
@@ -162,14 +175,15 @@ impl SimulationWorld {
 
     /// C `doengrave_ctx_init(de)`, with the `writer` C names after it.
     // C: engrave.c doengrave_ctx_init
-    fn doengrave_ctx_init(&mut self, otmp: Option<ItemId>) -> Doengrave {
+    fn doengrave_ctx_init(&mut self, stylus: Stylus) -> Doengrave {
         let at = self.hero_coord();
         let blood = self
             .youmonst_data()
             .is_some_and(|d| is_demon(d) || is_vampire(d));
-        let writer = match otmp {
-            Some(otmp) => self.yname_observe(otmp),
-            None => {
+        let writer = match stylus {
+            Stylus::Thing(otmp) => self.yname_observe(otmp),
+            Stylus::Coins => self.purse_yname_observe(),
+            Stylus::Fingers => {
                 let finger = self.body_part(self.player_id, Part::Fingertip);
                 Messages::your_fingertip(finger, self.locale)
             }
@@ -177,7 +191,11 @@ impl SimulationWorld {
         let old = self.engr_at(at);
         Doengrave {
             at,
-            otmp,
+            otmp: match stylus {
+                Stylus::Thing(otmp) => Some(otmp),
+                _ => None,
+            },
+            coins: stylus == Stylus::Coins,
             writer,
             kind: if blood { ENGR_BLOOD } else { DUST },
             oep: old.map(|e| engr_type(e.medium)),
@@ -194,14 +212,14 @@ impl SimulationWorld {
         }
     }
 
-    /// `#engrave` with `otmp`, or with her fingers (`None`): whether it takes
+    /// `#engrave` with the `stylus`: whether it takes
     /// the move. The writing itself is an occupation, whose first move is
     /// spent by it. A `text` given with the command answers the question for
     /// it, which is asked once she was told what she writes with.
     // C: engrave.c doengrave
     pub(crate) fn doengrave(
         &mut self,
-        otmp: Option<ItemId>,
+        stylus: Stylus,
         text: Option<&str>,
         events: &mut Vec<GameEvent>,
     ) -> bool {
@@ -210,7 +228,7 @@ impl SimulationWorld {
         }
         self.moveloop.multi = 0; // moves consumed
         self.moveloop.nomovemsg = None; // occupation end message
-        let mut de = self.doengrave_ctx_init(otmp);
+        let mut de = self.doengrave_ctx_init(stylus);
         if !self.engrave_here(&de, events) {
             return false;
         }
@@ -306,7 +324,7 @@ impl SimulationWorld {
                 self.altar_wrath(de.at, events);
                 false
             }
-            Tile::Grave { .. } if de.otmp.is_none() => {
+            Tile::Grave { .. } if de.otmp.is_none() && !de.coins => {
                 say(events, &Messages::small_smudge(surface, loc));
                 false
             }
@@ -402,6 +420,7 @@ impl SimulationWorld {
                     false => name,
                 }
             }
+            None if de.coins => self.purse_name_observe().unwrap_or_default(),
             None => de.writer.clone(),
         };
         say(events, &Messages::you_engrave(verb, eloc, &with, loc));
@@ -451,6 +470,7 @@ impl SimulationWorld {
             text,
             nextc: 0,
             stylus: de.otmp,
+            coins: de.coins,
             kind: de.kind as i8,
             pos: Some(de.at),
             actionct: 0,

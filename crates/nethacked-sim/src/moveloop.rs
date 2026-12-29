@@ -27,6 +27,9 @@ pub struct EngraveInfo {
     pub nextc: usize,
     /// C `stylus`: the object doing the writing.
     pub stylus: Option<nethacked_arena::ItemId>,
+    /// `stylus` is the hero's gold, which is no object of the pack.
+    #[serde(default)]
+    pub coins: bool,
     /// C `type`: `DUST`, `MARK` and the like (engrave.h:26-31).
     pub kind: i8,
     /// C `pos`.
