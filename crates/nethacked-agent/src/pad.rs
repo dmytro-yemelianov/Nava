@@ -39,4 +39,11 @@ impl AgentSession {
         }
         pad_key(pad, key).map_or(PadKey::Unbound, PadKey::Key)
     }
+
+    /// Ends the count that `n` began: C's lives inside one `parse` call, so
+    /// whatever runs a command or a line without a typed key drops it.
+    // C: cmd.c parse, get_count
+    pub fn end_count_mode(&mut self) {
+        self.counting = false;
+    }
 }

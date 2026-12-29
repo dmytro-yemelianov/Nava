@@ -266,3 +266,15 @@ fn the_cursor_reads_a_typed_letter_and_an_arrow_under_number_pad() {
     };
     assert_eq!((at.x, typed::left()), (x + 2, 0));
 }
+
+// GR43-12. C: cmd.c parse, the count of `n` lives inside one call
+#[test]
+fn an_arrow_ends_the_count_that_n_began() {
+    let n = KeyCode::Char('n');
+    let [two, zero, four, six] = ['2', '0', '4', '6'].map(KeyCode::Char);
+    let mut a = app(&["number_pad:1"]);
+    let keys = [n, two, zero, KeyCode::Left, four, six];
+    assert_eq!(searched(&mut a, &keys), 1);
+    let mut a = app(&["number_pad:1"]);
+    assert_eq!(searched(&mut a, &[n, KeyCode::Left, four]), 1);
+}

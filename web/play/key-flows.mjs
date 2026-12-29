@@ -48,6 +48,21 @@ export function runKeyFlows(t, lang) {
     assert.deepEqual(at(), from);
   });
 
+  test(tag('number_pad: a button, # or an arrow ends the count that n began'), async () => {
+    const { runCommand } = await import('./prompt.js');
+    padHero();
+    await type();
+    const from = at();
+    await type('n', '5');
+    runCommand('wait');
+    await type('4');
+    assert.deepEqual(at(), { x: from.x - 1, y: from.y });
+    await type('n', { key: '#', isTrusted: false }, 'Escape', '6');
+    assert.deepEqual(at(), from);
+    await type('n', '2', 'ArrowLeft');
+    assert.equal(await took('6', 's'), 2); // a step and one search
+  });
+
   test(tag('number_pad: a direction is a digit, a letter is told as typed'), async () => {
     padHero();
     state.session.setOption('!cmdassist');

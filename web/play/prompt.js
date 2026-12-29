@@ -465,8 +465,8 @@ export function setLine(text) {
   showLine();
 }
 
-// `#`: a text line, then the command by its C name.
-export function startExt() {
+export function startExt() { // `#`: a line for a command's C name; a count of `n` is over
+  state.session.endCountMode?.();
   state.mode = 'prompt';
   state.pending = { ext: true, kind: 'Text', text: '' };
   state.message = '# ';
