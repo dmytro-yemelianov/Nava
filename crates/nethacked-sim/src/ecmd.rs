@@ -137,6 +137,15 @@ impl SimulationWorld {
         }
     }
 
+    /// The engine's own command that `^A` repeats.
+    // C: cmd.c do_repeat
+    pub fn repeated_action(&self) -> Option<&ActionAst> {
+        match self.moveloop.queue.peek(Cq::Repeat) {
+            Some(Queued::Again(action, _)) => Some(action),
+            _ => None,
+        }
+    }
+
     /// `command` is about to run and `count` was typed before it; 0: none was.
     // C: cmd.c parse
     pub fn count_command(&mut self, command: Typed, count: u32) {

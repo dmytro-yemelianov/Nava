@@ -261,6 +261,80 @@ fn an_f_repeated_with_nothing_quivered_asks_anew() {
     assert!(left(&s).0 < 5);
 }
 
+/// What `^A` asks: `Some(true)` what to fire, `Some(false)` another thing.
+fn again_asks(s: &mut AgentSession, typed: &[Answer]) -> Option<bool> {
+    match s.command(Command::Repeat, typed) {
+        Reply::Ask(prompt) => Some(matches!(prompt.kind, PromptKind::Item { .. })),
+        reply => {
+            said(reply);
+            None
+        }
+    }
+}
+
+// C: dothrow.c dofire clears in_doagain with an empty quiver, so that getobj and getdir ask;
+// cmd.c do_repeat puts back the way of the first `f`
+#[test]
+fn an_f_that_threw_the_last_missile_quivered_asks_anew() {
+    // one dagger, one with a count typed before `f`, and one arrow for the bow to be wielded
+    for (count, kind) in [
+        (0, ItemKindId::DAGGER),
+        (3, ItemKindId::DAGGER),
+        (0, ItemKindId::ARROW),
+    ] {
+        let mut s = thrower('e', 20);
+        let last = carry(&mut s, kind, 'd', 1);
+        let bow = carry(&mut s, ItemKindId::BOW, 'b', 1);
+        let w = s.world_mut();
+        w.set_uquiver(Some(last));
+        w.set_uswapwep(Some(bow));
+        if count > 0 {
+            s.command(Command::Count(count), &[]);
+        }
+        said(s.command(Command::Fire, &[EAST]));
+        assert_eq!(s.world().uquiver(), None);
+        let item = Answer::Item('e');
+        assert_eq!(again_asks(&mut s, &[]), Some(true), "{count} {kind:?}");
+        assert_eq!(again_asks(&mut s, std::slice::from_ref(&item)), Some(false));
+        let (before, west) = (left(&s).0, west_of_her(&s));
+        let typed = [item, Answer::Direction(Direction::West)];
+        assert_eq!(again_asks(&mut s, &typed), None);
+        let (second, west_then) = (left(&s).0, west_of_her(&s));
+        assert!(second < before && west_then > west);
+        assert_eq!(again_asks(&mut s, &[]), None, "missiles are left");
+        assert!(left(&s).0 < second);
+        assert_eq!(west_of_her(&s), west_then, "the way of the first `f`");
+    }
+}
+
+// C: dothrow.c dofire: the wielded aklys, or what autoquiver finds, is thrown with no question
+#[test]
+fn an_f_with_something_to_throw_is_repeated_without_a_question() {
+    let mut s = thrower('e', 5);
+    for _ in 0..2 {
+        // it does not always come back to her hand
+        let aklys = carry(&mut s, ItemKindId::AKLYS, 'a', 1);
+        s.world_mut().set_uwep(Some(aklys));
+        let first = s.world().scheduler.turn == 1;
+        match first {
+            true => drop(said(s.command(Command::Fire, &[EAST]))),
+            false => assert_eq!(again_asks(&mut s, &[]), None),
+        }
+    }
+    assert!(s.world().scheduler.turn > 2);
+    assert_eq!(s.world().uquiver(), None);
+
+    let mut s = thrower('e', 5);
+    let last = carry(&mut s, ItemKindId::DAGGER, 'd', 1);
+    let w = s.world_mut();
+    w.set_uquiver(Some(last));
+    w.options.autoquiver = true;
+    said(s.command(Command::Fire, &[EAST]));
+    assert_eq!((s.world().uquiver(), left(&s).0), (None, 5));
+    assert_eq!(again_asks(&mut s, &[]), None);
+    assert!(left(&s).0 < 5);
+}
+
 // C: dothrow.c dofire: the commands that fire-assist queues come after the refill and are
 // kept in its place, the last of them the `f` with the way typed
 #[test]
