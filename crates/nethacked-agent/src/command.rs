@@ -222,7 +222,9 @@ impl AgentSession {
                 let counted = self.count_of(&cmd, !answers.is_empty(), &action, how);
                 self.act_counted(action, counted)
             }
-            Ok(Plan::Queue { steps, shotlimit }) => self.act_queue(steps, shotlimit),
+            Ok(Plan::Queue { steps, shotlimit }) => {
+                self.act_repeatable(steps, shotlimit, how.repeated)
+            }
             Ok(Plan::Tell(messages)) => {
                 let messages = self.tell(messages, false);
                 self.show(messages)

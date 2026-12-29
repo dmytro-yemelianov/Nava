@@ -1,9 +1,9 @@
 //! `^A` and a count for the commands whose prompts the session asks.
 
 use nethacked_agent::{AgentSession, Answer, Command, PromptKind, Reply};
-use nethacked_arena::ItemLocation;
+use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_data::{ItemKindId, WornMask};
-use nethacked_types::Buc;
+use nethacked_types::{Buc, Direction};
 
 fn said(reply: Reply) -> Vec<String> {
     match reply {
@@ -155,5 +155,126 @@ fn an_f_that_readies_nothing_is_not_repeated() {
             kept,
             "{command:?} {item}: {again}"
         );
+    }
+}
+
+/// `count` of `kind` in her pack, at `letter`.
+fn carry(s: &mut AgentSession, kind: ItemKindId, letter: char, count: u32) -> ItemId {
+    let w = s.world_mut();
+    let loc = ItemLocation::CarriedBy(w.player_id);
+    let item = w.ruleset.create_item_record_by_id(kind, loc, Buc::Uncursed);
+    let mut item = item.unwrap();
+    (item.obj.invlet, item.quantity) = (letter, count);
+    w.arena.spawn_item(item)
+}
+
+/// A hero with empty hands and nothing but `count` daggers, at `letter`.
+fn thrower(letter: char, count: u32) -> AgentSession {
+    let (mut s, _) = daggers();
+    let w = s.world_mut();
+    w.set_uwep(None);
+    let old = w.invent()[0];
+    w.arena.items.retain(|id, _| id != old);
+    carry(&mut s, ItemKindId::DAGGER, letter, count);
+    s
+}
+
+/// The daggers in her pack, and the turn.
+fn left(s: &AgentSession) -> (u32, u64) {
+    let w = s.world();
+    let left = w.arena.items_carried_by(w.player_id).into_iter();
+    let left = left.map(|id| w.arena.items[id].quantity);
+    (left.sum(), w.scheduler.turn)
+}
+
+const EAST: Answer = Answer::Direction(Direction::East);
+
+// C: dothrow.c dofire, throw_obj; cmd.c getdir takes the letter of the ammunition, the first
+// key kept, and do_repeat keeps them all for the next `^A`
+#[test]
+fn an_f_that_asked_and_threw_is_repeated_with_the_letter_as_its_way() {
+    let mut s = thrower('d', 5);
+    // a letter that nothing has is asked again, and not kept
+    let typed = [Answer::Item('q'), Answer::Item('d'), EAST];
+    said(s.command(Command::Fire, &typed));
+    let thrown = left(&s);
+    assert!(thrown.0 < 5 && thrown.1 > 1, "{thrown:?}");
+    for _ in 0..2 {
+        let again = format!("{:?}", s.command(Command::Repeat, &[]));
+        assert!(again.contains("Invalid direction key!"), "{again}");
+        assert_eq!(left(&s), thrown);
+    }
+
+    let mut s = thrower('h', 20);
+    said(s.command(Command::Fire, &[Answer::Item('h'), EAST]));
+    for _ in 0..2 {
+        let (before, west) = (left(&s).0, west_of_her(&s));
+        said(s.command(Command::Repeat, &[]));
+        assert!(left(&s).0 < before);
+        assert!(west_of_her(&s) > west, "thrown to the west");
+    }
+}
+
+/// The daggers that lie to the west of her.
+fn west_of_her(s: &AgentSession) -> u32 {
+    let w = s.world();
+    let x = w.hero_coord().x;
+    let west = |at: &ItemLocation| matches!(at, ItemLocation::Floor(at) if at.x < x);
+    let items = w.arena.items.iter();
+    let daggers =
+        items.filter(|(id, i)| west(&i.location) && w.otyp(*id) == Some(ItemKindId::DAGGER));
+    daggers.map(|(_, i)| i.quantity).sum()
+}
+
+// C: invent.c getobj keeps the count before the letter; cmd.c getdir ends at it with '\0'
+#[test]
+fn an_f_with_a_count_of_its_ammunition_is_repeated_without_a_way() {
+    let mut s = thrower('h', 5);
+    said(s.command(Command::Fire, &[Answer::ItemCount('h', 3), EAST]));
+    let thrown = left(&s);
+    assert!(thrown.0 < 5, "{thrown:?}");
+    for _ in 0..2 {
+        let reply = s.command(Command::Repeat, &[]);
+        let silent = matches!(&reply, Reply::Refused { message } if message.is_empty());
+        assert!(silent, "{reply:?}");
+        assert_eq!(left(&s), thrown);
+    }
+}
+
+// C: dothrow.c dofire clears in_doagain before doquiver_core: getobj asks the player
+#[test]
+fn an_f_repeated_with_nothing_quivered_asks_anew() {
+    let mut s = thrower('d', 1);
+    carry(&mut s, ItemKindId::DAGGER, 'e', 5);
+    said(s.command(Command::Fire, &[Answer::Item('d'), EAST]));
+    assert!(s.world().uquiver().is_none());
+    assert_eq!(left(&s).0, 5);
+    for typed in [vec![], vec![Answer::Item('e')]] {
+        let reply = s.command(Command::Repeat, &typed);
+        let Reply::Ask(prompt) = reply else {
+            panic!("{typed:?}: {reply:?}")
+        };
+        let item = matches!(prompt.kind, PromptKind::Item { .. });
+        assert_eq!(item, typed.is_empty(), "{prompt:?}");
+    }
+    said(s.command(Command::Repeat, &[Answer::Item('e'), EAST]));
+    assert!(left(&s).0 < 5);
+}
+
+// C: dothrow.c dofire: the commands that fire-assist queues come after the refill and are
+// kept in its place, the last of them the `f` with the way typed
+#[test]
+fn an_f_that_took_the_bow_first_is_repeated_as_the_throw() {
+    let mut s = thrower('e', 1);
+    let arrows = carry(&mut s, ItemKindId::ARROW, 'd', 20);
+    let bow = carry(&mut s, ItemKindId::BOW, 'b', 1);
+    s.world_mut().set_uswapwep(Some(bow));
+    said(s.command(Command::Fire, &[Answer::Item('d'), EAST]));
+    assert_eq!(s.world().uwep(), Some(bow));
+    let quantity = |s: &AgentSession| s.world().arena.items[arrows].quantity;
+    for _ in 0..2 {
+        let before = quantity(&s);
+        said(s.command(Command::Repeat, &[]));
+        assert!(quantity(&s) < before);
     }
 }
