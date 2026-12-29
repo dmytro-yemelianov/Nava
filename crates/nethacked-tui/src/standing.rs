@@ -8,9 +8,9 @@ use crossterm::{cursor::MoveTo, queue, style::Print};
 use nethacked_agent::{AgentSession, Standing};
 use std::io::{self, Stdout, Write};
 
-/// C `ROWNO`, `COLNO` and the least width of the window at the right.
-const ROWNO: u16 = 21;
-const COLNO: u16 = 80;
+/// The map's rows and columns, and the least width of the window at the right.
+const MAP_ROWS: u16 = nethacked_sim::ROWNO as u16;
+const MAP_COLS: u16 = nethacked_sim::COLNO as u16;
 const RIGHT_COLS: u16 = 48;
 /// C `tty_perminv_minrow`, and the rows asked for what is in use.
 const BELOW_ROWS: u16 = 28;
@@ -34,7 +34,7 @@ pub(crate) fn place(session: &AgentSession, (cols, rows): (u16, u16)) -> Option<
         (true, _) => IN_USE_ROWS,
         (false, gold) => BELOW_ROWS + u16::from(gold),
     };
-    let below = 1 + ROWNO + status;
+    let below = 1 + MAP_ROWS + status;
     if rows >= below + least {
         return Some(Place {
             x: 0,
@@ -45,10 +45,10 @@ pub(crate) fn place(session: &AgentSession, (cols, rows): (u16, u16)) -> Option<
     }
     // decided: C takes this side at any height and panics on a short one: what does not fit
     // is reached with `|`
-    (cols >= COLNO + 1 + RIGHT_COLS && rows >= 1 + ROWNO + status).then(|| Place {
-        x: COLNO + 1,
+    (cols >= MAP_COLS + 1 + RIGHT_COLS && rows >= 1 + MAP_ROWS + status).then(|| Place {
+        x: MAP_COLS + 1,
         y: 1,
-        width: cols - COLNO - 1,
+        width: cols - MAP_COLS - 1,
         height: rows - 1,
     })
 }
@@ -63,10 +63,10 @@ pub(crate) fn check_room(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
     let status = u16::from(app.session.world().options.screen.statuslines);
     let needs = format!(
         "{}x{}, or {}x{}",
-        BELOW_ROWS + 1 + ROWNO + status,
-        COLNO + 1,
-        1 + ROWNO + status,
-        RIGHT_COLS + COLNO + 1
+        BELOW_ROWS + 1 + MAP_ROWS + status,
+        MAP_COLS + 1,
+        1 + MAP_ROWS + status,
+        RIGHT_COLS + MAP_COLS + 1
     );
     let lines = app
         .session

@@ -75,4 +75,14 @@ export function runRepairFlows(t, lang) {
     assert.equal(state.pending, null, seen());
     assert.equal(pack().length, before - 2);
   });
+
+  test(tag('a tap on the hero takes the stairs she starts on'), () => {
+    const s = hero();
+    const here = JSON.parse(s.get_observation_json()).player_coord;
+    assert.ok(t.tapMap(here.x, here.y), 'the tap is taken');
+    // C do.c doup on the first level
+    assert.match(seen(), lang === 'uk' ? /\?/ : /Still climb\?/);
+    keys('n');
+    through();
+  });
 }

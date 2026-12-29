@@ -441,18 +441,18 @@ export function runNamed(name) {
   runCommand(JSON.parse(wasm.command_for_name_json(name, LANG)));
 }
 
-// A tap on a map square answers a position question; in play it travels
-// there through the travel command. False when the tap is not taken.
-// not modelled: C's mouse click, cmd.c domouseaction: only a far click travels
-// (dotravel_target, no question); the hero's and adjacent squares pick their
-// own command, up, down, pickup, rest, kick, open, search or a step (F238)
+// A tap on a map square answers a position question; in play it does what C's
+// mouse click does. False when the tap is not taken.
 export function tapMap(x, y) {
   if (!state.session || state.overlay) return false;
   const at = { Position: { x, y } };
   if (state.mode === 'prompt' && state.pending.kind === 'Position') answer(at);
   else if (state.mode === 'play' || state.mode === 'prev') {
+    // C domouseaction: the engine says which command the click is
+    const click = JSON.parse(state.session.clickJson(x, y));
+    if (!click) return false;
     state.message = '';
-    run(JSON.parse(wasm.command_for_name_json('travel', LANG)), [at]);
+    run(click.command, click.answers);
   } else return false;
   return true;
 }

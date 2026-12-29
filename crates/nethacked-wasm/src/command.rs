@@ -172,6 +172,16 @@ impl WasmGameSession {
         serde_json::to_string(&self.session.take_client_again()).unwrap_or_else(|_| "null".into())
     }
 
+    /// A click on the map square (`x`, `y`) as `{"command", "answers"}` (C `domouseaction`);
+    /// `null` outside the map.
+    #[wasm_bindgen(js_name = clickJson)]
+    pub fn click_json(&mut self, x: u32, y: u32) -> String {
+        let at = nethacked_types::Coord::new(x as usize, y as usize);
+        let click = at.map(|at| self.session.click_command(at));
+        let json = click.map(|(c, a)| serde_json::json!({ "command": c, "answers": a }));
+        serde_json::to_string(&json).unwrap_or_else(|_| "null".into())
+    }
+
     /// Space, in the form of [`Self::command_json`]: a wait with `rest_on_space` on, else
     /// no command (C `rest_on_space`).
     #[wasm_bindgen(js_name = spaceKey)]

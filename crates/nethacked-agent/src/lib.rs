@@ -11,6 +11,7 @@ pub mod ascii;
 pub mod batch;
 pub mod bones;
 mod bot_step;
+mod click;
 pub mod command;
 pub mod commands;
 pub mod conducts;
