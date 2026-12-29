@@ -107,6 +107,8 @@ impl SimulationWorld {
         self.moveloop.nomovemsg = Some(NoMoveMsg::FinallyFinished);
         self.moveloop.can_move_again = false;
         if !eating {
+            // C: `gm.multi = -2`, which takes the place of a count too
+            self.moveloop.multi = 0;
             self.hero.afflictions.transient.helpless = 2;
         }
         if asks {
