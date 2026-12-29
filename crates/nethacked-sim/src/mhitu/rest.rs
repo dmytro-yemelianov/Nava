@@ -26,6 +26,9 @@ pub struct AskerRest {
     pub(crate) mon: ActorId,
     /// `mhitm_knockback`'s `knockdistance`: she has flown, and has still to land.
     pub(crate) knocked: Option<i32>,
+    /// `mhitm_knockback`'s `mdef`, the steed knocked back in her place, which she may have
+    /// lost in the flight: it has still to land.
+    pub(crate) steed: Option<ActorId>,
     /// `hitmu`'s locals.
     pub(crate) hit: Option<HitRest>,
     /// `mattacku`'s locals.
@@ -75,6 +78,7 @@ impl SimulationWorld {
         self.attack.asker.insert(kept.unwrap_or(AskerRest {
             mon,
             knocked: None,
+            steed: None,
             hit: None,
             round: None,
             pet: None,
@@ -172,6 +176,9 @@ impl SimulationWorld {
         }
         if let Some(distance) = rest.knocked {
             self.knocked_silly(mon, distance, events);
+        }
+        if let Some(steed) = rest.steed {
+            self.target_silly(mon, steed);
         }
         let mut died = self.attacks_go_on(rest.hit, rest.round, mon, events);
         if let Some(status) = rest.moving.filter(|_| !died) {

@@ -4,10 +4,10 @@
 use nethacked_arena::{ActorId, ActorSpecies};
 use nethacked_core::Reply;
 use nethacked_data::mondata::hides_under;
-use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop};
+use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop, WornMask};
 use nethacked_sim::mon_types::MMove;
 use nethacked_sim::{ActionAst, SimulationWorld};
-use nethacked_types::{AttackType, DamageType, TrapType};
+use nethacked_types::{AttackType, Buc, DamageType, MountState, TrapType};
 
 use crate::theft_tests::{attacker, heroine, lines};
 
@@ -197,4 +197,44 @@ fn a_pet_that_asks_hides_after_the_answer_only() {
         hid += u32::from(w.arena.actors[snake].mon.mundetected);
     }
     assert!(asked > 5 && hid > 0, "{asked} {hid}");
+}
+
+// F234. C: uhitm.c mhitm_knockback. The trap makes the pony a thing nobody rides, and she lands
+// on a teleporter.
+#[test]
+fn a_steed_that_loses_her_in_its_flight_is_stunned_after_the_answer_only() {
+    let (mut asked, mut again) = (0, 0);
+    for seed in 0..400 {
+        let mut w = heroine();
+        one_hero::dice(&mut w, seed);
+        grant(&mut w, Prop::TeleportControl);
+        let hero = &mut w.arena.actors[w.player_id];
+        (hero.hp, hero.max_hp) = (900, 900);
+        let giant = attacker(&mut w, M::HILL_GIANT, AttackType::Claw, DamageType::Phys);
+        let pony = spawn(&mut w, M::PONY, at(HERO.0, HERO.1));
+        tame(&mut w, pony);
+        let saddle = give(&mut w, pony, K::SADDLE);
+        w.arena.items[saddle].obj.owornmask = WornMask::W_SADDLE.bits();
+        w.arena.items[saddle].buc = Buc::Cursed;
+        w.arena.actors[pony].mon.misc_worn_check |= WornMask::W_SADDLE.bits();
+        w.hero.mount = Some(MountState { steed_id: pony });
+        for (x, y) in (0..9).map(|i| (HERO.0 + i % 3 - 2, HERO.1 + i / 3 - 1)) {
+            set_trap(&mut w, at(x, y), TrapType::Teleport);
+        }
+        set_trap(&mut w, at(HERO.0 - 1, HERO.1), TrapType::Polymorph);
+        w.step_menu_requested(ActionAst::Wait);
+        let rest = serde_json::to_value(&w.attack.asker).unwrap();
+        if rest["steed"].is_null() {
+            continue;
+        }
+        asked += 1;
+        w.arena.actors[pony].mon.mstun = false; // `mhurtle` stunned it already
+        w.attack = serde_json::from_str(&serde_json::to_string(&w.attack).unwrap()).unwrap();
+        let to = at(HERO.0 + 6, HERO.1 + 3);
+        w.step_player_action(ActionAst::Answer(Reply::Position(to)));
+        assert_eq!(w.hero_coord(), to);
+        again += u32::from(w.arena.actors[pony].mon.mstun);
+        assert!(w.arena.actors[giant].hp > 0);
+    }
+    assert!(asked > 4 && (1..asked).contains(&again), "{asked} {again}");
 }
