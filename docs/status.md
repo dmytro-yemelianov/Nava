@@ -13,8 +13,8 @@ The board of M8d is in the git history (`a0e839372`).
 | E0 | rest | Opus | done | `dacaf1b03` | 15 settings, two lists of patterns, every question's default |
 | E3 | beasts | Opus | running | |  |
 | K1 | oracle | Sonnet | running | |  |
-| Q2 | lore | Sonnet | running | | |
-| Q3 | book | Sonnet | running | | |
+| Q2 | lore | Sonnet | running | `fd9154c53` | translated; an Opus reviewer reads it |
+| Q3 | book | Sonnet | running | `ff5cf8a15` | translated; an Opus reviewer reads it |
 | E1 | rest | Opus | running | | |
 | E2 | rest | Opus | running | | |
 | U1 | surface | Sonnet | waits | |  |
