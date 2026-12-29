@@ -278,3 +278,30 @@ fn an_arrow_ends_the_count_that_n_began() {
     let mut a = app(&["number_pad:1"]);
     assert_eq!(searched(&mut a, &[n, KeyCode::Left, four]), 1);
 }
+
+// GR43-14. C: cmd.c getdir, any key bound to a walk, a run or a rush
+#[test]
+fn run_keys_and_enter_name_a_way_at_a_direction() {
+    let way = |options: &[&str], key: KeyEvent| {
+        let mut a = app(options);
+        let prompt = Prompt {
+            id: "question:answer".into(),
+            text: "In what direction?".into(),
+            kind: PromptKind::Direction,
+        };
+        match direction_step(&mut a, &prompt, key) {
+            Some(PromptStep::Answer(answer)) => answer,
+            step => panic!("{step:?}"),
+        }
+    };
+    let west = Answer::Direction(nethacked_types::Direction::West);
+    let south = Answer::Direction(nethacked_types::Direction::South);
+    assert_eq!(way(&[], press(KeyCode::Char('H'))), west);
+    assert_eq!(way(&[], press(KeyCode::Enter)), south);
+    let alt4 = KeyEvent::new(KeyCode::Char('4'), KeyModifiers::ALT);
+    assert_eq!(way(&["number_pad:1"], alt4), west);
+    assert_eq!(
+        way(&["number_pad:1"], press(KeyCode::Enter)),
+        Answer::Cancel
+    );
+}
