@@ -37,11 +37,12 @@ fn worn_where(obj: &ItemRecord) -> WornMask {
 /// C `is_vampshifter(mon)`: the kind it changes from is a vampire.
 // C: mondata.h is_vampshifter
 pub(crate) fn vampshifter(mon: &ActorRecord) -> bool {
-    matches!(&mon.mon.cham, Some(ActorSpecies::Vanilla(c))
-    if matches!(
-        M::from_c_name(c),
-        Some(M::VAMPIRE | M::VAMPIRE_LEADER | M::VLAD_THE_IMPALER)
-    ))
+    matches!(
+        mon.mon.cham,
+        Some(ActorSpecies::Vanilla(
+            M::VAMPIRE | M::VAMPIRE_LEADER | M::VLAD_THE_IMPALER
+        ))
+    )
 }
 
 impl SimulationWorld {

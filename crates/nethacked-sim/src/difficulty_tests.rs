@@ -226,7 +226,7 @@ fn species_follow_the_difficulty() {
             // a shapechanger is born in the form of another species
             let m = &w.arena.actors[id];
             let own = (m.mon.cham.as_ref()).or(m.species.as_ref());
-            let def = own.and_then(|s| w.ruleset.monster_for_species(s));
+            let def = own.and_then(|s| w.ruleset.species_def(*s));
             hardest.1 = hardest.1.max(def.expect("vanilla").difficulty);
         }
     }

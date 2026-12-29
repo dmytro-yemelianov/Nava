@@ -293,7 +293,9 @@ fn an_undone_split_keeps_the_total() {
 
     // eggs that will hatch merge with nothing but the rest of their split
     let hatching = |w: &mut SimulationWorld, id: ItemId| {
-        w.arena.items[id].obj.corpsenm = Some(CorpseSpecies::Vanilla("CHICKATRICE".into()));
+        w.arena.items[id].obj.corpsenm = Some(CorpseSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::CHICKATRICE,
+        ));
         set_hatching(w, id);
         id
     };
@@ -435,10 +437,14 @@ fn a_part_is_offered_its_own_letter_only_if_it_merges_back() {
         let mut w = hero();
         let id = carry(&mut w, kind, 3);
         let item = &mut w.arena.items[id];
-        let species = species.map(|s| CorpseSpecies::Vanilla(s.into()));
+        let species = species.map(|s| {
+            CorpseSpecies::Vanilla(
+                nethacked_data::MonsterSpeciesId::from_c_name(s).expect("a C species"),
+            )
+        });
         match kind {
-            K::CORPSE => item.corpse_species = species.clone(),
-            _ => item.obj.corpsenm = species.clone(),
+            K::CORPSE => item.corpse_species = species,
+            _ => item.obj.corpsenm = species,
         }
         item.obj.lamplit = lit;
         if kind == K::EGG && species.is_some() {

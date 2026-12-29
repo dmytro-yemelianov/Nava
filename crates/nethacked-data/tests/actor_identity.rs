@@ -6,6 +6,16 @@ use rand::{RngCore, SeedableRng};
 
 const AT: Coord = Coord::new_unchecked(10, 10);
 
+fn slot_of(rules: &Ruleset, name: &str) -> u16 {
+    rules
+        .monsters
+        .iter()
+        .find(|m| m.name == name)
+        .unwrap()
+        .slot
+        .0
+}
+
 #[test]
 fn owned_factories_keep_canonical_and_exact_custom_identity_and_fixed_hp() {
     let mut rules = (*Ruleset::vanilla()).clone();
@@ -34,7 +44,9 @@ fn owned_factories_keep_canonical_and_exact_custom_identity_and_fixed_hp() {
         .unwrap();
     assert_eq!(
         canonical.species,
-        Some(ActorSpecies::Vanilla("GIANT_ANT".into()))
+        Some(ActorSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::GIANT_ANT
+        ))
     );
     assert_eq!((canonical.hp, canonical.max_hp), (71, 83));
     canonical.name = "red dragon".into();
@@ -42,11 +54,15 @@ fn owned_factories_keep_canonical_and_exact_custom_identity_and_fixed_hp() {
         rules.monster_for_actor(&canonical).unwrap().name,
         "Owned ant"
     );
-    let mut custom_actor =
-        rules.create_monster_record_from_def(&custom, AT, Default::default(), &mut rng);
+    let mut custom_actor = rules.create_monster_record_from_def(
+        rules.monsters.last().unwrap(),
+        AT,
+        Default::default(),
+        &mut rng,
+    );
     assert_eq!(
         custom_actor.species,
-        Some(ActorSpecies::Custom("ghost of pack beast".into()))
+        Some(ActorSpecies::Custom(slot_of(&rules, &custom.name)))
     );
     custom_actor.name = "Owned ant".into();
     assert_eq!(rules.monster_for_actor(&custom_actor), Some(&custom));
@@ -57,14 +73,16 @@ fn owned_factories_keep_canonical_and_exact_custom_identity_and_fixed_hp() {
         .unwrap();
     assert_eq!(
         corpse.corpse_species,
-        Some(CorpseSpecies::Vanilla("GIANT_ANT".into()))
+        Some(CorpseSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::GIANT_ANT
+        ))
     );
     let corpse = rules
         .create_corpse_record_for_actor(&custom_actor, ItemLocation::Floor(AT))
         .unwrap();
     assert_eq!(
         corpse.corpse_species,
-        Some(CorpseSpecies::Custom(custom.name.clone()))
+        Some(CorpseSpecies::Custom(slot_of(&rules, &custom.name)))
     );
     rules
         .monsters
@@ -72,9 +90,11 @@ fn owned_factories_keep_canonical_and_exact_custom_identity_and_fixed_hp() {
     rules.reindex();
     assert!(rules.monster_for_actor(&canonical).is_none());
     assert!(rules.monster_for_actor(&custom_actor).is_none());
-    canonical.species = Some(ActorSpecies::Vanilla("MISSING".into()));
+    canonical.species = Some(ActorSpecies::Custom(u16::MAX));
     assert!(rules.monster_for_actor(&canonical).is_none());
-    custom_actor.species = Some(ActorSpecies::Custom("red dragon".into()));
+    custom_actor.species = Some(ActorSpecies::Custom(
+        rules.monster("red dragon").unwrap().slot.0,
+    ));
     assert!(rules.monster_for_actor(&custom_actor).is_none()); // custom cannot become canonical
 }
 
@@ -103,6 +123,11 @@ fn legacy_load_omits_identity_and_preserves_canonical_json_and_decorations() {
     let actor: ActorRecord = serde_json::from_value(old).unwrap();
     assert_eq!(rules.monster_for_actor(&actor).unwrap().id, Some(M::GHOST));
     let ghost = create_ghost_record("old hero", 7, 61, AT);
-    assert_eq!(ghost.species, Some(ActorSpecies::Vanilla("GHOST".into())));
+    assert_eq!(
+        ghost.species,
+        Some(ActorSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::GHOST
+        ))
+    );
     assert_eq!((ghost.level, ghost.hp, ghost.max_hp), (7, 61, 61));
 }

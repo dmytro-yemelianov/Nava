@@ -6,6 +6,7 @@
 //! depend on table order.
 
 /// Define an index newtype with C-name (de)serialization.
+#[macro_export]
 macro_rules! c_id {
     ($ty:ident, $count:expr) => {
         #[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]

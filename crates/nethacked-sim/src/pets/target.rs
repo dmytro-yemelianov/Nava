@@ -218,7 +218,7 @@ impl SimulationWorld {
             return m_lev;
         }
         let cham = self.arena.actors[mon].mon.cham.as_ref();
-        let own = cham.and_then(|c| self.ruleset.monster_for_species(c));
+        let own = cham.and_then(|c| self.ruleset.species_def(*c));
         let Some(base) = own.map(|d| i64::from(d.level)) else {
             return m_lev;
         };

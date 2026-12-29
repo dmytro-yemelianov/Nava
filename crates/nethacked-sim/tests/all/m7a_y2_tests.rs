@@ -98,7 +98,9 @@ fn a_revived_shapechanger_changes_its_shape_again() {
     let (w, new) = killed_and_revived(M::CHAMELEON);
     assert_eq!(
         w.arena.actors[new].mon.cham,
-        Some(ActorSpecies::Vanilla("CHAMELEON".into()))
+        Some(ActorSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::CHAMELEON
+        ))
     );
 }
 

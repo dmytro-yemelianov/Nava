@@ -158,9 +158,9 @@ impl SimulationWorld {
 /// C `is_vampshifter(mon)` (monst.h): a vampire by birth, whatever its shape.
 // C: monst.h is_vampshifter
 fn vampshifter(mon: &ActorRecord) -> bool {
-    let Some(ActorSpecies::Vanilla(cham)) = &mon.mon.cham else {
+    let Some(ActorSpecies::Vanilla(cham)) = mon.mon.cham else {
         return false;
     };
     let vampires = [M::VAMPIRE, M::VAMPIRE_LEADER, M::VLAD_THE_IMPALER];
-    M::from_c_name(cham).is_some_and(|c| vampires.contains(&c))
+    vampires.contains(&cham)
 }

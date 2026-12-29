@@ -6,6 +6,7 @@ use std::collections::HashSet;
 use nethacked_arena::{ActorId, ActorRecord, MApType};
 use nethacked_data::{monster_color, MonsterDef, MonsterSpeciesId, NO_COLOR};
 use nethacked_dungeon::Shown as Imagined;
+use nethacked_dungeon::{Grid, Squares};
 use nethacked_types::{Coord, COLNO, ROWNO};
 use serde::{Deserialize, Serialize};
 
@@ -127,30 +128,9 @@ pub fn shown_under_water(world: &SimulationWorld, at: Coord) -> bool {
 }
 
 /// `SimulationWorld::compute_perception`: cells in sight, monsters sensed.
-type Perception = (HashSet<Coord>, HashSet<ActorId>);
+type Perception = (Squares, HashSet<ActorId>);
 
 type Glyph = (char, u8);
-
-/// One value per map cell: the screen reads it without hashing.
-struct Grid<T>(Vec<T>);
-
-impl<T: Clone> Grid<T> {
-    fn filled(value: T) -> Self {
-        Self(vec![value; COLNO * ROWNO])
-    }
-
-    fn of(items: impl IntoIterator<Item = (Coord, T)>, empty: T) -> Self {
-        let mut grid = Self::filled(empty);
-        for (c, value) in items {
-            grid.0[c.y * COLNO + c.x] = value;
-        }
-        grid
-    }
-
-    fn at(&self, c: Coord) -> &T {
-        &self.0[c.y * COLNO + c.x]
-    }
-}
 
 /// What the hero perceives, gathered once per screen.
 struct View<'a> {
@@ -190,7 +170,7 @@ impl<'a> View<'a> {
         });
         let objects = world.floor_object_glyphs().into_iter();
         let traps = world.level.traps.keys().map(|&c| (c, world.trap_glyph(c)));
-        let memory = world.level.memory.iter().map(|(&c, &g)| (c, Some(g)));
+        let memory = world.level.memory.iter().map(|(c, &g)| (c, Some(g)));
         let warnings = world.warnings().into_iter();
         // C display_self: not drawn when the hero cannot spot herself
         let hero = world
@@ -200,7 +180,7 @@ impl<'a> View<'a> {
             .filter(|_| world.canspotself());
         Self {
             world,
-            seen: Grid::of(seen.into_iter().map(|c| (c, true)), false),
+            seen: Grid::of(seen.iter().map(|c| (c, true)), false),
             hero: hero.map(|h| (h.coord, hero_glyph(world))),
             monsters: Grid::of(monsters, None),
             warnings: Grid::of(
@@ -339,7 +319,7 @@ fn def_glyph(def: Option<&MonsterDef>) -> Glyph {
 pub fn worm_tails(
     world: &SimulationWorld,
     sensed: &HashSet<ActorId>,
-    seen: &HashSet<Coord>,
+    seen: &Squares,
 ) -> Vec<(Coord, bool)> {
     let mut out = Vec::new();
     for &id in sensed.iter().filter(|&&id| id != world.player_id) {
@@ -354,7 +334,7 @@ pub fn worm_tails(
         for &c in segments
             .iter()
             .skip(1)
-            .filter(|c| c.x != 0 && seen.contains(c))
+            .filter(|c| c.x != 0 && seen.contains(**c))
         {
             out.push((c, tame));
         }

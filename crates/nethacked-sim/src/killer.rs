@@ -90,7 +90,7 @@ impl SimulationWorld {
     fn imitates(&self, mon: &ActorRecord) -> Option<String> {
         let mptr = self.ruleset.monster_for_actor(mon)?;
         let cham = mon.mon.cham.as_ref();
-        let champtr = cham.map_or(Some(mptr), |c| self.ruleset.monster_for_species(c))?;
+        let champtr = cham.map_or(Some(mptr), |c| self.ruleset.species_def(*c))?;
         let mimicker = mon.mon.m_ap_type == MApType::Monster;
         if !mimicker && mptr.id == champtr.id {
             return None;

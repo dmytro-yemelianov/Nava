@@ -265,7 +265,9 @@ fn a_wraith_corpse_gives_a_level() {
         .ruleset
         .create_item_record("corpse", at, Buc::Uncursed)
         .unwrap();
-    corpse.corpse_species = Some(CorpseSpecies::Vanilla("WRAITH".into()));
+    corpse.corpse_species = Some(CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::WRAITH,
+    ));
     let corpse = w.arena.spawn_item(corpse);
     let pack = w.arena.items_carried_by(w.player_id);
     let idx = pack.iter().position(|&i| i == corpse).unwrap();

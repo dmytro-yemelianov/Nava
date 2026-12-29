@@ -416,10 +416,10 @@ fn absent_migration_body_samples_active_then_cache_in_exact_order_and_modern_own
     let frozen = corpse(&mut w, M::JACKAL, ItemLocation::InContainer(ice), 7);
     let never = corpse(&mut w, M::LICHEN, ItemLocation::Limbo, 7);
     let unresolved = corpse(&mut w, M::JACKAL, ItemLocation::Limbo, 7);
-    w.arena.items[unresolved].corpse_species = Some(CorpseSpecies::Vanilla("MISSING".into()));
+    w.arena.items[unresolved].corpse_species = Some(CorpseSpecies::Custom(u16::MAX));
     let race = corpse(&mut w, M::HUMAN, ItemLocation::Limbo, 19);
     w.arena.items[race].corpse_species = None;
-    w.arena.items[race].corpse_race = Some("human".into());
+    w.arena.items[race].corpse_race = Some(nethacked_data::RaceId::Human);
     let unspecified = corpse(&mut w, M::HUMAN, ItemLocation::Limbo, 7);
     w.arena.items[unspecified].corpse_species = Some(CorpseSpecies::Unspecified);
     assert_eq!(
@@ -574,7 +574,9 @@ fn absent_frozen_never_and_bad_body_keys_draw_nothing_after_owned_tag_restoratio
     let frozen = corpse(&mut w, M::JACKAL, ItemLocation::InContainer(ice), 7);
     let never = corpse(&mut w, M::LICHEN, ItemLocation::Limbo, 7);
     let bad = corpse(&mut w, M::JACKAL, ItemLocation::Limbo, 7);
-    w.arena.items[bad].corpse_species = Some(CorpseSpecies::Custom("jackal".into())); // vanilla is not custom
+    w.arena.items[bad].corpse_species = Some(CorpseSpecies::Custom(
+        w.ruleset.monster("jackal").unwrap().slot.0,
+    )); // vanilla is not custom
     let items = vec![
         (ice, w.arena.items[ice].clone()),
         (frozen, w.arena.items[frozen].clone()),

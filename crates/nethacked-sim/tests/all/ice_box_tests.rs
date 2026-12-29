@@ -79,7 +79,9 @@ fn nested_ice_ancestry_freezes_existing_age_and_removal_resumes_across_save() {
         SimulationWorld::from_save_json(&save, world.ruleset.clone(), &world.ruleset_ref).unwrap();
     assert_eq!(
         loaded.arena.items[frozen].corpse_species,
-        Some(CorpseSpecies::Vanilla("HUMAN".into()))
+        Some(CorpseSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::HUMAN
+        ))
     );
     for w in [&mut world, &mut loaded] {
         // Moving the intermediate sack out resumes the descendant's age.
@@ -226,7 +228,7 @@ fn missing_new_record_fields_load_and_legacy_race_corpses_age() {
     let loaded: nethacked_arena::ItemRecord = serde_json::from_value(value).unwrap();
     assert_eq!(loaded.corpse_species, None);
     assert!(!loaded.is_ice_box);
-    assert_eq!(loaded.corpse_race.as_deref(), Some("human"));
+    assert_eq!(loaded.corpse_race, Some(nethacked_data::RaceId::Human));
     let mut arena = EntityArena::default();
     let id = arena.spawn_item(loaded);
     arena.advance_corpse_ages();

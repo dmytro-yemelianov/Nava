@@ -289,6 +289,8 @@ fn corpse_fallback_and_no_entropy_cases() {
     // No eligible fallback: all 256 attempts fail, followed by no initial recipe.
     rules.monsters.retain(|d| d.name == "final specimen");
     rules.reindex();
+    // The species is a place in the rules, which the cut list has moved.
+    let actor = rules.monsters[0].create_record_with_hp(coord(), 0, 7, 3);
     assert_eq!(prove_corpse(&rules, &actor, ctx, 2), 256);
     rules.monsters[0].gen_flags.push("nocorpse".into());
     rules.reindex();

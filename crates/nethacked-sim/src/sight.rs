@@ -110,9 +110,9 @@ impl SimulationWorld {
     /// The squares in sight and the monsters the hero spots (C `cansee`,
     /// `canspotmon`), as the map shows them: C has done a recalculation that
     /// is due before it waits for a command.
-    pub fn compute_perception(&self) -> (HashSet<Coord>, HashSet<ActorId>) {
+    pub fn compute_perception(&self) -> (Squares, HashSet<ActorId>) {
         if !self.arena.actors.contains_key(self.player_id) {
-            return (HashSet::new(), HashSet::new());
+            return (Squares::default(), HashSet::new());
         }
         let due = self.vision.full_recalc || self.vision.glowing != self.moving_lights();
         let view = match due {
@@ -132,9 +132,7 @@ impl SimulationWorld {
             })
             .map(|(id, _)| id)
             .collect();
-        let mut squares = HashSet::with_capacity(view.cansee.len());
-        squares.extend(view.cansee.iter());
-        (squares, spotted)
+        (view.cansee, spotted)
     }
 
     /// C `couldsee(x, y)` (vision.h): a clear path from the hero to `c`,

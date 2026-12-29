@@ -195,8 +195,8 @@ fn the_missiles_of_the_traces_hit_or_miss_the_hero_as_in_c() {
 fn knockback_call(w: &mut SimulationWorld, a: &CallArgs) -> CallOutcome {
     let magr = a.actor(w, "magr").expect("the attacker");
     let mdef = a.actor(w, "mdef").expect("the defender");
-    let species = w.arena.actors[magr].species.clone().expect("a species");
-    let def = w.ruleset.monster_for_species(&species).expect("its data");
+    let species = w.arena.actors[magr].species.expect("a species");
+    let def = w.ruleset.species_def(species).expect("its data");
     let dice = |x: &&Attack| i64::from(x.n) == a.int("damn") && i64::from(x.d) == a.int("damd");
     let mattk = *def
         .attacks
@@ -394,8 +394,8 @@ fn a_cobra_spits_blinding_venom() {
     let mut w = walk::room();
     target(&mut w, true);
     let cobra = foe(&mut w, "cobra", at(27, 10));
-    let species = w.arena.actors[cobra].species.clone().unwrap();
-    let def = w.ruleset.monster_for_species(&species).unwrap();
+    let species = w.arena.actors[cobra].species.unwrap();
+    let def = w.ruleset.species_def(species).unwrap();
     let spit = *def
         .attacks
         .iter()
@@ -457,8 +457,8 @@ fn an_unseeing_archer_shoots_where_it_guesses() {
 fn giant(w: &mut SimulationWorld) -> (ActorId, Attack) {
     let here = w.hero_coord();
     let giant = foe(w, "hill giant", at(here.x + 1, here.y));
-    let species = w.arena.actors[giant].species.clone().unwrap();
-    let def = w.ruleset.monster_for_species(&species).unwrap();
+    let species = w.arena.actors[giant].species.unwrap();
+    let def = w.ruleset.species_def(species).unwrap();
     let blow = *def
         .attacks
         .iter()

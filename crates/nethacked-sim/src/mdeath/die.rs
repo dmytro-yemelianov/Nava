@@ -154,7 +154,7 @@ impl SimulationWorld {
     fn true_form_at_death(&mut self, mon: ActorId) {
         let cham = self.arena.actors[mon].mon.cham.take();
         let rules = std::sync::Arc::clone(&self.ruleset);
-        let own = cham.as_ref().and_then(|c| rules.monster_for_species(c));
+        let own = cham.as_ref().and_then(|c| rules.species_def(*c));
         if let Some(def) = own {
             let m = rules.monsters.iter().position(|d| std::ptr::eq(d, def));
             if let Some(m) = m {

@@ -35,7 +35,7 @@ fn armed(seed: u64, pm: M, kind: K, spe: i8) -> (SimulationWorld, ActorId, ItemI
 }
 
 fn species(w: &mut SimulationWorld, obj: ItemId, pm: M) {
-    let of = CorpseSpecies::Vanilla(pm.c_name().to_owned());
+    let of = CorpseSpecies::Vanilla(pm);
     let item = &mut w.arena.items[obj];
     match item.is_corpse() {
         true => item.corpse_species = Some(of),

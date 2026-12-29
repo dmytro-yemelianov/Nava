@@ -4,7 +4,7 @@
 #![allow(dead_code)]
 
 use nethacked_arena::{CorpseSpecies, ItemId, ItemLocation, ItemRecord};
-use nethacked_data::{item_archetype_by_name, objclass, ItemKindId, MonsterSpeciesId, ObjIdx};
+use nethacked_data::{item_archetype_by_name, objclass, ItemKindId, ObjIdx};
 use nethacked_data::{CharacterConfig, RaceId, RoleId};
 use nethacked_replay::{self as oracle, probe_field, Draw, Trace, TraceEvent};
 use nethacked_sim::SimulationWorld;
@@ -84,10 +84,7 @@ pub fn objects(t: &Trace) -> Vec<Made> {
 /// C `corpsenm` as the probe prints it, for the types that have a species.
 fn corpsenm(item: &ItemRecord) -> i64 {
     match item.corpse_species.as_ref().or(item.obj.corpsenm.as_ref()) {
-        Some(CorpseSpecies::Vanilla(key)) => {
-            let id = MonsterSpeciesId::from_c_name(key).expect("a C species");
-            id.index() as i64
-        }
+        Some(CorpseSpecies::Vanilla(id)) => id.index() as i64,
         _ => -1,
     }
 }

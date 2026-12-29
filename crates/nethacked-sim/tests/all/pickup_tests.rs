@@ -358,7 +358,7 @@ fn a_bare_hand_on_a_cockatrice_corpse_is_fatal() {
             w.setworn(Some(gloves), nethacked_sim::WornMask::W_ARMG);
         }
         let corpse = floor(&mut w, K::CORPSE, 1, HERE);
-        let species = MonsterSpeciesId::COCKATRICE.c_name().into();
+        let species = MonsterSpeciesId::COCKATRICE;
         w.arena.items[corpse].corpse_species = Some(CorpseSpecies::Vanilla(species));
         let said = act(&mut w, ActionAst::PickUp);
         if gloves {

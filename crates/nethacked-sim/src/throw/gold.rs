@@ -162,7 +162,7 @@ impl SimulationWorld {
         if !guard && self.rn2(4) == 0 {
             self.setmangry(mtmp, true, events); // not always pleasing
         }
-        if self.compute_perception().0.contains(&mon.coord) {
+        if self.compute_perception().0.contains(mon.coord) {
             let who = self.mon_nam(&mon);
             let line = if was_sleeping {
                 Messages::awakens_and_catches_the_gold(&who, self.locale)

@@ -240,7 +240,9 @@ fn actual_zap_count_one_two_eight_renamed_owned_values_and_native_turn_order() {
             assert_eq!(actor.name, "Owned candidate");
             assert_eq!(
                 actor.species,
-                Some(ActorSpecies::Custom("owned candidate".into()))
+                Some(ActorSpecies::Custom(
+                    w.ruleset.monster("owned candidate").unwrap().slot.0
+                ))
             );
             assert_eq!(actor.sex, Some(ActorSex::Female));
             assert!(!actor.is_peaceful);
@@ -306,7 +308,9 @@ fn custom_original_wallwalk_terrain_override_precedes_selected_species_compatibi
         .iter_mut()
         .find(|d| d.id == RoleId::Healer)
         .unwrap()
-        .original_monster = Some(ActorSpecies::Custom("custom original".into()));
+        .original_monster = Some(nethacked_data::ruleset::SpeciesKey::Custom(
+        "custom original".into(),
+    ));
     rs.reindex();
     let mut w = world(rs, seed_for(1));
     w.level = nethacked_dungeon::DungeonLevel::new_solid(Tile::Stone);
@@ -429,7 +433,9 @@ fn custom_original_scary_phase_fallback_and_selected_species_ward_check_stay_dis
         .iter_mut()
         .find(|r| r.id == RoleId::Healer)
         .unwrap()
-        .original_monster = Some(ActorSpecies::Custom("ward-sensitive original".into()));
+        .original_monster = Some(nethacked_data::ruleset::SpeciesKey::Custom(
+        "ward-sensitive original".into(),
+    ));
     rs.reindex();
     let mut w = world(rs, seed_for(1));
     for y in 0..ROWNO {
@@ -551,7 +557,9 @@ fn a_hero_without_a_species_makes_the_monster_as_a_human_would() {
                         .iter_mut()
                         .find(|r| r.id == RoleId::Healer)
                         .unwrap()
-                        .original_monster = Some(ActorSpecies::Custom("missing".into()))
+                        .original_monster = Some(nethacked_data::ruleset::SpeciesKey::Custom(
+                        "missing".into(),
+                    ))
                 }
             }
             rs.reindex();
@@ -664,7 +672,12 @@ fn canonical_renamed_selected_species_owned_peace_override_precedes_hostility_wi
     zap(&mut w);
     let a = &actors(&w)[0].1;
     assert_eq!((a.coord, a.hp, a.is_peaceful), (c, expected_hp, true));
-    assert_eq!(a.species, Some(ActorSpecies::Vanilla("GIANT_ANT".into())));
+    assert_eq!(
+        a.species,
+        Some(ActorSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::GIANT_ANT
+        ))
+    );
     assert_eq!(a.name, "Owned candidate");
     assert_eq!(w.rng, oracle);
 }

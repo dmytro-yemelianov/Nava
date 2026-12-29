@@ -38,7 +38,9 @@ fn unknown(sim: &mut SimulationWorld, kind: K) -> ItemId {
 fn corpse(sim: &mut SimulationWorld, pm: &str, quan: u32) -> ItemId {
     let id = known(sim, K::CORPSE);
     let item = &mut sim.arena.items[id];
-    item.corpse_species = Some(CorpseSpecies::Vanilla(pm.into()));
+    item.corpse_species = Some(CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::from_c_name(pm).expect("a C species"),
+    ));
     item.quantity = quan;
     id
 }
@@ -249,7 +251,9 @@ fn minimal_name_is_the_object_at_a_glance() {
     assert_eq!(sim.minimal_xname(potion), format!("{look} potion"));
 
     let statue = known(&mut sim, K::STATUE);
-    sim.arena.items[statue].obj.corpsenm = Some(CorpseSpecies::Vanilla("GNOME".into()));
+    sim.arena.items[statue].obj.corpsenm = Some(CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::GNOME,
+    ));
     assert_eq!(sim.minimal_xname(statue), "statue");
     let newt = corpse(&mut sim, "NEWT", 1);
     assert_eq!(sim.minimal_xname(newt), "corpse");

@@ -93,7 +93,7 @@ impl SimulationWorld {
         if !self.is_rogue_level() {
             return;
         }
-        let mut known: Vec<Coord> = self.level.last_seen.keys().copied().collect();
+        let mut known: Vec<Coord> = self.level.last_seen.keys().collect();
         known.retain(|&at| !self.cansee(at));
         for at in known {
             self.forget_dark_floor(at);

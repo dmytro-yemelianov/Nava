@@ -558,7 +558,7 @@ fn a_purple_worm_swallows_a_monster_whole() {
 fn a_vampire_that_rises_from_a_fog_cloud_expels_her() {
     let mut w = lit_room();
     let fog = spawn(&mut w, M::FOG_CLOUD, east());
-    let vampire = nethacked_arena::ActorSpecies::Vanilla("VAMPIRE".into());
+    let vampire = nethacked_arena::ActorSpecies::Vanilla(nethacked_data::MonsterSpeciesId::VAMPIRE);
     w.arena.actors[fog].mon.cham = Some(vampire);
     let mattk = attack(AttackType::Engulf, DamageType::Phys, 1, 6);
     swallowed_by(&mut w, fog, &mattk);

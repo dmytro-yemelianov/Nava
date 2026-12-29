@@ -10,3 +10,5 @@ pub mod circles;
 pub mod version;
 /// C's monster resistance bits (monflag.h).
 pub mod mresist;
+/// C's monster species ids (monsters.h `PM_*`).
+pub mod monster_id;

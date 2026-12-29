@@ -14,16 +14,12 @@ pub struct Allowed {
     pub aligns: &'static [Alignment],
 }
 
-/// Player Character Races.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-pub enum RaceId {
-    #[default]
-    Human,
-    Elf,
-    Dwarf,
-    Gnome,
-    Orc,
+pub use nethacked_types::RaceId;
+
+/// What a race may choose, as [`RoleId::allowed`] is for a role.
+pub trait RaceAllowed {
+    /// C `races[].allow`.
+    fn allowed(self) -> Allowed;
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]

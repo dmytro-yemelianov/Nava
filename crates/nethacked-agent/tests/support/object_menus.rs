@@ -77,7 +77,9 @@ pub fn stage() -> SimulationWorld {
     ] {
         let id = lay(&mut w, count, kind, spe);
         if kind == K::CORPSE {
-            w.arena.items[id].corpse_species = Some(CorpseSpecies::Vanilla("NEWT".into()));
+            w.arena.items[id].corpse_species = Some(CorpseSpecies::Vanilla(
+                nethacked_data::MonsterSpeciesId::NEWT,
+            ));
         }
     }
     w

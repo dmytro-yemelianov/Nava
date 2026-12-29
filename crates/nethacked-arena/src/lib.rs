@@ -3,6 +3,7 @@
 //! Replaces NetHack's intrusive `union vptrs` and linked lists with type-safe generational handles.
 
 use nethacked_types::{Alignment, Buc, Coord, Intrinsics, ItemClass, MonsterAbility};
+use nethacked_types::{MonsterSpeciesId, RaceId};
 use serde::{Deserialize, Serialize};
 
 pub use nethacked_types::{ActorId, ItemDefinition, ItemId, LevelId};
@@ -13,6 +14,7 @@ mod chain;
 pub use chain::*; // the piles, weights and inventory order
 mod obj_state;
 pub use obj_state::{HowLost, ObjState};
+mod race_word;
 mod slots;
 pub use slots::Slots;
 
@@ -37,14 +39,14 @@ pub enum ItemLocation {
 }
 
 /// Stable species identity, independent of table order and display names.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum CorpseSpecies {
     /// Explicit corpse factory without supplied species (no invented identity).
     Unspecified,
-    /// Canonical C PM_* symbol, with its prefix omitted.
-    Vanilla(String),
-    /// Owned ruleset key for a pack-added species.
-    Custom(String),
+    /// One of C's species, saved as its PM_* name without the prefix.
+    Vanilla(MonsterSpeciesId),
+    /// A pack's own species: its place in the rules' monsters.
+    Custom(u16),
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -81,7 +83,8 @@ pub struct ItemRecord {
     pub corpse_no_revive: bool,
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub is_ice_box: bool,
-    pub corpse_race: Option<String>,
+    #[serde(default, with = "race_word")]
+    pub corpse_race: Option<RaceId>,
     pub corpse_age: u32,
     pub rot_threshold: u32,
     /// Times recharged (C `obj->recharged`, read.c:729); distinct from `erosion`.
@@ -132,13 +135,13 @@ fn is_zero(value: &u64) -> bool {
     *value == 0
 }
 
-/// Persisted species key; display names may change independently.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+/// Persisted species id; display names may change independently.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ActorSpecies {
-    /// Canonical C PM_* symbol, without its prefix.
-    Vanilla(String),
-    /// Case-normalized exact owned definition name, without runtime decorations.
-    Custom(String),
+    /// One of C's species, saved as its PM_* name without the prefix.
+    Vanilla(MonsterSpeciesId),
+    /// A pack's own species: its place in the rules' monsters.
+    Custom(u16),
 }
 
 /// Actual persisted actor sex; absence records a legacy or unsupplied unknown.

@@ -6,6 +6,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeSet, HashMap};
 use std::sync::atomic::{AtomicU64, Ordering};
 
+use crate::grid::Grid;
 use crate::last_seen::LastSeen;
 pub use crate::level_flags::LevelFlags;
 pub use crate::level_rooms::SqRoom;
@@ -138,22 +139,22 @@ pub struct DungeonLevel {
     pub shortsighted: bool,
     /// What the hero remembers of each cell it has seen: glyph and C colour
     /// (C `levl[x][y].glyph`). It travels with the level.
-    #[serde(default, with = "coord_map")]
-    pub memory: HashMap<Coord, (char, u8)>,
+    #[serde(default)]
+    pub memory: Grid<Option<(char, u8)>>,
     /// The squares of `memory` that remember what a mimic posed as; [`DungeonLevel::remember`]
     /// writes both.
-    #[serde(default, with = "coord_map", skip_serializing_if = "HashMap::is_empty")]
-    pub posed: HashMap<Coord, Posed>,
+    #[serde(default, skip_serializing_if = "Grid::is_empty")]
+    pub posed: Grid<Option<Posed>>,
     /// The squares the display drew otherwise than what lies there.
-    #[serde(default, with = "coord_map", skip_serializing_if = "HashMap::is_empty")]
-    pub shown: HashMap<Coord, Shown>,
+    #[serde(default, skip_serializing_if = "Grid::is_empty")]
+    pub shown: Grid<Option<Shown>>,
     /// The random object that a hallucinating hero remembers where she saw a
     /// mimic play one (C `levl[x][y].glyph`), also under the monster `shown`.
-    #[serde(default, with = "coord_map", skip_serializing_if = "HashMap::is_empty")]
-    pub imagined_objects: HashMap<Coord, Shown>,
+    #[serde(default, skip_serializing_if = "Grid::is_empty")]
+    pub imagined_objects: Grid<Option<Shown>>,
     /// What the hero last saw of each square of `memory`: written and forgotten with its glyph.
-    #[serde(default, with = "coord_map", skip_serializing_if = "HashMap::is_empty")]
-    pub last_seen: HashMap<Coord, LastSeen>,
+    #[serde(default, skip_serializing_if = "Grid::is_empty")]
+    pub last_seen: Grid<Option<LastSeen>>,
     /// C `svu.updest`: where a hero arriving from below by other means than
     /// stairs lands (inclusive bounds); `None` (C `lx == 0`) is anywhere.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -188,8 +189,8 @@ pub struct DungeonLevel {
     #[serde(default, skip_serializing_if = "is_zero_usize")]
     pub nroom: usize,
     /// C `levl[x][y].roomno`, `.edge`, `.horizontal` of the squares that have any.
-    #[serde(default, with = "coord_map", skip_serializing_if = "HashMap::is_empty")]
-    pub sq: HashMap<Coord, SqRoom>,
+    #[serde(default, skip_serializing_if = "Grid::is_empty")]
+    pub sq: Grid<Option<SqRoom>>,
     /// C `level.flags` of `struct levelflags` that tell what the level holds.
     #[serde(default, skip_serializing_if = "LevelFlags::is_default")]
     pub flags: LevelFlags,
@@ -255,11 +256,11 @@ impl DungeonLevel {
             is_dark: false,
             no_teleport: false,
             shortsighted: false,
-            memory: HashMap::new(),
-            posed: HashMap::new(),
-            shown: HashMap::new(),
-            imagined_objects: HashMap::new(),
-            last_seen: HashMap::new(),
+            memory: Grid::new(),
+            posed: Grid::new(),
+            shown: Grid::new(),
+            imagined_objects: Grid::new(),
+            last_seen: Grid::new(),
             updest: None,
             dndest: None,
             bonesinfo: Vec::new(),
@@ -269,7 +270,7 @@ impl DungeonLevel {
             revision: new_revisions(),
             doors: Vec::new(),
             nroom: 0,
-            sq: HashMap::new(),
+            sq: Grid::new(),
             flags: LevelFlags::default(),
             damagelist: Vec::new(),
             billobjs: Vec::new(),

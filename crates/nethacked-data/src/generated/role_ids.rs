@@ -58,9 +58,8 @@ impl RoleId {
     }
 }
 
-impl RaceId {
-    /// C `races[].allow`.
-    pub fn allowed(self) -> Allowed {
+impl RaceAllowed for RaceId {
+    fn allowed(self) -> Allowed {
         match self {
             RaceId::Human => Allowed { races: &[RaceId::Human], genders: &[Gender::Male, Gender::Female], aligns: &[Alignment::Lawful, Alignment::Neutral, Alignment::Chaotic] },
             RaceId::Elf => Allowed { races: &[RaceId::Elf], genders: &[Gender::Male, Gender::Female], aligns: &[Alignment::Chaotic] },

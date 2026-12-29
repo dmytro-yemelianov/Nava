@@ -356,7 +356,9 @@ fn the_minimal_name_is_for_debugging() {
     assert_eq!(w.minimal_monnam(mon, false), "peaceful wolf <8,5>");
     w.arena.actors[mon].is_tame = true;
     w.arena.actors[mon].sex = Some(ActorSex::Female);
-    w.arena.actors[mon].mon.cham = Some(nethacked_arena::ActorSpecies::Vanilla("VAMPIRE".into()));
+    w.arena.actors[mon].mon.cham = Some(nethacked_arena::ActorSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::VAMPIRE,
+    ));
     assert_eq!(w.minimal_monnam(mon, true), "tame wolf <8,5>{vampire}");
     // the worm alone on a square: it is the monster found there, so its head is named
     let worm = spawn(&mut w, Pm::LONG_WORM, at(12, 5));

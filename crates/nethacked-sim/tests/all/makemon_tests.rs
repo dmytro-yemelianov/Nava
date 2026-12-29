@@ -411,7 +411,7 @@ fn sokoban_takes_no_giant_at_the_first_try() {
             let mut w = at_level(10, seed);
             (w.current_branch, w.depth) = (branch, 12);
             let mon = w.makemon(None, Some(THERE), MmFlags::NOGRP, &mut Vec::new());
-            let glyph = w.arena.actors[mon.unwrap()].species.clone();
+            let glyph = w.arena.actors[mon.unwrap()].species;
             let def = w
                 .ruleset
                 .monsters

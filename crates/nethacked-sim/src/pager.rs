@@ -110,7 +110,7 @@ impl SimulationWorld {
         let top = self.arena.items_at_floor(at).first().copied();
         self.hallucination()
             && top.is_some_and(|id| self.otyp(id) == Some(K::STATUE))
-            && self.compute_perception().0.contains(&at)
+            && self.compute_perception().0.contains(at)
     }
 
     /// An object that the map still shows at `at` and that no longer lies there: one of its

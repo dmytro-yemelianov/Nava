@@ -473,10 +473,10 @@ fn a_planted_difference_in_a_door_edge_orientation_or_room_number_is_found() {
     let w = end_world("level-door-02");
     let mut doors: Vec<Coord> = (w.level.sq.iter())
         .filter(|(c, _)| {
-            let tile = w.level.get_tile(**c);
+            let tile = w.level.get_tile(*c);
             matches!(tile, Tile::Door { state, .. } if *state != DoorState::NoDoor)
         })
-        .map(|(c, _)| *c)
+        .map(|(c, _)| c)
         .collect();
     doors.sort_by_key(|c| (c.x, c.y));
     let c = *doors.first().expect("a door");

@@ -64,7 +64,7 @@ fn a_keeper_who_is_a_vampire_is_imagined_as_he_lapidifies() {
         let eshk = w.arena.actors[shk].mon.eshk.clone();
         let m = &mut w.arena.actors[fog].mon;
         (m.isshk, m.eshk) = (true, eshk);
-        m.cham = Some(ActorSpecies::Vanilla(M::VAMPIRE.c_name().into()));
+        m.cham = Some(ActorSpecies::Vanilla(M::VAMPIRE));
         w.hero.afflictions.transient.hallucinating = hallu;
         // newcham draws after the name
         w.attach_open_tape(if hallu > 0 { name_draws() } else { Vec::new() });

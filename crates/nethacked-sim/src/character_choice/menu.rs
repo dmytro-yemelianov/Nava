@@ -5,6 +5,7 @@ use nethacked_data::choice_ok::{
     align_adj, gender_adj, stats_of, Parts, ALIGNS, GENDERS, RACE_IDS,
 };
 use nethacked_data::role_tables::race_stats;
+use nethacked_data::roles::RaceAllowed;
 use nethacked_data::{Gender, RaceId, RoleId};
 use nethacked_i18n::role_choice::{Facet, Forced};
 use nethacked_i18n::Messages;
