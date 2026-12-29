@@ -9,8 +9,8 @@ Latest release: [v1.0.0](https://github.com/dmytro-yemelianov/NetHackED/releases
 | P review | orchestrator | Opus | done | | 15 findings, all put into the plan |
 | P1 | book | Sonnet | done | `7a7531689` | the Python module and the Gym environment are gone |
 | O1 | oracle | Sonnet | running | | |
-| W1 | surface | Sonnet | running | | |
-| W2 | surface | Sonnet | running | | |
+| W1 | surface | Sonnet | done | `a53b8acce` | `Session::view()`, 149 lines, gives out no world and no engine id |
+| W2 | surface | Sonnet | done | `3ca46043a` | the page and the terminal read the view; the page's JSON is byte for byte the same |
 | I1 | sim | Sonnet | ready | | |
 | I2 | sim | Sonnet | ready | | |
 | W3 | surface | Sonnet | ready | | |
