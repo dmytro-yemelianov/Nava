@@ -26,6 +26,22 @@ impl AgentSession {
         refuse(text.unwrap_or_default())
     }
 
+    /// Backspace or Delete (`'\x08'`, `'\x7f'`) while a count is typed takes its last digit
+    /// off; `None`: no count to shorten, and the key is the command it is bound to. A count
+    /// erased to nothing is still being typed until the next such key.
+    // C: cmd.c get_count
+    pub fn erase_count(&mut self, key: char) -> Option<Reply> {
+        if !matches!(key, '\x08' | '\x7f') || self.count == 0 {
+            return None;
+        }
+        self.count /= 10;
+        let loc = self.world().locale;
+        Some(refuse(match self.count {
+            0 => Messages::count_erased(loc),
+            left => Messages::count_prompt(left, loc),
+        }))
+    }
+
     /// The command and what is left of its count (C `parse` sets `multi`; each
     /// step takes one off) until C's loop stops: the count is used up,
     /// `nomul(0)` cut it short (an attack, `stop_occupation`,

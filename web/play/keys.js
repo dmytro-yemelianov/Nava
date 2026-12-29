@@ -17,9 +17,15 @@ export function arrowKey(k) {
 export function keyLabel(k) {
   const c = k.charCodeAt(0);
   if (c < 0x20) return `^${String.fromCharCode(c + 64)}`;
+  if (c === 0x7f) return '^?';
   if (c >= 0x80 && c <= 0xff) return `M-${String.fromCharCode(c & 0x7f)}`;
   return k;
 }
+
+// The keys C's tty reads as characters: Enter as `^J` (ICRNL stays on), Backspace as DEL. The
+// Delete key's DEL only erases a count.
+const BYTES = { Enter: '\n', Backspace: '\x7f', Delete: '\x7f' };
+export const byteOf = (k) => BYTES[k] ?? k;
 
 // The key as the default map has it under number_pad: '' when there is nothing to do yet (the
 // count's prefix), null when it is bound to nothing. `state.plain`: no typed character (an arrow,

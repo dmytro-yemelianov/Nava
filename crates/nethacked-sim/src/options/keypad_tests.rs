@@ -27,6 +27,9 @@ fn freed_letters_take_their_commands() {
     assert_eq!(pad_key(1, '-'), Some('F'));
     assert_eq!(pad_key(1, 'b'), None);
     assert_eq!(pad_key(1, 's'), Some('s'));
+    // the rush keys `^H` and `^J` go with the letters they were made of
+    assert_eq!(pad_key(1, '\x08'), None);
+    assert_eq!(pad_key(1, '\n'), None);
 }
 
 #[test]

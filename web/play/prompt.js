@@ -48,6 +48,14 @@ export function run(command, answers = []) {
   replied(out, command, answers);
 }
 
+// Backspace or Delete while a count is typed (C get_count); false when there is no count.
+export function eraseCount(key) {
+  const out = state.session.eraseCount(key, COLS);
+  if (out === 'null') return false;
+  replied(out, null, []);
+  return true;
+}
+
 // A key bound to nothing: the engine says so, and drops the count and `m` (C rhack).
 export function unknownKey(key) {
   replied(state.session.unknownKey(keyLabel(key), COLS), null, []);

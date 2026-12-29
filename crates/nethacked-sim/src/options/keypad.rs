@@ -84,7 +84,7 @@ fn aliased(key: char) -> Option<char> {
         '\x0c' => '\x12',
         '\x0e' => meta(b'A'),
         'y' | 'b' | 'n' | 'Y' | 'B' | 'H' | 'J' | 'K' | 'L' | 'U' => return None,
-        '\x08' | '\x19' | '\x0b' | '\x15' | '\x02' => return None,
+        '\x08' | '\n' | '\x19' | '\x0b' | '\x15' | '\x02' => return None,
         _ => key,
     })
 }

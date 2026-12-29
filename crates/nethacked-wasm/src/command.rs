@@ -197,6 +197,14 @@ impl WasmGameSession {
         self.reply_json(&reply, width)
     }
 
+    /// Backspace or Delete while a count is typed, in the form of [`Self::command_json`];
+    /// `null`: no count, so the key is a command.
+    #[wasm_bindgen(js_name = eraseCount)]
+    pub fn erase_count(&mut self, key: &str, width: u32) -> String {
+        let erased = key.chars().next().and_then(|c| self.session.erase_count(c));
+        erased.map_or_else(|| "null".into(), |reply| self.reply_json(&reply, width))
+    }
+
     /// Escape at the top level: no count, no `m`, nothing for `^A`.
     #[wasm_bindgen(js_name = escapeKey)]
     pub fn escape_key(&mut self) {
