@@ -64,6 +64,16 @@ impl Messages {
         )
     }
 
+    /// The key before the digits of a count under `number_pad`.
+    // C: cmd.c misc_keys
+    pub fn count_key(locale: Locale) -> &'static str {
+        either(
+            locale,
+            "Prefix: for digits when preceding a command with a count",
+            "Префікс: для цифр числа повторів перед командою",
+        )
+    }
+
     pub fn escape_key(locale: Locale) -> &'static str {
         either(
             locale,

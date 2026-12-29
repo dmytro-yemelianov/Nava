@@ -500,7 +500,7 @@ mhitm_ad_were = { rust = "self.mhitm_ad_were({0}, {1}, {2}, {3}, events)", seen 
 mhitm_ad_wrap = { rust = "self.mhitm_ad_wrap({0}, {1}, {2}, {3}, events)", seen = "crates/nethacked-sim/src/mhitm_ad/engulf.rs mhitm_ad_wrap" }
 mhitm_knockback = { rust = "self.mhitm_knockback({0}, {1}, {2}, {3}, {4}, events)", seen = "crates/nethacked-sim/src/missile/knockback.rs mhitm_knockback" }
 mhitm_really_poison = { rust = "self.mhitm_really_poison({0}, {1}, {2}, {3}, events)", seen = "crates/nethacked-sim/src/afflict.rs mhitm_really_poison" }
-mhurtle = { rust = "self.mhurtle({0}, {1}, {2}, {3}, events)", seen = "crates/nethacked-sim/src/throw/hurtle.rs mhurtle" }
+mhurtle = { rust = "self.mhurtle({0}, {1}, {2}, {3}, events)", seen = "crates/nethacked-sim/src/throw/mhurtle.rs mhurtle" }
 mintrap = { rust = "self.mintrap({0}, {1}, events)", seen = "crates/nethacked-sim/src/mtrap.rs mintrap" }
 mon_consume_unstone = { rust = "self.mon_consume_unstone({0}, {1}, {2}, {3}, events)", seen = "crates/nethacked-sim/src/muse/misc/stone.rs mon_consume_unstone" }
 mon_explodes = { rust = "self.mon_explodes({0}, {1}, events)", seen = "crates/nethacked-sim/src/explode.rs mon_explodes" }

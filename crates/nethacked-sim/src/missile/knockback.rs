@@ -380,7 +380,7 @@ impl SimulationWorld {
             self.flight_ends(magr, knockdistance, asked, events);
         } else {
             let asked = self.turn_asks();
-            self.mhurtle(mdef, dx, dy, knockdistance, events);
+            let flight = self.mhurtle(mdef, dx, dy, knockdistance, events);
             if !u_agr {
                 *hitflags = *hitflags | MAttk::HIT;
             }
@@ -389,7 +389,8 @@ impl SimulationWorld {
                 *hitflags = *hitflags | MAttk::DEF_DIED;
             } else if self.attack_asks(asked) {
                 // a trap changed her steed and she fell off it: the rest waits for her answer
-                self.asker_rest(magr).steed = Some(mdef);
+                let rest = self.asker_rest(magr);
+                (rest.steed, rest.flight) = (Some(mdef), flight);
             } else {
                 self.target_silly(magr, mdef);
             }

@@ -293,15 +293,26 @@ impl SimulationWorld {
     }
 
     /// Makes the lines of `events` from the `from`-th on urgent.
+    // C: pline.c urgent_pline
     pub fn urgent_from(&self, from: usize, events: &mut Vec<GameEvent>) {
-        if self.options.screen.message_types.is_empty() {
-            return;
+        mark_from(from, GameEvent::Urgent, events);
+    }
+
+    /// No `MSGTYPE` hides the lines of `events` from the `from`-th on; an Escape drops them.
+    // C: invent.c hide_unhide_msgtypes
+    pub(crate) fn unhide_from(&self, from: usize, events: &mut Vec<GameEvent>) {
+        if !self.options.screen.message_types.is_empty() {
+            mark_from(from, GameEvent::Unhidden, events);
         }
-        for event in events.split_off(from) {
-            if matches!(event, GameEvent::LogMessage { .. }) {
-                events.push(GameEvent::Urgent);
-            }
-            events.push(event);
+    }
+}
+
+/// Puts `mark` before each line of `events` from the `from`-th on.
+fn mark_from(from: usize, mark: GameEvent, events: &mut Vec<GameEvent>) {
+    for event in events.split_off(from) {
+        if matches!(event, GameEvent::LogMessage { .. }) {
+            events.push(mark.clone());
         }
+        events.push(event);
     }
 }

@@ -66,8 +66,10 @@ pub enum GoldUse {
         count: Option<u32>,
         dir: Option<Direction>,
     },
-    /// `Q`, or `f` with nothing quivered, and `$` (C `doquiver_core`).
+    /// `Q` and `$` (C `doquiver_core`).
     Ready { count: Option<u32> },
+    /// `f` with nothing quivered, and `$` (C `dofire`, `doquiver_core`).
+    Fire { count: Option<u32> },
     /// `r` and `$` (C `doread`).
     Read,
     /// `a` and `$` (C `flip_coin`).
