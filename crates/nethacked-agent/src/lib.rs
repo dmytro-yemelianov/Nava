@@ -23,7 +23,7 @@ pub mod effects;
 mod ending;
 mod endpages;
 mod filters;
-pub mod getobj;
+mod getobj;
 pub mod getpos_keys;
 mod here;
 pub mod host_store;
@@ -52,6 +52,7 @@ mod scene_effects;
 mod scene_hero;
 mod scene_look;
 mod scene_state;
+pub mod screen;
 pub mod session;
 pub mod stage;
 mod stage_goto;
@@ -84,11 +85,13 @@ mod graphql_types;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod netconfig;
 
+#[cfg(feature = "staging")]
+pub use arena::AgentPolicy;
 pub use arena::{
     run_evaluation_suite, run_game_with_trajectory, run_seed_games, run_seed_games_with_ruleset,
-    run_single_game, run_single_game_with_ruleset, summarize, AgentPolicy, ArenaSummary,
-    BenchmarkReport, PetTesterTacticalPolicy, PolicyStats, RandomPolicy, RunResult, SpeedrunPolicy,
-    SurvivalPolicy, TrajectoryRecording, TrajectoryStep,
+    run_single_game, run_single_game_with_ruleset, summarize, ArenaSummary, BenchmarkReport,
+    PetTesterTacticalPolicy, PolicyStats, RandomPolicy, RunResult, SpeedrunPolicy, SurvivalPolicy,
+    TrajectoryRecording, TrajectoryStep,
 };
 pub use ascii::render_ascii_map;
 pub use chooser::{Chooser, ChooserLine, ChooserStep, ChooserView};
@@ -97,7 +100,7 @@ pub use command::{
     PromptKind, Reply,
 };
 pub use commands::{parse_action, parse_character, role_of, ActionArgs, ZAP_ENERGY};
-pub use getobj::{ask_item, Answers, Fit, ItemPick, ItemQuery};
+pub use getobj::{Answers, Fit, ItemPick};
 pub use host_store::{score_list, scores_asked, BonesChange, HostFiles};
 pub use jsonrpc::{handle_jsonrpc_request, run_jsonrpc_server};
 pub use kept::KeptOptions;
@@ -110,12 +113,12 @@ pub use mcp::{handle_mcp_request, run_mcp_server};
 pub use menus::window::{MenuStep, MenuWindow};
 pub use messages::{messages_for, pack_messages, step_messages, MessageRing};
 pub use naming::{DiscoveryRow, InventoryRow};
-pub use nethacked_sim::screen::{self, Cell, CellKind, Screen};
 pub use observation::{ActorObservation, GameObservation, TileInspection};
 #[doc(hidden)]
 pub use question::reply_of as question_reply_for_test;
 pub use question::QUESTION_STEP_ACTIONS;
 pub use save::SAVE_FORMAT_VERSION;
+pub use screen::{Cell, CellKind, Screen};
 pub use session::AgentSession;
 pub use status::{BarSpan, HpBar, Status, StatusLines};
 pub use topten::{insert_entry, parse_record, prscore, record_text, TopTenEntry};

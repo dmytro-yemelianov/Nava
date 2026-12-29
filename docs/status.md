@@ -13,8 +13,8 @@ Latest release: [v1.0.0](https://github.com/dmytro-yemelianov/NetHackED/releases
 | W2 | surface | Sonnet | done | `3ca46043a` | the page and the terminal read the view; the page's JSON is byte for byte the same |
 | I1 | sim | Sonnet | done | `51cc98232` | species are ids; 1560 batch games give the same save |
 | I2 | sim | Sonnet | done | `2b10edfcb` | `Grid<T>`; the same 1560 games; 5732 tests; the benchmark takes about 17% less CPU |
-| W3 | surface | Sonnet | running | | |
-| S1 | sim | Sonnet | ready | | |
+| W3 | surface | Sonnet | done | `c396db1df` | the world is public only with `staging`; a CI step guards it; 1080 tests of the four crates |
+| S1 | sim | Sonnet | running | | |
 | Z1 | sim | Sonnet | ready | | |
 
 ## Open, for later milestones
