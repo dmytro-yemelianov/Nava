@@ -218,7 +218,13 @@ fn an_escaped_prompt_is_forgotten_but_not_that_of_eating() {
             s.command(command.clone(), &[Answer::Cancel]);
         }
         let start = turn(&s);
-        done(s.command(Command::Repeat, &[]));
-        assert_eq!(turn(&s) == start, forgotten, "{command:?}");
+        // C: rhack puts the new command in the queue before it runs: the search is gone, and
+        // one that was not forgotten runs again with its Escape, which takes no time
+        let again = s.command(Command::Repeat, &[]);
+        // (C's Norep says the line of an empty queue once)
+        let nothing = matches!(&again, Reply::Done { messages, .. }
+            if messages.iter().all(|m| m == "There is no command available to repeat."));
+        assert_eq!(turn(&s), start, "{command:?}");
+        assert_eq!(nothing, forgotten, "{command:?}");
     }
 }

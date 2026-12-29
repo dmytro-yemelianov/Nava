@@ -59,3 +59,16 @@ fn a_counted_command_that_asks_runs_again() {
     said(s.command(Command::Drop, &[Answer::Item(letter)]));
     assert_eq!(s.take_client_again(), None, "the count is used up");
 }
+
+// C: cmd.c getdir keeps the key typed in the queue of `^A`
+#[test]
+fn a_repeated_command_has_the_answers_it_had() {
+    let mut s = AgentSession::new(1).unwrap();
+    s.start_clock(0);
+    let Reply::Ask(_) = s.command(Command::Open, &[]) else {
+        panic!("open asks the way")
+    };
+    let first = s.command(Command::Open, &[Answer::Cancel]);
+    let again = s.command(Command::Repeat, &[]);
+    assert_eq!(format!("{first:?}"), format!("{again:?}"));
+}

@@ -1,14 +1,15 @@
 //! `^A` and a count for the commands whose prompts the session asks: the engine keeps them as
-//! words, which are the command and whether `m` stood before it.
+//! words: the command, whether `m` stood before it, and for `^A` the answers typed, which C
+//! keeps with the command and gives again.
 
 use nethacked_sim::ecmd::Typed;
 
-use crate::command::{Command, Reply};
+use crate::command::{Answer, Command, Reply};
 use crate::session::AgentSession;
 
 /// The words the engine keeps for `cmd`; `None` for what C's `rhack` has no command for.
 // C: part of cmd.c rhack
-fn words(cmd: &Command, menu: bool) -> Option<String> {
+fn words(cmd: &Command, menu: bool, answers: &[Answer]) -> Option<String> {
     use Command::*;
     let own = matches!(
         cmd,
@@ -17,26 +18,27 @@ fn words(cmd: &Command, menu: bool) -> Option<String> {
     if own {
         return None;
     }
-    serde_json::to_string(&(cmd, menu)).ok()
+    serde_json::to_string(&(cmd, menu, answers)).ok()
 }
 
-fn parsed(words: &str) -> Option<(Command, bool)> {
+fn parsed(words: &str) -> Option<(Command, bool, Vec<Answer>)> {
     serde_json::from_str(words).ok()
 }
 
 impl AgentSession {
-    /// The command `^A` runs when the last one is the session's: `None` leaves it to the engine.
+    /// The command `^A` runs when the last one is the session's, with the answers it had:
+    /// `None` leaves it to the engine.
     // C: cmd.c do_repeat
-    pub(crate) fn repeated_command(&mut self) -> Option<Command> {
-        let (cmd, menu) = self.world().repeated_client().and_then(parsed)?;
+    pub(crate) fn repeated_command(&mut self) -> Option<(Command, Vec<Answer>)> {
+        let (cmd, menu, answers) = self.world().repeated_client().and_then(parsed)?;
         self.menu_prefix |= menu;
-        Some(cmd)
+        Some((cmd, answers))
     }
 
-    /// `cmd` is what `^A` repeats from now on; a step it gives the engine takes its place.
+    /// `cmd` with `answers` is what `^A` repeats from now on; a step it gives the engine takes its place.
     // C: cmd.c rhack
-    pub fn record_command(&mut self, cmd: &Command) {
-        if let Some(words) = words(cmd, self.menu_prefix) {
+    pub fn record_command(&mut self, cmd: &Command, answers: &[Answer]) {
+        if let Some(words) = words(cmd, self.menu_prefix, answers) {
             self.world_mut().record_client(words);
         }
     }
@@ -45,7 +47,7 @@ impl AgentSession {
     /// when it asked for something, to be asked again each time.
     // C: cmd.c parse
     pub(crate) fn counted_as(&self, cmd: &Command, asked: bool, action: Typed) -> Typed {
-        match words(cmd, self.menu_prefix).filter(|_| asked) {
+        match words(cmd, self.menu_prefix, &[]).filter(|_| asked) {
             Some(words) => Typed::Client(words),
             None => action,
         }
@@ -55,7 +57,7 @@ impl AgentSession {
     /// as if it were typed. The session does not count it again.
     // C: allmain.c moveloop_core
     pub fn take_client_again(&mut self) -> Option<Command> {
-        let (cmd, menu) = self.client_again.take().and_then(|w| parsed(&w))?;
+        let (cmd, menu, _) = self.client_again.take().and_then(|w| parsed(&w))?;
         self.menu_prefix |= menu;
         self.rerun = Some(cmd.clone());
         Some(cmd)

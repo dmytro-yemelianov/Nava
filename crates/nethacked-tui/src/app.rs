@@ -199,7 +199,7 @@ fn run_named(stdout: &mut Stdout, app: &mut App, cmd: Command) -> io::Result<()>
 /// Run `cmd`, answering its prompts in order, then show what it said.
 fn run_command(stdout: &mut Stdout, app: &mut App, mut cmd: Command) -> io::Result<()> {
     if cmd == Command::PrevMsg {
-        app.session.record_command(&cmd);
+        app.session.record_command(&cmd, &[]);
         return show_prev_messages(stdout, app);
     }
     let mut answers = Vec::new();

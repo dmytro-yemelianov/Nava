@@ -6,6 +6,8 @@
 //! ([`Reply::Done`]). It builds the [`ActionAst`] that `parse_action` builds
 //! for the same choice and adds no mechanics.
 
+use std::borrow::Cow;
+
 use nethacked_data::WandDir;
 use nethacked_i18n::Messages;
 use nethacked_sim::ecmd::Typed;
@@ -87,12 +89,18 @@ impl AgentSession {
         let again = (cmd == Command::Repeat).then(|| self.repeated_command());
         let again = again.flatten();
         let repeated = again.is_some();
-        let cmd = again.unwrap_or(cmd);
+        let (cmd, answers) = match again {
+            Some((cmd, mut kept)) => {
+                kept.extend_from_slice(answers);
+                (cmd, Cow::Owned(kept))
+            }
+            None => (cmd, Cow::Borrowed(answers)),
+        };
         let answered = shown.zip(answers.last());
         if let Some(line) = answered.and_then(|(p, a)| self.answered_line(&p, a)) {
             self.remember_lines(&[line]);
         }
-        let mut reply = self.asked(cmd, answers, repeated);
+        let mut reply = self.asked(cmd, &answers, repeated);
         crate::dress::dress(self.world(), &mut reply);
         if let Reply::Ask(prompt) = &reply {
             self.shown_prompt = Some(prompt.clone());
@@ -133,7 +141,7 @@ impl AgentSession {
         self.prefix = count;
         let rerun = self.rerun.as_ref() == Some(&cmd);
         if !repeated && cmd != Command::Answer {
-            self.record_command(&cmd);
+            self.record_command(&cmd, answers);
         }
         let how = Counting {
             count: repeat,
