@@ -46,6 +46,43 @@ pub struct Status {
     pub encumbrance: String,
     /// The other conditions C shows, in C's order (`Stone`, `Blind`, ...).
     pub conditions: Vec<String>,
+    /// `weaponstatus`: "Sword" (C `weapon_status`); none while the option is off.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub weapon: Option<String>,
+    /// `armorstatus`: "GCAH" (C `armor_status`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub armor: Option<String>,
+    /// `terrainstatus`: "Floor" (C `classify_terrain`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub terrain: Option<String>,
+    /// `showvers`, as `versinfo` has it (C `status_version`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub version: Option<String>,
+    /// `hitpointbar`: how much of the title the bar takes.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hp_bar: Option<HpBar>,
+}
+
+/// The bar of the hit points, which C draws over the title.
+// C: wintty.c tty_status_update, `hpbar_percent` and `hpbar_crit_hp`
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct HpBar {
+    /// From 0 to 100.
+    pub percent: u8,
+    /// C `critically_low_hp(TRUE)`: the bar warns, whatever its length.
+    pub critical: bool,
+}
+
+// C: botl.c percentage
+fn hp_bar(w: &SimulationWorld, hp: i32, hpmax: i32) -> HpBar {
+    let percent = match i64::from(hp.max(0)) * 100 / i64::from(hpmax.max(1)) {
+        0 if hp > 0 => 1,
+        percent => percent.min(100),
+    };
+    HpBar {
+        percent: percent as u8,
+        critical: w.critically_low_hp(true),
+    }
 }
 
 /// The columns of the first line, C's `COLNO` terminal.
@@ -74,14 +111,18 @@ pub(crate) fn status_of(w: &SimulationWorld) -> Status {
     let align = hero.map_or(Alignment::Neutral, |p| p.alignment);
     let (fatal, others) = conditions(w);
     let word = |c| Messages::status_condition(c, loc).to_string();
+    let shows = &w.options.screen;
+    let (hp, hpmax) = [hp, hpmax]
+        .map(|n| i32::try_from(n).unwrap_or(i32::MAX))
+        .into();
     Status {
         title: title(w),
         attrs: Attr::ALL.map(|a| attr_text(a, w.acurr(a))),
         align: t_align(align, loc).into(),
         dlvl: describe_level(w).trim_end().into(),
         gold: i64::from(w.player_gold),
-        hp: i32::try_from(hp).unwrap_or(i32::MAX),
-        hpmax: i32::try_from(hpmax).unwrap_or(i32::MAX),
+        hp,
+        hpmax,
         pw: i32::try_from(w.player_pw).unwrap_or(i32::MAX),
         pwmax: i32::try_from(w.player_max_pw).unwrap_or(i32::MAX),
         ac,
@@ -92,6 +133,11 @@ pub(crate) fn status_of(w: &SimulationWorld) -> Status {
         hunger: hunger(w).map_or_else(String::new, word),
         encumbrance: encumbrance(w).map_or_else(String::new, word),
         conditions: fatal.into_iter().chain(others).map(word).collect(),
+        weapon: shows.weaponstatus.then(|| w.weapon_status()),
+        armor: shows.armorstatus.then(|| w.armor_status()),
+        terrain: shows.terrainstatus.then(|| w.terrain_status()),
+        version: shows.showvers.then(|| w.status_version(false)),
+        hp_bar: shows.hitpointbar.then(|| hp_bar(w, hp, hpmax)),
     }
 }
 
