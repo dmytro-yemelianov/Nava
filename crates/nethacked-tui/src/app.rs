@@ -197,8 +197,9 @@ fn run_named(stdout: &mut Stdout, app: &mut App, cmd: Command) -> io::Result<()>
 }
 
 /// Run `cmd`, answering its prompts in order, then show what it said.
-fn run_command(stdout: &mut Stdout, app: &mut App, cmd: Command) -> io::Result<()> {
+fn run_command(stdout: &mut Stdout, app: &mut App, mut cmd: Command) -> io::Result<()> {
     if cmd == Command::PrevMsg {
+        app.session.record_command(&cmd);
         return show_prev_messages(stdout, app);
     }
     let mut answers = Vec::new();
@@ -213,9 +214,18 @@ fn run_command(stdout: &mut Stdout, app: &mut App, cmd: Command) -> io::Result<(
             } => {
                 show_step(stdout, app, &messages, &observation)?;
                 if observation.is_game_over {
-                    run_end_flow(stdout, app)?;
+                    return run_end_flow(stdout, app);
                 }
-                return Ok(());
+                // the rest of a count
+                let Some(next) = app.session.take_client_again() else {
+                    return Ok(());
+                };
+                cmd = next;
+                answers.clear();
+                if let Some(top) = more_before_question(app) {
+                    draw(stdout, app, &top)?;
+                    read_key(stdout)?;
+                }
             }
             Reply::Refused { message } => {
                 app.message = message;

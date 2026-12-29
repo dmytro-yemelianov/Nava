@@ -166,6 +166,12 @@ impl WasmGameSession {
         self.reply_json(&reply, width)
     }
 
+    /// The command that the rest of its count runs once more, as JSON, or `null`.
+    #[wasm_bindgen(js_name = takeClientAgain)]
+    pub fn take_client_again(&mut self) -> String {
+        serde_json::to_string(&self.session.take_client_again()).unwrap_or_else(|_| "null".into())
+    }
+
     /// Space, in the form of [`Self::command_json`]: a wait with `rest_on_space` on, else
     /// no command (C `rest_on_space`).
     #[wasm_bindgen(js_name = spaceKey)]

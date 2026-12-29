@@ -7,3 +7,10 @@ export function escapeMore(state) {
   if (onTop.length) state.message = rest.pop() ?? '';
   state.messages = rest;
 }
+
+// A line still unread is shown behind --More-- before a question that takes the top line.
+export function keepLine(state) {
+  if (!state.message) return;
+  state.messages = [...state.messages, `${state.message} ${state.session.moreLabel()}`];
+  state.message = '';
+}

@@ -47,6 +47,8 @@ pub struct AgentSession {
     pub(crate) count: u32,
     /// What [`Self::take_client_again`] gives.
     pub(crate) client_again: Option<String>,
+    /// The command running again for the rest of its count.
+    pub(crate) rerun: Option<crate::command::Command>,
     /// The `m` prefix was typed before the next command.
     pub(crate) menu_prefix: bool,
     /// The values of the options the frontend draws (`set_drawn`).
@@ -140,6 +142,7 @@ impl AgentSession {
             end_attributes: None,
             count: 0,
             client_again: None,
+            rerun: None,
             menu_prefix: false,
             drawn: Vec::new(),
             named: Default::default(),

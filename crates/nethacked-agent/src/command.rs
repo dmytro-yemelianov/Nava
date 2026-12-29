@@ -8,6 +8,7 @@
 
 use nethacked_data::WandDir;
 use nethacked_i18n::Messages;
+use nethacked_sim::ecmd::Typed;
 use nethacked_sim::options::MessageShow;
 use nethacked_sim::{invletter_value, ActionAst, GameEvent, SimulationWorld};
 use nethacked_types::{Direction, ItemClass, Locale};
@@ -64,6 +65,16 @@ pub(crate) enum Plan {
     Quit(nethacked_sim::Quitting),
 }
 
+/// How a command is counted and remembered.
+#[derive(Clone, Copy)]
+struct Counting {
+    count: u32,
+    /// Run again for the rest of its count.
+    rerun: bool,
+    /// Run by `^A`.
+    repeated: bool,
+}
+
 impl AgentSession {
     /// Run `cmd` with `answers` to its prompts, in the order they are asked.
     /// A count typed before it ([`Command::Count`]) waits while it asks. A menu
@@ -72,11 +83,16 @@ impl AgentSession {
         self.urgent_said.clear();
         // the answer to the prompt shown last, which `^P` keeps with it
         let shown = self.shown_prompt.take();
+        // `^A` of a command of the session's runs that command, which stays recorded
+        let again = (cmd == Command::Repeat).then(|| self.repeated_command());
+        let again = again.flatten();
+        let repeated = again.is_some();
+        let cmd = again.unwrap_or(cmd);
         let answered = shown.zip(answers.last());
         if let Some(line) = answered.and_then(|(p, a)| self.answered_line(&p, a)) {
             self.remember_lines(&[line]);
         }
-        let mut reply = self.asked(cmd, answers);
+        let mut reply = self.asked(cmd, answers, repeated);
         crate::dress::dress(self.world(), &mut reply);
         if let Reply::Ask(prompt) = &reply {
             self.shown_prompt = Some(prompt.clone());
@@ -84,7 +100,7 @@ impl AgentSession {
         reply
     }
 
-    fn asked(&mut self, cmd: Command, answers: &[Answer]) -> Reply {
+    fn asked(&mut self, cmd: Command, answers: &[Answer], repeated: bool) -> Reply {
         if let Command::Count(digit) = cmd {
             return self.count_digit(digit);
         }
@@ -113,23 +129,65 @@ impl AgentSession {
             _ => {}
         }
         let count = std::mem::take(&mut self.count);
-        let repeat = if repeats(&cmd, answers) { count } else { 0 };
+        let repeat = if repeats(&cmd) { count } else { 0 };
         self.prefix = count;
-        let mut reply = self.run(cmd, answers, repeat);
+        let rerun = self.rerun.as_ref() == Some(&cmd);
+        if !repeated && cmd != Command::Answer {
+            self.record_command(&cmd);
+        }
+        let how = Counting {
+            count: repeat,
+            rerun,
+            repeated,
+        };
+        let mut reply = self.run(cmd, answers, how);
         self.drop_asked_line(&mut reply);
         self.with_cursor_lines(&mut reply);
         self.sync_drawn();
         self.prefix = 0;
+        if rerun {
+            self.end_rerun(&reply);
+        }
+        if !matches!(reply, Reply::Ask(_)) {
+            self.rerun = None;
+        }
         if matches!(reply, Reply::Ask(_)) {
             self.count = count;
         }
         reply
     }
 
+    /// [`Plan::Felt`].
+    fn felt(&mut self, messages: Vec<String>, events: Vec<GameEvent>) -> Reply {
+        self.set_last_events(events);
+        // C: invent.c dolook, hide_unhide_msgtypes
+        let messages = self.tell(messages, true);
+        Reply::Done {
+            events: self.last_events.clone(),
+            messages,
+            observation: self.get_observation(),
+        }
+    }
+
+    /// The count to give the engine with `action`; `None` leaves the count there is.
+    fn count_of(
+        &self,
+        cmd: &Command,
+        asked: bool,
+        action: &ActionAst,
+        how: Counting,
+    ) -> Option<(Typed, u32)> {
+        if how.rerun || matches!(action, ActionAst::Answer(_)) {
+            return None;
+        }
+        let typed = self.counted_as(cmd, asked, Typed::Action(action.clone()));
+        Some((typed, how.count))
+    }
+
     /// [`Self::command`] once its count is known (0: none).
-    fn run(&mut self, cmd: Command, answers: &[Answer], count: u32) -> Reply {
+    fn run(&mut self, cmd: Command, answers: &[Answer], how: Counting) -> Reply {
         let mut cursor = Answers::new(answers);
-        let plan = self.plan(cmd, &mut cursor);
+        let plan = self.plan(cmd.clone(), &mut cursor);
         if !cursor.is_spent() {
             return refuse("");
         }
@@ -144,27 +202,24 @@ impl AgentSession {
         let before = stray.as_ref().filter(|_| !queued);
         let before = before.map(|said| self.hear(said));
         // the engine tells of its own commands
-        let failed = cursor.failed && !matches!(plan, Ok(Plan::Act(_)));
+        let engines = matches!(plan, Ok(Plan::Act(_)));
+        // C restores the queue of a command that `^A` ran
+        let failed = cursor.failed && !engines && !how.repeated;
         let reply = match plan {
-            Ok(Plan::Act(action)) if requested => {
-                self.act_counted(ActionAst::Request(Box::new(action)), count)
+            Ok(Plan::Act(action)) => {
+                let action = match requested {
+                    true => ActionAst::Request(Box::new(action)),
+                    false => action,
+                };
+                let counted = self.count_of(&cmd, !answers.is_empty(), &action, how);
+                self.act_counted(action, counted)
             }
-            Ok(Plan::Act(action)) => self.act_counted(action, count),
             Ok(Plan::Queue { steps, shotlimit }) => self.act_queue(steps, shotlimit),
             Ok(Plan::Tell(messages)) => {
                 let messages = self.tell(messages, false);
                 self.show(messages)
             }
-            Ok(Plan::Felt(messages, events)) => {
-                self.set_last_events(events);
-                // C: invent.c dolook, hide_unhide_msgtypes
-                let messages = self.tell(messages, true);
-                Reply::Done {
-                    events: self.last_events.clone(),
-                    messages,
-                    observation: self.get_observation(),
-                }
-            }
+            Ok(Plan::Felt(messages, events)) => self.felt(messages, events),
             Ok(Plan::Show(messages)) => {
                 self.stop_after.clear();
                 self.show(messages)

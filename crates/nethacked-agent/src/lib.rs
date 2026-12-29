@@ -4,6 +4,7 @@
 //! Model Context Protocol (MCP) server support, and automated evaluation arena.
 
 mod actions;
+mod again;
 pub mod arena;
 mod arms;
 pub mod ascii;

@@ -61,4 +61,18 @@ export function runRepairFlows(t, lang) {
     keys('s');
     assert.equal(turns(), before + 1);
   });
+
+  test(tag('a counted drop asks again for each repeat'), () => {
+    const s = hero({ items: [{ name: 'apple' }, { name: 'banana' }] });
+    const pack = () => JSON.parse(s.get_inventory_json());
+    const [first, second] = pack().slice(-2);
+    const before = pack().length;
+    keys('2', 'd', first.letter);
+    through();
+    assert.equal(state.pending?.kind, 'Item', seen());
+    keys(second.letter);
+    through();
+    assert.equal(state.pending, null, seen());
+    assert.equal(pack().length, before - 2);
+  });
 }

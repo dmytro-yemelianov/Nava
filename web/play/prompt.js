@@ -7,7 +7,7 @@ import { COLS, ROWS, STR } from './strings.js';
 import { cursorOpened, cursorKey, cursorMenu } from './cursor.js';
 import { dirOf } from './dirs.js';
 import { asMenu, ynAnswer, ynKey, ynLine } from './yn-menu.js';
-import { escapeMore } from './more.js';
+import { escapeMore, keepLine } from './more.js';
 import { dressOf } from './menu-style.js';
 import { moved, pickRows, windowed } from './pick-list.js';
 import { writeSave } from './saves.js';
@@ -94,6 +94,12 @@ function replied(json, command, answers) {
   } else {
     const { is_game_over: over, pages: windows = [] } = reply.Done.observation;
     showPages(pages, over, windows, before);
+    // the rest of a count, asked anew
+    const again = !over && JSON.parse(state.session.takeClientAgain?.() ?? 'null');
+    if (again) {
+      keepLine(state);
+      return run(again);
+    }
   }
   askPending();
 }
@@ -106,10 +112,7 @@ export function askPending() {
   // C tty_yn_function, hooked_tty_getlin, tty_display_nhwindow (a menu): a line
   // still unread is shown behind --More-- before the question. Every kind the
   // engine leaves pending takes the top line or covers it.
-  if (state.message) {
-    state.messages = [...state.messages, `${state.message} ${state.session.moreLabel()}`];
-    state.message = '';
-  }
+  keepLine(state);
   run('answer');
 }
 
