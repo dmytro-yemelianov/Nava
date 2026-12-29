@@ -63,7 +63,7 @@ fn digit_key(pc_hack: bool, digit: char, with_meta: bool, key: char) -> Option<c
     match (digit, with_meta) {
         ('5', false) => Some('G'),
         ('5', true) => Some('g'),
-        ('0', false) => Some('i'),
+        ('0', false) => None, // C binds nothing to it (cmd.c ddoinv has only `i`)
         ('0', true) if pc_hack => Some('I'),
         ('0', true) => Some(key),
         (_, false) => way,

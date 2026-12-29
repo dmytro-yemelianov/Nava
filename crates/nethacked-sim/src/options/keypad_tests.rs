@@ -14,7 +14,7 @@ fn digits_walk_and_their_meta_runs() {
     assert_eq!(pad_key(1, meta(b'4')), Some('H'));
     assert_eq!(pad_key(1, '5'), Some('G'));
     assert_eq!(pad_key(1, meta(b'5')), Some('g'));
-    assert_eq!(pad_key(1, '0'), Some('i'));
+    assert_eq!(pad_key(1, '0'), None); // "Unknown command '0'."
     assert_eq!(pad_key(1, '.'), Some('.'));
 }
 
