@@ -6,6 +6,7 @@ use nethacked_data::{MonsterSize, WornMask};
 use nethacked_i18n::monnam::{a_monnam, x_monnam, Article, EXACT_NAME, SUPPRESS_NAME};
 use nethacked_i18n::Messages;
 use nethacked_types::Coord;
+use serde::{Deserialize, Serialize};
 
 use super::flight::isok;
 use crate::events::GameEvent;
@@ -13,6 +14,16 @@ use crate::mon_types::{MTrap, MmFlags};
 use crate::monmove::flags::nodiag;
 use crate::mtrap::mintrapflags::{FORCEBUNGLE, HURTLING};
 use crate::world::{say, SimulationWorld};
+
+/// The flight of a monster knocked back while a question asked in it waits.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Flight {
+    pub(crate) mon: ActorId,
+    dx: i32,
+    dy: i32,
+    /// The squares still to fly; at the last it lands.
+    left: i32,
+}
 
 impl SimulationWorld {
     /// C `will_hurtle(mon, x, y)`: whether `mon` (the hero too) would be
@@ -44,7 +55,7 @@ impl SimulationWorld {
     }
 
     /// C `mhurtle(mon, dx, dy, range)`: a monster moves through the air for
-    /// a few squares.
+    /// a few squares. What is left of its flight if a question stops it.
     // C: dothrow.c mhurtle
     pub fn mhurtle(
         &mut self,
@@ -53,7 +64,7 @@ impl SimulationWorld {
         dy: i32,
         range: i32,
         events: &mut Vec<GameEvent>,
-    ) {
+    ) -> Option<Flight> {
         let mon_moving = self.attack.mon_moving;
         self.wakeup(mon, !mon_moving, events);
         // At the very least, debilitate the monster
@@ -65,25 +76,47 @@ impl SimulationWorld {
                 let view = self.monster_view(mon);
                 say(events, &Messages::mon_wont_budge(&view, self.locale));
             }
-            return;
+            return None;
         }
         let (dx, dy) = (dx.signum(), dy.signum());
         if range == 0 || (dx == 0 && dy == 0) {
-            return; // paranoia
+            return None; // paranoia
         }
         // don't let grid bugs be hurtled diagonally
         if dx != 0 && dy != 0 && self.mdat(mon).is_some_and(nodiag) {
-            return;
+            return None;
         }
         // undetected monster can be moved by your strike
         self.arena.actors[mon].mon.mundetected = false;
         if self.arena.actors[mon].mon.m_ap_type != nethacked_arena::MApType::Nothing {
             self.seemimic(mon, events);
         }
-        let mc = self.arena.actors[mon].coord;
-        let end = |from, d: i32| from as isize + (d * range) as isize;
+        let left = range;
+        self.mhurtle_on(Flight { mon, dx, dy, left }, events)
+    }
+
+    /// The flight, or its rest after the answer to a question asked in it, and what the monster
+    /// lands in.
+    // C: part of dothrow.c mhurtle
+    pub(crate) fn mhurtle_on(
+        &mut self,
+        flight: Flight,
+        events: &mut Vec<GameEvent>,
+    ) -> Option<Flight> {
+        let Flight { mon, dx, dy, .. } = flight;
+        let (asked, mon_moving) = (self.turn_asks(), self.attack.mon_moving);
+        let mc = self.arena.actors.get(mon)?.coord;
+        let mut left = flight.left;
+        let end = |from, d: i32| from as isize + (d * left) as isize;
         let cc = (end(mc.x, dx), end(mc.y, dy));
-        self.walk_path(mc, cc, |w, x, y| w.mhurtle_step(mon, x, y, events));
+        self.walk_path(mc, cc, |w, x, y| {
+            let goes_on = w.mhurtle_step(mon, x, y, events);
+            left = if goes_on { left - 1 } else { 0 };
+            goes_on && !w.attack_asks(asked)
+        });
+        if self.attack_asks(asked) {
+            return Some(Flight { left, ..flight });
+        }
         // a trap on the way may have taken it off the level
         let landed = self.arena.actors.get(mon).filter(|m| !m.is_dead);
         if let Some(at) = landed.map(|m| m.coord) {
@@ -93,6 +126,7 @@ impl SimulationWorld {
                 self.minliquid(mon, mon_moving, events);
             }
         }
+        None
     }
 
     /// C `mhurtle_step(arg, x, y)`: one square of a monster's flight.

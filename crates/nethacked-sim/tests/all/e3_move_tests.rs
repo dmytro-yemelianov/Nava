@@ -204,7 +204,7 @@ fn a_pet_that_asks_hides_after_the_answer_only() {
 // on a teleporter.
 #[test]
 fn a_steed_that_loses_her_in_its_flight_is_stunned_after_the_answer_only() {
-    let (mut asked, mut again) = (0, 0);
+    let (mut asked, mut again, mut landed) = (0, 0, 0);
     for seed in 0..400 {
         let mut w = heroine();
         one_hero::dice(&mut w, seed);
@@ -230,14 +230,18 @@ fn a_steed_that_loses_her_in_its_flight_is_stunned_after_the_answer_only() {
         }
         asked += 1;
         w.arena.actors[pony].mon.mstun = false; // `mhurtle` stunned it already
+        let in_flight = w.arena.actors[pony].species.clone();
         w.attack = serde_json::from_str(&serde_json::to_string(&w.attack).unwrap()).unwrap();
         let to = at(HERO.0 + 6, HERO.1 + 3);
         w.step_player_action(ActionAst::Answer(Reply::Position(to)));
         assert_eq!(w.hero_coord(), to);
         again += u32::from(w.arena.actors[pony].mon.mstun);
         assert!(w.arena.actors[giant].hp > 0);
+        // C: dothrow.c mhurtle. The flight ends after the answer: the trap has it once more
+        landed += u32::from(w.arena.actors[pony].species != in_flight);
     }
     assert!(asked > 4 && (1..asked).contains(&again), "{asked} {again}");
+    assert!(landed > 0, "{asked} {landed}");
 }
 
 // C: mhitu.c doseduce, monmove.c dochugw
