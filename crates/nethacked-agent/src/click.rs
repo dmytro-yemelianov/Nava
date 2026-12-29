@@ -13,7 +13,8 @@ impl AgentSession {
         // decided: C's `dokick` and `doopen` ask the way after the click: the click names it
         let way = |cmd, dir| (cmd, vec![Answer::Direction(dir)]);
         let command = match self.world_mut().domouseaction(at) {
-            Click::Travel => return (Command::Travel, vec![Answer::Position(at)]),
+            // C queues `dotravel_target`, which asks nothing and says no prompt
+            Click::Travel => Command::Retravel,
             Click::Kick(dir) => return way(Command::Kick, dir),
             Click::Open(dir) => return way(Command::Open, dir),
             Click::Quaff => Command::Quaff,
