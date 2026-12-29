@@ -20,8 +20,8 @@ pub use make::Wished;
 pub(crate) use names::name_to_mon;
 pub(crate) use prefix::SPE_LIM;
 pub(crate) use state::{guarded_role, WT_IRON_BALL_INCR};
-pub(crate) use text::mungspaces;
 pub use text::Buf;
+pub(crate) use text::{fuzzymatch, mungspaces};
 
 /// What a wish's text came to.
 #[derive(Debug, Clone, PartialEq, Eq)]

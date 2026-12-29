@@ -7,6 +7,8 @@ use serde::{Deserialize, Serialize};
 pub struct GetposOptions {
     /// `iflags.autodescribe`, `#`: the cursor tells what is under it.
     pub autodescribe: bool,
+    /// `iflags.getpos_coords`: `n` none, `c` compass, `f` full compass, `m` map, `s` screen.
+    pub coord: char,
     /// `iflags.getloc_filter` (`whatis_filter`), `"`: `n`one, in `v`iew, in the same `a`rea.
     pub filter: char,
     /// `iflags.getloc_usemenu` (`whatis_menu`), `!`: a menu of the possible targets.
@@ -19,6 +21,7 @@ impl Default for GetposOptions {
     fn default() -> Self {
         Self {
             autodescribe: d::AUTODESCRIBE,
+            coord: d::WHATIS_COORD,
             filter: d::WHATIS_FILTER,
             menu: d::WHATIS_MENU,
             moveskip: d::WHATIS_MOVESKIP,

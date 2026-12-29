@@ -474,7 +474,7 @@ impl GetposCursor {
     fn description(&self, mut copy: SimulationWorld) -> String {
         let at = self.at;
         let mut line = copy.first_match(at);
-        let place = copy.coord_desc(at, copy.options.whatis_coord);
+        let place = copy.coord_desc(at, copy.options.getpos.coord);
         if !place.is_empty() {
             line = format!("{line} {place}");
         }

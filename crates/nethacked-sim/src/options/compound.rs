@@ -61,7 +61,7 @@ pub(super) fn set(store: &mut Store, change: Change, out: &mut SetOutcome) -> bo
         "disclose" => super::end::disclose(o, change, out),
         "scores" => super::end::scores(o, change, out),
         "playmode" => super::end::playmode(o, change, out),
-        _ => false,
+        _ => super::screen::set(store, change, out),
     }
 }
 
@@ -327,14 +327,14 @@ fn sortvanquished(o: &mut Options, change: Change, out: &mut SetOutcome) -> bool
 // C: options.c optfn_whatis_coord
 fn whatis_coord(o: &mut Options, change: Change, out: &mut SetOutcome) -> bool {
     if change.negated {
-        o.whatis_coord = 'n';
+        o.getpos.coord = 'n';
         return true;
     }
     let Some(value) = required(change, out) else {
         return false;
     };
     match value.chars().next().map(|c| c.to_ascii_lowercase()) {
-        Some(c @ ('n' | 'c' | 'f' | 'm' | 's')) => o.whatis_coord = c,
+        Some(c @ ('n' | 'c' | 'f' | 'm' | 's')) => o.getpos.coord = c,
         _ => return unknown(change.info.name, value, out),
     }
     true

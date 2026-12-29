@@ -95,7 +95,7 @@ impl SimulationWorld {
 
     /// [`Self::coord_desc`] in the form of the option, or in `form` with none.
     pub(crate) fn told_place(&self, at: Coord, form: char) -> String {
-        let cmode = match self.options.whatis_coord {
+        let cmode = match self.options.getpos.coord {
             'n' => form,
             told => told,
         };
@@ -145,7 +145,7 @@ impl SimulationWorld {
         }
         let rows = squares.into_iter().map(|at| {
             let what = self.describe_square(at).first;
-            let place = self.coord_desc(at, self.options.whatis_coord);
+            let place = self.coord_desc(at, self.options.getpos.coord);
             (at, format!("{what} {place}").trim_end().to_string())
         });
         let rows = rows.collect();

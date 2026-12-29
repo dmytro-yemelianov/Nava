@@ -13,6 +13,11 @@ COMPOUND_TYPES = {
     "sortloot": ("char", lambda v, c: f"'{v}'"),
     "whatis_coord": ("char", lambda v, c: f"'{v}'"),
     "whatis_filter": ("char", lambda v, c: f"'{v}'"),
+    "menu_objsyms": ("u8", lambda v, c: v),
+    "number_pad": ("i8", lambda v, c: v),
+    "perminv_mode": ("u8", lambda v, c: v),
+    "statuslines": ("u8", lambda v, c: v),
+    "versinfo": ("u8", lambda v, c: v),
 }
 
 
@@ -54,6 +59,15 @@ def render_options(t, header):
     for name in ("unlock_types", "burden_types", "sortloot_types"):
         out += f"\n/// C `{name.replace('_', '')}[]` (src/options.c).\npub static {name.upper()}: &[&str] = &["
         out += ", ".join(rs(r["value"]) for r in t[name]) + "];\n"
+    out += "\n/// C `objsymvals[]` (src/options.c): the name and what it does.\npub static OBJSYM_MODES: &[(&str, &str)] = &["
+    out += ", ".join(f"({rs(r['name'])}, {rs(r['help'])})" for r in t["objsym_modes"]) + "];\n"
+    out += ("\n/// C `perminv_modes[]` (src/options.c): the name, the other one and what is shown; empty for no mode.\n"
+            "pub static PERMINV_MODES: &[(&str, &str, &str)] = &[")
+    out += ", ".join(f"({rs(r['name'])}, {rs(r['synonym'])}, {rs(r['help'])})" for r in t["perminv_modes"]) + "];\n"
+    for name, decl in (("color_names", "colornames"), ("attr_names", "attrnames")):
+        out += (f"\n/// C `{decl}[]` (src/coloratt.c): the name, its value, and whether it is only another name.\n"
+                f"pub static {name.upper()}: &[(&str, u8, bool)] = &[")
+        out += ", ".join(f"({rs(r['name'])}, {r['value']}, {flag(r['alias'])})" for r in t[name]) + "];\n"
     return out
 
 

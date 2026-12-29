@@ -1,7 +1,7 @@
 //! The options a frontend keeps for the next game: statements of C's config file, one a
 //! line. The engine's setter reads them; the few that only draw the screen are read here.
 
-use nethacked_sim::options::{option_of, NewGameOptions, SetOutcome};
+use nethacked_sim::options::{option_of, AutopickupException, NewGameOptions, SetOutcome};
 use nethacked_sim::{Coord, SimulationWorld};
 use nethacked_types::Locale;
 
@@ -35,22 +35,46 @@ fn drawn_line(name: &str, on: bool) -> Option<String> {
     changed.then(|| format!("{not}{name}"))
 }
 
-/// The mapping of a statement that adds an exception of autopickup.
-// C: cfgfiles.c cnf_line_AUTOPICKUP_EXCEPTION
-fn exception_of(line: &str) -> Option<&str> {
-    let rest = line.strip_prefix("autopickup_exception")?;
-    rest.trim_start().strip_prefix([':', '='])
+/// The statements that add a pattern to a list, each in front of those before it.
+// typed: the statements of a config file
+// C: cfgfiles.c cnf_line_AUTOPICKUP_EXCEPTION, cnf_line_MENUCOLOR, cnf_line_MSGTYPE
+const LISTS: [&str; 3] = ["autopickup_exception", "MENUCOLOR", "MSGTYPE"];
+
+/// The list a statement adds to, as a place in [`LISTS`], and what it adds.
+fn pattern_of(line: &str) -> Option<(usize, &str)> {
+    let mapping = |name: &str| {
+        let rest = line.strip_prefix(name)?;
+        rest.trim_start().strip_prefix([':', '='])
+    };
+    let mut lists = LISTS.iter().enumerate();
+    lists.find_map(|(i, name)| Some((i, mapping(name)?.trim())))
 }
 
-/// The statements that give the game's exceptions: each is put in front of those before it.
-// C: options.c all_options_apes
-fn exception_lines(world: &SimulationWorld) -> Vec<String> {
-    let exceptions = world.options.autopickup_exceptions.iter().rev();
-    let line = |ape: &nethacked_sim::options::AutopickupException| {
+/// The option a kept line sets; a pattern's line adds to its list instead.
+fn set_by(line: &str) -> Option<&'static str> {
+    // the setter would read MENUCOLOR as a short form of `menucolors`
+    option_of(line).filter(|_| pattern_of(line).is_none())
+}
+
+/// The statements that give the game's lists again.
+// C: options.c all_options_apes, all_options_menucolors, all_options_msgtypes
+fn pattern_lines(world: &SimulationWorld) -> [Vec<String>; 3] {
+    let o = &world.options;
+    let exception = |ape: &AutopickupException| {
         let grab = if ape.grab { '<' } else { '>' };
         format!("autopickup_exception=\"{grab}{}\"", ape.pattern)
     };
-    exceptions.map(line).collect()
+    let colors = o.screen.menu_colors.iter().rev();
+    let types = o.screen.message_types.iter().rev();
+    [
+        o.autopickup_exceptions
+            .iter()
+            .rev()
+            .map(exception)
+            .collect(),
+        colors.map(|c| c.statement()).collect(),
+        types.map(|t| t.statement()).collect(),
+    ]
 }
 
 /// The kept statements, and the values the game had when they were last compared.
@@ -58,7 +82,7 @@ fn exception_lines(world: &SimulationWorld) -> Vec<String> {
 pub struct KeptOptions {
     lines: Vec<String>,
     seen: Vec<(&'static str, Option<String>)>,
-    seen_exceptions: Vec<String>,
+    seen_lists: [Vec<String>; 3],
 }
 
 impl KeptOptions {
@@ -75,8 +99,8 @@ impl KeptOptions {
     /// they add nothing to it.
     pub fn push(&mut self, statement: &str) {
         let statement = statement.trim().to_string();
-        let same = |line: &String| match (option_of(&statement), drawn_statement(&statement)) {
-            (Some(name), _) => option_of(line) == Some(name),
+        let same = |line: &String| match (set_by(&statement), drawn_statement(&statement)) {
+            (Some(name), _) => set_by(line) == Some(name),
             (None, Some((name, _))) => drawn_statement(line).is_some_and(|(n, _)| n == name),
             (None, None) => false,
         };
@@ -114,9 +138,10 @@ impl KeptOptions {
         if drawn_statement(line).is_some() {
             return SetOutcome::done();
         }
-        // typed: the statement of a config file, cfgfiles.c cnf_line_AUTOPICKUP_EXCEPTION
-        match exception_of(line) {
-            Some(mapping) => start.add_exception_in(mapping.trim(), locale),
+        match pattern_of(line) {
+            Some((0, mapping)) => start.add_exception_in(mapping, locale),
+            Some((1, mapping)) => start.add_menu_color_in(mapping, locale),
+            Some((_, mapping)) => start.add_message_type_in(mapping, locale),
             None => start.set_statement_in(line, locale),
         }
     }
@@ -138,28 +163,36 @@ impl KeptOptions {
     /// Takes the game's values as they are: only what changes from them is kept.
     pub fn watch(&mut self, world: &SimulationWorld) {
         self.seen = world.option_statements();
-        self.seen_exceptions = exception_lines(world);
+        self.seen_lists = pattern_lines(world);
     }
 
     /// Keeps what changed since [`Self::watch`] or the last call, and the drawn values;
     /// true if the text differs.
     pub fn note(&mut self, world: &SimulationWorld, drawn: &[(String, bool)]) -> bool {
         let before = sorted(&self.lines);
+        let lists = pattern_lines(world);
+        let colored = lists[1] != self.seen_lists[1];
+        for (i, lines) in lists.iter().enumerate() {
+            if *lines != self.seen_lists[i] {
+                self.lines
+                    .retain(|l| pattern_of(l).is_none_or(|(at, _)| at != i));
+                self.lines.extend(lines.iter().cloned());
+            }
+        }
+        self.seen_lists = lists;
         let now = world.option_statements();
         for (name, statement) in &now {
-            if self.seen.iter().any(|(n, s)| n == name && s == statement) {
+            // a colour turns `menucolors` on: the statement of that option comes after them
+            // typed: the option's name, include/optlist.h
+            let again = colored && *name == "menucolors";
+            let same = |(n, s): &(&str, Option<String>)| n == name && s == statement;
+            if !again && self.seen.iter().any(same) {
                 continue;
             }
-            self.lines.retain(|l| option_of(l) != Some(*name));
+            self.lines.retain(|l| set_by(l) != Some(*name));
             self.lines.extend(statement.clone());
         }
         self.seen = now;
-        let exceptions = exception_lines(world);
-        if exceptions != self.seen_exceptions {
-            self.lines.retain(|l| exception_of(l).is_none());
-            self.lines.extend(exceptions.iter().cloned());
-            self.seen_exceptions = exceptions;
-        }
         let kept = self.drawn();
         for (name, on) in drawn {
             if kept.iter().any(|(n, k)| n == name && k == on) {

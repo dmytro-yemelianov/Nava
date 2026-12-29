@@ -179,6 +179,36 @@ pub const HILITE_PILE: bool = false;
 pub const LIT_CORRIDOR: bool = false;
 /// The default of the option `showdamage` (C `iflags.showdamage`).
 pub const SHOWDAMAGE: bool = false;
+/// The default of the option `altmeta` (C `iflags.altmeta`).
+pub const ALTMETA: bool = false;
+/// The default of the option `armorstatus` (C `flags.armorstatus`).
+pub const ARMORSTATUS: bool = false;
+/// The default of the option `force_invmenu` (C `iflags.force_invmenu`).
+pub const FORCE_INVMENU: bool = false;
+/// The default of the option `hitpointbar` (C `iflags.wc2_hitpointbar`).
+pub const HITPOINTBAR: bool = false;
+/// The default of the option `menucolors` (C `iflags.use_menu_color`).
+pub const MENUCOLORS: bool = false;
+/// The default of the option `query_menu` (C `iflags.query_menu`).
+pub const QUERY_MENU: bool = false;
+/// The default of the option `showvers` (C `flags.showvers`).
+pub const SHOWVERS: bool = false;
+/// The default of the option `terrainstatus` (C `flags.terrainstatus`).
+pub const TERRAINSTATUS: bool = false;
+/// The default of the option `weaponstatus` (C `flags.weaponstatus`).
+pub const WEAPONSTATUS: bool = false;
+/// The default of the option `menu_objsyms`.
+pub const MENU_OBJSYMS: u8 = 4;
+/// The default of the option `number_pad`.
+pub const NUMBER_PAD: i8 = 0;
+/// The default of the option `perminv_mode`.
+pub const PERMINV_MODE: u8 = 0;
+/// The default of the option `perm_invent` (C `iflags.perm_invent`).
+pub const PERM_INVENT: bool = false;
+/// The default of the option `statuslines`.
+pub const STATUSLINES: u8 = 2;
+/// The default of the option `versinfo`.
+pub const VERSINFO: u8 = 1;
 
 /// The options the engine keeps, in the order of the plan (include/optlist.h).
 pub static OPTION_INFO: &[OptionInfo] = &[
@@ -252,6 +282,21 @@ pub static OPTION_INFO: &[OptionInfo] = &[
     OptionInfo { name: "hilite_pile", compound: false, section: "Map", description: "highlight piles of items", negate_ok: true, start_only: false, min_match: 9, alias: "" },
     OptionInfo { name: "lit_corridor", compound: false, section: "Advanced", description: "show dark corridors as lit if in sight", negate_ok: true, start_only: false, min_match: 3, alias: "" },
     OptionInfo { name: "showdamage", compound: false, section: "Advanced", description: "show damage hero takes in message line", negate_ok: true, start_only: false, min_match: 5, alias: "" },
+    OptionInfo { name: "altmeta", compound: false, section: "Advanced", description: "treat \"ESC c\" as M-c (Meta+c, 8th bit set)", negate_ok: true, start_only: false, min_match: 4, alias: "" },
+    OptionInfo { name: "armorstatus", compound: false, section: "Advanced", description: "summarize currently worn armor in a status field", negate_ok: true, start_only: false, min_match: 3, alias: "" },
+    OptionInfo { name: "force_invmenu", compound: false, section: "Advanced", description: "commands asking for inventory item show a menu", negate_ok: true, start_only: false, min_match: 3, alias: "" },
+    OptionInfo { name: "hitpointbar", compound: false, section: "Status", description: "show colored bar for hit points", negate_ok: true, start_only: false, min_match: 3, alias: "" },
+    OptionInfo { name: "menucolors", compound: false, section: "Advanced", description: "use colors in menus", negate_ok: true, start_only: false, min_match: 5, alias: "" },
+    OptionInfo { name: "query_menu", compound: false, section: "Advanced", description: "use a menu for yes/no queries", negate_ok: true, start_only: false, min_match: 3, alias: "" },
+    OptionInfo { name: "showvers", compound: false, section: "Advanced", description: "show version info on status line", negate_ok: true, start_only: false, min_match: 5, alias: "" },
+    OptionInfo { name: "terrainstatus", compound: false, section: "Advanced", description: "show hero's location as a status field", negate_ok: true, start_only: false, min_match: 4, alias: "" },
+    OptionInfo { name: "weaponstatus", compound: false, section: "Advanced", description: "show currently wielded weapon in a status field", negate_ok: true, start_only: false, min_match: 3, alias: "" },
+    OptionInfo { name: "menu_objsyms", compound: true, section: "Advanced", description: "show object symbols in menus", negate_ok: true, start_only: false, min_match: 7, alias: "use_menu_glyphs" },
+    OptionInfo { name: "number_pad", compound: true, section: "General", description: "use the number pad for movement", negate_ok: false, start_only: false, min_match: 3, alias: "" },
+    OptionInfo { name: "perminv_mode", compound: true, section: "Advanced", description: "what to show in persistent inventory window", negate_ok: true, start_only: false, min_match: 5, alias: "" },
+    OptionInfo { name: "perm_invent", compound: false, section: "Advanced", description: "show persistent inventory window", negate_ok: true, start_only: false, min_match: 5, alias: "" },
+    OptionInfo { name: "statuslines", compound: true, section: "Status", description: "2 or 3 lines for status display", negate_ok: false, start_only: false, min_match: 7, alias: "" },
+    OptionInfo { name: "versinfo", compound: true, section: "Advanced", description: "extra information for 'showvers'", negate_ok: false, start_only: false, min_match: 4, alias: "" },
 ];
 
 /// C `paranoia[]` (src/options.c).
@@ -281,3 +326,15 @@ pub static BURDEN_TYPES: &[&str] = &["unencumbered", "burdened", "stressed", "st
 
 /// C `sortloottypes[]` (src/options.c).
 pub static SORTLOOT_TYPES: &[&str] = &["none", "loot", "full"];
+
+/// C `objsymvals[]` (src/options.c): the name and what it does.
+pub static OBJSYM_MODES: &[(&str, &str)] = &[("none", "don't show object symbols in menus"), ("headers", "show object symbols in menu header lines"), ("entries", "show object symbols in individual menu entries"), ("both", "show object symbols in headers and menu entries"), ("conditional", "show objsyms in entries if no headers are shown"), ("one-or-other", "show objsyms in header, in entries if no header")];
+
+/// C `perminv_modes[]` (src/options.c): the name, the other one and what is shown; empty for no mode.
+pub static PERMINV_MODES: &[(&str, &str, &str)] = &[("none", "off", "no permanent inventory window"), ("all", "on", "all inventory except for gold"), ("full", "gold", "full inventory including gold"), ("", "", ""), ("", "", ""), ("", "", ""), ("", "", ""), ("", "", ""), ("in-use", "inuse-only", "subset: items currently in use")];
+
+/// C `colornames[]` (src/coloratt.c): the name, its value, and whether it is only another name.
+pub static COLOR_NAMES: &[(&str, u8, bool)] = &[("black", 0, false), ("red", 1, false), ("green", 2, false), ("brown", 3, false), ("blue", 4, false), ("magenta", 5, false), ("cyan", 6, false), ("gray", 7, false), ("orange", 9, false), ("light green", 10, false), ("yellow", 11, false), ("light blue", 12, false), ("light magenta", 13, false), ("light cyan", 14, false), ("white", 15, false), ("no color", 8, false), ("transparent", 8, true), ("purple", 5, true), ("light purple", 13, true), ("bright purple", 13, true), ("grey", 7, true), ("bright red", 9, true), ("bright green", 10, true), ("bright blue", 12, true), ("bright magenta", 13, true), ("bright cyan", 14, true)];
+
+/// C `attrnames[]` (src/coloratt.c): the name, its value, and whether it is only another name.
+pub static ATTR_NAMES: &[(&str, u8, bool)] = &[("none", 0, false), ("bold", 1, false), ("dim", 2, false), ("italic", 3, false), ("underline", 4, false), ("blink", 5, false), ("inverse", 7, false), ("normal", 0, true), ("uline", 4, true), ("reverse", 7, true)];

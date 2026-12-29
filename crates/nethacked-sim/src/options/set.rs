@@ -26,7 +26,7 @@ impl SetOutcome {
         Self::new(true, Locale::En)
     }
 
-    pub(super) fn new(accepted: bool, locale: Locale) -> Self {
+    pub(crate) fn new(accepted: bool, locale: Locale) -> Self {
         Self {
             accepted,
             messages: Vec::new(),
@@ -342,7 +342,7 @@ pub(super) fn flag<'a>(
         "nudist" => &mut r.nudist,
         "pauper" => &mut r.pauper,
         "reroll" => &mut r.reroll,
-        _ => return o.shows.flag(name),
+        _ => return o.shows.flag(name).or_else(|| o.screen.flag(name)),
     })
 }
 
@@ -385,6 +385,11 @@ fn set_boolean(store: &mut Store, change: Change, out: &mut SetOutcome) -> bool 
             return false;
         };
         on = said;
+    }
+    // C: options.c can_set_perm_invent
+    // typed: C tells the option by its field, `&iflags.perm_invent`
+    if name == "perm_invent" && on && !store.initial && store.options.screen.perminv_mode == 0 {
+        store.options.screen.perminv_mode = 1;
     }
     let Some(field) = flag(store.options, store.roleplay, name) else {
         return false;

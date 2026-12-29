@@ -22,10 +22,14 @@ pub(super) fn has_menu(name: &str) -> bool {
             | "sortvanquished"
             | "whatis_coord"
             | "whatis_filter"
+            | "menu_objsyms"
+            | "number_pad"
+            | "perminv_mode"
+            | "versinfo"
     )
 }
 
-fn mark(on: bool) -> &'static str {
+pub(super) fn mark(on: bool) -> &'static str {
     if on {
         "[X]"
     } else {
@@ -38,7 +42,10 @@ impl SimulationWorld {
     pub(super) fn choice_menu(&self, menu: &mut Menu, name: &str) -> String {
         let loc = self.locale;
         let heading = |en| Words::HelpHeading.say(en, loc).to_string();
-        if let Some(title) = self.exceptions_menu(menu, name) {
+        if let Some(title) = self.list_menu(menu, name) {
+            return title;
+        }
+        if let Some(title) = self.screen_menu(menu, name) {
             return title;
         }
         // typed: an option's name, options.c:489 parseoptions
@@ -83,7 +90,7 @@ impl SimulationWorld {
     }
 
     /// A row that sets `name` to `value` and goes back, under the first letter of `value`.
-    fn pick_row(&self, menu: &mut Menu, name: &str, value: &str, on: bool, text: &str) {
+    pub(super) fn pick_row(&self, menu: &mut Menu, name: &str, value: &str, on: bool, text: &str) {
         let action = format!("s:{name}:{name}:{value}");
         let text = format!("{} {text}", mark(on));
         menu.row(value.chars().next(), text, action);
@@ -192,7 +199,7 @@ impl SimulationWorld {
             ("n", "none (no coordinates displayed)"),
         ];
         for (letter, text) in rows {
-            let on = self.options.whatis_coord.to_string() == letter;
+            let on = self.options.getpos.coord.to_string() == letter;
             let text = Words::OptionValue.say(text, self.locale);
             self.pick_row(menu, "whatis_coord", letter, on, text);
         }
