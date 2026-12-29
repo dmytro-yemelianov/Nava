@@ -224,7 +224,7 @@ CITE_DOC = re.compile(r"\bC:?[ \t]+`([A-Za-z_]\w*)")  # C `savelife(how)` (end.c
 # The frontends and the save format cite C too, but port none of its mechanics: no fn of theirs is a port or a
 # hop. The i18n crate is not one of them: the engine calls it, and C's text builders (`x_monnam`, `YMonnam`,
 # `mon_nam`) are ported there (MESSAGES).
-NOT_PORTS = ("nethacked-tui/", "nethacked-wasm/", "nethacked-py/", "nethacked-agent/",
+NOT_PORTS = ("nethacked-tui/", "nethacked-wasm/", "nethacked-agent/",
              "nethacked-persistence/",
              "nethacked-sim/src/oracle")  # the trace loader cites the C it reads, and ports none of it
 GENERIC = {"new", "get", "set", "init", "run", "main", "done", "reset", "update", "clear", "find", "next", "add",
