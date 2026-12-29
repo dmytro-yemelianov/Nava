@@ -106,7 +106,7 @@ pub use question::reply_of as question_reply_for_test;
 pub use question::QUESTION_STEP_ACTIONS;
 pub use save::SAVE_FORMAT_VERSION;
 pub use session::AgentSession;
-pub use status::Status;
+pub use status::{HpBar, Status};
 pub use topten::{insert_entry, parse_record, prscore, record_text, TopTenEntry};
 
 #[cfg(test)]
