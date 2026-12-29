@@ -13,9 +13,9 @@ use std::io::{self, Write};
 const STATUS_ROW: u16 = 22;
 
 /// The lines at the foot of a view `height` rows high, `width` columns wide,
-/// from `(ox, oy)`. On a terminal too short for them they cover the map's last
-/// rows.
-// C: wintty.c tty_create_nhwindow (NHW_STATUS, offy)
+/// from `(ox, oy)`. On a terminal too short for the map and them the map is
+/// clipped above them (`clip.rs`).
+// C: wintty.c tty_create_nhwindow (NHW_STATUS, offy), newclipping
 pub(crate) fn draw_status(
     stdout: &mut impl Write,
     (ox, oy): (u16, u16),

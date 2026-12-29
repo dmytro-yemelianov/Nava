@@ -45,6 +45,7 @@ impl AgentSession {
     /// `cmd` with `answers` is what `^A` repeats from now on; a step it gives the engine takes its place.
     // C: cmd.c rhack
     pub fn record_command(&mut self, cmd: &Command, answers: &[Answer]) {
+        self.end_count_mode();
         if let Some(words) = words(cmd, self.menu_prefix, answers) {
             self.world_mut().record_client(words);
         }

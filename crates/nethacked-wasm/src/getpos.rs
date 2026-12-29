@@ -17,10 +17,10 @@ impl WasmGameSession {
         serde_json::to_string(&self.cursor.at()).unwrap_or_default()
     }
 
-    /// One key of the cursor at `x`, `y`: `{at, top, page, menu, end}` JSON, what the page
-    /// draws after it ([`nethacked_agent::CursorStep`]). `null` for a key that C has not.
+    /// One key of the cursor at `x`, `y`, `typed` unless an arrow, a facing or a button
+    /// gave it: `{at, top, page, menu, end}` JSON, what the page draws after it ([`nethacked_agent::CursorStep`]). `null` for a key that C has not.
     #[wasm_bindgen(js_name = cursorKeyJson)]
-    pub fn cursor_key_json(&mut self, key: &str, x: usize, y: usize) -> String {
+    pub fn cursor_key_json(&mut self, key: &str, x: usize, y: usize, typed: bool) -> String {
         let mut chars = key.chars();
         let key = match (key, chars.next(), chars.next()) {
             ("Escape", ..) => Some('\x1b'),
@@ -30,7 +30,7 @@ impl WasmGameSession {
         };
         // a mouse or a look in the scene may have moved it
         self.cursor.point(Coord::new_unchecked(x, y));
-        let step = key.map(|key| self.cursor.key(&mut self.session, key));
+        let step = key.map(|key| self.cursor.press(&mut self.session, key, typed));
         serde_json::to_string(&step).unwrap_or_default()
     }
 

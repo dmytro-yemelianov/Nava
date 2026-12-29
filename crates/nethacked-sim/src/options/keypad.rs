@@ -63,7 +63,7 @@ fn digit_key(pc_hack: bool, digit: char, with_meta: bool, key: char) -> Option<c
     match (digit, with_meta) {
         ('5', false) => Some('G'),
         ('5', true) => Some('g'),
-        ('0', false) => Some('i'),
+        ('0', false) => None, // C binds nothing to it (cmd.c ddoinv has only `i`)
         ('0', true) if pc_hack => Some('I'),
         ('0', true) => Some(key),
         (_, false) => way,
@@ -92,7 +92,7 @@ fn aliased(key: char) -> Option<char> {
 /// `keys`, a line that names walk letters, with the keys that walk under `pad`;
 /// only the letters standing as `quoted` are changed, or every one without it.
 // C: getpos.c getpos_help, cmd.c show_direction_keys (visctrl of the bound key)
-pub(crate) fn named_keys(pad: i8, line: &str, quoted: bool) -> String {
+pub fn named_keys(pad: i8, line: &str, quoted: bool) -> String {
     let name = |i: usize, run: bool| -> Option<String> {
         let letter = SDIR.chars().nth(i)?;
         match pad {

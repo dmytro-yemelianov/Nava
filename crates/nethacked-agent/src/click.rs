@@ -10,6 +10,7 @@ impl AgentSession {
     /// The command of a click on the square `at`, and the answers the click already gives.
     // C: cmd.c click_to_cmd, domouseaction
     pub fn click_command(&mut self, at: Coord) -> (Command, Vec<Answer>) {
+        self.end_count_mode();
         // decided: C's `dokick` and `doopen` ask the way after the click: the click names it
         let way = |cmd, dir| (cmd, vec![Answer::Direction(dir)]);
         let command = match self.world_mut().domouseaction(at) {

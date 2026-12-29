@@ -157,6 +157,7 @@ impl AgentSession {
     /// Space, which C binds to nothing unless `rest_on_space` makes it wait.
     // C: cmd.c commands_init, reset_commands
     pub fn space_key(&mut self) -> Reply {
+        self.end_count_mode();
         if self.world().options.rest_on_space {
             return self.command(Command::Wait, &[]);
         }

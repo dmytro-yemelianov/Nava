@@ -7,6 +7,7 @@
 
 use nethacked_data::{ItemKindId as K, MonsterDef, MonsterSize};
 use nethacked_i18n::{Messages, Stack};
+use nethacked_sim::options::Options;
 use nethacked_sim::{ActionAst, GoldUse, SimulationWorld, INVLET_BASIC};
 use nethacked_types::{Buc, Direction, ItemClass, ItemId};
 
@@ -14,7 +15,7 @@ use super::Arm;
 use crate::command::{ask_direction, refuse, Answer, Plan, Prompt, PromptKind, Reply};
 use crate::filters::{self, is_worn, otyp};
 use crate::getobj::{ask_item, carried_ids, Answers, ItemPick};
-use crate::keymap::direction_for_key;
+use crate::keymap::direction_under;
 use crate::naming::{is_ammo, obj_name};
 use crate::queue::{ahead, Ahead};
 use crate::session::AgentSession;
@@ -242,7 +243,7 @@ impl AgentSession {
         let assist = fired(w).is_none_or(|id| uwep != Some(id));
         let mut steps = Vec::new();
         let filled = w.uquiver().is_some() || returns;
-        let key = filled.then(|| key_of_refill(answers)).flatten();
+        let key = filled.then(|| key_of_refill(answers, &w.options)).flatten();
         if w.fire_applies().is_some() {
             return Ok(Plan::Act(ActionAst::Fire(Direction::None)));
         }
@@ -303,12 +304,12 @@ fn refill_takes_time(w: &SimulationWorld, item: ItemId, count: u32) -> bool {
 /// `^A` of an `f` that filled the quiver has its keys still, and C's `getdir` reads the first,
 /// the letter of the thing, as the way: the direction it is, or a key that names none.
 // C: cmd.c getdir (CQ_REPEAT)
-fn key_of_refill(answers: &mut Answers) -> Option<Option<Direction>> {
+fn key_of_refill(answers: &mut Answers, options: &Options) -> Option<Option<Direction>> {
     let Some(Answer::Item(key)) = answers.clone().take() else {
         return None;
     };
     while answers.take().is_some() {}
-    let dir = direction_for_key(*key);
+    let dir = direction_under(options, *key);
     if dir.is_none() {
         answers.stray = Some(key.to_string());
         answers.failed = true;

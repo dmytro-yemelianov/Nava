@@ -8,9 +8,11 @@ use nethacked_i18n::{GetposGoal, GetposLine, Messages};
 use nethacked_sim::GetposAsk;
 use nethacked_sim::{truncate_to_map, visctrl, Coord, Gfilter, Gloc, SimulationWorld, Within};
 
+mod bound;
+mod settings;
+
 use crate::arms::stacks::ESC;
 use crate::command::{Answer, Command, MenuMode, Prompt, Reply};
-use crate::keymap::command_for_key;
 use crate::menus::{auto_line, MenuAsk};
 use crate::screen::{Cell, CellKind};
 use crate::session::AgentSession;
@@ -188,9 +190,14 @@ impl GetposCursor {
         }
     }
 
-    /// One key.
-    // C: getpos.c getpos, the loop
+    /// One key the player typed.
     pub fn key(&mut self, session: &mut AgentSession, key: char) -> CursorStep {
+        self.press(session, key, true)
+    }
+
+    /// One key; `typed` unless an arrow, a facing or a button gave it.
+    // C: getpos.c getpos, the loop
+    pub fn press(&mut self, session: &mut AgentSession, key: char, typed: bool) -> CursorStep {
         if self.describes(session) {
             self.said = false;
         }
@@ -204,7 +211,8 @@ impl GetposCursor {
                 pick => Answer::Pick(self.at, pick),
             });
         }
-        let (way, runs) = match command_for_key(key) {
+        let (command, redraw) = bound::bound(session.world(), key, typed);
+        let (way, runs) = match command {
             Some(Command::Run | Command::Rush) if !fast => {
                 self.fast = true; // C reads the next key at once
                 return self.step(None);
@@ -221,7 +229,7 @@ impl GetposCursor {
             };
             return self.told(session);
         }
-        self.special(session, key)
+        self.special(session, if redraw { REDRAW } else { key })
     }
 
     /// A key that is no way and picks nothing.
@@ -261,51 +269,6 @@ impl GetposCursor {
                 None => self.symbol(session, key),
             },
         }
-    }
-
-    // C: getpos.c getpos, NHKF_GETPOS_AUTODESC
-    fn toggle_description(&mut self, session: &mut AgentSession) -> CursorStep {
-        let on = !self.describes(session);
-        match &mut self.browse {
-            Some(browse) => *browse = on,
-            None => switch(session, "autodescribe", on),
-        }
-        let world = session.world();
-        let verbose = world.options.verbose;
-        let line = GetposLine::Autodescribe { verbose, on }.text(world.locale);
-        match on {
-            true => self.says(session, vec![line]),
-            false => self.aims(session, vec![line]),
-        }
-    }
-
-    /// `"`, `!` and `*`: settings that last, the options of `O`.
-    // C: getpos.c getpos, NHKF_GETPOS_LIMITVIEW, NHKF_GETPOS_MENU, NHKF_GETPOS_MOVESKIP
-    fn setting(&mut self, session: &mut AgentSession, key: char) -> CursorStep {
-        let options = &session.world().options;
-        let (menu, moveskip) = (!options.getpos.menu, !options.getpos.moveskip);
-        let line = match key {
-            '!' => {
-                switch(session, "whatis_menu", menu);
-                GetposLine::Menu(menu)
-            }
-            '*' => {
-                switch(session, "whatis_moveskip", moveskip);
-                GetposLine::Moveskip(moveskip)
-            }
-            _ => {
-                let (next, value) = match session.world().getloc_filter() {
-                    Gfilter::None => (Gfilter::View, "view"),
-                    Gfilter::View => (Gfilter::Area, "area"),
-                    Gfilter::Area => (Gfilter::None, "none"),
-                };
-                session.set_quietly(&format!("whatis_filter:{value}"));
-                self.lists = Default::default();
-                GetposLine::Filter(next)
-            }
-        };
-        let line = line.text(session.world().locale);
-        self.says(session, vec![line])
     }
 
     /// The next thing of the kind `n` of [`KEYS`], the one before, or the menu of them all.
@@ -403,7 +366,7 @@ impl GetposCursor {
                 // C's keys are bytes; a letter beyond them is written as it is
                 let name = u8::try_from(key).map_or_else(|_| key.to_string(), visctrl);
                 let force = self.ask.force;
-                let line = GetposLine::UnknownKey { key: &name, force }.text(locale);
+                let line = bound::unknown_key(session.world(), &name, force);
                 self.stray(session, vec![line])
             }
         }

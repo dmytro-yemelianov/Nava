@@ -14,8 +14,10 @@ use crossterm::{
 use nethacked_agent::{goodpos_cell, AgentSession, Cell, CellKind, MarkStyle, Screen};
 use nethacked_i18n::t;
 use nethacked_sim::{Coord, SimulationWorld};
+use std::cell::Cell as Slot;
 use std::io::{self, Write};
 
+use crate::clip::Clip;
 use crate::status_draw::draw_status;
 
 /// Width and height of the classic NetHack screen.
@@ -95,39 +97,43 @@ pub fn screen_lines(screen: &Screen, cols: u16, rows: u16) -> Vec<String> {
         .collect()
 }
 
-/// Draw everything. `cursor` marks a map cell (a `Position` prompt).
+/// Draw everything.
 pub(crate) fn render(
     stdout: &mut impl Write,
     session: &AgentSession,
+    clip: &Slot<Clip>,
     top: &str,
     seed: u64,
-    cursor: Option<Coord>,
 ) -> io::Result<()> {
-    render_marked(stdout, session, top, seed, cursor, NO_MARKS)
+    render_marked(stdout, session, clip, top, seed, (None, NO_MARKS))
 }
 
 /// The marks of a map with no cursor's question.
 pub(crate) const NO_MARKS: (MarkStyle, &[Coord]) = (MarkStyle::Hidden, &[]);
 
-/// [`render`] with the squares a cursor's question marks.
+/// [`render`] with a question's cursor and the squares it marks.
 pub(crate) fn render_marked(
     stdout: &mut impl Write,
     session: &AgentSession,
+    clip: &Slot<Clip>,
     top: &str,
     seed: u64,
-    cursor: Option<Coord>,
-    marks: (MarkStyle, &[Coord]),
+    marked: Marked,
 ) -> io::Result<()> {
-    render_at(stdout, session, top, seed, (cursor, marks), terminal_size())
+    render_at(stdout, session, clip, top, seed, marked, terminal_size())
 }
 
+/// A cursor on the map (a `Position` prompt) and the squares it marks.
+pub(crate) type Marked<'a> = (Option<Coord>, (MarkStyle, &'a [Coord]));
+
 /// `render` for a terminal of `cols` x `rows`.
-fn render_at(
+pub(crate) fn render_at(
     stdout: &mut impl Write,
     session: &AgentSession,
+    clip: &Slot<Clip>,
     top: &str,
     seed: u64,
-    (cursor, marks): (Option<Coord>, (MarkStyle, &[Coord])),
+    (cursor, marks): Marked,
     (cols, rows): (u16, u16),
 ) -> io::Result<()> {
     // the game stands in the corner beside the permanent inventory window, as C's does
@@ -141,8 +147,9 @@ fn render_at(
     let height = rows.saturating_sub(oy).min(VIEW_ROWS + extra);
     draw_top(stdout, (ox, oy), width, world, top, seed)?;
     let screen = session.drawn_screen();
-    draw_map(stdout, &screen, (ox, oy), (width, height), (cursor, marks))?;
-    draw_effects(stdout, &session.effects(), (ox, oy), (width, height))?;
+    let view = map_view(clip, session, cursor, rows, height);
+    draw_map(stdout, &screen, (ox, oy), (width, view), (cursor, marks))?;
+    draw_effects(stdout, &session.effects(), (ox, oy), (width, view))?;
     let lines = session.screen_status(
         width as usize,
         session.draws("time"),
@@ -151,6 +158,30 @@ fn render_at(
     draw_status(stdout, (ox, oy), (width, height), &lines)?;
     standing::draw(stdout, session, (cols, rows))?;
     stdout.flush()
+}
+
+/// The first map row drawn and how many: all a view `height` high holds, or
+/// on a terminal `rows` high that is too short for the map and the status,
+/// the rows around the cursor or the hero.
+// C: wintty.c tty_print_glyph (only rows clipy <= y < clipymax)
+fn map_view(
+    clip: &Slot<Clip>,
+    session: &AgentSession,
+    cursor: Option<Coord>,
+    rows: u16,
+    height: u16,
+) -> (usize, usize) {
+    let world = session.world();
+    let y = cursor.unwrap_or_else(|| world.hero_coord()).y;
+    let mut at = clip.get();
+    let clipped = at.around(rows, world.options.screen.statuslines.into(), y);
+    clip.set(at);
+    clipped.unwrap_or((0, whole_map(height)))
+}
+
+/// The map rows of a view `height` rows high that does not scroll.
+pub(crate) fn whole_map(height: u16) -> usize {
+    usize::from(height).saturating_sub(1).min(22)
 }
 
 fn draw_top(
@@ -176,12 +207,11 @@ fn draw_map(
     stdout: &mut impl Write,
     screen: &Screen,
     (ox, oy): (u16, u16),
-    (width, height): (u16, u16),
-    (cursor, marks): (Option<Coord>, (MarkStyle, &[Coord])),
+    (width, (top, shown)): (u16, (usize, usize)),
+    (cursor, marks): Marked,
 ) -> io::Result<()> {
-    let map_rows = (height as usize).saturating_sub(1).min(22);
-    for (y, row) in screen.rows.iter().take(map_rows).enumerate() {
-        queue!(stdout, MoveTo(ox, oy + 1 + y as u16))?;
+    for (y, row) in screen.rows.iter().enumerate().skip(top).take(shown) {
+        queue!(stdout, MoveTo(ox, oy + 1 + (y - top) as u16))?;
         for (x, cell) in row.iter().take(width as usize).enumerate() {
             let at = Coord::new_unchecked(x, y);
             let (mut style, ch) = marked_cell(cell, at, marks);
@@ -219,15 +249,14 @@ pub(crate) fn draw_effects(
     stdout: &mut impl Write,
     effects: &[nethacked_agent::effects::ScreenEffect],
     (ox, oy): (u16, u16),
-    (width, height): (u16, u16),
+    (width, (top, shown)): (u16, (usize, usize)),
 ) -> io::Result<()> {
-    let map_rows = usize::from(height).saturating_sub(1).min(22);
     for (at, cell) in effects.iter().flat_map(|e| e.squares()) {
         let (x, y) = (at.x, at.y);
-        if x < usize::from(width) && y < map_rows {
+        if x < usize::from(width) && (top..top + shown).contains(&y) {
             queue!(
                 stdout,
-                MoveTo(ox + x as u16, oy + 1 + y as u16),
+                MoveTo(ox + x as u16, oy + 1 + (y - top) as u16),
                 PrintStyledContent(StyledContent::new(style_for(cell), cell.ch))
             )?;
         }
@@ -330,6 +359,7 @@ mod tests {
             render_at(
                 &mut out,
                 &session,
+                &Default::default(),
                 "hi",
                 1,
                 (Some(Coord::new_unchecked(5, 5)), NO_MARKS),
@@ -338,7 +368,7 @@ mod tests {
             .unwrap();
         }
         let mut out = Vec::new();
-        draw_map(&mut out, &screen(), (0, 0), (40, 10), (None, NO_MARKS)).unwrap();
+        draw_map(&mut out, &screen(), (0, 0), (40, (0, 9)), (None, NO_MARKS)).unwrap();
         assert!(!out.is_empty());
     }
 

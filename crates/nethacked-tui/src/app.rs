@@ -1,12 +1,13 @@
 //! The terminal's game loop: keys to commands on the engine's command API,
 //! its prompts asked on the top line, its messages paged with `--More--`.
 
+use crate::clip::Clip;
 use crate::cursor::ask_position;
 use crate::endgame::run_end_flow;
 use crate::keep::Keeper;
 use crate::modals::{draw_menu_items, menu_page_lines, show_item_list, show_page};
 use crate::more::{show_prev_messages, show_step};
-use crate::pad::{direction_step, way_key};
+use crate::pad::direction_step;
 use crate::prompts::{answer_for_input, PromptInput, PromptStep};
 use crate::render::{render, terminal_size, top_width};
 use crate::saves::write_game;
@@ -22,6 +23,7 @@ use nethacked_agent::{
     Prompt, PromptKind, Reply,
 };
 use nethacked_i18n::{Locale, Messages};
+use std::cell::Cell;
 use std::io::{self, Stdout, Write};
 use std::path::PathBuf;
 
@@ -38,6 +40,8 @@ pub(crate) struct App {
     pub farewell: Option<String>,
     /// The options kept for the next game.
     pub keeper: Keeper,
+    /// The map rows a short terminal shows.
+    pub clip: Cell<Clip>,
 }
 
 impl App {
@@ -72,7 +76,7 @@ pub(crate) fn read_key(stdout: &mut impl Write) -> io::Result<KeyEvent> {
 
 /// Draw the map with `top` on the top line.
 pub(crate) fn draw(stdout: &mut impl Write, app: &App, top: &str) -> io::Result<()> {
-    render(stdout, &app.session, top, app.seed, None)
+    render(stdout, &app.session, &app.clip, top, app.seed)
 }
 
 /// The game loop: draw, read a key, handle it, until the session is done.
@@ -328,9 +332,9 @@ fn read_answer(stdout: &mut Stdout, app: &mut App, prompt: &Prompt) -> io::Resul
             draw_menu_items(stdout, window, app.locale())?;
         }
         let key = read_key(stdout)?;
-        let step = match direction_step(app, prompt, key).unwrap_or_else(|| {
-            answer_for_input(&prompt.kind, way_key(app, prompt, key), &mut input)
-        }) {
+        let step = match direction_step(app, prompt, key)
+            .unwrap_or_else(|| answer_for_input(&prompt.kind, key, &mut input))
+        {
             PromptStep::Search => {
                 let line = read_line(stdout, app, &Messages::search_for(app.locale()))?;
                 input.searched(line.as_deref())

@@ -20,6 +20,7 @@ fn app(options: &[&str]) -> App {
         done: false,
         farewell: None,
         keeper: Default::default(),
+        clip: Default::default(),
     };
     for option in options {
         assert!(app.session.set_option(option).accepted, "{option}");
@@ -242,4 +243,65 @@ fn enter_and_backspace_do_what_c_binds_to_them() {
     };
     assert_eq!(messages, ["Unknown command '^J'."]);
     assert!(matches!(run(&[], "", KeyCode::Delete), TopKey::Nothing));
+}
+
+// GR43-1: the terminal gives the cursor the key as typed, and says which is one
+#[test]
+fn the_cursor_reads_a_typed_letter_and_an_arrow_under_number_pad() {
+    let mut a = app(&["number_pad:1", "!tips"]);
+    a.session.world_mut().options.getpos.moveskip = false;
+    let glance = nethacked_agent::command_for_name("glance").unwrap();
+    let Reply::Ask(prompt) = a.session.command(glance, &[]) else {
+        panic!("a square is asked")
+    };
+    let x = a.session.world().hero_coord().x;
+    // C reads `h` and `y` raw: no way; `6` and the arrow move one square each
+    let keys = "hy6".chars().map(KeyCode::Char);
+    let keys: Vec<_> = keys.chain([KeyCode::Right, KeyCode::Char('.')]).collect();
+    typed::keys(&keys);
+    let mut stdout = std::io::stdout();
+    let answer = crate::cursor::ask_position(&mut stdout, &mut a, &prompt).unwrap();
+    let Answer::Position(at) = answer else {
+        panic!("{answer:?}")
+    };
+    assert_eq!((at.x, typed::left()), (x + 2, 0));
+}
+
+// GR43-12. C: cmd.c parse, the count of `n` lives inside one call
+#[test]
+fn an_arrow_ends_the_count_that_n_began() {
+    let n = KeyCode::Char('n');
+    let [two, zero, four, six] = ['2', '0', '4', '6'].map(KeyCode::Char);
+    let mut a = app(&["number_pad:1"]);
+    let keys = [n, two, zero, KeyCode::Left, four, six];
+    assert_eq!(searched(&mut a, &keys), 1);
+    let mut a = app(&["number_pad:1"]);
+    assert_eq!(searched(&mut a, &[n, KeyCode::Left, four]), 1);
+}
+
+// GR43-14. C: cmd.c getdir, any key bound to a walk, a run or a rush
+#[test]
+fn run_keys_and_enter_name_a_way_at_a_direction() {
+    let way = |options: &[&str], key: KeyEvent| {
+        let mut a = app(options);
+        let prompt = Prompt {
+            id: "question:answer".into(),
+            text: "In what direction?".into(),
+            kind: PromptKind::Direction,
+        };
+        match direction_step(&mut a, &prompt, key) {
+            Some(PromptStep::Answer(answer)) => answer,
+            step => panic!("{step:?}"),
+        }
+    };
+    let west = Answer::Direction(nethacked_types::Direction::West);
+    let south = Answer::Direction(nethacked_types::Direction::South);
+    assert_eq!(way(&[], press(KeyCode::Char('H'))), west);
+    assert_eq!(way(&[], press(KeyCode::Enter)), south);
+    let alt4 = KeyEvent::new(KeyCode::Char('4'), KeyModifiers::ALT);
+    assert_eq!(way(&["number_pad:1"], alt4), west);
+    assert_eq!(
+        way(&["number_pad:1"], press(KeyCode::Enter)),
+        Answer::Cancel
+    );
 }

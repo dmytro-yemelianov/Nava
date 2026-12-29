@@ -96,6 +96,7 @@ function typing() {
 function keyOf(e) {
   if (e.metaKey) return null;
   if (e.altKey) {
+    if (/^Digit\d$/.test(e.code)) return String.fromCharCode(e.code.charCodeAt(5) | 0x80);
     if (!/^Key[A-Z]$/.test(e.code)) return null;
     const c = e.shiftKey ? e.code[3] : e.code[3].toLowerCase();
     return String.fromCharCode(c.charCodeAt(0) | 0x80);
