@@ -117,7 +117,7 @@ impl SimulationWorld {
 
     /// C `pmname(ptr, flags.female ? FEMALE : MALE)`.
     pub(crate) fn form_name(&self, ptr: &MonsterDef) -> &'static str {
-        let sex = if self.flags_female() {
+        let sex = if self.hero_female() {
             MonGender::Female
         } else {
             MonGender::Male
@@ -145,7 +145,7 @@ impl SimulationWorld {
             (self.hero.base_hp, self.hero.base_max_hp) = self.uhp();
             self.hero.macurr = self.progress.attr_base;
             self.hero.mamax = self.progress.attr_max;
-            self.hero.mfemale = self.flags_female();
+            self.hero.mfemale = self.hero_female();
         } else {
             // Monster to monster; restore human stats, to be immediately
             // changed to provide stats for the new monster
@@ -173,7 +173,7 @@ impl SimulationWorld {
     fn say_new_form(&mut self, mndx: Mndx, sex_change_ok: bool, events: &mut Vec<GameEvent>) {
         let rules = Arc::clone(&self.ruleset);
         let ptr = &rules.monsters[mndx];
-        let female = self.flags_female();
+        let female = self.hero_female();
         let one_sex = is_male(ptr) || is_female(ptr);
         let dochange = if is_male(ptr) {
             female
@@ -447,7 +447,7 @@ impl SimulationWorld {
             (vampire, "change shape"),
         ];
         let eel = is(M::GIANT_EEL) || is(M::ELECTRIC_EEL);
-        let lays = lays_eggs(uptr) && self.flags_female() && !eel;
+        let lays = lays_eggs(uptr) && self.hero_female() && !eel;
         let egg = if eggs_in_water(uptr) {
             "spawn in the water"
         } else {

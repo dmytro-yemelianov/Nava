@@ -334,6 +334,22 @@ fn after_m_each_thing_is_asked_about() {
     assert!(asks_for_each(&mut w).ends_with("Pay?"));
 }
 
+// F237. C: shk.c pay_billed_items: `m` at that question is the menu
+#[test]
+fn m_at_the_question_goes_to_the_menu() {
+    let (mut w, shk) = store(1000);
+    owed(&mut w, shk, K::DAGGER, 1, 4);
+    owed(&mut w, shk, K::PICK_AXE, 1, 100);
+    asks_for_each(&mut w);
+    reply(&mut w, Reply::Text("x".into()));
+    assert_eq!(w.pending_question().unwrap().text, "Itemized billing?");
+    reply(&mut w, Reply::Text("m".into()));
+    assert_eq!(w.pending_question().unwrap().rows.len(), 2);
+    let (said, _) = reply(&mut w, Reply::Picks(vec![(0, 0), (1, 0)]));
+    assert!(said.iter().any(|l| l == THANKS), "{said:?}");
+    assert_eq!((w.player_gold, bill::bill(&w, shk).len()), (896, 0));
+}
+
 // C: shk.c pay_billed_items (PAY_BROKE)
 #[test]
 fn a_hero_too_poor_for_the_first_thing_is_not_asked() {

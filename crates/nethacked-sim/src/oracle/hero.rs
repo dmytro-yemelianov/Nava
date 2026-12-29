@@ -319,6 +319,8 @@ impl Loader {
             let (coins, list) = coins_and_rest(list);
             let oid = coins.first().and_then(|c| c["o_id"].as_u64());
             self.world.ending.gold_oid = oid.map(|o| o as u32);
+            let dknown = coins.first().is_some_and(|c| c["dknown"] == 1);
+            self.world.ending.gold_dknown = dknown;
             spawn_chain(&mut self.world, &list, &place, &mut self.skipped);
             rebuild_worn(&mut self.world);
         }

@@ -66,7 +66,7 @@ impl SimulationWorld {
         // here it is the current gender, not that of the role
         let gender = match told {
             true => "",
-            false => gender_adj(self.flags_female()),
+            false => gender_adj(self.hero_female()),
         };
         let form = self.enl_pmname(uasmon);
         let now = if en.past { "" } else { "currently " };
@@ -104,7 +104,7 @@ impl SimulationWorld {
             true => self.enl_word("actually "),
             false => "",
         };
-        let title = self.enl_an(&Messages::rank_title(rank, loc));
+        let title = self.enl_an(&Messages::rank_title_by(rank, female, loc));
         if rank.eq_ignore_ascii_case(role_titl) {
             // omit role when rank title matches it
             let noun = t_monster(race.noun, loc);

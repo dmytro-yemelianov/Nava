@@ -137,6 +137,9 @@ impl SimulationWorld {
         if self.moveloop.queue.in_doagain() || *action == ActionAst::Repeat {
             return;
         }
+        if matches!(action, ActionAst::SortDiscoveries(_)) {
+            return; // the first question of a list that the client shows
+        }
         let entry = match action {
             // C: engrave.c doengrave gives no ECMD_CANCEL when a question is left
             ActionAst::Answer(Reply::Quit) if self.asks_to_add() => Queued::Reply(Reply::Quit),

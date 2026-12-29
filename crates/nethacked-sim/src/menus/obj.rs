@@ -53,7 +53,7 @@ impl MenuObj {
     /// C `doname`, which observes the object.
     pub fn doname(self, w: &mut SimulationWorld) -> String {
         match self {
-            Self::Purse => w.purse_name().unwrap_or_default(),
+            Self::Purse => w.purse_name_observe().unwrap_or_default(),
             Self::Item(id) => w.doname_observe(id),
         }
     }

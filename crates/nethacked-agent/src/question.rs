@@ -37,6 +37,7 @@ fn prompt_of(q: &QuestionView, direction: bool, keys: Option<&str>) -> Option<Pr
         QuestionKind::YesNo => PromptKind::yes_no("yn", q.default),
         QuestionKind::YesNoQuit => PromptKind::yes_no("ynq", q.default),
         QuestionKind::YesNoAllQuit => PromptKind::yes_no("ynaq", q.default),
+        QuestionKind::YesNoQuitMenu => PromptKind::yes_no("ynqm", q.default),
         QuestionKind::Text => PromptKind::Text,
         QuestionKind::Position => PromptKind::Position,
         QuestionKind::Menu => return None,
@@ -171,9 +172,10 @@ fn yes_no_reply(kind: QuestionKind, key: char) -> Option<nethacked_core::Reply> 
     use nethacked_core::Reply;
     use QuestionKind as K;
     Some(match (kind, key) {
-        (K::YesNo | K::YesNoQuit | K::YesNoAllQuit, 'y') => Reply::Yes,
-        (K::YesNo | K::YesNoQuit | K::YesNoAllQuit, 'n') => Reply::No,
-        (K::YesNoQuit | K::YesNoAllQuit, 'q') => Reply::Quit,
+        (K::YesNo | K::YesNoQuit | K::YesNoAllQuit | K::YesNoQuitMenu, 'y') => Reply::Yes,
+        (K::YesNo | K::YesNoQuit | K::YesNoAllQuit | K::YesNoQuitMenu, 'n') => Reply::No,
+        (K::YesNoQuit | K::YesNoAllQuit | K::YesNoQuitMenu, 'q') => Reply::Quit,
+        (K::YesNoQuitMenu, 'm') => Reply::Text("m".into()),
         (K::YesNoAllQuit, 'a') => Reply::All,
         _ => return None,
     })
@@ -217,12 +219,16 @@ pub fn reply_of(kind: QuestionKind, answer: &Answer) -> Option<nethacked_core::R
 fn reply_from_text(kind: QuestionKind, text: &str) -> Result<nethacked_core::Reply, String> {
     use nethacked_core::Reply;
     match kind {
-        QuestionKind::YesNo | QuestionKind::YesNoQuit | QuestionKind::YesNoAllQuit => {
+        QuestionKind::YesNo
+        | QuestionKind::YesNoQuit
+        | QuestionKind::YesNoAllQuit
+        | QuestionKind::YesNoQuitMenu => {
             let quits = kind != QuestionKind::YesNo;
             match text.trim().to_ascii_lowercase().as_str() {
                 "y" | "yes" => Ok(Reply::Yes),
                 "n" | "no" => Ok(Reply::No),
                 "q" | "quit" if quits => Ok(Reply::Quit),
+                "m" if kind == QuestionKind::YesNoQuitMenu => Ok(Reply::Text("m".into())),
                 other if quits => Err(format!("answer y, n or q, not '{other}'")),
                 other => Err(format!("answer y or n, not '{other}'")),
             }

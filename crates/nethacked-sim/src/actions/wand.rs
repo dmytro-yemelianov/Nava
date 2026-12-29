@@ -247,7 +247,7 @@ impl SimulationWorld {
     /// every name of [`Killer`].
     // C: you.h uhim
     pub(crate) fn uhim(&self) -> &'static str {
-        match self.flags_female() {
+        match self.hero_female() {
             false => "him",
             true => "her",
         }

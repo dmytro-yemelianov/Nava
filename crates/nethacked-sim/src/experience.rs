@@ -27,11 +27,11 @@ impl SimulationWorld {
         role_stats(self.role_name()).map_or("Player", |r| rank_of(r, self.hero_level(), female))
     }
 
-    /// C `flags.female`: a Valkyrie always, otherwise the hero's recorded sex.
+    /// C `flags.female`: the hero's recorded sex, which an amulet of change
+    /// or a new form can change for any role.
     pub fn hero_female(&self) -> bool {
-        let female = self.arena.actors.get(self.player_id).and_then(|p| p.sex)
-            == Some(nethacked_arena::ActorSex::Female);
-        female || self.role_is(RoleId::Valkyrie)
+        let sex = self.arena.actors.get(self.player_id).and_then(|p| p.sex);
+        sex == Some(nethacked_arena::ActorSex::Female)
     }
 
     /// C `u_init_misc`, before the first level is made: `newhp()` and

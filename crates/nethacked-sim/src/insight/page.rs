@@ -150,7 +150,7 @@ impl SimulationWorld {
     pub(crate) fn innate_female(&self) -> bool {
         match self.hero.upolyd() {
             true => self.hero.mfemale,
-            false => self.flags_female(),
+            false => self.hero_female(),
         }
     }
 

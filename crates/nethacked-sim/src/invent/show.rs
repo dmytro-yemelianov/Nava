@@ -156,15 +156,18 @@ impl SimulationWorld {
         let mut view = self.display_pickinv(lets, xtra_choice);
         match &mut view {
             InvView::Empty(_) => {}
-            InvView::Line(_) => {
-                if let Some(otmp) = self.lettered(lets) {
-                    self.observe_for_name(otmp);
+            InvView::Line(_) => match self.lettered(lets) {
+                Some(otmp) => self.observe_for_name(otmp),
+                None if lets.is_some_and(|lets| lets.starts_with(GOLD_SYM)) => {
+                    self.observe_purse();
                 }
-            }
+                None => {}
+            },
             InvView::Menu(rows) => {
                 if self.listed() > 1 {
                     let pack = self.invent();
                     let _ = self.sortloot(&pack, self.pickinv_sort());
+                    self.observe_purse(); // one of the list C sorts, whatever `lets` shows
                 }
                 self.observe_rows(rows);
                 self.price_rows(rows);
@@ -220,10 +223,14 @@ impl SimulationWorld {
     /// for each row C adds to a menu.
     pub fn observe_rows(&mut self, rows: &[InvRow]) {
         for row in rows {
-            if let InvRow::Item { id: Some(id), .. } = row {
-                self.observe_for_name(*id);
-                self.record_shown_price(*id, false);
-                self.look_at_tin(*id);
+            match row {
+                InvRow::Item { id: Some(id), .. } => {
+                    self.observe_for_name(*id);
+                    self.record_shown_price(*id, false);
+                    self.look_at_tin(*id);
+                }
+                InvRow::Item { letter, .. } if *letter == GOLD_SYM => self.observe_purse(),
+                _ => {}
             }
         }
     }

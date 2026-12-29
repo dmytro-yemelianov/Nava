@@ -65,7 +65,9 @@ impl SimulationWorld {
 
     /// `if (!flags.invlet_constant) reassign();`: with the option `fixinv`
     /// off, gold goes to the head of the pack as `$` and the rest take the
-    /// letters in their order.
+    /// letters in their order. A client may call it outside the log of the actions, when a
+    /// question is given up: every command that shows, reads or gives a letter makes them again
+    /// from the same order.
     // C: invent.c reassign
     pub fn reassign_loose(&mut self) {
         if self.options.fixinv {

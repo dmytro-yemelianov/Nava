@@ -140,7 +140,7 @@ impl SimulationWorld {
                 let web = ttyp == TrapType::Web;
                 let many = boxcnt > 1;
                 let prompt = Messages::trap_and_boxes_question(many, &trapdescr, web, loc);
-                self.ask_untrap(prompt, UntrapStage::Floor { at }, force);
+                self.ask_untrap(prompt, UntrapStage::Floor { at, trapdescr }, force);
                 return 1;
             }
         }

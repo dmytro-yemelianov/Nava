@@ -27,6 +27,9 @@ pub struct EngraveInfo {
     pub nextc: usize,
     /// C `stylus`: the object doing the writing.
     pub stylus: Option<nethacked_arena::ItemId>,
+    /// `stylus` is the hero's gold, which is no object of the pack.
+    #[serde(default)]
+    pub coins: bool,
     /// C `type`: `DUST`, `MARK` and the like (engrave.h:26-31).
     pub kind: i8,
     /// C `pos`.
@@ -75,6 +78,9 @@ pub struct MoveLoop {
     /// The rest of a landing while a question of the teleport before it waits.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub lands_rest: Option<crate::turn_rest::LandsRest>,
+    /// The questions that C asks after the one that waits, in its order.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub asks_behind: Vec<crate::question::PendingQuestion>,
     /// The game is new, and its player not yet welcomed.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub new_game: bool,

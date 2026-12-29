@@ -69,6 +69,7 @@
 {"Gold":"Read"}
 {"Gold":"Flip"}
 {"Gold":"Eat"}
+{"Gold":{"Engrave":{"text":null}}}
 {"Chat":"North"}
 {"Run":["East","Run"]}
 {"Travel":{"x":5,"y":6}}
@@ -122,3 +123,6 @@
 {"Glance":{"x":3,"y":4}}
 "LookHere"
 {"EngraveAsk":2}
+{"NameMonster":{"at":{"x":5,"y":6},"name":"Rex"}}
+{"AnnotateLevel":{"dnum":0,"dlevel":3}}
+{"SortDiscoveries":"s"}

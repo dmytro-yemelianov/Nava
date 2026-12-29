@@ -47,7 +47,10 @@ impl SimulationWorld {
             heads: Vec::new(),
         };
         let name = match obj == PURSE() {
-            true => nethacked_i18n::objnam::cxname(&self.gold_view(self.player_gold), locale),
+            true => {
+                self.observe_purse();
+                nethacked_i18n::objnam::cxname(&self.gold_view(self.player_gold), locale)
+            }
             false => {
                 self.look_at_tin(obj);
                 self.cxname_observe(obj)

@@ -134,7 +134,7 @@ impl SimulationWorld {
     // C: insight.c achieve_rank
     pub(crate) fn achieve_rank(&self, rank: usize) -> i8 {
         let number = rank as i8 - 1 + ACH_RNK1 as i8;
-        if self.flags_female() {
+        if self.hero_female() {
             -number
         } else {
             number
@@ -198,6 +198,7 @@ impl SimulationWorld {
             },
             ascended: self.plight.uevent.ascended,
             rank: if rank { self.achieved_rank(achidx) } else { "" },
+            female: achidx < 0,
         };
         if self.locale == Locale::Uk {
             page.out(&Messages::achievement_uk(achieved, page.past));

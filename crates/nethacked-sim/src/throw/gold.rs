@@ -271,7 +271,7 @@ impl SimulationWorld {
             (false, _) => GoldThanks::NoBribes,
             (true, true) => GoldThanks::ThatShouldDo,
             (true, false) => GoldThanks::Tip {
-                lady: self.flags_female(),
+                lady: self.hero_female(),
             },
         }
     }

@@ -66,7 +66,7 @@ impl SimulationWorld {
         let female = if self.hero.upolyd() {
             self.hero.mfemale
         } else {
-            self.flags_female()
+            self.hero_female()
         };
         let line = Messages::new_man(self.hero_race, female, self.locale);
         self.polyman(&line, events);

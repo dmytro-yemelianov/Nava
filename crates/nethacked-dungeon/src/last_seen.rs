@@ -24,6 +24,9 @@ pub struct LastSeen {
 pub struct SeenGround {
     /// The map symbol (C `cmap::S_*`); a door's tells the way its wall runs.
     pub sym: u32,
+    /// Water of a moat, whose symbol is a pool's (C `MOAT`).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub moat: bool,
     /// The god of an altar, and whether it is a high altar.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub altar: Option<(Alignment, bool)>,

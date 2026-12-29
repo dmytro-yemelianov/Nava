@@ -24,8 +24,6 @@ pub struct PayEach {
 
 impl SimulationWorld {
     /// "Itemized billing?", which one thing alone does not need.
-    // not modelled: `m`, which that question takes too and which goes to the menu (
-    // F237)
     // C: shk.c pay_billed_items
     pub(super) fn ask_itemized(
         &mut self,
@@ -45,10 +43,10 @@ impl SimulationWorld {
             return self.pay_each(run, events);
         }
         let prompt = Messages::itemized_billing(self.locale).to_string();
-        self.ask(prompt, AskForm::YesNoQuit, Then::PayItemized { run });
+        self.ask(prompt, AskForm::YesNoQuitMenu, Then::PayItemized { run });
     }
 
-    /// The answer to "Itemized billing?".
+    /// The answer to "Itemized billing?": `m` is the menu after all.
     // C: shk.c pay_billed_items
     pub(crate) fn itemized_answered(
         &mut self,
@@ -59,6 +57,7 @@ impl SimulationWorld {
         run.itemize = match said {
             Said::Yes => true,
             Said::No => false,
+            Said::Line(_) => return self.menu_pick_pay_items(run.shkp, run.ibill, run.paid),
             _ => return self.paid_each(run, true, events),
         };
         self.pay_each(run, events);

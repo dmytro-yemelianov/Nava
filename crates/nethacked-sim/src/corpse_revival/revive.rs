@@ -265,8 +265,9 @@ impl SimulationWorld {
     }
 
     /// C `find_mid(nid, fmflags)`: the monster of that number.
-    // not modelled: FM_MIGRATE and FM_MYDOGS, the ones off the level have no
-    // ActorId (F237)
+    // decided: C also looks among the monsters on their way (FM_MIGRATE, FM_MYDOGS): only the light
+    // sources of light.c ask for those, and here a light knows its carrier; the others ask for
+    // FM_FMON (apply.c, iactions.c, mkobj.c, objnam.c, region.c, zap.c).
     // C: light.c find_mid
     pub(crate) fn find_mid(&self, nid: u32, fmflags: u32) -> Option<ActorId> {
         const FM_YOU: u32 = 0x08;

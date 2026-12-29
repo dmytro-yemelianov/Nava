@@ -233,7 +233,7 @@ impl SimulationWorld {
                 Some(_) => letter,
             },
             text: match item {
-                None => w.purse_name().unwrap_or_default(),
+                None => w.purse_name_observe().unwrap_or_default(),
                 Some(o) => w.doname_observe(o),
             },
             item: item.unwrap_or_default(),

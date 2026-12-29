@@ -158,13 +158,16 @@ impl SimulationWorld {
     // C: hack.c classify_terrain
     pub fn terrain_status(&self) -> String {
         let here = self.hero_coord();
-        let word = match self.lastseen_sym(here) {
+        let saw = self.level.last_seen.get(&here).and_then(|s| s.ground);
+        let now = self.ground_at(here);
+        let word = match saw {
             _ if self.plight.uinwater => "Submerged",
             None => self.stone_word(),
-            Some(sym) if sym == self.ground_at(here).sym as usize => {
-                self.terrain_word(self.level.get_tile(here), true)
+            Some(saw) if (saw.sym, saw.moat) == (now.sym, now.moat) => {
+                self.terrain_word(self.level.get_tile(here))
             }
-            Some(sym) => self.remembered_word(sym),
+            Some(saw) if saw.moat => self.terrain_word(&Tile::Moat),
+            Some(saw) => self.remembered_word(saw.sym as usize),
         };
         Words::StatusField.say(word, self.locale).to_string()
     }
@@ -176,13 +179,11 @@ impl SimulationWorld {
         }
     }
 
-    /// The word for `tile`; `own`: it is the square's own `typ`, not what a raised drawbridge
-    /// there spans.
-    // C: part of hack.c classify_terrain
-    fn terrain_word(&self, tile: &Tile, own: bool) -> &'static str {
+    /// The word for `tile`; what a raised drawbridge spans is all that C's `lastseentyp` has of it.
+    // C: part of hack.c classify_terrain; dungeon.c update_lastseentyp
+    fn terrain_word(&self, tile: &Tile) -> &'static str {
         let topology = &self.dungeon.topology;
         match tile {
-            Tile::Stone if !own => "Ground",
             Tile::Stone => self.stone_word(),
             Tile::Corr | Tile::Room if self.is_earthlevel() => "Ground",
             Tile::Corr | Tile::Room => "Floor",
@@ -194,10 +195,10 @@ impl SimulationWorld {
             },
             Tile::Drawbridge { open: false, .. } => {
                 let under = self.db_under_typ(self.hero_coord());
-                self.terrain_word(&under.unwrap_or(Tile::Stone), false)
+                self.terrain_word(&under.unwrap_or(Tile::Stone))
             }
-            Tile::Moat if own && self.at_level(topology.medusa_level) => "Sea",
-            Tile::Moat if own && self.at_level(topology.juiblex_level) => "Swamp",
+            Tile::Moat if self.at_level(topology.medusa_level) => "Sea",
+            Tile::Moat if self.at_level(topology.juiblex_level) => "Swamp",
             Tile::Water if !self.is_waterlevel() => "WaterWall",
             tile => TERRAIN[usize::from(tile.typ())],
         }
@@ -210,12 +211,12 @@ impl SimulationWorld {
             S_stone => self.stone_word(),
             S_vwall..=S_trwall => "Wall",
             S_ndoor..=S_hcdoor => match self.level.get_tile(self.hero_coord()) {
-                door @ Tile::Door { .. } => self.terrain_word(door, true),
+                door @ Tile::Door { .. } => self.terrain_word(door),
                 _ => "Doorway",
             },
             S_bars => "Bars",
             S_tree => "Tree",
-            S_room..=S_engrcorr => self.terrain_word(&Tile::Room, true),
+            S_room..=S_engrcorr => self.terrain_word(&Tile::Room),
             S_upstair | S_dnstair | S_brupstair | S_brdnstair => "Stairs",
             S_upladder | S_dnladder | S_brupladder | S_brdnladder => "Ladder",
             S_altar => "Altar",
@@ -231,7 +232,7 @@ impl SimulationWorld {
             S_vcdbridge | S_hcdbridge => "Portcullis",
             S_air => "Air",
             S_cloud => "Cloud",
-            _ => self.terrain_word(&Tile::Water, true),
+            _ => self.terrain_word(&Tile::Water),
         }
     }
 }

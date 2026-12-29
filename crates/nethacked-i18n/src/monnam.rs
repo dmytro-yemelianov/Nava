@@ -291,7 +291,10 @@ impl Parts<'_> {
             }
             (Some(name), _) if view.ghost || self.called => format!("{pm_name} на ім'я {name}"),
             (Some(name), _) => name.into(),
-            (None, Some(rank)) => Messages::rank_title(rank, loc).to_lowercase(),
+            (None, Some(rank)) => {
+                let female = view.sex == Sex::Female;
+                Messages::rank_title_by(rank, female, loc).to_lowercase()
+            }
             (None, None) => pm_name,
         };
         let states = [

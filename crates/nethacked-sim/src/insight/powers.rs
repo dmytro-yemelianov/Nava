@@ -224,7 +224,7 @@ impl SimulationWorld {
             };
             en.you_are(text, "");
         }
-        if lays_eggs(&uasmon) && self.flags_female() {
+        if lays_eggs(&uasmon) && self.hero_female() {
             en.you_can("lay eggs", "");
         }
         match were {

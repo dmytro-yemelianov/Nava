@@ -306,24 +306,22 @@ impl AgentSession {
         if let Some(why) = self.world().engrave_refusal() {
             return Err(refuse(why));
         }
-        let stylus = match ask_item(self, "engrave", &filters::STYLUS, answers)? {
-            ItemPick::Hands => None,
-            ItemPick::Index(index) | ItemPick::Count(index, _) => Some(index),
-            // not modelled: coins write like fingers; the purse is no object (F237)
-            ItemPick::Purse(_) => return Err(refuse("")),
-        };
+        let pick = ask_item(self, "engrave", &filters::STYLUS, answers)?;
         let text = match answers.take() {
-            None => return Ok(Plan::Act(ActionAst::EngraveAsk(stylus))),
-            Some(Answer::Text(text)) => text.clone(),
+            None => None,
+            Some(Answer::Text(text)) => Some(text.clone()),
             // C goes on with no text: a wand has spent its charge
-            Some(Answer::Cancel) => String::new(),
+            Some(Answer::Cancel) => Some(String::new()),
             Some(_) => return Err(refuse("")),
         };
-        Ok(Plan::Act(match stylus {
-            Some(item_index) => ActionAst::EngraveWith { item_index, text },
-            None => {
-                let medium = EngravingMedium::Dust;
-                ActionAst::Engrave { text, medium }
+        let medium = EngravingMedium::Dust;
+        Ok(Plan::Act(match (pick, text) {
+            (ItemPick::Purse(_), text) => ActionAst::Gold(GoldUse::Engrave { text }),
+            (ItemPick::Hands, None) => ActionAst::EngraveAsk(None),
+            (ItemPick::Hands, Some(text)) => ActionAst::Engrave { text, medium },
+            (ItemPick::Index(at) | ItemPick::Count(at, _), None) => ActionAst::EngraveAsk(Some(at)),
+            (ItemPick::Index(item_index) | ItemPick::Count(item_index, _), Some(text)) => {
+                ActionAst::EngraveWith { item_index, text }
             }
         }))
     }

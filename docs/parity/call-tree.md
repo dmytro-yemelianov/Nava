@@ -10,13 +10,13 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3241 | 2869 | 372 | 9,440 | 394 | 837 |
+| done | 3241 | 2869 | 372 | 9,440 | 395 | 837 |
 | M6b | 340 | 322 | 18 | 541 | 8 | 54 |
 | M6c | 72 | 70 | 2 | 30 | 4 | 28 |
 | M8 | 215 | 159 | 56 | 1,356 | 2 | 62 |
 | ui | 1252 | 340 | 912 | 23,694 | 31 | 113 |
 | ? | 6 | 0 | 6 | 132 | 0 | 0 |
-| **all** | 5126 | 3760 | 1366 | 35,193 | 439 | 1094 |
+| **all** | 5126 | 3760 | 1366 | 35,193 | 440 | 1094 |
 
 ## The plan's tree (M8e)
 
@@ -427,7 +427,7 @@ Silent calls are in italics.
 | invent.c `freeinv` | *`extract_nobj`* |
 | invent.c `freeinv_core` | *`is_quest_artifact`* |
 | invent.c `getobj` | *`cmdq_add_key`*, *`reassign`* |
-| invent.c `look_here` | *`check_for_puzzling_nonmerge`*, *`db_under_typ`*, *`on_level`*, *`t_at`* |
+| invent.c `look_here` | *`check_for_puzzling_nonmerge`*, *`db_under_typ`*, *`on_level`*, *`t_at`*, `trapname` |
 | invent.c `loot_classify` | *`is_art`* |
 | invent.c `mergable` | *`splitting_obj_exception`* |
 | invent.c `merged` | `obj_extract_self` |
