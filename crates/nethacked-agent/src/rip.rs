@@ -2,7 +2,6 @@
 //! genl_outrip`) for the ends C draws one for, then the farewell and the
 //! summary of the game.
 
-use nethacked_arena::ActorSex;
 use nethacked_i18n::Messages;
 use nethacked_sim::{EndHow, GameEnd, SimulationWorld};
 use nethacked_types::{BranchId, Locale};
@@ -102,8 +101,7 @@ pub(crate) fn dnum(branch: BranchId) -> i32 {
 }
 
 pub(crate) fn is_female(w: &SimulationWorld) -> bool {
-    let hero = w.arena.actors.get(w.player_id);
-    hero.and_then(|p| p.sex) == Some(ActorSex::Female)
+    w.hero_female()
 }
 
 /// The hero's name, as C's `svp.plname`.

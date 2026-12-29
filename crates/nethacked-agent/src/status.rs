@@ -325,7 +325,7 @@ fn title(w: &SimulationWorld) -> String {
     };
     let rank = match w.form_shown() {
         Some((form, _)) => capitalized(&t_monster(form, w.locale)),
-        None => Messages::rank_title(w.rank(), w.locale),
+        None => Messages::rank_title_by(w.rank(), w.hero_female(), w.locale),
     };
     Messages::status_title(&name, &rank, w.locale)
 }
@@ -346,9 +346,8 @@ fn max_rank_len(w: &SimulationWorld, loc: Locale) -> usize {
     let ranks = role_stats(w.role_name()).map_or(&[][..], |r| &r.ranks[..]);
     let titles = ranks
         .iter()
-        .flat_map(|r| [Some(r.male), r.female])
-        .flatten();
-    let lens = titles.map(|t| Messages::rank_title(t, loc).chars().count());
+        .flat_map(|r| [(r.male, false), (r.female.unwrap_or(r.male), true)]);
+    let lens = titles.map(|(t, female)| Messages::rank_title_by(t, female, loc).chars().count());
     lens.max().unwrap_or(0)
 }
 

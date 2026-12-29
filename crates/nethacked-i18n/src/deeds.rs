@@ -47,6 +47,8 @@ pub struct Achieved<'a> {
     pub ascended: bool,
     /// The title of a rank.
     pub rank: &'a str,
+    /// The rank was a woman's when it was attained.
+    pub female: bool,
 }
 
 /// "Ви ще не ..." while the game goes on, "Ви так і не ..." once it is over.
@@ -205,7 +207,7 @@ impl Messages {
             ACH_ASTR => "Ви досягли Астрального Плану".into(),
             ACH_UWIN => return " Ви вознеслися!".into(),
             ACH_RNK1..=ACH_RNK8 => {
-                let title = Messages::rank_title(a.rank, Locale::Uk);
+                let title = Messages::rank_title_by(a.rank, a.female, Locale::Uk);
                 format!("Ви здобули звання «{title}»")
             }
             n => return format!(" [Неочікуване досягнення №{n}.]"),

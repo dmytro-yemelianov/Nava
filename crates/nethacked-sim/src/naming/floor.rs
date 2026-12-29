@@ -91,11 +91,7 @@ impl SimulationWorld {
             return word.text;
         }
         let role = role_stats(self.role_name());
-        let female = self.flags_female();
-        let body = match self.hero.upolyd() {
-            true => self.hero.mfemale,
-            false => female,
-        };
+        let (female, body) = (self.hero_female(), self.innate_female());
         let named = |r: &RoleStats| r.name_female.filter(|_| body).unwrap_or(r.name);
         let role_name = role.map_or("Player", named);
         let level = self.display.rnd(30);

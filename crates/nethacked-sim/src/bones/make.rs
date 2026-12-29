@@ -168,7 +168,7 @@ impl SimulationWorld {
     // C: part of `savebones` (bones.c)
     fn is_the_dead_hero(&mut self, mon: ActorId) {
         let (ulevel, uhpmax) = (self.hero_level(), self.uhp().1);
-        let female = self.flags_female();
+        let female = self.hero_female();
         let actor = &mut self.arena.actors[mon];
         actor.level = ulevel.max(1);
         (actor.hp, actor.max_hp) = (uhpmax as u32, uhpmax as u32);
@@ -325,11 +325,7 @@ impl SimulationWorld {
             Alignment::Chaotic => "chaotic",
             _ => "unaligned", // C: aligns[] has none for A_NONE
         };
-        let gender = if self.flags_female() {
-            "female"
-        } else {
-            "male"
-        };
+        let gender = if self.hero_female() { "female" } else { "male" };
         let race = race_stats(self.hero_race).noun;
         let codes = [self.role_name(), race, gender, align].map(filecode);
         let killer = self.ending.game.as_ref().map(|end| end.killer.clone());

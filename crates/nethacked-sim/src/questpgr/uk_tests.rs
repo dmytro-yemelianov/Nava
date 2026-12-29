@@ -208,7 +208,7 @@ fn a_name_of_the_tables_is_the_one_the_game_shows() {
         same(uk("{n}", &f), t_monster(f.nemesis, Locale::Uk));
         same(uk("{g}", &f), t_monster(f.guardian, Locale::Uk));
         same(uk("{o}", &f), t_item(f.artifact, Locale::Uk));
-        if !w.flags_female() {
+        if !w.hero_female() {
             let title = nethacked_i18n::role_choice::role_title(w.role_name(), Locale::Uk);
             same(uk("{c}", &f), title);
         }

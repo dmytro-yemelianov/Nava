@@ -3,30 +3,15 @@
 //! (`data/ranks.uk.tsv`); and C's answers to a direction prompt answered
 //! with the hero's own spot. Owned by the agent lane.
 
-use crate::{uk_from_table, Locale, Messages};
-
-/// Ukrainian rank titles of C `roles[].rank[]` (`data/ranks.uk.tsv`).
-static RANKS_UK_TSV: &str = include_str!("../data/ranks.uk.tsv");
+use crate::{Locale, Messages};
 
 impl Messages {
-    /// A C rank title (`roles[].rank[]`, `rank_of`) in the locale; an
-    /// unknown one keeps C's text.
-    pub fn rank_title(en: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => en.into(),
-            Locale::Uk => {
-                let row = uk_from_table(RANKS_UK_TSV, en);
-                // the status line's title is the first of the row's fields
-                row.and_then(|r| r.split('\t').next()).unwrap_or(en).into()
-            }
-        }
-    }
-
-    /// [`Messages::rank_title`] for a hero of either gender.
+    /// A C rank title (`roles[].rank[]`, `rank_of`) in the locale, for a woman
+    /// or a man; an unknown one keeps C's text.
     pub fn rank_title_by(en: &str, female: bool, locale: Locale) -> String {
         match (locale, crate::quest::rank_forms(en, female)) {
             (Locale::Uk, Some(forms)) => forms.singular[0].into(),
-            _ => Self::rank_title(en, locale),
+            _ => en.into(),
         }
     }
 

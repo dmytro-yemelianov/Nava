@@ -8,7 +8,7 @@
 use nethacked_agent::{
     command_for_key, direction_for_key, AgentSession, Answer, Command, Reply, Status,
 };
-use nethacked_arena::ItemLocation;
+use nethacked_arena::{ActorSex, ItemLocation};
 use nethacked_data::props::intrinsic::{FROMFORM, FROMOUTSIDE};
 use nethacked_data::role_tables::ROLE_STATS;
 use nethacked_data::roles::CharacterConfig;
@@ -211,11 +211,25 @@ fn ukrainian_status_differs() {
     // Every C rank title has a Ukrainian one.
     for role in ROLE_STATS {
         for rank in role.ranks {
-            for title in [Some(rank.male), rank.female].into_iter().flatten() {
-                assert_ne!(Messages::rank_title(title, Locale::Uk), title, "{title}");
+            for (title, female) in [(Some(rank.male), false), (rank.female, true)] {
+                let Some(title) = title else { continue };
+                let uk = Messages::rank_title_by(title, female, Locale::Uk);
+                assert_ne!(uk, title, "{title}");
             }
         }
     }
+}
+
+// quest-9. C: botl.c rank_of, which names a man of a role without his own titles by the
+// one title there is
+#[test]
+fn a_ukrainian_rank_follows_the_heros_sex() {
+    let mut s = valkyrie();
+    s.set_locale(Locale::Uk).unwrap();
+    assert!(s.status().title.ends_with("Юнка"), "{}", s.status().title);
+    let w = s.world_mut();
+    w.arena.actors[w.player_id].sex = Some(ActorSex::Male);
+    assert!(s.status().title.ends_with("Юнак"), "{}", s.status().title);
 }
 
 #[test]

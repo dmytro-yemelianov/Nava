@@ -169,7 +169,7 @@ impl SimulationWorld {
     // C: shk.c append_honorific
     pub(crate) fn append_honorific(&mut self) -> (usize, Honorific) {
         let rank = self.rn2(4) as usize + usize::from(self.plight.uevent.udemigod);
-        let female = self.flags_female();
+        let female = self.hero_female();
         let youmonst = self.youmonst_data();
         let elf = match self.hero.upolyd() {
             true => youmonst.is_some_and(is_elf),

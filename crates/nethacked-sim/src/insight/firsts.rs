@@ -115,11 +115,7 @@ impl SimulationWorld {
         } else if newrank != rank(oldgend) {
             newrank.to_string()
         } else {
-            let sex = if self.flags_female() {
-                "female"
-            } else {
-                "male"
-            };
+            let sex = if self.hero_female() { "female" } else { "male" };
             format!("{sex} {newrank}")
         };
         let how = if viapoly {
