@@ -16,7 +16,7 @@ The board of M8d is in the git history (`a0e839372`).
 | Q2 | lore | Sonnet | done | `fd086a3e0` | six roles in Ukrainian, read by an Opus reviewer: 107 corrections |
 | Q3 | book | Sonnet | done | `2cb89126c` | seven roles in Ukrainian, read by an Opus reviewer: about 230 corrections |
 | E1 | rest | Opus | done | `fc0726a96` | names, coins, the hero's recorded sex, questions one after another |
-| E2 | rest | Opus | running | | |
+| E2 | rest | Opus | done | `3f0eceaca` | `^A` and counts in the engine, the cursed book's charge, a game saved at "Die?" |
 | U1 | surface | Sonnet | running | | |
 | U2 | surface | Sonnet | running | | |
 | U3 | surface | Sonnet | running | | |
