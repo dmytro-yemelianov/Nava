@@ -16,6 +16,12 @@ pub struct ItemChoice {
     pub index: Option<usize>,
     /// The localized inventory line after `<letter> - `.
     pub name: String,
+    /// The object's symbol and colour, in place of the `-` (`menu_objsyms`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub symbol: Option<(char, u8)>,
+    /// The colour and the attribute `menucolors` gives the line.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub style: Option<(u8, u8)>,
 }
 
 /// One line of a menu: `keys[0]` is shown; any key in `keys` selects it.
@@ -36,6 +42,12 @@ pub struct MenuItem {
     /// the `-` (C `wintty.c`). Picking it is the client's as any row's.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub preselected: bool,
+    /// The object's symbol and colour, in place of the `-` (`menu_objsyms`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub symbol: Option<(char, u8)>,
+    /// The colour and the attribute `menucolors` gives the line.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub style: Option<(u8, u8)>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

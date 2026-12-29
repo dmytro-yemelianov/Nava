@@ -6,6 +6,8 @@ import { keepOptions } from './options.js';
 import { COLS, ROWS, STR } from './strings.js';
 import { cursorOpened, cursorKey, cursorMenu } from './cursor.js';
 import { dirOf } from './dirs.js';
+import { asMenu, ynAnswer } from './yn-menu.js';
+import { dressOf } from './menu-style.js';
 import { moved, pickRows, windowed } from './pick-list.js';
 import { writeSave } from './saves.js';
 import { freshenBones, keepBones } from './bones.js';
@@ -175,7 +177,8 @@ function saved(bytes) {
   state.mode = 'saved';
 }
 
-function ask(command, answers, asked) {
+function ask(command, answers, question) {
+  const asked = asMenu(state.session, question);
   const kind = kindName(asked.kind);
   const prompt = kind === 'Position' ? cursorOpened(asked) : asked;
   if (kind === 'Page') openPages(pagesOf(prompt.kind.Page.lines, prompt.text ? [prompt.text, ''] : []));
@@ -213,7 +216,7 @@ function fitPrompt() {
   state.message = p.question;
 }
 
-const answer = (a) => run(state.pending.command, [...state.pending.answers, a]);
+const answer = (a) => run(state.pending.command, [...state.pending.answers, ynAnswer(state.pending.prompt, a)]);
 
 // The rows of an item question and the one the player is on; null for any other state.
 export function itemList() {
@@ -230,8 +233,10 @@ function itemWindow() {
   if (!list) return null;
   const from = windowed(list.at, list.rows.length, LIST_ROOM);
   const rows = list.rows.slice(from, from + LIST_ROOM);
+  const lines = rows.map((r, i) => `${from + i === list.at ? '>' : ' '} ${r.text}`);
   return {
-    lines: rows.map((r, i) => `${from + i === list.at ? '>' : ' '} ${r.text}`),
+    lines,
+    dress: rows.map((r, i) => dressOf(lines[i], r, 4, 6)),
     kinds: rows.map((_, i) => (from + i === list.at ? 'heading' : 'row')),
     keys: rows.map((r) => r.key),
   };
@@ -330,24 +335,29 @@ export function menuWindow() {
   const lines = title ? [title, ''] : [];
   const kinds = title ? ['heading', 'plain'] : [];
   const rowAt = new Map();
+  const dress = [];
   for (const r of p.view.rows) {
     const it = items[r.row];
     rowAt.set(lines.length, r.row);
     if (r.letter === null) {
+      dress[lines.length] = dressOf(it.text, it, 0, 0);
       lines.push(it.text);
       kinds.push(it.heading ? 'heading' : 'plain');
     } else {
       const unticked = it.preselected ? '+' : '-';
       const mark = r.ticked === null ? unticked : r.ticked === 0 ? '*' : '#';
-      lines.push(`${r.letter} ${mark} ${it.text}`);
+      const line = `${r.letter} ${mark} ${it.text}`;
+      dress[lines.length] = dressOf(line, it, 2, 4);
+      lines.push(line);
       kinds.push('row');
     }
   }
   if (p.view.label) lines.push(STR.pageOf(...p.view.label));
-  return { lines, kinds, rowAt };
+  return { lines, kinds, rowAt, dress };
 }
 
 export const menuLines = () => menuWindow()?.lines ?? null;
+export const menuDress = () => menuWindow()?.dress ?? [];
 
 // The window lines drawn as headings.
 export const menuHeadings = () => {

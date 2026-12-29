@@ -163,6 +163,11 @@ fn menu_item(row: &InventoryRow) -> MenuItem {
         text: row.text.clone(),
         keys: row.letter.clone().unwrap_or_default(),
         heading: row.heading,
+        symbol: row
+            .glyph
+            .as_ref()
+            .and_then(|g| g.chars().next())
+            .map(|g| (g, row.color)),
         ..MenuItem::default()
     }
 }

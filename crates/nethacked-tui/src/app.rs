@@ -396,7 +396,18 @@ fn top_text(prompt: &Prompt) -> String {
     }
 }
 
+/// Reads the answer to `prompt`; with `query_menu` a yes-or-no question is
+/// answered in its menu.
 pub(crate) fn ask_key(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Result<Answer> {
+    if let Some(rows) = app.session.yn_menu(prompt) {
+        let menu = crate::prompts::yn_as_menu(prompt, rows.clone());
+        let answer = read_answer(stdout, app, &menu)?;
+        return Ok(crate::prompts::yn_answer(prompt, &rows, answer));
+    }
+    read_answer(stdout, app, prompt)
+}
+
+fn read_answer(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Result<Answer> {
     let mut input = PromptInput::default();
     let question = read_to_question(stdout, app, &top_text(prompt))?;
     loop {

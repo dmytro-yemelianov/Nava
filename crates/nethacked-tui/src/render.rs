@@ -15,6 +15,8 @@ use nethacked_i18n::t;
 use nethacked_sim::{Coord, SimulationWorld};
 use std::io::{self, Stdout, Write};
 
+use crate::status_draw::draw_status;
+
 /// Width and height of the classic NetHack screen.
 const VIEW_COLS: u16 = 80;
 pub(crate) const VIEW_ROWS: u16 = 24;
@@ -44,7 +46,7 @@ pub(crate) fn top_width() -> usize {
 }
 
 /// Terminal colour for a C `CLR_*` index (`include/color.h`).
-fn color_for(index: u8) -> Color {
+pub(crate) fn color_for(index: u8) -> Color {
     match index {
         0 => Color::DarkGrey,
         1 => Color::DarkRed,
@@ -128,22 +130,20 @@ fn render_at(
     (cols, rows): (u16, u16),
 ) -> io::Result<()> {
     let (ox, oy) = screen_offsets_for(cols, rows);
-    let (width, height) = (cols.min(VIEW_COLS), rows.min(VIEW_ROWS));
     let world = session.world();
+    let extra = u16::from(world.options.screen.statuslines == 3);
+    let width = cols.min(VIEW_COLS);
+    let height = rows.saturating_sub(oy).min(VIEW_ROWS + extra);
     draw_top(stdout, (ox, oy), width, world, top, seed)?;
     let screen = session.drawn_screen();
     draw_map(stdout, &screen, (ox, oy), (width, height), (cursor, marks))?;
     draw_effects(stdout, &session.effects(), (ox, oy), (width, height))?;
-    let lines = session.status_lines(
+    let lines = session.screen_status(
         width as usize,
         session.draws("time"),
         session.draws("showexp"),
     );
-    for (row, line) in (22u16..24).zip(&lines) {
-        if height > row {
-            draw_line(stdout, (ox, oy + row), width, line, Color::Green)?;
-        }
-    }
+    draw_status(stdout, (ox, oy), (width, height), &lines)?;
     stdout.flush()
 }
 
@@ -162,25 +162,6 @@ fn draw_top(
         MoveTo(at.0, at.1),
         SetForegroundColor(Color::Yellow),
         Print(banner),
-        ResetColor
-    )
-}
-
-/// One plain line padded and cut to `width`.
-fn draw_line(
-    stdout: &mut impl Write,
-    at: (u16, u16),
-    width: u16,
-    text: &str,
-    color: Color,
-) -> io::Result<()> {
-    let w = width as usize;
-    let line: String = text.chars().take(w).collect();
-    queue!(
-        stdout,
-        MoveTo(at.0, at.1),
-        SetForegroundColor(color),
-        Print(format!("{line:<w$}")),
         ResetColor
     )
 }

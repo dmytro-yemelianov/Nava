@@ -248,6 +248,16 @@ impl SimulationWorld {
         self.invent().len() + usize::from(self.player_gold > 0)
     }
 
+    /// The symbol and colour a menu shows for the object `id`, `None` for the gold.
+    // C: invent.c display_pickinv, pickup.c query_objlist (obj_to_glyph)
+    pub fn menu_glyph(&self, id: Option<ItemId>) -> Option<(char, u8)> {
+        let Some(id) = id else {
+            return Some((GOLD_SYM, self.oc_color(K::GOLD_PIECE)));
+        };
+        let item = self.arena.items.get(id)?;
+        Some(self.obj_to_glyph(item, item.obj.dknown))
+    }
+
     /// The purse as C's `$` stack; none while it is empty.
     fn purse_row(&self) -> Option<InvRow> {
         let row = |text| InvRow::Item {

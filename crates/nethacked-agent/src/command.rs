@@ -65,8 +65,15 @@ pub(crate) enum Plan {
 
 impl AgentSession {
     /// Run `cmd` with `answers` to its prompts, in the order they are asked.
-    /// A count typed before it ([`Command::Count`]) waits while it asks.
+    /// A count typed before it ([`Command::Count`]) waits while it asks. A menu
+    /// or a list comes dressed as the options of `O` have it.
     pub fn command(&mut self, cmd: Command, answers: &[Answer]) -> Reply {
+        let mut reply = self.asked(cmd, answers);
+        crate::dress::dress(self.world(), &mut reply);
+        reply
+    }
+
+    fn asked(&mut self, cmd: Command, answers: &[Answer]) -> Reply {
         if let Command::Count(digit) = cmd {
             return self.count_digit(digit);
         }
@@ -196,6 +203,8 @@ impl AgentSession {
             .into_iter()
             .enumerate()
             .map(|(index, id)| ItemChoice {
+                symbol: None,
+                style: None,
                 letter: w.inv_letter(id),
                 index: Some(index),
                 name: w.doname_with_cgender(id, puzzling.as_ref()),
@@ -208,6 +217,8 @@ impl AgentSession {
     // C: part of `getobj` (invent.c), sortedinvent
     pub(crate) fn pack_choices(&self) -> Vec<ItemChoice> {
         let purse = self.world().purse_name().map(|name| ItemChoice {
+            symbol: None,
+            style: None,
             letter: '$',
             index: None,
             name,

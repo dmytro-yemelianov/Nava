@@ -41,6 +41,7 @@ mod keys;
 mod level_tests;
 #[cfg(test)]
 mod map_tests;
+mod menu_style;
 mod modals;
 #[cfg(test)]
 mod page_tests;
@@ -50,6 +51,7 @@ mod prompts;
 mod question_tests;
 mod render;
 mod saves;
+mod status_draw;
 
 struct TerminalGuard;
 

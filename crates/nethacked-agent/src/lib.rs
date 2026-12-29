@@ -14,6 +14,7 @@ pub mod command;
 pub mod commands;
 pub mod conducts;
 mod count;
+mod dress;
 mod dumplog;
 pub mod effects;
 mod ending;
@@ -55,6 +56,7 @@ mod stage_monster;
 mod stage_question;
 mod stage_rooms;
 mod stage_terrain;
+mod yn_menu;
 pub use getpos_keys::{goodpos_cell, CursorStep, GetposCursor, MarkStyle};
 pub use pettype::{choose_new_game, parse_new_game, parse_pettype};
 pub mod chooser;
@@ -106,7 +108,7 @@ pub use question::reply_of as question_reply_for_test;
 pub use question::QUESTION_STEP_ACTIONS;
 pub use save::SAVE_FORMAT_VERSION;
 pub use session::AgentSession;
-pub use status::{HpBar, Status};
+pub use status::{BarSpan, HpBar, Status, StatusLines};
 pub use topten::{insert_entry, parse_record, prscore, record_text, TopTenEntry};
 
 #[cfg(test)]

@@ -9,12 +9,17 @@ use crate::WasmGameSession;
 pub(crate) const WIDTH: usize = 80;
 
 impl WasmGameSession {
-    /// `{"lines": [l1, l2], "status": <Status>, "name", "depth", "nutrition"}`.
+    /// `{"lines": [l1, l2, (l3)], "bar", "status": <Status>, "name", "depth", "nutrition"}`.
     pub(crate) fn status_value(&self, show_time: bool, show_exp: bool) -> serde_json::Value {
         let w = self.session.world();
         let name = w.arena.actors.get(w.player_id).map(|p| p.name.clone());
+        let shown = self.session.screen_status(WIDTH, show_time, show_exp);
+        let bar = shown
+            .bar
+            .map(|b| serde_json::json!({ "filled": b.filled, "critical": b.critical }));
         serde_json::json!({
-            "lines": self.session.status_lines(WIDTH, show_time, show_exp),
+            "lines": shown.lines,
+            "bar": bar,
             "status": self.session.status(),
             "name": name.unwrap_or_default(),
             "depth": w.shown_level(),
