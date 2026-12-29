@@ -119,6 +119,8 @@ pub struct DungeonLevel {
     /// C `svl.level_info[].flags & VISITED` of the level she is on: she came back to it.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub visited: bool,
+    /// `COLNO` columns of `ROWNO` squares; a save writes them as runs.
+    #[serde(with = "crate::tile_runs")]
     pub tiles: Vec<Vec<Tile>>,
     pub rooms: Vec<Room>,
     pub stairs_up: Coord,

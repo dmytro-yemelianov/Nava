@@ -28,8 +28,8 @@ use nethacked_arena::DLevel;
 pub(crate) use getlev::IdMap;
 
 /// The version of the file's format. Another is refused: no old bones are converted.
-/// 3 since 1.0.0.
-const FORMAT: u32 = 3;
+/// 4 since the squares of a level are written as runs.
+const FORMAT: u32 = 4;
 
 /// The host's bones by `bonesid`, at most one for a level.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

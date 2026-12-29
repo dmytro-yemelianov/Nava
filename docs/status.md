@@ -14,7 +14,7 @@ Latest release: [v1.0.0](https://github.com/dmytro-yemelianov/NetHackED/releases
 | I1 | sim | Sonnet | done | `51cc98232` | species are ids; 1560 batch games give the same save |
 | I2 | sim | Sonnet | done | `2b10edfcb` | `Grid<T>`; the same 1560 games; 5732 tests; the benchmark takes about 17% less CPU |
 | W3 | surface | Sonnet | done | `c396db1df` | the world is public only with `staging`; a CI step guards it; 1080 tests of the four crates |
-| S1 | sim | Sonnet | running | | |
+| S1 | sim | Sonnet | running | `100569b71` | `tiles` as runs, `levels` gone, 5746 tests, 1560 games end in the same world; the flags of the squares are next |
 | Z1 | sim | Sonnet | ready | | |
 
 ## Open, for later milestones

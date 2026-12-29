@@ -14,6 +14,7 @@ pub mod reach;
 pub mod region;
 pub mod room;
 mod seen_state;
+mod tile_runs;
 pub mod vision;
 
 pub use bubble::Bubble;

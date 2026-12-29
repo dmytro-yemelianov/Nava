@@ -118,7 +118,6 @@ pub struct SimulationWorld {
     #[serde(default = "default_ruleset_ref")]
     pub ruleset_ref: RulesetRef,
     pub level: DungeonLevel,
-    pub levels: Vec<DungeonLevel>,
     pub current_branch: nethacked_types::BranchId,
     pub stored_levels: Vec<((nethacked_types::BranchId, usize), StoredLevel)>,
     pub depth: usize,

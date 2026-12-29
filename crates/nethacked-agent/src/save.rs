@@ -9,7 +9,7 @@ use nethacked_data::ruleset::{Ruleset, RulesetRef};
 use nethacked_i18n::{DebugLine, Messages};
 use nethacked_sim::options::PlayMode;
 use nethacked_sim::{LoadError, SimulationWorld};
-use nethacked_types::{Locale, Tile, COLNO, ROWNO};
+use nethacked_types::Locale;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -19,8 +19,8 @@ use crate::session::AgentSession;
 
 /// The envelope format [`AgentSession::save_bytes`] writes and
 /// [`AgentSession::restore`] reads. Another is refused, as C refuses the save of another version
-/// (version.c `uptodate`): 2 since the port follows NetHack 5.0.1.
-pub const SAVE_FORMAT_VERSION: u32 = 3;
+/// (version.c `uptodate`): 4 since the squares of a level are written as runs.
+pub const SAVE_FORMAT_VERSION: u32 = 4;
 
 const MAGIC: &str = "NetHackED-save";
 
@@ -95,9 +95,6 @@ impl AgentSession {
             }
             LoadError::Json(_) => unreadable(locale),
         })?;
-        if !maps_whole(&world) {
-            return Err(unreadable(locale));
-        }
         let mut session = Self::from_world(world)?;
         for line in envelope.session.ring {
             session.ring.push(line);
@@ -152,14 +149,6 @@ impl AgentSession {
             Some(_) => Err(refuse("")),
         }
     }
-}
-
-/// Every level's map is C's `COLNO` x `ROWNO` grid. Serde takes any shape,
-/// and a smaller one would be indexed out of bounds.
-fn maps_whole(w: &SimulationWorld) -> bool {
-    let whole =
-        |tiles: &[Vec<Tile>]| tiles.len() == COLNO && tiles.iter().all(|c| c.len() == ROWNO);
-    whole(&w.level.tiles) && w.stored_levels.iter().all(|(_, s)| whole(&s.level.tiles))
 }
 
 fn open_envelope(value: Value) -> Option<Envelope> {

@@ -200,6 +200,35 @@ fn a_level_no_game_can_hold_is_refused() {
     }
 }
 
+// C: bones.c getbones: a file of another version of the format, or of other rules, is not read
+#[test]
+fn a_file_of_another_version_or_of_other_rules_is_refused() {
+    let (id, body) = left();
+    let mut keeper = one_hero::new(1);
+    keeper.keep_bones(&id, &body, &mut Vec::new());
+    let file = keeper.bones_file(&id).expect("kept").to_string();
+    let (head, rest) = file.split_once('\n').expect("two lines");
+    let edits: [fn(&mut serde_json::Value); 2] = [
+        |head| head["format"] = 3.into(),
+        |head| head["ruleset"]["hash"] = "edited".into(),
+    ];
+    let opens = |text: &str| {
+        let mut w = one_hero::new(3);
+        w.set_locale(Locale::En);
+        w.give_bones(&id, text);
+        let mut events = Vec::new();
+        let read = matches!(w.open_bones(&id, &mut events), Ok(Some(_)));
+        assert_ne!(read, said(&events, "bones"));
+        read
+    };
+    assert!(opens(&file));
+    for edit in edits {
+        let mut head: serde_json::Value = serde_json::from_str(head).expect("a header");
+        edit(&mut head);
+        assert!(!opens(&format!("{head}\n{rest}")), "{head}");
+    }
+}
+
 // C: do_name.c do_mgivenname, has_ebones; bones.c fix_ghostly_obj, on the way to her pack
 #[test]
 fn the_dead_keep_their_names_and_their_bows_are_fitted() {
