@@ -267,14 +267,14 @@ M8e closed the list of what stood between v0.20.0 and 1.0: the settings of the i
 
 ### M9 — Shape of the engine and its data · after 1.0 (owner, 2026-12-26)
 
-The measurements come first, right after v0.20.0 and before 1.0 (owner, 2026-12-28): the speed of a turn, the build, the tests, the largest modules, the repeats, the numbers written in code. They change no code of the game and are in [m9-measurements.md](m9-measurements.md). The plan of M9 is written after 1.0, from them.
+The measurements come first, right after v0.20.0 and before 1.0 (owner, 2026-12-28): the speed of a turn, the build, the tests, the largest modules, the repeats, the numbers written in code. They change no code of the game and are in [m9-measurements.md](m9-measurements.md). The design is [M9](superpowers/specs/2026-12-29-m9-shape-design.md): part A, the API and the replay, is v1.1.0; part B, effects and balance as data, is v1.2.0.
 
-**Goal.** The engine is easier to read, change and extend, and plays exactly as before. Not planned yet; nothing of it starts before M8 is released.
+**Goal.** The engine is easier to read, change and extend, and plays exactly as before. 
 
 Measured 2026-12-26, in `nethacked-sim`: about 1,900 dice rolls with their numbers in the code (C has about 1,970), and 413 of 1,052 files name single objects.
 
 - **Measure first:** the time of a turn, of a save, of the page's load, of a build and of the tests. What is not slow is not made faster.
-- **Architecture:** the engine in smaller crates; doubled code and the detours of the port removed; one clean API for the frontends, MCP and the first-person view; a decision on `nethacked-py`.
+- **Architecture:** the rules stay one crate, since 98% of their lines call each other in a circle (owner, 2026-12-29); the replay of C's traces leaves it; doubled code and the detours of the port removed; one clean API for the frontends, MCP and the first-person view; `nethacked-py` and the Gym environment are removed.
 - **Effects as data:** what an object or a monster gives, resists, teaches and says stands in the tables, so that a common new one needs no code. One group first, the rings; the rest only if it became simpler.
 - **Numbers of balance** (chances, prices, durations) that someone would want to change move into data. A number that belongs to one rule stays beside it, and rules such as prayer and shopkeeping stay code.
 - **Repeated sequences** of the rules become shared parts.

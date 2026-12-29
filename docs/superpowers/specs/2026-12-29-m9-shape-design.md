@@ -1,6 +1,6 @@
 # M9: the shape of the engine and its data
 
-Status: proposed, waits for the owner's three calls below. From v1.0.0 (`0f1e95497`).
+Status: approved by the owner with its three calls, 2026-12-29. From v1.0.0 (`0f1e95497`).
 Roadmap: [M9 — Shape of the engine and its data](../../roadmap.md#m9--shape-of-the-engine-and-its-data--after-10-owner-2026-12-26). Figures before: [m9-measurements.md](../../m9-measurements.md).
 
 ## Intent
@@ -66,7 +66,7 @@ beside their rule.
 - A save of 1.0 is not read by 1.1 (owner: no backward compatibility).
 - New rules are a rule pack, never an edit of the original's values.
 
-## Calls for the owner
+## Calls of the owner (approved 2026-12-29)
 
 1. **The engine is not cut into smaller crates.** The approved outline said "in
    smaller crates". The knot above makes that a rewrite of the rules, with a high

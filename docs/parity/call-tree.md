@@ -18,78 +18,42 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | ? | 6 | 0 | 6 | 132 | 0 | 0 |
 | **all** | 5126 | 3763 | 1363 | 35,051 | 540 | 1096 |
 
-## The plan's tree (M8e)
+## The plan's tree (M9a)
 
 0 functions on the cards' **Ports** lines, 0 ported; 0 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 0 unported functions they reach (0 C lines), 0 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
 
-### E0
+### I1
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
-### E1
+### I2
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
-### E2
+### O1
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
-### E3
+### P1
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
-### K1
+### S1
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
-### Q1
+### W1
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
-### Q2
+### W2
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
-### Q3
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### R1
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### U1
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### U2
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### U3
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### V1
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### V2
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### V3
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### Y1
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### Y2
+### W3
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
