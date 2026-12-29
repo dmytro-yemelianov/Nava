@@ -82,6 +82,6 @@ beside their rule.
 
 1. The replay's crate, and the ids in place of names: small and separate.
 2. The view: list what the four frontends read today, group it, write it once in the agent crate.
-3. The frontends move to it one at a time: page, terminal, MCP and GraphQL, then `world()` closes.
+3. The frontends move to it one at a time: page, then terminal, then `world()` closes. MCP and GraphQL live inside the agent crate and keep it as a private part.
 4. The save's form, last, since every test of saves reads it.
 5. The same measurements again, written beside the first.

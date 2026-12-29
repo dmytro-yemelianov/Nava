@@ -6,11 +6,11 @@ Latest release: [v1.0.0](https://github.com/dmytro-yemelianov/NetHackED/releases
 | Task | Lane | Model | State | Commit | Note |
 |---|---|---|---|---|---|
 | P | orchestrator | Opus | done | | |
-| P review | orchestrator | Opus | running | | |
-| P1 | book | Sonnet | ready | | |
+| P review | orchestrator | Opus | done | | 15 findings, all put into the plan |
+| P1 | book | Sonnet | running | | |
 | O1 | oracle | Sonnet | ready | | |
-| W1 | surface | Sonnet | ready | | |
-| W2 | surface | Sonnet | ready | | |
+| W1 | surface | Sonnet | running | | |
+| W2 | surface | Sonnet | running | | |
 | I1 | sim | Sonnet | ready | | |
 | I2 | sim | Sonnet | ready | | |
 | W3 | surface | Sonnet | ready | | |

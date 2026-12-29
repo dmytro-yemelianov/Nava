@@ -94,6 +94,15 @@ class Metrics(unittest.TestCase):
             self.assertEqual(pm.bash_kind(f"ls {tree}"), "c:read", tree)
             self.assertEqual(pm.tool_kind("Grep", {"path": tree}), "c:read", tree)
 
+    def test_a_loop_over_a_log_is_polling(self):
+        for c in ('for i in $(seq 86); do grep -q "^done" crates/x.log && break; sleep 2; done; cat x.log',
+                  "sleep 60; tail -5 x.log", "until grep -q done x.log; do sleep $N; done"):
+            self.assertEqual(pm.bash_kind(c), "poll", c)
+            self.assertEqual(pm.grouped({"tool:" + pm.bash_kind(c): 3})["polling"], 3)
+        self.assertEqual(pm.bash_kind("grep -n sleep crates/a.rs"), "read:code")
+        self.assertEqual(pm.bash_kind('grep -n "sleep 5" crates/a.rs'), "read:code")
+        self.assertEqual(pm.bash_kind("cargo test -p x; sleep 1"), "check:crate-tests")
+
     def test_first_rs_edit_through_bash_and_edit_tool(self):
         t = Transcript()
         c = t.call(1, "Bash", {"command": "ls"})

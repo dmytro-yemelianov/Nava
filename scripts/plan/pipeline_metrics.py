@@ -132,6 +132,10 @@ def bash_edits(cmd, rs_only=False):
     return bool(RS_PATH.search(c)) if rs_only else True
 
 
+# A command that stands still by itself: `sleep 5` in a loop over a log, or alone.
+SLEEP_CALL = re.compile(r"(^|[;&|(\n]|\bdo|\bthen|\|\|)\s*sleep\s+[\d$\"]")
+
+
 def bash_kind(cmd):
     c = cmd
     if "cargo test" in c:
@@ -146,6 +150,8 @@ def bash_kind(cmd):
         return "check:wasm"
     if re.search(r"cargo (build|check)", c):
         return "check:build"
+    if SLEEP_CALL.search(c):  # 2026-12-29: a loop over a log counted as "read code", 358 minutes in M8e
+        return "poll"
     if re.search(r"--check\b|check-[a-z-]+\.(sh|py)|parity-summary|behaviour-coverage|"
                  r"tests/test_[a-z_]+\.py|c_logic\.py --join", c):
         return "check:doc-scripts"
@@ -611,6 +617,7 @@ GROUPS = [
     ("full checks", lambda k: k.endswith(("workspace-tests", "clippy", "fmt", "wasm", "build"))
      or k.endswith("doc-scripts")),
     ("crate tests", lambda k: k.endswith("crate-tests")),
+    ("polling", lambda k: k.endswith("poll")),
     ("C logic map", lambda k: k.endswith("c:logic-map")),
     ("read C", lambda k: k.endswith("c:read")),
     ("read docs", lambda k: k.endswith("read:docs")),
