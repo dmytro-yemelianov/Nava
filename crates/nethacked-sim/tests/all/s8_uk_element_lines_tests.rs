@@ -32,7 +32,7 @@ fn the_destroyed_potions_line_is_ukrainian() {
         .iter()
         .find(|l| l.contains("закипає"))
         .expect("{said:?}");
-    assert!(line.contains(": один із них закипає й вибухає!"), "{line}");
+    assert!(line.contains(": одне з них закипає й вибухає!"), "{line}");
     assert!(!line.contains("One of") && !line.contains("boil"), "{line}");
 }
 

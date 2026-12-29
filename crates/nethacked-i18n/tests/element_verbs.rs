@@ -2,6 +2,7 @@
 //! in both languages (trap.c:253, :375, :4643; uhitm.c:3642; zap.c:5903-5911).
 
 use nethacked_i18n::{Erosion, Holder, Messages};
+use nethacked_types::ItemClass::{Potion, Ring, Scroll, Spellbook, Wand};
 use nethacked_types::Locale::{En, Uk};
 
 #[test]
@@ -63,13 +64,14 @@ fn the_not_affected_line_names_its_cause() {
 fn the_destroyed_line_counts_in_both_languages() {
     let cases = [
         (1, 1, "", ""),
-        (1, 3, "One of ", ": один із них "),
+        (1, 3, "One of ", ": одне з них "),
         (2, 3, "Some of ", ": деякі з них "),
         (2, 2, "Both of ", ": обидва "),
         (3, 3, "All of ", ": усі "),
     ];
     for (cnt, quan, en, uk) in cases {
-        let line = Messages::items_destroyed(cnt, quan, "your potions", 1, "boil and explode", En);
+        let line =
+            Messages::items_destroyed(cnt, quan, "your potions", 1, "boil and explode", Potion, En);
         assert_eq!(line, format!("{en}your potions boil and explode!"));
         let how = if cnt > 1 {
             "закипають і вибухають"
@@ -81,8 +83,20 @@ fn the_destroyed_line_counts_in_both_languages() {
         } else {
             "ваші зілля"
         };
-        let line = Messages::items_destroyed(cnt, quan, name.trim_end(), 1, "", Uk);
+        let line = Messages::items_destroyed(cnt, quan, name.trim_end(), 1, "", Potion, Uk);
         let sep = if uk.is_empty() { " " } else { "" };
         assert_eq!(line, format!("{}{sep}{uk}{how}!", name.trim_end()));
     }
+}
+
+// F170: the count words agree with the noun that bursts
+#[test]
+fn the_count_words_agree_with_the_item() {
+    let line =
+        |quan, class| Messages::items_destroyed(1 + quan / 3, quan, "ваші речі", 1, "", class, Uk);
+    assert!(line(2, Spellbook).contains("одна з них"));
+    assert!(line(2, Wand).contains("один із них"));
+    let both = |class| Messages::items_destroyed(2, 2, "ваші речі", 1, "", class, Uk);
+    assert!(both(Ring).contains("обидві"));
+    assert!(both(Scroll).contains("обидва"));
 }
