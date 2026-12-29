@@ -11,7 +11,7 @@ The board of M8d is in the git history (`a0e839372`).
 | R1 | bones | Sonnet | done | `6fc7e5c57` | two true gaps: F89 to U2, F224 to E2 |
 | Q1 | lore | Sonnet | done | `a282f8dbd` | the section common, the legend, the curses and the arrivals are Ukrainian |
 | E0 | rest | Opus | done | `dacaf1b03` | 15 settings, two lists of patterns, every question's default |
-| E3 | beasts | Opus | running | |  |
+| E3 | beasts | Opus | done | `547424beb` | twelve functions against C, eight differences repaired |
 | K1 | oracle | Sonnet | running | |  |
 | Q2 | lore | Sonnet | done | `fd086a3e0` | six roles in Ukrainian, read by an Opus reviewer: 107 corrections |
 | Q3 | book | Sonnet | done | `2cb89126c` | seven roles in Ukrainian, read by an Opus reviewer: about 230 corrections |
