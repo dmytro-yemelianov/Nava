@@ -4,15 +4,15 @@
 /// (C's word, the vocative).
 #[rustfmt::skip]
 const INSULTS: &[(&str, &str)] = &[
-    ("antic", "блазню"), ("blackguard", "мерзотнику"), ("caitiff", "жалюгідна тварюко"),
-    ("chucklehead", "йолопе"), ("coistrel", "холую"), ("craven", "боягузе"), ("cretin", "тупаку"),
+    ("antic", "посміховисько"), ("blackguard", "мерзото"), ("caitiff", "жалюгідна тварюко"),
+    ("chucklehead", "дурна макітро"), ("coistrel", "лакейська душо"), ("craven", "мокра курко"), ("cretin", "тупе одоробло"),
     ("cur", "псяко"), ("dastard", "підла душо"), ("demon fodder", "поживо для демонів"),
-    ("dimwit", "недоумку"), ("dolt", "бовдуре"), ("fool", "дурню"), ("footpad", "волоцюго"),
-    ("imbecile", "імбециле"), ("knave", "шельмо"), ("maledict", "проклята душо"),
-    ("miscreant", "лиходію"), ("niddering", "нікчемо"), ("poltroon", "страхополоху"),
-    ("rattlepate", "пустомелю"), ("reprobate", "негіднику"), ("scapegrace", "паскуднику"),
-    ("varlet", "поганцю"), ("villein", "смерде"), ("wittol", "рогоносцю"), ("worm", "хробаче"),
-    ("wretch", "нещасна твоя душа"),
+    ("dimwit", "курячий мозку"), ("dolt", "довбне"), ("fool", "дурна голово"), ("footpad", "харцизяко"),
+    ("imbecile", "безмозка істото"), ("knave", "шельмо"), ("maledict", "проклята душо"),
+    ("miscreant", "лиходійська пико"), ("niddering", "нікчемо"), ("poltroon", "боягузлива шкуро"),
+    ("rattlepate", "пустомеле"), ("reprobate", "пропаще створіння"), ("scapegrace", "ледащо"),
+    ("varlet", "наволоче"), ("villein", "хамове насіння"), ("wittol", "рогата голово"), ("worm", "хробаче"),
+    ("wretch", "нещасна душо"),
 ];
 
 /// (C's words before the insult, the Ukrainian).
