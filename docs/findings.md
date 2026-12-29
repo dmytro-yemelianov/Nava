@@ -1230,3 +1230,25 @@ Four readers and four refuters on the diff `v0.20.0..96837e288`: 16 findings, 12
 | GR42-14 | crates/nethacked-sim/src/throw.rs; crates/nethacked-agent/src/arms/weapons.rs | `f` with an empty quiver does not remember and forget for `^A` as C's `dofire` | low (in part) | fixed (Y2, f6060a12d) |
 | GR42-15 | crates/nethacked-i18n/data/ranks.uk.tsv | A woman's Sorceress and Wizard have the same Ukrainian title | low | fixed (gate 1) |
 | GR42-16 | crates/nethacked-i18n/data/quest/pri.txt | A verb with a case it does not take | low (in part) | fixed (gate 1) |
+
+## Final review of 1.0 (GR43)
+
+Four readers (Fable) at `2e92188a6`, each finding tried by a refuter (Opus): what no review had read, the repairs of gate 1, the branch as a whole, and the move to 5.0.1, which gave no finding.
+
+| id | where | text | severity | status |
+|---|---|---|---|---|
+| GR43-1 | crates/nethacked-agent/src/getpos_keys.rs; crates/nethacked-agent/src/pad.rs | Under `number_pad` the question of a square reads letters through the table of commands, and its hint names keys that do not move | medium (in part) | open (V1) |
+| GR43-2 | crates/nethacked-tui/src/render.rs | Three status lines on 24 rows cover the last row of the map; C scrolls the map | medium (in part) | open (V1) |
+| GR43-3 | crates/nethacked-agent/src/status/lines.rs | The second of three status lines has blanks that the tty of C does not draw | medium | open (V1) |
+| GR43-4 | crates/nethacked-sim/src/options/keypad.rs | Under `number_pad` the key `0` shows the inventory; C binds it to nothing | low | open (V1) |
+| GR43-5 | web/play/u1-flows.mjs | The page test of menu colours sets and checks no colour | low | open (V1) |
+| GR43-6 | crates/nethacked-sim/src/question/options/screen.rs | The `versinfo` menu says a line for every tick and none on leaving; C says one | low (in part) | open (V2) |
+| GR43-7 | docs/parity/flow-ui.md; scripts/parity-summary.py | The row of `perminv` was MISSING and not counted | low | fixed (V3, a0cd9451e) |
+| GR43-8 | docs/playing-nethacked.md | The guide said that `number_pad`, `color` and `statuslines` are not obeyed | low | fixed (V3, a0cd9451e) |
+| GR43-9 | README.md | The lists of what is left out did not name `symset`, `runmode`, `msghistory` and `use_inverse` | low | fixed (V3, a0cd9451e) |
+| GR43-10 | docs/parity/README.md | Statements that 1.0 makes false | low | fixed (V3, a0cd9451e) |
+| GR43-11 | docs/roadmap.md | Rules that 1.0 does not keep: old saves, counts in the notes | low | fixed (V3, a0cd9451e) |
+| GR43-12 | crates/nethacked-agent/src/command.rs | The count that `n` starts is not ended by an arrow, a button or a facing | medium | open (V1) |
+| GR43-13 | crates/nethacked-sim/src/doagain.rs; crates/nethacked-agent/src/arms/weapons.rs | `^A` after an `f` that asked for its ammunition throws again; C reads the letter as the way | medium (in part) | open (V2) |
+| GR43-14 | crates/nethacked-agent/src/keymap.rs | The run and rush keys name no way at a direction question | low (in part) | open (V1) |
+| GR43-15 | crates/nethacked-agent/src/getpos_keys.rs | GR43-1 again, found by another reader | low (in part) | open (V1) |
