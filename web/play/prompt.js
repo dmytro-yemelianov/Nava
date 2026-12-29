@@ -7,6 +7,7 @@ import { COLS, ROWS, STR } from './strings.js';
 import { cursorOpened, cursorKey, cursorMenu } from './cursor.js';
 import { dirOf } from './dirs.js';
 import { asMenu, ynAnswer, ynKey, ynLine } from './yn-menu.js';
+import { escapeMore } from './more.js';
 import { dressOf } from './menu-style.js';
 import { moved, pickRows, windowed } from './pick-list.js';
 import { writeSave } from './saves.js';
@@ -131,8 +132,9 @@ export function showPages(pages, over, windows = [], before = []) {
 
 // Any key passes a --More--; after the last line of a finished game, and after
 // its windows, the questions begin.
-export function moreKey() {
+export function moreKey(key) {
   state.messages.shift();
+  if (key === 'Escape') escapeMore(state);
   if (!state.messages.length && state.mode === 'over' && !state.overlay) beginEnd();
 }
 

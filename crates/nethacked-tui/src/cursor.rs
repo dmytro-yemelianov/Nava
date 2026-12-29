@@ -1,8 +1,9 @@
 //! The `Position` prompt's cursor: the terminal gives its keys to the one cursor of the agent
 //! and draws what comes back.
 
-use crate::app::{ask_answer, read_key, show_messages, App};
+use crate::app::{ask_answer, read_key, App};
 use crate::modals::show_page;
+use crate::more::show_messages;
 use crate::prompts::key_char;
 use crate::render::render_marked;
 use crossterm::event::{KeyCode, KeyEvent};

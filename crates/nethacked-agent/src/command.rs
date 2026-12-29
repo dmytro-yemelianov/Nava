@@ -69,6 +69,7 @@ impl AgentSession {
     /// A count typed before it ([`Command::Count`]) waits while it asks. A menu
     /// or a list comes dressed as the options of `O` have it.
     pub fn command(&mut self, cmd: Command, answers: &[Answer]) -> Reply {
+        self.urgent_said.clear();
         // the answer to the prompt shown last, which `^P` keeps with it
         let shown = self.shown_prompt.take();
         let answered = shown.zip(answers.last());

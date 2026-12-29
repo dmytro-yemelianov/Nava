@@ -187,6 +187,14 @@ impl WasmGameSession {
         serde_json::to_string(&self.session.pack_shown(&lines, width as usize)).unwrap_or_default()
     }
 
+    /// The pages of `rest`, a JSON list, still shown after an escape at
+    /// `--More--`.
+    #[wasm_bindgen(js_name = afterEscapeJson)]
+    pub fn after_escape_json(&self, rest: &str) -> String {
+        let rest: Vec<String> = serde_json::from_str(rest).unwrap_or_default();
+        serde_json::to_string(&self.session.after_escape(&rest)).unwrap_or_default()
+    }
+
     /// The `^P` ring, oldest first.
     pub fn messages_json(&self) -> String {
         serde_json::to_string(&self.session.messages()).unwrap_or_default()

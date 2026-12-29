@@ -6,6 +6,7 @@ use crate::endgame::run_end_flow;
 use crate::keep::Keeper;
 use crate::keys::{local_key, LocalKey};
 use crate::modals::{draw_menu_items, menu_page_lines, show_help_modal, show_item_list, show_page};
+use crate::more::{show_prev_messages, show_step};
 use crate::prompts::{answer_for_input, key_char, PromptInput, PromptStep};
 use crate::render::{render, top_width};
 use crate::saves::write_game;
@@ -16,7 +17,7 @@ use crossterm::{
 };
 use nethacked_agent::{
     command_for_key, command_for_name, pack_messages, unknown_command_text, yn_line, AgentSession,
-    Answer, Command, GameObservation, Prompt, PromptKind, Reply,
+    Answer, Command, Prompt, PromptKind, Reply,
 };
 use nethacked_i18n::{t, Locale, Messages};
 use std::io::{self, Stdout};
@@ -223,31 +224,6 @@ fn run_command(stdout: &mut Stdout, app: &mut App, cmd: Command) -> io::Result<(
     }
 }
 
-/// A step's lines and windows in C's order: the lines said before a window
-/// wait at `--More--`, then it opens (C tty `display_nhwindow`).
-fn show_step(
-    stdout: &mut Stdout,
-    app: &mut App,
-    messages: &[String],
-    observation: &GameObservation,
-) -> io::Result<()> {
-    let more = app.session.more_label();
-    let mut from = 0;
-    for (i, page) in observation.pages.iter().enumerate() {
-        let to = observation.page_after.get(i).map_or(from, |&n| n);
-        show_messages(stdout, app, &messages[from..to])?;
-        if !app.message.is_empty() {
-            let waiting = format!("{} {more}", app.message);
-            draw(stdout, app, &waiting)?;
-            read_key(stdout)?;
-            app.message.clear();
-        }
-        show_page(stdout, page, &more)?;
-        from = to;
-    }
-    show_messages(stdout, app, &messages[from..])
-}
-
 /// C `dosave`: write the engine's save, then leave. A failed write keeps the
 /// game running and says why.
 fn save_and_exit(stdout: &mut Stdout, app: &mut App, bytes: &[u8]) -> io::Result<()> {
@@ -299,38 +275,6 @@ fn answer_no(app: &mut App) {
             answers.push(crate::endgame::refusal(&prompt.kind));
         }
     }
-}
-
-/// Show a step's lines as top-line pages; a page that ends in `--More--` waits
-/// for a key, the last page stays on the top line.
-pub(crate) fn show_messages(
-    stdout: &mut Stdout,
-    app: &mut App,
-    lines: &[String],
-) -> io::Result<()> {
-    let pages = app.session.pack_shown(lines, top_width());
-    app.message.clear();
-    for (i, page) in pages.iter().enumerate() {
-        if i + 1 == pages.len() {
-            app.message = page.clone();
-        } else {
-            draw(stdout, app, page)?;
-            read_key(stdout)?;
-        }
-    }
-    Ok(())
-}
-
-/// C tty `^P` (`msg_window` single): each `^P` shows the next older line.
-fn show_prev_messages(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
-    let lines = app.session.messages();
-    for line in lines.iter().rev() {
-        draw(stdout, app, line)?;
-        if key_char(read_key(stdout)?) != Some('\x10') {
-            break;
-        }
-    }
-    Ok(())
 }
 
 /// Ask one prompt on the top line until a key (or a line) answers it.

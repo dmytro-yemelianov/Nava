@@ -35,3 +35,11 @@ fn a_stop_message_type_breaks_the_page_after_its_line() {
     let pages = s.pack_shown(&lines[..2], 80);
     assert_eq!(pages, ["one  two --More--", ""]);
 }
+
+// C: topl.c more, an escape sets WIN_STOP until an urgent line
+#[test]
+fn an_escape_at_more_drops_the_rest() {
+    let s = AgentSession::new(1).unwrap();
+    let rest = ["second --More--".to_string(), "third".into()];
+    assert!(s.after_escape(&rest).is_empty());
+}

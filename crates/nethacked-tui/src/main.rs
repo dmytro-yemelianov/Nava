@@ -43,6 +43,7 @@ mod level_tests;
 mod map_tests;
 mod menu_style;
 mod modals;
+mod more;
 #[cfg(test)]
 mod page_tests;
 mod pager;

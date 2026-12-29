@@ -27,6 +27,8 @@ pub struct AgentSession {
     pub(crate) stop_after: Vec<usize>,
     /// C `gp.prevmsg`: the line shown last.
     pub(crate) prevmsg: String,
+    /// The urgent lines of the last command.
+    pub(crate) urgent_said: Vec<String>,
     /// The prompt the last reply asked.
     pub(crate) shown_prompt: Option<crate::command::Prompt>,
     /// The `^P` ring: every step's lines.
@@ -123,6 +125,7 @@ impl AgentSession {
             stop_after: Vec::new(),
             prevmsg: String::new(),
             shown_prompt: None,
+            urgent_said: Vec::new(),
             ring: MessageRing::default(),
             bones_held: Default::default(),
             end_context: EndContext::default(),

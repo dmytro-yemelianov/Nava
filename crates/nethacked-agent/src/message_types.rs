@@ -59,6 +59,8 @@ impl AgentSession {
                 .last()
                 .cloned()
                 .unwrap_or(std::mem::take(&mut self.prevmsg));
+            let loud = urgent.iter().filter_map(|&n| lines.get(n));
+            self.urgent_said.extend(loud.cloned());
             said.lines = lines;
             return said;
         }
@@ -79,6 +81,9 @@ impl AgentSession {
                 continue;
             }
             self.prevmsg.clone_from(&line);
+            if urgent.contains(&n) {
+                self.urgent_said.push(line.clone());
+            }
             said.lines.push(line);
             if show == MessageShow::Stop {
                 said.stops.push(said.lines.len());
@@ -97,6 +102,19 @@ impl AgentSession {
             .filter(|&n| stops(&lines[n - 1]))
             .collect();
         pack_stopping(lines, &at, width, self.world().locale)
+    }
+
+    /// What is still shown of the pages `rest`, not yet read, after an escape at
+    /// `--More--`: from the first that holds an urgent line of the last command.
+    // C: win/tty/topl.c update_topl, wintty.c tty_putstr (ATR_URGENT)
+    pub fn after_escape(&self, rest: &[String]) -> Vec<String> {
+        // a long line is cut over pages; its start says which page it begins
+        let head = |line: &String| line.chars().take(20).collect::<String>();
+        let urgent: Vec<String> = self.urgent_said.iter().map(head).collect();
+        let at = rest
+            .iter()
+            .position(|p| urgent.iter().any(|u| p.contains(u)));
+        at.map_or_else(Vec::new, |i| rest[i..].to_vec())
     }
 
     /// Lines the session says itself, through the message types and into the `^P` ring; `urgent`
