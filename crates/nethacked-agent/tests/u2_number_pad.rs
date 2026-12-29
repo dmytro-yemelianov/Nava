@@ -29,13 +29,16 @@ fn whatdoes_and_the_direction_help_name_the_digits() {
     let mut s = padded();
     let help = s.direction_help().join("\n");
     assert!(help.contains("4- . -6"), "{help}");
-    s.command(Command::Whatdoes, &[]);
-    let answer = nethacked_agent::Answer::Text("5".into());
-    let Reply::Done { messages, .. } = s.command(Command::Answer, &[answer]) else {
-        panic!("not told");
-    };
-    assert!(
-        messages.iter().any(|m| m.contains("rush prefix")),
-        "{messages:?}"
-    );
+    for (key, does) in [
+        ("5", "rush prefix"),
+        // C: cmd.c misc_keys, gc.Cmd.spkeys[NHKF_COUNT]
+        ("n", "for digits when preceding a command with a count"),
+    ] {
+        s.command(Command::Whatdoes, &[]);
+        let answer = nethacked_agent::Answer::Text(key.into());
+        let Reply::Done { messages, .. } = s.command(Command::Answer, &[answer]) else {
+            panic!("not told");
+        };
+        assert!(messages.iter().any(|m| m.contains(does)), "{messages:?}");
+    }
 }

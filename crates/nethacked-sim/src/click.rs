@@ -9,7 +9,7 @@ use crate::world::SimulationWorld;
 /// What a click stands for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Click {
-    /// `dotravel_target`.
+    /// `dotravel_target`, whose goal is set: [`nethacked_core::ActionAst::Retravel`].
     Travel,
     Quaff,
     Sit,
@@ -26,7 +26,8 @@ pub enum Click {
 }
 
 impl SimulationWorld {
-    /// The command of a click on `at`. It draws nothing and says nothing.
+    /// The command of a click on `at`. It draws nothing and says nothing; a far square is her
+    /// goal of travel from now on.
     // C: cmd.c domouseaction
     pub fn domouseaction(&mut self, at: Coord) -> Click {
         let u = self.hero_coord();
@@ -36,6 +37,7 @@ impl SimulationWorld {
             return toward(x, y).map_or(Click::Rest, Click::Walk);
         }
         if x.abs() > 1 || y.abs() > 1 {
+            self.set_travel_goal(at);
             return Click::Travel;
         }
         let Some(dir) = direction(x.signum(), y.signum()) else {

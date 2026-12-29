@@ -12,6 +12,7 @@ mod hurtle;
 mod kicked;
 mod leader;
 mod liquid;
+mod mhurtle;
 mod range;
 mod skip;
 mod thit;
@@ -20,6 +21,7 @@ mod up;
 mod volley;
 
 pub(crate) use flight::{closed_door, isok, throwing_weapon, zap_pos};
+pub(crate) use mhurtle::Flight;
 pub(crate) use thit::msize;
 pub(crate) use volley::multishot_class_bonus;
 
@@ -273,6 +275,11 @@ impl SimulationWorld {
             }
             _ => false,
         };
+        if res {
+            self.moveloop.failed = false; // C returns `res`, whatever became of the throw
+        } else if self.uquiver().is_none() {
+            self.command_failed(); // C: altres = ECMD_CANCEL
+        }
         if res || altres {
             self.scheduler.hero_act(NORMAL_SPEED);
         }

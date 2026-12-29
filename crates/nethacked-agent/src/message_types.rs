@@ -49,7 +49,9 @@ impl AgentSession {
             lines,
             before,
             urgent,
+            unhidden,
         } = paged;
+        let is_urgent = |n: usize, line: &str| urgent.contains(&n) || dies(line);
         let mut said = Said {
             pages: before,
             ..Said::default()
@@ -59,8 +61,9 @@ impl AgentSession {
                 .last()
                 .cloned()
                 .unwrap_or(std::mem::take(&mut self.prevmsg));
-            let loud = urgent.iter().filter_map(|&n| lines.get(n));
-            self.urgent_said.extend(loud.cloned());
+            let loud = lines.iter().enumerate();
+            let loud = loud.filter(|(n, line)| is_urgent(*n, line));
+            self.urgent_said.extend(loud.map(|(_, line)| line.clone()));
             said.lines = lines;
             return said;
         }
@@ -76,12 +79,12 @@ impl AgentSession {
                 MessageShow::Norep => line == self.prevmsg,
                 MessageShow::Show | MessageShow::Stop => false,
             };
-            if hidden && !urgent.contains(&n) {
+            if hidden && !urgent.contains(&n) && !unhidden.contains(&n) {
                 self.ring.push_hidden(line);
                 continue;
             }
             self.prevmsg.clone_from(&line);
-            if urgent.contains(&n) {
+            if is_urgent(n, &line) {
                 self.urgent_said.push(line.clone());
             }
             said.lines.push(line);
@@ -117,14 +120,23 @@ impl AgentSession {
         at.map_or_else(Vec::new, |i| rest[i..].to_vec())
     }
 
-    /// Lines the session says itself, through the message types and into the `^P` ring; `urgent`
-    /// ones are never hidden.
-    pub(crate) fn tell(&mut self, lines: Vec<String>, urgent: bool) -> Vec<String> {
+    /// Lines the session says itself, through the message types and into the `^P` ring;
+    /// `unhidden` ones are never hidden.
+    pub(crate) fn tell(&mut self, lines: Vec<String>, unhidden: bool) -> Vec<String> {
         let mut paged = Paged::plain(lines);
-        paged.urgent = (0..paged.lines.len()).filter(|_| urgent).collect();
+        paged.unhidden = (0..paged.lines.len()).filter(|_| unhidden).collect();
         let said = self.sift(paged);
         self.stop_after = said.stops;
         self.remember_lines(&said.lines);
         said.lines
     }
+}
+
+/// A line that ends an Escape's silence by its first words.
+// C: win/tty/topl.c update_topl (`strncmp(bp, "You die", 7)`)
+fn dies(line: &str) -> bool {
+    // typed: topl.c:266
+    ["You die", "Ви помираєте", "Ви гинете"]
+        .iter()
+        .any(|start| line.starts_with(start))
 }

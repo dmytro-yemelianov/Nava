@@ -82,6 +82,10 @@ impl SimulationWorld {
             GoldUse::Drop { count } => self.drop_gold(count, events),
             GoldUse::Throw { count, dir } => self.dothrow_gold(count, dir, events),
             GoldUse::Ready { count } => self.ready_gold(count, events),
+            GoldUse::Fire { count } => {
+                self.command_failed(); // C: dofire's `altres`, for the quiver stays empty
+                self.ready_gold(count, events)
+            }
             GoldUse::Read => self.read_coin(events),
             GoldUse::Flip => self.flip_coin(events),
             GoldUse::Menu => return self.itemactions(PURSE()),

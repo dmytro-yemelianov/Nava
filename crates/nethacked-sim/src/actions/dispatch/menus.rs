@@ -45,7 +45,7 @@ impl SimulationWorld {
                 let (at, lines) = self.dolook(events);
                 let lines = lines.into_iter();
                 events.splice(at..at, lines.map(|text| GameEvent::LogMessage { text }));
-                self.urgent_from(from, events); // hide_unhide_msgtypes
+                self.unhide_from(from, events);
             }
             ActionAst::WhatIs => self.dowhatis(events),
             ActionAst::Glance(at) => self.doquickwhatis(at, events),

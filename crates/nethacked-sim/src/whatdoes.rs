@@ -188,7 +188,7 @@ impl SimulationWorld {
             }
             (true, b'0') => return Some(Messages::synonym_for_i(loc).into()),
             (true, 0xb0) if pc_hack => return Some(Messages::synonym_for_i(loc).into()),
-            (true, b'n') => return Some(Messages::digit_key(loc).into()),
+            (true, b'n') => return Some(Messages::count_key(loc).into()),
             _ => {}
         }
         let key = u8::try_from(pad_key(pad, key.into())?).ok()?;

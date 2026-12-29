@@ -1,6 +1,6 @@
 //! A click on the map is the command that C's mouse click is.
 
-use nethacked_agent::{AgentSession, Answer, Command};
+use nethacked_agent::{AgentSession, Answer, Command, Reply};
 use nethacked_sim::SimulationWorld;
 use nethacked_types::{Coord, Direction, DoorState, Tile};
 
@@ -58,6 +58,16 @@ fn a_click_beside_her_kicks_opens_searches_or_steps() {
 #[test]
 fn a_far_click_travels_without_a_question() {
     let far = Coord::new_unchecked(45, 11);
-    let click = session(Tile::Room, Tile::Room).click_command(far);
-    assert_eq!(click, (Command::Travel, vec![Answer::Position(far)]));
+    let mut s = session(Tile::Room, Tile::Room);
+    for x in 42..=45 {
+        let at = Coord::new_unchecked(x, 11);
+        s.world_mut().level.set_tile(at, Tile::Room);
+    }
+    let (command, answers) = s.click_command(far);
+    assert_eq!((&command, &answers[..]), (&Command::Retravel, &[][..]));
+    let Reply::Done { messages, .. } = s.command(command, &answers) else {
+        panic!("it asks nothing");
+    };
+    assert_eq!(messages, Vec::<String>::new());
+    assert_eq!(s.world().hero_coord(), far);
 }

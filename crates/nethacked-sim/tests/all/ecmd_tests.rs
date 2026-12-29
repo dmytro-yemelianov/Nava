@@ -152,3 +152,23 @@ fn a_book_cursed_as_she_learns_is_charged_after_the_teleport() {
     assert!(anger(&w, shk).3 > 0, "the fee of the library");
     assert_eq!(w.spells.spbook.book, None);
 }
+
+// C: eat.c lesshungry: `gm.multi = -2` takes the place of the count
+#[test]
+fn a_counted_meal_ends_when_she_is_nearly_full() {
+    let mut w = hero();
+    let opener = carry_spe(&mut w, K::TIN_OPENER, Buc::Blessed, 0);
+    w.set_uwep(Some(opener));
+    let spinach = carry_spe(&mut w, K::TIN, Buc::Blessed, 1);
+    w.arena.items[spinach].quantity = 3;
+    w.player_nutrition = 1000;
+    let eat = ActionAst::Eat(index(&w, spinach));
+    w.count_command(Typed::Action(eat.clone()), 3);
+    act(&mut w, eat);
+    assert_eq!(asked(&w), "Eat it?");
+    let said = answer(&mut w, Reply::Yes);
+    let full = "You're having a hard time getting all of it down.";
+    assert!(said.iter().any(|l| l == full), "{said:?}");
+    assert_eq!((w.counted_again(), w.moveloop.multi), (None, 0));
+    assert_eq!(w.arena.items[spinach].quantity, 2);
+}

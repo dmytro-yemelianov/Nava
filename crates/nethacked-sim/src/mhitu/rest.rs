@@ -17,6 +17,7 @@ use crate::mhitm_ad::MhitmData;
 use crate::mon_types::MMove;
 use crate::mturn::flee::Reach;
 use crate::mturn::post::Step;
+use crate::throw::Flight;
 use crate::world::SimulationWorld;
 
 /// What the frames of C still had to do for the monster that asks.
@@ -29,6 +30,8 @@ pub struct AskerRest {
     /// `mhitm_knockback`'s `mdef`, the steed knocked back in her place, which she may have
     /// lost in the flight: it has still to land.
     pub(crate) steed: Option<ActorId>,
+    /// What is left of that flight.
+    pub(crate) flight: Option<Flight>,
     /// `hitmu`'s locals.
     pub(crate) hit: Option<HitRest>,
     /// `mattacku`'s locals.
@@ -79,6 +82,7 @@ impl SimulationWorld {
             mon,
             knocked: None,
             steed: None,
+            flight: None,
             hit: None,
             round: None,
             pet: None,
@@ -178,6 +182,13 @@ impl SimulationWorld {
             self.knocked_silly(mon, distance, events);
         }
         if let Some(steed) = rest.steed {
+            if let Some(flight) = rest.flight {
+                let flight = self.mhurtle_on(flight, events);
+                if self.turn_asks() {
+                    self.attack.asker = Some(AskerRest { flight, ..rest });
+                    return true;
+                }
+            }
             self.target_silly(mon, steed);
         }
         let mut died = self.attacks_go_on(rest.hit, rest.round, mon, events);
