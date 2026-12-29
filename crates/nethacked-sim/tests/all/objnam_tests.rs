@@ -484,3 +484,28 @@ fn wield_and_throw_lines_show_the_look() {
 
 // The Cleric's bknown of objnam.c:629 has
 // only its i18n test.
+
+// C: objnam.c doname_base, peek_timer
+#[test]
+fn a_candle_is_partly_used_by_the_fuel_that_is_left() {
+    let mut w = world();
+    let candle = known(&mut w, K::TALLOW_CANDLE);
+    w.arena.items[candle].obj.age = 200; // 20 * oc_cost
+    assert!(!w.doname(candle).contains("partly used"));
+    w.arena.items[candle].obj.age = 199;
+    assert!(w.doname(candle).contains("partly used tallow candle"));
+    // a burning one has its fuel in its timer
+    w.arena.items[candle].obj.age = 200;
+    let carried = w.arena.items_carried_by(w.player_id);
+    let index = carried.iter().position(|id| *id == candle).unwrap();
+    w.step_player_action(ActionAst::Apply(index));
+    assert!(w.arena.items[candle].obj.lamplit);
+    for _ in 0..3 {
+        w.step_player_action(ActionAst::Wait);
+    }
+    let name = w.doname(candle);
+    assert!(
+        name.contains("partly used") && name.contains("(lit)"),
+        "{name}"
+    );
+}

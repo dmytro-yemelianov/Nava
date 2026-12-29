@@ -31,6 +31,19 @@ fn said(events: &[GameEvent], line: &str) -> bool {
     events.iter().any(is)
 }
 
+// C: objnam.c doname_base
+#[test]
+fn the_name_of_a_leash_tells_who_is_on_it() {
+    let (mut w, _, leash) = with_leashed_dog();
+    let name = w.doname(leash);
+    assert!(
+        name.contains(" (attached to ") && name.ends_with("little dog)"),
+        "{name}"
+    );
+    w.arena.items[leash].obj.leashmon = 0;
+    assert!(!w.doname(leash).contains("attached"));
+}
+
 // C: dog.c keepdogs, stay_behind
 #[test]
 fn a_leashed_pet_at_its_meal_comes_loose_when_she_goes_down() {
