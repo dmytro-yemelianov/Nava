@@ -1,4 +1,4 @@
-//! M9 E3: what the monster's move did otherwise than C (F242), and what comes after a question
+//! M8e E3: what the monster's move did otherwise than C (F242), and what comes after a question
 //! asked inside it (F234).
 
 use nethacked_arena::{ActorId, ActorSex, ActorSpecies};
