@@ -274,6 +274,11 @@ impl SimulationWorld {
             }
             _ => false,
         };
+        if res {
+            self.moveloop.failed = false; // C returns `res`, whatever became of the throw
+        } else if self.uquiver().is_none() {
+            self.command_failed(); // C: altres = ECMD_CANCEL
+        }
         if res || altres {
             self.scheduler.hero_act(NORMAL_SPEED);
         }
