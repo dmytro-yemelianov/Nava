@@ -2,7 +2,7 @@
 
 This article is for contributors and engineers reading the repository. It describes how the NetHackED engine is put together today. It compares each part with the NetHack 5.0 C code it is modelled on, and it explains which choices aim to make the engine fast, reliable, compatible and fail-proof. It also lists where NetHackED falls short of NetHack and where it is known to diverge from it.
 
-The content and size figures describe v0.20.0; the timings of §5 were measured on 2026-10-04 (Apple Silicon, Rust 1.88.0). References to NetHack C use paths inside the local `NetHack-5.0.1/` reference tree. That tree is git-ignored, so those paths are written as code, not links.
+The content and size figures describe v1.0.0; the timings of §5 were measured on 2026-10-04 (Apple Silicon, Rust 1.88.0). References to NetHack C use paths inside the local `NetHack-5.0.1/` reference tree. That tree is git-ignored, so those paths are written as code, not links.
 
 ---
 
@@ -362,7 +362,7 @@ C supports display back ends through one `window_procs` vtable. NetHackED has a 
 
 ## 9. Limitations and roadmap
 
-### 9.1 Scope of v0.20.0 compared with NetHack 5.0
+### 9.1 Scope of v1.0.0 compared with NetHack 5.0
 
 | | NetHack 5.0 C | NetHackED |
 |---|---:|---:|
@@ -378,15 +378,15 @@ The feature-by-feature status is in [parity/](parity/README.md).
 
 **Missing or reduced, among others:**
 
-- **Interface parts:** the commands of debug mode (decided: C's developers), shell, suspend and mail (decided: the system).
+- **Interface parts:** the commands of debug mode (decided: C's developers), shell, suspend, bug report and mail (decided: the system), sounds and the status line's highlights.
 - **Frontends:** in the Python environment a character cannot be chosen, the discrete APPLY action applies the first tool only and READ a spellbook only when there is no scroll; `env.act` takes the rest, counts no step and gives no reward.
 - **Configuration:** the options of the game are set in the menu of `O` and kept for the next game (the terminal in a file of its data folder, the page in the browser); there is no `nethackrc`.
-- **Options of C's screen:** only the full menu style (`menustyle`); `number_pad`, `altmeta`, `perm_invent` (F235) and the extra fields and layout of the status line, the message types and the like (F236) are not ported.
-- **Languages:** the encyclopedia is English in both languages.
+- **Options of C's screen:** only the full menu style (`menustyle`); `altmeta` does not change how keys are read.
+- **Languages:** the encyclopedia and the rumors are English in both languages.
 
 ### 9.2 Next
 
-v0.19.0 was the last part of M8 (flavor and meta), and v0.20.0 moved the port to NetHack 5.0.1; what 1.0 still needs is in the [roadmap](roadmap.md#what-10-still-needs).
+v1.0.0 closes M8; what comes after it (M9, the shape of the engine) is in the [roadmap](roadmap.md).
 
 ### 9.3 Rule packs
 

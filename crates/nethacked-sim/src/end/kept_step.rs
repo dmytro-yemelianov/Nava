@@ -24,6 +24,7 @@ pub(crate) struct DieAnswer {
     urealtime: Realtime,
 }
 
+#[cfg(feature = "oracle")]
 impl DieAnswer {
     /// A "no" at the time of `world`'s host: of a call replayed alone, which no step holds.
     pub(crate) fn no(world: &SimulationWorld) -> Self {

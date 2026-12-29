@@ -5,12 +5,12 @@
 use nethacked_core::{
     apply_erosion, arm_bonus, attack_hits, attack_nemesis, buy_price, calculate_damage,
     calculate_encumbrance, calculate_malign, calculate_summon_count, calculate_tournament_score,
-    can_detect_monster, choose_pet_goal, consult_leader, decide_tactical_action,
-    destroy_drawbridge, dilute_potion, dmgval, feed_pet, find_ac, hero_damage_after_ac,
-    hunger_of_nutrition, hunger_tier, interact_with_occupant, is_elbereth_ward_active,
-    is_hero_eligible_for_quest, is_hp_critical, luck_decay_period, mattacku_die, mbag_explodes,
-    melee_damage, mhitm_to_hit, monster_attack_damage, monster_attack_hits, monster_hit_damage,
-    monster_to_hit_value, onscary_exempt, peace_minded, pet_tile_steppable, pick_up_quest_artifact,
+    choose_pet_goal, consult_leader, decide_tactical_action, destroy_drawbridge, dilute_potion,
+    dmgval, feed_pet, find_ac, hero_damage_after_ac, hunger_of_nutrition, hunger_tier,
+    interact_with_occupant, is_elbereth_ward_active, is_hero_eligible_for_quest, is_hp_critical,
+    luck_decay_period, mattacku_die, mbag_explodes, melee_damage, mhitm_to_hit,
+    monster_attack_damage, monster_attack_hits, monster_hit_damage, monster_to_hit_value,
+    onscary_exempt, peace_minded, pet_tile_steppable, pick_up_quest_artifact,
     priest_donation_outcome, priest_donation_quan, priest_suggested_donation, priest_uncurse,
     promote_pet, protection_purchase_count, protection_purchase_step, quest_progress_rank,
     recharge_wand, reflect, resisted, resolve_breath_damage, resolve_gaze,
@@ -1315,34 +1315,6 @@ proptest! {
             prop_assert_eq!(next_fuel, 0);
         } else {
             prop_assert_eq!(next_fuel, fuel - 1);
-        }
-    }
-
-    // -------------------------------------------------------------
-    // Theorems: telepathy_detects_thinking_monsters & mindless_undetected_when_blind
-    // -------------------------------------------------------------
-    #[test]
-    fn prop_telepathy_theorems(
-        blind in proptest::bool::ANY,
-        telepathy in proptest::bool::ANY,
-        has_mind in proptest::bool::ANY,
-        tile_visible in proptest::bool::ANY,
-    ) {
-        let detected = can_detect_monster(blind, telepathy, has_mind, tile_visible);
-
-        // Visual sight guarantees detection
-        if tile_visible {
-            prop_assert!(detected);
-        }
-
-        // Telepathy detects conscious minds regardless of blindness
-        if telepathy && has_mind {
-            prop_assert!(detected);
-        }
-
-        // Mindless monsters undetected when blind and tile not visible
-        if blind && !tile_visible && !has_mind {
-            prop_assert!(!detected);
         }
     }
 

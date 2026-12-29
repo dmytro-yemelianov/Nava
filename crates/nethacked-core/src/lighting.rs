@@ -57,26 +57,6 @@ pub fn tick_light_fuel(fuel: u32) -> u32 {
     fuel.saturating_sub(1)
 }
 
-/// Determine whether a monster is detectable by the hero.
-///
-/// - Visible directly if the tile is visible.
-/// - Sensed telepathically if hero has telepathy and monster has a mind, regardless of blindness
-///   (the `_blind` argument is currently ignored).
-// TODO(fidelity): NetHack intrinsic telepathy only works while blind; see review.
-pub fn can_detect_monster(
-    _blind: bool,
-    telepathy: bool,
-    has_mind: bool,
-    tile_visible: bool,
-) -> bool {
-    if tile_visible {
-        true
-    } else {
-        // Telepathy works regardless of blindness, so no separate `blind` branch is needed.
-        telepathy && has_mind
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -97,17 +77,5 @@ mod tests {
         assert_eq!(lamp.fuel, 0);
         assert!(!lamp.is_active());
         assert_eq!(lamp.effective_radius(), 0);
-    }
-
-    #[test]
-    fn test_monster_telepathy() {
-        // Blind hero with telepathy detecting conscious monsters
-        assert!(can_detect_monster(true, true, true, false));
-        // Blind hero with telepathy on mindless monster
-        assert!(!can_detect_monster(true, true, false, false));
-        // Blind hero without telepathy
-        assert!(!can_detect_monster(true, false, true, false));
-        // Sighted hero can see visible monsters regardless
-        assert!(can_detect_monster(false, false, false, true));
     }
 }

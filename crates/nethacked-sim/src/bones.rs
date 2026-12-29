@@ -28,8 +28,8 @@ use nethacked_arena::DLevel;
 pub(crate) use getlev::IdMap;
 
 /// The version of the file's format. Another is refused: no old bones are converted.
-/// 2 since the port follows NetHack 5.0.1.
-const FORMAT: u32 = 2;
+/// 3 since 1.0.0.
+const FORMAT: u32 = 3;
 
 /// The host's bones by `bonesid`, at most one for a level.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

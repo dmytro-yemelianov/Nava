@@ -158,6 +158,7 @@ cargo install --path crates/nethacked-tui --locked   # installs `nethacked` into
 nethacked                      # choose a character, then play
 nethacked -u Ann-Wiz-Elf       # name her; the suffixes pick and are not asked
 nethacked --seed 7             # fixed seed
+nethacked -s                   # list your scores (also --scores, with names to look for)
 nethacked --pack hard-mode     # an installed rule pack (see `nethacked-pack install`)
 nethacked --pack path/to/pack  # or a pack directory / .nhpack file
 nethacked --uk                 # Ukrainian
