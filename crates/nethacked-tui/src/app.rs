@@ -308,7 +308,7 @@ pub(crate) fn show_messages(
     app: &mut App,
     lines: &[String],
 ) -> io::Result<()> {
-    let pages = pack_messages(lines, top_width(), app.locale());
+    let pages = app.session.pack_shown(lines, top_width());
     app.message.clear();
     for (i, page) in pages.iter().enumerate() {
         if i + 1 == pages.len() {

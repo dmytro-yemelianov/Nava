@@ -1,5 +1,6 @@
 //! The player's message types (`MSGTYPE`) applied to the lines of a step.
 
+use crate::messages::pack_stopping;
 use nethacked_sim::options::MessageShow;
 use nethacked_sim::GameEvent;
 
@@ -85,6 +86,17 @@ impl AgentSession {
         }
         said.pages.extend(ends.map(|_| said.lines.len()));
         said
+    }
+
+    /// The top-line pages of `lines` as they are shown: [`pack_messages`] with the
+    /// waits of the message types `stop`.
+    pub fn pack_shown(&self, lines: &[String], width: usize) -> Vec<String> {
+        let options = &self.world().options;
+        let stops = |line: &String| options.message_show(line, false) == MessageShow::Stop;
+        let at: Vec<usize> = (1..=lines.len())
+            .filter(|&n| stops(&lines[n - 1]))
+            .collect();
+        pack_stopping(lines, &at, width, self.world().locale)
     }
 
     /// Lines the session says itself, through the message types and into the `^P` ring; `urgent`

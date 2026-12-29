@@ -2,8 +2,8 @@
 //! as JSON. The page holds no key table and no game text.
 
 use nethacked_agent::{
-    command_for_key, command_for_name, command_help, default_keymap, pack_messages,
-    unknown_command_text, ActionArgs, Answer, CellKind, Command, Reply,
+    command_for_key, command_for_name, command_help, default_keymap, unknown_command_text,
+    ActionArgs, AgentSession, Answer, CellKind, Command, Reply,
 };
 use nethacked_types::{Coord, Locale};
 use wasm_bindgen::prelude::*;
@@ -108,8 +108,12 @@ fn error_json(msg: impl std::fmt::Display) -> String {
 
 /// The top-line pages of a reply: those said before each of its windows, and
 /// those after the last (all of them when it has none).
-fn pages_of(reply: &Reply, width: usize, locale: Locale) -> (Vec<Vec<String>>, Vec<String>) {
-    let pack = |lines: &[String]| pack_messages(lines, width, locale);
+fn pages_of(
+    session: &AgentSession,
+    reply: &Reply,
+    width: usize,
+) -> (Vec<Vec<String>>, Vec<String>) {
+    let pack = |lines: &[String]| session.pack_shown(lines, width);
     match reply {
         Reply::Done {
             messages,
@@ -118,7 +122,9 @@ fn pages_of(reply: &Reply, width: usize, locale: Locale) -> (Vec<Vec<String>>, V
         } => {
             let mut from = 0;
             let before = observation.page_after.iter().map(|&to| {
-                let lines = pack(&messages[from..to]);
+                let mut lines = pack(&messages[from..to]);
+                // the window waits itself
+                lines.pop_if(|line| line.is_empty());
                 from = to;
                 lines
             });
@@ -136,8 +142,7 @@ fn pages_of(reply: &Reply, width: usize, locale: Locale) -> (Vec<Vec<String>>, V
 
 impl WasmGameSession {
     fn reply_json(&self, reply: &Reply, width: u32) -> String {
-        let locale = self.session.world().get_locale();
-        let (before, pages) = pages_of(reply, width as usize, locale);
+        let (before, pages) = pages_of(&self.session, reply, width as usize);
         serde_json::json!({ "reply": reply, "before": before, "pages": pages }).to_string()
     }
 }
@@ -179,8 +184,7 @@ impl WasmGameSession {
     #[wasm_bindgen(js_name = packJson)]
     pub fn pack_json(&self, lines: &str, width: u32) -> String {
         let lines: Vec<String> = serde_json::from_str(lines).unwrap_or_default();
-        let locale = self.session.world().get_locale();
-        serde_json::to_string(&pack_messages(&lines, width as usize, locale)).unwrap_or_default()
+        serde_json::to_string(&self.session.pack_shown(&lines, width as usize)).unwrap_or_default()
     }
 
     /// The `^P` ring, oldest first.
