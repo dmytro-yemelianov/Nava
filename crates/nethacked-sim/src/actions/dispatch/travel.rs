@@ -1,6 +1,7 @@
 //! Moving, fighting, the doors, the stairs, and the turns that pass.
 
-use nethacked_core::ActionAst;
+use nethacked_core::vertical::Vertical;
+use nethacked_core::{ActionAst, Direction};
 
 use crate::events::GameEvent;
 use crate::world::SimulationWorld;
@@ -16,22 +17,17 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) {
         match action {
-            ActionAst::OpenDoor(coord) => events.extend(self.handle_open_door(coord)),
-            ActionAst::CloseDoor(coord) => events.extend(self.handle_close_door(coord)),
-            ActionAst::Kick(coord) => {
-                let took = self.dokick(coord, events);
-                self.command_time(took);
-            }
+            ActionAst::OpenDoor(at) => self.dispatch_way(Vertical::Open, self.way_to(at), events),
+            ActionAst::CloseDoor(at) => self.dispatch_way(Vertical::Close, self.way_to(at), events),
+            ActionAst::Kick(at) => self.dispatch_way(Vertical::Kick, self.way_to(at), events),
+            ActionAst::Untrap(at) => self.dispatch_way(Vertical::Untrap, self.way_to(at), events),
+            ActionAst::Vertical(command, way) => self.dispatch_way(command, Some(way), events),
             ActionAst::MeleeAttack(coord) => events.extend(self.handle_melee_attack(coord)),
             ActionAst::Descend => events.extend(self.handle_descend()),
             ActionAst::Ascend => self.doup(events),
             ActionAst::Ride(dir) => self.doride(dir, events),
             ActionAst::Monster => self.domonability(events),
             ActionAst::Search => events.extend(self.handle_search()),
-            ActionAst::Untrap(coord) => {
-                let took = self.dountrap(coord, events);
-                self.command_time(took);
-            }
             ActionAst::Sit => {
                 let took = self.dosit(events);
                 self.command_time(took);
@@ -59,5 +55,22 @@ impl SimulationWorld {
         if took {
             self.scheduler.hero_act(NORMAL_SPEED);
         }
+    }
+
+    /// A command that asks its direction and has it.
+    // C: lock.c doopen, doclose; dokick.c dokick; trap.c dountrap
+    fn dispatch_way(
+        &mut self,
+        command: Vertical,
+        way: Option<Direction>,
+        events: &mut Vec<GameEvent>,
+    ) {
+        let took = match command {
+            Vertical::Open => return events.extend(self.handle_open_door(way)),
+            Vertical::Close => return events.extend(self.handle_close_door(way)),
+            Vertical::Kick => self.dokick(way, events),
+            Vertical::Untrap => self.dountrap(way, events),
+        };
+        self.command_time(took);
     }
 }

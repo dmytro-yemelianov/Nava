@@ -32,6 +32,7 @@ pub mod ranged;
 pub mod raycast;
 pub mod religion;
 pub mod tournament;
+pub mod vertical;
 
 pub use ac::{arm_bonus, armor_base_ac, armor_slot, find_ac, ArmorSlot, AC_MAX};
 pub use artifacts_wands::{recharge_wand, zap_wand};

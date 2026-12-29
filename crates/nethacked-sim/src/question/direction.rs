@@ -119,6 +119,7 @@ impl SimulationWorld {
                 let way = |to: usize, from: usize| (to as i64 - from as i64).signum() as i32;
                 self.plight.set_udir(way(at.x, u.x), way(at.y, u.y), 0);
             }
+            ActionAst::Vertical(_, dir) => self.plight.face(*dir),
             ActionAst::Descend => self.plight.face(Direction::Down),
             ActionAst::Ascend => self.plight.face(Direction::Up),
             _ => {}

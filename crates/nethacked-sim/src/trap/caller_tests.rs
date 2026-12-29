@@ -4,7 +4,7 @@
 use nethacked_arena::ItemLocation;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop};
 use nethacked_i18n::{MonSelfTouch, SelfTouch};
-use nethacked_types::{BranchId, DoorState, Tile, TrapType};
+use nethacked_types::{BranchId, Direction, DoorState, Tile, TrapType};
 
 use super::tests::{monster, said, tape, world};
 use crate::actions::stairs::Arrival;
@@ -76,7 +76,7 @@ fn a_booby_trapped_door_goes_off_and_is_gone() {
             ..
         }
     ) {
-        lines = w.handle_open_door(east);
+        lines = w.handle_open_door(Some(Direction::East));
     }
     let kaboom = "KABOOM!!  The door was booby-trapped!";
     assert!(said(&lines).contains(&kaboom), "{lines:?}");
@@ -109,8 +109,11 @@ fn a_drawbridge_is_not_worked_by_hand() {
         ),
     ] {
         w.level.set_tile(east, Tile::drawbridge_of(open, 3));
-        assert_eq!(said(&w.handle_open_door(east)), [to_open]);
-        assert_eq!(said(&w.handle_close_door(east)), [to_close]);
+        assert_eq!(said(&w.handle_open_door(Some(Direction::East))), [to_open]);
+        assert_eq!(
+            said(&w.handle_close_door(Some(Direction::East))),
+            [to_close]
+        );
     }
     // C is_pool, SURFACE_AT: a raised bridge is its moat
     assert!(w.is_pool(east) && w.true_surface(east) == "water");

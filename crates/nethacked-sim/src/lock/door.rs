@@ -8,7 +8,7 @@ use nethacked_data::{ItemKindId as K, Prop, RoleId};
 use nethacked_dungeon::room::rtype::SHOPBASE;
 use nethacked_i18n::monnam::some_monnam_cap;
 use nethacked_i18n::{DoorHands, Messages};
-use nethacked_types::{Coord, DoorState, Tile};
+use nethacked_types::{Coord, Direction, DoorState, Tile};
 
 use super::DID_NOTHING;
 use crate::attributes::Attr;
@@ -55,33 +55,38 @@ impl SimulationWorld {
         new
     }
 
-    /// getdir of `#open` and `#close`, whose command names the square: `None`
-    /// when it is not next to her, else the direction, which a stunned or a
-    /// confused hero does not hold to.
-    // C: cmd.c getdir
-    pub(crate) fn getdir_toward(&mut self, at: Coord) -> Option<(i32, i32)> {
+    /// The way from her to `at`, which a command names in place of its direction; `None` when
+    /// it is not next to her.
+    pub(crate) fn way_to(&self, at: Coord) -> Option<Direction> {
         let here = self.hero_coord();
-        if at != here && !here.is_adjacent(at) {
-            return None;
+        let step = |to: usize, from: usize| to as isize - from as isize;
+        let way = (step(at.x, here.x), step(at.y, here.y));
+        let mut ways = Direction::all_compass().into_iter();
+        match way {
+            (0, 0) => Some(Direction::None),
+            _ => ways.find(|d| d.delta() == way),
         }
-        if self.hero_moves_at_random() {
-            let (x, y) = self.confdir().delta();
-            self.plight.udz = 0;
-            return Some((x as i32, y as i32));
-        }
-        let (dx, dy) = (at.x as i32 - here.x as i32, at.y as i32 - here.y as i32);
-        self.plight.set_udir(dx, dy, 0);
-        Some((dx, dy))
+    }
+
+    /// `getdir` of a command that has its way already: `u.dx` and `u.dy`.
+    // C: cmd.c getdir
+    pub(crate) fn getdir_way(
+        &mut self,
+        way: Option<Direction>,
+        events: &mut Vec<GameEvent>,
+    ) -> Option<(i32, i32)> {
+        let (dx, dy) = self.getdir(way?, events)?.delta();
+        Some((dx as i32, dy as i32))
     }
 
     /// C `Confusion || Stunned`.
-    pub(crate) fn dizzy(&self) -> bool {
+    pub fn dizzy(&self) -> bool {
         self.confusion() || self.stunned()
     }
 
-    /// The `#open` command, C `doopen()`, toward `target`.
+    /// The `#open` command, C `doopen()`, `way`.
     // C: lock.c doopen_indir
-    pub(crate) fn handle_open_door(&mut self, target: Coord) -> Vec<GameEvent> {
+    pub(crate) fn handle_open_door(&mut self, way: Option<Direction>) -> Vec<GameEvent> {
         let mut events = Vec::new();
         if self.hero_nohands() {
             let why = DoorHands::None { opening: true };
@@ -89,15 +94,16 @@ impl SimulationWorld {
             return events;
         }
         let here = self.hero_coord();
-        let Some(dir) = self.getdir_toward(target) else {
-            return events;
-        };
-        let Some(at) = self.get_adjacent_loc(Some(dir), None, here, &mut events) else {
+        if way.is_none() {
+            return events; // the square is out of her reach
+        }
+        let dir = self.getdir_way(way, &mut events);
+        let Some(at) = self.get_adjacent_loc(dir, None, here, &mut events) else {
             return events;
         };
         let shut = crate::throw::flight::closed_door(self.level.get_tile(here));
-        if at == here && !shut {
-            // open at yourself: switch to loot
+        if at == here && (self.plight.udz > 0 || !shut) {
+            // open at yourself, up or down: switch to loot
             self.doloot(false, &mut events);
             return events;
         }
@@ -268,9 +274,9 @@ impl SimulationWorld {
         true
     }
 
-    /// The `#close` command, C `doclose()`, toward `target`.
+    /// The `#close` command, C `doclose()`, `way`.
     // C: lock.c doclose
-    pub(crate) fn handle_close_door(&mut self, target: Coord) -> Vec<GameEvent> {
+    pub(crate) fn handle_close_door(&mut self, way: Option<Direction>) -> Vec<GameEvent> {
         let mut events = Vec::new();
         let pit = self.plight.utrap != 0 && self.plight.utraptype == UTrapType::Pit;
         let why = match self.hero_nohands() {
@@ -281,7 +287,7 @@ impl SimulationWorld {
             say(&mut events, Messages::door_out_of_hands(why, self.locale));
             return events;
         }
-        let Some((dx, dy)) = self.getdir_toward(target) else {
+        let Some((dx, dy)) = self.getdir_way(way, &mut events) else {
             self.command_failed();
             return events;
         };

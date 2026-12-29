@@ -14,7 +14,7 @@ use nethacked_data::{ItemKindId as K, RoleId};
 use nethacked_dungeon::room::rtype::SHOPBASE;
 use nethacked_i18n::objnam;
 use nethacked_i18n::{CantUntrap, Messages, UntrapLine};
-use nethacked_types::{Coord, DoorState, Tile, TrapType, MAXULEV};
+use nethacked_types::{Coord, Direction, DoorState, Tile, TrapType, MAXULEV};
 
 pub use self::disarm::GetobjOk;
 use crate::attributes::Attr;
@@ -27,14 +27,14 @@ use crate::trap::parts::Part;
 use crate::world::{say, SimulationWorld};
 
 impl SimulationWorld {
-    /// C `dountrap()`: `#untrap` toward `at`. True when it took time; a
+    /// C `dountrap()`: `#untrap`, `way`. True when it took time; a
     /// question takes its time when it is answered.
     // C: trap.c dountrap
-    pub(crate) fn dountrap(&mut self, at: Coord, events: &mut Vec<GameEvent>) -> bool {
+    pub(crate) fn dountrap(&mut self, way: Option<Direction>, events: &mut Vec<GameEvent>) -> bool {
         if self.could_untrap(true, false, events) == 0 {
             return false;
         }
-        let Some((dx, dy)) = self.getdir_toward(at) else {
+        let Some((dx, dy)) = self.getdir_way(way, events) else {
             return false;
         };
         let here = self.hero_coord();
