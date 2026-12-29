@@ -81,7 +81,7 @@ export function runRepairFlows(t, lang) {
     const here = JSON.parse(s.get_observation_json()).player_coord;
     assert.ok(t.tapMap(here.x, here.y), 'the tap is taken');
     // C do.c doup on the first level
-    assert.match(seen(), lang === 'uk' ? /\?/ : /Still climb\?/);
+    assert.equal(state.pending?.kind, 'YesNo', seen());
     keys('n');
     through();
   });
