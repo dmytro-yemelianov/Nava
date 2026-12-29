@@ -1,7 +1,7 @@
 //! Source-only expectations from NetHack 5.0 makemon.c:1258–1279.
 use nethacked_arena::{ActorSex, EntityArena};
 use nethacked_data::monsters::MonsterSpawnContext;
-use nethacked_data::{CharacterConfig, Gender, MonsterSpeciesId as M, Ruleset};
+use nethacked_data::{CharacterConfig, Gender, MonsterSpeciesId as M, RoleId, Ruleset};
 use nethacked_types::Coord;
 use rand::{RngCore, SeedableRng};
 
@@ -169,6 +169,7 @@ fn player_factories_use_actual_config_without_sampling() {
         (Gender::Female, ActorSex::Female),
     ] {
         let cfg = CharacterConfig {
+            role: RoleId::Wizard, // a Valkyrie is a woman (role.c roles[])
             gender,
             ..CharacterConfig::default()
         };

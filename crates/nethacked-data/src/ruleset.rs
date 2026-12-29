@@ -692,9 +692,9 @@ impl Ruleset {
         self.race(cfg.race).expect("Race must exist in ruleset");
 
         let actor = ActorRecord {
-            sex: Some(match cfg.gender {
-                crate::roles::Gender::Male => ActorSex::Male,
-                crate::roles::Gender::Female => ActorSex::Female,
+            sex: Some(match cfg.female() {
+                false => ActorSex::Male,
+                true => ActorSex::Female,
             }),
             species: None,
             name: cfg.name.clone(),
