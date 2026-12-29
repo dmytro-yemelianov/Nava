@@ -158,7 +158,7 @@ pub struct DungeonLevel {
     #[serde(
         default,
         skip_serializing_if = "Grid::is_empty",
-        with = "crate::runs::sparse"
+        with = "crate::runs::last_seen"
     )]
     pub last_seen: Grid<Option<LastSeen>>,
     /// C `svu.updest`: where a hero arriving from below by other means than

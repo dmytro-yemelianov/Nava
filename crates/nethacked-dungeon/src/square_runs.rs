@@ -56,13 +56,13 @@ pub(crate) mod sq {
         map: &Grid<Option<SqRoom>>,
         s: S,
     ) -> Result<S::Ok, S::Error> {
-        runs::write(runs::entries(map), |v| v.map(form), s)
+        runs::write(runs::entries(map), |v| v.map(form), |_| false, s)
     }
 
     pub(crate) fn deserialize<'de, D: Deserializer<'de>>(
         d: D,
     ) -> Result<Grid<Option<SqRoom>>, D::Error> {
-        let squares = runs::read::<Option<Form>, D>(d)?.into_iter();
+        let squares = runs::read::<Option<Form>, D>(d, |_| false)?.into_iter();
         let rooms: Option<Vec<Option<SqRoom>>> = squares
             .map(|f| match f {
                 Some(f) => room(f).map(Some),
@@ -83,7 +83,7 @@ pub(crate) mod lit {
         s: S,
     ) -> Result<S::Ok, S::Error> {
         match columns {
-            Some(columns) => runs::write(columns.iter().flatten(), |v| v, s),
+            Some(columns) => runs::write(columns.iter().flatten(), |v| v, |_| false, s),
             None => s.serialize_none(),
         }
     }
@@ -91,7 +91,7 @@ pub(crate) mod lit {
     pub(crate) fn deserialize<'de, D: Deserializer<'de>>(
         d: D,
     ) -> Result<Option<Vec<Vec<bool>>>, D::Error> {
-        let squares = runs::read::<bool, D>(d)?;
+        let squares = runs::read::<bool, D>(d, |_| false)?;
         Ok(Some(squares.chunks(ROWNO).map(<[bool]>::to_vec).collect()))
     }
 }

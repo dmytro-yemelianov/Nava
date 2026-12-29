@@ -55,12 +55,15 @@ squares! {
 }
 
 pub(crate) fn serialize<S: Serializer>(columns: &[Vec<Tile>], s: S) -> Result<S::Ok, S::Error> {
-    runs::write(columns.iter().flatten(), square, s)
+    runs::write(columns.iter().flatten(), square, |_| false, s)
 }
 
 /// `COLNO` columns of `ROWNO` squares.
 pub(crate) fn deserialize<'de, D: Deserializer<'de>>(d: D) -> Result<Vec<Vec<Tile>>, D::Error> {
-    let squares: Vec<Tile> = runs::read::<Square, D>(d)?.into_iter().map(tile).collect();
+    let squares: Vec<Tile> = runs::read::<Square, D>(d, |_| false)?
+        .into_iter()
+        .map(tile)
+        .collect();
     Ok(squares.chunks(ROWNO).map(<[Tile]>::to_vec).collect())
 }
 
