@@ -12,10 +12,10 @@ The board of M8d is in the git history (`a0e839372`).
 | Q1 | lore | Sonnet | done | `a282f8dbd` | the section common, the legend, the curses and the arrivals are Ukrainian |
 | E0 | rest | Opus | done | `dacaf1b03` | 15 settings, two lists of patterns, every question's default |
 | E3 | beasts | Opus | done | `547424beb` | twelve functions against C, eight differences repaired |
-| K1 | oracle | Sonnet | running | |  |
+| K1 | oracle | Opus | done | `a5fbf194f` | the replays see more; no slip of the engine found |
 | Q2 | lore | Sonnet | done | `fd086a3e0` | six roles in Ukrainian, read by an Opus reviewer: 107 corrections |
 | Q3 | book | Sonnet | done | `2cb89126c` | seven roles in Ukrainian, read by an Opus reviewer: about 230 corrections |
-| E1 | rest | Opus | running | | |
+| E1 | rest | Opus | done | `fc0726a96` | names, coins, the hero's recorded sex, questions one after another |
 | E2 | rest | Opus | running | | |
 | U1 | surface | Sonnet | running | | |
 | U2 | surface | Sonnet | running | | |

@@ -268,11 +268,9 @@ M8 ended with v0.19.0, and v0.20.0 moved the port to NetHack 5.0.1. What stands 
 - **Mouse:** a tap on a near square travels, where C's click opens, kicks, takes, rests or steps (F238).
 - **`^A` and `^P`:** `^A` does not repeat a count, does not know the commands only a frontend has, and a counted command that asks runs once (F239); `^P` does not keep questions with their answers (F240).
 - **Scores:** no command line lists the scores of a name asked for (F241).
-- **Monsters:** `movemon`, `dochug` and the functions around them are compared by recorded turns, not as whole functions (F242); what follows a question inside a monster's own move is played before the answer (F234).
+- **Monsters:** the last trap of a creature knocked back runs before the answer to a question asked in its flight (F249).
 - **Cursor:** C's line "(For instructions type a '?')" is not said (F243).
 - **Terminal:** Space and Enter do not give a yes/no question's default answer (F246).
-- **Objects:** one dipping scene still differs, `dip-po-magic-lamp-05` (F244).
-- **The kit and the traces:** what a replay needs and a trace does not give (a hero's form, the names she knows, hallucinated names, the level left) (F245); `cmd mklv` is not replayed in turns (F233).
 - **Smaller gaps of M8's reports:** no frontend stores the extended log; scenes whose trace gives no level 1 are not compared whole; a game saved at "Die?" asked outside a step is refused on load.
 
 **Not ported, decided (owner, 2026-12-26):** sounds; the status line's drawing and highlights; the terminal's own drawing, `^R` and the mouse's menu; shell, suspend, bug report, mail and the livelog file; C's developer and debug commands; the other menu styles; the score line that C's build leaves out; `reseed_random`; bones in the debug mode.
