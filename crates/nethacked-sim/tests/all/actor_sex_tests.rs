@@ -65,7 +65,7 @@ fn public_spawns_use_owned_sex_once_after_hp_before_peace() {
         assert_eq!(world.rng.next_u64(), expected.next_u64());
         assert_eq!(
             world.arena.actors[world.player_id].sex,
-            Some(ActorSex::Male)
+            Some(ActorSex::Female), // the default hero is a Valkyrie
         );
     }
 }
@@ -196,6 +196,7 @@ fn startup_rooms_persist_sex_and_player_gender() {
         let world = SimulationWorld::new_with_character(
             42,
             CharacterConfig {
+                role: nethacked_data::RoleId::Wizard, // a Valkyrie is a woman (role.c roles[])
                 gender,
                 ..CharacterConfig::default()
             },
