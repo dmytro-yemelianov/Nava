@@ -395,7 +395,7 @@ impl SimulationWorld {
         }
         let form = self.hero.upolyd();
         if self.ending.game.is_none() && self.damage_hero(n, true, events) {
-            say(events, Messages::you_die(self.locale));
+            self.say_urgent(events, Messages::you_die(self.locale));
             events.extend(self.end_game(EndHow::Died, killer));
         } else if n > 0 && self.ending.game.is_none() {
             self.wails_when_low(form, events);

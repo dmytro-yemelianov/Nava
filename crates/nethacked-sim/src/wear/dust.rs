@@ -6,7 +6,7 @@ use nethacked_core::ac::ArmorSlot;
 use nethacked_i18n::{ArmorDust, Messages, SelfTouch};
 
 use crate::events::GameEvent;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 /// `disintegrate_arm`'s order of the slots, with the line of each.
 const ORDER: [(ArmorSlot, ArmorDust); 7] = [
@@ -53,7 +53,7 @@ impl SimulationWorld {
         let name = self.armor_simple_name(otmp);
         let surface = self.surface(self.hero_coord());
         let line = Messages::armor_turns_to_dust(dust, name, surface, self.locale);
-        say(events, &line);
+        self.say_urgent(events, &line);
         self.wornarm_destroyed(otmp, events);
         // glove loss means wielded weapon will be touched
         if dust == ArmorDust::Gloves {

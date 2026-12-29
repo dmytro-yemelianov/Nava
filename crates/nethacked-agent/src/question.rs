@@ -323,8 +323,9 @@ impl AgentSession {
         };
         if let Some(at) = messages.iter().rposition(|line| *line == q.text) {
             messages.remove(at);
-            let after = observation.page_after.iter_mut().filter(|n| **n > at);
-            after.for_each(|n| *n -= 1);
+            let places = observation.page_after.iter_mut();
+            let places = places.chain(&mut observation.stop_after);
+            places.filter(|n| **n > at).for_each(|n| *n -= 1);
         }
     }
 

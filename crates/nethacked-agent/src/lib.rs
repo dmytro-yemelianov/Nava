@@ -31,6 +31,7 @@ mod look;
 pub mod mcp;
 mod mcp_options;
 mod menus;
+mod message_types;
 pub mod messages;
 mod naming;
 pub mod observation;

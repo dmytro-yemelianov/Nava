@@ -322,10 +322,10 @@ impl GetposCursor {
             // a copy is looked at: the hero learns nothing, and nothing is drawn
             return match (world.clone()).getpos_targets(gloc, within, self.ask.travel) {
                 Err(line) => {
-                    session.remember_lines(std::slice::from_ref(&line));
+                    let lines = session.tell(vec![line], false);
                     let mut step = self.told(session);
                     let told = step.top.get_or_insert_default();
-                    told.insert(0, line);
+                    told.splice(0..0, lines);
                     step
                 }
                 Ok((title, rows)) => self.opens_menu(title, rows),

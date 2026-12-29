@@ -234,7 +234,7 @@ impl SimulationWorld {
     // C: trap.c drown
     fn drowns(&mut self, events: &mut Vec<GameEvent>) -> bool {
         self.set_uinwater(true, events);
-        self.liquid_line(LiquidLine::Drown, events);
+        self.say_urgent(events, LiquidLine::Drown.text(self.locale));
         // the first pass is survivable by an amulet of life saving
         for _ in 0..2 {
             let killer = match self.waterbody_name(self.hero_coord()) {

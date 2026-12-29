@@ -8,7 +8,7 @@ use nethacked_sim::GameEvent;
 
 use crate::command::{Command, Reply};
 use crate::kept::{KeptOptions, DRAWN};
-use crate::messages::step_paged_messages;
+use crate::message_types::Said;
 use crate::session::AgentSession;
 
 impl AgentSession {
@@ -79,8 +79,8 @@ impl AgentSession {
             }
             return SetOutcome::done();
         }
-        let outcome = self.world_mut().set_option(statement);
-        self.remember_lines(&outcome.messages);
+        let mut outcome = self.world_mut().set_option(statement);
+        outcome.messages = self.tell(outcome.messages, false);
         outcome
     }
 
@@ -91,8 +91,7 @@ impl AgentSession {
 
     /// `lines` that the cursor said as it ended come before those of the command.
     pub(crate) fn said_first(&mut self, lines: Vec<String>) {
-        self.remember_lines(&lines);
-        self.cursor_said = lines;
+        self.cursor_said = self.tell(lines, false);
     }
 
     /// Puts the lines of [`Self::said_first`] into `reply`.
@@ -100,7 +99,14 @@ impl AgentSession {
         let mut lines = std::mem::take(&mut self.cursor_said);
         match reply {
             _ if lines.is_empty() => {}
-            Reply::Done { messages, .. } => {
+            Reply::Done {
+                messages,
+                observation,
+                ..
+            } => {
+                let places = observation.page_after.iter_mut();
+                let places = places.chain(&mut observation.stop_after);
+                places.for_each(|n| *n += lines.len());
                 lines.append(messages);
                 *messages = lines;
             }
@@ -158,11 +164,11 @@ impl AgentSession {
         self.count = 0;
         self.menu_prefix = false;
         let line = Messages::unknown_command(" ", self.world().locale);
-        self.remember_lines(std::slice::from_ref(&line));
         self.set_last_events(Vec::new());
+        let messages = self.tell(vec![line], false);
         Reply::Done {
             events: Vec::new(),
-            messages: vec![line],
+            messages,
             observation: self.get_observation(),
         }
     }
@@ -187,51 +193,47 @@ impl AgentSession {
         events
     }
 
-    /// The lines of `events` into the `^P` ring.
-    pub(crate) fn remember_events(&mut self, events: &[GameEvent]) {
-        let world = self.world();
-        let lines = step_paged_messages(events, world.player_id, world.locale).0;
-        self.remember_lines(&lines);
-    }
-
     /// `reply`, what the command then did as for a cancel, with the line or the window of
-    /// [`Self::stray_direction`] before it, or `after` it.
+    /// [`Self::stray_direction`]: `before` it, if it was heard already, or after it.
     pub(crate) fn with_stray(
         &mut self,
-        mut said: Vec<GameEvent>,
+        mut stray: Vec<GameEvent>,
+        before: Option<Said>,
         reply: Reply,
-        after: bool,
     ) -> Reply {
-        let world = self.world();
-        let (mut lines, mut pages) = step_paged_messages(&said, world.player_id, world.locale);
-        let (mut events, mut messages, mut page_after) = match reply {
+        let (mut events, reply) = match reply {
             Reply::Done {
                 events, messages, ..
-            } => (events, messages, self.page_after().to_vec()),
+            } => (events, self.with_places(messages)),
             // the refusal is a line after it
             Reply::Refused { message } => {
-                let message: Vec<String> = (!message.is_empty())
-                    .then_some(message)
-                    .into_iter()
-                    .collect();
-                self.remember_lines(&message);
-                (Vec::new(), message, Vec::new())
+                let line = (!message.is_empty()).then_some(message);
+                let lines: Vec<String> = line.into_iter().collect();
+                self.remember_lines(&lines);
+                let said = Said {
+                    lines,
+                    ..Said::default()
+                };
+                (Vec::new(), said)
             }
             other => return other,
         };
-        if after {
-            self.remember_events(&said);
-            page_after.extend(pages.iter().map(|n| messages.len() + n));
-            messages.append(&mut lines);
-            events.append(&mut said);
-        } else {
-            pages.extend(page_after.iter().map(|n| lines.len() + n));
-            lines.append(&mut messages);
-            said.append(&mut events);
-            (events, messages, page_after) = (said, lines, pages);
-        }
-        self.set_last_events(events);
-        self.set_page_after(page_after);
+        let (first, then) = match before {
+            Some(before) => {
+                stray.append(&mut events);
+                (before, reply)
+            }
+            None => {
+                let after = self.hear(&stray);
+                events.append(&mut stray);
+                stray = events;
+                (reply, after)
+            }
+        };
+        let mut said = first;
+        said.extend(then);
+        self.set_last_events(stray);
+        let messages = self.keep_places(said);
         Reply::Done {
             events: self.last_events.clone(),
             messages,

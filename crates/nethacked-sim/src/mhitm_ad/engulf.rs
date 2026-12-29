@@ -274,7 +274,7 @@ impl SimulationWorld {
             } else {
                 self.set_ustuck(Some(magr)); // before message, for botl update
                 let some = self.augmented_view(magr); // Some_Monnam
-                say(
+                self.say_urgent(
                     events,
                     &Messages::wraps_itself_around_you(&some, coil, self.locale),
                 );
@@ -290,7 +290,7 @@ impl SimulationWorld {
                     && !tile.is_waterwall()
                     && !self.at_level(self.dungeon.topology.medusa_level)
                     && !self.is_waterlevel();
-                say(events, &Messages::drowns_you(&view, self.locale)); // urgent_pline
+                self.say_urgent(events, &Messages::drowns_you(&view, self.locale));
                 let ptr = self.mdat(magr);
                 let pm = crate::monnam::mon_pmname(ptr, &self.arena.actors[magr]);
                 let water = if moat { "moat" } else { "pool of water" };

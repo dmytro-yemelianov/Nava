@@ -8,6 +8,7 @@ use nethacked_types::LARGEST_INT;
 
 use crate::command::{refuse, Answer, Command, Reply};
 use crate::ending::game_over;
+use crate::message_types::Said;
 use crate::session::AgentSession;
 
 impl AgentSession {
@@ -35,15 +36,13 @@ impl AgentSession {
     // C: allmain.c moveloop_core
     pub(crate) fn act_counted(&mut self, action: ActionAst, count: u32) -> Reply {
         self.world_mut().moveloop.multi = count;
-        let (mut events, mut messages) = (Vec::new(), Vec::new());
-        let mut page_after = Vec::new();
+        let (mut events, mut said) = (Vec::new(), Said::default());
         loop {
             let before = clock(self.world());
-            let base = messages.len();
-            messages.extend(self.step_lines(action.clone()));
-            page_after.extend(self.page_after().iter().map(|n| base + n));
+            let lines = self.step_lines(action.clone());
+            said.extend(self.with_places(lines));
             // the window of a pile the engine's `check_here` looked at
-            messages.extend(self.world_mut().here_window());
+            said.lines.extend(self.world_mut().here_window());
             events.append(&mut self.last_events);
             if !repeat_due(self.world(), before) {
                 break;
@@ -51,7 +50,7 @@ impl AgentSession {
         }
         self.world_mut().moveloop.multi = 0;
         self.set_last_events(events);
-        self.set_page_after(page_after);
+        let messages = self.keep_places(said);
         self.remember_lines(&messages);
         Reply::Done {
             events: self.last_events.clone(),

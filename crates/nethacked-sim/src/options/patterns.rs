@@ -5,9 +5,10 @@
 use super::compound::atoi;
 use super::set::SetOutcome;
 use super::{NewGameOptions, Options};
+use crate::events::GameEvent;
 use crate::naming::mungspaces;
 use crate::wish::fuzzymatch;
-use crate::world::SimulationWorld;
+use crate::world::{say, SimulationWorld};
 use nethacked_data::option_defaults as d;
 use nethacked_types::Locale;
 use regex_lite::Regex;
@@ -279,5 +280,28 @@ impl SimulationWorld {
     // C: version.c status_version
     pub fn status_version(&self, indent: bool) -> String {
         super::screen::version_text(self.options.screen.versinfo, indent)
+    }
+}
+
+impl SimulationWorld {
+    /// [`say`] of a line that no `MSGTYPE` hides.
+    // C: pline.c urgent_pline
+    pub(crate) fn say_urgent(&self, events: &mut Vec<GameEvent>, text: &str) {
+        let from = events.len();
+        say(events, text);
+        self.urgent_from(from, events);
+    }
+
+    /// Makes the lines of `events` from the `from`-th on urgent.
+    pub fn urgent_from(&self, from: usize, events: &mut Vec<GameEvent>) {
+        if self.options.screen.message_types.is_empty() {
+            return;
+        }
+        for event in events.split_off(from) {
+            if matches!(event, GameEvent::LogMessage { .. }) {
+                events.push(GameEvent::Urgent);
+            }
+            events.push(event);
+        }
     }
 }

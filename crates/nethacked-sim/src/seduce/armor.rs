@@ -44,7 +44,7 @@ impl SimulationWorld {
                 .iter()
                 .chain(&rest)
                 .all(|u| self.undress_piece(*u).is_none());
-            say(
+            self.say_urgent(
                 events,
                 &Messages::murmurs(&s.who, self.deaf(), naked, self.locale),
             );

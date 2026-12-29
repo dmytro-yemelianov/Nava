@@ -14,6 +14,7 @@ use nethacked_types::{Direction, ItemClass, Locale};
 use crate::commands::ZAP_ENERGY;
 use crate::count::repeats;
 use crate::getobj::{ask_item, carried, carried_ids, Answers, Fit, ItemPick, ItemQuery};
+use crate::messages::Paged;
 use crate::session::{observe_world, AgentSession};
 
 mod frontend;
@@ -120,9 +121,8 @@ impl AgentSession {
         };
         // a queued step's lines were printed before the direction was asked
         let queued = matches!(plan, Ok(Plan::Queue { .. }));
-        if let Some(said) = stray.as_ref().filter(|_| !queued) {
-            self.remember_events(said);
-        }
+        let before = stray.as_ref().filter(|_| !queued);
+        let before = before.map(|said| self.hear(said));
         let reply = match plan {
             Ok(Plan::Act(action)) if requested => {
                 self.act_counted(ActionAst::Request(Box::new(action)), count)
@@ -130,22 +130,26 @@ impl AgentSession {
             Ok(Plan::Act(action)) => self.act_counted(action, count),
             Ok(Plan::Queue { steps, shotlimit }) => self.act_queue(steps, shotlimit),
             Ok(Plan::Tell(messages)) => {
-                self.remember_lines(&messages);
+                let messages = self.tell(messages, false);
                 self.show(messages)
             }
             Ok(Plan::Felt(messages, events)) => {
-                self.remember_lines(&messages);
                 self.set_last_events(events);
+                // C: invent.c dolook, hide_unhide_msgtypes
+                let messages = self.tell(messages, true);
                 Reply::Done {
                     events: self.last_events.clone(),
                     messages,
                     observation: self.get_observation(),
                 }
             }
-            Ok(Plan::Show(messages)) => self.show(messages),
+            Ok(Plan::Show(messages)) => {
+                self.stop_after.clear();
+                self.show(messages)
+            }
             Ok(Plan::Save) => {
                 let said = self.world_mut().before_dosave();
-                self.remember_events(&said);
+                self.hear(&said);
                 Reply::Saved {
                     bytes: self.save_bytes(),
                 }
@@ -154,27 +158,32 @@ impl AgentSession {
             Err(reply) => self.remember(reply, cursor.said()),
         };
         match stray {
-            Some(events) => self.with_stray(events, reply, queued),
+            Some(events) => self.with_stray(events, before, reply),
             None => reply,
         }
     }
 
     /// C `remember_topl` keeps every line it prints: what an `Ask` shows
     /// before its prompt and a refusal's text go to the ring.
-    fn remember(&mut self, reply: Reply, said: &[String]) -> Reply {
+    fn remember(&mut self, mut reply: Reply, said: &[String]) -> Reply {
         let mut lines = said.to_vec();
-        if let Reply::Refused { message } = &reply {
-            lines.extend((!message.is_empty()).then(|| message.clone()));
+        if let Reply::Refused { message } = &mut reply {
+            let line = (!message.is_empty()).then(|| std::mem::take(message));
+            let shown = self.sift(Paged::plain(line.into_iter().collect())).lines;
+            message.push_str(&shown.concat());
+            lines.extend(shown);
         }
         self.remember_lines(&lines);
         reply
     }
 
     fn show(&self, messages: Vec<String>) -> Reply {
+        let mut observation = observe_world(self.world(), &[]);
+        observation.stop_after.clone_from(&self.stop_after);
         Reply::Done {
             events: Vec::new(),
             messages,
-            observation: observe_world(self.world(), &[]),
+            observation,
         }
     }
 

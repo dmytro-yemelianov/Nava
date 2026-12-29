@@ -96,7 +96,7 @@ impl SimulationWorld {
         // dismount for all engulfers, not just for purple worms
         if !self.plucked_off(mon, events) {
             let line = Messages::engulfs_you(&self.monster_view(mon), kind, self.locale);
-            say(events, &line); // urgent_pline
+            self.say_urgent(events, &line);
         }
         self.stop_occupation(events);
         self.reset_occupations(); // behave as if you had moved
@@ -148,7 +148,7 @@ impl SimulationWorld {
         let whom = mon_nam(&self.monster_view(steed), self.locale);
         let who = some_monnam_cap(&self.augmented_view(mon), self.locale);
         let line = Messages::plucks_you_off(&who, how, &whom, self.locale);
-        say(events, &line); // urgent_pline
+        self.say_urgent(events, &line);
         self.dismount_steed(Dismount::Engulfed, events);
         true
     }

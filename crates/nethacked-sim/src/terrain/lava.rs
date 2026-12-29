@@ -212,7 +212,7 @@ impl SimulationWorld {
                 true => LiquidLine::BoilAway,
                 false => LiquidLine::BurnToCrisp,
             };
-            self.liquid_line(line, events);
+            self.say_urgent(events, line.text(self.locale));
             events.extend(self.end_game(EndHow::Burning, Killer::by(LAVA_KILLER)));
             if self.ending.game.is_some() {
                 self.move_ctx.in_lava_effects = false;
@@ -291,7 +291,7 @@ impl SimulationWorld {
         }
         self.plight.utrap = self.plight.utrap.saturating_sub(1 << 8);
         if self.plight.utrap < 1 << 8 {
-            self.liquid_line(LiquidLine::SinkAndDie, events);
+            self.say_urgent(events, LiquidLine::SinkAndDie.text(self.locale));
             self.burn_away_slime(events); // add insult to injury?
             events.extend(self.end_game(EndHow::Dissolved, Killer::by(LAVA_KILLER)));
             if self.ending.game.is_some() {

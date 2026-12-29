@@ -37,7 +37,7 @@ impl AgentSession {
         out.extend(self.screen().to_text().lines().map(str::to_string));
         out.extend(lines_of(w, COLNO, false, false));
         out.push(String::new());
-        out.extend(self.messages());
+        out.extend(self.ring.all_lines());
         out.extend([
             String::new(),
             Messages::dump_heading("inventory", loc).into(),

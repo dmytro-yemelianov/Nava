@@ -4,7 +4,7 @@
 use crate::attributes::Attr;
 use crate::events::GameEvent;
 use crate::mhitm_ad::MhitmData;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 use nethacked_arena::ActorId;
 use nethacked_i18n::Messages;
 use nethacked_types::{Attack, DamageType};
@@ -36,7 +36,7 @@ impl SimulationWorld {
             && !(self.uwep()).is_some_and(|w| self.defends(DamageType::Lycanthropy, w))
             && !self.mhitm_mgc_atk_negated(magr, mdef, true, events)
         {
-            say(events, Messages::feel_feverish(self.locale)); // C urgent_pline
+            self.say_urgent(events, Messages::feel_feverish(self.locale));
             self.exercise(Attr::Con, false, events);
             let pa = self.monsndx(magr);
             self.set_ulycn(pa);

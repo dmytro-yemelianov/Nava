@@ -10,7 +10,7 @@ use nethacked_types::{Buc, ItemClass};
 use super::take::Theft;
 use crate::events::GameEvent;
 use crate::helpless::MultiReason;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 impl SimulationWorld {
     /// steal.c:505-584: a worn object comes off: an accessory or armor
@@ -116,6 +116,6 @@ impl SimulationWorld {
             let beautiful = adjmonnam_cap(&self.monster_view(t.mtmp), "beautiful", loc);
             Messages::seduces_you(t.seen.then_some(beautiful.as_str()), how, armor, loc)
         };
-        say(events, &line); // urgent_pline
+        self.say_urgent(events, &line);
     }
 }

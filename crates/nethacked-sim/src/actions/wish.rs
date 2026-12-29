@@ -173,7 +173,7 @@ impl SimulationWorld {
         let due = !self.progress.history.amulet_wish && self.pending.is_none();
         if due && self.hero_has_amulet() {
             self.progress.history.amulet_wish = true;
-            say(events, Messages::amulet_wish(self.locale)); // urgent_pline
+            self.say_urgent(events, Messages::amulet_wish(self.locale));
             self.makewish(WishGiver::Amulet, events);
         }
     }
