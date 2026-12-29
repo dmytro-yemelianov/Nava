@@ -139,6 +139,18 @@ impl ItemsAsk {
         }
     }
 
+    /// The default of the `yn_function` that asks it.
+    fn default_key(&self) -> Option<char> {
+        use ItemsAsk as A;
+        match self {
+            // C: eat.c floorfood and pickup.c loot_mon ask `ynqchars` with 'n'
+            A::Floor { .. } | A::RemoveSaddle { .. } => Some('n'),
+            // C: eat.c use_tin_opener `ynq`; cmd.c domonability
+            A::WieldOpener { .. } | A::HideOrWeb => Some('q'),
+            _ => (self.kind() == QuestionKind::YesNo).then_some('n'), // `y_n`
+        }
+    }
+
     /// Whether the line it waits for is the one key of C `getdir`.
     pub fn asks_direction(&self) -> bool {
         matches!(
@@ -173,6 +185,7 @@ impl ItemsQuestion {
                 _ => Vec::new(), // the object the answer needs
             },
             heads: Vec::new(),
+            default: self.ask.default_key(),
             browse: None,
         }
     }

@@ -95,12 +95,7 @@ fn save_asks_first() {
         Reply::Ask(p) => {
             assert_eq!(p.id, "yn_function:save");
             assert_eq!(p.text, "Really save?");
-            assert_eq!(
-                p.kind,
-                PromptKind::YesNo {
-                    choices: "yn".into()
-                }
-            );
+            assert_eq!(p.kind, PromptKind::yes_no("yn", Some('n')));
         }
         other => panic!("expected Ask, got {other:?}"),
     }

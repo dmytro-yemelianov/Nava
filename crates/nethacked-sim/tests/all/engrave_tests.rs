@@ -57,9 +57,9 @@ fn she_is_asked_whether_to_add_to_the_writing() {
     let answered = |reply: Reply| {
         let mut w = w.clone();
         write(&mut w, "y");
-        let asked = w.pending_question().map(|q| q.text);
+        let asked = w.pending_question().expect("a question");
         let text = "Do you want to add to the current engraving?";
-        assert_eq!(asked.as_deref(), Some(text));
+        assert_eq!((asked.text.as_str(), asked.default), (text, Some('y')));
         (act(&mut w, ActionAst::Answer(reply)), text_here(&w))
     };
     let (said, text) = answered(Reply::Quit);

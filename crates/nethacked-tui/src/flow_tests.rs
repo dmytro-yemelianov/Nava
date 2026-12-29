@@ -97,8 +97,8 @@ fn drawn(prompt: &Prompt, input: &mut PromptInput) -> String {
             }
         }
         PromptKind::Page { lines } => lines.iter().for_each(|l| out.push_str(&format!("\n  {l}"))),
-        PromptKind::YesNo { choices } if choices.is_empty() => {}
-        PromptKind::YesNo { choices } => out.push_str(&format!(" [{choices}]")),
+        PromptKind::YesNo { choices, .. } if choices.is_empty() => {}
+        PromptKind::YesNo { choices, .. } => out.push_str(&format!(" [{choices}]")),
         _ => {}
     }
     out

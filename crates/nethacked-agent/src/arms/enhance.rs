@@ -71,9 +71,7 @@ fn advances_freely(w: &SimulationWorld, answers: &mut Answers) -> Result<bool, R
         None => Err(Reply::Ask(Prompt {
             id: "yn_function:enhance".into(),
             text: DebugLine::AdvanceFreely.text(w.locale).into(),
-            kind: PromptKind::YesNo {
-                choices: "yn".into(),
-            },
+            kind: PromptKind::yes_no("yn", Some('n')),
         })),
     }
 }

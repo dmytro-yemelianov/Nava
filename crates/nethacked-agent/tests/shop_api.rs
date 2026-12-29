@@ -123,7 +123,7 @@ fn pay_is_a_menu_in_the_engines_order_and_a_drop_asks_the_offer() {
         panic!("the offer is asked")
     };
     assert_eq!(p.text, q.text);
-    assert!(matches!(p.kind, PromptKind::YesNo { ref choices } if choices == "ynaq"));
+    assert_eq!(p.kind, PromptKind::yes_no("ynaq", Some('n')));
 }
 
 // C: shk.c menu_pick_pay_items

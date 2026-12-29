@@ -50,6 +50,8 @@ impl SellQuestion {
             kind: QuestionKind::YesNoAllQuit,
             rows: Vec::new(),
             heads: Vec::new(),
+            // C: shk.c sellobj: `ynaq` for credit, `nyaq` for gold
+            default: Some(if self.sale.credit { 'y' } else { 'n' }),
             browse: None,
         }
     }

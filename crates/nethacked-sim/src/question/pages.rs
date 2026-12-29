@@ -36,6 +36,11 @@ impl PagesQuestion {
             },
             rows: self.rows.clone(),
             heads: Vec::new(),
+            default: match self.ask {
+                PagesAsk::Consult { major: false, .. } => Some('q'),
+                PagesAsk::Consult { major: true, .. } => Some('n'),
+                PagesAsk::SortOrder { .. } => None,
+            },
             browse: None,
         }
     }

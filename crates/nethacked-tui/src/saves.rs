@@ -47,9 +47,7 @@ pub(crate) fn greet(
     let prompt = Prompt {
         id: "keep_save".into(),
         text,
-        kind: PromptKind::YesNo {
-            choices: "yn".into(),
-        },
+        kind: PromptKind::yes_no("yn", Some('n')),
     };
     if ask_key(stdout, app, &prompt)? != Answer::YesNo('y') {
         std::fs::remove_file(&app.save_file)?;

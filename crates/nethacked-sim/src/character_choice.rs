@@ -180,6 +180,8 @@ impl CharacterChoice {
             kind: q.ask.kind(),
             rows,
             heads: q.heads.clone(),
+            // C: role.c genl_player_setup, `ynaqchars` with 'y'
+            default: (q.ask == ChoiceAsk::PickForMe).then_some('y'),
             browse: None,
         })
     }

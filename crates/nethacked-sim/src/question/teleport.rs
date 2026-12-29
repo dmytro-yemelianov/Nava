@@ -56,6 +56,11 @@ impl TeleportQuestion {
             },
             rows: Vec::new(),
             heads: Vec::new(),
+            default: match self.stage {
+                TeleportStage::Trigger | TeleportStage::JumpIn => Some('n'),
+                TeleportStage::Level { .. } => None,
+                TeleportStage::Nowhere => Some('q'),
+            },
             browse: None,
         }
     }

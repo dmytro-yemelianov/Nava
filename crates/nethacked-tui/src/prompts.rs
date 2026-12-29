@@ -127,12 +127,12 @@ pub fn answer_for_input(kind: &PromptKind, key: KeyEvent, input: &mut PromptInpu
         // C tty_yn_function (topl.c:400-433): the key is lower-cased unless the
         // allowed set has an upper-case letter. With no choices any key
         // answers and keeps its case (the letter of `#adjust`).
-        PromptKind::YesNo { choices } if choices.is_empty() => match (key.code, c) {
+        PromptKind::YesNo { choices, .. } if choices.is_empty() => match (key.code, c) {
             (KeyCode::Enter, _) => PromptStep::Answer(Answer::YesNo('\n')),
             (KeyCode::Char(_), Some(c)) => PromptStep::Answer(Answer::YesNo(c)),
             _ => PromptStep::Ignore,
         },
-        PromptKind::YesNo { choices } => {
+        PromptKind::YesNo { choices, .. } => {
             let keep_case = choices.chars().any(|c| c.is_ascii_uppercase());
             let c = c.map(|c| if keep_case { c } else { c.to_ascii_lowercase() });
             match c.filter(|c| choices.contains(*c)) {
@@ -219,9 +219,7 @@ mod tests {
         let kinds = [
             item(),
             PromptKind::Direction,
-            PromptKind::YesNo {
-                choices: "yn".into(),
-            },
+            PromptKind::yes_no("yn", None),
             PromptKind::Text,
             PromptKind::Position,
             PromptKind::Menu {
@@ -272,9 +270,7 @@ mod tests {
 
     #[test]
     fn yes_no_takes_only_its_choices() {
-        let yn = PromptKind::YesNo {
-            choices: "yn".into(),
-        };
+        let yn = PromptKind::yes_no("yn", None);
         assert_eq!(answer_for_key(&yn, k('y')), answer(Answer::YesNo('y')));
         assert_eq!(answer_for_key(&yn, k('x')), PromptStep::Ignore);
     }
@@ -386,23 +382,17 @@ mod tests {
 
     #[test]
     fn yes_no_lowercases_unless_the_choices_have_capitals() {
-        let rl = PromptKind::YesNo {
-            choices: "rl".into(),
-        };
+        let rl = PromptKind::yes_no("rl", None);
         assert_eq!(answer_for_key(&rl, k('R')), answer(Answer::YesNo('r')));
         assert_eq!(answer_for_key(&rl, k('L')), answer(Answer::YesNo('l')));
-        let caps = PromptKind::YesNo {
-            choices: "yNa".into(),
-        };
+        let caps = PromptKind::yes_no("yNa", None);
         assert_eq!(answer_for_key(&caps, k('N')), answer(Answer::YesNo('N')));
         assert_eq!(answer_for_key(&caps, k('n')), PromptStep::Ignore);
     }
 
     #[test]
     fn yes_no_with_no_choices_takes_any_key_and_keeps_its_case() {
-        let any = PromptKind::YesNo {
-            choices: String::new(),
-        };
+        let any = PromptKind::yes_no("", None);
         assert_eq!(answer_for_key(&any, k('Z')), answer(Answer::YesNo('Z')));
         assert_eq!(answer_for_key(&any, k('j')), answer(Answer::YesNo('j')));
         assert_eq!(answer_for_key(&any, k('?')), answer(Answer::YesNo('?')));

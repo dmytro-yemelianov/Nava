@@ -274,12 +274,7 @@ fn pray_asks_first() {
     let p = ask(s.command(Command::Pray, &[]));
     assert_eq!(p.id, "yn_function:pray");
     assert_eq!(p.text, "Are you sure you want to pray?");
-    assert_eq!(
-        p.kind,
-        PromptKind::YesNo {
-            choices: "yn".into()
-        }
-    );
+    assert_eq!(p.kind, PromptKind::yes_no("yn", Some('n')));
     assert_eq!(refused(s.command(Command::Pray, &[Answer::YesNo('n')])), "");
     assert_eq!(serde_json::to_value(s.world()).unwrap(), before);
     let w = world_with(&[]);
@@ -303,6 +298,7 @@ fn a_rider_is_asked_whether_she_kicks_her_steed() {
         (p.id.as_str(), p.text.as_str()),
         ("yn_function:kick", "Kick your steed?")
     );
+    assert_eq!(p.kind, PromptKind::yes_no("yn", Some('y')));
     assert_eq!(refused(s.command(Command::Kick, &[Answer::YesNo('n')])), "");
     let kick = ActionAst::Kick(HERO);
     assert_done_like(ride(), Command::Kick, &[Answer::YesNo('y')], kick);

@@ -146,9 +146,7 @@ fn ring_hand_prompt_round_trips_a_reply() {
     let p = ask(s.command(Command::PutOn, std::slice::from_ref(&ring)));
     assert_eq!(p.id, "yn_function:puton");
     assert_eq!(p.text, "Which ring-finger, Right or Left?");
-    let rl = PromptKind::YesNo {
-        choices: "rl".into(),
-    };
+    let rl = PromptKind::yes_no("rl", None);
     assert_eq!(p.kind, rl);
     for (letter, hand) in [('r', RingHand::Right), ('L', RingHand::Left)] {
         let answers = [ring.clone(), Answer::YesNo(letter)];

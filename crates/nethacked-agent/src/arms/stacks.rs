@@ -200,9 +200,7 @@ fn any_key(cmd: &str, question: &str, answers: &mut Answers) -> Result<char, Rep
             Err(Reply::Ask(Prompt {
                 id: format!("yn_function:{cmd}"),
                 text: format!("{said}{question}"),
-                kind: PromptKind::YesNo {
-                    choices: String::new(),
-                },
+                kind: PromptKind::yes_no("", None),
             }))
         }
         Some(Answer::YesNo(key)) => Ok(*key),

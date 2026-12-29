@@ -14,7 +14,7 @@ use nethacked_agent::{
     Reply, TopTenEntry,
 };
 use nethacked_arena::{DLevel, ItemId, ItemLocation};
-use nethacked_data::ItemKindId;
+use nethacked_data::{ItemKindId, MonsterSpeciesId};
 use nethacked_sim::actions::equipment::Dressing;
 use nethacked_sim::helpless::{DynamicReason, MultiReason};
 use nethacked_sim::oracle::{self, Trace, TraceEvent};
@@ -157,12 +157,7 @@ fn quit_asks_then_ends() {
         panic!("no question");
     };
     assert_eq!(p.text, "Really quit without saving?");
-    assert_eq!(
-        p.kind,
-        PromptKind::YesNo {
-            choices: "yn".into()
-        }
-    );
+    assert_eq!(p.kind, PromptKind::yes_no("yn", Some('n')));
     let no = s.command(Command::Quit, &[Answer::YesNo('n')]);
     assert!(matches!(no, Reply::Refused { ref message } if message.is_empty()));
     assert!(!s.get_observation().is_game_over);
@@ -209,6 +204,31 @@ fn escape_asks_first() {
     assert_eq!(end_window(&pages), trace_end_window(&t));
 }
 
+// C: end.c disclose, should_query_disclose_option; insight.c list_vanquished
+#[test]
+fn disclose_gives_the_default_of_its_questions() {
+    // one kind has died: there is no order to pick, and the `a` of `?v` is a yes
+    for (option, defaults) in [("yi yv ya", ['y', 'y', 'y']), ("ni ?v ya", ['n', 'y', 'y'])] {
+        let mut s = died_with(|w| {
+            assert!(w.set_option(&format!("disclose:{option}")).accepted);
+            w.ending.died.insert(MonsterSpeciesId::JACKAL, 1);
+        });
+        let texts = ["possessions", "attributes", "vanquished"];
+        let mut answers = Vec::new();
+        for (text, default) in texts
+            .into_iter()
+            .zip([defaults[0], defaults[2], defaults[1]])
+        {
+            let Reply::Ask(p) = s.command(Command::Disclose, &answers) else {
+                panic!("no question");
+            };
+            assert!(p.text.contains(text), "{}", p.text);
+            assert_eq!(p.kind, PromptKind::yes_no("ynq", Some(default)), "{option}");
+            answers.push(Answer::YesNo('n'));
+        }
+    }
+}
+
 #[test]
 fn q_skips_the_rest() {
     let mut s = died();
@@ -216,12 +236,7 @@ fn q_skips_the_rest() {
         panic!("no question");
     };
     assert_eq!(first.text, "Do you want your possessions identified?");
-    assert_eq!(
-        first.kind,
-        PromptKind::YesNo {
-            choices: "ynq".into()
-        }
-    );
+    assert_eq!(first.kind, PromptKind::yes_no("ynq", Some('n')));
     let q = s.command(Command::Disclose, &[Answer::YesNo('q')]);
     assert!(matches!(q, Reply::Ended(_)), "{q:?}");
     // Past the inventory page, `q` to the attributes: no more questions,

@@ -36,6 +36,7 @@ impl PayDamageQuestion {
             kind: QuestionKind::YesNo,
             rows: Vec::new(),
             heads: Vec::new(),
+            default: Some('n'),
             browse: None,
         }
     }

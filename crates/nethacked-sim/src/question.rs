@@ -204,6 +204,11 @@ pub enum QuestionKind {
 pub struct QuestionView {
     pub text: String,
     pub kind: QuestionKind,
+    /// The key C's `yn_function` takes for the space, Return, or an escape it has no `q` or
+    /// `n` for; `None` where its call names none, and for what is no `yn_function`.
+    // C: cmd.c yn_function, its `def`
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub default: Option<char>,
     /// The rows of a menu; empty for the other kinds.
     pub rows: Vec<QuestionRow>,
     /// The headings of a menu that groups its rows itself (C `add_menu_heading`), each with the

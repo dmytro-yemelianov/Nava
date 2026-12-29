@@ -8,13 +8,15 @@
 use nethacked_arena::ItemId;
 use nethacked_core::engraving::EngravingMedium;
 use nethacked_data::{ItemKindId as K, WornMask};
-use nethacked_i18n::{Locale, Messages};
+use nethacked_i18n::Messages;
 use nethacked_sim::options::{PARANOID_CONFIRM, PARANOID_PRAY, PARANOID_REMOVE};
 use nethacked_sim::{ActionAst, GoldUse, SimulationWorld};
 use nethacked_types::{Coord, Direction, ItemClass, Tile};
 
 use crate::actions::corpse_here;
-use crate::command::{ask_direction, refuse, Answer, Command, MenuMode, Plan, Reply};
+use crate::command::{
+    ask_direction, refuse, Answer, Command, MenuMode, Plan, Prompt, PromptKind, Reply,
+};
 use crate::filters::{self, is_worn, otyp};
 use crate::getobj::{ask_item, carried, carried_ids, Answers, Fit, ItemPick, ItemQuery};
 use crate::menus::{heading, line, MenuAsk};
@@ -404,19 +406,15 @@ fn kick_from_the_saddle(w: &SimulationWorld, answers: &mut Answers) -> Arm {
     if !w.can_kick_a_steed() {
         return Ok(Plan::Act(kick)); // the engine says why
     }
-    confirmed(w, "kick", Messages::kick_your_steed, kick, answers)
-}
-
-/// C `yn_function(query, ynchars, ...) == 'y'` before a command.
-fn confirmed(
-    w: &SimulationWorld,
-    id: &str,
-    query: fn(Locale) -> &'static str,
-    action: ActionAst,
-    answers: &mut Answers,
-) -> Arm {
-    agreed(w, id, query, false, answers)?;
-    Ok(Plan::Act(action))
+    match answers.take() {
+        None => Err(Reply::Ask(Prompt {
+            id: "yn_function:kick".into(),
+            text: Messages::kick_your_steed(w.locale).into(),
+            kind: PromptKind::yes_no("yn", Some('y')),
+        })),
+        Some(Answer::YesNo('y')) => Ok(Plan::Act(kick)),
+        Some(_) => Err(refuse("")),
+    }
 }
 
 // C: spell.c docast -> getspell; the engine asks where the spell goes

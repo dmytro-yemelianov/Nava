@@ -41,6 +41,8 @@ impl LiftQuestion {
             kind: QuestionKind::YesNoQuit,
             rows: Vec::new(),
             heads: Vec::new(),
+            // C: pickup.c lift_object `ynq`
+            default: Some('q'),
             browse: None,
         }
     }

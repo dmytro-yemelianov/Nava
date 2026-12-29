@@ -119,8 +119,6 @@ fn ask(cmd: &str, text: String) -> Reply {
     Reply::Ask(Prompt {
         id: format!("question:{cmd}"),
         text,
-        kind: PromptKind::YesNo {
-            choices: "yn".into(),
-        },
+        kind: PromptKind::yes_no("yn", Some('n')),
     })
 }

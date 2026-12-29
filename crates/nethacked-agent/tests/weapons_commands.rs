@@ -92,9 +92,7 @@ fn told(reply: Reply) -> Vec<String> {
 fn yn(p: &Prompt, id: &str, text: &str) {
     assert_eq!(p.id, id);
     assert_eq!(p.text, text);
-    let ynq = PromptKind::YesNo {
-        choices: "ynq".into(),
-    };
+    let ynq = PromptKind::yes_no("ynq", Some('q'));
     assert_eq!(p.kind, ynq);
 }
 

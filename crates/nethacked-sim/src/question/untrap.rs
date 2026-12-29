@@ -64,6 +64,10 @@ impl UntrapQuestion {
             },
             rows: Vec::new(),
             heads: Vec::new(),
+            default: match self.stage {
+                UntrapStage::Tool { .. } => None,
+                _ => Some('q'),
+            },
             browse: None,
         }
     }

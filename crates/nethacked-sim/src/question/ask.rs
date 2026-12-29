@@ -204,6 +204,9 @@ pub struct AskQuestion {
     pub prompt: String,
     pub form: AskForm,
     pub then: Then,
+    /// The default of the `yn_function` that asks it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub default: Option<char>,
     /// The energy the command spent before it asked.
     pub spent: u32,
 }
@@ -222,6 +225,7 @@ impl AskQuestion {
             kind,
             rows,
             heads,
+            default: self.default,
             browse: None,
         }
     }
@@ -247,12 +251,27 @@ fn said(form: &AskForm, reply: Reply) -> Option<Said> {
 impl SimulationWorld {
     /// Asks `prompt` in `form`; `then` goes on with the answer.
     pub(crate) fn ask(&mut self, prompt: String, form: AskForm, then: Then) {
+        // C: hack.h y_n, ynq, nyaq
+        let default = match form {
+            AskForm::YesNo | AskForm::YesNoAllQuit => Some('n'),
+            AskForm::YesNoQuit => Some('q'),
+            AskForm::Line | AskForm::Menu { .. } => None,
+        };
         self.pending = Some(PendingQuestion::Ask(AskQuestion {
             prompt,
             form,
             then,
+            default,
             spent: 0,
         }));
+    }
+
+    /// [`Self::ask`] for a `yn_function` that is not C's macro: `default` is its own.
+    pub(crate) fn ask_or(&mut self, default: char, prompt: String, form: AskForm, then: Then) {
+        self.ask(prompt, form, then);
+        if let Some(PendingQuestion::Ask(q)) = &mut self.pending {
+            q.default = Some(default);
+        }
     }
 
     /// The answer to [`PendingQuestion::Ask`].

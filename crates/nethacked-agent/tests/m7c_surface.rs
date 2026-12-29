@@ -89,7 +89,7 @@ fn asked(prompts: &[Prompt]) -> &Prompt {
 
 fn yes_no(p: &Prompt) -> &str {
     match &p.kind {
-        PromptKind::YesNo { choices } => choices,
+        PromptKind::YesNo { choices, .. } => choices,
         other => panic!("{}: {other:?}", p.text),
     }
 }
