@@ -231,7 +231,7 @@ The benchmark's AI policies are weak: the mean depth reached is 1.0-2.8 and no p
 
 - **No I/O in the engine.** Stepping touches only memory. Rendering, file writes and network traffic happen outside `step_player_action`.
 - **Compact storage.** Slot maps give O(1) insert, remove and lookup in contiguous storage. Traps and engravings use sparse `HashMap<Coord, _>`. Breadth-first searches use `HashSet`s.
-- **No global locks or ambient state in the engine.** A `SimulationWorld` is a plain value, so many worlds can run side by side in one process. This is what the batch arena and the Python Gymnasium environment rely on.
+- **No global locks or ambient state in the engine.** A `SimulationWorld` is a plain value, so many worlds can run side by side in one process. This is what the batch arena relies on.
 - **Deterministic stepping.** Same seed and same actions give the same result, so a benchmark or training rollout can be reproduced exactly without saving any trace beyond the seed and the action list.
 
 ### 5.3 Performance caveats
@@ -284,7 +284,7 @@ CI ([.github/workflows/lean_action_ci.yml](../.github/workflows/lean_action_ci.y
 | `wasm` | `cargo build -p nethacked-wasm --target wasm32-unknown-unknown --locked` |
 | `docs` | `bash scripts/check-doc-links.sh` |
 
-The toolchain is pinned to Rust 1.88.0 in [rust-toolchain.toml](../rust-toolchain.toml), and CI installs the same version. `Cargo.lock` is committed and every command passes `--locked`. `async-graphql` is pinned to an exact version (`=7.0.2`). `nethacked-py` is left out of the CI test run because it needs a Python to link against.
+The toolchain is pinned to Rust 1.88.0 in [rust-toolchain.toml](../rust-toolchain.toml), and CI installs the same version. `Cargo.lock` is committed and every command passes `--locked`. `async-graphql` is pinned to an exact version (`=7.0.2`).
 
 ### 6.4 Testing in layers
 
