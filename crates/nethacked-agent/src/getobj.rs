@@ -58,10 +58,10 @@ pub struct ItemQuery<'v> {
 pub enum ItemPick {
     /// A carried item, by carried index.
     Index(usize),
-    /// `-` where [`ItemQuery::hands`] is not `Exclude`.
+    /// `-` where `ItemQuery::hands` is not `Exclude`.
     Hands,
     /// A carried item and a count below its quantity (C getobj's
-    /// `splitobj`), where [`ItemQuery::allow_count`] is set.
+    /// `splitobj`), where `ItemQuery::allow_count` is set.
     Count(usize, u32),
     /// The hero's gold, or a count below all of it.
     Purse(Option<u32>),

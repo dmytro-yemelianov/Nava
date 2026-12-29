@@ -65,6 +65,17 @@ jobs:
               exit 1
             fi
           done
+      # A build without dev-dependencies: the steps above and below have the feature staging on.
+      - name: No shipped build reaches the agent's world
+        run: |
+          set -eo pipefail
+          packages="-p nethacked-agent -p nethacked-tui -p nethacked-wasm -p nethacked-pack"
+          cargo check --locked $packages --lib --bins
+          tree="$(cargo tree --offline --locked -e features,no-dev -i nethacked-agent $packages)"
+          if grep -F 'nethacked-agent feature "staging"' <<<"$tree"; then
+            echo "the feature staging is on in a shipped build"
+            exit 1
+          fi
 
   test:
     name: cargo test

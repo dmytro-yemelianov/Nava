@@ -352,6 +352,27 @@ The [formal mechanics spec](formal-mechanics-spec.md#known-divergences-from-neth
 
 The tool, query and mutation names are listed in [agent-and-mcp-integration.md](agent-and-mcp-integration.md).
 
+A frontend holds an `AgentSession`. It acts through the session and reads through `AgentSession::view()` ([view.rs](../crates/nethacked-agent/src/view.rs)), which answers in the hero's terms and gives out no world, arena or engine id:
+
+```rust
+use nethacked_agent::AgentSession;
+use nethacked_sim::ActionAst;
+
+fn main() -> Result<(), String> {
+    let mut session = AgentSession::new(42)?;
+    session.step(ActionAst::Wait)?;
+    let view = session.view();
+    println!("{}", view.map().to_text());
+    println!("{}, turn {}, gold {}", view.hero_name(), view.turn(), view.purse());
+    for row in view.pack() {
+        println!("{}", row.row.text);
+    }
+    Ok(())
+}
+```
+
+The world itself (`world()`, `world_mut()`, `new_with_world`, `reset`) and the `AgentPolicy` trait, whose methods are handed it, are public only with the agent crate's feature `staging`. Tests turn it on in `dev-dependencies` to set up a scene; CI checks the shipped packages without them.
+
 Strings come from [nethacked-i18n](../crates/nethacked-i18n/src/lib.rs): 126 keys, English and Ukrainian, compiled in as `match` tables, with coverage tests. Monster and item names are translated too.
 
 C supports display back ends through one `window_procs` vtable. NetHackED has a separate crate for each frontend, all talking to the same simulation API.

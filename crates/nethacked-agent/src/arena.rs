@@ -25,16 +25,26 @@ pub use policies::{RandomPolicy, SpeedrunPolicy, SurvivalPolicy};
 pub use summary::{summarize, ArenaSummary, BenchmarkReport, PolicyStats};
 pub use tactical::PetTesterTacticalPolicy;
 
-/// Trait implemented by autonomous game-playing policies.
-pub trait AgentPolicy {
-    fn name(&self) -> &'static str;
-    fn decide_action(&mut self, obs: &GameObservation, world: &SimulationWorld) -> ActionAst;
-    /// A bot that answers no gets the game's first observation at every
-    /// command: making one adds 30 to 60% to the CPU time of a game.
-    fn reads_observation(&self) -> bool {
-        true
+/// Without the feature `staging` the trait is in scope of this crate only: no other crate can
+/// name it, so none can write a policy and be handed the world.
+mod policy {
+    use super::{ActionAst, GameObservation, SimulationWorld};
+
+    /// Trait implemented by autonomous game-playing policies.
+    pub trait AgentPolicy {
+        fn name(&self) -> &'static str;
+        fn decide_action(&mut self, obs: &GameObservation, world: &SimulationWorld) -> ActionAst;
+        /// A bot that answers no gets the game's first observation at every
+        /// command: making one adds 30 to 60% to the CPU time of a game.
+        fn reads_observation(&self) -> bool {
+            true
+        }
     }
 }
+#[cfg(feature = "staging")]
+pub use policy::AgentPolicy;
+#[cfg(not(feature = "staging"))]
+pub(crate) use policy::AgentPolicy;
 
 /// Results of a single evaluation run.
 #[derive(Debug, Clone, Serialize, Deserialize)]

@@ -942,6 +942,7 @@ dependencies = [
  "async-graphql-parser",
  "async-graphql-value",
  "axum",
+ "nethacked-agent",
  "nethacked-arena",
  "nethacked-core",
  "nethacked-data",

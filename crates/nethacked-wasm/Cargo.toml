@@ -32,3 +32,6 @@ pixel-ssh-view = { git = "https://github.com/dmytro-yemelianov/pixel-ssh", rev =
 pixel-ssh-render-web = { git = "https://github.com/dmytro-yemelianov/pixel-ssh", rev = "3a5287887adbe6b925520eab139cbee6b5ab1c49" }
 web-sys = { version = "0.3", features = ["HtmlCanvasElement"] }
 
+
+[dev-dependencies]
+nethacked-agent = { path = "../nethacked-agent", features = ["staging"] }

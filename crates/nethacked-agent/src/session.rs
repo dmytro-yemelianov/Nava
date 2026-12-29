@@ -14,6 +14,8 @@ use crate::observation::{ActorObservation, GameObservation, TileInspection};
 use crate::screen::{screen_of, screen_with, Screen};
 use std::sync::atomic::{AtomicBool, Ordering};
 
+mod staged;
+
 /// High-level session managing an interactive agent interaction.
 ///
 /// Gameplay runs on the one core: every action reaches
@@ -119,11 +121,6 @@ impl AgentSession {
         Self::new_with_world(world.ok_or("the character could not be chosen")?)
     }
 
-    /// Wrap an existing world (e.g. a fixture mutated before construction).
-    pub fn new_with_world(world: SimulationWorld) -> Result<Self, String> {
-        Self::from_world(world)
-    }
-
     pub(crate) fn from_world(mut world: SimulationWorld) -> Result<Self, String> {
         world.update_memory();
         // the disclosure is asked here, before the second half of the end
@@ -168,16 +165,6 @@ impl AgentSession {
     /// Whether dev mode is on.
     pub fn dev(&self) -> bool {
         self.dev
-    }
-
-    /// The world as of the last step.
-    pub fn world(&self) -> &SimulationWorld {
-        &self.world
-    }
-
-    /// Mutable world; the next observation sees the change.
-    pub fn world_mut(&mut self) -> &mut SimulationWorld {
-        &mut self.world
     }
 
     /// Current player coordinate, if the player actor exists.
@@ -394,16 +381,6 @@ impl AgentSession {
     /// C `invent.c display_pickinv` with nothing carried.
     pub fn empty_inventory_text(&self) -> String {
         Messages::not_carrying_anything(self.world.locale).into()
-    }
-
-    /// Reset to a fresh world (new game).
-    pub fn reset(&mut self, world: SimulationWorld) -> Result<(), String> {
-        self.world = world;
-        self.world.update_memory();
-        self.last_events.clear();
-        self.ring.clear();
-        self.count = 0;
-        Ok(())
     }
 
     /// Change the active locale for game event text and logging.
