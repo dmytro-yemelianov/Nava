@@ -141,8 +141,8 @@ fn in_use(w: &SimulationWorld) -> Option<usize> {
     modes.iter().position(|m| *m == w.options.vanq_sortmode)
 }
 
-/// The second key of row `i` of `/`'s menu (C `gch` of `add_menu`).
-// C: pager.c do_look
+/// The second key of row `i` of `/`'s menu and of `versinfo`'s (C `gch` of `add_menu`).
+// C: pager.c do_look, options.c handler_versinfo
 fn group_key(w: &SimulationWorld, i: usize) -> Option<char> {
     match &w.pending {
         Some(PendingQuestion::Ask(q)) => match &q.then {
@@ -151,6 +151,7 @@ fn group_key(w: &SimulationWorld, i: usize) -> Option<char> {
             Then::ExtList { list } if i == 1 => {
                 Some(if list.search.is_empty() { 's' } else { ':' })
             }
+            Then::Options { .. } => w.version_key(i),
             _ => None,
         },
         _ => None,

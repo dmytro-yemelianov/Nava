@@ -463,6 +463,13 @@ fn the_menu_of_versinfo_ticks_and_is_answered_once() {
             "changed to 2.",
         ),
         ("n\n", "n - version number", "not changed, still 1."),
+        // the group accelerators, the bits themselves
+        (
+            "14\n",
+            "n - version number\n  g - game name\n  b * (not applicable)",
+            "changed to 4.",
+        ),
+        ("2\n", "g * game name", "changed to 3."),
         ("g\x1b", "g * game name", "not changed, still 1."),
     ] {
         let mut s = session(Locale::En, "{}");

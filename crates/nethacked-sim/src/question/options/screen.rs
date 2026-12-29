@@ -92,6 +92,13 @@ impl SimulationWorld {
         }
     }
 
+    /// The second key of row `row` of `versinfo`'s menu, if that is the menu that is up: its bit.
+    // C: options.c handler_versinfo (n + '0')
+    pub fn version_key(&self, row: usize) -> Option<char> {
+        self.ticked_rows()?;
+        VERSIONS.get(row).map(|row| char::from(b'0' + row.1))
+    }
+
     /// The rows of `versinfo`'s menu that are ticked when it opens.
     pub(super) fn version_ticks(&self) -> Vec<usize> {
         let bits = self.options.screen.versinfo;

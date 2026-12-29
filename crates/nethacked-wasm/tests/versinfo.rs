@@ -24,6 +24,7 @@ fn the_page_ticks_unticks_confirms_and_escapes() {
     for (keys, line) in [
         (vec!["g", "Enter"], "changed to 3."),
         (vec!["g", "n", "Enter"], "changed to 2."),
+        (vec!["1", "2", "4", "Enter"], "changed to 6."),
         (vec!["n", "Enter"], "not changed, still 1."),
         (vec!["g", "Escape"], "not changed, still 1."),
     ] {

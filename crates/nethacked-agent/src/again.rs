@@ -4,6 +4,7 @@
 
 use nethacked_sim::ecmd::Typed;
 use nethacked_sim::ActionAst;
+use nethacked_types::Direction;
 
 use crate::arms::fire_asks_what;
 use crate::command::{Answer, Command, Reply};
@@ -32,10 +33,27 @@ impl AgentSession {
     /// `None` leaves it to the engine.
     // C: cmd.c do_repeat
     pub(crate) fn repeated_command(&mut self) -> Option<(Command, Vec<Answer>)> {
+        if let Some(&ActionAst::Fire(dir)) = self.world().repeated_action() {
+            // a polearm or a whip is applied, or swapped to, by the engine
+            let w = self.world();
+            let applies = w.fire_applies().is_some() || w.fireassist(dir).is_some();
+            if fire_asks_what(w) && !applies {
+                self.record_fire(dir);
+            }
+        }
         let (cmd, menu, answers) = self.world().repeated_client().and_then(parsed)?;
         self.menu_prefix |= menu;
         let anew = cmd == Command::Fire && fire_asks_what(self.world());
         Some((cmd, if anew { Vec::new() } else { answers }))
+    }
+
+    /// The engine repeats an `f` toward `dir` while there is something to throw; what asks for
+    /// it is the session's.
+    // C: dothrow.c dofire
+    fn record_fire(&mut self, dir: Direction) {
+        if let Some(words) = words(&Command::Fire, false, &[Answer::Direction(dir)]) {
+            self.world_mut().record_client(words);
+        }
     }
 
     /// [`Self::act_queue`]; `^A` leaves what it repeats as it was, unless fire-assist queued
@@ -51,7 +69,16 @@ impl AgentSession {
         let stays = repeated && steps.iter().all(throws);
         let kept = self.world().repeated_client().filter(|_| stays);
         let kept = kept.map(str::to_owned);
+        let last = steps.last().cloned();
         let reply = self.act_queue(steps, shotlimit);
+        // with a count the engine was given a `t`, but `f` is what `^A` repeats
+        let thrown = matches!(
+            self.world().repeated_action(),
+            Some(ActionAst::Throw { .. })
+        );
+        if let (Some(ActionAst::Fire(dir)), true) = (last, thrown) {
+            self.record_fire(dir);
+        }
         if let Some(words) = kept {
             self.world_mut().record_client(words);
         }
