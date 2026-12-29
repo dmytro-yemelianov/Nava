@@ -34,7 +34,7 @@ mod tip;
 mod travel;
 mod typeinv;
 mod weapons;
-mod worn;
+pub(crate) mod worn;
 
 pub(crate) use agree::agreed;
 pub(crate) use enhance::skill_lines;
@@ -119,6 +119,7 @@ impl AgentSession {
             Command::Conduct => Ok(Plan::Act(ActionAst::Conduct)),
             Command::Vanquished => Ok(Plan::Act(ActionAst::Vanquished)),
             Command::Chronicle => Ok(Plan::Act(ActionAst::Chronicle)),
+            Command::Perminv => Ok(perminv(w)),
             Command::Quiver => self.quiver(answers),
             Command::Engrave => self.engrave(answers),
             Command::Fire => self.fire(answers),
@@ -455,4 +456,17 @@ fn ride(w: &SimulationWorld, answers: &mut Answers) -> Arm {
         return Err(refuse(""));
     };
     Ok(Plan::Act(ActionAst::Ride(Some(dir))))
+}
+
+/// Why `|` scrolls nothing; a window that is there scrolled already.
+// C: invent.c doperminv
+fn perminv(w: &SimulationWorld) -> Plan {
+    let line = if !w.options.screen.perm_invent {
+        Some(Messages::standing_not_enabled(w.locale))
+    } else {
+        w.invent()
+            .is_empty()
+            .then(|| Messages::standing_is_empty(w.locale))
+    };
+    Plan::Tell(line.into_iter().map(String::from).collect())
 }

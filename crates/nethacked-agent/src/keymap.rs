@@ -163,6 +163,7 @@ fn magic_name(name: &str) -> Option<Command> {
         "lookaround" => Command::Lookaround,
         "help" => Command::Help,
         "whatdoes" => Command::Whatdoes,
+        "perminv" => Command::Perminv,
         "versionshort" => Command::Versionshort,
         "version" => Command::Version,
         "optionsfull" => Command::OptionsFull,

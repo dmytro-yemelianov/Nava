@@ -2,6 +2,7 @@
 //! the top line and the two status lines. The terminal computes no
 //! glyph and reads no tile.
 
+use crate::standing;
 use crossterm::{
     cursor::MoveTo,
     queue,
@@ -129,7 +130,11 @@ fn render_at(
     (cursor, marks): (Option<Coord>, (MarkStyle, &[Coord])),
     (cols, rows): (u16, u16),
 ) -> io::Result<()> {
-    let (ox, oy) = screen_offsets_for(cols, rows);
+    // the game stands in the corner beside the permanent inventory window, as C's does
+    let (ox, oy) = match standing::place(session, (cols, rows)) {
+        Some(_) => (0, 0),
+        None => screen_offsets_for(cols, rows),
+    };
     let world = session.world();
     let extra = u16::from(world.options.screen.statuslines == 3);
     let width = cols.min(VIEW_COLS);
@@ -144,6 +149,7 @@ fn render_at(
         session.draws("showexp"),
     );
     draw_status(stdout, (ox, oy), (width, height), &lines)?;
+    standing::draw(stdout, session, (cols, rows))?;
     stdout.flush()
 }
 

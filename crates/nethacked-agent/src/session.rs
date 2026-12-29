@@ -29,6 +29,8 @@ pub struct AgentSession {
     pub(crate) prevmsg: String,
     /// The count prefix `n` of `number_pad` was typed.
     pub(crate) counting: bool,
+    /// The page of the permanent inventory window.
+    pub(crate) standing_page: usize,
     /// The urgent lines of the last command.
     pub(crate) urgent_said: Vec<String>,
     /// The prompt the last reply asked.
@@ -129,6 +131,7 @@ impl AgentSession {
             shown_prompt: None,
             urgent_said: Vec::new(),
             counting: false,
+            standing_page: 0,
             ring: MessageRing::default(),
             bones_held: Default::default(),
             end_context: EndContext::default(),
@@ -358,6 +361,11 @@ impl AgentSession {
     /// noon; [`SimulationWorld::set_time`] moves the clock after it.
     // C: allmain.c moveloop_preamble
     pub fn start_clock(&mut self, now: i64) -> Vec<String> {
+        // the legend's line stands in `^P` once the game starts
+        let synopsis = self.world.legend_synopsis();
+        if let Some(line) = synopsis {
+            self.ring.push(line);
+        }
         let events = self.world.start_session(now);
         let mut lines = step_messages(&events, self.world.player_id, self.world.locale);
         lines.extend(self.world.here_window()); // of the first pickup

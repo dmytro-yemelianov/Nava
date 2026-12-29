@@ -43,3 +43,12 @@ fn an_escape_at_more_drops_the_rest() {
     let rest = ["second --More--".to_string(), "third".into()];
     assert!(s.after_escape(&rest).is_empty());
 }
+
+// C: questpgr.c com_pager_core, putmsghistory of the legend's synopsis
+#[test]
+fn the_legends_synopsis_stands_in_the_history() {
+    let mut s = AgentSession::new(1).unwrap();
+    s.start_clock(0);
+    let has = s.messages().iter().any(|m| m.contains("Amulet of Yendor"));
+    assert!(has, "{:?}", s.messages());
+}

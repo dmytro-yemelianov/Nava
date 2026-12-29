@@ -119,13 +119,13 @@ impl SimulationWorld {
         let msgid = if pauper { "pauper_legacy" } else { "legacy" };
         let mut told = Vec::new();
         self.com_pager(msgid, &mut told);
-        self.move_ctx.legend = told
-            .into_iter()
-            .find_map(|e| match e {
-                GameEvent::Page { lines, .. } => Some(lines),
-                _ => None,
-            })
-            .unwrap_or_default();
+        for event in told {
+            match event {
+                GameEvent::Page { lines, .. } => self.move_ctx.legend = lines,
+                GameEvent::MsgHistory { text } => self.move_ctx.legend_synopsis = Some(text),
+                _ => {}
+            }
+        }
     }
 
     /// Whether the new hero may still be made again: the game has not begun.

@@ -6,13 +6,13 @@ import test from 'node:test';
 const WORDS = {
   en: {
     tip: 'Tip: Farlooking or selecting a map location',
-    line: 'Move cursor to a monster, object or location:',
+    line: '(For instructions type a \'?\')  Move cursor to a monster, object or location:',
     fades: /glows and fades/,
     unknown: "Unknown command ' '.",
   },
   uk: {
     tip: 'Порада: огляд здалеку або вибір місця на карті',
-    line: 'Наведіть курсор на монстра, предмет чи місце:',
+    line: '(Вказівки: \'?\')  Наведіть курсор на монстра, предмет чи місце:',
     fades: /світ|згаса|тьмян/i,
     unknown: "Невідома команда ' '.",
   },

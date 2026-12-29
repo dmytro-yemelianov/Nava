@@ -53,6 +53,7 @@ mod prompts;
 mod question_tests;
 mod render;
 mod saves;
+mod standing;
 mod status_draw;
 
 struct TerminalGuard;

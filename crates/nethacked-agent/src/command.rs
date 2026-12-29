@@ -108,6 +108,8 @@ impl AgentSession {
                 return self.open_options();
             }
             Command::ExtendedList => return self.extended_list(),
+            // the window scrolls; the arm below says why when there is none
+            Command::Perminv => self.standing_page += 1,
             _ => {}
         }
         let count = std::mem::take(&mut self.count);

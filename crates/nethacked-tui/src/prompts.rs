@@ -11,6 +11,8 @@ use nethacked_types::LARGEST_INT;
 /// The C key a press stands for: Ctrl+letter is `letter & 0x1f`, Alt+letter is
 /// `letter | 0x80`, arrows are `hjkl`. The Ukrainian layout is mapped first,
 /// so `з` is `p` before the modifiers apply.
+// decided: C's `altmeta` reads an Escape and the next key as one with Alt: the terminal
+// library and the browser give Alt themselves, the option set or not
 pub fn key_char(key: KeyEvent) -> Option<char> {
     let c = match key.code {
         KeyCode::Char(c) => map_ukrainian_key(c),

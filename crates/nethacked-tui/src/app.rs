@@ -11,6 +11,7 @@ use crate::pad::{typed, way_key};
 use crate::prompts::{answer_for_input, key_char, PromptInput, PromptStep};
 use crate::render::{render, top_width};
 use crate::saves::write_game;
+use crate::standing::check_room;
 use crossterm::{
     event::{Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers},
     execute,
@@ -78,6 +79,7 @@ pub(crate) fn draw(stdout: &mut Stdout, app: &App, top: &str) -> io::Result<()> 
 pub(crate) fn run(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
     while !app.done {
         app.keep();
+        check_room(stdout, app)?;
         if app.is_dead() {
             run_end_flow(stdout, app)?;
             continue;

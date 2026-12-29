@@ -53,8 +53,8 @@ fn movement(key: u8) -> Option<String> {
 }
 
 /// The command `key` is bound to.
-// Decided (GR36-24): `&` tells of the shell, suspend, redraw and perminv as C does, though this
-// game has none of them; the recorded scenes of `&` hold these lines.
+// Decided (GR36-24): `&` tells of the shell, suspend and redraw as C does, though this game has
+// none of them; the recorded scenes of `&` hold these lines.
 // C: cmd.c cmdbind_get
 fn bound(key: u8) -> Option<&'static ExtCommand> {
     let named = |name: &str| EXT_COMMANDS.iter().find(|c| c.name == name);

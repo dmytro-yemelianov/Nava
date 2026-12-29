@@ -6,7 +6,7 @@ The port work left, derived from the C call graph: each cluster is a group of un
 
 ## How it is derived
 
-- **Graph.** 1666 mechanics functions. 1552 are ported (`rust_src` is not empty) and 7 more are c_logic's own draw, message and prompt primitives (`You`, `yn_function`, ...): both are fixed points that cut the graph. 107 unported functions remain, with 22 calls among them.
+- **Graph.** 1666 mechanics functions. 1554 are ported (`rust_src` is not empty) and 7 more are c_logic's own draw, message and prompt primitives (`You`, `yn_function`, ...): both are fixed points that cut the graph. 105 unported functions remain, with 20 calls among them.
 - **Clusters.** Strongly connected parts first: 0 with more than one function ( functions); a part above the slice size is cut by file, then into callee-first runs. Then a group called from one group only joins it; then groups that call each other in the same file join; then what is left of a file packs in source order, one milestone hint at a time. No merge goes above the slice size; a single function above it is a cluster of its own.
 - **Slice size.** The median engine slice of the M2, M3, M4, M5A, M5B, M5C, M6A, M6B, M6B, M6C, M7A, M7B, M7C, M8A, M8B, M8C, M8D and M8E plans (below): at most 14 functions and 799 C lines (`end - line`). Draws and messages are shown, not capped.
 - **Milestone.** Through the parity rows that cite a cluster's functions in their C column (the earliest open milestone among them; a row's milestone comes from the roadmap's exit criteria and scope, rules in the script). Else the roadmap's scope by file (the `.c` files the scope names, and those a ruled parity section names), else by area (`monsters` M5, `levelgen` M6c, `hero` M7). Else unassigned, with the first milestone that calls it.
@@ -211,10 +211,9 @@ Unassigned clusters are split by the first milestone that calls them, directly o
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | M5 Living monsters | 1 | 1 | 76 | 0 | 2 | 0 | 0 | 1 |
 | M7 Content breadth | 2 | 2 | 18 | 2 | 0 | 0 | 1 | 1 |
-| M8 Text, flavor and meta | 4 | 17 | 1128 | 3 | 18 | 1 | 3 | 0 |
-| unassigned, first called from M8 | 1 | 2 | 95 | 0 | 5 | 0 | 0 | 0 |
-| unassigned, first called from no milestone | 28 | 85 | 4523 | 27 | 105 | 0 | 0 | 0 |
-| all | 36 | 107 | 5840 | 32 | 130 | | | |
+| M8 Text, flavor and meta | 4 | 16 | 971 | 2 | 18 | 1 | 3 | 0 |
+| unassigned, first called from no milestone | 29 | 86 | 4575 | 27 | 107 | 0 | 0 | 0 |
+| all | 36 | 105 | 5640 | 31 | 127 | | | |
 
 ## Calls against the milestone order
 
@@ -222,7 +221,6 @@ Calls from a cluster into a cluster of a later milestone, or into an unassigned 
 
 | From | Into | Calls | Calling clusters | Called clusters |
 |---|---|---:|---:|---:|
-| M8 | unassigned | 1 | 1 | 1 |
 
 ## M5 — Living monsters
 
@@ -243,11 +241,11 @@ Calls from a cluster into a cluster of a later milestone, or into an unassigned 
 
 ## M8 — Text, flavor and meta
 
-4 clusters, 17 functions, 1128 C lines, 3 draws, 18 messages.
+4 clusters, 16 functions, 971 C lines, 2 draws, 18 messages.
 
 | # | Functions | Lines | Draws | Msgs | Why | Parity rows | Later |
 |---|---|---:|---:|---:|---|---|---|
-| M8-01 | questpgr.c: deliver_by_pline, com_pager_core | 170 | 1 | 1 | file | - | U-01 |
+| M8-01 | questpgr.c: deliver_by_pline | 13 | 0 | 1 | file | - | - |
 | M8-02 | options.c: handler_menustyle, handler_align_misc, handler_disclose, handler_msg_window, handler_runmode, handler_msgtype, handler_windowborders, rejectoption, feature_alert_opts, doset | 619 | 0 | 7 | rows | flow-ui: O options; flow-ui: In-game options menu | - |
 | M8-03 | mail.c: getmailstatus, md_stop, md_rush, newmail | 233 | 2 | 9 | file | - | - |
 | M8-04 | rumors.c: rumor_check | 106 | 0 | 1 | file | - | - |
@@ -261,28 +259,28 @@ Calls from a cluster into a cluster of a later milestone, or into an unassigned 
 
 ## Unassigned
 
-29 clusters, 87 functions, 4618 C lines, 27 draws, 110 messages.
+29 clusters, 86 functions, 4575 C lines, 27 draws, 107 messages.
 
 No parity row, scope file or area places these. *First called from* is the earliest milestone that calls one, directly or through other unassigned clusters; *Callers* are the clusters that call it from there.
 
 | # | Functions | Lines | Draws | Msgs | First called from | Callers | Parity rows |
 |---|---|---:|---:|---:|---|---|---|
-| U-01 | pline.c: impossible, execplinehandler | 95 | 0 | 5 | M8 | M8-01 | - |
-| U-02 | do_wear.c: already_wearing2 | 3 | 0 | 1 | - | - | - |
-| U-03 | cmd.c: can_do_extcmd, extcmd_via_menu, dotoggleoption, handler_rebind_keys_add, handler_rebind_keys, handler_change_autocompletions, cmdname_from_func, randomkey, rnd_extcmd_idx, dosuspend_core | 516 | 12 | 10 | - | - | - |
-| U-04 | version.c: check_version | 49 | 0 | 2 | - | - | - |
-| U-05 | windows.c: genl_message_menu, genl_putmsghistory, choose_classes_menu | 149 | 0 | 2 | - | - | - |
-| U-06 | cfgfiles.c: choose_random_part, handle_config_section, config_error_done | 99 | 1 | 3 | - | - | - |
-| U-07 | files.c: commit_bonesfile, docompress_file, livelog_add | 247 | 0 | 3 | - | - | - |
-| U-08 | botl.c: cond_menu, status_hilite_menu_choose_behavior, status_hilite_menu_choose_updownboth | 255 | 0 | 0 | - | - | - |
-| U-09 | teleport.c: control_mon_tele | 35 | 0 | 2 | - | - | - |
-| U-10 | read.c: p_glow2, p_glow3, seffect_blank_paper, create_particular_creation, create_particular; wizcmds.c: wiz_genesis | 174 | 0 | 8 | - | - | - |
-| U-11 | do.c: currentlevel_rewrite | 23 | 0 | 1 | - | - | - |
-| U-12 | objnam.c: dbterrainmesg | 6 | 0 | 1 | - | - | - |
-| U-13 | symbols.c: do_symset | 201 | 0 | 3 | - | - | - |
-| U-14 | report.c: dobugreport | 10 | 0 | 1 | - | - | - |
-| U-15 | invent.c: ggetobj, doperminv, repopulate_perminvent, invdisp_nothing, sync_perminvent | 322 | 0 | 12 | - | - | - |
-| U-16 | end.c: fuzzer_savelife | 71 | 6 | 0 | - | - | - |
+| U-01 | do_wear.c: already_wearing2 | 3 | 0 | 1 | - | - | - |
+| U-02 | cmd.c: can_do_extcmd, extcmd_via_menu, dotoggleoption, handler_rebind_keys_add, handler_rebind_keys, handler_change_autocompletions, cmdname_from_func, randomkey, rnd_extcmd_idx, dosuspend_core | 516 | 12 | 10 | - | - | - |
+| U-03 | version.c: check_version | 49 | 0 | 2 | - | - | - |
+| U-04 | windows.c: genl_message_menu, genl_putmsghistory, choose_classes_menu | 149 | 0 | 2 | - | - | - |
+| U-05 | cfgfiles.c: choose_random_part, handle_config_section, config_error_done | 99 | 1 | 3 | - | - | - |
+| U-06 | files.c: commit_bonesfile, docompress_file, livelog_add | 247 | 0 | 3 | - | - | - |
+| U-07 | botl.c: cond_menu, status_hilite_menu_choose_behavior, status_hilite_menu_choose_updownboth | 255 | 0 | 0 | - | - | - |
+| U-08 | teleport.c: control_mon_tele | 35 | 0 | 2 | - | - | - |
+| U-09 | read.c: p_glow2, p_glow3, seffect_blank_paper, create_particular_creation, create_particular; wizcmds.c: wiz_genesis | 174 | 0 | 8 | - | - | - |
+| U-10 | do.c: currentlevel_rewrite | 23 | 0 | 1 | - | - | - |
+| U-11 | objnam.c: dbterrainmesg | 6 | 0 | 1 | - | - | - |
+| U-12 | symbols.c: do_symset | 201 | 0 | 3 | - | - | - |
+| U-13 | report.c: dobugreport | 10 | 0 | 1 | - | - | - |
+| U-14 | pline.c: impossible, execplinehandler | 95 | 0 | 5 | - | - | - |
+| U-15 | end.c: fuzzer_savelife | 71 | 6 | 0 | - | - | - |
+| U-16 | invent.c: ggetobj, repopulate_perminvent, invdisp_nothing, sync_perminvent | 279 | 0 | 9 | - | - | - |
 | U-17 | pickup.c: simple_look, query_classes, is_boh_item_gone, traditional_loot | 195 | 1 | 3 | - | - | - |
 | U-18 | wizcmds.c: list_migrating_mons, wiz_show_nhuuid, wiz_migrate_mons, wiz_custom | 217 | 0 | 6 | - | - | - |
 | U-19 | mkobj.c: mandatory_initializations | 63 | 1 | 0 | - | - | - |

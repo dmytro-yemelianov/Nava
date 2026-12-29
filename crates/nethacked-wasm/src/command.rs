@@ -213,6 +213,18 @@ impl WasmGameSession {
         serde_json::to_string(&typed).unwrap_or_default()
     }
 
+    /// The permanent inventory window, `null` when there is none.
+    #[wasm_bindgen(js_name = standingJson)]
+    pub fn standing_json(&self) -> String {
+        serde_json::to_string(&self.session.standing()).unwrap_or_default()
+    }
+
+    /// C's two lines for a window with no room; `perm_invent` goes off.
+    #[wasm_bindgen(js_name = refuseStandingJson)]
+    pub fn refuse_standing_json(&mut self, needs: &str, yours: &str) -> String {
+        serde_json::to_string(&self.session.refuse_standing(needs, yours)).unwrap_or_default()
+    }
+
     /// The `^P` ring, oldest first.
     pub fn messages_json(&self) -> String {
         serde_json::to_string(&self.session.messages()).unwrap_or_default()

@@ -41,6 +41,7 @@ pub mod quest;
 mod religion;
 pub mod role_choice;
 pub mod stairs;
+mod standing;
 mod status;
 mod weapon_prompts;
 mod weapons;

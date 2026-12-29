@@ -17,12 +17,12 @@ fn the_first_cursor_of_a_game_shows_the_tip_once() {
         (
             Locale::En,
             "Tip: Farlooking or selecting a map location",
-            "Move cursor to the desired destination:",
+            "(For instructions type a '?')  Move cursor to the desired destination:",
         ),
         (
             Locale::Uk,
             "Порада: огляд здалеку або вибір місця на карті",
-            "Наведіть курсор на бажане місце призначення:",
+            "(Вказівки: '?')  Наведіть курсор на бажане місце призначення:",
         ),
     ] {
         let mut s = AgentSession::new(42).unwrap();
@@ -53,7 +53,10 @@ fn tips_off_shows_none_and_an_engine_cursor_names_its_goal() {
     s.set_locale(Locale::En).unwrap();
     s.command(Command::Glance, &[]);
     let tip = s.cursor_tip("getpos:glance", "Pick an object.").unwrap();
-    assert_eq!(tip.line, "Move cursor to a monster, object or location:");
+    assert_eq!(
+        tip.line,
+        "(For instructions type a '?')  Move cursor to a monster, object or location:"
+    );
 }
 
 #[test]
@@ -68,5 +71,8 @@ fn a_jumps_square_is_the_desired_position() {
     s.command(Command::Jump, &[]);
     let asked = s.pending_question().expect("where to jump");
     let tip = s.cursor_tip("question:answer", &asked.text).unwrap();
-    assert_eq!(tip.line, "Move cursor to the desired position:");
+    assert_eq!(
+        tip.line,
+        "(For instructions type a '?')  Move cursor to the desired position:"
+    );
 }

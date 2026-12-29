@@ -18,7 +18,7 @@ const loadMarks = () => (state.marks = JSON.parse(state.session.cursorMarksJson(
 export function cursorOpened(prompt) {
   cursorStart(prompt);
   const tip = JSON.parse(state.session.cursorTipJson(prompt.id, prompt.text));
-  if (!tip) return prompt;
+  if (!tip) return { ...prompt, text: state.session.cursorLine(prompt.text) };
   openPages(pagesOf(tip.window));
   return { ...prompt, text: tip.line };
 }

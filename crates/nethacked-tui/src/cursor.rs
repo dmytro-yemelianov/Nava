@@ -27,8 +27,8 @@ pub(crate) fn ask_position(
     prompt: &Prompt,
 ) -> io::Result<Answer> {
     let mut cursor = GetposCursor::open(&mut app.session, &prompt.id, &prompt.text);
-    let mut top = prompt.text.clone();
-    if let Some(tip) = app.session.cursor_tip(&prompt.id, &top) {
+    let mut top = app.session.cursor_line(&prompt.text);
+    if let Some(tip) = app.session.cursor_tip(&prompt.id, &prompt.text) {
         show_page(stdout, &tip.window, &app.session.more_label())?;
         top = tip.line;
     }

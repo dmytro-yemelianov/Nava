@@ -6,6 +6,7 @@ import { esc, pad } from './util.js';
 import { menuLines, menuHeadings, menuDress } from './prompt.js';
 import { dressedLine, dressedRoles, shifted } from './menu-style.js';
 import { panelDraw, touchSync } from './touch.js';
+import { standingDraw } from './standing.js';
 import { fitTerm } from './fit-math.js';
 import { windowLeft } from './pick-list.js';
 import { helpWindow } from './help.js';
@@ -147,6 +148,7 @@ export function draw() {
   fit();
   fpSync(lines[0], (y, from, to) => cellLine(state.screen[y].slice(from, to), y));
   panelDraw();
+  standingDraw();
 }
 
 export const pickScreen = () => choiceLines().map(pad);
