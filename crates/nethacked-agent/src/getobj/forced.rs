@@ -107,8 +107,8 @@ impl List<'_> {
             Some((letter, count))
         });
         Ok(match row {
-            // C: an empty pick is a quit character
-            None => return Err(refuse(Messages::never_mind(w.locale))),
+            // C: getobj, display_pickinv gives '\0': oneloop, no message
+            None => return Err(refuse("")),
             Some(('*' | '?', _)) => Picked::Turn,
             Some((letter, 0)) => Picked::Answer(Answer::Item(letter)),
             Some((letter, count)) => Picked::Answer(Answer::ItemCount(letter, count)),

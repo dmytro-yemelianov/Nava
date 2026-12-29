@@ -23,11 +23,11 @@ fn a_counted_drop_asks_again_and_ctrl_a_repeats_the_gold() {
     c.clear();
     c.send("$");
     c.wait_for("wallet");
-    c.send(" ");
+    // no Space here: it is a command of its own, bound to nothing, and `^A` would have
+    // nothing left (C cmd.c rhack)
     c.clear();
     c.send("\x01");
     c.wait_for("wallet");
-    c.send(" ");
     c.clear();
     c.send("2d");
     c.wait_for("want to drop");

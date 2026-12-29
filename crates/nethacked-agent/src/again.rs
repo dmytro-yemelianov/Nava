@@ -35,6 +35,13 @@ impl AgentSession {
         Some((cmd, answers))
     }
 
+    /// Whether `^A` would run `^P`, which the frontend shows itself.
+    // C: cmd.c do_repeat
+    pub fn repeats_prevmsg(&self) -> bool {
+        let kept = self.world().repeated_client().and_then(parsed);
+        kept.is_some_and(|(cmd, ..)| cmd == Command::PrevMsg)
+    }
+
     /// `cmd` with `answers` is what `^A` repeats from now on; a step it gives the engine takes its place.
     // C: cmd.c rhack
     pub fn record_command(&mut self, cmd: &Command, answers: &[Answer]) {

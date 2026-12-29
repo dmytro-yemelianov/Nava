@@ -160,10 +160,18 @@ impl AgentSession {
         if self.world().options.rest_on_space {
             return self.command(Command::Wait, &[]);
         }
-        // C: cmd.c rhack ends a bad command with no count and no prefix
+        self.unknown_key(" ")
+    }
+
+    /// A key bound to nothing, `label` being it as C shows it: no count, no prefix and
+    /// nothing for `^A` are left, and the line is kept out of `^P`.
+    // C: cmd.c rhack
+    pub fn unknown_key(&mut self, label: &str) -> Reply {
         self.count = 0;
         self.menu_prefix = false;
-        let line = Messages::unknown_command(" ", self.world().locale);
+        self.counting = false;
+        self.world_mut().forget_command();
+        let line = Messages::unknown_command(label, self.world().locale);
         self.set_last_events(Vec::new());
         let messages = self.tell(vec![line], false);
         Reply::Done {
@@ -171,6 +179,15 @@ impl AgentSession {
             messages,
             observation: self.get_observation(),
         }
+    }
+
+    /// Escape at the top level: it drops a typed count and `m`, and `^A` has nothing.
+    // C: cmd.c get_count, parse, rhack (reset_cmd_vars)
+    pub fn escape_key(&mut self) {
+        self.count = 0;
+        self.menu_prefix = false;
+        self.counting = false;
+        self.world_mut().forget_command();
     }
 
     /// The window of `?` at a direction, which a frontend shows before it asks again.

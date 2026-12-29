@@ -1,12 +1,11 @@
 //! The permanent inventory window of the terminal (C `win/tty/wintty.c`, `perm_invent`):
 //! under the game, else at its right, else refused.
 
-use crate::app::App;
+use crate::app::{more_before_question, read_key, App};
 use crate::more::show_messages;
-use crate::render::terminal_size;
 use crossterm::{cursor::MoveTo, queue, style::Print};
 use nethacked_agent::{AgentSession, Standing};
-use std::io::{self, Stdout, Write};
+use std::io::{self, Write};
 
 /// The map's rows and columns, and the least width of the window at the right.
 const MAP_ROWS: u16 = nethacked_sim::ROWNO as u16;
@@ -55,8 +54,11 @@ pub(crate) fn place(session: &AgentSession, (cols, rows): (u16, u16)) -> Option<
 
 /// A window that finds no room is refused, with C's lines.
 // C: wintty.c ttyinv_create_window
-pub(crate) fn check_room(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
-    let size = terminal_size();
+pub(crate) fn check_room(
+    stdout: &mut impl Write,
+    app: &mut App,
+    size: (u16, u16),
+) -> io::Result<()> {
     if app.session.standing().is_none() || place(&app.session, size).is_some() {
         return Ok(());
     }
@@ -68,6 +70,11 @@ pub(crate) fn check_room(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
         1 + MAP_ROWS + status,
         RIGHT_COLS + MAP_COLS + 1
     );
+    // C: the refusal is two plines: a line still unread goes behind --More-- first
+    if let Some(top) = more_before_question(app) {
+        crate::app::draw(stdout, app, &top)?;
+        read_key(stdout)?;
+    }
     let lines = app
         .session
         .refuse_standing(&needs, &format!("{}x{}", size.1, size.0));

@@ -81,7 +81,7 @@ fn show_rows(
 /// A `PromptKind::Page`: the lines in a full-screen window; a key turns the
 /// page and Escape closes the window (C `process_text_window`). Then the
 /// screen is erased (C `tty_dismiss_nhwindow`, `erase_menu_or_text`).
-pub(crate) fn show_page(stdout: &mut Stdout, lines: &[String], more: &str) -> io::Result<()> {
+pub(crate) fn show_page(stdout: &mut impl Write, lines: &[String], more: &str) -> io::Result<()> {
     let (cols, rows) = crossterm::terminal::size().unwrap_or((80, 24));
     let room = usize::from(rows.saturating_sub(1)).max(1);
     for chunk in lines.chunks(room) {

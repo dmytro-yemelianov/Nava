@@ -49,7 +49,34 @@ pub(crate) fn install() -> io::Result<()> {
 
 /// The next event; `Err` with [`is_gone`] at the end of the input.
 pub(crate) fn read_event() -> io::Result<Event> {
+    #[cfg(test)]
+    if let Some(key) = typed::next() {
+        return Ok(Event::Key(key));
+    }
     imp::read_event()
+}
+
+/// The keys a test types, read before the terminal's.
+#[cfg(test)]
+pub(crate) mod typed {
+    use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
+    use std::cell::RefCell;
+    use std::collections::VecDeque;
+
+    thread_local!(static KEYS: RefCell<VecDeque<KeyEvent>> = const { RefCell::new(VecDeque::new()) });
+
+    pub(crate) fn keys(codes: &[KeyCode]) {
+        let pressed = codes.iter().map(|&c| KeyEvent::new(c, KeyModifiers::NONE));
+        KEYS.with(|k| k.borrow_mut().extend(pressed));
+    }
+
+    pub(crate) fn left() -> usize {
+        KEYS.with(|k| k.borrow().len())
+    }
+
+    pub(crate) fn next() -> Option<KeyEvent> {
+        KEYS.with(|k| k.borrow_mut().pop_front())
+    }
 }
 
 #[cfg(unix)]
