@@ -356,6 +356,19 @@ pub enum ActionAst {
         item: usize,
         name: String,
     },
+    /// `#name` monster: the one at `at` gets `name` (empty: nothing) (C `do_mgivenname`).
+    NameMonster {
+        at: Coord,
+        name: String,
+    },
+    /// `^O` after `m`: asks for the name of the level picked there (C `query_annotation`).
+    AnnotateLevel {
+        dnum: i16,
+        dlevel: i16,
+    },
+    /// `\` or `` ` `` after `m`: the order of their lists from now on, by its letter
+    /// (C `choose_disco_sort`).
+    SortDiscoveries(char),
     /// `#name` floor object: call the type of the object remembered at `at`, or
     /// under the hero when `at` is `None` (C `namefloorobj`: getpos, then the
     /// `u_at` branch or `object_from_map`).

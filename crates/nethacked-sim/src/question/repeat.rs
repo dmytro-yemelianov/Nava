@@ -1,7 +1,7 @@
 //! Which questions `^A` answers with the keys C recorded, and which it asks again: C keeps
 //! the keys of `yn_function`, `getdir` and `getobj` alone.
 
-use nethacked_core::ActionAst;
+use nethacked_core::{ActionAst, GoldUse};
 use nethacked_i18n::Messages;
 use nethacked_types::Coord;
 
@@ -127,6 +127,10 @@ impl SimulationWorld {
                 self.ask_travel_goal(events);
                 return None;
             }
+            A::NameMonster { .. } => {
+                self.ask_monster_to_name(events);
+                return None;
+            }
             A::NameItem { item, .. } => match self.do_oname_prompt(carried(self, item)?) {
                 Ok(prompt) => prompt,
                 Err(refusal) => {
@@ -171,6 +175,24 @@ impl SimulationWorld {
             prompt,
             purpose: PositionPurpose::Travel,
             from: from.map_or(self.hero_coord(), |(x, y)| Coord::new_unchecked(x, y)),
+            spent: 0,
+            after_drown: None,
+        }));
+    }
+
+    /// Which monster gets a name; a hallucinating hero is not asked.
+    // C: part of do_name.c do_mgivenname
+    fn ask_monster_to_name(&mut self, events: &mut Vec<GameEvent>) {
+        let from = self.hero_coord();
+        if self.hallucination() {
+            return self.do_mgivenname(from, "", events);
+        }
+        let prompt = Messages::move_cursor_to_monster(self.locale).to_string();
+        say(events, &prompt);
+        self.pending = Some(PendingQuestion::Position(PositionQuestion {
+            prompt,
+            purpose: PositionPurpose::NameMonster,
+            from,
             spent: 0,
             after_drown: None,
         }));

@@ -81,7 +81,7 @@ impl AgentSession {
 
     // C: dungeon.c show_overview
     fn name_a_level(&mut self, answers: &mut Answers) -> Arm {
-        let w = self.world_mut();
+        let w = self.world_mut(); // the rows bring what she remembers of the levels up to date
         let row = |r: OverviewRow| match r.level {
             Some(lev) => (Some(lev), auto_line(r.text, None)),
             None if r.heading => (None, heading(r.text)),
@@ -93,15 +93,18 @@ impl AgentSession {
             title: String::new(),
             how: MenuMode::One,
         };
-        if let Some((lev, _)) = ask.select(rows, answers)?.unwrap_or_default().first() {
-            w.query_annotation(Some(*lev)); // the engine waits for the name
+        match ask.select(rows, answers)?.unwrap_or_default().first() {
+            // the engine waits for the name
+            Some((lev, _)) => {
+                let (dnum, dlevel) = (lev.dnum, lev.dlevel);
+                Ok(Plan::Act(ActionAst::AnnotateLevel { dnum, dlevel }))
+            }
+            None => nothing(),
         }
-        nothing()
     }
 
     /// C: the `m` row of `docallcmd`: getpos, then `do_mgivenname`'s question.
-    /// It passes no time and needs no action: the engine's own call names the
-    /// monster and the lines it says are told.
+    /// The action also says why the engine refuses.
     // C: do_name.c do_mgivenname
     fn name_monster(&mut self, answers: &mut Answers) -> Arm {
         let w = self.world();
@@ -112,18 +115,15 @@ impl AgentSession {
         }
         let text = Messages::move_cursor_to_monster(self.world().locale);
         let at: Coord = ask_position("call", text, answers)?;
-        let question = self.world_mut().mgivenname_prompt(at);
-        // without a question the engine says why not
+        let question = self.world().mgivenname_prompt(at);
         let line = match question {
             Some(question) => name_from_player("call", question, answers)?,
             None => Some(String::new()),
         };
-        let Some(line) = line else {
-            return nothing();
-        };
-        let mut events = Vec::new();
-        self.world_mut().do_mgivenname(at, &line, &mut events);
-        Ok(Plan::Tell(lines_of_events(events)))
+        match line {
+            Some(name) => Ok(Plan::Act(ActionAst::NameMonster { at, name })),
+            None => nothing(),
+        }
     }
 
     // C: do_name.c do_oname
@@ -272,7 +272,7 @@ impl AgentSession {
             return Ok(false);
         };
         if let Some((order, _)) = picked.first() {
-            w.set_discosort(*order);
+            w.step_player_action(ActionAst::SortDiscoveries(*order));
         }
         Ok(true)
     }

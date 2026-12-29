@@ -228,3 +228,51 @@ fn the_keys_of_a_way_and_of_a_thing_are_repeated() {
     assert_eq!(again(&mut w), "");
     assert!(w.scheduler.turn > turn);
 }
+
+// F119. C: do_name.c do_mgivenname: `^A` queues the `C` and the `m` of its menu; getpos
+// and getlin ask anew
+#[test]
+fn a_repeated_naming_asks_for_the_monster_and_its_name() {
+    let mut w = hero();
+    let [first, second] = [9, 11].map(|x| {
+        let at = Coord::new_unchecked(x, 5);
+        let gnome = create_monster_record(M::GNOME, at, &mut w.rng.clone());
+        w.arena.spawn_actor(gnome)
+    });
+    w.vision_recalc();
+    let (turn, rng) = (w.scheduler.turn, w.rng.clone());
+    let at = w.arena.actors[first].coord;
+    let name = "Ann".to_string();
+    act(&mut w, ActionAst::NameMonster { at, name });
+    assert_eq!(w.arena.actors[first].mon.mgivenname.as_deref(), Some("Ann"));
+    let where_to = "Move cursor to the monster you want to name:";
+    assert_eq!(again(&mut w), where_to);
+    let at = w.arena.actors[second].coord;
+    answer(&mut w, Reply::Position(at));
+    assert_eq!(asked(&w), "What do you want to call the gnome?");
+    text(&mut w, "Bob");
+    assert_eq!(
+        w.arena.actors[second].mon.mgivenname.as_deref(),
+        Some("Bob")
+    );
+    assert_eq!(w.scheduler.turn, turn);
+    assert_eq!(w.rng, rng);
+}
+
+// F119: C asks both outside a turn, so neither takes time or draws. C: dungeon.c
+// query_annotation; o_init.c choose_disco_sort
+#[test]
+fn a_levels_name_and_the_order_of_discoveries_are_actions() {
+    let mut w = hero();
+    let (turn, rng) = (w.scheduler.turn, w.rng.clone());
+    act(&mut w, ActionAst::SortDiscoveries('a'));
+    assert_eq!(w.options.discosort, 'a');
+    let here = w.u_uz();
+    let (dnum, dlevel) = (here.dnum, here.dlevel);
+    act(&mut w, ActionAst::AnnotateLevel { dnum, dlevel });
+    assert_eq!(asked(&w), "What do you want to call this dungeon level?");
+    text(&mut w, "home");
+    let rows = w.overview_rows(-1, 0);
+    assert!(rows.iter().any(|r| r.text.contains("home")));
+    assert_eq!((w.scheduler.turn, &w.rng), (turn, &rng));
+}

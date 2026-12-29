@@ -34,7 +34,7 @@ impl SimulationWorld {
         match self.pending.as_ref()? {
             PendingQuestion::Position(q) => match q.purpose {
                 PositionPurpose::Look { .. } => Some(G::Location),
-                PositionPurpose::Click => None,
+                PositionPurpose::Click | PositionPurpose::NameMonster => None,
                 PositionPurpose::Travel => Some(G::Destination),
                 PositionPurpose::PayWhom { .. } => Some(G::Creditor),
                 _ => Some(G::Position),
@@ -62,7 +62,8 @@ impl SimulationWorld {
     pub fn asked_by_force(&self) -> bool {
         match self.pending.as_ref() {
             Some(PendingQuestion::Position(q)) => {
-                !matches!(q.purpose, PositionPurpose::Look { quick: false })
+                use PositionPurpose as P;
+                !matches!(q.purpose, P::Look { quick: false } | P::NameMonster)
             }
             _ => self.browsed().is_none(),
         }

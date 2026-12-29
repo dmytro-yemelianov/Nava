@@ -38,6 +38,8 @@ pub enum PositionPurpose {
     PayWhom { one_by_one: bool },
     /// cmd.c `dotravel` of a repeated `_`.
     Travel,
+    /// do_name.c `do_mgivenname` of a repeated `#name`.
+    NameMonster,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -106,6 +108,9 @@ impl SimulationWorld {
         match reply {
             Reply::Position(c) if q.purpose == PositionPurpose::Travel => {
                 self.travel_goal_told(c);
+            }
+            Reply::Position(c) if q.purpose == PositionPurpose::NameMonster => {
+                self.ask_monster_name(c, &mut events);
             }
             Reply::Position(c) => self.scrolltele_to(c, &mut events),
             Reply::Quit => {} // abort
