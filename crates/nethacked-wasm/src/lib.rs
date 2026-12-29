@@ -20,6 +20,8 @@ mod menu;
 mod newgame;
 mod options;
 mod packs;
+#[cfg(test)]
+mod page_json_tests;
 pub mod pixel;
 mod prayer_calc;
 mod price;
