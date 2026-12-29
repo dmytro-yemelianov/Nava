@@ -9,6 +9,7 @@ use nethacked_data::ruleset::{Ruleset, RulesetRef};
 use wasm_bindgen::prelude::*;
 
 mod askname;
+mod calc;
 mod choice;
 mod command;
 mod end;
@@ -23,11 +24,8 @@ mod packs;
 #[cfg(test)]
 mod page_json_tests;
 pub mod pixel;
-mod prayer_calc;
-mod price;
 mod save;
 mod scene;
-mod spell_calc;
 mod status;
 pub use choice::WasmChoice;
 use command::{action_args_for, INDEX_ACTIONS};
@@ -119,13 +117,13 @@ impl WasmGameSession {
     /// Id of the ruleset this session plays on (`vanilla` or a pack id).
     #[wasm_bindgen(js_name = rulesetId)]
     pub fn ruleset_id(&self) -> String {
-        self.session.world().ruleset_ref.id.clone()
+        self.session.view().ruleset_id().to_owned()
     }
 
     /// Hash of the ruleset this session plays on.
     #[wasm_bindgen(js_name = rulesetHash)]
     pub fn ruleset_hash(&self) -> String {
-        self.session.world().ruleset_ref.hash.clone()
+        self.session.view().ruleset_hash().to_owned()
     }
 
     /// Render 80x21 ASCII viewport with FOV shading.
@@ -198,7 +196,7 @@ impl WasmGameSession {
 
     #[wasm_bindgen]
     pub fn get_locale(&self) -> String {
-        self.session.world().get_locale().code().to_string()
+        self.session.view().locale().code().to_string()
     }
 
     #[wasm_bindgen]

@@ -13,7 +13,8 @@ use crossterm::{
 };
 use nethacked_agent::{goodpos_cell, AgentSession, Cell, CellKind, MarkStyle, Screen};
 use nethacked_i18n::t;
-use nethacked_sim::{Coord, SimulationWorld};
+use nethacked_sim::Coord;
+use nethacked_types::Locale;
 use std::cell::Cell as Slot;
 use std::io::{self, Write};
 
@@ -141,11 +142,11 @@ pub(crate) fn render_at(
         Some(_) => (0, 0),
         None => screen_offsets_for(cols, rows),
     };
-    let world = session.world();
-    let extra = u16::from(world.options.screen.statuslines == 3);
+    let game = session.view();
+    let extra = u16::from(game.statuslines() == 3);
     let width = cols.min(VIEW_COLS);
     let height = rows.saturating_sub(oy).min(VIEW_ROWS + extra);
-    draw_top(stdout, (ox, oy), width, world, top, seed)?;
+    draw_top(stdout, (ox, oy), width, game.locale(), top, seed)?;
     let screen = session.drawn_screen();
     let view = map_view(clip, session, cursor, rows, height);
     draw_map(stdout, &screen, (ox, oy), (width, view), (cursor, marks))?;
@@ -171,10 +172,10 @@ fn map_view(
     rows: u16,
     height: u16,
 ) -> (usize, usize) {
-    let world = session.world();
-    let y = cursor.unwrap_or_else(|| world.hero_coord()).y;
+    let game = session.view();
+    let y = cursor.unwrap_or_else(|| game.hero_coord()).y;
     let mut at = clip.get();
-    let clipped = at.around(rows, world.options.screen.statuslines.into(), y);
+    let clipped = at.around(rows, game.statuslines().into(), y);
     clip.set(at);
     clipped.unwrap_or((0, whole_map(height)))
 }
@@ -188,11 +189,11 @@ fn draw_top(
     stdout: &mut impl Write,
     at: (u16, u16),
     width: u16,
-    world: &SimulationWorld,
+    locale: Locale,
     top: &str,
     seed: u64,
 ) -> io::Result<()> {
-    let tag = format!("{}:{}", t("tui.seed", world.locale), seed);
+    let tag = format!("{}:{}", t("tui.seed", locale), seed);
     let banner = banner_line(top, &tag, width as usize);
     queue!(
         stdout,

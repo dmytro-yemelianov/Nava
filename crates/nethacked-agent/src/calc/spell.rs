@@ -9,7 +9,6 @@ use nethacked_sim::spell::{book_level, Spell, KEEN};
 use nethacked_sim::{Attr, SimulationWorld, ALL_WORN};
 use nethacked_types::{SkillLevel, MAXULEV};
 use serde::{Deserialize, Serialize};
-use wasm_bindgen::prelude::*;
 
 /// What the form lets in for Intelligence and Wisdom.
 const ATTRIBUTE: (i32, i32) = (3, 25);
@@ -66,6 +65,7 @@ fn role(code: &str) -> Option<RoleId> {
 }
 
 fn skill_level(name: &str) -> Result<SkillLevel, String> {
+    // typed: the skill as the handbook's form sends it
     match name {
         "unskilled" => Ok(SkillLevel::Unskilled),
         "basic" => Ok(SkillLevel::Basic),
@@ -122,7 +122,8 @@ fn hero(q: &Query) -> Result<SimulationWorld, String> {
     Ok(world)
 }
 
-fn answer(query: &str) -> Result<String, String> {
+/// The answer to `query`, both JSON.
+pub fn answer(query: &str) -> Result<String, String> {
     let q: Query = serde_json::from_str(query).map_err(|e| e.to_string())?;
     let skill = skill_level(&q.skill)?;
     let mut world = hero(&q)?;
@@ -151,7 +152,8 @@ fn answer(query: &str) -> Result<String, String> {
     serde_json::to_string(&Answer { spells }).map_err(|e| e.to_string())
 }
 
-fn limits() -> String {
+/// The least and the most of each number of the query, as JSON.
+pub fn limits() -> String {
     let range = |min: i64, max: i64| serde_json::json!({ "min": min, "max": max });
     let attribute = range(ATTRIBUTE.0.into(), ATTRIBUTE.1.into());
     serde_json::json!({
@@ -162,18 +164,6 @@ fn limits() -> String {
     .to_string()
 }
 
-/// The least and the most of each number of the query, as JSON.
-#[wasm_bindgen(js_name = spellLimits)]
-pub fn spell_limits() -> String {
-    limits()
-}
-
-/// Every spell with its chance to fail, as JSON; `query` is JSON too.
-#[wasm_bindgen(js_name = spellFailures)]
-pub fn spell_failures(query: &str) -> Result<String, JsError> {
-    answer(query).map_err(|e| JsError::new(&e))
-}
-
 #[cfg(test)]
-#[path = "spell_calc_tests.rs"]
+#[path = "spell_tests.rs"]
 mod tests;

@@ -31,7 +31,7 @@ impl WasmGameSession {
     #[wasm_bindgen(js_name = keepOptions)]
     pub fn keep_options(&mut self, text: &str, explore: bool) {
         let kept = KeptOptions::parse(text);
-        let (start, _) = kept.new_game(self.session.world().locale);
+        let (start, _) = kept.new_game(self.session.view().locale());
         let mode = if explore {
             PlayMode::Explore
         } else {

@@ -181,22 +181,22 @@ fn played() -> String {
 }
 
 fn calculators() -> String {
-    let price = crate::price::price_candidates(
+    let price = crate::calc::price_candidates(
         r#"{"price":133,"keeper":"sells","charisma":8,"level":3,"role":"TOURIST","shirt":true}"#,
     );
-    let sold = crate::price::price_candidates(
+    let sold = crate::calc::price_candidates(
         r#"{"price":50,"keeper":"buys","quantity":2,"charisma":12,"level":14,"role":"WIZARD"}"#,
     );
-    let spells = crate::spell_calc::spell_failures(
+    let spells = crate::calc::spell_failures(
         r#"{"role":"WIZARD","level":5,"int":18,"wis":12,"skill":"basic","suit":"LEATHER_ARMOR","quarterstaff":true}"#,
     );
-    let prayer = crate::prayer_calc::prayer_forecast(
+    let prayer = crate::calc::prayer_forecast(
         r#"{"alignment":"lawful","altar":"chaotic","record":10,"luck":11,"anger":0,"timeout":0,"trouble":"major","water":true}"#,
     );
     let limits = [
-        crate::price::price_limits(),
-        crate::spell_calc::spell_limits(),
-        crate::prayer_calc::prayer_limits(),
+        crate::calc::price_limits(),
+        crate::calc::spell_limits(),
+        crate::calc::prayer_limits(),
     ];
     let answers = [price, sold, spells, prayer].map(|a| a.expect("a good query"));
     format!("{}\n{}\n", answers.join("\n"), limits.join("\n"))
