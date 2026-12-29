@@ -585,7 +585,9 @@ class Rust:
                     if j in seen:
                         continue
                     seen.add(j)
-                    if j not in self.tagged:  # a helper: look inside; a port of another C function: stop
+                    # A helper: look inside. A port of another C function: stop. So does a name of GENERIC: a
+                    # `.len()` on any Vec is not the one helper of that name.
+                    if j not in self.tagged and n not in GENERIC:
                         q.append((j, d + 1))
         return False
 
