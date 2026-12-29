@@ -3,7 +3,6 @@
 import { state } from './state.js';
 import { COLS } from './strings.js';
 import { openPages, pagesOf } from './windows.js';
-import { padded } from './keys.js';
 
 // C getpos starts at the square its caller passes; the engine says which for
 // this prompt (C dotravel: the cached goal, else the hero).
@@ -25,11 +24,10 @@ export function cursorOpened(prompt) {
 }
 
 // One key. `to.answer` ends the question, `to.openMenu` shows a menu over it.
-export function cursorKey(typed, to) {
-  const key = padded(typed, false);
-  if (!key) return;
+export function cursorKey(key, to) {
   const { x, y } = state.cursor;
-  stepped(state.session.cursorKeyJson(key, x, y), to);
+  // under number_pad the engine reads a typed key by the bindings
+  stepped(state.session.cursorKeyJson(key, x, y, !state.plain), to);
 }
 
 // The menu over the cursor is answered: the cursor's question is asked on.

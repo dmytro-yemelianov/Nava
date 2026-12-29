@@ -100,6 +100,9 @@ impl AgentSession {
         if let Some(line) = answered.and_then(|(p, a)| self.answered_line(&p, a)) {
             self.remember_lines(&[line]);
         }
+        if !matches!(cmd, Command::Count(_)) {
+            self.end_count_mode();
+        }
         let mut reply = self.asked(cmd, &answers, repeated);
         crate::dress::dress(self.world(), &mut reply);
         if let Reply::Ask(prompt) = &reply {

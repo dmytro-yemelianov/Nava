@@ -9,6 +9,7 @@ fn app_saving_to(file: PathBuf) -> App {
         done: false,
         farewell: None,
         keeper: Default::default(),
+        clip: Default::default(),
     }
 }
 
@@ -47,6 +48,7 @@ fn save_keeps_the_engine_farewell_for_after_the_screen_closes() {
         done: false,
         farewell: None,
         keeper: Default::default(),
+        clip: Default::default(),
     };
     save_and_exit(&mut std::io::stdout(), &mut app, b"x").unwrap();
     assert!(app.done);

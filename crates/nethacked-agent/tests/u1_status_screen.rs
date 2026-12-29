@@ -6,6 +6,7 @@
 use nethacked_agent::{AgentSession, BarSpan};
 use nethacked_arena::ActorSex;
 use nethacked_data::roles::{CharacterConfig, RoleId};
+use nethacked_sim::HungerState;
 use nethacked_types::Locale;
 
 fn valkyrie(options: &[&str]) -> AgentSession {
@@ -55,7 +56,8 @@ fn three_lines_move_the_alignment_and_the_level() {
             panic!("{:?}", shown.lines)
         };
         assert!(!one.contains(&st.align), "{one}");
-        assert!(two.starts_with(&format!(" {} $:0", st.align)), "{two}");
+        assert!(two.starts_with(&format!("{} $:0 ", st.align)), "{two}");
+        assert!(!two.contains("  "), "{two}");
         assert!(three.starts_with(&st.dlvl), "{three}");
         assert!(three.ends_with(&st.weapon.unwrap()), "{three}");
     }
@@ -65,16 +67,31 @@ fn three_lines_move_the_alignment_and_the_level() {
 fn conditions_of_the_third_line_stand_under_hunger() {
     let mut s = valkyrie(&["statuslines:3"]);
     s.world_mut().hero.afflictions.transient.confused = 9;
-    s.world_mut().player_nutrition = 100;
+    s.world_mut().uhs = HungerState::Hungry;
     let shown = s.screen_status(80, true, false);
-    let hunger = shown.lines[1].find(" Hungry");
-    let hunger = hunger.unwrap_or_else(|| shown.lines[1].chars().count());
+    let hunger = shown.lines[1].find(" Hungry").expect("hungry");
     assert_eq!(
         shown.lines[2].find(" Conf"),
         Some(hunger),
         "{:?}",
         shown.lines
     );
+}
+
+// GR43-3: C's row has no blank in front and no padding of gold, AC or hunger
+#[test]
+fn the_second_of_three_lines_is_not_padded() {
+    let mut s = valkyrie(&["statuslines:3"]);
+    let w = s.world_mut();
+    w.uhs = HungerState::Hungry;
+    w.player_gold = 100_000;
+    let st = s.status();
+    let (hunger, load) = (st.hunger.as_str(), st.encumbrance.as_str());
+    assert!(!load.is_empty(), "{st:?}");
+    let two = &s.screen_status(80, true, false).lines[1];
+    let tail = format!(" AC:{} Xp:1 {hunger} {load}", st.ac);
+    assert!(two.ends_with(&tail), "{two:?}");
+    assert!(!two.starts_with(' ') && !two.contains("  "), "{two:?}");
 }
 
 #[test]

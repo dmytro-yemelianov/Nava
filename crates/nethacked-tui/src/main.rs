@@ -26,6 +26,9 @@ mod app;
 mod args;
 mod bones_files;
 mod chargen;
+mod clip;
+#[cfg(test)]
+mod clip_tests;
 mod cursor;
 #[cfg(test)]
 mod end_flow_tests;
@@ -345,6 +348,7 @@ fn main() -> io::Result<()> {
                     done: false,
                     farewell: None,
                     keeper,
+                    clip: Default::default(),
                 };
                 not_saved = play(&mut stdout, &mut app, &legend, greeting, clock)?;
                 farewell = app.farewell.take();

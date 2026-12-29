@@ -4,6 +4,7 @@
 
 use nethacked_data::commands::{DIRECTION_KEYS, EXT_COMMANDS, SELF_DIRECTION_KEYS};
 use nethacked_i18n::Messages;
+use nethacked_sim::options::{pad_key, Options};
 use nethacked_types::{Direction, Locale};
 
 use crate::command::Command;
@@ -214,13 +215,23 @@ pub fn unknown_command_text(name: &str, locale: Locale) -> String {
 }
 
 /// The answer `key` gives at a direction prompt (C `getdir`): a key of
-/// `sdir`, or `.` and `s` for the hero's own spot ([`Direction::None`]).
+/// `sdir`, or `.` and `s` for the hero's own spot ([`Direction::None`]), or
+/// a key bound to a run or a rush (`^J`, which Enter gives, is south).
 /// Outside a prompt `.` rests and `s` searches ([`command_for_key`]).
+// C: cmd.c getdir, movecmd(dirsym, MV_ANY)
 pub fn direction_for_key(key: char) -> Option<Direction> {
     let keys = DIRECTION_KEYS.iter().chain(SELF_DIRECTION_KEYS);
     keys.into_iter()
         .find(|(k, _)| *k == key)
         .map(|&(_, dir)| dir)
+        .or_else(|| shift_dir(key))
+        .or_else(|| rush_dir(key))
+}
+
+/// [`direction_for_key`] of a key as typed, by the bindings of `number_pad`.
+// C: cmd.c getdir, reset_commands
+pub(crate) fn direction_under(options: &Options, key: char) -> Option<Direction> {
+    pad_key(options.screen.number_pad, key).and_then(direction_for_key)
 }
 
 /// The walk direction of `key`: C binds the first `N_DIRS` keys of `sdir`.

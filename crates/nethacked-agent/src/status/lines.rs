@@ -179,14 +179,14 @@ fn repad_with_dashes(text: &str) -> String {
     chars.into_iter().collect()
 }
 
-/// "HP:16(16) Pw:2(2) AC:6 " (the armour class padded to two).
-fn health(w: &SimulationWorld, s: &Status) -> String {
+/// "HP:16(16) Pw:2(2) AC:6 " (`ac`: the width of the armour class).
+fn health(w: &SimulationWorld, s: &Status, ac: usize) -> String {
     let label = |c| Messages::status_label(c, w.locale);
     let (hp, pw) = (s.hp.min(9999), s.pw.min(9999));
     let (hpmax, pwmax) = (s.hpmax.min(9999), s.pwmax.min(9999));
     let (hp_l, pw_l, ac_l) = (label("HP"), label("Pw"), label("AC"));
     format!(
-        "{hp_l}:{hp}({hpmax}) {pw_l}:{pw}({pwmax}) {ac_l}:{:<2}",
+        "{hp_l}:{hp}({hpmax}) {pw_l}:{pw}({pwmax}) {ac_l}:{:<ac$}",
         s.ac
     )
 }
@@ -218,7 +218,7 @@ fn place_and_gold(w: &SimulationWorld, s: &Status) -> String {
 // C: botl.c do_statusline2 (the gold symbol is `$`)
 fn line2(w: &SimulationWorld, s: &Status, width: usize, time: bool, exp: bool) -> String {
     let dloc = place_and_gold(w, s);
-    let hlth = health(w, s);
+    let hlth = health(w, s, 2);
     let expr = experience(w, s, exp);
     let tmmv = turns(w, s, time);
     let mut cond = condition_text(w, s);
@@ -241,7 +241,8 @@ fn line2(w: &SimulationWorld, s: &Status, width: usize, time: bool, exp: bool) -
 
 /// The second and third rows: the alignment, the numbers, hunger and load;
 /// then the level, the turns, the conditions and the extra fields.
-// C: wintty.c threelineorder, render_status (the conditions of the third row
+// C: wintty.c threelineorder, tty_status_update (no blank before the first
+// field of a row, none after hunger), render_status (the conditions of the third row
 // begin in the column of hunger on the second)
 fn three_line_rows(
     w: &SimulationWorld,
@@ -253,16 +254,15 @@ fn three_line_rows(
 ) -> [String; 2] {
     let gold = s.gold.clamp(0, 999_999);
     let numbers = format!(
-        " {} $:{:<2} {} {}",
+        "{} $:{gold} {} {}",
         s.align,
-        gold,
-        health(w, s),
+        health(w, s, 0),
         experience(w, s, exp)
     );
     let hunger_at = len(&numbers);
     let mut second = numbers;
     if !s.hunger.is_empty() {
-        second.push_str(&format!(" {:<8}", s.hunger));
+        second.push_str(&format!(" {}", s.hunger.trim_end()));
     }
     if !s.encumbrance.is_empty() {
         second.push_str(&format!(" {}", s.encumbrance));

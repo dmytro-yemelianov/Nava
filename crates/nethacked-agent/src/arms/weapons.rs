@@ -14,7 +14,7 @@ use super::Arm;
 use crate::command::{ask_direction, refuse, Answer, Plan, Prompt, PromptKind, Reply};
 use crate::filters::{self, is_worn, otyp};
 use crate::getobj::{ask_item, carried_ids, Answers, ItemPick};
-use crate::keymap::direction_for_key;
+use crate::keymap::direction_under;
 use crate::naming::{is_ammo, obj_name};
 use crate::queue::{ahead, Ahead};
 use crate::session::AgentSession;
@@ -327,7 +327,7 @@ fn key_of_refill(w: &SimulationWorld, answers: &mut Answers) -> Option<Option<Di
         answers.failed = true;
         return Some(None);
     };
-    let dir = direction_for_key(*key);
+    let dir = direction_under(&w.options, *key);
     if dir.is_none() {
         answers.stray = Some(key.to_string());
         answers.failed = true;

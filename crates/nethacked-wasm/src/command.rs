@@ -249,6 +249,12 @@ impl WasmGameSession {
 
     /// The key of the default map that does what `key` does under `number_pad`; `""`:
     /// nothing to do yet (the count prefix); `null`: the key is bound to nothing.
+    /// The `#` line opens: the count that `n` began is over.
+    #[wasm_bindgen(js_name = endCountMode)]
+    pub fn end_count_mode(&mut self) {
+        self.session.end_count_mode();
+    }
+
     #[wasm_bindgen(js_name = padKey)]
     pub fn pad_key_json(&mut self, key: &str, command: bool) -> String {
         let mut chars = key.chars();

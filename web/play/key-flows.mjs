@@ -10,8 +10,8 @@ export function runKeyFlows(t, lang) {
   const type = async (...keys) => {
     await import('./play.js');
     for (const k of keys) {
-      const { key = k, isTrusted = true } = typeof k === 'string' ? {} : k;
-      const event = { key, code: '', isTrusted, target: {}, preventDefault() {} };
+      const { key = k, isTrusted = true, ...more } = typeof k === 'string' ? {} : k;
+      const event = { key, code: '', isTrusted, target: {}, preventDefault() {}, ...more };
       listeners.keydown.forEach((heard) => heard(event));
     }
   };
@@ -48,6 +48,21 @@ export function runKeyFlows(t, lang) {
     assert.deepEqual(at(), from);
   });
 
+  test(tag('number_pad: a button, # or an arrow ends the count that n began'), async () => {
+    const { runCommand } = await import('./prompt.js');
+    padHero();
+    await type();
+    const from = at();
+    await type('n', '5');
+    runCommand('wait');
+    await type('4');
+    assert.deepEqual(at(), { x: from.x - 1, y: from.y });
+    await type('n', { key: '#', isTrusted: false }, 'Escape', '6');
+    assert.deepEqual(at(), from);
+    await type('n', '2', 'ArrowLeft');
+    assert.equal(await took('6', 's'), 2); // a step and one search
+  });
+
   test(tag('number_pad: a direction is a digit, a letter is told as typed'), async () => {
     padHero();
     state.session.setOption('!cmdassist');
@@ -56,6 +71,18 @@ export function runKeyFlows(t, lang) {
     await type('\x04', 'h');
     assert.equal(state.mode, 'play');
     assert.match(seen(), lang === 'uk' ? /дивн|напрям/i : /strange direction/);
+  });
+
+  test(tag('a run key, Enter and Alt+digit name a way at a direction'), async () => {
+    const strange = lang === 'uk' ? /дивн|напрям/i : /strange direction/;
+    const alt4 = { key: '4', code: 'Digit4', altKey: true };
+    for (const [pad, way] of [[false, 'H'], [false, 'Enter'], [true, alt4]]) {
+      const s = pad ? padHero() : hero();
+      s.setOption('!cmdassist');
+      await type('\x04', way);
+      assert.equal(state.mode, 'play', seen());
+      assert.doesNotMatch(seen(), strange);
+    }
   });
 
   test(tag('Escape drops a count, m and what ^A repeats'), async () => {

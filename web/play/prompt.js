@@ -399,8 +399,8 @@ function itemKey(key, item) {
 function dirKey(key) {
   // C getdir: `?` shows its help, and the question stays
   if (key === '?') return openPages(pagesOf(JSON.parse(state.session.directionHelpJson())));
-  // C getdir: the bindings name a way, the raw key is what else is told
-  const typed = padded(key, false);
+  // C getdir: the bindings name a way (Enter is ^J), the raw key is what else is told
+  const typed = padded(key === 'Enter' ? '\n' : key, false);
   const d = typed?.length === 1 ? dirOf(typed) : null;
   // C getdir: its quitchars leave; any other key is told it is no direction
   const stray = key.length === 1 && key !== ' ' ? { Text: key } : 'Cancel';
@@ -465,8 +465,8 @@ export function setLine(text) {
   showLine();
 }
 
-// `#`: a text line, then the command by its C name.
-export function startExt() {
+export function startExt() { // `#`: a line for a command's C name; a count of `n` is over
+  state.session.endCountMode?.();
   state.mode = 'prompt';
   state.pending = { ext: true, kind: 'Text', text: '' };
   state.message = '# ';
