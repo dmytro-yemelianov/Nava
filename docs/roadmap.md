@@ -66,7 +66,7 @@ The initial counts above are historical. The checked-in parity summary has chang
 | v0.18.0 | M8b options, interface and help ([PR #97](https://github.com/dmytro-yemelianov/NetHackED/pull/97)): C's menu of options, kept for the next game; autopickup and its exceptions, the order and letters of the pack, the paranoid questions, fire-assist and autounlock; the menus of an object, a square and a class; `D`, `^A` and the prefix `m`; `/`, `;`, the encyclopedia and the help. Parity 387 → 417 ✅ of 543. |
 | v0.19.0 | M8c the end and the bones ([PR #99](https://github.com/dmytro-yemelianov/NetHackED/pull/99)): C's questions before the end, the tombstone, the points and the list of scores; bones, in place of our own; the explore mode and the tutorial; brief effects on the map; the rest of the cursor's keys; more options of the screen; the hero's name on the page. M8 is complete. Parity 417 → 525 ✅ of 543. |
 | v0.20.0 | M8d NetHack 5.0.1 ([PR #101](https://github.com/dmytro-yemelianov/NetHackED/pull/101)): the functions, tables, texts and level files that 5.0.1 changed; the scenes of C recorded again. Parity stays 525 ✅ of 543. |
-| v1.0.0 | M8e release 1.0: the settings of the interface, `number_pad` and `perm_invent`, the tap, the quest in Ukrainian, `-s`, the monsters' turn. Parity 525 → 540 ✅ of 544. |
+| v1.0.0 | M8e release 1.0 ([PR #103](https://github.com/dmytro-yemelianov/NetHackED/pull/103)): the settings of the interface, `number_pad` and `perm_invent`, the tap, the quest in Ukrainian, `-s`, the monsters' turn. Parity 525 → 540 ✅ of 544. |
 
 ## Milestones
 

@@ -1,7 +1,7 @@
 # Status
 
-**In flight: M8e, release 1.0** ([plan](superpowers/plans/2026-12-29-m8e-v1.md)): every recorded difference closed or decided, the quest in Ukrainian. The [measurements for M9](m9-measurements.md) are taken.
-Latest release: [v0.20.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.20.0) (M8d, [PR #101](https://github.com/dmytro-yemelianov/NetHackED/pull/101); [plan](superpowers/plans/2026-12-28-m8d-nh501.md)).
+**v1.0.0 is released** (2026-12-29). Next: the plan of M9, the shape of the engine and its data, from the [measurements](m9-measurements.md).
+Latest release: [v1.0.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.0.0) (M8e, [PR #103](https://github.com/dmytro-yemelianov/NetHackED/pull/103); [plan](superpowers/plans/2026-12-29-m8e-v1.md)). The board below is M8e's.
 The board of M8d is in the git history (`a0e839372`).
 
 | Task | Lane | Model | State | Commit | Note |

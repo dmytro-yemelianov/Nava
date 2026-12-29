@@ -884,3 +884,30 @@ At list prices, for the window of `pipeline_metrics.py` from 12:40 to 22:10 UTC 
 - **The first full check failed on two tests that still expected 5.0.0** (a flow of the page and a tool's own test); neither runs in the workspace's Rust tests.
 - **Parity stays at 525 present, 13 partial and 5 missing, of 543 rows.**
 - **The page's wasm grew by 0.4%, from 15,612,418 to 15,672,998 bytes.**
+
+## M8e, release 1.0, to v1.0.0 (2026-12-29)
+
+At list prices, for the window of `pipeline_metrics.py` from 22:10 UTC on 2026-12-28 to 17:05 UTC on 2026-12-29. The tests and the replays are by `gate_metrics.py v0.20.0 v1.0.0`.
+
+| Group | Agents | Dollars | Active minutes | Note |
+|---|---:|---:|---:|---|
+| Triage of old findings (Sonnet) | 3 | 1.6 | 6.2 | |
+| Plan review (Opus) | 8 | 8.7 | 20.1 | |
+| Engine E0, E1 and E2, E3 (Opus) | 3 | 40.0 | 361.0 | |
+| Quest texts Q1, Q2, Q3 (Sonnet) | 3 | 5.8 | 151.0 | thirteen roles |
+| Reading of the Ukrainian (Opus) | 2 | 6.0 | 28.9 | |
+| Interface U1 to U3 (Sonnet) | 1 | 9.8 | 161.7 | |
+| Replay K1 (Sonnet) | 1 | 6.4 | 161.2 | |
+| Gate 1 review (Opus) | 8 | 10.4 | 22.5 | GR42, 16 findings |
+| Repairs in the engine Y2, V2 (Opus) | 2 | 17.2 | 195.1 | |
+| R1, Y1, Z1, V1, V3 (Sonnet) | 5 | 9.9 | 169.5 | |
+| Final review (Fable, refuters Opus) | 7 | 44.5 | 92.7 | GR43, 15 findings |
+| The orchestrator | 1 | 26.7 | 641.0 | |
+| Total | 44 | 187 | 2011 | Opus $112, Fable $42, Sonnet $34; cache write 47%, output 27%, cache read 25% |
+
+- **The four reviews cost $69.6, 37% of the release (v0.20.0: 42%).** The final one found 14 different defects, none of high severity: $3.2 a finding, against $23 at v0.20.0.
+- **Of the recorded scenes, 4234 of 4286 replay whole (98.8%).** At v0.20.0 it was 4226 of 4285.
+- **The `#[test]` count went from 5316 to 5462, and `#[ignore` stayed at 3.**
+- **Idle time was 717 of 2728 wall minutes:** 602 with the Mac asleep, 45 unexplained, 43 waiting for a message, 15 at a usage limit, 12 waiting for background work.
+- **Parity is 540 present and 4 left out by decision, of 544 rows.** At v0.20.0 it was 525, 13 and 5 of 543; the row of `|` had not been counted.
+- **The page's wasm grew by 4.8%, from 15,672,998 to 16,432,368 bytes.**
