@@ -266,7 +266,7 @@ impl SimulationWorld {
         if !self.drown_waits() {
             return false;
         }
-        if let Some(PendingQuestion::Position(q)) = &mut self.pending {
+        if let Some(PendingQuestion::Position(q)) = self.last_asked() {
             q.after_drown = Some(AfterDrown::Lands { trap: ball_trap });
         }
         true

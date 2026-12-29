@@ -75,14 +75,9 @@ impl TeleportQuestion {
 }
 
 impl SimulationWorld {
-    /// Asks the question of `stage`; false when another one is open, which
-    /// leaves this one as if it had been escaped.
-    // not modelled: a second question while the hero has not answered the
-    // first (F237)
-    pub(crate) fn ask_teleport(&mut self, stage: TeleportStage, after: TeleportAfter) -> bool {
-        if self.pending.is_some() {
-            return false;
-        }
+    /// Asks the question of `stage`, after one that is open.
+    // C: teleport.c dotele, level_tele
+    pub(crate) fn ask_teleport(&mut self, stage: TeleportStage, after: TeleportAfter) {
         let loc = self.locale;
         let prompt = match stage {
             TeleportStage::Trigger => Messages::trigger_level_teleporter(loc),
@@ -90,13 +85,12 @@ impl SimulationWorld {
             TeleportStage::Level { trycnt } => Messages::to_what_level(trycnt > 1, loc),
             TeleportStage::Nowhere => Messages::go_to_nowhere(loc),
         };
-        self.pending = Some(PendingQuestion::Teleport(TeleportQuestion {
+        self.ask_in_turn(PendingQuestion::Teleport(TeleportQuestion {
             prompt: prompt.into(),
             stage,
             after,
             spent: 0,
         }));
-        true
     }
 
     /// The answer to a teleport's question: the rest of the command, then
@@ -146,5 +140,33 @@ impl SimulationWorld {
                 self.learnscrolltyp(K::SCR_TELEPORTATION);
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // F237. C: teleport.c level_tele and scrolltele are both inside their prompt, so what
+    // follows the first one asks only after its answer
+    #[test]
+    fn a_second_question_waits_for_the_first_answer() {
+        let mut w = SimulationWorld::new_with_seed(3);
+        w.hero_props
+            .get_mut(nethacked_data::Prop::TeleportControl)
+            .extrinsic = 1;
+        let mut events = Vec::new();
+        assert!(w.level_tele(TeleportAfter::Nothing, &mut events));
+        w.tele(&mut events);
+        let json = w.to_save_json().unwrap();
+        let loaded = SimulationWorld::from_save_json(&json, w.ruleset.clone(), &w.ruleset_ref);
+        let mut w = loaded.unwrap();
+        assert!(matches!(w.pending, Some(PendingQuestion::Teleport(_))));
+        w.handle_answer(Reply::Text("0".into()));
+        assert!(matches!(w.pending, Some(PendingQuestion::Teleport(_))));
+        w.handle_answer(Reply::Quit);
+        assert!(matches!(w.pending, Some(PendingQuestion::Position(_))));
+        w.handle_answer(Reply::Quit);
+        assert!(w.pending.is_none());
     }
 }

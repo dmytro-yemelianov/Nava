@@ -53,7 +53,8 @@ impl SimulationWorld {
         }
         let stunned = self.stunned();
         if (self.teleport_control() && !stunned) || self.wizard() {
-            return self.ask_teleport(TeleportStage::Level { trycnt: 1 }, after);
+            self.ask_teleport(TeleportStage::Level { trycnt: 1 }, after);
+            return true;
         }
         self.random_levtport(events);
         false
