@@ -158,6 +158,10 @@ fn captured_preedit_full_bundle_hash_and_bytes_still_load_without_new_facts() {
     for def in &mut old.ruleset.items {
         def.oprop = def.oprop.filter(|p| *p == nethacked_data::Prop::FireRes);
     }
+    // C: attrib.c elf_abil gives no see invisible; the old bundle's elf had it
+    for race in &mut old.ruleset.races {
+        race.intrinsics.see_invisible |= race.id == nethacked_data::RaceId::Elf;
+    }
     old.hash = ruleset_hash(&old.ruleset);
     assert_eq!(old.hash, OLD_HASH);
     let bytes = nhpack_to_bytes(&old);

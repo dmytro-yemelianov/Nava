@@ -42,6 +42,12 @@ fn absent_delay_preserves_pre_p06_canonical_hash_and_the_old_bundle_is_refused()
     }
     // The vanilla manifest carries the crate version; the pre-P06 ruleset was 0.3.0.
     json["manifest"]["version"] = "0.3.0".into();
+    // C: attrib.c elf_abil gives no see invisible; the old bundle's elf had it
+    for race in json["races"].as_array_mut().unwrap() {
+        if race["id"] == "Elf" {
+            race["intrinsics"]["see_invisible"] = true.into();
+        }
+    }
     let legacy: Ruleset = serde_json::from_value(json.clone()).unwrap();
     assert_eq!(serde_json::to_value(&legacy).unwrap(), json);
     // Captured from the real pre-P06 vanilla Ruleset before source edits.

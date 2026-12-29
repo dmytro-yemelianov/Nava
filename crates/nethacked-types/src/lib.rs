@@ -545,11 +545,6 @@ impl Intrinsics {
         self
     }
 
-    pub const fn with_see_invisible(mut self) -> Self {
-        self.see_invisible = true;
-        self
-    }
-
     pub const fn with_reflection(mut self) -> Self {
         self.reflection = true;
         self

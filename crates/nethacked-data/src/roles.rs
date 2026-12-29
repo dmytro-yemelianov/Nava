@@ -182,7 +182,7 @@ pub static RACES: &[RaceSpec] = &[
     RaceSpec {
         id: RaceId::Elf,
         name: "Elf",
-        intrinsics: Intrinsics::empty().with_see_invisible(),
+        intrinsics: Intrinsics::empty(),
     },
     RaceSpec {
         id: RaceId::Dwarf,

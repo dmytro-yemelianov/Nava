@@ -78,6 +78,12 @@ fn absent_property_preserves_captured_pre_p07_export_hash_and_the_old_bundle_is_
         role.as_object_mut().unwrap().remove("original_monster");
         role.as_object_mut().unwrap().remove("spells"); // M7a S1: new field
     }
+    // C: attrib.c elf_abil gives no see invisible; the old bundle's elf had it
+    for race in json["races"].as_array_mut().unwrap() {
+        if race["id"] == "Elf" {
+            race["intrinsics"]["see_invisible"] = true.into();
+        }
+    }
     let legacy: Ruleset = serde_json::from_value(json.clone()).unwrap();
     assert_eq!(serde_json::to_value(&legacy).unwrap(), json);
     // Captured by pre-edit binary export/build, /tmp/netrust-p07-old.nhpack.
