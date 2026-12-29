@@ -4,7 +4,7 @@
 use crate::keys::map_ukrainian_key;
 use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 use nethacked_agent::{
-    direction_for_key, Answer, MenuItem, MenuMode, MenuStep, MenuWindow, Prompt, PromptKind,
+    direction_for_key, yn_key, Answer, MenuItem, MenuMode, MenuStep, MenuWindow, Prompt, PromptKind,
 };
 use nethacked_types::LARGEST_INT;
 
@@ -145,7 +145,13 @@ pub fn answer_for_key(kind: &PromptKind, key: KeyEvent) -> PromptStep {
 /// letter send `Answer::ItemCount`; in a pick-any menu a row's key ticks it
 /// and Enter sends the ticked rows.
 pub fn answer_for_input(kind: &PromptKind, key: KeyEvent, input: &mut PromptInput) -> PromptStep {
-    if key.code == KeyCode::Esc && !matches!(kind, PromptKind::Menu { .. }) {
+    // a menu and a question with choices read an escape themselves
+    let own_escape = match kind {
+        PromptKind::Menu { .. } => true,
+        PromptKind::YesNo { choices, .. } => !choices.is_empty(),
+        _ => false,
+    };
+    if key.code == KeyCode::Esc && !own_escape {
         return PromptStep::Answer(Answer::Cancel);
     }
     let c = key_char(key);
@@ -160,13 +166,14 @@ pub fn answer_for_input(kind: &PromptKind, key: KeyEvent, input: &mut PromptInpu
             (KeyCode::Char(_), Some(c)) => PromptStep::Answer(Answer::YesNo(c)),
             _ => PromptStep::Ignore,
         },
-        PromptKind::YesNo { choices, .. } => {
-            let keep_case = choices.chars().any(|c| c.is_ascii_uppercase());
-            let c = c.map(|c| if keep_case { c } else { c.to_ascii_lowercase() });
-            match c.filter(|c| choices.contains(*c)) {
-                Some(c) => PromptStep::Answer(Answer::YesNo(c)),
-                None => PromptStep::Ignore,
-            }
+        PromptKind::YesNo { choices, default } => {
+            let c = match key.code {
+                KeyCode::Esc => Some('\x1b'),
+                KeyCode::Enter => Some('\r'),
+                _ => c,
+            };
+            c.and_then(|c| yn_key(choices, *default, c))
+                .map_or(PromptStep::Ignore, PromptStep::Answer)
         }
         PromptKind::Text => PromptStep::Ignore,
         PromptKind::Position => PromptStep::Ignore,

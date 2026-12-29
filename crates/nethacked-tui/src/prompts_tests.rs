@@ -25,7 +25,6 @@ fn esc_cancels_every_kind() {
     let kinds = [
         item(),
         PromptKind::Direction,
-        PromptKind::yes_no("yn", None),
         PromptKind::Text,
         PromptKind::Position,
         PromptKind::Menu {
@@ -312,4 +311,19 @@ fn a_yes_or_no_menu_answers_with_the_rows_key_or_the_default() {
     let answers = [Answer::Menu(vec![0]), Answer::Menu(vec![]), Answer::Cancel];
     let said = answers.map(|a| yn_answer(&prompt, &rows, a));
     assert_eq!(said, ['y', 'n', 'n'].map(Answer::YesNo));
+}
+
+// C: topl.c tty_yn_function: the space, Enter and escape of a question
+#[test]
+fn space_enter_and_escape_answer_a_yes_or_no_as_c_does() {
+    let said = |kind: &PromptKind, key: KeyCode| answer_for_key(kind, code(key));
+    let quit = PromptKind::yes_no("ynq", Some('n'));
+    let plain = PromptKind::yes_no("yn", Some('y'));
+    let sides = PromptKind::yes_no("rl", None);
+    assert_eq!(said(&quit, KeyCode::Char(' ')), answer(Answer::YesNo('n')));
+    assert_eq!(said(&plain, KeyCode::Enter), answer(Answer::YesNo('y')));
+    assert_eq!(said(&quit, KeyCode::Esc), answer(Answer::YesNo('q')));
+    assert_eq!(said(&plain, KeyCode::Esc), answer(Answer::YesNo('n')));
+    assert_eq!(said(&sides, KeyCode::Esc), answer(Answer::Cancel));
+    assert_eq!(said(&sides, KeyCode::Char(' ')), answer(Answer::Cancel));
 }

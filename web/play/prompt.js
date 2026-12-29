@@ -6,7 +6,7 @@ import { keepOptions } from './options.js';
 import { COLS, ROWS, STR } from './strings.js';
 import { cursorOpened, cursorKey, cursorMenu } from './cursor.js';
 import { dirOf } from './dirs.js';
-import { asMenu, ynAnswer } from './yn-menu.js';
+import { asMenu, ynAnswer, ynKey, ynLine } from './yn-menu.js';
 import { dressOf } from './menu-style.js';
 import { moved, pickRows, windowed } from './pick-list.js';
 import { writeSave } from './saves.js';
@@ -196,9 +196,7 @@ function promptLine() {
   const p = state.pending;
   const { prompt, kind, text } = p;
   if (kind === 'Item' && Number(p.count) > 9) return STR.count(Number(p.count)); // C get_count echo
-  // no choices (the letter of #adjust): any key answers and no [] is drawn
-  const choices = kind === 'YesNo' ? prompt.kind.YesNo.choices : '';
-  const base = p.question ?? (kind === 'YesNo' ? `${prompt.text} ${choices ? `[${choices}] ` : ''}` : prompt.text);
+  const base = p.question ?? (kind === 'YesNo' ? ynLine(prompt.text, prompt.kind.YesNo) : prompt.text);
   return kind === 'Text' ? `${base} ${text}` : base; // C tty_getlin: the query, a space, the line
 }
 
@@ -254,19 +252,16 @@ export function promptKey(key) {
   if (kind === 'Page') return pageKey(answer, key);
   if (kind === 'Menu') return menuKey(key); // Esc is the window's: it stops a count first
   if (kind === 'Position') return cursorKey(key, { answer, openMenu }); // Esc after a prefix is not the end
-  if (key === 'Escape') return kind === 'Text' && state.pending.text ? clearLine() : answer('Cancel');
+  if (key === 'Escape' && kind !== 'YesNo') return kind === 'Text' && state.pending.text ? clearLine() : answer('Cancel');
   if (kind === 'Item') return itemKey(key, prompt.kind.Item);
   if (kind === 'Direction') return dirKey(key);
-  if (kind === 'YesNo') return yesNoKey(key, prompt.kind.YesNo.choices);
+  if (kind === 'YesNo') return yesNoKey(key, prompt.kind.YesNo);
   return textKey(key, (text) => answer({ Text: text }), false);
 }
 
-// As the tty: the key is lower-cased unless the choices carry a capital.
-function yesNoKey(key, choices) {
-  if (key.length !== 1) return undefined;
-  if (!choices) return answer({ YesNo: key }); // any key answers, its case kept
-  const c = /[A-Z]/.test(choices) ? key : key.toLowerCase();
-  return choices.includes(c) ? answer({ YesNo: c }) : undefined;
+function yesNoKey(key, asked) {
+  const said = ynKey(key, asked);
+  return said === null ? undefined : answer(said);
 }
 
 // A menu window (C wintty.c process_menu_window). The keys, the pages, the

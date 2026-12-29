@@ -27,6 +27,8 @@ pub struct AgentSession {
     pub(crate) stop_after: Vec<usize>,
     /// C `gp.prevmsg`: the line shown last.
     pub(crate) prevmsg: String,
+    /// The prompt the last reply asked.
+    pub(crate) shown_prompt: Option<crate::command::Prompt>,
     /// The `^P` ring: every step's lines.
     pub(crate) ring: MessageRing,
     /// The bones the host has, by `bonesid`: each file's header ([`Self::bones_changes`]).
@@ -120,6 +122,7 @@ impl AgentSession {
             page_after: Vec::new(),
             stop_after: Vec::new(),
             prevmsg: String::new(),
+            shown_prompt: None,
             ring: MessageRing::default(),
             bones_held: Default::default(),
             end_context: EndContext::default(),

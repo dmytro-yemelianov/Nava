@@ -167,7 +167,7 @@ test('a command that meets a pending question asks it for each kind', () => {
   }
 });
 
-test('the question is answered with its kind of answer and Escape cancels', () => {
+test('the question is answered with its kind of answer; Escape is C\'s q, else cancels', () => {
   const answerOf = (name, keys) => {
     state.mode = 'play';
     const s = (state.session = questionSession(QUESTIONS[name]));
@@ -176,7 +176,7 @@ test('the question is answered with its kind of answer and Escape cancels', () =
     return s.sent.at(-1);
   };
   assert.deepEqual(answerOf('yesno', ['y']).answers, [{ YesNo: 'y' }]);
-  assert.deepEqual(answerOf('yesno', ['Escape']).answers, ['Cancel']);
+  assert.deepEqual(answerOf('yesno', ['Escape']).answers, [{ YesNo: 'q' }]);
   assert.deepEqual(answerOf('text', [...'axe', 'Enter']).answers, [{ Text: 'axe' }]);
   assert.deepEqual(answerOf('text', ['Escape']).answers, ['Cancel']);
   assert.equal(state.mode, 'play');

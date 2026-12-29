@@ -8,6 +8,7 @@
 
 use nethacked_data::WandDir;
 use nethacked_i18n::Messages;
+use nethacked_sim::options::MessageShow;
 use nethacked_sim::{invletter_value, ActionAst, GameEvent, SimulationWorld};
 use nethacked_types::{Direction, ItemClass, Locale};
 
@@ -68,8 +69,17 @@ impl AgentSession {
     /// A count typed before it ([`Command::Count`]) waits while it asks. A menu
     /// or a list comes dressed as the options of `O` have it.
     pub fn command(&mut self, cmd: Command, answers: &[Answer]) -> Reply {
+        // the answer to the prompt shown last, which `^P` keeps with it
+        let shown = self.shown_prompt.take();
+        let answered = shown.zip(answers.last());
+        if let Some(line) = answered.and_then(|(p, a)| self.answered_line(&p, a)) {
+            self.remember_lines(&[line]);
+        }
         let mut reply = self.asked(cmd, answers);
         crate::dress::dress(self.world(), &mut reply);
+        if let Reply::Ask(prompt) = &reply {
+            self.shown_prompt = Some(prompt.clone());
+        }
         reply
     }
 
@@ -180,8 +190,23 @@ impl AgentSession {
             message.push_str(&shown.concat());
             lines.extend(shown);
         }
+        if let Reply::Ask(prompt) = &mut reply {
+            self.sift_said(&mut prompt.text, said);
+        }
         self.remember_lines(&lines);
         reply
+    }
+
+    /// The lines said before a prompt pass the message types: a hidden one
+    /// leaves the prompt's line.
+    // C: pline.c vpline
+    fn sift_said(&self, text: &mut String, said: &[String]) {
+        let options = &self.world().options;
+        for line in said {
+            if options.message_show(line, false) == MessageShow::Hide {
+                *text = text.replacen(&format!("{line}  "), "", 1);
+            }
+        }
     }
 
     fn show(&self, messages: Vec<String>) -> Reply {

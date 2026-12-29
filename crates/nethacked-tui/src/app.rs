@@ -15,8 +15,8 @@ use crossterm::{
     terminal::{Clear, ClearType},
 };
 use nethacked_agent::{
-    command_for_key, command_for_name, pack_messages, unknown_command_text, AgentSession, Answer,
-    Command, GameObservation, Prompt, PromptKind, Reply,
+    command_for_key, command_for_name, pack_messages, unknown_command_text, yn_line, AgentSession,
+    Answer, Command, GameObservation, Prompt, PromptKind, Reply,
 };
 use nethacked_i18n::{t, Locale, Messages};
 use std::io::{self, Stdout};
@@ -390,8 +390,7 @@ fn read_to_question(stdout: &mut Stdout, app: &App, text: &str) -> io::Result<St
 /// prompt's choices.
 fn top_text(prompt: &Prompt) -> String {
     match &prompt.kind {
-        PromptKind::YesNo { choices, .. } if choices.is_empty() => format!("{} ", prompt.text),
-        PromptKind::YesNo { choices, .. } => format!("{} [{}] ", prompt.text, choices),
+        PromptKind::YesNo { choices, default } => yn_line(&prompt.text, choices, *default),
         _ => prompt.text.clone(),
     }
 }
