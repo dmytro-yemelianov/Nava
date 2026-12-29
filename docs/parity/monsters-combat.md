@@ -15,11 +15,7 @@ Paths: `sim/` = `crates/nethacked-sim/src/`, `core/` = `crates/nethacked-core/sr
 | Matching C names | 383 of 383 ("The Norn"/"The Dark One" carry an extra article; a repeated C name becomes its neutral name or "human …") | the generator asserts every C species appears once |
 | Coverage | 100% of the species data. Behaviour is not covered by this: attack side effects, AI and generation rules are tracked in the rows below | |
 
-What exists: goblin, hobgoblin, hill orc, kobold, jackal, giant ant, floating eye, skeleton, vampire, silver/red dragon, Medusa, master lich, shopkeeper, 6 pet tiers (dogs/cats), ghost, djinni, gnome, dwarf, priest, watchman, 9 quest leaders, 9 nemeses (counting the Cyclops), 9 guardians, Wizard of Yendor, Vlad, Croesus.
-Classes missing completely include: nymphs, leprechauns, soldier ants and bees, all `e` lights and spheres, cockatrices, all `j` jellies, `F` lichens and molds, mimics, long worms, trolls, unicorns, all `&` demons (beyond nemeses), Angels, golems, zombies and mummies, elves, giants, `:` lizards, mind flayers, the Riders, `@` player monsters, and the soldiers and the rest of the watch.
-
-Only 9 of the 12 `DamageType` variants are AD types (`types/lib.rs:591-610`: Phys, Fire, Cold, DrainStr, Stone, Slow, Paralyze, DrainLife, StealAmulet, Clerical, Spell, Stun). C has 50 `AD_*` (`include/monattk.h`).
-`AttackType` has 9 variants (Claw, Bite, Kick, Touch, Breath, Gaze, Weapon, Magic, Passive). C has 16 `AT_*`. Missing: BUTT, STNG, HUGS, SPIT, ENGL, EXPL, BOOM, TENT.
+What each monster does is in the rows below; the counts are generated in the [summary](README.md).
 
 ## Table
 
@@ -160,7 +156,7 @@ Only 9 of the 12 `DamageType` variants are AD types (`types/lib.rs:591-610`: Phy
 | **mplayer.c** |||||
 | 114 | Player monsters (Astral Plane, `mk_mplayer`) | mplayer.c:118, 327 | ✅ PRESENT | `sim/splev/being/mplayer.rs` `mk_mplayer`; `sim/splev/being/mplayer/special.rs` `create_mplayers`, `get_mplname`, `dev_name`, `mk_mplayer_armor`; `ending_tests` `the_traces_of_the_end_agree_whole`; `levels_l4` `a_role_is_a_player_monster` | The Astral Plane has three to six rival adventurers with C's names, levels, arms, armor, artifacts and false Amulets; a level file's player monster is as before |
 | **quest.c** |||||
-| 115 | Leader chat, level gate, artifact return | quest.c:282 `chat_with_leader`, 371 | ✅ PRESENT | core/quest.rs:80-131, `sim/actions/stairs.rs` `handle_descend`, `handle_ascend` (the leader's gate and the artifact's return; the line numbers moved with V1's split); `sim/throw/leader.rs` `leader_catches`, `finish_quest`; `tools_reach_tests`; sim/quest.rs `chat_with_leader` | Works, but needs XL 14, which is unreachable (row 17). A special object thrown at the leader is caught, named and handed back, or kept after the invocation or when he is angry; the quest artifact thrown ends the quest. |
+| 115 | Leader chat, level gate, artifact return | quest.c:282 `chat_with_leader`, 371 | ✅ PRESENT | core/quest.rs:80-131, `sim/actions/stairs.rs` `handle_descend`, `handle_ascend` (the leader's gate and the artifact's return; the line numbers moved with V1's split); `sim/throw/leader.rs` `leader_catches`, `finish_quest`; `tools_reach_tests`; sim/quest.rs `chat_with_leader` | A special object thrown at the leader is caught, named and handed back, or kept after the invocation or when he is angry; the quest artifact thrown ends the quest. |
 | 116 | Expulsion for bad alignment | quest.c:186 `expulsion` | ✅ PRESENT | sim/quest.rs `expulsion`, `leader_judges` | - |
 | 117 | Nemesis speech, nemesis artifact drop | quest.c:403 `nemesis_speaks` | ✅ PRESENT | `sim/mdeath/detach.rs` `nemdead`; `m6b_q1_quest_tests` `a_nemesis_dies_with_the_words_of_quest_lua_once`; `creation_sites_tests` `a_dead_nemesis_makes_no_artifact_of_the_quest`; `sim/quest.rs` `nemesis_speaks` | Her nemesis's death says the text of quest.lua once and makes no artifact: the level's script has placed it, as in C. Before that he speaks to her who comes near, by quest.lua. |
 | 118 | Guardian anger on attacking or killing the leader | mon.c:3733 | ✅ PRESENT | sim/combat.rs `anger_quest_guardians` | Matches C |
@@ -168,7 +164,3 @@ Only 9 of the 12 `DamageType` variants are AD types (`types/lib.rs:591-610`: Phy
 | 119 | Vlad, Croesus, Medusa, master lich placement | special levels | ✅ PRESENT | data/nethack-5.0/dat/tower1.lua, knox.lua, medusa-1.lua via sim/splev; test `levels_i1` | - |
 | 120 | Bones ghost | bones.c | ✅ PRESENT | `sim/bones/make.rs` `savebones`; `sim/bones/getlev.rs` `getlev_ghostly`; `ending_bones_tests`, `ending_bones_found_tests` | The ghost of the dead hero, or what she rose as, is on the level with her name, asleep, and takes no other name |
 | 121 | Summon-skeleton spell (non-C approximation) | mcastu.c | ✅ PRESENT | `sim/mcastu/spells.rs` `mcast_summon_mons`; cast_spell_tests | The approximation is gone: the summon spell is C's mcast_summon_mons, which calls nasty |
-
-## Status counts (rows 1-121)
-
-PRESENT: 95 · PARTIAL: 26 · MISSING: 0 · UNSURE: 0

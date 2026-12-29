@@ -7,7 +7,7 @@ Audit date: 2026-10-05, main @ cdd7f2d.
 
 Status key: PRESENT = works for the player as in C; PARTIAL = exists but reduced/different; MISSING = not reachable by a player; UNSURE = could not confirm.
 
-Counts: PRESENT 86, PARTIAL 50, MISSING 26, UNSURE 0 (162 rows; a few rows carry an UNSURE note about one detail).
+The counts are generated in the [summary](README.md).
 
 ## A. Command table (cmd.c `extcmdlist[]`, cmd.c:1673)
 
@@ -60,7 +60,7 @@ TUI keys: `crates/nethacked-tui/src/keys.rs:127-180`. Web keys: `web/play/play.j
 | `O` options | options.c:8796 doset | ✅ PRESENT | `sim/question/options.rs` `ask_options`; `sim/options/shows.rs`; `agent/kept.rs` `drawn_screen`; `drawn_options`; `drawn_tests`; `m8b_names`; `web/play/option-flows.mjs` | The menu of O in both frontends in C's sections, and the options that change the screen: the status line's fields and layout, menucolors, menu_objsyms, force_invmenu, query_menu, message types, number_pad, perm_invent. A status line too long is cut, not shortened as the tty does. The other menu styles and `altmeta`'s reading of keys are decided. |
 | `^O` overview | dungeon.c:3305 dooverview | ✅ PRESENT | sim/overview/mod.rs `dooverview`; agent/arms/naming.rs `overview`, `name_a_level`; `m8b_menu_prefix`; `save_api` `a_save_keeps_the_overview`; `tests/oracle/magic/M8b-I2.tsv` i2-m-overview | The levels she remembers with their features, names and branches, in English and Ukrainian; after `m` a menu of them, whose pick she names |
 | `p` pay | shk.c dopay | ✅ PRESENT | `Command::Pay` (command.rs:288); key `p` (generated/commands.rs:57) | - |
-| `|` perminv | invent.c | MISSING | no match | Window-port convenience; low |
+| <code>&#124;</code> perminv | invent.c doperminv | ✅ PRESENT | `agent/command/kinds.rs` `Perminv`; `agent/keymap.rs`; `agent/arms.rs` `perminv`; `agent/standing.rs` `standing`; `crates/nethacked-tui/src/standing.rs`; `web/play/standing.js`; `u2_standing` `perminv_says_it_is_off_and_scrolls_when_on` | The key scrolls the window of `perm_invent` in the terminal and the page, and says so when the option is off or the pack is empty |
 | `#pray` (M-p) | pray.c dopray | ✅ PRESENT | sim/actions/religion/prayer.rs; agent/arms.rs; sim/tests/all/simulation_tests.rs `a_prayer_of_a_dying_hero_heals_her` | - |
 | `^P` prevmsg | cmd.c:164 doprev_message | ✅ PRESENT | `agent/tests/u2_history.rs`; `Command::PrevMsg` (command.rs:291) returns the `messages()` ring (command.rs:273; `push_step` messages.rs:100, `pack_messages` messages.rs:133); TUI `show_prev_messages` (app.rs:194); web `prevMessage` (prompt.js:168); key `^P` (generated/commands.rs:62) | The ring keeps C's packed top lines, the last 20, with a question and its answer, and the terminal and page step back through them. |
 | `P` puton / `R` remove | do_wear.c doputon / doremring | ✅ PRESENT | agent `Command::PutOn`/`Remove` (command.rs) run `put_on`/`take_off` in `arms.rs`; ring hand `ring_hand` (`arms/m3.rs`); keys `P`, `R` (keymap.rs); TUI `prompts.rs`, `modals.rs`; web `web/play/prompt.js`; `crates/nethacked-sim/tests/accessory_tests.rs` | agent: after armor is worn, `R` lists the armor as candidates and its prompt shows [*] with no letters (T1 gap 3); engine: armor delay does not hold a following `P` (T1 gap 5) |
