@@ -108,6 +108,7 @@ impl SimulationWorld {
         } else {
             coins.obj.o_id = self.ending.gold_oid.take().unwrap_or(coins.obj.o_id);
             self.progress.purse_picked = false;
+            self.ending.gold_dknown = false;
         }
         coins.location = ItemLocation::Limbo;
         let gold = self.arena.spawn_item(coins);
@@ -152,8 +153,9 @@ impl SimulationWorld {
     // C: part of `doquiver_core` (wield.c)
     fn ready_gold(&mut self, count: Option<u32>, events: &mut Vec<GameEvent>) -> bool {
         let line = if count.is_none_or(|n| n >= self.player_gold) {
-            // not modelled: all the gold in the quiver, as the purse is no
-            // object that a slot can hold (F237)
+            // decided: C puts all the gold in the quiver (wield.c:555-562, setuqwep), and `f` then
+            // throws it a coin at a time (dothrow.c:112): the purse is a number, no object that a
+            // slot can hold, and `t$` throws gold.
             Messages::not_yet(self.locale)
         } else if let Some(gold) = self.getobj_gold(count) {
             self.fill_purse(gold);
@@ -185,6 +187,7 @@ impl SimulationWorld {
         if self.cannot_apply(events) {
             return false; // C doapply
         }
+        self.observe_purse(); // xname
         let coin = self.gold_view(1);
         say(events, &Messages::you_flip(&coin, self.locale));
         let clumsy = self.h_or_e(Prop::Glib) || self.h_or_e(Prop::Fumbling);
