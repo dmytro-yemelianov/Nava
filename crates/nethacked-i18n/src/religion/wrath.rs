@@ -87,7 +87,7 @@ impl WrathLine {
                 "Thou cannot escape my wrath, mortal!",
                 "Тобі не втекти від мого гніву, смертна істото!",
             ),
-            Self::Angered => ("Thou hast angered me.", "Ти мене прогнівив."),
+            Self::Angered => ("Thou hast angered me.", "Ти накликаєш мій гнів."),
             Self::RelearnLessons => (
                 "Thou must relearn thy lessons!",
                 "Мусиш вивчити свої уроки наново!",
@@ -96,8 +96,8 @@ impl WrathLine {
                 "How darest thou desecrate my altar!",
                 "Як смієш ти оскверняти мій вівтар!",
             ),
-            Self::ShaltPay => ("Thou shalt pay, infidel!", "Ти заплатиш, невірний!"),
-            _ => ("Suffer, infidel!", "Страждай, невірний!"),
+            Self::ShaltPay => ("Thou shalt pay, infidel!", "Ти заплатиш, невірна душе!"),
+            _ => ("Suffer, infidel!", "Страждай, невірна душе!"),
         }
     }
 }

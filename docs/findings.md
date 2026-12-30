@@ -382,6 +382,7 @@ and the M3 slices. `#n` is the row in `SKELETON.md`.
 | F257 | detect.c `reveal_terrain` | crates/nethacked-sim/src/memory/last_seen.rs | `#terrain` without objects shows the present ground where an object is remembered over ground that has changed since | low | v1.4 | wontfix: as C, which draws the present ground when its type is the last seen one (detect.c:2255) and the last seen type else |
 | F258 | allmain.c:1036 `interrupt_multi` | crates/nethacked-sim/src/moveloop.rs | Full health and full energy stopped a run and a journey, where C stops only a count. Found by an agent that played in Ukrainian | medium | v1.4 | fixed (c5f26d03e) |
 | F259 | objnam.c `readobjnam`, do_name.c names | crates/nethacked-sim/src/typed_names.rs | A Ukrainian game did not read the Ukrainian names that it shows: genocide, polymorph, wishes | medium | v1.4 | fixed (N1, 78fee1b5a) |
+| F260 | u_init.c `u_init_role` | crates/nethacked-sim/src/u_init/pack_kit.rs | A rule pack's `starting_items` changed nothing: since the kits come from C no code read them, and the example pack's Valkyrie kept C's kit. Met by the reviewer of GR49 | medium | v1.4 | fixed (gate) |
 | A26 | dothrow.c dofire (refill time passes after the throw) | crates/nethacked-agent/src/queue.rs `ahead` | With fire-assist, an unwielding refill may show monster turns before "In what direction?"; C passes that time after the throw | api | wontfix: C does the same, dothrow.c:568-579 queues `dowield` and `dofire` on `CQ_CANNED`, so the wield's turn passes before the direction is asked (`agent/queue.rs` `ahead`) |
 | A27 | crates/nethacked-tui menu modal | `MenuItem.heading` rows (A0, 38d6c4f) are drawn and selected like ordinary rows; a heading should be drawn apart and skipped | api | fixed (T1) |
 
@@ -1350,3 +1351,19 @@ Three finders and three who tried to refute them (Opus) at `ec9cccf3f`: the serv
 | GR48-22 | crates/nethacked-i18n/src/objnam/doname_uk.rs; crates/nethacked-i18n/src/declension.rs | Marks in brackets agree with the wrong noun: "яйце (червоне дракон)", "скриня (зламана замок)" | medium | fixed (f275001c2) |
 | GR48-23 | crates/nethacked-i18n/src/declension/lexicon.rs | The rattlesnake is not declined in three cases | low | fixed (f275001c2) |
 | GR48-24 | crates/nethacked-i18n/src/item_names.rs against .../src/chronicle/words.rs; .../src/chronicle.rs against .../src/enlightenment/uk/predicates.rs | Two names for one thing: the Candelabrum and Elbereth | low | fixed (f275001c2) |
+
+## Final review of M11 (GR49)
+
+One reviewer (Fable) of what came after GR48, `ec9cccf3f..047cb0e29`: 9 findings, none met in play. The five older Ukrainian lines the review saw in play were repaired with them.
+
+| id | where | text | severity | status |
+|---|---|---|---|---|
+| GR49-1 | crates/nethacked-i18n/src/weapons/blow.rs | An arrow, a dart or a boomerang with no thrower is named in English | medium | fixed (gate) |
+| GR49-2 | crates/nethacked-i18n/src/reading/wish.rs | A type's called name keeps its quotes in a wish, so C finds no such type | medium | fixed (gate) |
+| GR49-3 | crates/nethacked-i18n/src/reading.rs | "медуза", the jellyfish, is read as Medusa | low | fixed (gate) |
+| GR49-4 | crates/nethacked-i18n/src/reading.rs | The human were creatures are not read | low | fixed (gate) |
+| GR49-5 | crates/nethacked-i18n/src/hero/meal_words.rs | The nominative after "їсти" | low | fixed (gate) |
+| GR49-6 | crates/nethacked-i18n/src/hero/set_traps.rs | A word that does not exist, "купкв" | low | fixed (c63bca5fe) |
+| GR49-7 | crates/nethacked-i18n/data/words/help/ | "був невидиме чудовисько"; two columns of the options' help out of line | low | fixed (gate) |
+| GR49-8 | crates/nethacked-i18n/src/monster_lines/potion.rs | A capital letter in the middle of the line about a wet saddle | low | fixed (gate) |
+| GR49-9 | crates/nethacked-i18n/data/nouns.uk.tsv | "самоцвіт" is not declined or counted | low | fixed (gate) |

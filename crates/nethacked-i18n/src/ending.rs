@@ -195,7 +195,8 @@ impl Messages {
             Locale::Uk => {
                 let on = level.map_or(String::new(), |l| format!(" на рівні {l}"));
                 let pts = uk_n(points, "очком", "очками", "очками");
-                format!("Ви {verb} в {dungeon}{on} з {pts},")
+                let at = Self::into_place_uk(dungeon);
+                format!("Ви {verb} {at} {dungeon}{on} з {pts},")
             }
         }
     }

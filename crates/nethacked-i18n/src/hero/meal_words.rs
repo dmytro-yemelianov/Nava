@@ -187,7 +187,7 @@ impl Messages {
             Locale::En => format!("You feel that eating the {pet} was a bad idea."),
             Locale::Uk => format!(
                 "Ви відчуваєте, що їсти {} було поганою ідеєю.",
-                crate::t_monster(pet, locale)
+                crate::acc(crate::t_monster(pet, locale))
             ),
         }
     }

@@ -99,13 +99,15 @@ impl Messages {
     }
 }
 
-/// The name a trap gives its missile, "an arrow", in Ukrainian; a name already
-/// in her language stays.
+/// The name a trap gives its missile, "arrow" or "an arrow", in Ukrainian; a
+/// name already in her language stays.
 pub(super) fn shot_uk(onm: &str) -> String {
+    if crate::reading::is_ukrainian(onm) {
+        return onm.into();
+    }
     let bare = onm.strip_prefix("an ").or_else(|| onm.strip_prefix("a "));
-    match bare {
-        Some("little dart") => "маленький дротик".into(),
-        Some(en) => crate::t_item(en, Locale::Uk),
-        None => onm.into(),
+    match bare.unwrap_or(onm) {
+        "little dart" => "маленький дротик".into(),
+        en => crate::t_item(en, Locale::Uk),
     }
 }

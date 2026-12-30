@@ -247,9 +247,9 @@ impl Messages {
 
     /// C `potionhit` (potion.c:1741): `saddle` is `aobjnam(saddle, "get")`.
     pub fn saddle_gets_wet(mon: &MonsterView, saddle: &str, locale: Locale) -> String {
-        let whose = capitalize_first(&owner(mon, locale));
+        let whose = owner(mon, locale);
         match locale {
-            Locale::En => format!("{whose} {saddle} wet."),
+            Locale::En => format!("{} {saddle} wet.", capitalize_first(&whose)),
             Locale::Uk => {
                 let whose = crate::gnt(&whose);
                 format!("{} {whose} намокає.", capitalize_first(saddle))

@@ -13,7 +13,7 @@
 | G2 | agents play again on the repaired server | done: three games, one of them in Ukrainian |
 | U2 | the Ukrainian wording of that game, and GR48-6 to GR48-24 | merged |
 | N1 | the game reads the Ukrainian names it shows | merged |
-| G8 | gate: review GR48 (24 findings, repaired), smokes, full check, final review | in work |
+| G8 | gate: reviews GR48 (24 findings) and GR49 (9), all repaired; F260, the starting items of a rule pack; smokes, full check | in work |
 
 Latest release: [v1.3.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.3.0) (M10, [PR #110](https://github.com/dmytro-yemelianov/NetHackED/pull/110); [plan](superpowers/plans/2026-12-30-m10-agent-api.md)). The board of M10 is in the git history (`6d74f79f7`).
 

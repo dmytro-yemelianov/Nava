@@ -34,9 +34,16 @@ pub fn decline(phrase: &str, case: Case) -> String {
     if let Some(forms) = pronoun(phrase) {
         return like(phrase, forms[case as usize]);
     }
-    parse(phrase)
-        .and_then(|p| p.say(case, false))
-        .unwrap_or_else(|| phrase.into())
+    if let Some(said) = parse(phrase).and_then(|p| p.say(case, false)) {
+        return said;
+    }
+    // a pet's own name is not declined, "бідолаха" before it is
+    match phrase.split_once(' ') {
+        Some((poor, name)) if poor.to_lowercase() == POOR[0] => {
+            format!("{} {name}", like(poor, POOR[case as usize]))
+        }
+        _ => phrase.into(),
+    }
 }
 
 /// An adjective, given in the masculine, as it agrees with `name`; a name of no

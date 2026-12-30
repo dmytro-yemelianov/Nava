@@ -51,6 +51,8 @@ impl Messages {
             "polearm" => Some("древкова зброя"),
             "whip" => Some("батіг"),
             "wand" => Some("паличка"),
+            "iron ball" => Some("залізна куля"),
+            "iron chain" => Some("залізний ланцюг"),
             _ => None,
         };
         if let Some(word) = skill {

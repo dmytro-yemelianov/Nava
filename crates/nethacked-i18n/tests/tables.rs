@@ -169,3 +169,53 @@ fn the_women_of_two_roles_have_names_of_their_own() {
         );
     }
 }
+
+/// GR49-1: the names the engine gives a trap's missile and a boomerang.
+#[test]
+fn a_missile_with_no_thrower_is_named_in_ukrainian() {
+    for name in ["arrow", "little dart", "boomerang", "an arrow"] {
+        for line in [
+            Messages::thitu_miss(name, false, Locale::Uk),
+            Messages::thitu_miss(name, true, Locale::Uk),
+            Messages::thitu_hit(name, 3, Locale::Uk),
+        ] {
+            assert!(!latin(&line), "{line}");
+        }
+    }
+    let shown = Messages::thitu_hit("кинджал", 3, Locale::Uk);
+    assert_eq!(shown, "У вас влучає кинджал.");
+}
+
+/// GR49-5.
+#[test]
+fn a_pet_she_ate_is_in_the_accusative() {
+    let line = Messages::eating_was_bad_idea("housecat", Locale::Uk);
+    assert!(line.contains("їсти домашнього кота було"), "{line}");
+}
+
+/// GR49-9, and the jellyfish that took Medusa's plural.
+#[test]
+fn gems_and_jellyfish_are_counted() {
+    assert_eq!(counted_form(5, "червоний самоцвіт"), "червоних самоцвітів");
+    assert_eq!(counted_form(5, "медуза"), "медуз");
+    assert_eq!(decline("Медуза", Case::Accusative), "Медузу");
+}
+
+/// The older lines the review of GR49 met in play.
+#[test]
+fn the_end_and_the_hand_are_told_in_their_case() {
+    assert_eq!(
+        decline("бідолаха Hachi", Case::Accusative),
+        "бідолаху Hachi"
+    );
+    for descr in ["iron ball", "iron chain"] {
+        assert!(!latin(&Messages::wielded_uk(descr)), "{descr}");
+    }
+    let place = |dnum| {
+        let at = Messages::dungeon_at(dnum, Locale::Uk);
+        Messages::topten_where(at, None, None, Locale::Uk)
+    };
+    assert_eq!(place(0), " в Підземеллі Загибелі");
+    assert_eq!(place(5), " у Форті Лудіос");
+    assert_eq!(Messages::topten_fate("died", true, Locale::Uk), "померла");
+}

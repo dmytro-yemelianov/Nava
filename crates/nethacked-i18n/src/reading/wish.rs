@@ -2,7 +2,7 @@
 //! enchantment, the object, its monster and its name, in the order
 //! `readobjnam` reads them. The states are the words `doname` writes.
 
-use super::{is_ukrainian, monster, normalize, Names};
+use super::{as_written, is_ukrainian, monster, normalize, Names};
 
 /// The adjectives of `doname`'s marks and erosion, by their stems.
 const STATES: [(&str, &str); 24] = [
@@ -125,12 +125,17 @@ impl Lexicon {
             Some((verb, name)) => {
                 let (name, around) = peel_end(&name.join(" "));
                 head = format!("{head} {around}");
+                let name = match verb {
+                    "called" => unquoted(&name).to_string(),
+                    _ => name,
+                };
                 Some((verb, self.artifact_in_english(&name)))
             }
             None => None,
         };
         let head = parts.take_marks(&head)?;
         let (en, plural) = self.object(&mut parts, &head)?;
+        parts.monster = parts.monster.map(|m| as_written(&m, typed).to_string());
         if plural && parts.count.is_none() {
             parts.count = Some("2".into());
         }
@@ -228,6 +233,13 @@ fn peel_end(name: &str) -> (String, String) {
     }
     around.reverse();
     (name.into(), around.join(" "))
+}
+
+/// A type's called name without the quotes the game shows it in.
+fn unquoted(name: &str) -> &str {
+    let pairs = [('«', '»'), ('"', '"'), ('“', '”'), ('„', '“')];
+    let inside = |(open, close)| name.strip_prefix(open)?.strip_suffix(close);
+    pairs.into_iter().find_map(inside).unwrap_or(name)
 }
 
 fn is_enchantment(word: &str) -> bool {

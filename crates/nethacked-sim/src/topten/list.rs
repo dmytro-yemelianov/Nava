@@ -119,7 +119,7 @@ fn entry_place(t1: &TopTenEntry, loc: Locale) -> String {
         };
         return Messages::topten_plane(plane, loc);
     }
-    let dungeon = Messages::dungeon_name(t1.deathdnum, loc);
+    let dungeon = Messages::dungeon_at(t1.deathdnum, loc);
     let level = (t1.deathdnum != KNOX_DNUM).then_some(t1.deathlev);
     let max = (t1.deathlev != t1.maxlvl).then_some(t1.maxlvl);
     Messages::topten_where(dungeon, level, max, loc)

@@ -7,6 +7,22 @@ use crate::counts::uk_n;
 use crate::{Locale, Messages};
 
 impl Messages {
+    /// Where the hero's game ended, as "in" or "в" takes it.
+    pub fn dungeon_at(dnum: i32, locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => Self::dungeon_name(dnum, locale),
+            Locale::Uk => Self::dungeon_name_in(dnum),
+        }
+    }
+
+    /// "в Геєнні", "у Форті Лудіос": the preposition before a place.
+    pub(crate) fn into_place_uk(place: &str) -> &'static str {
+        match place.starts_with(['В', 'Ф']) {
+            true => "у",
+            false => "в",
+        }
+    }
+
     /// C `topten`: the line above the list. `rank` is the new entry's
     /// place; `None` with `previous` is "didn't beat".
     pub fn topten_place(rank: i64, entrymax: i64, locale: Locale) -> String {
@@ -103,7 +119,7 @@ impl Messages {
     }
 
     /// C `topten.c outentry`: the fate words by key; `female` picks C's
-    /// "her"/"demigoddess".
+    /// "her"/"demigoddess", and the Ukrainian verb.
     pub fn topten_fate(key: &str, female: bool, locale: Locale) -> String {
         let en = match (key, female) {
             ("escaped", _) => "escaped the dungeon",
@@ -120,6 +136,20 @@ impl Messages {
         };
         if locale == Locale::En {
             return en.into();
+        }
+        if female {
+            return match key {
+                "escaped" => "втекла з підземелля",
+                "ascended" => "вознеслася",
+                "quit" => "вийшла з гри",
+                "starved" => "померла з голоду",
+                "choked" => "вдавилася їжею",
+                "poisoned" => "отруїлася",
+                "crushed" => "була розчавлена",
+                "petrified" => "скам'яніла",
+                _ => "померла",
+            }
+            .into();
         }
         match key {
             "escaped" => "втік з підземелля",
@@ -148,7 +178,7 @@ impl Messages {
         };
         let mut s = match locale {
             Locale::En => format!(" in {dungeon}"),
-            Locale::Uk => format!(" в {dungeon}"),
+            Locale::Uk => format!(" {} {dungeon}", Self::into_place_uk(dungeon)),
         };
         if let Some(l) = level {
             s.push_str(&format!("{on} {l}"));

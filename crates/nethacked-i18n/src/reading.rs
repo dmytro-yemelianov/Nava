@@ -107,6 +107,11 @@ fn monsters() -> &'static Names {
                 }
             }
         }
+        // `pmnames[]` calls both forms of a were "wererat"; C reads the other
+        // name too (`name_to_mon`'s alternate spellings)
+        for en in ["human wererat", "human werejackal", "human werewolf"] {
+            pairs.push((en.to_string(), t_monster(en, Locale::Uk)));
+        }
         Names::new(&pairs)
     });
     &MONSTERS
@@ -114,7 +119,18 @@ fn monsters() -> &'static Names {
 
 /// The English name of the monster `typed` names in Ukrainian.
 pub fn monster(typed: &str) -> Option<&'static str> {
-    monsters().get(&normalize(typed)).map(|(en, _)| en)
+    let (en, _) = monsters().get(&normalize(typed))?;
+    Some(as_written(en, typed))
+}
+
+/// "Медуза" is Medusa and "медуза" the jellyfish: only the capital letter tells
+/// them apart.
+fn as_written<'a>(en: &'a str, typed: &str) -> &'a str {
+    match en {
+        "Medusa" | "jellyfish" if typed.contains("медуз") => "jellyfish",
+        "Medusa" | "jellyfish" => "Medusa",
+        en => en,
+    }
 }
 
 /// The English description of the monster class `typed` names in Ukrainian: its
@@ -164,6 +180,19 @@ mod tests {
             assert_eq!(monster(typed), Some("soldier ant"), "{typed}");
         }
         assert_eq!(monster("лишайник"), Some("lichen"));
+        assert_eq!(monster("Медузу"), Some("Medusa"));
+        assert_eq!(monster("медузу"), Some("jellyfish"));
+        for (en, uk) in [
+            ("wererat", "пацюк"),
+            ("werejackal", "шакал"),
+            ("werewolf", "вовк"),
+        ] {
+            let human = format!("human {en}");
+            assert_eq!(
+                monster(&format!("перевертень-{uk} (людина)")),
+                Some(human.as_str())
+            );
+        }
         assert_eq!(monster("soldier ant"), None);
         assert_eq!(monster("абракадабра"), None);
     }

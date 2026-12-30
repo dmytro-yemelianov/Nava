@@ -96,6 +96,9 @@ fn wishes_as_a_player_writes_them() {
             "very rusty corrodeproof +1 long sword",
         ),
         ("змащений отруєний дротик", "greased poisoned dart"),
+        ("зілля під назвою «foo»", "potion called foo"),
+        ("статуя медузи", "statue of jellyfish"),
+        ("статуя Медузи", "statue of Medusa"),
         (
             "довгий меч на ім'я Голка +3 (проклятий)",
             "cursed +3 long sword named Голка",

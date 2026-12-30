@@ -90,6 +90,14 @@ impl Messages {
         }
     }
 
+    /// The same after "in" or "на".
+    pub fn astral_at(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => Self::astral_where(locale),
+            Locale::Uk => "Астральному Плані",
+        }
+    }
+
     /// C `endgamelevelname(outbuf, indx)`: the level of the endgame at depth `indx`.
     // C: dungeon.c endgamelevelname
     pub fn endgame_level_name(indx: i32, locale: Locale) -> String {
