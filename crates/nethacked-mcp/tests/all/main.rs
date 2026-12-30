@@ -3,6 +3,7 @@
 mod answers;
 mod commands;
 mod end;
+mod journeys;
 mod knowledge;
 mod questions;
 mod support;

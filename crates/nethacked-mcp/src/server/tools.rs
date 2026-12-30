@@ -77,7 +77,9 @@ fn command() -> Value {
         "Run one command of the player: C's name of it (`search`, `eat`, `pray`) or a \
          direction, which moves. `count` repeats it, `menu` is the `m` prefix. A question \
          it asks comes as `ask`; `answers` may answer it ahead, and `used` and `unused` say \
-         what became of them. While a question is open no command runs. The turns in which \
+         what became of them. While a question is open no command runs; a window that only \
+         shows (the inventory, the known spells) is left for the command, and `used` says so. \
+         The turns in which \
          the hero cannot act pass within the call. In the reply `state.map` is \"same\" when \
          it has not changed, and `state.things` lists only what is new or changed since the \
          last reply, `state.gone` the squares where something is no longer shown: `observe` \
