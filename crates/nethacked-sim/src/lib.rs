@@ -67,6 +67,7 @@ mod monster_command;
 mod rumors;
 mod steed;
 pub mod topten;
+mod typed_names; // a Ukrainian name typed, as C's English
 pub use memory::CLR_GRAY;
 pub use travel_why::Unreached;
 mod cmd_menu;

@@ -63,8 +63,9 @@ impl SimulationWorld {
             }
             Typed::Name(buf) => buf,
         };
-        let class = name_to_monclass(&buf).0.or_else(|| {
-            let m = self.typed_species(&buf)?;
+        let name = self.class_in_english(&buf);
+        let class = name_to_monclass(&name).0.or_else(|| {
+            let m = self.typed_species(&name)?;
             Some(self.ruleset.monsters[m].glyph)
         });
         if let Some(why) = self.no_such_class(class, buf.chars().count() == 1) {

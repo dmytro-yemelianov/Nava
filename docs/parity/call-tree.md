@@ -13,10 +13,10 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | done | 3241 | 2872 | 369 | 9,298 | 519 | 859 |
 | M6b | 340 | 322 | 18 | 541 | 9 | 55 |
 | M6c | 72 | 70 | 2 | 30 | 4 | 29 |
-| M8 | 215 | 160 | 55 | 1,306 | 6 | 64 |
+| M8 | 215 | 160 | 55 | 1,306 | 6 | 63 |
 | ui | 1252 | 340 | 912 | 23,694 | 32 | 117 |
 | ? | 6 | 0 | 6 | 132 | 0 | 0 |
-| **all** | 5126 | 3764 | 1362 | 35,001 | 570 | 1124 |
+| **all** | 5126 | 3764 | 1362 | 35,001 | 570 | 1123 |
 
 ## The plan's tree (M9b)
 
@@ -121,7 +121,7 @@ Silent calls are in italics.
 | bones.c `getbones` | *`sanitize_name`* |
 | bones.c `goodfruit` | *`fruit_from_indx`* |
 | bones.c `no_bones_level` | *`In_hell`*, *`assign_level`*, *`dunlevs_in_dungeon`*, *`ledger_no`* |
-| bones.c `resetobjs` | *`artifact_exists`*, *`exist_artifact`*, *`get_obj_location`*, *`sanitize_name`* |
+| bones.c `resetobjs` | *`exist_artifact`*, *`get_obj_location`*, *`sanitize_name`* |
 | bones.c `savebones` | *`iter_mons`*, *`ledger_no`* |
 | botl.c `bot_via_windowport` | *`acurr`*, *`classify_terrain`*, *`money_cnt`*, *`unconscious`*, `near_capacity` |
 | botl.c `describe_level` | *`In_quest`*, *`dunlev`*, *`on_level`* |

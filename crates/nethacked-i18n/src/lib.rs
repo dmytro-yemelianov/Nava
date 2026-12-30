@@ -44,6 +44,7 @@ pub use religion::wrath::{EngulferStruck, WrathLine};
 pub mod objnam;
 mod pager;
 pub mod quest;
+pub mod reading; // a typed Ukrainian name as C's English
 mod religion;
 pub mod role_choice;
 pub mod stairs;

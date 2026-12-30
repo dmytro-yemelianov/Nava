@@ -168,7 +168,7 @@ fn tin_uk(o: &ObjView, name: &str, monster: Option<String>) -> String {
 }
 
 /// C's `tintxts[]` words in Ukrainian.
-fn variety_uk(txt: &str) -> &str {
+pub(crate) fn variety_uk(txt: &str) -> &str {
     match txt {
         "rotten" => "зіпсоване",
         "homemade" => "домашнє",
@@ -217,4 +217,29 @@ fn of_whom(name: &str, monster: &str) -> String {
         true => format!("{name} {}", crate::gnt(monster)),
         false => format!("{name} ({monster})"),
     }
+}
+
+/// A type's `(english, ukrainian)` names as a wish asks for it and as `xname`
+/// shows it once known; `None` for one with no name of its own.
+pub fn type_words(t: &TypeView, samurai: bool) -> Option<(String, String)> {
+    if t.kind == ObjKind::Whole {
+        return None;
+    }
+    let (actual, _) = type_names(t, samurai);
+    t.actual.as_ref()?;
+    let full = full_name(t, actual);
+    let uk = type_name(t, &full);
+    Some((full, uk))
+}
+
+/// The `(english, ukrainian)` word of a type's class, as a wish for any of the
+/// class has it: "potion", "зілля".
+pub fn class_words(t: &TypeView) -> Option<(&'static str, &'static str)> {
+    let uk = class_word_uk(t).filter(|_| t.kind != ObjKind::Novel)?;
+    let en = match t.class {
+        ItemClass::Gem if t.mineral => "stone",
+        ItemClass::Gem => "gem",
+        class => class_word(class),
+    };
+    Some((en, uk))
 }

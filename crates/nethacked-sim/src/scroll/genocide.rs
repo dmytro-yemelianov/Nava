@@ -193,7 +193,7 @@ impl SimulationWorld {
             }
             Typed::Name(buf) => buf,
         };
-        let mndx = self.typed_species(&buf);
+        let mndx = self.typed_species(&self.species_in_english(&buf));
         let Some(m) = mndx.filter(|m| !self.is_genod(*m)) else {
             say(events, Messages::such_creatures(mndx.is_some(), loc));
             return self.ask_genocide(how, tries + 1, scroll, events);

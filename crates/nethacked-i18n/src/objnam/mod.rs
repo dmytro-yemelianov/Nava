@@ -31,3 +31,5 @@ pub use texts::{apron_text, tshirt_text};
 pub use view::{Damageable, FruitView, MonView, ObjKind, ObjView, Shine, TypeView};
 pub use worn::{Bound, WornPhrase};
 pub use xname::{fruitname, obj_is_pname, obj_typename, simple_typename, the_unique_obj, xname};
+pub(crate) use xname_uk::variety_uk as tin_variety_uk;
+pub use xname_uk::{class_words, type_words};
