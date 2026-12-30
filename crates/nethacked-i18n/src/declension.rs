@@ -38,6 +38,22 @@ pub fn decline(phrase: &str, case: Case) -> String {
         .unwrap_or_else(|| phrase.into())
 }
 
+/// An adjective, given in the masculine, as it agrees with `name`; a name of no
+/// known gender takes the neuter. Other words of a state stay as they are.
+pub(crate) fn agreeing(state: &str, name: &str, many: bool) -> String {
+    let gender = match gender_of(name) {
+        _ if many => UkGender::Plural,
+        Some(gender) => gender,
+        None => UkGender::Neuter,
+    };
+    let (first, rest) = match state.find(' ') {
+        Some(at) => state.split_at(at),
+        None => (state, ""),
+    };
+    let first = crate::imagined::adjective(first, gender, Case::Nominative);
+    format!("{first}{rest}")
+}
+
 /// The hero's own `phrase` in `case`: "вашої кулі".
 pub fn yours(phrase: &str, case: Case) -> String {
     let possessive = match gender_of(phrase) {

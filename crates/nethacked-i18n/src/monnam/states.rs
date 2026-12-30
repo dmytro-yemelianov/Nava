@@ -5,23 +5,29 @@
 pub(super) fn with_state_uk(name: &str, adjective: &str) -> String {
     let state = match adjective {
         "poor" => return format!("бідолаха {name}"),
-        "angry" => "сердите",
-        "beautiful" => "прекрасне",
-        "big" => "велике",
-        "bite-covered" => "покусане",
-        "blind" | "blinded" => "засліплене",
+        "angry" => "сердитий",
+        "beautiful" => "прекрасний",
+        "big" => "великий",
+        "bite-covered" => "покусаний",
+        "blind" | "blinded" => "засліплений",
         "guardian" => "охоронець",
         "falling" => "що падає",
         "hurtling" => "що летить",
-        "immobile" => "нерухоме",
-        "invisible" => "невидиме",
-        "peaceful" => "мирне",
-        "plain" => "непоказне",
+        "immobile" => "нерухомий",
+        "invisible" => "невидимий",
+        "peaceful" => "мирний",
+        "plain" => "непоказний",
         "renegade" => "відступник",
-        "saddled" => "осідлане",
-        "seemingly dead" => "на вигляд мертве",
+        "saddled" => "осідланий",
+        "seemingly dead" => "на вигляд мертвий",
         "sleeping" => "спить",
         other => other,
     };
-    format!("{name} ({state})")
+    // "на вигляд мертвий": the adjective is the last word
+    let (before, adjective) = match state.strip_prefix("на вигляд ") {
+        Some(adjective) => ("на вигляд ", adjective),
+        None => ("", state),
+    };
+    let adjective = crate::declension::agreeing(adjective, name, false);
+    format!("{name} ({before}{adjective})")
 }
