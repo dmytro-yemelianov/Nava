@@ -154,7 +154,10 @@ fn the_states_of_a_monster_in_ukrainian() {
     let nameless = x_monnam(&view, Article::A, None, SUPPRESS_NAME, true, Uk);
     assert_eq!(nameless, "поні (невидимий) (осідланий)");
     view.saddled = false;
-    assert_eq!(monnam::l_monnam(&view, Uk), "поні на ім'я Зірка (невидимий)");
+    assert_eq!(
+        monnam::l_monnam(&view, Uk),
+        "поні на ім'я Зірка (невидимий)"
+    );
     view.ghost = true;
     view.name = "ghost".into();
     view.invisible = false;

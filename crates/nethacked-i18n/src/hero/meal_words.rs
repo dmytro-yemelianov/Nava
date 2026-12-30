@@ -34,6 +34,18 @@ pub enum Taste {
     Terrible,
 }
 
+/// "труп (лишайник)" as a person says it: "труп лишайника".
+fn of_whom_uk(corpse: &str) -> String {
+    let parts = corpse.split_once("труп (").and_then(|(before, rest)| {
+        let (whose, after) = rest.split_once(')')?;
+        crate::declension::known(whose).then_some((before, whose, after))
+    });
+    match parts {
+        Some((before, whose, after)) => format!("{before}труп {}{after}", crate::gnt(whose)),
+        None => corpse.to_string(),
+    }
+}
+
 impl Messages {
     /// C `givit`.
     pub fn conveyed(what: Conveyed, hallu: bool, locale: Locale) -> &'static str {
@@ -155,20 +167,20 @@ impl Messages {
         locale: Locale,
     ) -> String {
         const TASTES: [(&str, &str, &str); 5] = [
-            ("tastes", "okay", "нічого собі"),
-            ("is", "stringy", "жилаво"),
+            ("tastes", "okay", "на смак нічого"),
+            ("is", "stringy", "— самі жили"),
             ("is", "gamey", "відгонить дичиною"),
-            ("is", "fatty", "жирно"),
-            ("is", "tough", "жорстко"),
+            ("is", "fatty", "— суцільний жир"),
+            ("is", "tough", "важко жувати"),
         ];
         let (verb, en, uk) = match (taste, hallu) {
-            (Taste::Yummy(true), true) => ("is", "gr-r-reat", "чудово-о-о"),
-            (Taste::Yummy(false), true) => ("is", "gnarly", "відпадно"),
-            (Taste::Palatable(_), true) => ("is", "copacetic", "усе пучком"),
-            (Taste::Terrible, true) => ("is", "grody", "гидота"),
-            (Taste::Yummy(_), false) => ("tastes", "delicious", "смачно"),
+            (Taste::Yummy(true), true) => ("is", "gr-r-reat", "на смак чудово-о-о"),
+            (Taste::Yummy(false), true) => ("is", "gnarly", "на смак відпадно"),
+            (Taste::Palatable(_), true) => ("is", "copacetic", "— усе пучком"),
+            (Taste::Terrible, true) => ("is", "grody", "— гидота"),
+            (Taste::Yummy(_), false) => ("tastes", "delicious", "— смакота"),
             (Taste::Palatable(i), false) => TASTES[i],
-            (Taste::Terrible, false) => ("tastes", "terrible", "жахливо"),
+            (Taste::Terrible, false) => ("tastes", "terrible", "— жах на смак"),
         };
         let end = if matches!(taste, Taste::Palatable(_)) {
             '.'
@@ -177,7 +189,7 @@ impl Messages {
         };
         match locale {
             Locale::En => format!("{article}{corpse} {verb} {en}{end}"),
-            Locale::Uk => format!("{}: {uk}{end}", capitalize_first(corpse)),
+            Locale::Uk => format!("{} {uk}{end}", capitalize_first(&of_whom_uk(corpse))),
         }
     }
 

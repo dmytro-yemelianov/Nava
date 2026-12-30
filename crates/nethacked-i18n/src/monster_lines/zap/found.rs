@@ -43,6 +43,15 @@ pub enum DoorMagic {
     DoorwayVanishes,
 }
 
+/// `n` of a thing, whose forms stand after 1, 2 and 5; one goes without it.
+fn some_uk(n: u32, [one, few, many]: [&str; 3]) -> Option<String> {
+    match n {
+        0 => None,
+        1 => Some(one.to_string()),
+        n => Some(crate::counts::uk_n(n.into(), one, few, many)),
+    }
+}
+
 impl Revealed {
     fn parts(self, locale: Locale) -> Vec<String> {
         let some = |n: u32, one: &str, many: &str| match n {
@@ -58,10 +67,23 @@ impl Revealed {
                 some(self.mons, "a hidden monster", "hidden monsters"),
             ],
             Locale::Uk => [
-                some(self.sdoors, "потаємні двері", "потаємних дверей"),
-                some(self.scorrs, "потаємний хід", "потаємних ходів"),
-                some(self.traps, "пастку", "пасток"),
-                some(self.mons, "сховане чудовисько", "схованих чудовиськ"),
+                some_uk(
+                    self.sdoors,
+                    ["потаємні двері", "потаємні двері", "потаємних дверей"],
+                ),
+                some_uk(
+                    self.scorrs,
+                    ["потаємний хід", "потаємні ходи", "потаємних ходів"],
+                ),
+                some_uk(self.traps, ["пастку", "пастки", "пасток"]),
+                some_uk(
+                    self.mons,
+                    [
+                        "сховане чудовисько",
+                        "сховані чудовиська",
+                        "схованих чудовиськ",
+                    ],
+                ),
             ],
         };
         parts.into_iter().flatten().collect()

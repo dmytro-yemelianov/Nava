@@ -64,6 +64,15 @@ fn everb_uk(script: Script, adding: bool, frosted: bool) -> (&'static str, &'sta
     }
 }
 
+/// The implement in the instrumental; one of no known words stays in brackets.
+fn by_uk(writer: &str) -> String {
+    let by = crate::ins(writer);
+    match by == writer {
+        true => format!("({writer})"),
+        false => by,
+    }
+}
+
 impl Messages {
     /// C `wand_explode(obj, 0)`; `whose` is `Yname2`.
     pub fn wand_suddenly_explodes(whose: &str, locale: Locale) -> String {
@@ -105,7 +114,7 @@ impl Messages {
         tr(
             locale,
             format!("You tickle {whom} with {writer}."),
-            format!("Ви лоскочете ({writer}): {whom}."),
+            format!("Ви лоскочете {} {}.", crate::acc(whom), by_uk(writer)),
         )
     }
 
@@ -136,7 +145,7 @@ impl Messages {
         tr(
             locale,
             format!("You make a motion towards the altar with {writer}."),
-            format!("Ви робите рух у бік вівтаря ({writer})."),
+            format!("Ви робите рух {} у бік вівтаря.", by_uk(writer)),
         )
     }
 
@@ -294,7 +303,7 @@ impl Messages {
         tr(
             locale,
             format!("You {en} the {eloc} with {with}."),
-            format!("Ви {uk} {} ({with}).", on_uk(eloc)),
+            format!("Ви {uk} {} {}.", on_uk(eloc), by_uk(with)),
         )
     }
 

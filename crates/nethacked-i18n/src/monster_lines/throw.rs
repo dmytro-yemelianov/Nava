@@ -137,8 +137,10 @@ impl Messages {
 
     /// C `monshoot` (mthrowu.c:283): "2 arrows". `name` is plural.
     pub fn volley_onm(count: i32, name: &str, locale: Locale) -> String {
-        let _ = locale;
-        format!("{count} {name}")
+        match locale {
+            Locale::En => format!("{count} {name}"),
+            Locale::Uk => crate::declension::counted(count.max(0) as u64, name),
+        }
     }
 
     /// C `ohitmon` (mthrowu.c:355): an unseen missile misses an unseen target.
