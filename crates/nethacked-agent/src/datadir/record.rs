@@ -135,10 +135,29 @@ fn lock_record(dir: &Path) -> io::Result<std::fs::File> {
     Ok(lock)
 }
 
+/// Writes `dumplog/<name>-<turn>.txt`. Games of one name can end on one turn: the second
+/// takes `-2`, and so on, so that none is written over.
+// decided: C names the file for the game's start second (`%d`); the turn and a number need
+// no clock
 fn write_dumplog(dir: &Path, name: &str, turn: u64, text: &str) -> io::Result<()> {
+    use std::io::Write;
     let folder = dir.join("dumplog");
     std::fs::create_dir_all(&folder)?;
-    std::fs::write(folder.join(format!("{}-{turn}.txt", safe_name(name))), text)
+    let stem = format!("{}-{turn}", safe_name(name));
+    let mut file = std::fs::OpenOptions::new();
+    let file = file.write(true).create_new(true);
+    let mut path = folder.join(format!("{stem}.txt"));
+    let mut n = 1;
+    loop {
+        match file.open(&path) {
+            Ok(mut new) => return new.write_all(text.as_bytes()),
+            Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {
+                n += 1;
+                path = folder.join(format!("{stem}-{n}.txt"));
+            }
+            Err(e) => return Err(e),
+        }
+    }
 }
 
 /// Keeps what an end produced: the line of the record, that of `xlogfile` and the dumplog
@@ -177,6 +196,20 @@ mod tests {
         let (year, date, time) = local_stamp();
         assert_eq!(year as u32, date / 10_000);
         assert!(time / 10_000 < 24);
+    }
+
+    #[test]
+    fn a_dumplog_is_not_written_over() {
+        let dir = std::env::temp_dir().join(format!("nh-dump-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        for text in ["first", "second", "third"] {
+            write_dumplog(&dir, "Hero", 4, text).unwrap();
+        }
+        let read = |name: &str| std::fs::read_to_string(dir.join("dumplog").join(name)).unwrap();
+        assert_eq!(read("Hero-4.txt"), "first");
+        assert_eq!(read("Hero-4-2.txt"), "second");
+        assert_eq!(read("Hero-4-3.txt"), "third");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
