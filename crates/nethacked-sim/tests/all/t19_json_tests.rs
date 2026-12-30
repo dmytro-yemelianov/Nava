@@ -239,6 +239,8 @@ fn every_action(item: ItemId) -> Vec<A> {
         A::AnnotateLevel { dnum: 0, dlevel: 3 },
         A::SortDiscoveries('s'),
         A::Vertical(Vertical::Close, D::Up),
+        // the comfort rules
+        A::Explore,
     ]
 }
 
@@ -360,6 +362,7 @@ fn variant(action: &A) -> usize {
         A::AnnotateLevel { .. } => 111,
         A::SortDiscoveries(_) => 112,
         A::Vertical(..) => 113,
+        A::Explore => 114,
     }
 }
 
@@ -416,8 +419,8 @@ fn the_json_of_every_action_is_what_it_was() {
     let item = serde_json::from_str(r#"{"idx":10,"version":1}"#).unwrap();
     let actions = every_action(item);
     let seen: std::collections::BTreeSet<_> = actions.iter().map(variant).collect();
-    assert_eq!(seen.len(), 114, "an action is missing from the list");
-    assert_eq!(seen.last(), Some(&113));
+    assert_eq!(seen.len(), 115, "an action is missing from the list");
+    assert_eq!(seen.last(), Some(&114));
     let want: Vec<&str> = ACTIONS.lines().collect();
     assert_eq!(actions.len(), want.len());
     for (action, line) in actions.iter().zip(&want) {

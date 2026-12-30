@@ -3,7 +3,10 @@
 use std::io;
 use std::path::{Path, PathBuf};
 
+use nethacked_data::ruleset::RulesetRef;
+
 use super::files::{safe_name, write_whole};
+use crate::host_store::scores_ruleset;
 use crate::topten::{insert_entry, parse_record, record_text, TopTenEntry};
 use crate::{AgentSession, EndSummary};
 
@@ -19,6 +22,20 @@ fn civil_date(secs: u64) -> (i32, u32) {
     let month = if mp < 10 { mp + 3 } else { mp - 9 };
     let year = yoe + era * 400 + i64::from(month <= 2);
     (year as i32, (year * 10_000 + month * 100 + day) as u32)
+}
+
+/// Where the record, `xlogfile` and the dumplogs of a game of `ruleset` are, in the data
+/// folder `dir`: `dir` itself for the original's rules, else `scores/<ruleset>` in it.
+pub fn scores_dir(dir: &Path, ruleset: &RulesetRef) -> PathBuf {
+    match scores_ruleset(ruleset) {
+        None => dir.to_path_buf(),
+        Some(name) => dir.join("scores").join(name),
+    }
+}
+
+/// [`scores_dir`] of the rules this game is played by.
+pub fn scores_dir_of(dir: &Path, session: &AgentSession) -> PathBuf {
+    scores_dir(dir, &session.world().ruleset_ref)
 }
 
 pub fn record_path(dir: &Path) -> PathBuf {
@@ -81,11 +98,13 @@ fn local_stamp() -> (i32, u32, u32) {
     stamp_of(utc_secs() + crate::host_time::system_offset().unwrap_or(0))
 }
 
-/// Give the session the year, the date and the record it ends against. Called
+/// Give the session the year, the date and the record of its rules that it ends against,
+/// from the data folder `dir`. Called
 /// again when the end flow starts: C takes the time in `really_done`.
 pub fn set_end_context(session: &mut AgentSession, dir: &Path) {
     let (year, date, time) = local_stamp();
-    session.set_end_context(year, date, read_record(dir));
+    let own = scores_dir_of(dir, session);
+    session.set_end_context(year, date, read_record(&own));
     session.set_end_time(time);
 }
 
@@ -160,12 +179,14 @@ fn write_dumplog(dir: &Path, name: &str, turn: u64, text: &str) -> io::Result<()
     }
 }
 
-/// Keeps what an end produced: the line of the record, that of `xlogfile` and the dumplog
-/// of the hero `name`.
-pub fn keep_end(dir: &Path, name: &str, turn: u64, summary: &EndSummary) -> io::Result<()> {
-    update_record(dir, &summary.record_line)?;
-    append_xlog(dir, &summary.xlog_line)?;
-    write_dumplog(dir, name, turn, &summary.dumplog)
+/// Keeps what the end of `session`'s game produced in the data folder `dir`, under its
+/// rules: the line of the record, that of `xlogfile` and the dumplog.
+pub fn keep_end(dir: &Path, session: &AgentSession, summary: &EndSummary) -> io::Result<()> {
+    let own = scores_dir_of(dir, session);
+    update_record(&own, &summary.record_line)?;
+    append_xlog(&own, &summary.xlog_line)?;
+    let view = session.view();
+    write_dumplog(&own, view.hero_name(), view.turn(), &summary.dumplog)
 }
 
 #[cfg(test)]

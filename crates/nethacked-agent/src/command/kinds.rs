@@ -65,6 +65,8 @@ pub enum Command {
     RushMove(Direction),
     Travel,
     Retravel,
+    /// `explore`, of the comfort rules alone (C has no such command).
+    Explore,
     InventoryBill,
     Offer,
     /// C `doinvoke` (`#invoke`, M-i).

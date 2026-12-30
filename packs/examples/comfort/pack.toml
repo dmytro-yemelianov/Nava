@@ -1,0 +1,5 @@
+id = "comfort"
+name = "Comfort"
+version = "0.1.0"
+base = "vanilla"
+description = "The original dungeon with less walking by hand: explore, journeys that cost nothing when there is no way, boulders pushed by count, gold picked up at a journey's end"

@@ -23,6 +23,10 @@ impl SimulationWorld {
             return self.after_pickup(after, events);
         }
         self.pickup_encumbrance = 0; // used by pickup_object()
+        let gold = self.gold_of_journey();
+        if !gold.is_empty() {
+            return self.auto_pickup(gold, after, events);
+        }
         if !self.plight.uswallow {
             if self.arrives_and_looks(events) {
                 return self.after_pickup(after, events);
@@ -54,10 +58,9 @@ impl SimulationWorld {
     // C: part of pickup.c pickup
     fn arrives_and_looks(&mut self, events: &mut Vec<GameEvent>) -> bool {
         let here = self.hero_coord();
-        let tile = self.level.get_tile(here);
-        let sunk = tile.is_lava() || (tile.is_pool() && !self.plight.uinwater);
         // no auto-pick if no-pick move, nothing there, or in a pool
-        if self.move_ctx.nopick || self.arena.items_at_floor(here).is_empty() || sunk {
+        if self.move_ctx.nopick || self.arena.items_at_floor(here).is_empty() || self.sunk_at(here)
+        {
             if self.mentions_decor() {
                 self.describe_decor(events);
             }
@@ -83,6 +86,13 @@ impl SimulationWorld {
             say(events, Messages::incapable_of_picking_up(self.locale));
         }
         only_looks || unable
+    }
+
+    /// Whether what lies at `at` is under lava, or under water that she is not in.
+    // C: part of pickup.c pickup
+    pub(crate) fn sunk_at(&self, at: Coord) -> bool {
+        let tile = self.level.get_tile(at);
+        tile.is_lava() || (tile.is_pool() && !self.plight.uinwater)
     }
 
     /// C `pickup(-count)` of a form that cannot pick up (`notake`): she only

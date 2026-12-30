@@ -74,6 +74,12 @@ pub struct MoveContext {
     pub nopick: bool,
     /// `context.mv`.
     pub mv: bool,
+    /// The command is a journey: gold may be picked up at its end (comfort rules).
+    #[serde(skip)]
+    pub journey: bool,
+    /// The command `explore` at work (comfort rules). It ends within its own step.
+    #[serde(skip)]
+    pub(crate) explore: Option<Box<crate::explore::Exploring>>,
     /// `iflags.travelcc`: the travel cache, `(-1, -1)` when empty (the default is `(0, 0)`).
     pub travelcc: (i16, i16),
     /// `gt.travelmap`: the squares travel has marked, `None` until `findtravelpath` makes it.

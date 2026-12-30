@@ -356,11 +356,15 @@ pub fn keymap_json() -> String {
 pub fn command_for_key_json(key: &str) -> String {
     let mut chars = key.chars();
     match (chars.next(), chars.next()) {
-        (Some(c), None) => command_for_key(c).map_or("null".into(), |cmd| {
-            serde_json::to_string(&cmd).unwrap_or_default()
-        }),
+        (Some(c), None) => key_json(command_for_key(c)),
         _ => "null".into(),
     }
+}
+
+fn key_json(cmd: Option<Command>) -> String {
+    cmd.map_or("null".into(), |cmd| {
+        serde_json::to_string(&cmd).unwrap_or_default()
+    })
 }
 
 /// What a key answers at a direction prompt (C `getdir`): `["West", -1, 0]`,
@@ -384,7 +388,11 @@ pub fn direction_for_key_json(key: &str) -> String {
 /// The `Command` of a C command name as JSON, or `{"Unknown": <engine text>}`.
 #[wasm_bindgen]
 pub fn command_for_name_json(name: &str, locale: &str) -> String {
-    match command_for_name(name.trim()) {
+    name_json(command_for_name(name.trim()), name, locale)
+}
+
+fn name_json(cmd: Option<Command>, name: &str, locale: &str) -> String {
+    match cmd {
         Some(cmd) => serde_json::to_string(&cmd).unwrap_or_default(),
         None => serde_json::json!({
             "Unknown": unknown_command_text(name.trim(), Locale::parse(locale))
@@ -396,12 +404,39 @@ pub fn command_for_name_json(name: &str, locale: &str) -> String {
 /// `[[key, text], ...]`: C's description of every bound key, localized.
 #[wasm_bindgen]
 pub fn help_json(locale: &str) -> String {
+    keys_help(default_keymap(), locale)
+}
+
+fn keys_help(keys: Vec<(char, Command)>, locale: &str) -> String {
     let locale = Locale::parse(locale);
-    let rows: Vec<(String, String)> = default_keymap()
+    let rows: Vec<(String, String)> = keys
         .into_iter()
         .map(|(k, c)| (k.to_string(), command_help(&c, locale)))
         .collect();
     serde_json::to_string(&rows).unwrap_or_default()
+}
+
+/// The three above under the rules of this game, which may add a command to C's.
+#[wasm_bindgen]
+impl WasmGameSession {
+    #[wasm_bindgen(js_name = keyCommand)]
+    pub fn key_command(&self, key: &str) -> String {
+        let mut chars = key.chars();
+        match (chars.next(), chars.next()) {
+            (Some(c), None) => key_json(self.session.command_for_key(c)),
+            _ => "null".into(),
+        }
+    }
+
+    #[wasm_bindgen(js_name = namedCommand)]
+    pub fn named_command(&self, name: &str, locale: &str) -> String {
+        name_json(self.session.command_for_name(name.trim()), name, locale)
+    }
+
+    #[wasm_bindgen(js_name = keysHelpJson)]
+    pub fn keys_help_json(&self, locale: &str) -> String {
+        keys_help(self.session.keymap(), locale)
+    }
 }
 
 #[cfg(test)]

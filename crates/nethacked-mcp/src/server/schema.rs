@@ -49,6 +49,8 @@ pub(crate) fn command_names() -> Vec<String> {
         "northwest",
     ];
     names.extend(ways.map(String::from));
+    // of the comfort rules alone: the tool's description says so
+    names.push(nethacked_agent::EXPLORE_NAME.to_string());
     names
 }
 

@@ -370,6 +370,7 @@ impl AgentSession {
             | Command::RushMove(_)
             | Command::Travel
             | Command::Retravel
+            | Command::Explore
             | Command::InventoryBill => self.talk_or_travel(cmd, answers),
             Command::Zap => self.zap(answers),
             Command::Inventory => self.inventory_menu(answers),

@@ -189,6 +189,7 @@ impl SimulationWorld {
         let ctx = &mut self.move_ctx;
         ctx.told.window.clear();
         (ctx.nopick, ctx.travel, ctx.travel1) = (false, false, false);
+        (ctx.journey, ctx.explore) = (false, None);
         let ml = &mut self.moveloop;
         if std::mem::take(&mut ml.interrupted) && matches!(action, ActionAst::Answer(_)) {
             ml.multi = 0; // nomul(0) before the question

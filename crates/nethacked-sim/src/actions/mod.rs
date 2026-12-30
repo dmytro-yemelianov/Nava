@@ -142,7 +142,11 @@ impl SimulationWorld {
         let action = self.travel_goal_picked(action);
         let movement_action = matches!(
             action,
-            ActionAst::Move(_) | ActionAst::Run(..) | ActionAst::Travel(_) | ActionAst::Retravel
+            ActionAst::Move(_)
+                | ActionAst::Run(..)
+                | ActionAst::Travel(_)
+                | ActionAst::Retravel
+                | ActionAst::Explore
         ) || self.step_asks();
         let turn_asked = self.turn_waits() && matches!(action, ActionAst::Answer(_));
         self.face_command(&action);

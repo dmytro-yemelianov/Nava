@@ -1,7 +1,7 @@
 //! Pure key helpers for the TUI: the local keys, the help text, the Ukrainian
 //! layout map. No terminal or world access, so it is unit-testable.
 
-use nethacked_agent::{command_help, default_keymap};
+use nethacked_agent::{command_help, Command};
 use nethacked_i18n::{t, Locale};
 
 /// Keys the terminal itself answers, beside F1 for its help. None of them is bound by
@@ -44,12 +44,12 @@ pub fn key_label(c: char) -> String {
     }
 }
 
-/// One help row per bound key (`default_keymap`, described by `command_help`),
-/// then the local keys.
-pub fn help_lines(locale: Locale) -> Vec<String> {
-    let bound = default_keymap()
-        .into_iter()
-        .map(|(key, cmd)| format!("{:<9}{}", key_label(key), command_help(&cmd, locale)));
+/// One help row per bound key of the game (`AgentSession::keymap`, described by
+/// `command_help`), then the local keys.
+pub fn help_lines(bound: &[(char, Command)], locale: Locale) -> Vec<String> {
+    let bound = bound
+        .iter()
+        .map(|(key, cmd)| format!("{:<9}{}", key_label(*key), command_help(cmd, locale)));
     let local = LOCAL_HELP
         .iter()
         .map(|(label, key)| format!("{label:<9}{}", t(key, locale)));
@@ -133,6 +133,7 @@ pub fn map_ukrainian_key(c: char) -> char {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use nethacked_agent::default_keymap;
 
     #[test]
     fn local_help_uses_registered_i18n_keys() {
@@ -180,7 +181,7 @@ mod tests {
     #[test]
     fn help_lists_every_bound_key() {
         for locale in [Locale::En, Locale::Uk] {
-            let lines = help_lines(locale);
+            let lines = help_lines(&default_keymap(), locale);
             for (key, cmd) in default_keymap() {
                 let row = format!("{:<9}{}", key_label(key), command_help(&cmd, locale));
                 assert!(lines.contains(&row), "help misses key {key:?} ({cmd:?})");
@@ -196,8 +197,8 @@ mod tests {
 
     #[test]
     fn the_shop_talk_and_travel_keys_are_listed_in_both_languages() {
-        let en = help_lines(Locale::En);
-        let uk = help_lines(Locale::Uk);
+        let en = help_lines(&default_keymap(), Locale::En);
+        let uk = help_lines(&default_keymap(), Locale::Uk);
         for key in ['p', '\u{e3}', 'G', 'g', 'H', '_', '\x1f', 'I'] {
             let row = |lines: &[String]| {
                 let label = format!("{:<9}", key_label(key));

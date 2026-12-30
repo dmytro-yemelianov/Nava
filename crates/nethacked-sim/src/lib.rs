@@ -35,6 +35,7 @@ pub mod events;
 mod exercise;
 mod experience;
 mod explode;
+mod explore;
 pub mod fmon;
 mod getpos;
 pub mod glow;

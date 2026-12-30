@@ -4,6 +4,7 @@
 
 use std::collections::BTreeMap;
 
+use nethacked_data::ruleset::RulesetRef;
 use nethacked_sim::GameEvent;
 use nethacked_types::Locale;
 
@@ -30,6 +31,24 @@ pub struct HostFiles {
     pub xlog: Option<String>,
 }
 
+fn ruleset_name(ruleset: &RulesetRef) -> String {
+    let plain = |c: char| match c.is_ascii_alphanumeric() || c == '-' {
+        true => c,
+        false => '_',
+    };
+    let name = format!("{}-{}", ruleset.id, ruleset.hash);
+    name.chars().map(plain).collect()
+}
+
+/// The name in the host's key or folder for the scores of `ruleset`, as that of its bones:
+/// two rulesets share no record. None for the original's, whose record, `xlogfile` and end
+/// files are where they always were.
+pub fn scores_ruleset(ruleset: &RulesetRef) -> Option<String> {
+    let original = RulesetRef::vanilla();
+    let same = ruleset.id == original.id && ruleset.hash == original.hash;
+    (!same).then(|| ruleset_name(ruleset))
+}
+
 /// The first line of a bones file, its header: it has the checksum of the rest.
 fn header(file: &str) -> String {
     file.split('\n').next().unwrap_or_default().into()
@@ -46,13 +65,12 @@ impl AgentSession {
     /// no bones. It has no `.` and no path, and no version: C's check of an older build's
     /// file is the header's.
     pub fn bones_ruleset(&self) -> String {
-        let ruleset = &self.world().ruleset_ref;
-        let plain = |c: char| match c.is_ascii_alphanumeric() || c == '-' {
-            true => c,
-            false => '_',
-        };
-        let name = format!("{}-{}", ruleset.id, ruleset.hash);
-        name.chars().map(plain).collect()
+        ruleset_name(&self.world().ruleset_ref)
+    }
+
+    /// [`scores_ruleset`] of this game's rules.
+    pub fn scores_ruleset(&self) -> Option<String> {
+        scores_ruleset(&self.world().ruleset_ref)
     }
 
     /// The `bonesid`s of the files the game was given or gave.

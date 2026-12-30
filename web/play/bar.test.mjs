@@ -30,6 +30,21 @@ test('the hall has its heroes, the pet, any hero and the saved games', () => {
   assert.deepEqual(b.pad.map((x) => [x.key, x.label]), [['p', 'pet: cat'], ['%', 'fruit: fig'], ['!', 'explore: off'], ['^', 'tutorial: on'], ['#', 'scores'], ['*', 'any'], ['1', 'Ann'], ['2', 'Bob']]);
 });
 
+test('the start of a game has a button for the rules when there are rules to choose', () => {
+  const hall = { pet: 'pet: cat', fruit: 'fruit: fig', explore: 'explore: off', tutorial: 'tutorial: on', scores: 'scores', saved: [] };
+  const plus = (b) => [...b.keys, ...b.pad].filter((k) => k.key === '+');
+  assert.deepEqual(plus(barFor(state({ mode: 'pick' }), words, { hall })), []);
+  assert.deepEqual(plus(barFor(state({ mode: 'pick' }), words, { hall: { ...hall, rules: 'Rules: Comfort' } })), [{ key: '+', label: 'Rules: Comfort' }]);
+  const choice = { yesno: true, rows: [], ...hall, rules: 'Rules: Comfort' };
+  assert.equal(plus(barFor(state({ mode: 'pick' }), words, { choice })).length, 1);
+});
+
+test('in play `explore` is a button only where the game offers it', () => {
+  const has = (actions) => barFor(state({ actions }), words).pad.some((k) => k.cmd === 'explore');
+  assert.equal(has([]), false);
+  assert.equal(has(['explore']), true);
+});
+
 test('the window of the keys turns its pages, whatever is under it', () => {
   assert.equal(barFor(state({}), words, { help: true }).kind, 'page');
 });
@@ -67,10 +82,11 @@ test('--More-- and a text window come before the question; the picker has no bar
 test('the choice of a character has a button for every row and answer', () => {
   const choice = { yesno: true, paged: false, rows: [], pet: 'pet', saved: ['Ann'] };
   const first = barFor(state({ mode: 'pick' }), words, { choice });
-  assert.deepEqual(first.keys.map((k) => k.key), ['y', 'n', 'a', 'q', '=', '%', '!', '^', '#', '1']);
+  assert.deepEqual(first.keys.map((k) => k.key), ['y', 'n', 'a', 'q']);
+  assert.deepEqual(first.pad.map((k) => k.key), ['=', '%', '!', '^', '#', '1']);
   const menu = barFor(state({ mode: 'pick' }), words, { choice: { ...choice, yesno: false, paged: true, rows: ['v', 'w'] } });
-  assert.deepEqual(menu.keys.map((k) => k.key), ['<', '>', 'Enter', 'Escape', '=', '%', '!', '^', '#', '1']);
-  assert.deepEqual(menu.pad.map((k) => k.key), ['v', 'w']);
+  assert.deepEqual(menu.keys.map((k) => k.key), ['<', '>', 'Enter', 'Escape']);
+  assert.deepEqual(menu.pad.map((k) => k.key), ['v', 'w', '=', '%', '!', '^', '#', '1']);
   // the fruit's name is typed in the line of a text question
   const typed = barFor(state({ mode: 'pick' }), words, { choice: { typing: 'fig' } });
   assert.deepEqual([typed.kind, keys(typed)], ['text', ['Enter', 'Escape']]);

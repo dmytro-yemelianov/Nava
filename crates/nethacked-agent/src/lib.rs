@@ -95,11 +95,11 @@ pub use command::{
 };
 pub use commands::{parse_action, parse_character, role_of, ActionArgs, ZAP_ENERGY};
 pub use getobj::{Answers, Fit, ItemPick};
-pub use host_store::{score_list, scores_asked, BonesChange, HostFiles};
+pub use host_store::{score_list, scores_asked, scores_ruleset, BonesChange, HostFiles};
 pub use kept::KeptOptions;
 pub use keymap::{
     command_for_key, command_for_name, command_help, default_keymap, direction_for_key,
-    unknown_command_text,
+    unknown_command_text, EXPLORE_KEY, EXPLORE_NAME,
 };
 pub use look::CursorTip;
 pub use menus::window::{MenuStep, MenuWindow};

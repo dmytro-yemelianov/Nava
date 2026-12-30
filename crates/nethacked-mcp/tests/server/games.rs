@@ -271,3 +271,62 @@ fn a_page_opened_while_the_armor_comes_off_can_be_left() {
         c.ok("command", json!({"game": game, "command": "search"}));
     }
 }
+
+#[test]
+fn explore_is_a_move_of_a_comfort_game_alone() {
+    let dir = Dir::new();
+    let example = concat!(env!("CARGO_MANIFEST_DIR"), "/../../packs/examples/comfort");
+    let mut config = config(&dir, false);
+    config.packs = Packs::new(None, &[example.into()]).unwrap();
+    let games = Games::new(config).unwrap();
+    let mut c = Client::new(crate::client::Transport::Direct(Box::new(games)), true);
+    let new = |c: &mut Client, args| c.ok("new_game", args)["game"].clone();
+    let comfort = new(&mut c, json!({"seed": 1, "pack": "comfort"}));
+    let turn = c.ok("command", json!({"game": comfort, "command": "explore"}));
+    assert_eq!(turn["outcome"], "done", "{turn}");
+    assert!(turn["moved"]["squares"].is_u64(), "{turn}");
+    assert!(turn["moved"].get("short_of").is_none(), "{turn}");
+
+    let vanilla = new(&mut c, json!({"seed": 1}));
+    let turn = c.ok("command", json!({"game": vanilla, "command": "explore"}));
+    assert_eq!(turn["outcome"], "refused", "{turn}");
+    assert_eq!(turn["messages"][0], "#explore: unknown extended command.");
+}
+
+#[test]
+fn a_comfort_game_keeps_scores_of_its_own_and_its_rules_when_opened_again() {
+    let dir = Dir::new();
+    let example = concat!(env!("CARGO_MANIFEST_DIR"), "/../../packs/examples/comfort");
+    let open = || {
+        let mut config = config(&dir, false);
+        config.packs = Packs::new(None, &[example.into()]).unwrap();
+        let games = Games::new(config).unwrap();
+        Client::new(crate::client::Transport::Direct(Box::new(games)), true)
+    };
+    let mut c = open();
+    let game = c.ok("new_game", json!({"seed": 1, "pack": "comfort"}))["game"].clone();
+    drop(c);
+    let mut c = open();
+    let turn = c.ok("command", json!({"game": game, "command": "explore"}));
+    assert_eq!(turn["outcome"], "done", "{turn}");
+    c.ok(
+        "command",
+        json!({"game": game, "command": "quit", "answers": ["y"]}),
+    );
+    let mut turn = c.ok("observe", json!({"game": game}));
+    while turn.get("ask").is_some() {
+        turn = c.ok("answer", json!({"game": game, "answers": [null]}));
+    }
+    assert_eq!(turn["outcome"], "ended", "{turn}");
+    drop(c);
+    let scores: Vec<_> = std::fs::read_dir(dir.0.join("scores")).unwrap().collect();
+    assert_eq!(scores.len(), 1);
+    let own = scores[0].as_ref().unwrap().path();
+    let name = own.file_name().unwrap().to_string_lossy().into_owned();
+    assert!(name.starts_with("comfort-"), "{name}");
+    assert!(std::fs::read_to_string(own.join("xlogfile"))
+        .unwrap()
+        .contains("Hero"));
+    assert!(!dir.0.join("xlogfile").exists());
+    assert!(!dir.0.join("record").exists());
+}

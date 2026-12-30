@@ -4,20 +4,22 @@
 import { state } from './state.js';
 import { STR, ROLES, PETS } from './strings.js';
 import { saves } from './saves.js';
-import { packBytes, seedNow } from './start.js';
-import { fruitName, exploreLabel, heroSession, nameLabel, tutorialLabel } from './choice.js';
+import { packBytes, rulesChosen, rulesWords, seedNow } from './start.js';
+import { fruitName, exploreLabel, heroSession, nameLabel, rulesLabel, tutorialLabel } from './choice.js';
 import { hallAct, hallHero, hallHints } from './hall-text.js';
 import { MOUSE } from './env.js';
 
-let at = 0, taking = false, made = null, bytes;
+let at = 0, taking = false, made = null, bytes, bytesOf = '';
 
 // The ruleset is there; without one the game's own is used, as a new game does.
 export async function hallReady() {
-  bytes = await packBytes().catch(() => null);
+  const id = rulesChosen();
+  const got = await packBytes().catch(() => null);
+  if (id === rulesChosen()) [bytes, bytesOf] = [got, id];
 }
 
 function heroes() {
-  const of = `${seedNow()} ${state.pet} ${nameLabel()}`;
+  const of = `${seedNow()} ${state.pet} ${bytesOf} ${nameLabel()}`;
   if (made?.of === of) return made.heroes;
   const list = ROLES.map(([role, label]) => {
     const s = heroSession(role, bytes);
@@ -35,12 +37,15 @@ function heroes() {
 export function hallShow(view) {
   // On a phone the bar's buttons say the rest.
   const hints = MOUSE.matches ? hallHints(STR, STR.pets[PETS[state.pet]], saves(), state.pickMessage, exploreLabel(), tutorialLabel()) : [state.pickMessage].filter(Boolean);
-  if (MOUSE.matches) hints.push(`& - ${nameLabel()}`);
+  const rules = rulesWords(STR);
+  // A low picture has no room for a line more: the rules stand beside the name, their note goes.
+  if (MOUSE.matches) hints.push(`& - ${nameLabel()}${rules ? `   + - ${rulesLabel()}` : ''}`);
+  if (MOUSE.matches && rules?.note && window.innerHeight * (window.devicePixelRatio || 1) >= 600) hints.push(rules.note);
   view.hall({ title: 'NetHackED', heroes: heroes(), hints }, at);
 }
 
 // What the bar's buttons say in the hall.
-export const hallBarData = () => ({ pet: `${STR.pet}: ${STR.pets[PETS[state.pet]]}`, fruit: `${STR.fruit}: ${fruitName()}`, saved: saves(), explore: exploreLabel(), tutorial: tutorialLabel(), scores: STR.scores });
+export const hallBarData = () => ({ pet: `${STR.pet}: ${STR.pets[PETS[state.pet]]}`, fruit: `${STR.fruit}: ${fruitName()}`, saved: saves(), explore: exploreLabel(), tutorial: tutorialLabel(), scores: STR.scores, rules: rulesLabel() });
 
 const wait = (ms) => new Promise((done) => { setTimeout(done, ms); });
 

@@ -51,10 +51,10 @@ pub const M3_STEP_ACTIONS: &[&str] = &[
 
 /// The talk, rush, travel and bill actions `step` takes besides `pay`:
 /// `chat`, `run` and `rush` take `direction`, `travel` takes `target`;
-/// `run<dir>` is the shifted walk key.
+/// `run<dir>` is the shifted walk key. `explore` is of the comfort rules.
 #[rustfmt::skip]
 pub const M5C_STEP_ACTIONS: &[&str] = &[
-    "chat", "run", "rush", "travel", "retravel", "inventorybill",
+    "chat", "run", "rush", "travel", "retravel", "inventorybill", "explore",
     "runwest", "runnorthwest", "runnorth", "runnortheast",
     "runeast", "runsoutheast", "runsouth", "runsouthwest",
 ];

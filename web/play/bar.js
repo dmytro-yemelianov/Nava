@@ -53,20 +53,22 @@ function promptBar(p, w, fp) {
 
 // Before the hall's portraits: `hall` is what the buttons of the pet, the fruit, the explore mode
 // and the scores say, and the saves.
-function hallBar({ pet, fruit, saved, explore, tutorial, scores }, w) {
+const rulesKey = (rules) => (rules ? [key('+', rules)] : []);
+
+function hallBar({ pet, fruit, saved, explore, tutorial, scores, rules }, w) {
   return bar('hall', [key('ArrowLeft', '←'), key('Enter', w.begin), key('ArrowRight', '→')],
-    [key('p', pet), key('%', fruit), key('!', explore), key('^', tutorial), key('#', scores), key('*', w.any), ...saved.map((name, i) => key(String(i + 1), name))]);
+    [key('p', pet), key('%', fruit), key('!', explore), key('^', tutorial), key('#', scores), ...rulesKey(rules), key('*', w.any), ...saved.map((name, i) => key(String(i + 1), name))]);
 }
 
 // The choice of a character: `choice` is what choice.js says it waits for.
-function choiceBar({ yesno, paged, rows, pet, fruit, saved, typing, explore, tutorial, scores }, w) {
+function choiceBar({ yesno, paged, rows, pet, fruit, saved, typing, explore, tutorial, scores, rules }, w) {
   if (typing !== undefined) return bar('text', [key('Enter', w.ok), key('Escape', w.esc)]);
   const answers = yesno ? [['y', w.yes], ['n', w.no], ['a', w.all], ['q', w.quit]] : [['Enter', w.ok], ['Escape', w.esc]];
   const turns = paged ? [key('<', '‹'), key('>', '›')] : [];
   return bar(
     'choice',
-    [...turns, ...answers.map(([k, l]) => key(k, l)), key('=', pet), key('%', fruit), key('!', explore), key('^', tutorial), key('#', scores), ...saved.map((name, i) => key(String(i + 1), name))],
-    rows.map((k) => key(k)),
+    [...turns, ...answers.map(([k, l]) => key(k, l))],
+    [...rows.map((k) => key(k)), key('=', pet), key('%', fruit), key('!', explore), key('^', tutorial), key('#', scores), ...rulesKey(rules), ...saved.map((name, i) => key(String(i + 1), name))],
   );
 }
 

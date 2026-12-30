@@ -29,6 +29,9 @@ impl SimulationWorld {
         if !self.move_ctx.nopick || self.move_ctx.travel {
             return false;
         }
+        if self.move_ctx.explore.is_some() && self.arena.actors[mtmp].is_tame {
+            return false; // the comfort rules' `explore` changes places with a pet
+        }
         let marked = matches!(self.glyph_at(at), Shown::Warning | Shown::Invisible);
         let m = &self.arena.actors[mtmp];
         if !self.canspotmon(m) && !marked {

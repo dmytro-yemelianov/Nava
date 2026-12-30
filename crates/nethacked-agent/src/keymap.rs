@@ -8,6 +8,43 @@ use nethacked_sim::options::{pad_key, Options};
 use nethacked_types::{Direction, Locale};
 
 use crate::command::Command;
+use crate::session::AgentSession;
+
+/// The key of `explore`, a command of the comfort rules; C binds nothing to it.
+pub const EXPLORE_KEY: char = '\'';
+
+/// The name of `explore`, matched whole: C's `exploremode` is another command.
+pub const EXPLORE_NAME: &str = "explore";
+
+/// What a game's rules add to C's keys and names. Under the original's rules each of these
+/// answers as the function of its name does.
+impl AgentSession {
+    /// Whether the game's rules have `explore`.
+    pub fn has_explore(&self) -> bool {
+        self.world().ruleset.mechanics.comfort.explore
+    }
+
+    /// [`command_for_key`] under this game's rules.
+    pub fn command_for_key(&self, key: char) -> Option<Command> {
+        let added = || (key == EXPLORE_KEY && self.has_explore()).then_some(Command::Explore);
+        command_for_key(key).or_else(added)
+    }
+
+    /// [`command_for_name`] under this game's rules.
+    pub fn command_for_name(&self, name: &str) -> Option<Command> {
+        let added = || (name == EXPLORE_NAME && self.has_explore()).then_some(Command::Explore);
+        command_for_name(name).or_else(added)
+    }
+
+    /// [`default_keymap`] under this game's rules.
+    pub fn keymap(&self) -> Vec<(char, Command)> {
+        let mut keys = default_keymap();
+        if self.has_explore() {
+            keys.push((EXPLORE_KEY, Command::Explore));
+        }
+        keys
+    }
+}
 
 /// The command bound to `key` (C `reset_commands`, number_pad off): a walk
 /// key of `sdir`, its capital (C `highc`, `do_run_<dir>`), its control key (C `do_rush_<dir>`), a count digit (C `parse`), else the `extcmdlist[]` key.
@@ -201,6 +238,9 @@ pub fn default_keymap() -> Vec<(char, Command)> {
 
 /// C's description of `cmd` (`extcmdlist[]`), localized.
 pub fn command_help(cmd: &Command, locale: Locale) -> String {
+    if *cmd == Command::Explore {
+        return Messages::explore_help(locale).into();
+    }
     let row = EXT_COMMANDS
         .iter()
         .find(|c| command_for_name(c.name).as_ref() == Some(cmd));

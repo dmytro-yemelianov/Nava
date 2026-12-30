@@ -29,9 +29,7 @@ pub(crate) fn asked_scores(dir: &Path, args: &[String], name: &str, locale: Loca
 
 /// Keep what the end produced; a failed write is said on the top line.
 fn keep_results(app: &mut App, dir: &Path, summary: &EndSummary) {
-    let view = app.session.view();
-    let (name, turn) = (view.hero_name().to_owned(), view.turn());
-    let results = keep_end(dir, &name, turn, summary);
+    let results = keep_end(dir, &app.session, summary);
     // the bones of the end's second half
     let _ = app.keeper.note(&mut app.session);
     if let Err(e) = results {

@@ -19,8 +19,8 @@ use crossterm::{
     terminal::{Clear, ClearType},
 };
 use nethacked_agent::{
-    command_for_name, pack_messages, unknown_command_text, yn_line, AgentSession, Answer, Command,
-    Prompt, PromptKind, Reply,
+    pack_messages, unknown_command_text, yn_line, AgentSession, Answer, Command, Prompt,
+    PromptKind, Reply,
 };
 use nethacked_i18n::{Locale, Messages};
 use std::cell::Cell;
@@ -118,7 +118,7 @@ pub(crate) fn run_extended(stdout: &mut Stdout, app: &mut App) -> io::Result<()>
     let name = line.trim();
     match name {
         "" => {}
-        _ => match command_for_name(name) {
+        _ => match app.session.command_for_name(name) {
             Some(cmd) => run_named(stdout, app, cmd)?,
             None => app.message = unknown_command_text(name, app.locale()),
         },

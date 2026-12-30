@@ -16,6 +16,7 @@ use crossterm::{
         LeaveAlternateScreen,
     },
 };
+use nethacked_agent::datadir::scores_dir;
 use nethacked_agent::{AgentSession, Chooser};
 use nethacked_data::ruleset::{Ruleset, RulesetRef};
 use nethacked_sim::options::{NewGameOptions, PlayMode};
@@ -28,6 +29,8 @@ mod chargen;
 mod clip;
 #[cfg(test)]
 mod clip_tests;
+#[cfg(test)]
+mod comfort_tests;
 mod cursor;
 #[cfg(test)]
 mod end_flow_tests;
@@ -205,7 +208,7 @@ fn open_session(
     let mut chooser = Chooser::new(args.seed, &args.name, pet, picks, args.locale);
     let mut screen = StartScreen {
         explore: args.explore,
-        scores: endgame::score_lines(&saves::data_dir(), args.locale),
+        scores: endgame::score_lines(&scores_dir(&saves::data_dir(), &ruleset_ref), args.locale),
     };
     if !choose(stdout, &mut chooser, &mut screen, args.locale)? {
         return Ok(Start::Left);
@@ -277,13 +280,15 @@ fn play(
 }
 
 /// `nethack -s`: the lines, on the terminal as it is; false when it was not asked for.
+/// `--pack` before `-s` lists the record of those rules, which have their own.
 // C: topten.c prscore
 fn print_scores(args: &TuiArgs) -> bool {
     let Some(asked) = &args.scores else {
         return false;
     };
     let name = saved_name(&args.name);
-    for line in endgame::asked_scores(&saves::data_dir(), asked, name, args.locale) {
+    let dir = scores_dir(&saves::data_dir(), &load_ruleset(args).1);
+    for line in endgame::asked_scores(&dir, asked, name, args.locale) {
         println!("{line}");
     }
     true

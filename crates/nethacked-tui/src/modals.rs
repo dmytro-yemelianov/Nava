@@ -163,8 +163,9 @@ pub(crate) fn show_item_list(
 }
 
 /// The key reference: every bound key from the engine's key map, then the local keys.
-pub(crate) fn show_help_modal(stdout: &mut Stdout, locale: Locale, seed: u64) -> io::Result<()> {
-    let mut rows = help_lines(locale);
+pub(crate) fn show_help_modal(stdout: &mut Stdout, app: &App) -> io::Result<()> {
+    let (locale, seed) = (app.session.view().locale(), app.seed);
+    let mut rows = help_lines(&app.session.keymap(), locale);
     rows.push(String::new());
     rows.push(t("tui.help_quit", locale).to_string());
     rows.push(format!("{}: {}", t("tui.seed", locale), seed));

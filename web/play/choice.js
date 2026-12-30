@@ -7,7 +7,7 @@ import { state } from './state.js';
 import { STR, PETS } from './strings.js';
 import { askName, keptName, nameAsked, nameDrop, nameKey, nameLines, nameText, setNameLine } from './name.js';
 import { saves } from './saves.js';
-import { seedNow } from './start.js';
+import { rulesWords, seedNow } from './start.js';
 import { choiceKeyOf, choiceScreen, turn } from './choice-text.js';
 
 let made = null, page = 0, begun = false, shown = null;
@@ -17,6 +17,10 @@ export const toggleExplore = () => { explore = !explore; };
 export const exploreOn = () => explore;
 export const exploreLabel = () => STR.explore(explore);
 export const tutorialLabel = () => STR.tutorial(tutorialAsked());
+export const rulesLabel = () => {
+  const rules = rulesWords(STR);
+  return rules && `${STR.rules}: ${rules.name}`;
+};
 // The fruit's name as typed (empty leaves C's default), and the line being typed, `from` what the
 // screen showed before.
 let fruit = '', line = null;
@@ -85,7 +89,9 @@ function frame() {
     `  ^ - ${tutorialLabel()}`,
     `  # - ${STR.scores}`,
     games && `  ${games}`,
-    state.packLabel && `  ${STR.pack}: ${state.packLabel}`,
+    rulesLabel() && `  + - ${rulesLabel()}`,
+    // on the first screen only: a long menu leaves no room
+    !begun && rulesWords(STR)?.note && `      ${rulesWords(STR).note}`,
   ].filter((l, i) => i === 0 || l);
   if (!begun) foot.push('', `  ${STR.pickHint}`, ...(pixel ? [`  ${STR.displayKeys}`] : []));
   return { title: titleRows(), foot, message: state.pickMessage, of: STR.pageOf };
@@ -197,6 +203,7 @@ export function choiceBarData() {
     explore: exploreLabel(),
     tutorial: tutorialLabel(),
     scores: STR.scores,
+    rules: rulesLabel(),
     saved: saves(),
   };
 }

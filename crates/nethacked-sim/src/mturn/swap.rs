@@ -141,6 +141,7 @@ impl SimulationWorld {
             Messages::you_frighten(&who, self.locale)
         };
         say(events, &line);
+        self.explore_minds_no_line();
         self.swapped_into_danger(mon, events);
         self.earth_sense(events); // domove_core's `u_on_newpos` comes after the swap
         true

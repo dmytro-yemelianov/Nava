@@ -15,8 +15,9 @@ import { setEndContext, downloadDumplog, scoreLines } from './records.js';
 import { giveBones } from './bones.js';
 import { savedPack } from './saved-pack.js';
 import { latinKey } from './layout.js';
-import { forgetSeed, startClock, packBytes } from './start.js';
+import { forgetSeed, startClock, packBytes, listPacksBuilt, nextRules, rulesChosen } from './start.js';
 import { askFruit, toggleExplore, choiceBegun, choiceDrop, choiceKey, choicePet, choiceRole, choiceSession, exploreOn, lineTyping, savesOpen } from './choice.js';
+import { hallReady } from './hall.js';
 import { fpCommand, fpDying, fpHallKey, fpHallShown, fpHurry, fpKey, fpSmall, fpStart, fpToggle } from './fp.js';
 import { soundKey } from './sound.js';
 import { splashKey, splashStart } from './splash.js';
@@ -30,7 +31,6 @@ function takeHero(i) {
   draw();
 }
 
-const packParam = params.get('pack');
 let starting = false; // a choice or a saved game is taken and its ruleset is on its way
 
 async function startGame() {
@@ -39,6 +39,7 @@ async function startGame() {
     try {
       state.session = choiceSession(await packBytes());
       state.message = '';
+      state.packLabel = rulesChosen();
     } catch (e) {
       state.session = choiceSession(null);
       state.message = STR.packFail(e.message || e);
@@ -180,9 +181,24 @@ function keepSaveKey(key) {
 
 // The list of scores over the start screen; a key turns its pages, then goes back.
 function openScores() {
-  state.overlayNext = [];
-  openPages(pagesOf(scoreLines()));
-  state.mode = 'scores';
+  const show = (rules) => {
+    state.overlayNext = [];
+    openPages(pagesOf(scoreLines(rules)));
+    state.mode = 'scores';
+  };
+  if (!rulesChosen()) return show('');
+  // the chosen rules' name is their pack's to tell; keys wait for it
+  starting = true;
+  packBytes()
+    .then((bytes) => show(wasm.WasmPack.fromNhpack(bytes).scoresRuleset()))
+    .catch((e) => { state.pickMessage = STR.packFail(e.message || e); })
+    .finally(() => { starting = false; draw(); });
+}
+
+// `+`: the next ruleset for the game to come; the hall's portraits are of its heroes.
+function chooseRules() {
+  nextRules();
+  hallReady().then(draw);
 }
 
 // A key of the start screen: a saved game, the pet, else the choice of a character. `p` changes
@@ -196,6 +212,7 @@ function pickKey(key) {
   if (key === '%') return askFruit();
   if (key === '!') return toggleExplore();
   if (key === '^') return toggleTutorial();
+  if (key === '+') return chooseRules();
   if (key === '#') return openScores();
   if (key === '=' || (key === 'p' && !choiceBegun())) {
     state.pet = (state.pet + 1) % PETS.length;
@@ -253,7 +270,6 @@ function modalKey(key) {
 }
 
 function endGame() {
-  state.packLabel = packParam ?? ''; // of the game to come
   state.mode = 'pick';
   state.session = null;
 }
@@ -343,7 +359,7 @@ if (pixel) {
   requestAnimationFrame(loop);
 }
 
-if (packParam) state.packLabel = packParam;
+listPacksBuilt().then(draw);
 splashStart(draw);
 draw();
 fpStart(draw, takeHero);

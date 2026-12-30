@@ -10,6 +10,7 @@ const send = (name, detail) => window.dispatchEvent(new CustomEvent(name, { deta
 // The key a command is bound to, as the help shows it; '' for none.
 let keys = null;
 export function keyOfCommand(name) {
+  if (name === 'explore') return "'"; // of the comfort rules, which C's table has not
   keys ??= Object.entries(JSON.parse(wasm.keymap_json())).map(([k, c]) => [JSON.stringify(c), keyLabel(k)]);
   const command = wasm.command_for_name_json(name, LANG);
   return keys.find(([c]) => c === command)?.[1] ?? '';

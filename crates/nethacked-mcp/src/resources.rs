@@ -2,7 +2,7 @@
 //! and the list of the commands. Read-only and apart from the games.
 
 use crate::rpc::INVALID_PARAMS;
-use nethacked_agent::command_for_name;
+use nethacked_agent::{command_for_name, EXPLORE_NAME};
 use serde_json::{json, Value};
 
 /// The older revisions' code for a `uri` that names no resource; 2026-07-28 has
@@ -58,7 +58,10 @@ fn commands() -> String {
         .iter()
         .filter(|c| named(c.name))
         .map(|c| json!({ "name": c.name, "description": c.description }));
-    json!(rows.collect::<Vec<_>>()).to_string()
+    let comfort = "walk to what you have not seen; only under rules that have it, \
+                   as the comfort pack";
+    let added = json!({ "name": EXPLORE_NAME, "description": comfort });
+    json!(rows.chain([added]).collect::<Vec<_>>()).to_string()
 }
 
 fn entry(uri: &str, name: &str, about: &str, size: usize) -> Value {
