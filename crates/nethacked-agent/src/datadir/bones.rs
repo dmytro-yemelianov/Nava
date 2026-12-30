@@ -1,14 +1,14 @@
-//! The bones beside the options: `<data dir>/bones/<ruleset>/<bonesid>`, one file for a
-//! level (C's bones files). The terminal only moves them; the engine reads and makes them.
+//! The bones of the data folder: `<data dir>/bones/<ruleset>/<bonesid>`, one file for a
+//! level (C's bones files). A program only moves them; the engine reads and makes them.
 
 use std::collections::BTreeMap;
 use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};
 
-use nethacked_agent::{AgentSession, BonesChange};
+use crate::{AgentSession, BonesChange};
 
 /// The folder of the bones under the data directory `dir`.
-pub(crate) fn folder(dir: &Path) -> PathBuf {
+pub fn folder(dir: &Path) -> PathBuf {
     dir.join("bones")
 }
 
@@ -47,7 +47,7 @@ fn headers(folder: &Path) -> BTreeMap<String, String> {
 /// may have taken a file or made one. It runs before every command, for C opens a bones
 /// file when the level is made (bones.c getbones).
 // decided: two games that reach one level within one command can both load its bones
-pub(crate) fn sync(session: &mut AgentSession, dir: &Path) {
+pub fn sync(session: &mut AgentSession, dir: &Path) {
     keep(session, dir);
     let folder = folder(dir).join(session.bones_ruleset());
     let found = headers(&folder);
@@ -91,7 +91,7 @@ fn delete_taken(path: &Path, header: &str) {
 
 /// Deletes the bones the game took and writes those it made. A file that cannot be
 /// written is no bones, as in C: the game goes on.
-pub(crate) fn keep(session: &mut AgentSession, dir: &Path) {
+pub fn keep(session: &mut AgentSession, dir: &Path) {
     let folder = folder(dir).join(session.bones_ruleset());
     for change in session.bones_changes() {
         let BonesChange {
@@ -112,7 +112,7 @@ pub(crate) fn keep(session: &mut AgentSession, dir: &Path) {
 
 /// Deletes the largest bones file of `dir`, of whatever ruleset, to make room for a save;
 /// false when there is none.
-pub(crate) fn make_room(dir: &Path) -> bool {
+pub fn make_room(dir: &Path) -> bool {
     let inside = |dir: &Path| std::fs::read_dir(dir).into_iter().flatten().flatten();
     let rulesets = inside(&folder(dir)).map(|e| e.path());
     let sized = rulesets
@@ -125,16 +125,16 @@ pub(crate) fn make_room(dir: &Path) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::saves::write_save;
+    use crate::datadir::write_whole;
 
     /// A data directory with the bones of level 3, and a second game started over it.
     fn two_games(name: &str) -> (PathBuf, PathBuf, AgentSession, AgentSession) {
-        let dir = std::env::temp_dir().join(format!("nh-tui-{name}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("nh-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let mut first = AgentSession::new(3).unwrap();
         let folder = folder(&dir).join(first.bones_ruleset());
-        write_save(&folder.join("D0.3"), b"head\nbody").unwrap();
-        write_save(&folder.join("note"), b"not bones").unwrap();
+        write_whole(&folder.join("D0.3"), b"head\nbody").unwrap();
+        write_whole(&folder.join("note"), b"not bones").unwrap();
         let mut second = AgentSession::new(4).unwrap();
         sync(&mut first, &dir);
         sync(&mut second, &dir);

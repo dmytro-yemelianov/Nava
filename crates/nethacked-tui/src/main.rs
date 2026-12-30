@@ -24,7 +24,6 @@ use std::sync::Arc;
 
 mod app;
 mod args;
-mod bones_files;
 mod chargen;
 mod clip;
 #[cfg(test)]
