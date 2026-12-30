@@ -274,10 +274,9 @@ impl Games {
         turn.put_first(Vec::new(), std::mem::take(&mut game.greeting));
         game.behind = true;
         if turn.outcome == Outcome::Ended {
-            let name = game.session().view().hero_name().to_string();
             let recorded = game.seat.summary().filter(|_| game.meta.branch.is_none());
-            if let Some(summary) = recorded {
-                if let Err(e) = keep_end(&dir, &name, turn.state.turn, summary) {
+            if let Some(summary) = recorded.cloned() {
+                if let Err(e) = keep_end(&dir, game.session(), &summary) {
                     turn.messages
                         .push(format!("The record was not written: {e}"));
                 }

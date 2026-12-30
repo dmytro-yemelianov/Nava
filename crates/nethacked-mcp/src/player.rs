@@ -7,7 +7,7 @@ use std::path::PathBuf;
 use std::rc::Rc;
 
 use nethacked_agent::batch::fnv_hex;
-use nethacked_agent::datadir::{read_record, set_end_context_at, BonesGiven};
+use nethacked_agent::datadir::{read_record, scores_dir, set_end_context_at, BonesGiven};
 use nethacked_agent::{choose_new_game, record_text, AgentSession, KeptOptions};
 use nethacked_data::ruleset::{Ruleset, RulesetRef};
 use nethacked_types::Locale;
@@ -33,7 +33,7 @@ pub(crate) type Shared = Rc<RefCell<Given>>;
 fn end_context(session: &mut AgentSession, given: &Shared) {
     let mut given = given.borrow_mut();
     let record = match &given.dir {
-        Some(dir) => record_text(&read_record(dir)),
+        Some(dir) => record_text(&read_record(&scores_dir(dir, &session.world().ruleset_ref))),
         None => given.record.clone().unwrap_or_default(),
     };
     set_end_context_at(session, given.at, &record);

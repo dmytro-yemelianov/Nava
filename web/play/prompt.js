@@ -156,7 +156,7 @@ export function beginEnd() {
 
 // C `topten`: the record is updated and the dumplog offered; a key starts over.
 function ended(summary) {
-  const failed = keepScore(summary); // C: topten.c "Cannot write record file"
+  const failed = keepScore(summary, state.session.scoresRuleset); // C: topten.c "Cannot write record file"
   if (failed) state.messages = [...state.messages, `${STR.recordFail(failed)} ${state.session.moreLabel()}`];
   state.over = { dumplog: summary.dumplog, name: heroName() };
   state.overlay = null;

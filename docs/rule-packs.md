@@ -210,6 +210,8 @@ timeout_at_start = 600
 
 The calculators of the handbook show the original's rules, not a pack's.
 
+A game under a pack keeps bones, a record of scores, `xlogfile` and end files of its own, apart from the original's: in the data folder `scores/<pack>-<hash>/`, on the page in keys of their own. `nethacked --pack <pack> -s` lists such a record. The `--pack` stands before `-s`.
+
 | Name | The original's | What it is |
 |---|---|---|
 | `prices.asked_from_dunce_or_tourist` | `{ num = 4, den = 3 }` | factor on what is asked of a dunce or a tourist |

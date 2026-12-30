@@ -155,6 +155,29 @@ mod tests {
     }
 
     #[test]
+    fn a_comfort_game_keeps_its_rules_and_the_name_of_its_scores() {
+        let pack = |file: &str| {
+            let at = concat!(env!("CARGO_MANIFEST_DIR"), "/../../packs/examples/comfort");
+            std::fs::read_to_string(format!("{at}/{file}")).unwrap()
+        };
+        let files = serde_json::json!({
+            "pack.toml": pack("pack.toml"),
+            "mechanics.toml": pack("mechanics.toml"),
+        });
+        let pack = WasmPack::from_files_impl(&files.to_string()).unwrap();
+        let kept = WasmGameSession::new_with_pack(7, "wizard", "human", "T", &pack).unwrap();
+        let (rules, of) = pack.ruleset_and_ref();
+        let mut back = restore_inner(&kept.save_bytes(), rules, &of).unwrap();
+        let back = back.take_session().unwrap();
+        assert_eq!(back.key_command("'"), "\"explore\"");
+        assert!(back.scores_ruleset().starts_with("comfort-"));
+        assert_eq!(back.scores_ruleset(), pack.scores_ruleset());
+        let original = WasmGameSession::new_with_character(7, "wizard", "human", "T").unwrap();
+        assert_eq!(original.scores_ruleset(), "");
+        assert_eq!(original.key_command("'"), "null");
+    }
+
+    #[test]
     fn save_and_restore_round_trip() {
         let mut s = WasmGameSession::new_with_character(7, "wizard", "human", "T").unwrap();
         let out: serde_json::Value =

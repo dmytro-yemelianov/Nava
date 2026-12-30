@@ -11,7 +11,8 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nh-rules-'));
 fs.mkdirSync(path.join(dir, 'pkg'));
 fs.writeFileSync(
   path.join(dir, 'pkg', 'nethacked_wasm.js'),
-  "export default async () => {}; export const uiStringsJson = () => JSON.stringify({ role: {}, race: {} });",
+  "export default async () => {}; export const uiStringsJson = () => JSON.stringify({ role: {}, race: {} });" +
+    "export const recordUpdate = (old, line) => old + line;",
 );
 const base = pathToFileURL(dir).href + '/';
 globalThis.document = {
@@ -21,6 +22,8 @@ globalThis.document = {
 };
 globalThis.window = { addEventListener() {}, innerWidth: 800, innerHeight: 600 };
 globalThis.location = { search: '' };
+const stored = new Map();
+globalThis.localStorage = { getItem: (k) => stored.get(k) ?? null, setItem: (k, v) => stored.set(k, v) };
 const index = [{ id: 'comfort', title: 'Comfort', file: 'comfort.nhpack' }, { id: 'other', title: 'Other', file: 'other.nhpack' }];
 globalThis.fetch = async (url) => ({
   json: async () => index,
@@ -29,6 +32,7 @@ globalThis.fetch = async (url) => ({
 
 const { listPacksBuilt, nextRules, packBytes, rulesChosen, rulesWords } = await import('./start.js');
 const { STR } = await import('./strings.js');
+const { keepScore, readRecord } = await import('./records.js');
 
 test('the original is chosen first, and the packs follow in turn with their names', async () => {
   assert.equal(rulesWords(STR), null); // nothing to choose before the list is there
@@ -46,4 +50,12 @@ test('the original is chosen first, and the packs follow in turn with their name
   assert.equal(new TextDecoder().decode(await packBytes()), 'other.nhpack');
   nextRules();
   assert.equal(rulesChosen(), '');
+});
+
+test("each ruleset has its record and xlogfile, and the original's keys are as they were", () => {
+  assert.equal(keepScore({ record_line: 'a\n', xlog_line: 'x\n' }), null);
+  assert.equal(keepScore({ record_line: 'b\n', xlog_line: 'y\n' }, 'comfort-0123'), null);
+  assert.deepEqual([...stored.keys()].sort(), ['nethacked.record', 'nethacked.record.comfort-0123', 'nethacked.xlog', 'nethacked.xlog.comfort-0123']);
+  assert.equal(readRecord(), 'a\n');
+  assert.equal(readRecord('comfort-0123'), 'b\n');
 });

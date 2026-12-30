@@ -164,6 +164,12 @@ impl WasmPack {
         }
     }
 
+    /// [`WasmGameSession::scores_ruleset`] of a game on this pack.
+    #[wasm_bindgen(js_name = scoresRuleset)]
+    pub fn scores_ruleset(&self) -> String {
+        nethacked_agent::scores_ruleset(&self.rref).unwrap_or_default()
+    }
+
     #[wasm_bindgen(js_name = manifestJson)]
     pub fn manifest_json(&self) -> String {
         serde_json::to_string(&self.nhpack.manifest).expect("manifest json")

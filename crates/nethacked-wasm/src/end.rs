@@ -33,6 +33,13 @@ impl WasmGameSession {
         self.session.bones_ruleset()
     }
 
+    /// The ruleset's part of the key of the page's record and `xlogfile`; empty for the
+    /// original's rules, whose keys have none.
+    #[wasm_bindgen(getter, js_name = scoresRuleset)]
+    pub fn scores_ruleset(&self) -> String {
+        self.session.scores_ruleset().unwrap_or_default()
+    }
+
     /// Brings one level's bones to what the page stores now; no `file` when it stores
     /// none.
     #[wasm_bindgen(js_name = syncBones)]

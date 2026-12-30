@@ -181,9 +181,18 @@ function keepSaveKey(key) {
 
 // The list of scores over the start screen; a key turns its pages, then goes back.
 function openScores() {
-  state.overlayNext = [];
-  openPages(pagesOf(scoreLines()));
-  state.mode = 'scores';
+  const show = (rules) => {
+    state.overlayNext = [];
+    openPages(pagesOf(scoreLines(rules)));
+    state.mode = 'scores';
+  };
+  if (!rulesChosen()) return show('');
+  // the chosen rules' name is their pack's to tell; keys wait for it
+  starting = true;
+  packBytes()
+    .then((bytes) => show(wasm.WasmPack.fromNhpack(bytes).scoresRuleset()))
+    .catch((e) => { state.pickMessage = STR.packFail(e.message || e); })
+    .finally(() => { starting = false; draw(); });
 }
 
 // `+`: the next ruleset for the game to come; the hall's portraits are of its heroes.
