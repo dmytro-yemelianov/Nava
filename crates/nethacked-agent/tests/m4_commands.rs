@@ -1,14 +1,12 @@
 //! M4 A0: the wiring of the identification commands. C's keys reach their
 //! commands, each M4 text action reaches its `ActionAst` and has its rules,
-//! JSON-RPC takes every name of `M4_STEP_ACTIONS`, and the `stage`
+//! the text names are those of `M4_STEP_ACTIONS`, and the `stage`
 //! action sets the knowledge bits.
 //!
 //! C reference: `cmd.c extcmdlist[]` (`known` cmd.c:1750, `knownclass`
 //! cmd.c:1752, `call` cmd.c:1687, `name` cmd.c:1773, `adjust` cmd.c:1673,
 //! `inventtype` cmd.c:1742).
 
-use nethacked_agent::commands::action_args_from_json;
-use nethacked_agent::jsonrpc::handle_jsonrpc_request;
 use nethacked_agent::step_names::M4_STEP_ACTIONS;
 use nethacked_agent::{
     command_for_key, command_for_name, default_keymap, ActionArgs, AgentSession, Command, Reply,
@@ -16,7 +14,6 @@ use nethacked_agent::{
 use nethacked_i18n::Messages;
 use nethacked_sim::{ActionAst, Coord, GameEvent};
 use nethacked_types::Locale;
-use serde_json::json;
 
 const KEYS: &[(char, &str, Command)] = &[
     ('\\', "known", Command::Discoveries),
@@ -192,41 +189,6 @@ fn no_m4_action_or_command_says_not_yet() {
         }
         assert_eq!(s.get_observation().turn, turn, "{cmd:?} took time");
     }
-}
-
-#[test]
-fn jsonrpc_accepts_every_m4_name() {
-    for (name, a, _) in cases() {
-        let mut call = json!({"action": name, "text": a.text});
-        if let Some(i) = a.index {
-            call["index"] = json!(i);
-        }
-        let mut s = AgentSession::new(42).unwrap();
-        let req = json!({"jsonrpc":"2.0","id":2,"method":"nethacked.step","params":call});
-        let r = handle_jsonrpc_request(&mut s, &req.to_string()).unwrap();
-        assert!(r.get("result").is_some(), "jsonrpc {name}: {r}");
-    }
-}
-
-/// GR1-24: half a position is an error.
-#[test]
-fn call_floor_takes_a_whole_position_or_none() {
-    let call = |args: serde_json::Value| action_args_from_json(&args, None);
-    for half in [
-        json!({"action":"call_floor","text":"odd","x":14}),
-        json!({"action":"call_floor","text":"odd","y":9}),
-        json!({"action":"call_floor","text":"odd","target_x":14}),
-    ] {
-        assert!(call(half.clone()).is_err(), "{half}");
-    }
-    let whole = call(json!({"action":"call_floor","text":"odd","x":14,"y":9})).unwrap();
-    assert_eq!(whole.target, Some((14, 9)));
-    assert_eq!(
-        call(json!({"action":"call_floor","text":"odd"}))
-            .unwrap()
-            .target,
-        None
-    );
 }
 
 /// GR2-28: the number of `rename_discovery` is the row's place in `disco[]`

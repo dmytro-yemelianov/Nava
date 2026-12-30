@@ -1,8 +1,7 @@
-//! M7a F1: the questions of magic through the text actions, MCP and
-//! JSON-RPC: cast, jump, engrave (and add to it), dip, break a wand, write with
+//! M7a F1: the questions of magic through the text actions:
+//! cast, jump, engrave (and add to it), dip, break a wand, write with
 //! the marker, the spell list.
 
-use nethacked_agent::jsonrpc::handle_jsonrpc_request;
 use nethacked_agent::{parse_new_game, ActionArgs, AgentSession};
 use serde_json::{json, Value};
 
@@ -107,13 +106,6 @@ fn filled(case: &Case, s: &AgentSession, args: &str) -> Value {
     serde_json::from_str(&args).unwrap()
 }
 
-type Step = fn(&mut AgentSession, &str, Value) -> Value;
-
-fn with_action(action: &str, mut args: Value) -> Value {
-    args["action"] = action.into();
-    args
-}
-
 fn by_name(s: &mut AgentSession, action: &str, args: Value) -> Value {
     let args = ActionArgs {
         index: args["index"].as_u64().map(|i| i as usize),
@@ -123,25 +115,15 @@ fn by_name(s: &mut AgentSession, action: &str, args: Value) -> Value {
     json!(s.step_named(action, &args).unwrap())
 }
 
-fn by_jsonrpc(s: &mut AgentSession, action: &str, args: Value) -> Value {
-    let req = json!({"jsonrpc":"2.0","id":1,"method":"nethacked.step",
-        "params": with_action(action, args)});
-    let r = handle_jsonrpc_request(s, &req.to_string()).unwrap();
-    assert!(r.get("error").is_none(), "{r}");
-    r["result"].clone()
-}
-
 #[test]
-fn the_text_transports_ask_and_answer() {
-    for step in [by_name as Step, by_jsonrpc] {
-        for case in &CASES {
-            let mut s = session(case);
-            for (i, (action, args)) in case.steps.iter().enumerate() {
-                let args = filled(case, &s, args);
-                let obs = step(&mut s, action, args);
-                let asked = !obs["question"].is_null();
-                assert_eq!(asked, case.asks.contains(&i), "{action}: {obs}");
-            }
+fn the_text_actions_ask_and_answer() {
+    for case in &CASES {
+        let mut s = session(case);
+        for (i, (action, args)) in case.steps.iter().enumerate() {
+            let args = filled(case, &s, args);
+            let obs = by_name(&mut s, action, args);
+            let asked = !obs["question"].is_null();
+            assert_eq!(asked, case.asks.contains(&i), "{action}: {obs}");
         }
     }
 }

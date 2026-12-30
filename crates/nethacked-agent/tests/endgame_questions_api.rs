@@ -1,9 +1,8 @@
 //! M6c F1: the endgame's questions (music.c `do_play_instrument`, apply.c
-//! `use_candle`, do.c `doup`) through the command API, the text actions, MCP,
-//! and JSON-RPC; what `apply`, `read` and the altar offer; the look at
-//! the endgame's squares; and the ascension through the command API.
+//! `use_candle`, do.c `doup`) through the command API and the text actions;
+//! what `apply`, `read` and the altar offer; the look at the endgame's
+//! squares; and the ascension through the command API.
 
-use nethacked_agent::jsonrpc::handle_jsonrpc_request;
 use nethacked_agent::{ActionArgs, AgentSession, Answer, Command, PromptKind, Reply};
 use nethacked_i18n::Locale;
 use nethacked_sim::Coord;
@@ -78,8 +77,6 @@ fn index_of(s: &AgentSession) -> Option<usize> {
     Some(s.inventory().len() - 1)
 }
 
-type Step = fn(&mut AgentSession, &str, Value) -> Value;
-
 fn by_name(s: &mut AgentSession, action: &str, args: Value) -> Value {
     let args = ActionArgs {
         index: args["index"].as_u64().map(|i| i as usize),
@@ -89,34 +86,20 @@ fn by_name(s: &mut AgentSession, action: &str, args: Value) -> Value {
     json!(s.step_named(action, &args).unwrap())
 }
 
-fn with_action(action: &str, mut args: Value) -> Value {
-    args["action"] = action.into();
-    args
-}
-
-fn by_jsonrpc(s: &mut AgentSession, action: &str, args: Value) -> Value {
-    let req = json!({"jsonrpc":"2.0","id":1,"method":"nethacked.step",
-        "params": with_action(action, args)});
-    let r = handle_jsonrpc_request(s, &req.to_string()).unwrap();
-    assert!(r.get("error").is_none(), "{r}");
-    r["result"].clone()
-}
-
 #[test]
-fn the_text_transports_answer_each_question() {
-    let transports: [Step; 2] = [by_name, by_jsonrpc];
-    for (step, locale) in transports.into_iter().zip(LOCALES.into_iter().cycle()) {
+fn the_text_actions_answer_each_question() {
+    for locale in LOCALES {
         for case in &CASES {
             let mut s = staged(case.stage, locale);
             let args = match case.action {
                 "apply" | "read" => json!({ "index": index_of(&s) }),
                 _ => json!({}),
             };
-            let mut obs = step(&mut s, case.action, args);
+            let mut obs = by_name(&mut s, case.action, args);
             for answer in case.answers {
                 let asked = obs["question"]["text"].as_str().expect(case.action);
                 assert!(!asked.is_empty());
-                obs = step(&mut s, "answer", json!({ "text": answer }));
+                obs = by_name(&mut s, "answer", json!({ "text": answer }));
             }
             assert!(obs["question"].is_null(), "{}: {obs}", case.action);
         }

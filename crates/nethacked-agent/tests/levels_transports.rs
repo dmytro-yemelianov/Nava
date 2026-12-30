@@ -1,8 +1,7 @@
-//! The overview and a level's name over each transport: the question comes
+//! The overview and a level's name by the text actions: the question comes
 //! with the observation, and the `answer` action gives the name.
 
-use nethacked_agent::{handle_jsonrpc_request, AgentSession};
-use serde_json::json;
+use nethacked_agent::AgentSession;
 
 const ASKS: &str = "What do you want to call this dungeon level?";
 
@@ -30,17 +29,5 @@ fn over_the_text_actions() {
         };
         let obs = s.step_named(name, &args).expect(name);
         serde_json::to_string(&obs).unwrap()
-    });
-}
-
-#[test]
-fn over_json_rpc() {
-    let mut s = session();
-    name_and_read(|name, text| {
-        let request = json!({"jsonrpc": "2.0", "id": 1, "method": "nethacked.step",
-            "params": {"action": name, "text": text}});
-        let reply = handle_jsonrpc_request(&mut s, &request.to_string()).expect("a reply");
-        assert!(reply.get("error").is_none(), "{reply}");
-        reply.to_string()
     });
 }

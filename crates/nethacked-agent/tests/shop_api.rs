@@ -1,11 +1,10 @@
 //! Card A1: shops, temples and vaults staged, the questions of a shop, and the talk, travel
 //! and bill commands on every API.
 
-use nethacked_agent::jsonrpc::handle_jsonrpc_request;
 use nethacked_agent::step_names::M5C_STEP_ACTIONS;
 use nethacked_agent::{
-    command_for_key, command_for_name, default_keymap, AgentSession, Answer, Command, PromptKind,
-    Reply,
+    command_for_key, command_for_name, default_keymap, ActionArgs, AgentSession, Answer, Command,
+    PromptKind, Reply,
 };
 use nethacked_dungeon::room::rtype::{SHOPBASE, TEMPLE, VAULT};
 use nethacked_sim::question::QuestionKind;
@@ -303,25 +302,26 @@ fn the_new_commands_ask_their_direction_or_goal() {
     }
 }
 
-fn args_of(name: &str) -> Value {
-    match name {
-        "travel" => json!({"action": name, "x": 3, "y": 3}),
-        _ => json!({"action": name, "direction": "east"}),
+fn args_of(s: &AgentSession, name: &str) -> ActionArgs {
+    let travel = name == "travel";
+    ActionArgs {
+        target: travel.then_some((3, 3)),
+        direction: (!travel).then(|| "east".into()),
+        player: s.player_coord(),
+        ..Default::default()
     }
 }
 
 #[test]
-fn json_rpc_knows_the_step_names() {
+fn the_session_steps_every_talk_travel_and_bill_name() {
     let mut s = AgentSession::new(5).unwrap();
     for name in M5C_STEP_ACTIONS {
-        let step =
-            json!({"jsonrpc":"2.0","id":3,"method":"nethacked.step","params": args_of(name)});
-        let r = handle_jsonrpc_request(&mut s, &step.to_string()).unwrap();
-        assert!(r.get("error").is_none(), "{name}: {r}");
+        let args = args_of(&s, name);
+        s.step_named(name, &args).expect(name);
     }
     let run = s.parse_named("run", &Default::default());
     assert!(run.is_err(), "a run takes a direction");
-    let args = nethacked_agent::ActionArgs {
+    let args = ActionArgs {
         direction: Some("east".into()),
         ..Default::default()
     };

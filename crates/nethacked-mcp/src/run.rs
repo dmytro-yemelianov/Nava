@@ -1,8 +1,8 @@
 //! The server as the binary runs it: over the standard streams or over HTTP, until the
 //! input ends or the process is told to stop. Either way the open games are written.
 
+use crate::stdio::serve_lines;
 use nethacked_agent::netconfig::check_bind;
-use nethacked_agent::stdio::serve_lines;
 use tokio::runtime::Runtime;
 use tokio::sync::oneshot;
 

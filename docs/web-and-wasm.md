@@ -16,7 +16,7 @@ web/index.html developer client + web/packs.html pack manager (GitHub Pages)
 ```
 
 - **`nethacked-wasm`** is a thin `wasm-bindgen` layer.
-  - `WasmGameSession` wraps the engine's `AgentSession`. It uses the same command parser as the MCP and JSON-RPC frontends.
+  - `WasmGameSession` wraps the engine's `AgentSession`. Its `step` goes through the same command parser, `commands::parse_action`, as every text action of `AgentSession`.
   - `WasmChoice` is the choice of a character: keys in, the question to draw out, at last a session (`intoSession`, `intoPackSession`).
   - `WasmPack` wraps a resolved rule pack.
   - `WasmGameSession.newWithPack(seed, role, race, name, pack)` starts a game on a pack.
