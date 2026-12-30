@@ -1,7 +1,9 @@
 //! The ranges of the numbers of `mechanics.toml`. What is refused would draw from nothing,
 //! divide by zero, last a negative time or overflow.
 
-use nethacked_data::ruleset::{Factor, GenerationMechanics, MechanicsSection, PriceMechanics};
+use nethacked_data::ruleset::{
+    DurationMechanics, Factor, GenerationMechanics, Lasting, MechanicsSection, PriceMechanics,
+};
 
 use super::{Diagnostic, Report};
 
@@ -84,10 +86,61 @@ fn generation(report: &mut Report, g: &GenerationMechanics) {
     );
 }
 
+/// A duration with a draw, whose shortest turns are at least `least` for every blessing.
+fn lasting(report: &mut Report, name: &str, l: Lasting, least: i64, blessed: bool) {
+    let key = format!("durations.{name}");
+    let base = i64::from(l.base);
+    within(report, &format!("{key}.base"), base, least, BIG);
+    within(report, &format!("{key}.spread"), l.spread.into(), 1, BIG);
+    let step = if blessed {
+        (base - least).clamp(0, BIG)
+    } else {
+        0
+    };
+    let key = format!("{key}.per_blessing");
+    within(report, &key, l.per_blessing.into(), -step, step);
+}
+
+fn durations(report: &mut Report, d: &DurationMechanics) {
+    // a paralysis or a sleep of no turns is none
+    lasting(report, "paralysis", d.paralysis, 1, true);
+    lasting(report, "sleeping", d.sleeping, 1, true);
+    for (name, l) in [
+        ("hallucination", d.hallucination),
+        ("confusion", d.confusion),
+        ("speed", d.speed),
+        ("blindness", d.blindness),
+    ] {
+        lasting(report, name, l, 0, true);
+    }
+    for (name, l) in [
+        ("see_invisible", d.see_invisible),
+        ("levitation_blessed", d.levitation_blessed),
+        ("levitation_uncursed", d.levitation_uncursed),
+        ("monster_detection", d.monster_detection),
+        ("detect_monsters_spell", d.detect_monsters_spell),
+    ] {
+        lasting(report, name, l, 0, false);
+    }
+    // the engine counts a layer's turns in a byte, and 0 would wrap
+    let layer = [
+        ("protection_layer_turns", d.protection_layer_turns),
+        (
+            "protection_layer_turns_expert",
+            d.protection_layer_turns_expert,
+        ),
+    ];
+    for (name, turns) in layer {
+        let key = format!("durations.{name}");
+        within(report, &key, turns.into(), 1, u8::MAX.into());
+    }
+}
+
 /// A report that starts with what is out of range in `m`.
 pub(super) fn check(m: &MechanicsSection) -> Report {
     let mut report = Report::new();
     prices(&mut report, &m.prices);
     generation(&mut report, &m.generation);
+    durations(&mut report, &m.durations);
     report
 }

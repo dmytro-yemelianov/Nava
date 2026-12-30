@@ -67,7 +67,13 @@ impl SimulationWorld {
         }
         self.progress.uspellprot += gain as u32;
         let expert = self.spell_skill(K::SPE_PROTECTION) == SkillLevel::Expert;
-        self.spells.uspmtime = if expert { 20 } else { 10 };
+        let durations = self.ruleset.mechanics.durations;
+        let turns = if expert {
+            durations.protection_layer_turns_expert
+        } else {
+            durations.protection_layer_turns
+        };
+        self.spells.uspmtime = turns as u8; // a pack's is checked to fit
         if self.spells.usptime == 0 {
             self.spells.usptime = self.spells.uspmtime;
         }

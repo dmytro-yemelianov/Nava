@@ -96,6 +96,75 @@ impl Default for GenerationMechanics {
     }
 }
 
+/// How long an effect lasts: `base` to `base + spread - 1` turns, and `per_blessing` more for
+/// a blessed source or fewer for a cursed one (the other way round when it is negative).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(deny_unknown_fields)]
+pub struct Lasting {
+    pub base: u32,
+    pub spread: u32,
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub per_blessing: i32,
+}
+
+impl Lasting {
+    pub const fn new(base: u32, spread: u32, per_blessing: i32) -> Self {
+        Self {
+            base,
+            spread,
+            per_blessing,
+        }
+    }
+
+    /// The shortest turns for a source of blessing `sign`: 1, 0 or -1.
+    pub fn least(self, sign: i32) -> i32 {
+        self.base as i32 + self.per_blessing * sign
+    }
+}
+
+/// How long what a drink or a spell gives lasts.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(default, deny_unknown_fields)]
+pub struct DurationMechanics {
+    pub hallucination: Lasting,
+    pub see_invisible: Lasting,
+    pub paralysis: Lasting,
+    pub sleeping: Lasting,
+    pub confusion: Lasting,
+    pub speed: Lasting,
+    pub blindness: Lasting,
+    pub levitation_blessed: Lasting,
+    pub levitation_uncursed: Lasting,
+    pub monster_detection: Lasting,
+    pub detect_monsters_spell: Lasting,
+    /// Turns that one layer of the spell of protection holds.
+    pub protection_layer_turns: u32,
+    pub protection_layer_turns_expert: u32,
+}
+
+impl Default for DurationMechanics {
+    // C: potion.c peffect_*, spell.c cast_protection
+    fn default() -> Self {
+        Self {
+            hallucination: Lasting::new(600, 200, -300),
+            see_invisible: Lasting::new(750, 100, 0),
+            paralysis: Lasting::new(25, 10, -12),
+            sleeping: Lasting::new(25, 10, -12),
+            confusion: Lasting::new(16, 7, -8),
+            speed: Lasting::new(100, 10, 60),
+            blindness: Lasting::new(250, 200, -125),
+            levitation_blessed: Lasting::new(250, 50, 0),
+            levitation_uncursed: Lasting::new(10, 140, 0),
+            monster_detection: Lasting::new(100, 100, 0),
+            detect_monsters_spell: Lasting::new(21, 40, 0),
+            protection_layer_turns: 10,
+            protection_layer_turns_expert: 20,
+        }
+    }
+}
+
 fn is_default<T: Default + PartialEq>(group: &T) -> bool {
     *group == T::default()
 }
@@ -109,4 +178,6 @@ pub struct MechanicsSection {
     pub prices: PriceMechanics,
     #[serde(skip_serializing_if = "is_default")]
     pub generation: GenerationMechanics,
+    #[serde(skip_serializing_if = "is_default")]
+    pub durations: DurationMechanics,
 }

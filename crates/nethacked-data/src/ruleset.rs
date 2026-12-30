@@ -28,7 +28,9 @@ use crate::roles::{CharacterConfig, RaceId, RoleId, RACES, ROLES};
 
 pub use crate::monster_def::MonsterDef;
 pub use item::ItemDef;
-pub use mechanics::{Factor, GenerationMechanics, MechanicsSection, PriceMechanics};
+pub use mechanics::{
+    DurationMechanics, Factor, GenerationMechanics, Lasting, MechanicsSection, PriceMechanics,
+};
 pub use reference::RulesetRef;
 pub use translations::Translations;
 

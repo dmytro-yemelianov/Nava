@@ -5,7 +5,8 @@ use std::path::Path;
 
 use nethacked_data::monsters::{CorpseThawPolicy, CorpseTimeoutPolicy};
 use nethacked_data::ruleset::{
-    ArmorDef, GenerationMechanics, MechanicsSection, PriceMechanics, QuestDef, StartingItem,
+    ArmorDef, DurationMechanics, GenerationMechanics, MechanicsSection, PriceMechanics, QuestDef,
+    StartingItem,
 };
 use nethacked_data::{AiBehavior, MonsterSize, MonsterSound, RaceId, WandDir};
 use nethacked_types::{Alignment, Attack, Intrinsics, ItemClass, MonsterAbility};
@@ -229,6 +230,7 @@ pub struct RolesToml {
 pub struct MechanicsToml {
     pub prices: PriceMechanics,
     pub generation: GenerationMechanics,
+    pub durations: DurationMechanics,
 }
 
 impl From<MechanicsSection> for MechanicsToml {
@@ -236,6 +238,7 @@ impl From<MechanicsSection> for MechanicsToml {
         Self {
             prices: m.prices,
             generation: m.generation,
+            durations: m.durations,
         }
     }
 }

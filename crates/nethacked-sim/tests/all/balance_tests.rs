@@ -2,12 +2,13 @@
 
 use std::sync::Arc;
 
+use nethacked_arena::ItemLocation;
 use nethacked_core::ActionAst;
-use nethacked_data::ruleset::{Factor, MechanicsSection};
-use nethacked_data::ItemKindId as K;
+use nethacked_data::ruleset::{Factor, Lasting, MechanicsSection};
+use nethacked_data::{create_item_record, ItemKindId as K};
 use nethacked_dungeon::{DungeonLevel, Rect, Room, RoomType};
 use nethacked_sim::SimulationWorld;
-use nethacked_types::Tile;
+use nethacked_types::{Buc, Tile};
 
 use crate::shop_bill_tests::{eshk, shop, unpaid};
 
@@ -120,4 +121,27 @@ fn a_new_monster_appears_as_often_as_the_ruleset_says() {
     };
     assert_eq!(born(1_000_000), 0);
     assert!(born(1) >= 4);
+}
+
+/// The turns of confusion left after drinking a potion of that blessing.
+fn confused_for(buc: Buc) -> u32 {
+    let mut w = one_hero::new(3);
+    tune(&mut w, |m| {
+        m.durations.confusion = Lasting::new(500, 1, -100)
+    });
+    let hero = ItemLocation::CarriedBy(w.player_id);
+    let potion = create_item_record(K::POT_CONFUSION, hero, buc);
+    let potion = w.arena.spawn_item(potion);
+    let carried = w.arena.items_carried_by(w.player_id);
+    let slot = carried.iter().position(|&i| i == potion).unwrap();
+    w.step_player_action(ActionAst::Quaff(Some(slot)));
+    w.hero.afflictions.transient.confused
+}
+
+// C: potion.c peffect_confusion
+#[test]
+fn a_drink_lasts_as_long_as_the_ruleset_says() {
+    let turns = [Buc::Blessed, Buc::Uncursed, Buc::Cursed].map(confused_for);
+    // the turn of the drink has passed
+    assert_eq!(turns, [399, 499, 599]);
 }

@@ -16,8 +16,19 @@ use crate::mkobj::buc::buc_sign;
 use crate::monmove::lined::M_SEEN_SLEEP;
 use crate::trap::parts::Part;
 use crate::world::{say, SimulationWorld};
+use nethacked_data::ruleset::{DurationMechanics, Lasting};
 
 impl SimulationWorld {
+    /// The ruleset's durations.
+    pub(crate) fn durations(&self) -> DurationMechanics {
+        self.ruleset.mechanics.durations
+    }
+
+    /// C `rn1(spread, base)`: the turns of one effect from a source of blessing `sign`.
+    pub(crate) fn lasts(&mut self, lasting: Lasting, sign: i32) -> i32 {
+        self.rn1(lasting.spread, lasting.least(sign))
+    }
+
     // C: potion.c peffect_hallucination
     pub(crate) fn peffect_hallucination(
         &mut self,
@@ -31,7 +42,7 @@ impl SimulationWorld {
             true => Quaffed::Nothing,
             false => Quaffed::Shown,
         };
-        let more = self.rn1(200, 600 - 300 * buc_sign(otmp.buc)) as u32;
+        let more = self.lasts(self.durations().hallucination, buc_sign(otmp.buc)) as u32;
         let old = self.hero.afflictions.transient.hallucinating;
         self.make_hallucinated(old + more, true, events);
         let (blessed, cursed) = (otmp.buc == Buc::Blessed, otmp.buc == Buc::Cursed);
@@ -127,7 +138,7 @@ impl SimulationWorld {
         if otmp.buc == Buc::Blessed && self.rn2(permchance) == 0 {
             self.set_intrinsic(Prop::SeeInvis, FROMOUTSIDE);
         } else {
-            let more = self.rn1(100, 750);
+            let more = self.lasts(self.durations().see_invisible, 0);
             self.incr_itimeout(Prop::SeeInvis, more);
         }
         // C's set_mimic_blocking: the view asks each time (`sight/block.rs`)
@@ -158,7 +169,7 @@ impl SimulationWorld {
             let surface = self.surface(self.hero_coord());
             say(events, &Messages::feet_are_frozen(foot, surface, loc));
         }
-        let turns = self.rn1(10, 25 - 12 * buc_sign(otmp.buc)) as u32;
+        let turns = self.lasts(self.durations().paralysis, buc_sign(otmp.buc)) as u32;
         self.nomul_wake(turns, true);
         self.moveloop.multi_reason = Some(MultiReason::FrozenByAPotion);
         self.exercise(Attr::Dex, false, events);
@@ -172,7 +183,7 @@ impl SimulationWorld {
         }
         say(events, QuaffLine::SuddenlyFallAsleep.text(self.locale));
         self.monstunseesu(M_SEEN_SLEEP);
-        let turns = self.rn1(10, 25 - 12 * buc_sign(otmp.buc)) as u32;
+        let turns = self.lasts(self.durations().sleeping, buc_sign(otmp.buc)) as u32;
         self.fall_asleep(turns, true, events);
     }
 
@@ -252,7 +263,7 @@ impl SimulationWorld {
             say(events, QuaffLine::WhereAmI.text(self.locale));
             Quaffed::Shown
         };
-        let more = self.rn1(7, 16 - 8 * buc_sign(otmp.buc)) as u32;
+        let more = self.lasts(self.durations().confusion, buc_sign(otmp.buc)) as u32;
         let old = self.hero.afflictions.transient.confused;
         self.make_confused(old + more, false, events);
         quaffed
@@ -273,7 +284,7 @@ impl SimulationWorld {
             self.heal_legs(0, events);
             return Quaffed::Unknown;
         }
-        let duration = self.rn1(10, 100 + 60 * buc_sign(otmp.buc));
+        let duration = self.lasts(self.durations().speed, buc_sign(otmp.buc));
         self.speed_up(duration, events);
         // non-cursed potion grants intrinsic speed
         let intrinsic = self.uprop(Prop::Fast).intrinsic & INTRINSIC != 0;
@@ -294,7 +305,7 @@ impl SimulationWorld {
         let w = self.uprop(Prop::Blinded);
         let timed = self.hero.afflictions.transient.blinded > 0;
         let overridden = (timed || w.intrinsic != 0 || w.extrinsic != 0) && w.blocked != 0;
-        let more = self.rn1(200, 250 - 125 * buc_sign(otmp.buc)) as u32;
+        let more = self.lasts(self.durations().blindness, buc_sign(otmp.buc)) as u32;
         let old = self.hero.afflictions.transient.blinded;
         self.make_blinded(old + more, !blind, events);
         match blind || overridden {

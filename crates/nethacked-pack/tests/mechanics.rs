@@ -65,6 +65,18 @@ fn a_number_out_of_range_is_refused_with_its_key_and_range() {
             "[generation]\nnew_monster_one_in = 0\n",
             "generation.new_monster_one_in is 0: it must be from 1 to 1000000",
         ),
+        (
+            "[durations]\nsleeping = { base = 25, spread = 10, per_blessing = -25 }\n",
+            "durations.sleeping.per_blessing is -25: it must be from -24 to 24",
+        ),
+        (
+            "[durations]\nsee_invisible = { base = 750, spread = 100, per_blessing = 1 }\n",
+            "durations.see_invisible.per_blessing is 1: it must be from 0 to 0",
+        ),
+        (
+            "[durations]\nprotection_layer_turns = 0\n",
+            "durations.protection_layer_turns is 0: it must be from 1 to 255",
+        ),
     ] {
         assert_eq!(refusals(text), expected);
     }

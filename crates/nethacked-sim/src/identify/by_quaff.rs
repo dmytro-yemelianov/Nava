@@ -107,13 +107,13 @@ impl SimulationWorld {
                 }
             }
             Buc::Blessed => {
-                let n = self.rn1(50, 250);
+                let n = self.lasts(self.durations().levitation_blessed, 1);
                 self.incr_itimeout(Prop::Levitation, n);
                 // can descend at will (stop levitating via '>')
                 self.set_intrinsic(Prop::Levitation, I_SPECIAL);
             }
             Buc::Uncursed => {
-                let n = self.rn1(140, 10);
+                let n = self.lasts(self.durations().levitation_uncursed, 0);
                 self.incr_itimeout(Prop::Levitation, n);
             }
         }
