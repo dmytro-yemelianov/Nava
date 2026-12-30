@@ -192,7 +192,7 @@ The Ukrainian file (`uk`) names the items that the pack adds in play: the name i
 
 ### 6. `mechanics.toml`
 
-Numbers of play, in four groups. A name left out has the original's value; a value is given whole (a duration with `base` and `spread`, and no step if `per_blessing` is left out).
+Numbers of play, in five groups; those of `comfort` are switches. A name left out has the original's value; a value is given whole (a duration with `base` and `spread`, and no step if `per_blessing` is left out).
 
 ```toml
 [prices]
@@ -246,6 +246,10 @@ The calculators of the handbook show the original's rules, not a pack's.
 | `prayer.timeout_after_gift` | `{ base = 300, per_artifact = 50 }` | after a gift, more for each artifact made |
 | `prayer.safe_timeout_major_trouble` | `200` | the longest timeout still heard in major trouble |
 | `prayer.safe_timeout_minor_trouble` | `100` | the same, in minor trouble |
+| `comfort.explore` | `false` | the command `explore`: the hero walks by herself to what she has not seen |
+| `comfort.free_journey_to_nowhere` | `false` | a journey that finds no way takes no turn |
+| `comfort.push_boulders_by_count` | `false` | a count goes on after a boulder has moved |
+| `comfort.gold_at_journeys_end` | `false` | a journey, and `explore`, picks up the gold it comes to, but none in a shop |
 
 ## Validation Rules
 

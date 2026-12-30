@@ -42,6 +42,7 @@ impl SimulationWorld {
             }
             ActionAst::Travel(at) => return self.dotravel(at, u, events),
             ActionAst::Retravel => return self.dotravel_target(u, events),
+            ActionAst::Explore => return self.explore(u, events),
             other => return debug_assert!(false, "{other:?} does not move the hero"),
         };
         if u.menu_requested {
@@ -133,7 +134,7 @@ impl SimulationWorld {
     /// C `reset_cmd_vars`: the command's state cleared. After ECMD_OK the queues stay; who
     /// cancels clears them too.
     // C: cmd.c reset_cmd_vars
-    fn reset_cmd_vars(&mut self) {
+    pub(crate) fn reset_cmd_vars(&mut self) {
         let ctx = &mut self.move_ctx;
         (ctx.run, ctx.nopick, ctx.mv, ctx.domove_attempting) = (0, false, false, 0);
         (ctx.travel, ctx.travel1) = (false, false);
@@ -200,6 +201,7 @@ impl SimulationWorld {
         }
         let ctx = &mut self.move_ctx;
         (ctx.travel, ctx.travel1, ctx.run, ctx.nopick) = (true, true, 8, true);
+        ctx.journey = true;
         ctx.domove_attempting |= DOMOVE_RUSH;
         if self.moveloop.multi == 0 {
             self.moveloop.multi = COLNO as u32; // max(COLNO, ROWNO)

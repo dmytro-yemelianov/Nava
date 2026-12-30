@@ -68,6 +68,11 @@ impl SimulationWorld {
                 let _ = self.findtravelpath(TRAVP_GUESS, u, events);
             }
             self.move_ctx.travel1 = false;
+            let comfort = self.ruleset.mechanics.comfort;
+            if comfort.free_journey_to_nowhere && u.dir() == Direction::None {
+                say(events, Messages::no_way_there(self.locale));
+                return self.nomul();
+            }
         }
         // C has her way in `u.dx`, `u.dy` itself: travel and `lookaround` turned it
         self.plight.set_udir(u.dx, u.dy, self.plight.udz.into());
@@ -154,7 +159,10 @@ impl SimulationWorld {
     /// (`end_running` at its end; a run's `multi` of `COLNO` does not), and she steps.
     // C: allmain.c moveloop_core
     pub(crate) fn domove_turns(&mut self, u: &mut UDir, events: &mut Vec<GameEvent>) {
-        while self.moveloop.multi > 0 && self.move_ctx.mv {
+        while {
+            self.explore_on(events);
+            self.moveloop.multi > 0 && self.move_ctx.mv
+        } {
             if self.step_asks() {
                 break; // the run goes on with the answer
             }
@@ -166,7 +174,9 @@ impl SimulationWorld {
             }
             let mut turn = Vec::new();
             let mut start = self.begin_hero_action(&mut turn);
-            self.lookaround(u, &mut turn);
+            if self.move_ctx.explore.is_none() {
+                self.lookaround(u, &mut turn);
+            }
             if self.moveloop.multi > 0 {
                 if self.moveloop.multi < COLNO as u32 {
                     self.moveloop.multi -= 1;

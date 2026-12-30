@@ -59,6 +59,10 @@ impl SimulationWorld {
         // C's next_boulder flag of an object is `Push::next` here, so that
         // moverock_done has nothing to reset
         let mut next = false;
+        // C ends the count at every boulder; the comfort rules when it stays or is gone
+        let by_count = self.ruleset.mechanics.comfort.push_boulders_by_count
+            && self.move_ctx.run == 0
+            && !self.move_ctx.nopick;
         while let Some(obj) = self.sobj_here(K::BOULDER, from) {
             if self.blind() && !self.shows_a_boulder(from) {
                 say(events, Messages::feels_like_a_boulder(self.locale));
@@ -71,7 +75,9 @@ impl SimulationWorld {
                 self.movobj(obj, from, events);
             }
             let to = by(2);
-            self.nomul();
+            if !by_count {
+                self.nomul();
+            }
             if self.move_ctx.nopick {
                 return self.steps_by_boulder(from, events);
             }
@@ -86,7 +92,15 @@ impl SimulationWorld {
             next = true;
             match self.push_one(p, to.is_some(), events) {
                 Pushed::Next => {}
-                Pushed::Ends(ret) => return ret,
+                Pushed::Ends(ret) => {
+                    if by_count {
+                        self.nomul();
+                    }
+                    return ret;
+                }
+            }
+            if by_count && self.sobj_here(K::BOULDER, p.to) != Some(obj) {
+                self.nomul();
             }
         }
         0

@@ -1,0 +1,6 @@
+# Conveniences the original has not (see docs/rule-packs.md). Nothing here changes a chance.
+[comfort]
+explore = true
+free_journey_to_nowhere = true
+push_boulders_by_count = true
+gold_at_journeys_end = true

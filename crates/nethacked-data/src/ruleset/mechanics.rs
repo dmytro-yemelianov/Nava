@@ -209,6 +209,21 @@ impl Default for PrayerMechanics {
     }
 }
 
+/// Conveniences that the original has not. All are off in it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(default, deny_unknown_fields)]
+pub struct ComfortMechanics {
+    /// The command `explore`: the hero walks by herself to what she has not seen.
+    pub explore: bool,
+    /// A journey that finds no way takes no turn.
+    pub free_journey_to_nowhere: bool,
+    /// A count goes on after a boulder has moved.
+    pub push_boulders_by_count: bool,
+    /// A journey, and `explore`, picks up the gold it comes to.
+    pub gold_at_journeys_end: bool,
+}
+
 fn is_default<T: Default + PartialEq>(group: &T) -> bool {
     *group == T::default()
 }
@@ -226,4 +241,6 @@ pub struct MechanicsSection {
     pub durations: DurationMechanics,
     #[serde(skip_serializing_if = "is_default")]
     pub prayer: PrayerMechanics,
+    #[serde(skip_serializing_if = "is_default")]
+    pub comfort: ComfortMechanics,
 }

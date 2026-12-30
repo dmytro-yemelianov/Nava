@@ -61,6 +61,9 @@ pub const STUBS: [(&str, &str); 4] = [
 
 # [prayer]
 # timeout_at_start = 600
+
+# [comfort]
+# explore = true
 "#,
     ),
 ];

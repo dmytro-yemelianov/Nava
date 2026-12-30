@@ -23,6 +23,10 @@ impl SimulationWorld {
             return self.after_pickup(after, events);
         }
         self.pickup_encumbrance = 0; // used by pickup_object()
+        let gold = self.gold_of_journey();
+        if !gold.is_empty() {
+            return self.auto_pickup(gold, after, events);
+        }
         if !self.plight.uswallow {
             if self.arrives_and_looks(events) {
                 return self.after_pickup(after, events);

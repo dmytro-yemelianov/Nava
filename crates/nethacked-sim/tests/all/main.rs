@@ -26,6 +26,7 @@ mod cast_spell_tests;
 mod cast_tests;
 mod charging_tests;
 mod choice_tests;
+mod comfort_tests;
 mod corpse_birth_tests;
 mod corpse_lifecycle_tests;
 mod corpse_recipe_attachment;

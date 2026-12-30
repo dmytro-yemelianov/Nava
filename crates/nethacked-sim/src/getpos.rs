@@ -58,7 +58,7 @@ pub(crate) fn dxdy_to_dist_descr(
 
 /// Whether `sym` is one of a door, whole or broken, or of a drawbridge.
 // C: part of gather_locs_interesting (getpos.c), GLOC_DOOR
-fn is_door(sym: usize) -> bool {
+pub(crate) fn is_door(sym: usize) -> bool {
     (S_vodoor..=S_hcdoor).contains(&sym)
         || (S_vodbridge..=S_hcdbridge).contains(&sym)
         || sym == S_ndoor

@@ -13,31 +13,8 @@ use serde::{Deserialize, Serialize};
 
 pub use nethacked_types::{ActorId, Direction, RingHand, Skill, SlotId};
 
-/// The hero's answer to the question the engine is waiting on (see
-/// `ActionAst::Answer`).
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub enum Reply {
-    /// `y` of a yes/no question.
-    Yes,
-    /// `n` of a yes/no question.
-    No,
-    /// `q`, or Escape: leave the question.
-    Quit,
-    /// The line typed at a `getlin` prompt.
-    Text(String),
-    /// The rows picked from a menu: each is a row's index and a count (0: all
-    /// of it).
-    Picks(Vec<(usize, u32)>),
-    /// The rows that `A` of a menu of kinds takes by itself; none: she chose `A` alone, which
-    /// picks nothing.
-    Auto(Vec<usize>),
-    /// The square chosen with the cursor (`getpos`), picked with `.`.
-    Position(Coord),
-    /// The same, picked with the named one of C's four keys.
-    Pick(Coord, PickKey),
-    /// `a` of a yes/no/all/quit question.
-    All,
-}
+mod reply;
+pub use reply::Reply;
 
 /// The key that picks a square in C's `getpos` (`NHKF_GETPOS_PICK*`).
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -259,6 +236,8 @@ pub enum ActionAst {
     Travel(Coord),
     /// `^_`: travel to the square last chosen (C `dotravel` with `iflags.travelcc`).
     Retravel,
+    /// `explore`, of the comfort rules: walk to what she has not seen. C has no such command.
+    Explore,
     /// `^O` and `#overview`: what she knows of the dungeon (C `dooverview`).
     Overview,
     /// `#annotate`: name the level (C `donamelevel`).
