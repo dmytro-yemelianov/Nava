@@ -190,6 +190,13 @@ bash scripts/check-doc-links.sh
 
 ## Frontends & Interaction Options
 
+### Download the Programs
+Releases made after 1.2.0 carry `nethacked` (the game, in a terminal) and `nethacked-mcp` (the MCP server) on [the releases page](https://github.com/dmytro-yemelianov/NetHackED/releases): an archive for macOS (`aarch64-apple-darwin` for Apple silicon, `x86_64-apple-darwin` for Intel), Linux (`x86_64` and `aarch64`, static: any distribution) and Windows (`x86_64-pc-windows-msvc`, a `.zip`), with their SHA-256 sums in `SHA256SUMS`. No Rust and no data files are needed: unpack and run.
+
+**macOS** does not know who made these programs: they are not signed by an Apple developer and not notarized. If it says that it cannot check them for malicious software, or that the developer cannot be verified, and you trust the archive (compare its sum), run `xattr -d com.apple.quarantine nethacked nethacked-mcp` in its folder, or choose "Open Anyway" in System Settings, Privacy & Security, after the first try.
+
+**Windows:** without `HOME` or `XDG_DATA_HOME` set, the game keeps its saves in `.local\share\nethacked` under the folder you start it from.
+
 ### 1. Play in Web Browser (WebAssembly Terminal)
 **Play online:** https://dmytro-yemelianov.github.io/NetHackED/ — rule pack manager: https://dmytro-yemelianov.github.io/NetHackED/packs.html
 
@@ -231,6 +238,16 @@ For LLM pair programming and autonomous game agents (compatible with Claude Desk
 ```bash
 cargo run --bin nethacked-mcp
 ```
+Add it to a client that starts the server itself, such as Claude Code, in one line. With a [downloaded program](#download-the-programs):
+```bash
+claude mcp add nethacked -- /path/to/nethacked-mcp
+```
+With one built from the sources (after `cargo build --release --bin nethacked-mcp`, in the repository):
+```bash
+claude mcp add nethacked -- "$PWD/target/release/nethacked-mcp"
+```
+Other clients take the same path as the `command` of a stdio server.
+
 * Discover and call tools: `nethacked_get_observation`, `nethacked_step`, `nethacked_inspect_tile`, `nethacked_render_map`, `nethacked_reset_game`, `nethacked_get_roles`, `nethacked_reset_with_character`, `nethacked_get_inventory`, `nethacked_get_discoveries`.
 * The handbook's data (spoilers) are MCP resources, `nethacked://handbook/...`.
 * JSON-RPC 2.0 compliant: standard error codes, no reply to notifications, `ping` supported.
