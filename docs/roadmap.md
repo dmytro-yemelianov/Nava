@@ -285,6 +285,12 @@ Measured 2026-12-26, in `nethacked-sim`: about 1,900 dice rolls with their numbe
 
 **Exit criteria.** Every recorded game of C that matched before still matches, no golden moves, and the measurements before and after are written down.
 
+### M10 — The agent API · after 1.2 (owner, 2026-12-30)
+
+**Goal.** An agent plays over MCP from the player's seat: the commands, the questions and the knowledge of a player, in games named by an id that outlive the server. The plan is [M10](superpowers/plans/2026-12-30-m10-agent-api.md). The rules of the game do not change.
+
+**Exit criteria.** No reply tells what the hero does not know; a game goes on after the server was stopped; a recorded game replays to the same end; the release has the programs for macOS, Linux and Windows. GraphQL is gone.
+
 ## Order and dependencies
 
 ```
@@ -292,7 +298,7 @@ M1 core loop ──► M2 progression & endings ──► M3 equipment ──►
                                     │                                  │
                                     └──────────► M5 living monsters ◄──┘
                                                        │
-                                     M6 dungeon breadth ◄┘ ──► M7 content breadth ──► M8 flavor ──► 1.0 ──► M9 shape
+                                     M6 dungeon breadth ◄┘ ──► M7 content breadth ──► M8 flavor ──► 1.0 ──► M9 shape ──► M10 agent API
 ```
 
 - M2 depends on M1's message and status plumbing.
