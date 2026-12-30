@@ -21,6 +21,7 @@ use crate::getobj::{ask_item, carried, carried_ids, Answers, Fit, ItemPick, Item
 use crate::messages::Paged;
 use crate::session::{observe_world, AgentSession};
 
+mod delay;
 mod frontend;
 mod kinds;
 mod prefix;
@@ -83,6 +84,8 @@ impl AgentSession {
     /// or a list comes dressed as the options of `O` have it.
     pub fn command(&mut self, cmd: Command, answers: &[Answer]) -> Reply {
         self.urgent_said.clear();
+        self.after_delay = None;
+        let typed = cmd.clone();
         // the answer to the prompt shown last, which `^P` keeps with it
         let shown = self.shown_prompt.take();
         // `^A` of a command of the session's runs that command, which stays recorded
@@ -103,7 +106,8 @@ impl AgentSession {
         if !matches!(cmd, Command::Count(_)) {
             self.end_count_mode();
         }
-        let mut reply = self.asked(cmd, &answers, repeated);
+        let mut reply =
+            self.after_armor_delay(typed, cmd, |s, cmd| s.asked(cmd, &answers, repeated));
         crate::dress::dress(self.world(), &mut reply);
         if let Reply::Ask(prompt) = &reply {
             self.shown_prompt = Some(prompt.clone());

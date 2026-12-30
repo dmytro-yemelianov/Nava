@@ -40,23 +40,29 @@ impl SimulationWorld {
 
     /// C reads no command while the armor's delay runs (`nomul(-delay)`,
     /// "dressing up" or "disrobing"): a command given meanwhile waits until
-    /// the delay's turns have passed. A wait is one of those turns.
+    /// the delay's turns have passed. A wait is one of those turns, and an answer is no
+    /// command.
     // C: allmain.c moveloop_core
     pub(crate) fn finish_armor_delay(&mut self, action: &ActionAst) -> Vec<GameEvent> {
         let mut events = Vec::new();
-        if matches!(action, ActionAst::Wait) {
+        if matches!(action, ActionAst::Wait | ActionAst::Answer(_)) {
             return events;
         }
-        let dressing = |w: &Self| {
-            let why = &w.moveloop.multi_reason;
-            w.worn.dressing.is_some()
-                && w.hero_helpless()
-                && matches!(why, Some(MultiReason::DressingUp | MultiReason::Disrobing))
-        };
-        while dressing(self) && self.hero_in_play() {
+        while self.armor_delay_runs() {
             events.extend(self.act(ActionAst::Wait));
         }
         events
+    }
+
+    /// Whether the armor's delay has turns left that can pass now. An open question stops
+    /// them, as C waits inside it: its answer comes first.
+    pub fn armor_delay_runs(&self) -> bool {
+        let why = &self.moveloop.multi_reason;
+        self.worn.dressing.is_some()
+            && self.hero_helpless()
+            && matches!(why, Some(MultiReason::DressingUp | MultiReason::Disrobing))
+            && self.pending.is_none()
+            && self.hero_in_play()
     }
 
     /// C `cancel_don`'s `gm.multi = 0` and `gn.nomovemsg = 0`, which

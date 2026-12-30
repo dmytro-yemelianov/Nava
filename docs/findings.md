@@ -1288,16 +1288,16 @@ Four finders and four who tried to refute them (Opus) at `5af5e3a7f`: the seat, 
 
 | id | where | text | severity | status |
 |---|---|---|---|---|
-| GR46-1 | crates/nethacked-sim/src/wear/delay.rs | A menu that takes no time, opened while armour comes off, hangs the game at its answer (`T`, `?`, Escape); there since M3, in every frontend | high | open (sim) |
+| GR46-1 | crates/nethacked-sim/src/wear/delay.rs | A menu that takes no time, opened while armour comes off, hangs the game at its answer (`T`, `?`, Escape); there since M3, in every frontend | high | fixed (3192555d1) |
 | GR46-2 | crates/nethacked-agent/src/question.rs | The direction of a spell and of a mirror is asked as a text, so `north` is an invalid key and the spell goes astray | high | fixed (1bdadf157) |
-| GR46-3 | crates/nethacked-mcp/src/player.rs; crates/nethacked-sim/src/options/end.rs | A client starts a game in debug mode by `playmode:debug`, where C lets only an authorized user | medium | open (sim) |
+| GR46-3 | crates/nethacked-mcp/src/player.rs; crates/nethacked-sim/src/options/end.rs | A client starts a game in debug mode by `playmode:debug`, where C lets only an authorized user | medium | fixed (39fc2682c) |
 | GR46-4 | crates/nethacked-mcp/src/reading.rs | The menu key `:` that a reply offers is refused | medium | fixed (195ae2872) |
 | GR46-5 | crates/nethacked-agent/src/host_time.rs; datadir/record.rs | On Windows the clock of the game is UTC | medium | fixed (1ed5ca77f) |
 | GR46-6 | crates/nethacked-mcp/src/seat.rs | The count and the `m` of `reqmenu` stay for the next command when a question is dropped | low | fixed (686f66c22) |
 | GR46-7 | crates/nethacked-mcp/src/held.rs | The rest of a counted command is lost when the game is closed at its question | low | fixed (ee394cee3) |
 | GR46-8 | crates/nethacked-agent/src/datadir/record.rs | Two games of one name and last turn write one dumplog | low | fixed (cfe37126d) |
 | GR46-9 | crates/nethacked-mcp/src/server/branch.rs | After a recording has stopped, a branch begins earlier than asked without a word | low | fixed (aa5dd1411) |
-| GR46-10 | crates/nethacked-agent/src/commands/character.rs | A hero's name with line breaks, tabs or of any length goes into the files as it is | low | open (sim) |
+| GR46-10 | crates/nethacked-agent/src/commands/character.rs | A hero's name with line breaks, tabs or of any length goes into the files as it is | low | fixed (f6ed6b9c5) |
 | GR46-11 | .github/workflows/release.yml | The release is public before its archives are there | low | fixed (gate) |
 | GR46-12 | README.md; scripts/release/README.txt | Nothing says that a second client needs a shared server or a directory of its own | low | fixed (gate) |
 | GR46-13 | README.md | The lists of the tools leave out `branch_game`, and nothing tells of the recording | low | fixed (gate) |

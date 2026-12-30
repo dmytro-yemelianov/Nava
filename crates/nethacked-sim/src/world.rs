@@ -50,6 +50,8 @@ pub(crate) struct Host {
     pub die_said: Option<bool>,
     /// C `iflags.deferred_X`: the options of a restored game ask for the explore mode.
     pub deferred_explore: bool,
+    /// C `iflags.wiz_error_flag`: the new game asked for the debug mode, which is not hers.
+    pub debug_refused: bool,
 }
 
 /// Stored state of a dungeon level when player travels to other floors.

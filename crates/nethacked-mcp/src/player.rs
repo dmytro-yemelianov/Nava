@@ -71,10 +71,17 @@ pub(crate) fn character(
     let given = args.get("options").and_then(Value::as_array);
     let strings = given.into_iter().flatten().filter_map(Value::as_str);
     let statements: Vec<String> = strings.map(String::from).collect();
-    let (start, named) = KeptOptions::default().and(&statements, locale)?;
+    let (mut start, mut named) = KeptOptions::default().and(&statements, locale)?;
+    // decided: C lets the users that WIZARDS of `sysconf` names into the debug mode: a client
+    // is none of them, with or without the dev mode, for the debug mode tells what she does
+    // not know
+    let refused = named.without_debug(&mut start);
     let mut session = AgentSession::new_with_choice_and_options(choice, rules, of, start)?;
     session.set_locale(locale)?;
     session.take_named(named);
+    if refused {
+        session.debug_was_refused();
+    }
     Ok(session)
 }
 

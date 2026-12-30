@@ -134,6 +134,12 @@ impl AgentSession {
         self.named.and(more, self.world().locale)
     }
 
+    /// The game asked for the debug mode and did not get it
+    /// ([`KeptOptions::without_debug`]): the greeting says so.
+    pub fn debug_was_refused(&mut self) {
+        self.world_mut().debug_was_refused();
+    }
+
     /// Takes the options a reset session was made with.
     pub fn take_named(&mut self, named: KeptOptions) {
         self.drawn = named.drawn();
