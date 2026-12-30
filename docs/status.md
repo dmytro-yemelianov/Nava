@@ -11,9 +11,7 @@
 | 3 | A5 the programs in the release | `sim` | waits for A3 |
 | 4 | Z1 version 1.3.0 | `sim` | waits for the gate |
 
-M9b (v1.2.0) is merged on `feat/m9b` and waits for its release ([PR #107](https://github.com/dmytro-yemelianov/NetHackED/pull/107)).
-
-Latest release: [v1.1.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.1.0) (M9a, [PR #105](https://github.com/dmytro-yemelianov/NetHackED/pull/105); [plan](superpowers/plans/2026-12-29-m9a-api.md)). The board of M9a is in the git history (`c251d65fa`).
+Latest release: [v1.2.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.2.0) (M9b, [PR #107](https://github.com/dmytro-yemelianov/NetHackED/pull/107); [plan](superpowers/plans/2026-12-30-m9b-data.md)). The board of M9b is in the git history (`1abfc4b63`).
 
 ## Open, for later milestones
 
