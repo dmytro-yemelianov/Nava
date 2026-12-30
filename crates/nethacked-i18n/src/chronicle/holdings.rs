@@ -100,8 +100,11 @@ fn holdings(text: &str, hero: Hero) -> Option<String> {
     }
     if let Some(weapon) = rest("hit with a wielded weapon (") {
         let weapon = weapon.strip_suffix(") for the first time")?;
-        let hit = hero.past("вдарив");
-        return Some(format!("уперше {hit} зброєю в руках ({})", thing(weapon)));
+        let (hit, held) = (hero.past("вдарив"), hero.past("тримав"));
+        return Some(format!(
+            "уперше {hit} зброєю, яку {held} в руках ({})",
+            thing(weapon)
+        ));
     }
     if let Some((demon, sum)) = rest("bribed ").and_then(|r| r.split_once(" with ")) {
         let n: i64 = sum.split(' ').next()?.parse().ok()?;
@@ -137,7 +140,7 @@ fn meals(text: &str, hero: Hero) -> Option<String> {
     if let Some(food) = rest("ate for the first time - ") {
         return Some(format!(
             "уперше {} {}",
-            hero.v("поїв", "поїла"),
+            hero.v("з'їв", "з'їла"),
             crate::acc(thing(food))
         ));
     }
@@ -145,7 +148,7 @@ fn meals(text: &str, hero: Hero) -> Option<String> {
         let food = thing(food.strip_suffix(')')?);
         return Some(format!(
             "уперше {} {}",
-            hero.v("поїв", "поїла"),
+            hero.v("з'їв", "з'їла"),
             crate::acc(&food)
         ));
     }

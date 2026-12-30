@@ -47,13 +47,16 @@ impl Messages {
                 format!("You {verb} {who}{end}")
             }
             Locale::Uk => {
+                let who = crate::acc(who);
+                let vowel = who.starts_with(|c: char| "аеєиіїоуюяАЕЄИІЇОУЮЯ".contains(c));
                 let verb = match verb {
                     BlowVerb::Bash => "гатите",
                     BlowVerb::Lash => "шмагаєте",
                     BlowVerb::Smite => "разите",
+                    BlowVerb::Hit if vowel => "влучаєте в",
                     BlowVerb::Hit => "влучаєте у",
                 };
-                format!("Ви {verb} {who}{end}", who = crate::acc(who))
+                format!("Ви {verb} {who}{end}")
             }
         }
     }

@@ -29,7 +29,7 @@ impl Messages {
             (Locale::Uk, 1) => "як розсіюється хмара газу.",
             (Locale::Uk, _) => "як розсіюються хмари газу.",
         };
-        format!("{you_see} {what}")
+        Messages::after_opening(you_see, what)
     }
 
     /// C `inside_gas_cloud` (region.c), "Something" of `makeplural(LUNG)`.

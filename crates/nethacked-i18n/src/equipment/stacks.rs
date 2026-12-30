@@ -62,7 +62,7 @@ impl Messages {
             Fixture::Fountain => ("You could drink the water...", "Ви могли б випити води..."),
             Fixture::OpenDoor => (
                 "It won't come off the hinges.",
-                "Вони не знімаються із завіс.",
+                "Двері не знімаються із завіс.",
             ),
             Fixture::Altar => (
                 "Moving the altar would be a very bad idea.",

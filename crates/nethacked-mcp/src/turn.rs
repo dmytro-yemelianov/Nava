@@ -125,7 +125,7 @@ pub struct Moved {
     pub short_of: Option<String>,
     /// Why it cannot have come there, when the map tells.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub why: Option<&'static str>,
+    pub why: Option<String>,
 }
 
 /// A line that the game placed on a square.

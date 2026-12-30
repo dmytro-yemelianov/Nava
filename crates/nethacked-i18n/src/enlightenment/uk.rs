@@ -48,6 +48,11 @@ pub(super) const SENTENCES: &[(&str, &str, &str)] = &[
         "Ви маєте %1$s; %5$s рівня %6$s потрібно %3$s%4$s%2$s",
         "Ви мали %1$s; %5$s рівня %6$s потрібно %4$s%3$s%2$s",
     ),
+    (
+        "You have %s out of %s energy points (spell power)",
+        "Ваша енергія (сила заклять): %s з %s",
+        "",
+    ),
     ("Your armor class is %s", "Ваш клас броні: %s", ""),
     (
         "Your armor class is %s, the worst possible",

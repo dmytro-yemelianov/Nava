@@ -39,7 +39,7 @@ impl Messages {
             (Locale::Uk, true) => "як хтось п'є",
             (Locale::Uk, false) => "як хтось жує",
         };
-        format!("{you_hear} {what}.")
+        Messages::after_opening(you_hear, &format!("{what}."))
     }
 
     /// C mon_consume_unstone (muse.c:2944): "The gnome has a very bad case

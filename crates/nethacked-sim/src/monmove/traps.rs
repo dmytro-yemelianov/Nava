@@ -30,12 +30,32 @@ impl SimulationWorld {
         self.level.traps.get(&c).map(|trap| trap.trap_type)
     }
 
-    /// C `seetrap(trap)`: the trap at `at` is seen from now on (the map is
-    /// drawn from the level: no `newsym`).
+    /// C `seetrap(trap)`: the trap at `at` is seen from now on, and her map keeps it, also
+    /// when it takes her away before the map is drawn after her move.
     // C: trap.c seetrap
     pub(crate) fn seetrap(&mut self, at: Coord) {
-        if let Some(t) = self.level.traps.get_mut(&at) {
-            t.tseen = true;
+        let Some(t) = self.level.traps.get_mut(&at) else {
+            return;
+        };
+        if !std::mem::replace(&mut t.tseen, true) && !self.in_mklev {
+            self.newsym_trap(at);
+        }
+    }
+
+    /// C `newsym` of a trap that has just been seen: in sight it is remembered, unless an
+    /// object or a cloud covers it.
+    // C: display.c newsym, _map_location
+    fn newsym_trap(&mut self, at: Coord) {
+        let covered = !self.arena.items_at_floor(at).is_empty() && !self.covers_objects(at);
+        let shown = self.cansee(at) && !self.plight.uswallow && !self.plight.uinwater;
+        if !shown || covered || self.shown_region(at).is_some() {
+            return;
+        }
+        if let Some(glyph) = self.trap_glyph(at) {
+            let trap = self.known_trap(at);
+            self.level.remember(at, glyph, None);
+            let saw = self.level.last_seen.entry(at).or_default();
+            (saw.trap, saw.object) = (trap, None);
         }
     }
 

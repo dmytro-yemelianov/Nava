@@ -207,14 +207,14 @@ impl Messages {
     ) -> String {
         let buf = match greet {
             ForYou::Scum if locale == Locale::En => " scum;".to_string(),
-            ForYou::Scum => " покидьку;".to_string(),
+            ForYou::Scum => " покидьку,".to_string(),
             ForYou::Plain => String::new(),
             ForYou::Honored(rank, h) => {
                 let (addr, feminine) = address(h, locale);
                 let only = if locale == Locale::En {
                     "; only"
                 } else {
-                    "; лише"
+                    ", лише"
                 };
                 format!(" {}{addr}{only}", honored(rank, feminine, locale))
             }

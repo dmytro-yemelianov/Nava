@@ -179,7 +179,7 @@ fn fainted_shows_on_the_status_line() {
     // C: eat.c newuhs: who faints is deaf for that time
     assert!(two.ends_with("Xp:1   Fainted  Deaf"), "{two}");
     s.set_locale(Locale::Uk).unwrap();
-    assert_eq!(s.status().hunger, "Непритомний");
+    assert_eq!(s.status().hunger, "Непритомна");
     s.set_locale(Locale::En).unwrap();
     let mut woke = false;
     for _ in 0..12 {

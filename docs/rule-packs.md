@@ -248,7 +248,7 @@ A game under a pack keeps bones, a record of scores, `xlogfile` and end files of
 | `prayer.timeout_after_gift` | `{ base = 300, per_artifact = 50 }` | after a gift, more for each artifact made |
 | `prayer.safe_timeout_major_trouble` | `200` | the longest timeout still heard in major trouble |
 | `prayer.safe_timeout_minor_trouble` | `100` | the same, in minor trouble |
-| `comfort.explore` | `false` | the command `explore`: the hero walks by herself to what she has not seen |
+| `comfort.explore` | `false` | the command `explore`: the hero walks by herself to what she has not seen, and stops at a new danger, a thing, a place or a message that matters |
 | `comfort.free_journey_to_nowhere` | `false` | a journey that finds no way takes no turn |
 | `comfort.push_boulders_by_count` | `false` | a count goes on after a boulder has moved |
 | `comfort.gold_at_journeys_end` | `false` | a journey, and `explore`, picks up the gold it comes to, but none in a shop |

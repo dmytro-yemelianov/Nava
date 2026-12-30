@@ -168,6 +168,7 @@ impl SimulationWorld {
                 Messages::pet_eats(Some(&view), devour, &name, self.locale)
             };
             self.say_of(events, mon, &line);
+            self.explore_minds_no_line();
         } else if seeobj {
             let name = self.distant_name(obj, objnam::doname);
             say(

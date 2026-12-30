@@ -117,7 +117,7 @@ pub(crate) fn status_of(w: &SimulationWorld) -> Status {
     let (hp, hpmax, ac, xl) = hero.map_or((0, 0, 10, 1), |p| (p.hp, p.max_hp, p.ac, p.level));
     let align = hero.map_or(Alignment::Neutral, |p| p.alignment);
     let (fatal, others) = conditions(w);
-    let word = |c| Messages::status_condition(c, loc).to_string();
+    let word = |c| Messages::status_condition(c, w.hero_female(), loc);
     let shows = &w.options.screen;
     let (hp, hpmax) = [hp, hpmax]
         .map(|n| i32::try_from(n).unwrap_or(i32::MAX))

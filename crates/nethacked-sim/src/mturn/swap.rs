@@ -56,6 +56,9 @@ impl SimulationWorld {
             let line =
                 Messages::you_stop_before(&self.monster_view(mon), &Stop::InTheWay, self.locale);
             say(events, &line);
+            if tame(&self.arena.actors[mon]) {
+                self.explore_waits_for_pet(1);
+            }
             return true;
         }
         let m = &self.arena.actors[mon];
@@ -119,6 +122,7 @@ impl SimulationWorld {
             self.arena.actors[mon].mon.mtrapped = false;
         }
         if let Some(why) = self.refuses_to_swap(mon, from, to, trap) {
+            let lines = usize::from(why.is_some());
             if let Some(why) = why {
                 let line = Messages::you_stop_before(&self.monster_view(mon), &why, self.locale);
                 say(events, &line);
@@ -128,6 +132,7 @@ impl SimulationWorld {
             }
             self.u_on_newpos(from); // domove_core: she is back where she was
             self.earth_sense(events);
+            self.explore_waits_for_pet(lines);
             return false;
         }
         self.arena.actors[mon].mon.mtrapped = false;

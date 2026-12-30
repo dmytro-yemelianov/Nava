@@ -87,8 +87,10 @@ fn command() -> Value {
          `turns` says how many turns passed, when any did. After a movement `moved` tells \
          how far, and of a journey that ended short `short_of` and, when known, `why`. `explore` needs rules \
          that have it (the comfort pack): the hero walks by herself to what she has not seen, \
-         and stops at a danger, a thing, a place or any message. The resource commands.json says \
-         what each command does.",
+         and stops at a new danger, a thing, a place or a message that matters; when nothing \
+         is left it names what bars the way. Under the same rules a `count` with a direction \
+         pushes a boulder that many squares, and a journey takes the gold it ends on. The \
+         resource commands.json says what each command does.",
         input(properties, &["game", "command"]),
         schema::turn(),
     )
