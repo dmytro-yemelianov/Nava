@@ -5,7 +5,11 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 profile=(--dev)
-[[ "${1:-}" == "--release" ]] && profile=(--release)
+if [[ "${1:-}" == "--release" ]]; then
+  profile=(--release)
+  # A third less to download; a turn takes up to twice the time, still about a millisecond.
+  export CARGO_PROFILE_RELEASE_OPT_LEVEL=s CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
+fi
 
 wasm-pack build crates/nethacked-wasm --target web "${profile[@]}" --out-dir ../../web/pkg
 rm -f web/pkg/.gitignore
