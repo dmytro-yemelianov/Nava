@@ -1,7 +1,9 @@
 //! The options a frontend keeps for the next game: statements of C's config file, one a
 //! line. The engine's setter reads them; the few that only draw the screen are read here.
 
-use nethacked_sim::options::{option_of, AutopickupException, NewGameOptions, SetOutcome};
+use nethacked_sim::options::{
+    option_of, AutopickupException, NewGameOptions, PlayMode, SetOutcome,
+};
 use nethacked_sim::{Coord, SimulationWorld};
 use nethacked_types::Locale;
 
@@ -168,6 +170,19 @@ impl KeptOptions {
             true => Ok((start, named)),
             false => Err(refused.join(" ")),
         }
+    }
+
+    /// The game of these lines, `start`, for a player who may not play in the debug mode: it
+    /// begins in the explore mode instead. Whether it asked for the debug mode, however that
+    /// was spelled.
+    // C: options.c set_playmode, where authorize_wizard_mode says no
+    pub fn without_debug(&mut self, start: &mut NewGameOptions) -> bool {
+        let asked = start.options.playmode == PlayMode::Debug;
+        if asked {
+            start.options.playmode = PlayMode::Explore;
+            self.push("playmode:explore");
+        }
+        asked
     }
 
     /// The values of the drawn options.

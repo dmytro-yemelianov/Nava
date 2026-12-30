@@ -115,6 +115,21 @@ impl DebugLine {
 }
 
 impl Messages {
+    /// C `unixmain.c wd_message`'s lines for a debug mode that was asked for in vain, where
+    /// `sysconf` names nobody who may have it.
+    pub fn no_debug_mode(locale: Locale) -> [&'static str; 2] {
+        match locale {
+            Locale::En => [
+                "You cannot access debug (wizard) mode.",
+                "Entering explore/discovery mode instead.",
+            ],
+            Locale::Uk => [
+                "Режим налагодження (чарівника) вам недоступний.",
+                "Натомість починається режим дослідження.",
+            ],
+        }
+    }
+
     /// C `do_wear.c better_not_take_that_off`; `corpse` is the monster's name.
     pub fn gloves_off_despite(gloves: &str, corpse: &str, locale: Locale) -> String {
         match locale {

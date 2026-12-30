@@ -88,9 +88,20 @@ impl SimulationWorld {
     /// C says it after the new game's welcome, and after the whole of a restore.
     // C: unixmain.c wd_message
     pub fn wd_message(&self, events: &mut Vec<GameEvent>) {
-        if self.discover() {
+        if self.host.debug_refused {
+            for line in Messages::no_debug_mode(self.locale) {
+                say(events, line);
+            }
+        } else if self.discover() {
             say(events, DebugLine::NonScoring.text(self.locale));
         }
+    }
+
+    /// The game asked for the debug mode and was begun in the explore mode instead:
+    /// [`Self::wd_message`] says so.
+    // C: unixmain.c authorize_wizard_mode (`iflags.wiz_error_flag`)
+    pub fn debug_was_refused(&mut self) {
+        self.host.debug_refused = true;
     }
 
     fn greets_new(&self) -> String {
