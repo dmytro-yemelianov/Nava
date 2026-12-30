@@ -4,12 +4,13 @@
 
 use nethacked_agent::{AgentSession, Answer, Command};
 use nethacked_arena::ItemLocation;
+use nethacked_core::engraving::{Engraving, EngravingMedium};
 use nethacked_core::Reply;
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::{ItemKindId as K, Prop};
 use nethacked_replay::{self as oracle, Draw, TraceEvent};
 use nethacked_sim::{ActionAst, Buc, SimulationWorld, Tile};
-use nethacked_types::{Coord, DoorState, ItemClass, Locale};
+use nethacked_types::{Coord, Direction, DoorState, ItemClass, Locale};
 
 #[path = "support/object_menus.rs"]
 #[allow(dead_code)] // the pile of `object-menus` is not for these tests
@@ -278,4 +279,25 @@ fn the_note_of_how_she_perceives_herself_is_inside_the_parentheses() {
     let hero = w.hero_coord();
     let line = session(w).farlook(hero);
     assert!(line.ends_with(" [seen: telepathy])"), "{line}");
+}
+
+/// `:` reads what is written, and that is the text she remembers, whatever stood there before.
+// C: engrave.c read_engr_at (`remembered_text`, `eread`); pager.c add_quoted_engraving
+#[test]
+fn she_remembers_the_engraving_as_she_read_it_last() {
+    let mut w = floor();
+    let here = w.hero_coord();
+    let mut worn = Engraving::new("Elbereth", EngravingMedium::Dust);
+    worn.text = "E|bcr?th".into();
+    w.level.set_engraving(here, worn);
+    let mut s = session(w);
+    let read = said(s.command(Command::Look, &[]));
+    assert!(
+        read.contains(&"You read: \"E|bcr?th\".".to_string()),
+        "{read:?}"
+    );
+    s.command(Command::Move(Direction::East), &[]);
+    let line = s.farlook(here);
+    let text = "(engraving with remembered text: \"E|bcr?th\")";
+    assert!(line.ends_with(text), "{line}");
 }

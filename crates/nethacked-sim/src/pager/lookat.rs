@@ -268,6 +268,8 @@ impl SimulationWorld {
             furniture
         } else if self.marks_a_trapped_place(c) {
             self.trap_lookat(c)
+        } else if let Some(sym) = self.remembered_sym(c, |drawn| is(Some(drawn))) {
+            self.symbol_lookat(c, self.darkened(c, sym)) // it may have changed since
         } else if matches!(self.level.posed.get(&c), Some(Posed::Furniture(_))) {
             self.terrain_lookat(c) // furniture that a mimic left
         } else if self.seen_trap_sym(c).is_some() && is(self.trap_glyph(c)) {

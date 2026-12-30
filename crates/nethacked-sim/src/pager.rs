@@ -88,7 +88,12 @@ impl SimulationWorld {
                 return Some(imagined);
             }
         }
-        let is_shown = |id: &ItemId| self.map_glyph_of(*id).0 == shown;
+        let remembers_ground = self.remembered_sym(at, |drawn| drawn == shown).is_some();
+        if remembers_ground && !self.cansee(at) {
+            return None; // an object that came there since is not in her memory
+        }
+        let is_shown =
+            |id: &ItemId| self.map_glyph_of(*id).0 == shown && self.is_as_remembered(*id, at);
         let Some(id) = self.arena.items_at_floor(at).into_iter().find(is_shown) else {
             return self.object_that_left(at);
         };
