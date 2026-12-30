@@ -113,7 +113,7 @@ fn a_nymph_and_an_engulfed_hero_are_drawn() {
 #[test]
 fn the_new_conditions_have_ukrainian_words() {
     for c in ["FoodPois", "TermIll", "Grab"] {
-        let uk = nethacked_i18n::Messages::status_condition(c, nethacked_i18n::Locale::Uk);
+        let uk = nethacked_i18n::Messages::status_condition(c, false, nethacked_i18n::Locale::Uk);
         assert_ne!(uk, c);
     }
 }

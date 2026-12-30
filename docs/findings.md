@@ -384,6 +384,7 @@ and the M3 slices. `#n` is the row in `SKELETON.md`.
 | F259 | objnam.c `readobjnam`, do_name.c names | crates/nethacked-sim/src/typed_names.rs | A Ukrainian game did not read the Ukrainian names that it shows: genocide, polymorph, wishes | medium | v1.4 | fixed (N1, 78fee1b5a) |
 | F260 | u_init.c `u_init_role` | crates/nethacked-sim/src/u_init/pack_kit.rs | A rule pack's `starting_items` changed nothing: since the kits come from C no code read them, and the example pack's Valkyrie kept C's kit. Met by the reviewer of GR49 | medium | v1.4 | fixed (gate) |
 | F261 | no C: the MCP server | crates/nethacked-mcp/src/server/games.rs | On a slow disk a game whose recording had stopped was still written once in ten turns, so a killed server lost the turns between. Found by CI, whose disk is slow | low | v1.4 | fixed (gate) |
+| F262 | trap.c `seetrap` | crates/nethacked-sim/src/monmove/traps.rs | A trap that carried the hero away was known but not drawn: C redraws its square (`newsym`) before the trap acts, ours left the square as it was until she saw it again. Met by an agent in a comfort game, true of the original rules too | low | v1.5 | fixed |
 | A26 | dothrow.c dofire (refill time passes after the throw) | crates/nethacked-agent/src/queue.rs `ahead` | With fire-assist, an unwielding refill may show monster turns before "In what direction?"; C passes that time after the throw | api | wontfix: C does the same, dothrow.c:568-579 queues `dowield` and `dofire` on `CQ_CANNED`, so the wield's turn passes before the direction is asked (`agent/queue.rs` `ahead`) |
 | A27 | crates/nethacked-tui menu modal | `MenuItem.heading` rows (A0, 38d6c4f) are drawn and selected like ordinary rows; a heading should be drawn apart and skipped | api | fixed (T1) |
 
@@ -1390,3 +1391,22 @@ Four finders (`explore`, the other switches, the hosts, the page) and a refuter 
 | GR50-13 | web/play/hall.js | The lines of the rules do not fit the panel of a low picture | low | fixed (gate) |
 | GR50-14 | web/play/bar.js | The start screen's buttons share one row on a phone and their labels run over each other | medium | fixed (gate) |
 | GR50-15 | crates/nethacked-mcp/src/player.rs | The MCP server does not build outside the tests: it reads the world, which only the feature `staging` opens. The check of the shipped builds did not name the server | high | fixed (gate) |
+
+## Notes of the players of the comfort rules (C5)
+
+Eight agents replayed the games of M11 under the comfort rules and wrote what hindered them. The findings about `explore` are of our own command, so no C stands behind them.
+
+| Note | What was done |
+|---|---|
+| `explore` stopped at every call while a hostile monster was in sight, asleep, slow or far off | it stops for one newly in sight, or near; it walks round one that hardly moves |
+| It stopped at sounds and at a pet's meal | it goes on |
+| It ended when a pet did not give way | it waits, five turns at most |
+| "Nothing left" did not say what bars the way | it names up to three things with their places, and says when no stairs down are known |
+| It named each thing of a shop and went back into the shop | the goods are named once, together, and a shop visited is left alone |
+| It walked into steam and lost her on the map | steam is barred unless she stands in it |
+| Gold was left behind for an unseen corner | gold no more than six steps farther is fetched first |
+| `moved.why` guessed at causes and was in English | the engine's cause, in the language of the game |
+| Blank lines among the messages | dropped |
+| 21 notes on Ukrainian lines | 16 corrected; the texts of engravings, shopkeepers' names, the default fruit in the options and a shop's two names stay |
+
+Not changed, as C does the same: an attack ends a count, an opened or resisting door takes no turn, a hero in a cloud is not drawn. A command to fight until the enemy is dead was asked for and is not planned.

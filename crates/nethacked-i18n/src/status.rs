@@ -51,12 +51,12 @@ impl Messages {
     /// A condition word of C's second status line by its C text: hunger
     /// (`eat.c hu_stat[]`), burden (`botl.c enc_stat[]`) and the
     /// conditions (`Stone`, `Blind`, `Conf`, ...). An unknown one keeps C's
-    /// text.
-    pub fn status_condition(c: &'static str, locale: Locale) -> &'static str {
+    /// text. The Ukrainian word agrees with the hero's sex.
+    pub fn status_condition(c: &'static str, female: bool, locale: Locale) -> String {
         if locale == Locale::En {
-            return c;
+            return c.into();
         }
-        match c {
+        let word = match c {
             "Stone" => "Камінь",
             "Slime" => "Слиз",
             "Strngl" => "Душиться",
@@ -83,6 +83,10 @@ impl Messages {
             "Fly" => "Летить",
             "Ride" => "Верхи",
             _ => c,
+        };
+        match word.strip_suffix("ий") {
+            Some(stem) if female => format!("{stem}а"),
+            _ => word.into(),
         }
     }
 

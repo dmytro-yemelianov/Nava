@@ -159,7 +159,7 @@ impl Messages {
             (Locale::Uk, MuseSound::Horn, true) => "як поблизу грає ріг",
             (Locale::Uk, MuseSound::Horn, false) => "як вдалині грає ріг",
         };
-        format!("{you} {what}.")
+        Messages::after_opening(you, &format!("{what}."))
     }
 
     /// C `mzapwand` (muse.c:183): "The gnome lord zaps himself with a wand
@@ -364,10 +364,12 @@ impl Messages {
     /// C `use_defensive` (muse.c:845).
     pub fn you_hear_reveille(how: Hearing, locale: Locale) -> String {
         let you = Messages::you_hear(how, locale);
-        format!(
-            "{you} {}!",
-            pick(locale, "a bugle playing reveille", "як горн сурмить підйом")
-        )
+        let what = pick(
+            locale,
+            "a bugle playing reveille!",
+            "як горн сурмить підйом!",
+        );
+        Messages::after_opening(you, what)
     }
 
     /// C `use_defensive` (muse.c:928).
@@ -489,6 +491,6 @@ impl Messages {
             "the rattle of battle gear being readied",
             "брязкіт бойового спорядження",
         );
-        format!("{you} {what}.")
+        Messages::after_opening(you, &format!("{what}."))
     }
 }

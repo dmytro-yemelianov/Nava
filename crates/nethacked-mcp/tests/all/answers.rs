@@ -215,7 +215,7 @@ fn a_cursor_key_for_which_the_map_has_nothing_is_said_so() {
     assert_eq!(turn.messages, ["The map shows no `\\` yet."]);
 }
 
-fn why(seat: &mut Seat, square: String) -> Option<&'static str> {
+fn why(seat: &mut Seat, square: String) -> Option<String> {
     let turn = command(seat, "travel", &[&square, "."]);
     turn.moved.expect("a journey").why
 }
@@ -226,13 +226,16 @@ fn a_journey_that_ends_short_says_why_from_the_map() {
     let hero = s.observe().state.hero;
     assert_eq!(
         why(&mut s, "1,0".into()),
-        Some("the target has not been seen")
+        Some("the target has not been seen".to_string())
     );
     let map = s.observe().state.map;
     let row: Vec<char> = map[hero.y].chars().collect();
     let wall = (0..hero.x).rev().find(|&x| row[x] == '|').expect("a wall");
     let square = format!("{wall},{}", hero.y);
-    assert_eq!(why(&mut s, square), Some("the target is a wall"));
+    assert_eq!(
+        why(&mut s, square),
+        Some("the target is a wall".to_string())
+    );
 }
 
 #[test]
@@ -256,7 +259,7 @@ fn a_journey_that_known_traps_shut_in_says_that_no_way_is_known() {
     let turn = command(&mut s, "travel", &[&format!("{x},{}", state.hero.y), "."]);
     let moved = turn.moved.clone().expect("a journey");
     let no_way = "no way is known; a journey does not cross a trap that you know";
-    assert_eq!(moved.why, Some(no_way), "{turn:?}");
+    assert_eq!(moved.why.as_deref(), Some(no_way), "{turn:?}");
 }
 
 #[test]

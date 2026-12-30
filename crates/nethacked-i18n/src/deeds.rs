@@ -142,7 +142,7 @@ impl Messages {
             ),
             Deed::Atheist => now(past, "дотримуєтеся атеїзму", "дотримувалися атеїзму"),
             Deed::WieldedHits(0) => never_hit(past),
-            Deed::WieldedHits(n) => format!("Ви вдарили зброєю в руках {}", times(n)),
+            Deed::WieldedHits(n) => format!("Ви вдарили зброєю, яку тримали в руках, {}", times(n)),
             Deed::Pacifist => now(past, "дотримуєтеся пацифізму", "дотримувалися пацифізму"),
             Deed::Literate(0) => now(past, "не володієте грамотою", "не володіли грамотою"),
             Deed::Literate(n) => format!("Ви читали чи гравіювали {}", times(n)),

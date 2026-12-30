@@ -75,7 +75,7 @@ fn deed(text: &str, hero: Hero) -> Option<String> {
     }
     if let Some(by) = rest("became literate by ") {
         let by = words::literacy(by);
-        return Some(format!("{} грамоту: {by}", hero.past("опанував")));
+        return Some(format!("{} грамоту, {by}", hero.past("опанував")));
     }
     if let Some(how) = rest("rejected atheism ") {
         let how = words::turned(how);

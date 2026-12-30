@@ -2,7 +2,7 @@
 
 This article is for contributors and engineers reading the repository. It describes how the NetHackED engine is put together today. It compares each part with the NetHack 5.0 C code it is modelled on, and it explains which choices aim to make the engine fast, reliable, compatible and fail-proof. It also lists where NetHackED falls short of NetHack and where it is known to diverge from it.
 
-The content figures describe v1.4.0 and the size figures v1.0.0; the timings of §5 were measured on 2026-10-04 (Apple Silicon, Rust 1.88.0). References to NetHack C use paths inside the local `NetHack-5.0.1/` reference tree. That tree is git-ignored, so those paths are written as code, not links.
+The content figures describe v1.5.0 and the size figures v1.0.0; the timings of §5 were measured on 2026-10-04 (Apple Silicon, Rust 1.88.0). References to NetHack C use paths inside the local `NetHack-5.0.1/` reference tree. That tree is git-ignored, so those paths are written as code, not links.
 
 ---
 
@@ -382,7 +382,7 @@ C supports display back ends through one `window_procs` vtable. NetHackED has a 
 
 ## 9. Limitations and roadmap
 
-### 9.1 Scope of v1.4.0 compared with NetHack 5.0
+### 9.1 Scope of v1.5.0 compared with NetHack 5.0
 
 | | NetHack 5.0 C | NetHackED |
 |---|---:|---:|
@@ -405,7 +405,7 @@ The feature-by-feature status is in [parity/](parity/README.md).
 
 ### 9.2 Next
 
-v1.0.0 closed M8. M9, the shape of the engine, has two parts: the API and the replay (v1.1.0), and balance as data (v1.2.0). M10 is the agent API (v1.3.0), and M11 repairs what agents met in play (v1.4.0). What comes after it is in the [roadmap](roadmap.md).
+v1.0.0 closed M8. M9, the shape of the engine, has two parts: the API and the replay (v1.1.0), and balance as data (v1.2.0). M10 is the agent API (v1.3.0), M11 repairs what agents met in play (v1.4.0), and M12 adds the comfort rules (v1.5.0). What comes after it is in the [roadmap](roadmap.md).
 
 ### 9.3 Rule packs
 

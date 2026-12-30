@@ -120,8 +120,11 @@ impl Told {
     }
 
     /// Takes out what the client has: the lines told with the question it answered, and the
-    /// questions answered, which C also prints.
+    /// questions answered, which C also prints; and C's blank lines, which only lay out a window.
     pub(crate) fn once(&mut self) {
+        while self.messages.iter().any(String::is_empty) {
+            self.drop_line("");
+        }
         for line in std::mem::take(&mut self.heard) {
             self.drop_line(&line);
         }

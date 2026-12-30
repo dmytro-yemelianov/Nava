@@ -80,6 +80,7 @@ pub use bridge::{BridgeFate, BridgeSound};
 pub use cast::{CastLine, InsectsSeen, SpellAim};
 pub use chat::{LevelSound, MonDoes, MonSays, VaultSound};
 pub use chest_trap::{ChestLine, GasLook, LuckyTrap};
+pub use comfort::JourneyShort;
 pub use create::Near;
 pub use damage::{Element, Erosion, Holder, OnFire};
 pub use death::{Burst, BurstSound, DoorSmash, GolemEnd, Growth};

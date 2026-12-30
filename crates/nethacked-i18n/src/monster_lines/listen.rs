@@ -79,6 +79,15 @@ pub enum TipLine<'a> {
 }
 
 impl Messages {
+    /// What she hears after the `opening` of `You_hear`; Ukrainian puts a
+    /// comma before a clause ("Ви чуєте, як хтось п'є").
+    pub(crate) fn after_opening(opening: &str, what: &str) -> String {
+        match what.starts_with("як ") {
+            true => format!("{opening}, {what}"),
+            false => format!("{opening} {what}"),
+        }
+    }
+
     // C: apply.c use_stethoscope
     pub fn stethoscope(line: SteWords, locale: Locale) -> String {
         use SteWords::*;
@@ -128,7 +137,7 @@ impl Messages {
             (Locale::Uk, Hollow { door: false }) => "порожній звук.  Це, певно, потайний хід!",
             (_, Dead(who)) => return dead_jim(hear, who, locale),
         };
-        format!("{hear} {what}")
+        Messages::after_opening(hear, what)
     }
 
     // C: apply.c use_stethoscope

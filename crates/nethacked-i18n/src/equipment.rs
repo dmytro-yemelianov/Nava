@@ -16,7 +16,7 @@ impl Messages {
     pub fn you_drop(doname: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You drop {doname}."),
-            Locale::Uk => format!("Ви викидаєте {doname}.", doname = crate::acc(doname)),
+            Locale::Uk => format!("Ви кладете {doname}.", doname = crate::acc(doname)),
         }
     }
 
@@ -307,6 +307,7 @@ pub(crate) fn surface_uk(surface: &str) -> &'static str {
         "floor" => "підлозі",
         "maw" => "пащі",
         "husk" => "оболонці",
+        "headstone" => "надгробку",
         _ => "землі",
     }
 }

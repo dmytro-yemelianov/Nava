@@ -3,8 +3,10 @@ https://github.com/dmytro-yemelianov/NetHackED
 
 nethacked      the game, in a terminal
 nethacked-mcp  the Model Context Protocol (MCP) server, over standard input and output
+packs/comfort  the comfort rules: the original with less walking by hand
 
 Play: run ./nethacked (Windows: .\nethacked.exe).
+With the comfort rules: ./nethacked --pack packs/comfort; the key ' explores.
 
 Add the server to Claude Code, with the full path of the program:
 

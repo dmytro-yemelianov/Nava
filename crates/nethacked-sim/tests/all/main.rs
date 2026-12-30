@@ -69,6 +69,7 @@ mod eq03_zap_halfphys_tests;
 mod equipment_occupation_tests;
 mod exercise_status_tests;
 mod explode_tests;
+mod explore_stops_tests;
 mod f1_fountain_tests;
 mod f2_sit_tests;
 mod fight_command_tests;

@@ -103,7 +103,7 @@ impl Messages {
         let line = match (locale, nutrition, hallu) {
             (Locale::En, ..=200, false) => "This food really hits the spot!",
             (Locale::En, ..=200, true) => "Oh wow, like, superior, man!",
-            (Locale::Uk, ..=200, false) => "Ця їжа справді те, що треба!",
+            (Locale::Uk, ..=200, false) => "Ця їжа — саме те, що треба!",
             (Locale::Uk, ..=200, true) => "Ого, чуваче, це просто супер!",
             (Locale::En, ..=699, _) => return Some(format!("This satiates your {stomach}!")),
             (Locale::Uk, ..=699, _) => "Це вгамовує ваш голод!",

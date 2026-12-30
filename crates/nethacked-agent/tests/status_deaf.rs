@@ -12,5 +12,5 @@ fn a_deaf_hero_is_told_so_in_both_languages() {
     assert_eq!(s.status().conditions, ["Deaf"]);
     assert!(s.status_lines(80, false, false)[1].contains(" Deaf"));
     s.world_mut().locale = Locale::Uk;
-    assert!(s.status_lines(80, false, false)[1].contains(" Глухий"));
+    assert!(s.status_lines(80, false, false)[1].contains(" Глуха"));
 }

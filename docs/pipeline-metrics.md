@@ -998,3 +998,21 @@ At list prices, for the window of `pipeline_metrics.py` from 09:00 UTC on 2026-1
 - **The page's wasm went from 16.6 to 11.7 MB.**
 - **Two of the three workspace runs after GR49 stopped at a build error in the orchestrator's own edits.** A build of the changed crates before the full run would have shown both.
 - **CI failed once on the speed of its disk, as in M10.** The threshold of a slow disk is now a setting that the tests give, and the slow disk has a test of its own.
+
+## M12, the comfort rules (2026-12-30)
+
+At list prices, for the window of `pipeline_metrics.py` from 15:00 UTC on 2026-12-30 to the preparation of v1.5.0. It also has the release of v1.4.0. The scenes are by `gate_metrics.py v1.4.0 HEAD`; the tests are lines of `#[test]` under `crates/`.
+
+| Group | Agents | Dollars | Active minutes | Note |
+|---|---:|---:|---:|---|
+| Cards C2, C3 (Sonnet) | 1 | 2.6 | 36.6 | |
+| Gate review (Opus) | 8 | 6.3 | 20.4 | GR50, 13 findings, none refuted; two more met at the gate |
+| The orchestrator | 1 | 24.4 | 184.6 | with C1, the repairs, the release of v1.4.0 and a comparison page |
+| Total | 10 | 33 | 242 | cache write 52%, cache read 25%, output 23% |
+
+- **Eight games played by agents cost $28.6 more,** outside the session, as in M11 ($29.8).
+- **Tests and full checks took 21% of the wall time (M11: 34%).** 44% was idle: 104 minutes asleep, 77 between messages, 13 waiting for background work.
+- **As many scenes replay whole as at v1.4.0: 4234 of 4286.**
+- **The `#[test]` count went from 5174 to 5218, and `#[ignore` stayed at 4.**
+- **The review did not see what play showed:** `explore` stopped at every sleeping or distant monster. A command for play needs a game played before its gate.
+- **One workspace run was stopped from outside while the Mac was busy.** It was run again at the lowest priority.

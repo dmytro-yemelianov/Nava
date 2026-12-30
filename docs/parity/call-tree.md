@@ -14,9 +14,9 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | M6b | 340 | 322 | 18 | 541 | 9 | 55 |
 | M6c | 72 | 70 | 2 | 30 | 4 | 29 |
 | M8 | 215 | 160 | 55 | 1,306 | 6 | 63 |
-| ui | 1252 | 340 | 912 | 23,694 | 32 | 117 |
+| ui | 1252 | 340 | 912 | 23,694 | 32 | 116 |
 | ? | 6 | 0 | 6 | 132 | 0 | 0 |
-| **all** | 5126 | 3764 | 1362 | 35,001 | 570 | 1123 |
+| **all** | 5126 | 3764 | 1362 | 35,001 | 570 | 1122 |
 
 ## The plan's tree (M9b)
 
@@ -206,7 +206,7 @@ Silent calls are in italics.
 | display.c `map_location` | *`t_at`*, *`visible_region_at`* |
 | display.c `map_trap` | *`In_hell`*, *`In_mines`*, *`on_level`* |
 | display.c `mon_overrides_region` | *`is_pool`* |
-| display.c `newsym` | *`In_hell`*, *`In_mines`*, *`engr_at`*, *`isok`*, *`on_level`*, *`rn2_on_display_rng`*, *`t_at`* |
+| display.c `newsym` | *`In_hell`*, *`In_mines`*, *`engr_at`*, *`isok`*, *`on_level`*, *`t_at`* |
 | display.c `reset_glyphmap` | *`on_level`* |
 | display.c `see_monsters` | `see_wsegs` |
 | display.c `see_nearby_objects` | *`isok`* |

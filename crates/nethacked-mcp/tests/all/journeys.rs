@@ -71,7 +71,10 @@ fn a_journey_that_something_stopped_says_so() {
     let to = beside(&s, -3);
     let moved = travel(&mut s, &to).moved.expect("a journey");
     assert_eq!(moved.short_of, Some(to));
-    assert_eq!(moved.why, Some("something interrupted it"));
+    assert_eq!(
+        moved.why.as_deref(),
+        Some("it stopped with a hostile monster in sight: a grid bug (1 west)")
+    );
 }
 
 #[test]

@@ -131,8 +131,8 @@ pub(super) const EXACT: &[(&str, &str, &str)] = &[
     ),
     (
         "ate for the first time (spinach)",
-        "уперше поїв: шпинат",
-        "уперше поїла: шпинат",
+        "уперше з'їв шпинат",
+        "уперше з'їла шпинат",
     ),
 ];
 
@@ -206,7 +206,7 @@ pub(super) fn trait_of(word: &str) -> Option<&'static str> {
         "male" => "чоловік",
         "human" => "людина",
         "elven" => "ельфійський рід",
-        "dwarven" => "дворфійський рід",
+        "dwarven" => "дворфський рід",
         "gnomish" => "гномський рід",
         "orcish" => "орчий рід",
         _ => return None,
@@ -236,35 +236,35 @@ pub(super) fn dungeon(en: &str) -> String {
 pub(super) fn literacy(by: &str) -> String {
     let exact = match by {
         "reading a fortune cookie" | "reading the fortune inside a cookie" => {
-            "читання записки з печива"
+            "прочитавши записку з печива"
         }
-        "reading a scroll" => "читання сувою",
-        "reading a book" => "читання книги",
-        "reading a coin's engravings" => "читання написів на монеті",
-        "reading a T-shirt" => "читання напису на футболці",
-        "reading an apron" => "читання напису на фартуху",
-        "reading a dunce cap" => "читання напису на ковпаку тупиці",
-        "reading a cornuthaum" => "читання напису на корнутаумі",
-        "reading a credit card" => "читання кредитної картки",
-        "reading a magic marker" => "читання напису на маркері",
-        "reading the divine signature of Odin" => "читання божественного підпису Одіна",
-        "reading a candy bar wrapper" => "читання обгортки від батончика",
-        "writing a spellbook" => "написання книги заклять",
-        "writing a scroll" => "написання сувою",
-        "deciphering a scroll label" => "розшифрування назви сувою",
+        "reading a scroll" => "прочитавши сувій",
+        "reading a book" => "прочитавши книгу",
+        "reading a coin's engravings" => "прочитавши написи на монеті",
+        "reading a T-shirt" => "прочитавши напис на футболці",
+        "reading an apron" => "прочитавши напис на фартуху",
+        "reading a dunce cap" => "прочитавши напис на ковпаку тупиці",
+        "reading a cornuthaum" => "прочитавши напис на корнутаумі",
+        "reading a credit card" => "прочитавши кредитну картку",
+        "reading a magic marker" => "прочитавши напис на маркері",
+        "reading the divine signature of Odin" => "прочитавши божественний підпис Одіна",
+        "reading a candy bar wrapper" => "прочитавши обгортку від батончика",
+        "writing a spellbook" => "написавши книгу заклять",
+        "writing a scroll" => "написавши сувій",
+        "deciphering a scroll label" => "розшифрувавши назву сувою",
         _ => "",
     };
     if !exact.is_empty() {
         return exact.into();
     }
     if let Some(text) = by.strip_prefix("engraving ") {
-        return format!("напис {text}");
+        return format!("зробивши напис {text}");
     }
     if let Some(name) = by.strip_prefix("naming ") {
-        return format!("називання ({name})");
+        return format!("давши назву ({name})");
     }
     match by.strip_prefix("reading ") {
-        Some(title) => format!("читання: {title}"),
+        Some(title) => format!("прочитавши: {title}"),
         None => by.to_string(),
     }
 }

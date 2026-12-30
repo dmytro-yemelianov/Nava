@@ -6,7 +6,6 @@ use nethacked_agent::{
     command_for_name, unknown_command_text, AgentSession, Answer, Command, DiscoveryRow,
     EndSummary, InventoryRow,
 };
-use nethacked_sim::Unreached;
 use nethacked_types::Coord;
 
 use crate::ask::ask_of;
@@ -36,9 +35,6 @@ pub struct Seat {
     pub(crate) destination: Option<Coord>,
 }
 
-/// Why a journey ended short when a way to its square is known.
-const INTERRUPTED: &str = "something interrupted it";
-
 /// Where a call started.
 struct Start {
     turn: u64,
@@ -52,15 +48,6 @@ fn moves(cmd: &Command) -> bool {
         cmd,
         Move(_) | ShiftMove(_) | RushMove(_) | Run | Rush | Travel | Retravel | Explore
     )
-}
-
-fn why(unreached: Unreached) -> &'static str {
-    match unreached {
-        Unreached::Wall => "the target is a wall",
-        Unreached::Rock => "the target is rock",
-        Unreached::Unseen => "the target has not been seen",
-        Unreached::NoWay => "no way is known; a journey does not cross a trap that you know",
-    }
 }
 
 /// The command of a name of C or of the game's rules, or of one of the eight directions.
@@ -275,7 +262,7 @@ impl Seat {
         Moved {
             squares,
             short_of: short.map(|to| format!("{},{}", to.x, to.y)),
-            why: short.map(|to| view.why_unreached(to).map_or(INTERRUPTED, why)),
+            why: short.map(|to| view.why_short(to)),
         }
     }
 

@@ -50,12 +50,7 @@ impl Messages {
             (Locale::Uk, Rumbling::Nearby) => "гуркіт неподалік",
             (Locale::Uk, Rumbling::Distant) => "гуркіт удалині",
         };
-        // Ukrainian puts a comma before a clause
-        let comma = match what.starts_with("як") {
-            true => ",",
-            false => "",
-        };
-        format!("{hears}{comma} {what}.")
+        Messages::after_opening(hears, &format!("{what}."))
     }
 
     /// C `launch_obj` (trap.c:3399): a giant catches the boulder.

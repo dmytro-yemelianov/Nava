@@ -1,12 +1,10 @@
 //! The comfort rules (`mechanics.toml`, `[comfort]`), and that a game without them has none.
 
 use std::collections::BTreeSet;
-use std::sync::Arc;
 
 use nethacked_arena::MApType;
 use nethacked_data::symbols::cmap::S_vcdoor;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop};
-use nethacked_dungeon::DungeonLevel;
 use nethacked_sim::ecmd::Typed;
 use nethacked_sim::{ActionAst, SimulationWorld};
 use nethacked_types::{Coord, Direction, DoorState, Tile, TrapType, COLNO, ROWNO};
@@ -16,51 +14,16 @@ use nethacked_types::{Coord, Direction, DoorState, Tile, TrapType, COLNO, ROWNO}
 mod one_hero;
 #[path = "support/pack.rs"]
 mod pack;
+#[path = "support/comfort.rs"]
+mod support;
 #[path = "support/walk.rs"]
 mod walk;
 
+use support::{comfort, explore, two_rooms};
 use walk::{at, drop_at, room, spawn};
 
 const NOTHING_LEFT: &str = "There is nothing left here that you can walk to and explore.";
-
-fn comfort(w: &mut SimulationWorld) {
-    let mut rules = (*w.ruleset).clone();
-    let c = &mut rules.mechanics.comfort;
-    (c.explore, c.free_journey_to_nowhere) = (true, true);
-    (c.push_boulders_by_count, c.gold_at_journeys_end) = (true, true);
-    w.ruleset = Arc::new(rules);
-    w.moveloop.debug_mongen = true; // C iflags.debug_mongen: no monster comes
-}
-
-/// Two dark rooms, the hero in the first, and a corridor with a bend between them.
-fn two_rooms() -> SimulationWorld {
-    let mut w = room();
-    comfort(&mut w);
-    w.level = DungeonLevel::new_solid(Tile::Stone);
-    for (xs, ys) in [(5..=10, 5..=8), (30..=36, 10..=14)] {
-        for x in xs {
-            for y in ys.clone() {
-                w.level.set_tile(at(x, y), Tile::Room);
-            }
-        }
-    }
-    for x in 11..=20 {
-        w.level.set_tile(at(x, 6), Tile::Corr);
-    }
-    for y in 7..=12 {
-        w.level.set_tile(at(20, y), Tile::Corr);
-    }
-    for x in 21..=29 {
-        w.level.set_tile(at(x, 12), Tile::Corr);
-    }
-    walk::put_hero(&mut w, at(6, 6));
-    w.vision_recalc();
-    w
-}
-
-fn explore(w: &mut SimulationWorld) -> Vec<String> {
-    pack::act(w, ActionAst::Explore)
-}
+const NO_STAIRS: &str = "You have found no stairs down here; a passage may be hidden.";
 
 fn counted_east(w: &mut SimulationWorld, count: u32) {
     let east = ActionAst::Move(Direction::East);
@@ -83,7 +46,7 @@ fn the_original_rules_have_no_command_to_explore() {
 #[test]
 fn she_explores_until_nothing_is_left() {
     let mut w = two_rooms();
-    assert_eq!(explore(&mut w), [NOTHING_LEFT]);
+    assert_eq!(explore(&mut w), [NOTHING_LEFT, NO_STAIRS]);
     let floor = |c: &Coord| matches!(w.level.get_tile(*c), Tile::Room | Tile::Corr);
     let all = (1..COLNO).flat_map(|x| (0..ROWNO).map(move |y| at(x, y)));
     let unseen: Vec<_> = all
@@ -93,7 +56,7 @@ fn she_explores_until_nothing_is_left() {
     assert_eq!(unseen, []);
     let turn = w.scheduler.turn;
     assert!(turn >= 25, "each step takes its time: {turn}");
-    assert_eq!(explore(&mut w), [NOTHING_LEFT]);
+    assert_eq!(explore(&mut w), [NOTHING_LEFT, NO_STAIRS]);
     assert_eq!(w.scheduler.turn, turn, "to find nothing takes none");
 }
 
@@ -104,7 +67,7 @@ fn a_thing_that_comes_in_sight_stops_her_and_is_named_once() {
     let said = explore(&mut w);
     assert_eq!(said, ["Found: an uncursed apple."]);
     assert_ne!(w.hero_coord(), at(20, 12));
-    assert_eq!(explore(&mut w), [NOTHING_LEFT]);
+    assert_eq!(explore(&mut w), [NOTHING_LEFT, NO_STAIRS]);
 }
 
 #[test]
@@ -113,10 +76,10 @@ fn a_hostile_monster_stops_her_and_a_peaceful_one_does_not() {
     let foe = spawn(&mut w, M::NEWT, at(8, 7));
     w.vision_recalc();
     let turn = w.scheduler.turn;
-    assert_eq!(explore(&mut w), ["In sight: a newt."]);
+    assert_eq!(explore(&mut w), ["In sight: a newt (2 east, 1 south)."]);
     assert_eq!((w.hero_coord(), w.scheduler.turn), (at(6, 6), turn));
     w.arena.actors[foe].is_peaceful = true;
-    assert_ne!(explore(&mut w), ["In sight: a newt."]);
+    assert_ne!(explore(&mut w), ["In sight: a newt (2 east, 1 south)."]);
     assert_ne!(w.scheduler.turn, turn);
 }
 
@@ -140,7 +103,7 @@ fn closed_doors_are_left_to_the_player() {
     w.level.set_tile(at(20, 9), door.clone());
     w.vision_recalc();
     let said = explore(&mut w);
-    let want = "Only what is behind closed doors is left. One is beside you.";
+    let want = "Only what is behind closed doors is left. One is beside you (1 south).";
     assert_eq!(said, [want]);
     assert_eq!(w.hero_coord(), at(20, 8));
     assert_eq!(*w.level.get_tile(at(20, 9)), door);
@@ -281,7 +244,7 @@ fn she_changes_places_with_a_pet_and_goes_on() {
     (cat.is_tame, cat.is_peaceful) = (true, true);
     w.vision_recalc();
     let said = explore_all(&mut w, 20);
-    assert_eq!(said.last().unwrap(), NOTHING_LEFT);
+    assert!(said.iter().any(|l| l == NOTHING_LEFT), "{said:?}");
     assert!(w.level.seenv(at(33, 12)) != 0);
 }
 
@@ -315,7 +278,11 @@ fn she_does_not_cross_water_or_lava_though_she_could() {
         }
         walk::grant(&mut w, Prop::Levitation);
         w.vision_recalc();
-        assert_eq!(explore_all(&mut w, 5), [NOTHING_LEFT], "{tile:?}");
+        assert_eq!(
+            explore_all(&mut w, 5),
+            [NOTHING_LEFT, NO_STAIRS],
+            "{tile:?}"
+        );
         assert!(w.hero_coord().x < 14, "{:?}", w.hero_coord());
     }
 }
@@ -362,13 +329,13 @@ fn a_mimic_that_plays_a_door_is_treated_as_the_door() {
 #[test]
 fn what_has_changed_out_of_her_sight_she_does_not_know() {
     let mut w = two_rooms();
-    assert_eq!(explore(&mut w), [NOTHING_LEFT]);
+    assert_eq!(explore(&mut w), [NOTHING_LEFT, NO_STAIRS]);
     let before = (w.hero_coord(), w.scheduler.turn);
     assert!(!w.cansee(at(4, 8)) && w.level.seenv(at(4, 8)) != 0);
     for x in 1..=4 {
         w.level.set_tile(at(x, 8), Tile::Corr);
     }
-    assert_eq!(explore(&mut w), [NOTHING_LEFT]);
+    assert_eq!(explore(&mut w), [NOTHING_LEFT, NO_STAIRS]);
     assert_eq!((w.hero_coord(), w.scheduler.turn), before);
 }
 
@@ -381,7 +348,7 @@ fn a_form_that_chews_rock_walks_the_corridor() {
         all.filter(|&c| *w.level.get_tile(c) == Tile::Stone).count()
     };
     let before = rock(&w);
-    assert_eq!(explore_all(&mut w, 5), [NOTHING_LEFT]);
+    assert_eq!(explore_all(&mut w, 5), [NOTHING_LEFT, NO_STAIRS]);
     assert_eq!(rock(&w), before);
     assert!(w.level.seenv(at(33, 12)) != 0);
 }

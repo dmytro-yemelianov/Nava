@@ -5,11 +5,12 @@
 
 use std::collections::{BTreeSet, VecDeque};
 
+use nethacked_arena::ActorId;
 use nethacked_data::mondata::notake;
 use nethacked_data::symbols::cmap::*;
 use nethacked_data::ItemKindId as K;
+use nethacked_dungeon::room::NO_ROOM;
 use nethacked_dungeon::Posed;
-use nethacked_i18n::monnam::a_monnam;
 use nethacked_i18n::Messages;
 use nethacked_types::{Coord, ItemClass, COLNO, ROWNO};
 
@@ -22,6 +23,9 @@ use crate::run::{UDir, DOMOVE_RUSH};
 use crate::travel::TEST_TRAV;
 use crate::uhitm::Shown;
 use crate::world::{say, SimulationWorld};
+
+mod danger;
+mod left;
 
 /// The command at work: what it goes by from step to step.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -38,7 +42,16 @@ pub(crate) struct Exploring {
     goal: Goal,
     /// The lines of the steps that do not stop her: of a pet she has changed places with.
     passing: usize,
+    /// The hostile monsters she knows of.
+    foes: Vec<ActorId>,
+    /// How often in a row a pet has kept her from her step.
+    waits: usize,
+    /// The goods of a shop have been told of.
+    goods: bool,
 }
+
+/// So many steps farther than the nearest unseen square she still goes for gold first.
+const GOLD_FARTHER: usize = 6;
 
 type Goal = ((i16, i16), (i16, i16));
 
@@ -46,7 +59,8 @@ type Goal = ((i16, i16), (i16, i16));
 enum Way {
     Step(Coord),
     /// She stands at a closed door, and nothing else is left.
-    AtDoor,
+    AtDoor(Coord),
+    /// Nothing is left, which the search has told.
     Nowhere,
 }
 
@@ -75,6 +89,9 @@ impl SimulationWorld {
                 (self.hero_rooms.tx, self.hero_rooms.ty),
             ),
             passing: 0,
+            foes: self.hostiles_seen(),
+            waits: 0,
+            goods: false,
         }));
         self.explores_further(events);
         if self.move_ctx.explore.is_some() {
@@ -89,7 +106,12 @@ impl SimulationWorld {
         };
         let (step_to, hp, passing) = (at_work.step_to, at_work.hp, at_work.passing);
         let lines = |e: &&GameEvent| matches!(e, GameEvent::LogMessage { .. });
-        let told = said.iter().filter(lines).count() > passing;
+        let told = said
+            .iter()
+            .filter(lines)
+            .filter(|e| !self.is_only_heard(e))
+            .count()
+            > passing;
         let stopped = !self.hero_in_play()
             || self.pending.is_some()
             || self.hero_helpless()
@@ -115,13 +137,6 @@ impl SimulationWorld {
         }
     }
 
-    /// The line just said is of a step like any other.
-    pub(crate) fn explore_minds_no_line(&mut self) {
-        if let Some(at_work) = self.move_ctx.explore.as_mut() {
-            at_work.passing += 1;
-        }
-    }
-
     /// She leaves the level, and the goal of the player's journey with it.
     pub(crate) fn explore_forgets_goal(&mut self) {
         if let Some(at_work) = self.move_ctx.explore.as_mut() {
@@ -133,16 +148,22 @@ impl SimulationWorld {
     fn explores_further(&mut self, events: &mut Vec<GameEvent>) {
         let here = self.hero_coord();
         if let Some(at_work) = self.move_ctx.explore.as_mut() {
-            at_work.stood.insert(here);
+            if at_work.stood.insert(here) {
+                at_work.waits = 0;
+            }
         }
         self.move_ctx.run = 8; // `test_move` keeps a journey off the traps she knows
         let to = match self.way_to_unseen(events) {
             Way::Step(to) => to,
-            end => {
-                let door = matches!(end, Way::AtDoor);
-                say(events, Messages::nothing_to_explore(door, self.locale));
+            Way::AtDoor(door) => {
+                let place = self.place_from_her(door);
+                say(
+                    events,
+                    &Messages::only_doors_to_explore(&place, self.locale),
+                );
                 return self.explore_ends();
             }
+            Way::Nowhere => return self.explore_ends(),
         };
         if let Some(at_work) = self.move_ctx.explore.as_mut() {
             at_work.step_to = to;
@@ -161,34 +182,6 @@ impl SimulationWorld {
         senses || held || self.plight.uswallow || self.plight.uinwater
     }
 
-    /// Names the hostile monsters in sight that can come at her; whether there are any.
-    fn tells_of_danger(&self, events: &mut Vec<GameEvent>) -> bool {
-        let seen = self.hostiles_seen(true);
-        let names: Vec<_> = seen
-            .iter()
-            .map(|&m| a_monnam(&self.monster_view(m), self.locale))
-            .collect();
-        if !names.is_empty() {
-            let line = Messages::explore_sees(&names.join(", "), self.locale);
-            say(events, &line);
-        }
-        !names.is_empty()
-    }
-
-    fn hostiles_seen(&self, that_walk: bool) -> Vec<nethacked_arena::ActorId> {
-        let hostile = self.arena.actors.iter().filter(|&(id, m)| {
-            let walks = self.mdat(id).is_some_and(|d| d.speed > 0);
-            id != self.player_id
-                && !m.is_dead
-                && !m.is_peaceful
-                && !m.is_tame
-                && walks == that_walk
-                && self.canseemon(m)
-                && matches!(self.glyph_at(m.coord), Shown::Monster(None))
-        });
-        hostile.map(|(id, _)| id).collect()
-    }
-
     /// Tells of a danger, or else of the things and places that have come into sight.
     fn tells_what_is_new(&mut self, events: &mut Vec<GameEvent>) -> bool {
         if self.tells_of_danger(events) {
@@ -200,16 +193,30 @@ impl SimulationWorld {
         };
         let new: Vec<Coord> = now.difference(&at_work.known).copied().collect();
         at_work.known.extend(&new);
+        let mut goods = std::mem::take(&mut at_work.goods);
         let mut found: Vec<String> = Vec::new();
         for at in new {
-            let hidden = matches!(self.glyph_at(at), Shown::Monster(_)) || at == self.hero_coord();
-            if hidden || self.is_gold_to_take(at) {
+            let creature = matches!(
+                self.glyph_at(at),
+                Shown::Monster(_) | Shown::Invisible | Shown::Warning
+            );
+            if creature || at == self.hero_coord() || self.is_gold_to_take(at) {
                 continue;
             }
-            let thing = self.first_match(at);
+            let thing = if self.costly_spot(at) {
+                if std::mem::replace(&mut goods, true) || self.was_in_shop(at) {
+                    continue;
+                }
+                Messages::goods_of_a_shop(self.locale).to_string()
+            } else {
+                self.first_match(at)
+            };
             if !found.contains(&thing) {
                 found.push(thing);
             }
+        }
+        if let Some(at_work) = self.move_ctx.explore.as_mut() {
+            at_work.goods = goods;
         }
         if !found.is_empty() {
             let line = Messages::explore_finds(&found.join(", "), self.locale);
@@ -224,7 +231,7 @@ impl SimulationWorld {
         let all = squares().filter(|&at| match self.glyph_at(at) {
             Shown::Object(id) => self.otyp(id) != Some(K::BOULDER),
             Shown::Monster(_) => true,
-            Shown::Cmap(sym) if is_door(sym) => false,
+            Shown::Cmap(sym) if is_door(sym) || sym == S_ice => false,
             Shown::Posed(Posed::Furniture(sym)) if is_door(sym as usize) => false,
             Shown::Posed(posed) if poses_as(posed, K::BOULDER) => false,
             _ => at == self.hero_coord() || self.gather_locs_interesting(at),
@@ -238,11 +245,7 @@ impl SimulationWorld {
 
     /// Whether a square next to `at`, which she knows, has never been in her sight.
     fn unseen_beside(&self, at: Coord) -> bool {
-        let beside = DIRS_ORD.iter().filter_map(|d| {
-            let (dx, dy) = d.delta();
-            isok(at.x as i32 + dx as i32, at.y as i32 + dy as i32)
-        });
-        beside.into_iter().any(|n| !self.known(n))
+        beside(at).any(|n| !self.known(n))
     }
 
     /// Gold on the map that a journey may pick up: none of a shop, none out of reach.
@@ -284,8 +287,16 @@ impl SimulationWorld {
         coins.collect()
     }
 
+    /// Whether `at` is in a shop that she has been in: she has seen its goods.
+    fn was_in_shop(&mut self, at: Coord) -> bool {
+        let room = self.inside_shop(at);
+        let keeper = (room != NO_ROOM).then(|| self.shop_keeper(room)).flatten();
+        let shop = keeper.and_then(|mon| self.eshk(mon));
+        shop.is_some_and(|e| e.visitct > 0)
+    }
+
     /// The first step to the nearest square that is worth a look: one beside squares never
-    /// seen, or gold; else to the nearest closed door with such squares behind it.
+    /// seen, or gold, which may be a little farther; else to the nearest closed door with such squares behind it.
     fn way_to_unseen(&mut self, events: &mut Vec<GameEvent>) -> Way {
         let here = self.hero_coord();
         let barred = self.squares_to_keep_off();
@@ -296,17 +307,25 @@ impl SimulationWorld {
         };
         // the first step that led to each square
         let mut first: Vec<Option<Coord>> = vec![None; COLNO * ROWNO];
+        let mut steps = vec![0; COLNO * ROWNO];
         let slot = |at: Coord| at.x * ROWNO + at.y;
         first[slot(here)] = Some(here);
         let mut ring = VecDeque::from([here]);
-        let mut door = None;
+        let (mut door, mut look) = (None, None);
         while let Some(at) = ring.pop_front() {
             let led = first[slot(at)].unwrap_or(here);
-            if at != here && self.worth_a_look(at) {
+            let far = steps[slot(at)];
+            if let Some((step, _)) = look.filter(|&(_, near)| far > near + GOLD_FARTHER) {
+                return Way::Step(step);
+            }
+            if at != here && self.is_gold_to_take(at) && !self.has_stood(at) {
                 return Way::Step(led);
             }
-            if door.is_none() && self.at_unopened_door(at) {
-                door = Some(led);
+            if look.is_none() && at != here && self.worth_a_look(at) {
+                look = Some((led, far));
+            }
+            if door.is_none() {
+                door = self.unopened_door_at(at).map(|door| (led, door));
             }
             for dir in &DIRS_ORD[..ways] {
                 let (dx, dy) = dir.delta();
@@ -319,19 +338,27 @@ impl SimulationWorld {
                     continue;
                 }
                 first[slot(to)] = Some(if at == here { to } else { led });
+                steps[slot(to)] = far + 1;
                 ring.push_back(to);
             }
         }
-        match door {
-            Some(to) if to == here => Way::AtDoor,
-            Some(to) => Way::Step(to),
-            None => Way::Nowhere,
+        match (look, door) {
+            (Some((to, _)), _) => Way::Step(to),
+            (None, Some((to, door))) if to == here => Way::AtDoor(door),
+            (None, Some((to, _))) => Way::Step(to),
+            (None, None) => {
+                self.tells_what_is_left(&barred, |at| first[slot(at)].is_some(), events);
+                Way::Nowhere
+            }
         }
     }
 
+    fn has_stood(&self, at: Coord) -> bool {
+        (self.move_ctx.explore.as_ref()).is_some_and(|e| e.stood.contains(&at))
+    }
+
     fn worth_a_look(&mut self, at: Coord) -> bool {
-        let stood = (self.move_ctx.explore.as_ref()).is_some_and(|e| e.stood.contains(&at));
-        !stood && (self.unseen_beside(at) || self.is_gold_to_take(at))
+        !self.has_stood(at) && self.unseen_beside(at) && !self.was_in_shop(at)
     }
 
     /// The ground at `at` as the map shows it, a mimic's part among it: what has changed out of
@@ -366,18 +393,22 @@ impl SimulationWorld {
             .is_some_and(|sym| sym == S_vcdoor || sym == S_hcdoor)
     }
 
-    /// Whether `at` is right before a closed door behind which she has never looked.
-    fn at_unopened_door(&self, at: Coord) -> bool {
-        [(0, -1), (0, 1), (-1, 0), (1, 0)].iter().any(|(dx, dy)| {
-            let by = |n: i32| isok(at.x as i32 + n * dx, at.y as i32 + n * dy);
-            let door = by(1).filter(|&d| self.known(d) && self.shown_closed_door(d));
-            door.is_some() && by(2).is_some_and(|beyond| !self.known(beyond))
-        })
+    /// The closed door right by `at` behind which she has never looked.
+    fn unopened_door_at(&self, at: Coord) -> Option<Coord> {
+        [(0, -1), (0, 1), (-1, 0), (1, 0)]
+            .iter()
+            .find_map(|(dx, dy)| {
+                let by = |n: i32| isok(at.x as i32 + n * dx, at.y as i32 + n * dy);
+                let door = by(1).filter(|&d| self.known(d) && self.shown_closed_door(d));
+                door.filter(|_| by(2).is_some_and(|beyond| !self.known(beyond)))
+            })
     }
 
-    /// The boulders she knows of, poisonous gas, the monsters in her way but for pets that can
+    /// The boulders she knows of, clouds of gas and steam, the monsters in her way but for pets that can
     /// change places with her, and what is beside a hostile one that stands still.
+    #[allow(non_upper_case_globals)] // C's names of the symbols
     fn squares_to_keep_off(&self) -> BTreeSet<Coord> {
+        let in_cloud = self.cloud_glyph_at(self.hero_coord()).is_some();
         let mut off: BTreeSet<Coord> = squares()
             .filter(|&at| match self.glyph_at(at) {
                 Shown::Object(id) => self.otyp(id) == Some(K::BOULDER),
@@ -390,17 +421,15 @@ impl SimulationWorld {
                 }
                 Shown::Invisible | Shown::Warning => true,
                 Shown::Posed(posed) => poses_as(posed, K::BOULDER),
-                Shown::Cmap(sym) => sym == S_poisoncloud,
+                Shown::Cmap(S_poisoncloud) => true,
+                Shown::Cmap(S_cloud) => !in_cloud && self.cloud_glyph_at(at).is_some(),
                 _ => false,
             })
             .collect();
-        for still in self.hostiles_seen(false) {
-            let at = self.arena.actors[still].coord;
-            let beside = DIRS_ORD.iter().filter_map(|d| {
-                let (dx, dy) = d.delta();
-                isok(at.x as i32 + dx as i32, at.y as i32 + dy as i32)
-            });
-            off.extend(beside);
+        for foe in self.hostiles_seen() {
+            if self.stands_still(foe) {
+                off.extend(beside(self.arena.actors[foe].coord));
+            }
         }
         off
     }
@@ -409,6 +438,14 @@ impl SimulationWorld {
 fn poses_as(posed: Posed, kind: K) -> bool {
     let played = u32::from(kind.obj_index().c_otyp());
     matches!(posed, Posed::Object { otyp, .. } if otyp == played)
+}
+
+/// The squares next to `at`.
+fn beside(at: Coord) -> impl Iterator<Item = Coord> {
+    DIRS_ORD.iter().filter_map(move |d| {
+        let (dx, dy) = d.delta();
+        isok(at.x as i32 + dx as i32, at.y as i32 + dy as i32)
+    })
 }
 
 /// Every square of a level, column 0 left out as in C.

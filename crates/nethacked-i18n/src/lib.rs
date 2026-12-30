@@ -90,6 +90,7 @@ pub use identifying::{GemGift, Reappears};
 pub use imagined::Imagined;
 pub use invent::Adjusted;
 pub use item_deeds::{ApplyTo, ItemDeed, ReadWhat, Which, WornKind};
+pub use monster_lines::JourneyShort; // the comfort rules
 pub use monster_lines::MirrorSelf; // the mirror (M7a W1)
 pub use monster_lines::Wail; // what a hero near her death is told (M7c Y3)
 pub use monster_lines::{next_boulder, BarSound, BoulderPlug, GateStr, Muffled, PastBoulder};

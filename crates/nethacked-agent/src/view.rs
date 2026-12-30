@@ -1,8 +1,9 @@
 //! What a frontend reads of the game, in the hero's terms: no method gives out the world,
 //! the arena or an engine id.
 
+use nethacked_i18n::{JourneyShort, Messages};
 use nethacked_sim::question::{MagicAsk, PendingQuestion, PositionPurpose};
-use nethacked_sim::{ActionAst, Coord, COST_CONTENTS};
+use nethacked_sim::{ActionAst, Coord, Unreached, COST_CONTENTS};
 use nethacked_types::Locale;
 
 use crate::command::Command;
@@ -76,9 +77,24 @@ impl<'a> View<'a> {
         }
     }
 
-    /// What keeps a journey from `to`, as far as she knows.
-    pub fn why_unreached(self, to: Coord) -> Option<nethacked_sim::Unreached> {
-        self.session.world().why_unreached(to)
+    /// Why a journey to `to` ended short, as far as she knows: a monster beside her comes
+    /// before what the map tells of the square.
+    pub fn why_short(self, to: Coord) -> String {
+        let world = self.session.world();
+        let foes = world.hostiles_in_sight();
+        let foes = foes.as_deref();
+        let beside = foes.filter(|_| world.hostile_beside());
+        let traps = world.level.traps.values().any(|trap| trap.tseen);
+        let why = match (beside, world.why_unreached(to)) {
+            (Some(who), _) => JourneyShort::Foes(who),
+            (None, Some(Unreached::Wall)) => JourneyShort::Wall,
+            (None, Some(Unreached::Rock)) => JourneyShort::Rock,
+            (None, Some(Unreached::Unseen)) => JourneyShort::Unseen,
+            (None, Some(Unreached::NoWay)) if traps => JourneyShort::NoWayButTraps,
+            (None, Some(Unreached::NoWay)) => JourneyShort::NoWay,
+            (None, None) => foes.map_or(JourneyShort::Unknown, JourneyShort::Foes),
+        };
+        Messages::journey_short(why, world.locale)
     }
 
     pub fn hero_coord(self) -> Coord {
