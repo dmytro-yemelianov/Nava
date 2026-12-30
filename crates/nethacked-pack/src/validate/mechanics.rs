@@ -2,7 +2,8 @@
 //! divide by zero, last a negative time or overflow.
 
 use nethacked_data::ruleset::{
-    DurationMechanics, Factor, GenerationMechanics, Lasting, MechanicsSection, PriceMechanics,
+    DurationMechanics, Factor, GenerationMechanics, Lasting, MechanicsSection, PrayerMechanics,
+    PriceMechanics,
 };
 
 use super::{Diagnostic, Report};
@@ -136,11 +137,38 @@ fn durations(report: &mut Report, d: &DurationMechanics) {
     }
 }
 
+fn prayer(report: &mut Report, p: &PrayerMechanics) {
+    let gift = p.timeout_after_gift;
+    for (name, turns) in [
+        ("timeout_at_start", p.timeout_at_start),
+        (
+            "timeout_after_answered_prayer",
+            p.timeout_after_answered_prayer,
+        ),
+        (
+            "timeout_added_for_praying_too_soon",
+            p.timeout_added_for_praying_too_soon,
+        ),
+        (
+            "timeout_after_god_is_angered",
+            p.timeout_after_god_is_angered,
+        ),
+        ("timeout_after_gift.base", gift.base),
+        ("timeout_after_gift.per_artifact", gift.per_artifact),
+        ("safe_timeout_major_trouble", p.safe_timeout_major_trouble),
+        ("safe_timeout_minor_trouble", p.safe_timeout_minor_trouble),
+    ] {
+        let key = format!("prayer.{name}");
+        within(report, &key, turns.into(), 0, BIG);
+    }
+}
+
 /// A report that starts with what is out of range in `m`.
 pub(super) fn check(m: &MechanicsSection) -> Report {
     let mut report = Report::new();
     prices(&mut report, &m.prices);
     generation(&mut report, &m.generation);
     durations(&mut report, &m.durations);
+    prayer(&mut report, &m.prayer);
     report
 }

@@ -4,8 +4,9 @@ use std::sync::Arc;
 
 use nethacked_arena::ItemLocation;
 use nethacked_core::ActionAst;
+use nethacked_data::ruleset::RulesetRef;
 use nethacked_data::ruleset::{Factor, Lasting, MechanicsSection};
-use nethacked_data::{create_item_record, ItemKindId as K};
+use nethacked_data::{create_item_record, CharacterConfig, ItemKindId as K, Ruleset};
 use nethacked_dungeon::{DungeonLevel, Rect, Room, RoomType};
 use nethacked_sim::SimulationWorld;
 use nethacked_types::{Buc, Tile};
@@ -144,4 +145,27 @@ fn a_drink_lasts_as_long_as_the_ruleset_says() {
     let turns = [Buc::Blessed, Buc::Uncursed, Buc::Cursed].map(confused_for);
     // the turn of the drink has passed
     assert_eq!(turns, [399, 499, 599]);
+}
+
+/// A new world whose prayer timeout starts at 40, heard in major trouble up to `safe`.
+fn praying(safe: u32) -> SimulationWorld {
+    let mut rules = (*Ruleset::vanilla()).clone();
+    rules.mechanics.prayer.timeout_at_start = 40;
+    rules.mechanics.prayer.safe_timeout_major_trouble = safe;
+    let config = CharacterConfig::default();
+    let ruleset_ref = RulesetRef::vanilla();
+    let mut w =
+        SimulationWorld::new_with_character_and_ruleset(3, config, Arc::new(rules), ruleset_ref);
+    // hit points critically low: major trouble
+    let player = w.player_id;
+    w.arena.actors[player].hp = 1;
+    w
+}
+
+// C: u_init.c u_init_misc, pray.c can_pray
+#[test]
+fn prayer_follows_the_timeouts_of_the_ruleset() {
+    assert_eq!(praying(30).gods.ublesscnt, 40);
+    assert!(!praying(39).prayer_forecast().safe);
+    assert!(praying(40).prayer_forecast().safe);
 }

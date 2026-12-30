@@ -77,6 +77,10 @@ fn a_number_out_of_range_is_refused_with_its_key_and_range() {
             "[durations]\nprotection_layer_turns = 0\n",
             "durations.protection_layer_turns is 0: it must be from 1 to 255",
         ),
+        (
+            "[prayer]\ntimeout_after_gift = { base = 300, per_artifact = 2000000 }\n",
+            "prayer.timeout_after_gift.per_artifact is 2000000: it must be from 0 to 1000000",
+        ),
     ] {
         assert_eq!(refusals(text), expected);
     }

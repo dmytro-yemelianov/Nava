@@ -165,6 +165,50 @@ impl Default for DurationMechanics {
     }
 }
 
+/// The timeout of a god's gift: `base`, and `per_artifact` more for each artifact made.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(deny_unknown_fields)]
+pub struct GiftTimeout {
+    pub base: u32,
+    pub per_artifact: u32,
+}
+
+/// The prayer timeout, in turns. All but the first and the safe limits are scaled at random,
+/// as C's `rnz` does.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(default, deny_unknown_fields)]
+pub struct PrayerMechanics {
+    pub timeout_at_start: u32,
+    pub timeout_after_answered_prayer: u32,
+    pub timeout_added_for_praying_too_soon: u32,
+    /// An angry god's: it never shortens the one that is running.
+    pub timeout_after_god_is_angered: u32,
+    pub timeout_after_gift: GiftTimeout,
+    /// The longest timeout with which a prayer in major trouble is still heard.
+    pub safe_timeout_major_trouble: u32,
+    pub safe_timeout_minor_trouble: u32,
+}
+
+impl Default for PrayerMechanics {
+    // C: u_init.c u_init_misc, pray.c pleased, dopray, angrygods, bestow_artifact, can_pray
+    fn default() -> Self {
+        Self {
+            timeout_at_start: 300,
+            timeout_after_answered_prayer: 350,
+            timeout_added_for_praying_too_soon: 250,
+            timeout_after_god_is_angered: 300,
+            timeout_after_gift: GiftTimeout {
+                base: 300,
+                per_artifact: 50,
+            },
+            safe_timeout_major_trouble: 200,
+            safe_timeout_minor_trouble: 100,
+        }
+    }
+}
+
 fn is_default<T: Default + PartialEq>(group: &T) -> bool {
     *group == T::default()
 }
@@ -180,4 +224,6 @@ pub struct MechanicsSection {
     pub generation: GenerationMechanics,
     #[serde(skip_serializing_if = "is_default")]
     pub durations: DurationMechanics,
+    #[serde(skip_serializing_if = "is_default")]
+    pub prayer: PrayerMechanics,
 }

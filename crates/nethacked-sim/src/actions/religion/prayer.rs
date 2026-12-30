@@ -88,10 +88,11 @@ impl SimulationWorld {
     // C: part of `can_pray` (pray.c)
     fn prayer_type(&self, god: Alignment, alignment: i32) -> i32 {
         let trouble = self.gods.p_trouble;
+        let limits = self.ruleset.mechanics.prayer;
         let patience = match trouble {
-            1.. => 200, // big trouble
-            0 => 0,     // not in trouble
-            _ => 100,   // minor difficulty
+            1.. => limits.safe_timeout_major_trouble as i32, // big trouble
+            0 => 0,                                          // not in trouble
+            _ => limits.safe_timeout_minor_trouble as i32,   // minor difficulty
         };
         if god == Alignment::Unaligned {
             TO_MOLOCH
@@ -237,7 +238,13 @@ impl SimulationWorld {
 
     // C: part of `prayer_done` (pray.c)
     fn prayed_too_soon(&mut self, events: &mut Vec<GameEvent>) {
-        self.gods.ublesscnt += self.rnz(250);
+        let soon = self
+            .ruleset
+            .mechanics
+            .prayer
+            .timeout_added_for_praying_too_soon;
+        let added = self.rnz(soon as i32);
+        self.gods.ublesscnt = self.gods.ublesscnt.saturating_add(added);
         self.change_luck(-3);
         self.gods_upset(self.hero_alignment(), events);
     }
