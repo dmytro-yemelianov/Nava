@@ -44,12 +44,12 @@ impl Messages {
                 "Type letter (or punctuation) or name used for a class of monsters or 'none'."
             }
             (Locale::En, true, true) => "No class of monsters specified.",
-            (Locale::Uk, false, false) => "Введіть назву виду монстрів або 'none'.",
-            (Locale::Uk, false, true) => "Вид монстрів не вказано.",
+            (Locale::Uk, false, false) => "Введіть назву виду чудовиськ або 'none'.",
+            (Locale::Uk, false, true) => "Вид чудовиськ не вказано.",
             (Locale::Uk, true, false) => {
-                "Введіть літеру (або розділовий знак) чи назву класу монстрів або 'none'."
+                "Введіть літеру (або розділовий знак) чи назву класу чудовиськ або 'none'."
             }
-            (Locale::Uk, true, true) => "Клас монстрів не вказано.",
+            (Locale::Uk, true, true) => "Клас чудовиськ не вказано.",
         }
     }
 
@@ -99,10 +99,12 @@ impl Messages {
             (Locale::En, Unknown { symbol: false }) => {
                 "That response does not represent any monster."
             }
-            (Locale::Uk, AllGone) => "Усіх таких монстрів уже не існує.",
-            (Locale::Uk, NotPermitted) => "Вам не дозволено винищувати таких монстрів.",
-            (Locale::Uk, Unknown { symbol: true }) => "Цей символ не позначає жодного монстра.",
-            (Locale::Uk, Unknown { symbol: false }) => "Ця відповідь не позначає жодного монстра.",
+            (Locale::Uk, AllGone) => "Усіх таких чудовиськ уже не існує.",
+            (Locale::Uk, NotPermitted) => "Вам не дозволено винищувати таких чудовиськ.",
+            (Locale::Uk, Unknown { symbol: true }) => "Цей символ не позначає жодного чудовиська.",
+            (Locale::Uk, Unknown { symbol: false }) => {
+                "Ця відповідь не позначає жодного чудовиська."
+            }
         }
     }
 

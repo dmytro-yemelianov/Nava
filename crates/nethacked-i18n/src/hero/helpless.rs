@@ -30,11 +30,17 @@ impl Messages {
             ),
             (Locale::Uk, false) => {
                 let name = t_monster(name, locale);
-                format!("Тепер вам знову більше подобається вдавати: {name}.")
+                format!(
+                    "Тепер вам знову більше подобається вдавати {name}.",
+                    name = crate::acc(&name)
+                )
             }
             (Locale::Uk, true) => {
                 let name = t_monster(name, locale);
-                format!("Вам раптом страшно, що вас обчистять, і ви знову вдаєте: {name}!")
+                format!(
+                    "Вам раптом страшно, що вас обчистять, і ви знову вдаєте {name}!",
+                    name = crate::acc(&name)
+                )
             }
         }
     }

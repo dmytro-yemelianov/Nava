@@ -47,6 +47,8 @@ pub fn config(dir: &Dir, dev: bool) -> Config {
         packs: Packs::new(None, &[]).unwrap(),
         dev,
         live: false,
+        // whatever the disk, as on a fast one
+        costly: Duration::MAX,
     }
 }
 

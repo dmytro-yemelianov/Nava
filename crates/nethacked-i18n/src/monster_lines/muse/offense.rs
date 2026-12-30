@@ -64,7 +64,10 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} takes a picture of you with {}!", an(camera)),
-            Locale::Uk => format!("{who} фотографує вас: {camera}!"),
+            Locale::Uk => format!(
+                "{who} фотографує вас {camera}!",
+                camera = crate::ins(camera)
+            ),
         }
     }
 
@@ -82,7 +85,7 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} hurls {potion}!"),
-            Locale::Uk => format!("{who} жбурляє {potion}!"),
+            Locale::Uk => format!("{who} жбурляє {potion}!", potion = crate::acc(potion)),
         }
     }
 }

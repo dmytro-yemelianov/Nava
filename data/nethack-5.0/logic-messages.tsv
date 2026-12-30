@@ -1,13 +1,13 @@
 file	line	function	call	text
-allmain.c	65	moveloop_preamble	You	are lucky! Full moon tonight.
-allmain.c	68	moveloop_preamble	pline	Be careful! New moon tonight.
-allmain.c	72	moveloop_preamble	pline	Watch out! Bad things can happen on Friday the 13th.
+allmain.c	65	moveloop_preamble	You	are lucky!  Full moon tonight.
+allmain.c	68	moveloop_preamble	pline	Be careful!  New moon tonight.
+allmain.c	72	moveloop_preamble	pline	Watch out!  Bad things can happen on Friday the 13th.
 allmain.c	271	moveloop_core	urgent_pline	The dungeon capitulates.
 allmain.c	465	moveloop_core	urgent_pline	The Amulet is bestowing a wish upon you!
 allmain.c	710	stop_occupation	You	stop %s.
 allmain.c	923	welcome	pline	You're back, but you still feel %s inside.
 allmain.c	928	welcome	pline	NetHack is filmed in front of an undead studio audience.
-allmain.c	972	welcome	pline	<new_game ? "%s %s, welcome to NetHack! You are a%s." : "%s %s, the%s, welcome back to NetHack!">
+allmain.c	972	welcome	pline	<new_game ? "%s %s, welcome to NetHack!  You are a%s." : "%s %s, the%s, welcome back to NetHack!">
 allmain.c	1039	interrupt_multi	Norep	%s
 apply.c	82	use_camera	pline	Using your camera underwater would void the warranty.
 apply.c	89	use_camera	pline1	<nothing_happens>
@@ -16,7 +16,7 @@ apply.c	100	use_camera	You	take a picture of the %s.
 apply.c	117	use_towel	You	have no free %s!
 apply.c	120	use_towel	You	cannot use it while you're wearing it!
 apply.c	129	use_towel	Your	%s %s!
-apply.c	138	use_towel	pline	Yecch! Your %s %s gunk on it!
+apply.c	138	use_towel	pline	Yecch!  Your %s %s gunk on it!
 apply.c	149	use_towel	You	push your %s %s.
 apply.c	153	use_towel	You	push your %s off.
 apply.c	168	use_towel	You	wipe off your %s.
@@ -55,7 +55,7 @@ apply.c	735	m_unleash	pline_mon	%s pulls free of %s leash!
 apply.c	738	m_unleash	Your	leash falls slack.
 apply.c	783	use_leash	You_cant	<(!obj->leashmon ? "leash %s from inside." : (obj->leashmon == (int) u.ustuck->m_id) ? "unleash %s from inside." : "unleash anything from inside %s.")>
 apply.c	792	use_leash	You	cannot leash any more pets.
-apply.c	805	use_leash	pline	Leash yourself? Very funny...
+apply.c	805	use_leash	pline	Leash yourself?  Very funny...
 apply.c	814	use_leash	There	is no creature there.
 apply.c	829	use_leash_core	You	fail to %sleash something.
 apply.c	834	use_leash_core	pline	%s %s leashed!
@@ -76,10 +76,10 @@ apply.c	1037	use_mirror	pline_The	%s fogs up and doesn't reflect!
 apply.c	1039	use_mirror	pline	%s
 apply.c	1044	use_mirror	You_cant	see your %s %s.
 apply.c	1048	use_mirror	You	stiffen momentarily under your gaze.
-apply.c	1051	use_mirror	pline	Yow! The %s stares back!
-apply.c	1053	use_mirror	pline	Yikes! You've frozen yourself!
+apply.c	1051	use_mirror	pline	Yow!  The %s stares back!
+apply.c	1053	use_mirror	pline	Yikes!  You've frozen yourself!
 apply.c	1062	use_mirror	You	don't have a reflection.
-apply.c	1064	use_mirror	pline	Huh? That doesn't look like you!
+apply.c	1064	use_mirror	pline	Huh?  That doesn't look like you!
 apply.c	1067	use_mirror	You	<look_str>
 apply.c	1069	use_mirror	You	peaked
 apply.c	1071	use_mirror	You	undernourished
@@ -122,7 +122,7 @@ apply.c	1340	use_candelabrum	pline	To attach candles, apply them instead of the 
 apply.c	1345	use_candelabrum	You	cannot make fire under water.
 apply.c	1350	use_candelabrum	pline_The	%s %s for a moment, then %s.
 apply.c	1355	use_candelabrum	There	%s only %d %s in %s.
-apply.c	1358	use_candelabrum	pline	%s lit. %s dimly.
+apply.c	1358	use_candelabrum	pline	%s lit.  %s dimly.
 apply.c	1361	use_candelabrum	pline	%s's %s burn%s
 apply.c	1365	use_candelabrum	pline_The	%s %s being rapidly consumed!
 apply.c	1380	use_candelabrum	pline	%s a strange warmth!
@@ -184,7 +184,7 @@ apply.c	2065	jump	You	lack the strength to jump!
 apply.c	2071	jump	pline	%s is stuck in a trap.
 apply.c	2075	jump	pline	Where do you want to jump?
 apply.c	2085	jump	pline	%s isn't capable of jumping in place.
-apply.c	2098	jump	You	rip yourself free of the bear trap! Ouch!
+apply.c	2098	jump	You	rip yourself free of the bear trap!  Ouch!
 apply.c	2104	jump	You	leap from the pit!
 apply.c	2107	jump	You	tear the web apart as you pull yourself free!
 apply.c	2111	jump	You	pull yourself above the %s!
@@ -195,7 +195,7 @@ apply.c	2203	use_tinning_kit	You	seem to be out of tins.
 apply.c	2209	use_tinning_kit	You	cannot tin %s which is partly eaten.
 apply.c	2218	use_tinning_kit	You	tin %s without wearing gloves.
 apply.c	2221	use_tinning_kit	pline	Tinning %s without wearing gloves is a fatal mistake...
-apply.c	2229	use_tinning_kit	verbalize	Yes... But War does not preserve its enemies...
+apply.c	2229	use_tinning_kit	verbalize	Yes...  But War does not preserve its enemies...
 apply.c	2231	use_tinning_kit	pline_The	corpse evades your grasp.
 apply.c	2235	use_tinning_kit	pline	That's too insubstantial to tin.
 apply.c	2256	use_tinning_kit	verbalize	<you_buy_it>
@@ -455,7 +455,7 @@ cmd.c	953	domonability	You	don't have a special ability in your normal form!
 cmd.c	962	enter_explore_mode	You	are already in explore mode.
 cmd.c	968	enter_explore_mode	You	cannot access explore mode.
 cmd.c	971	enter_explore_mode	pline	Note: normally you wouldn't be allowed into explore mode.
-cmd.c	976	enter_explore_mode	pline	Beware! From explore mode there will be no return to %s,
+cmd.c	976	enter_explore_mode	pline	Beware!  From explore mode there will be no return to %s,
 cmd.c	983	enter_explore_mode	You	are now in non-scoring explore mode.
 cmd.c	986	enter_explore_mode	pline	Continuing with %s.
 cmd.c	1009	makemap_prepost	pline	Mine's-end
@@ -547,7 +547,7 @@ detect.c	1241	use_crystal_ball	pline	%s your mind!
 detect.c	1246	use_crystal_ball	pline	%s!
 detect.c	1265	use_crystal_ball	pline	All you see is funky %s haze.
 detect.c	1271	use_crystal_ball	You	grok some groovy globs of incandescent lava.
-detect.c	1274	use_crystal_ball	pline	Whoa! Psychedelic colors, %s!
+detect.c	1274	use_crystal_ball	pline	Whoa!  Psychedelic colors, %s!
 detect.c	1278	use_crystal_ball	pline_The	crystal pulses with sinister %s light!
 detect.c	1282	use_crystal_ball	You_see	goldfish swimming above fluorescent rocks.
 detect.c	1285	use_crystal_ball	You_see	tiny snowflakes spinning around a miniature farmhouse.
@@ -573,12 +573,12 @@ detect.c	1962	find_trap	You	find %s.
 detect.c	1991	mfind0	Your	danger sense causes you to take a second %s.
 detect.c	2011	mfind0	You_feel	an unseen monster!
 detect.c	2014	mfind0	You	find %s.
-detect.c	2030	dosearch0	Norep	What are you looking for? The exit?
+detect.c	2030	dosearch0	Norep	What are you looking for?  The exit?
 detect.c	2057	dosearch0	You	find a hidden door.
 detect.c	2067	dosearch0	You	find a hidden passage.
 detect.c	2369	reveal_terrain	You	are too disoriented for this.
 detect.c	2410	reveal_terrain	pline	Showing %s only...
-dig.c	98	mkcavearea	pline	Crash! The ceiling collapses around you!
+dig.c	98	mkcavearea	pline	Crash!  The ceiling collapses around you!
 dig.c	100	mkcavearea	pline	A mysterious force %s cave around you!
 dig.c	266	digcheck_fail_message	You	cannot %s thin air.
 dig.c	269	digcheck_fail_message	pline_The	altar is too hard to break apart.
@@ -592,8 +592,8 @@ dig.c	326	dig	pline	This tree seems to be petrified.
 dig.c	331	dig	pline	This %s is too hard to %s.
 dig.c	340	dig	You	fumble and drop %s.
 dig.c	344	dig	pline	%s and %s %s!
-dig.c	347	dig	pline	Ouch! %s and %s you!
-dig.c	354	dig	pline	Bang! You hit with the broad side of %s!
+dig.c	347	dig	pline	Ouch!  %s and %s you!
+dig.c	354	dig	pline	Bang!  You hit with the broad side of %s!
 dig.c	359	dig	Your	swing misses its mark.
 dig.c	401	dig	You	hit yourself in the %s.
 dig.c	407	dig	You	destroy the bear trap with %s.
@@ -617,7 +617,7 @@ dig.c	917	dighole	pline_The	%s %shere is too hard to dig in.
 dig.c	924	dighole	pline_The	%s sloshes furiously for a moment, then subsides.
 dig.c	934	dighole	pline_The	drawbridge seems too hard to dig through.
 dig.c	946	dighole	pline_The	boulder settles into the %spit.
-dig.c	955	dighole	pline	KADOOM! The boulder falls in!
+dig.c	955	dighole	pline	KADOOM!  The boulder falls in!
 dig.c	974	dighole	pline_The	%s %shere is too hard to dig in.
 dig.c	987	dighole	pline_The	throne is too hard to break apart.
 dig.c	990	dighole	pline_The	altar is too hard to break apart.
@@ -627,7 +627,7 @@ dig.c	1055	dig_up_grave	You	have violated the sanctity of this grave!
 dig.c	1063	dig_up_grave	You	unearth a corpse.
 dig.c	1069	dig_up_grave	pline	%s!
 dig.c	1075	dig_up_grave	pline	%s!
-dig.c	1081	dig_up_grave	pline_The	grave is unoccupied. Strange...
+dig.c	1081	dig_up_grave	pline_The	grave is unoccupied.  Strange...
 dig.c	1115	use_pick_axe	pline	%s you can't %s while entangled in a web.
 dig.c	1175	use_pick_axe2	pline	Turbulence torpedoes your %s attempts.
 dig.c	1178	use_pick_axe2	You	don't have enough leverage.
@@ -653,7 +653,7 @@ dig.c	1321	use_pick_axe2	You	cannot stay under%s long enough.
 dig.c	1334	use_pick_axe2	pline	%s merely scratches the %s.
 dig.c	1349	use_pick_axe2	You	start %s downward.
 dig.c	1355	use_pick_axe2	You	continue %s downward.
-dig.c	1391	watch_dig	verbalize	Halt, vandal! You're under arrest!
+dig.c	1391	watch_dig	verbalize	Halt, vandal!  You're under arrest!
 dig.c	1404	watch_dig	verbalize	Hey, stop damaging that %s!
 dig.c	1471	mdig_tunnel	You_hear	crashing rock.
 dig.c	1516	draft_message	You_feel	an unexpected draft.
@@ -873,7 +873,7 @@ do_wear.c	1841	dotakeoff	pline_The	%s merged with your skin!
 do_wear.c	1846	dotakeoff	pline	Not wearing any armor or accessories.
 do_wear.c	1880	doremring	pline	Not wearing any accessories or armor.
 do_wear.c	1909	cursed	pline	Despite your slippery %s, you can't.
-do_wear.c	1912	cursed	You	can't. %s cursed.
+do_wear.c	1912	cursed	You	can't.  %s cursed.
 do_wear.c	2013	already_wearing	You	are already wearing %s%c
 do_wear.c	2019	already_wearing2	You_cant	wear %s because you're wearing %s there already.
 do_wear.c	2039	canwearobj	You	can't wear any armor in your current form.
@@ -981,10 +981,10 @@ dokick.c	341	ghitm	You	have %ld %s in credit.
 dokick.c	344	ghitm	verbalize	Thanks, scum!
 dokick.c	349	ghitm	verbalize	Thank you for your contribution.
 dokick.c	351	ghitm	verbalize	Thanks, scum!
-dokick.c	360	ghitm	verbalize	<umoney ? "Drop the rest and follow me." : hidden_gold(TRUE) ? "You still have hidden gold. Drop it now." : mtmp->mpeaceful ? "I'll take care of that; please move along." : "I'll take that; now get moving.">
+dokick.c	360	ghitm	verbalize	<umoney ? "Drop the rest and follow me." : hidden_gold(TRUE) ? "You still have hidden gold.  Drop it now." : mtmp->mpeaceful ? "I'll take care of that; please move along." : "I'll take that; now get moving.">
 dokick.c	389	ghitm	verbalize	That's not enough, coward!
 dokick.c	391	ghitm	verbalize	I don't take bribes from scum like you!
-dokick.c	394	ghitm	verbalize	That should do. Now beat it!
+dokick.c	394	ghitm	verbalize	That should do.  Now beat it!
 dokick.c	397	ghitm	verbalize	Thanks for the tip, %s.
 dokick.c	456	container_impact_dmg	You_hear	a muffled %s.
 dokick.c	478	container_impact_dmg	You	caused %ld %s worth of damage!
@@ -1004,25 +1004,25 @@ dokick.c	688	really_kick_object	pline	Thump!
 dokick.c	703	really_kick_object	pline1	Thwwpingg!
 dokick.c	704	really_kick_object	You	%s!
 dokick.c	711	really_kick_object	pline	Thump!
-dokick.c	718	really_kick_object	pline	Whee! %s %s across the %s.
+dokick.c	718	really_kick_object	pline	Whee!  %s %s across the %s.
 dokick.c	868	kick_dumb	You	kick at empty space.
-dokick.c	872	kick_dumb	pline	Dumb move! You strain a muscle.
-dokick.c	886	kick_ouch	pline	Ouch! That hurts!
+dokick.c	872	kick_dumb	pline	Dumb move!  You strain a muscle.
+dokick.c	886	kick_ouch	pline	Ouch!  That hurts!
 dokick.c	893	kick_ouch	pline_The	drawbridge is unaffected.
 dokick.c	937	kick_door	You	kick the door.
 dokick.c	943	kick_door	pline	As you kick the door, it shatters to pieces!
 dokick.c	948	kick_door	pline	As you kick the door, it crashes open!
 dokick.c	967	kick_door	pline	%s!!
-dokick.c	981	kick_nondoor	pline	Crash! %s a secret door!
-dokick.c	1006	kick_nondoor	pline	Crash! You kick open a secret passage!
-dokick.c	1029	kick_nondoor	pline	CRASH! You destroy it.
-dokick.c	1031	kick_nondoor	pline	CRASH! You destroy the throne.
+dokick.c	981	kick_nondoor	pline	Crash!  %s a secret door!
+dokick.c	1006	kick_nondoor	pline	Crash!  You kick open a secret passage!
+dokick.c	1029	kick_nondoor	pline	CRASH!  You destroy it.
+dokick.c	1031	kick_nondoor	pline	CRASH!  You destroy the throne.
 dokick.c	1046	kick_nondoor	You	kick %s loose!
 dokick.c	1048	kick_nondoor	You	kick loose some ornamental coins and gems!
 dokick.c	1071	kick_nondoor	You	kick %s.
 dokick.c	1085	kick_nondoor	You	kick %s.
 dokick.c	1093	kick_nondoor	Your	boots get wet.
-dokick.c	1124	kick_nondoor	pline	Crack! %s broke!
+dokick.c	1124	kick_nondoor	pline	Crack!  %s broke!
 dokick.c	1126	kick_nondoor	pline_The	headstone topples over and breaks!
 dokick.c	1144	kick_nondoor	You_hear	a low buzzing.
 dokick.c	1156	kick_nondoor	pline	Some %s fall from the tree!
@@ -1030,7 +1030,7 @@ dokick.c	1158	kick_nondoor	pline	%s falls from the tree!
 dokick.c	1165	kick_nondoor	pline	%ld %s got caught in the branches.
 dokick.c	1188	kick_nondoor	pline	You've attracted the tree's former occupants!
 dokick.c	1190	kick_nondoor	You	smell stale honey.
-dokick.c	1207	kick_nondoor	pline	Klunk! The pipes vibrate noisily.
+dokick.c	1207	kick_nondoor	pline	Klunk!  The pipes vibrate noisily.
 dokick.c	1209	kick_nondoor	pline	Klunk!
 dokick.c	1217	kick_nondoor	You_hear	a gushing sound.
 dokick.c	1219	kick_nondoor	pline	A %s ooze gushes up from the drain!
@@ -1075,8 +1075,8 @@ dothrow.c	639	hitfloor	pline	%s %s the %s.
 dothrow.c	785	hurtle_step	You_feel	the spirits holding you back.
 dothrow.c	811	hurtle_step	You	hit the door frame!
 dothrow.c	812	hurtle_step	pline	Ouch!
-dothrow.c	816	hurtle_step	You	crash into some iron bars. Ouch!
-dothrow.c	820	hurtle_step	You	bump into a %s. Ouch!
+dothrow.c	816	hurtle_step	You	crash into some iron bars.  Ouch!
+dothrow.c	820	hurtle_step	You	bump into a %s.  Ouch!
 dothrow.c	824	hurtle_step	You	smack into something!
 dothrow.c	833	hurtle_step	You	%sget forcefully wedged into a crevice.
 dothrow.c	866	hurtle_step	You	find %s by bumping into %s.
@@ -1167,7 +1167,7 @@ eat.c	724	eat_brains	You_feel	like a scarecrow.
 eat.c	736	eat_brains	pline	%s doesn't notice.
 eat.c	748	eat_brains	pline	%s last thought fades away...
 eat.c	785	maybe_cannibal	You	have a bad feeling deep inside.
-eat.c	786	maybe_cannibal	You	cannibal! You will regret this!
+eat.c	786	maybe_cannibal	You	cannibal!  You will regret this!
 eat.c	810	cprefx	You	turn to stone.
 eat.c	827	cprefx	You_feel	that eating the %s was a bad idea.
 eat.c	839	cprefx	pline	Eating that is instantly fatal.
@@ -1192,9 +1192,9 @@ eat.c	1236	cpostfx	You	seem slower.
 eat.c	1239	cpostfx	You	seem faster.
 eat.c	1254	cpostfx	You_feel	momentarily different.
 eat.c	1264	cpostfx	You	%s.
-eat.c	1290	cpostfx	pline	Yum! That was real brain food!
+eat.c	1290	cpostfx	pline	Yum!  That was real brain food!
 eat.c	1295	cpostfx	pline	For some reason, that tasted bland.
-eat.c	1310	cpostfx	pline	Oh wow! Great stuff!
+eat.c	1310	cpostfx	pline	Oh wow!  Great stuff!
 eat.c	1385	violated_vegetarian	You_feel	guilty.
 eat.c	1549	consume_tin	pline1	<mesg>
 eat.c	1555	consume_tin	pline	It's full of %s.
@@ -1213,7 +1213,7 @@ eat.c	1750	start_tin	pline_The	tin seems easy to open.
 eat.c	1774	start_tin	pline	Using %s you try to open the tin.
 eat.c	1777	start_tin	pline	It is not so easy to open this tin.
 eat.c	1779	start_tin	pline_The	tin slips from your %s.
-eat.c	1820	rottenfood	pline	Blecch! %s %s!
+eat.c	1820	rottenfood	pline	Blecch!  %s %s!
 eat.c	1824	rottenfood	You_feel	rather trippy.
 eat.c	1826	rottenfood	You_feel	rather %s.
 eat.c	1829	rottenfood	pline	Everything suddenly goes dark.
@@ -1231,16 +1231,16 @@ eat.c	1981	eatcorpse	pline	This tastes just like chicken!
 eat.c	1983	eatcorpse	You	peck the eyeball with delight.
 eat.c	1989	eatcorpse	pline	This tastes %s
 eat.c	2014	eatcorpse	pline	%s%s %s %s%c
-eat.c	2123	fprefx	pline	Ugh. Rotten egg.
+eat.c	2123	fprefx	pline	Ugh.  Rotten egg.
 eat.c	2134	fprefx	pline	%s!
 eat.c	2140	fprefx	pline	This satiates your %s!
 eat.c	2145	fprefx	pline	This tripe ration is surprisingly good!
-eat.c	2147	fprefx	pline	<Hallucination ? "Tastes great! Less filling!" : "Mmm, tripe... not bad!">
+eat.c	2147	fprefx	pline	<Hallucination ? "Tastes great!  Less filling!" : "Mmm, tripe... not bad!">
 eat.c	2150	fprefx	pline	Yak - dog food!
 eat.c	2162	fprefx	pline	%s
 eat.c	2165	fprefx	pline	A little goes a long way.
 eat.c	2185	fprefx	pline	My, this is a %s %s!
-eat.c	2196	fprefx	pline	Delicious! Must be a Macintosh!
+eat.c	2196	fprefx	pline	Delicious!  Must be a Macintosh!
 eat.c	2202	fprefx	pline	Core dumped.
 eat.c	2207	fprefx	pline	%s -- core dumped.
 eat.c	2217	fprefx	pline	This %s is %s
@@ -1298,7 +1298,7 @@ end.c	1091	done	You_feel	much better!
 end.c	1092	done	pline_The	medallion crumbles to dust!
 end.c	1099	done	pline	Unfortunately you are still genocided...
 end.c	1116	done	pline	OK, so you don't %s.
-end.c	1190	really_done	pline	Do not pass Go. Do not collect 200 %s.
+end.c	1190	really_done	pline	Do not pass Go.  Do not collect 200 %s.
 end.c	1358	really_done	Your	%s as %s...
 end.c	1666	container_contents	pline	%s is empty.
 engrave.c	222	cant_reach_floor	pline	%s can't reach the %s.
@@ -1308,7 +1308,7 @@ engrave.c	347	read_engr_at	pline	Some text has been %s into the %s here.
 engrave.c	354	read_engr_at	pline	There's some graffiti on the %s here.
 engrave.c	364	read_engr_at	You_see	a message scrawled in blood here.
 engrave.c	397	read_engr_at	You	%s: \"%s\"%s
-engrave.c	510	u_can_engrave	pline	What would you write? \"Jonah was here\"?
+engrave.c	510	u_can_engrave	pline	What would you write?  \"Jonah was here\"?
 engrave.c	519	u_can_engrave	You_cant	write on the %s!
 engrave.c	522	u_can_engrave	You_cant	write on the %s!
 engrave.c	526	u_can_engrave	You_cant	write in %s!
@@ -1409,12 +1409,12 @@ fountain.c	185	watchman_warn_fountain	verbalize	Hey, stop using that fountain!
 fountain.c	187	watchman_warn_fountain	pline	%s earnestly %s %s %s!
 fountain.c	213	dryup	pline_The	flow reduces to a trickle.
 fountain.c	227	dryup	pline_The	fountain dries up!
-fountain.c	257	drinkfountain	pline	Wow! This makes you feel great!
+fountain.c	257	drinkfountain	pline	Wow!  This makes you feel great!
 fountain.c	273	drinkfountain	pline	A wisp of vapor escapes the fountain...
 fountain.c	280	drinkfountain	pline_The	cool draught refreshes you.
 fountain.c	288	drinkfountain	You_feel	self-knowledgeable...
 fountain.c	292	drinkfountain	pline_The	feeling subsides.
-fountain.c	295	drinkfountain	pline_The	water is foul! You gag and vomit.
+fountain.c	295	drinkfountain	pline_The	water is foul!  You gag and vomit.
 fountain.c	300	drinkfountain	pline_The	water is contaminated!
 fountain.c	302	drinkfountain	pline	Perhaps it is runoff from the nearby %s farm.
 fountain.c	321	drinkfountain	pline	This water's no good!
@@ -1440,20 +1440,20 @@ fountain.c	542	dipfountain	pline	Far below you, you see coins glistening in the 
 fountain.c	549	dipfountain	pline1	<nothing_seems_to_happen>
 fountain.c	564	wash_hands	You	wash your %s%s in the %s.
 fountain.c	568	wash_hands	Your	%s are no longer slippery.
-fountain.c	584	breaksink	pline_The	pipes break! Water spurts out!
+fountain.c	584	breaksink	pline_The	pipes break!  Water spurts out!
 fountain.c	606	drinksink	You	take a sip of very cold %s.
 fountain.c	609	drinksink	You	take a sip of very warm %s.
 fountain.c	612	drinksink	You	take a sip of scalding hot %s.
 fountain.c	614	drinksink	pline	It seems quite tasty.
 fountain.c	624	drinksink	pline_The	sink seems quite dirty.
-fountain.c	628	drinksink	pline	Eek! There's %s in the sink!
+fountain.c	628	drinksink	pline	Eek!  There's %s in the sink!
 fountain.c	642	drinksink	pline	Some %s liquid flows from the faucet.
 fountain.c	653	drinksink	You	find a ring in the sink!
 fountain.c	659	drinksink	pline	Some dirty %s backs up in the drain.
 fountain.c	665	drinksink	pline_The	%s moves as though of its own will!
 fountain.c	668	drinksink	pline	But it quiets down.
 fountain.c	671	drinksink	pline	Yuk, this %s tastes awful.
-fountain.c	676	drinksink	pline	Gaggg... this tastes like sewage! You vomit.
+fountain.c	676	drinksink	pline	Gaggg... this tastes like sewage!  You vomit.
 fountain.c	681	drinksink	pline	This %s contains toxic wastes!
 fountain.c	683	drinksink	You	undergo a freakish metamorphosis!
 fountain.c	690	drinksink	You_hear	clanking from the pipes...
@@ -1506,8 +1506,8 @@ hack.c	445	moverock_core	pline	%s won't roll diagonally on this %s.
 hack.c	462	moverock_core	pline	There's %s on the other side.
 hack.c	466	moverock_core	You_hear	a monster behind %s.
 hack.c	476	moverock_core	pline	%s%s cannot move %s.
-hack.c	510	moverock_core	pline	%s! %s %s land mine.
-hack.c	548	moverock_core	pline	Kerplunk! You no longer feel %s.
+hack.c	510	moverock_core	pline	%s!  %s %s land mine.
+hack.c	548	moverock_core	pline	Kerplunk!  You no longer feel %s.
 hack.c	551	moverock_core	pline	%s%s and %s a %s in the %s!
 hack.c	609	moverock_core	pline	%s away from you!
 hack.c	661	still_chewing	You	hurt your teeth on the %s.
@@ -1527,7 +1527,7 @@ hack.c	1084	test_move	You	ooze under the door.
 hack.c	1087	test_move	pline	There is an obstacle there.
 hack.c	1097	test_move	You	try to ooze under the door, but can't squeeze your possessions through.
 hack.c	1118	test_move	You_cant	lead %s through that closed door.
-hack.c	1121	test_move	pline	Ouch! You bump into a door.
+hack.c	1121	test_move	pline	Ouch!  You bump into a door.
 hack.c	1134	test_move	pline	That door is closed.
 hack.c	1149	test_move	You_cant	move diagonally into an intact doorway.
 hack.c	1161	test_move	You	cannot pass that way.
@@ -1565,11 +1565,11 @@ hack.c	2039	domove_fight_web	pline	%s %s through the web!
 hack.c	2071	domove_fight_web	You_cant	cut a web with %s%s%s!
 hack.c	2080	domove_fight_web	You	%s ineffectually at some of the strands.
 hack.c	2086	domove_fight_web	You	%s through the web.
-hack.c	2128	domove_swap_with_pet	You	stop. %s can't move diagonally.
-hack.c	2134	domove_swap_with_pet	You	stop. %s won't fit into the same spot that you're at.
-hack.c	2141	domove_swap_with_pet	You	stop. %s won't fit through.
-hack.c	2153	domove_swap_with_pet	You	stop. %s can't move out of %s%s.
-hack.c	2162	domove_swap_with_pet	You	stop. %s doesn't want to swap places.
+hack.c	2128	domove_swap_with_pet	You	stop.  %s can't move diagonally.
+hack.c	2134	domove_swap_with_pet	You	stop.  %s won't fit into the same spot that you're at.
+hack.c	2141	domove_swap_with_pet	You	stop.  %s won't fit through.
+hack.c	2153	domove_swap_with_pet	You	stop.  %s can't move out of %s%s.
+hack.c	2162	domove_swap_with_pet	You	stop.  %s doesn't want to swap places.
 hack.c	2171	domove_swap_with_pet	You	%s %s.
 hack.c	2216	domove_swap_with_pet	You_feel	guilty about losing your pet like this.
 hack.c	2321	domove_fight_empty	You	%s%s %s.
@@ -1609,7 +1609,7 @@ hack.c	3699	check_special_room	pline	Welcome to David's treasure zoo!
 hack.c	3702	check_special_room	pline	It %s rather %s down here.
 hack.c	3706	check_special_room	You	enter an opulent%s room!
 hack.c	3711	check_special_room	You	enter a leprechaun hall!
-hack.c	3717	check_special_room	pline	%s away! %s away!
+hack.c	3717	check_special_room	pline	%s away!  %s away!
 hack.c	3719	check_special_room	You	have an uncanny feeling...
 hack.c	3722	check_special_room	You	enter a giant beehive!
 hack.c	3725	check_special_room	You	enter a disgusting nest!
@@ -1627,7 +1627,7 @@ hack.c	3848	pickup_checks	You_cant	reach the bottom to pick things up.
 hack.c	3851	pickup_checks	You	would burn to a crisp trying to pick things up.
 hack.c	3859	pickup_checks	pline	It must weigh%s a ton!
 hack.c	3861	pickup_checks	pline_The	plumbing connects it to the floor.
-hack.c	3863	pickup_checks	You	don't need a gravestone. Yet.
+hack.c	3863	pickup_checks	You	don't need a gravestone.  Yet.
 hack.c	3865	pickup_checks	You	could drink the %s...
 hack.c	3867	pickup_checks	pline	It won't come off the hinges.
 hack.c	3869	pickup_checks	pline	Moving the altar would be a very bad idea.
@@ -1654,8 +1654,8 @@ insight.c	2552	do_gamelog	pline	No chronicled events.
 insight.c	2555	do_gamelog	pline	Chronicle was turned off during compile-time.
 insight.c	2957	list_vanquished	pline	No creatures have been vanquished.
 insight.c	3139	list_genocided	pline	No creatures have been genocided%s.
-insight.c	3409	mstatusline	pline	Status of %s (%s, %s): Level %d HP %d(%d) AC %d%s.
-insight.c	3499	ustatusline	pline	Status of %s (%s): Level %d HP %d(%d) AC %d%s.
+insight.c	3409	mstatusline	pline	Status of %s (%s, %s):  Level %d  HP %d(%d)  AC %d%s.
+insight.c	3499	ustatusline	pline	Status of %s (%s):  Level %d  HP %d(%d)  AC %d%s.
 invent.c	942	merged	pline	You learn more about your items by comparing them.
 invent.c	1041	addinv_core2	pline	You decipher the label on %s.
 invent.c	1235	hold_another_object	pline	<drop_fmt>
@@ -1670,7 +1670,7 @@ invent.c	2037	getobj	pline_The	LRS would be very interested to know you have tha
 invent.c	2055	getobj	You	only have %ld%s%s.
 invent.c	2059	getobj	You	%s.
 invent.c	2073	getobj	You	don't have that object.
-invent.c	2078	getobj	You	don't have that many! You have only %ld.
+invent.c	2078	getobj	You	don't have that many!  You have only %ld.
 invent.c	2133	silly_thing	pline	Use the '%s' command to %s %s%s.
 invent.c	2142	silly_thing	pline_The	Amulet doesn't like being called names.
 invent.c	2144	silly_thing	pline	<silly_thing_to>
@@ -1742,7 +1742,7 @@ lock.c	84	picklock	You	cannot lock an open door.
 lock.c	87	picklock	pline	This door is broken.
 lock.c	93	picklock	You	give up your attempt at %s.
 lock.c	110	picklock	You	find a trap!
-lock.c	128	picklock	You	succeed in disarming the trap. The %s is still %slocked.
+lock.c	128	picklock	You	succeed in disarming the trap.  The %s is still %slocked.
 lock.c	132	picklock	You	stop %s.
 lock.c	138	picklock	You	succeed in %s.
 lock.c	182	breakchestlock	pline	In fact, you've totally destroyed %s.
@@ -1811,7 +1811,7 @@ lock.c	1166	doorlock	You_hear	a swoosh.
 lock.c	1170	doorlock	pline_The	cloud %s.
 lock.c	1176	doorlock	pline_The	doorway vanishes!
 lock.c	1186	doorlock	pline	%s springs up in the doorway, but %s.
-lock.c	1243	doorlock	pline	KABOOM!! You see a door explode.
+lock.c	1243	doorlock	pline	KABOOM!!  You see a door explode.
 lock.c	1246	doorlock	You_hear	a %s explosion.
 lock.c	1261	doorlock	pline_The	door crashes open!
 lock.c	1264	doorlock	You_hear	a crashing sound.
@@ -1821,12 +1821,12 @@ lock.c	1337	chest_shatter_msg	pline	%s %s!
 mail.c	135	getmailstatus	pline	Cannot get status of MAIL=\"%s\".
 mail.c	340	md_rush	verbalize1	<md_exclamations()>
 mail.c	342	md_rush	verbalize	Excuse me.
-mail.c	373	md_rush	verbalize	This place's too crowded. I'm outta here.
+mail.c	373	md_rush	verbalize	This place's too crowded.  I'm outta here.
 mail.c	375	md_rush	pline	%s.
-mail.c	418	newmail	verbalize	%s, %s! %s.
-mail.c	420	newmail	pline	Message: %s.
+mail.c	418	newmail	verbalize	%s, %s!  %s.
+mail.c	420	newmail	pline	Message:  %s.
 mail.c	434	newmail	verbalize	Catch!
-mail.c	455	newmail	pline	Hark! \"%s.\"
+mail.c	455	newmail	pline	Hark!  \"%s.\"
 makemon.c	109	m_initgrp	pline	cnt=%d using %d, cnttmp=%d, cntdiv=%d
 makemon.c	1492	makemon	Norep	%s%s %s%s%c
 makemon.c	2130	grow_up	pline	As %s grows up into %s, %s %s!
@@ -1957,19 +1957,19 @@ mhitu.c	255	wildmiss	pline	%s is fooled by water reflections and misses!
 mhitu.c	272	expels	You	get regurgitated!
 mhitu.c	274	expels	pline_mon	%s unfolds and you are released!
 mhitu.c	295	expels	You	get expelled from %s%s!
-mhitu.c	304	expels	pline	Brrooaa... You land hard at some distance.
+mhitu.c	304	expels	pline	Brrooaa...  You land hard at some distance.
 mhitu.c	560	mattacku	You	fall from the %s!
 mhitu.c	578	mattacku	pline_mon	%s draws back as you drop!
 mhitu.c	601	mattacku	Your	blow glances off %s %s.
 mhitu.c	605	mattacku	pline	%s is hit by a falling piercer (you)!
 mhitu.c	610	mattacku	pline	%s is almost hit by a falling piercer (you)!
 mhitu.c	617	mattacku	pline	It tries to move where you are hiding.
-mhitu.c	641	mattacku	pline	Wait, %s! There's a hidden %s named %s there!
-mhitu.c	646	mattacku	pline	Wait, %s! There's a %s named %s hiding under %s!
+mhitu.c	641	mattacku	pline	Wait, %s!  There's a hidden %s named %s there!
+mhitu.c	646	mattacku	pline	Wait, %s!  There's a %s named %s hiding under %s!
 mhitu.c	670	mattacku	pline	It gets stuck on you.
-mhitu.c	672	mattacku	pline	Wait, %s! That's a %s named %s!
+mhitu.c	672	mattacku	pline	Wait, %s!  That's a %s named %s!
 mhitu.c	687	mattacku	pline	%s %s!
-mhitu.c	693	mattacku	pline	Wait, %s! That %s is really %s named %s!
+mhitu.c	693	mattacku	pline	Wait, %s!  That %s is really %s named %s!
 mhitu.c	746	mattacku	pline_mon	%s loosens its grip slightly.
 mhitu.c	749	mattacku	pline	%s starts to attack you, but pulls back.
 mhitu.c	752	mattacku	You_feel	%s move nearby.
@@ -1995,8 +1995,8 @@ mhitu.c	1434	gulpmu	pline	%s%s digests you!
 mhitu.c	1443	gulpmu	You	are laden with moisture and %s
 mhitu.c	1453	gulpmu	You	are %s!
 mhitu.c	1460	gulpmu	You	are covered with a seemingly harmless goo.
-mhitu.c	1467	gulpmu	pline	Ouch! You've been slimed!
-mhitu.c	1469	gulpmu	You	are covered in slime! It burns!
+mhitu.c	1467	gulpmu	pline	Ouch!  You've been slimed!
+mhitu.c	1469	gulpmu	You	are covered in slime!  It burns!
 mhitu.c	1480	gulpmu	You_cant	see in here!
 mhitu.c	1483	gulpmu	Your1	<vision_clears>
 mhitu.c	1492	gulpmu	pline_The	air around you crackles with electricity.
@@ -2198,7 +2198,7 @@ mon.c	3828	vamp_stone	pline_mon	%s rises from the %s with renewed agility!
 mon.c	3906	elemental_clog	You_feel	besieged.
 mon.c	4112	m_respond_shrieker	pline	%s shrieks.
 mon.c	4176	qst_guardians_respond	pline_The	%s %s to be angry too...
-mon.c	4204	peacefuls_respond	verbalize	Halt! You're under arrest!
+mon.c	4204	peacefuls_respond	verbalize	Halt!  You're under arrest!
 mon.c	4229	peacefuls_respond	pline_mon	%s%s
 mon.c	4247	peacefuls_respond	pline_mon	%s%s
 mon.c	4256	peacefuls_respond	pline_mon	%s gets angry!
@@ -2237,7 +2237,7 @@ mon.c	5989	usmellmon	You	notice an attractive smell.
 mon.c	5991	usmellmon	pline	A foul stench makes you feel a little nauseated.
 mon.c	6154	shieldeff_mon	pline_mon	%s resists!
 monmove.c	41	msg_mon_movement	pline_xy	%s %s%s.
-monmove.c	58	mb_trapped	pline_mon	KABOOM!! You see a door explode.
+monmove.c	58	mb_trapped	pline_mon	KABOOM!!  You see a door explode.
 monmove.c	60	mb_trapped	You_hear	a %s explosion.
 monmove.c	113	mon_yells	pline_mon	%s angrily %s %s %s!
 monmove.c	121	mon_yells	pline_mon	%s yells:
@@ -2287,7 +2287,7 @@ mthrowu.c	143	thitu	pline_The	silver sears your flesh!
 mthrowu.c	147	thitu	pline	It burns!
 mthrowu.c	291	monshoot	pline	%s %s %s%s%s!
 mthrowu.c	355	ohitmon	pline	It is missed.
-mthrowu.c	386	ohitmon	pline	Splat! %s is hit with %s egg!
+mthrowu.c	386	ohitmon	pline	Splat!  %s is hit with %s egg!
 mthrowu.c	400	ohitmon	pline	%s%s is hit%s
 mthrowu.c	406	ohitmon	pline_The	poison doesn't seem to affect %s.
 mthrowu.c	413	ohitmon	pline_The	poison was deadly...
@@ -2303,7 +2303,7 @@ mthrowu.c	517	ucatchgem	You	are not interested in %s junk.
 mthrowu.c	521	ucatchgem	You	accept %s gift in the spirit in which it was intended.
 mthrowu.c	625	m_throw	pline	%s misfires!
 mthrowu.c	627	m_throw	pline	%s as %s throws it!
-mthrowu.c	763	m_throw	pline	Yecch! You've been creamed.
+mthrowu.c	763	m_throw	pline	Yecch!  You've been creamed.
 mthrowu.c	765	m_throw	pline	There's %s sticky all over your %s.
 mthrowu.c	774	m_throw	pline_The	venom blinds you.
 mthrowu.c	776	m_throw	Your	%s %s.
@@ -2446,7 +2446,7 @@ music.c	126	charm_snakes	pline	%s freezes, then sways with the music%s.
 music.c	153	calm_nymphs	pline	%s listens cheerfully to the music, then seems quieter.
 music.c	181	awaken_soldiers	pline	%s is now ready for battle!
 music.c	183	awaken_soldiers	Norep	%s the rattle of battle gear being readied.
-music.c	236	do_pit	pline	KADOOM! The boulder falls into a chasm%s!
+music.c	236	do_pit	pline	KADOOM!  The boulder falls into a chasm%s!
 music.c	266	do_pit	pline	%s falls into a chasm!
 music.c	269	do_pit	You_hear	a scream!
 music.c	279	do_pit	pline	It is destroyed!
@@ -2588,13 +2588,13 @@ pickup.c	1772	lift_object	Your	knapsack cannot accommodate any more items%s.
 pickup.c	1847	pickup_object	You_cant	pick %s up.
 pickup.c	1877	pickup_object	pline_The	scroll%s %s to dust as you %s %s up.
 pickup.c	2008	encumber_msg	Your	movements are slowed slightly because of your load.
-pickup.c	2011	encumber_msg	You	rebalance your load. Movement is difficult.
-pickup.c	2014	encumber_msg	You	%s under your heavy load. Movement is very hard.
+pickup.c	2011	encumber_msg	You	rebalance your load.  Movement is difficult.
+pickup.c	2014	encumber_msg	You	%s under your heavy load.  Movement is very hard.
 pickup.c	2018	encumber_msg	You	%s move a handspan with this load!
 pickup.c	2026	encumber_msg	Your	movements are now unencumbered.
 pickup.c	2029	encumber_msg	Your	movements are only slowed slightly by your load.
-pickup.c	2032	encumber_msg	You	rebalance your load. Movement is still difficult.
-pickup.c	2035	encumber_msg	You	%s under your load. Movement is still very hard.
+pickup.c	2032	encumber_msg	You	rebalance your load.  Movement is still difficult.
+pickup.c	2035	encumber_msg	You	%s under your load.  Movement is still very hard.
 pickup.c	2080	able_to_loot	You	cannot %s things that are deep in the %s.
 pickup.c	2084	able_to_loot	pline	Without limbs, you cannot %s anything.
 pickup.c	2087	able_to_loot	pline	Without a free %s, you cannot loot anything.
@@ -2616,7 +2616,7 @@ pickup.c	2431	reverse_loot	verbalize	Thank you for your contribution to reduce t
 pickup.c	2444	reverse_loot	pline	The exchequer accepts your contribution.
 pickup.c	2448	reverse_loot	You	drop %s.
 pickup.c	2477	loot_mon	You_cant	do that without limbs.
-pickup.c	2481	loot_mon	You	can't. The saddle seems to be stuck to %s.
+pickup.c	2481	loot_mon	You	can't.  The saddle seems to be stuck to %s.
 pickup.c	2489	loot_mon	You	take %s off of %s.
 pickup.c	2595	in_container	You	must be kidding.
 pickup.c	2598	in_container	pline	That would be an interesting topological exercise.
@@ -2725,7 +2725,7 @@ polyself.c	1409	drop_weapon	You	find you must %s %s %s!
 polyself.c	1460	rehumanize	Your	%s %s!
 polyself.c	1476	rehumanize	Your	old form was not healthy enough to survive.
 polyself.c	1489	rehumanize	You	and %s return gently to the %s.
-polyself.c	1502	dobreathe	You_cant	breathe. Sorry.
+polyself.c	1502	dobreathe	You_cant	breathe.  Sorry.
 polyself.c	1506	dobreathe	You	don't have enough energy to breathe!
 polyself.c	1561	doremove	pline_The	ball and chain are buried firmly in the %s.
 polyself.c	1565	doremove	You	are not chained to anything!
@@ -2783,15 +2783,15 @@ potion.c	124	make_stunned	You	%s...
 potion.c	154	make_sick	You_feel	deathly sick.
 potion.c	158	make_sick	You_feel	%s worse.
 potion.c	168	make_sick	You_feel	somewhat better.
-potion.c	172	make_sick	You_feel	cured. What a relief!
+potion.c	172	make_sick	You_feel	cured.  What a relief!
 potion.c	207	make_slimed	pline	%s
 potion.c	234	make_stoned	pline	%s
 potion.c	254	make_vomiting	You_feel	much less nauseated now.
-potion.c	280	make_blinded	pline	Far out! Everything is all cosmic again!
+potion.c	280	make_blinded	pline	Far out!  Everything is all cosmic again!
 potion.c	282	make_blinded	You	can see again.
 potion.c	293	make_blinded	Your	<eyemsg>
 potion.c	295	make_blinded	Your	brighten
-potion.c	303	make_blinded	pline	Oh, bummer! Everything is dark! Help!
+potion.c	303	make_blinded	pline	Oh, bummer!  Everything is dark!  Help!
 potion.c	305	make_blinded	pline	A cloud of darkness falls upon you.
 potion.c	326	make_blinded	Your	<eyemsg>
 potion.c	328	make_blinded	Your	dim
@@ -2807,8 +2807,8 @@ potion.c	503	ghost_from_bottle	You	are frightened to death, and unable to move.
 potion.c	538	dodrink	pline	If you can't breathe air, how can you drink liquid?
 potion.c	571	dodrink	pline	Do you know what lives in this water?
 potion.c	636	dopotion	You	have a %s feeling for a moment, then it passes.
-potion.c	657	peffect_restore_ability	pline	Ulch! This makes you feel mediocre!
-potion.c	665	peffect_restore_ability	pline	Wow! This makes you feel %s!
+potion.c	657	peffect_restore_ability	pline	Ulch!  This makes you feel mediocre!
+potion.c	665	peffect_restore_ability	pline	Wow!  This makes you feel %s!
 potion.c	715	peffect_hallucination	You	perceive yourself...
 potion.c	718	peffect_hallucination	Your	awareness re-normalizes.
 potion.c	727	peffect_water	pline	This tastes like %s.
@@ -2818,12 +2818,12 @@ potion.c	749	peffect_water	You_feel	quite proud of yourself.
 potion.c	757	peffect_water	You_feel	full of awe.
 potion.c	766	peffect_water	pline	This burns like %s!
 potion.c	771	peffect_water	You_feel	full of dread.
-potion.c	783	peffect_booze	pline	Ooph! This tastes like %s%s!
+potion.c	783	peffect_booze	pline	Ooph!  This tastes like %s%s!
 potion.c	797	peffect_booze	You	pass out.
 potion.c	808	peffect_enlightenment	You	have an uneasy feeling...
 potion.c	826	peffect_invisibility	You_feel	rather itchy under %s.
 potion.c	840	peffect_invisibility	pline	For some reason, you feel your presence is known.
-potion.c	857	peffect_see_invisible	pline	Yecch! This tastes %s.
+potion.c	857	peffect_see_invisible	pline	Yecch!  This tastes %s.
 potion.c	860	peffect_see_invisible	pline	<Hallucination ? "This tastes like 10%% real %s%s all-natural beverage." : "This tastes like %s%s.">
 potion.c	884	peffect_see_invisible	You	can see through yourself, but you are visible!
 potion.c	893	peffect_paralysis	You	stiffen momentarily.
@@ -2833,14 +2833,14 @@ potion.c	900	peffect_paralysis	Your	%s are frozen to the %s!
 potion.c	914	peffect_sleeping	You	yawn.
 potion.c	916	peffect_sleeping	You	suddenly fall asleep!
 potion.c	953	peffect_monster_detection	You_feel	lonely.
-potion.c	975	peffect_sickness	pline	Yecch! This stuff tastes like poison.
+potion.c	975	peffect_sickness	pline	Yecch!  This stuff tastes like poison.
 potion.c	977	peffect_sickness	pline	(But in fact it was mildly stale %s.)
 potion.c	984	peffect_sickness	pline	(But in fact it was biologically contaminated %s.)
 potion.c	987	peffect_sickness	pline	Fortunately, you have been immunized.
 potion.c	1017	peffect_sickness	You	are shocked back to your senses!
 potion.c	1027	peffect_confusion	pline	What a trippy feeling!
-potion.c	1030	peffect_confusion	pline	Huh, What? Where am I?
-potion.c	1042	peffect_gain_ability	pline	Ulch! That potion tasted foul!
+potion.c	1030	peffect_confusion	pline	Huh, What?  Where am I?
+potion.c	1042	peffect_gain_ability	pline	Ulch!  That potion tasted foul!
 potion.c	1076	peffect_speed	Your	quickness feels very natural.
 potion.c	1109	peffect_gain_level	pline	It tasted bad.
 potion.c	1113	peffect_gain_level	You	rise up, through the %s!
@@ -2880,7 +2880,7 @@ potion.c	1860	potionhit	pline	%s looks healthier.
 potion.c	1871	potionhit	pline	%s rusts.
 potion.c	1884	potionhit	pline	%s %s in pain!
 potion.c	1960	potionbreathe	pline	Some vapor passes harmlessly around you.
-potion.c	1966	potionbreathe	pline	Ulch! That potion smells terrible!
+potion.c	1966	potionbreathe	pline	Ulch!  That potion smells terrible!
 potion.c	1972	potionbreathe	Your	%s %s!
 potion.c	2037	potionbreathe	You	have a momentary vision.
 potion.c	2042	potionbreathe	You_feel	somewhat dizzy.
@@ -2919,7 +2919,7 @@ potion.c	2843	djinni_from_bottle	pline	In a cloud of smoke, %s emerges!
 potion.c	2844	djinni_from_bottle	pline	%s speaks.
 potion.c	2846	djinni_from_bottle	You	smell acrid fumes.
 potion.c	2847	djinni_from_bottle	pline	%s speaks.
-potion.c	2860	djinni_from_bottle	verbalize	I am in your debt. I will grant one wish!
+potion.c	2860	djinni_from_bottle	verbalize	I am in your debt.  I will grant one wish!
 potion.c	2865	djinni_from_bottle	verbalize	Thank you for freeing me!
 potion.c	2869	djinni_from_bottle	verbalize	You freed me!
 potion.c	2874	djinni_from_bottle	verbalize	It is about time!
@@ -2970,14 +2970,14 @@ pray.c	764	angrygods	verbalize	Thou durst %s me?
 pray.c	769	angrygods	pline	\"Then die, %s!\"
 pray.c	794	at_your_feet	pline	%s %s into %s %s.
 pray.c	797	at_your_feet	pline	%s %s %s your %s!
-pray.c	841	gcrownu	verbalize	I crown thee... The Hand of Elbereth!
+pray.c	841	gcrownu	verbalize	I crown thee...  The Hand of Elbereth!
 pray.c	852	gcrownu	verbalize	Thou shalt be my Envoy of Balance!
 pray.c	865	gcrownu	verbalize	Thou art chosen to %s for My Glory!
 pray.c	906	gcrownu	Your	sword shines brightly for a moment.
 pray.c	925	gcrownu	Your	%s goes snicker-snack!
 pray.c	951	gcrownu	Your	%s hums ominously!
 pray.c	988	gcrownu	You_feel	unworthy.
-pray.c	1045	give_spell	pline	Divine knowledge of %s fills your mind! Spell '%c'.
+pray.c	1045	give_spell	pline	Divine knowledge of %s fills your mind!  Spell '%c'.
 pray.c	1048	give_spell	Your	knowledge of spell '%c' - %s is %s.
 pray.c	1077	pleased	You_feel	that %s is %s.
 pray.c	1182	pleased	pline	%s %s%s.
@@ -2988,7 +2988,7 @@ pray.c	1212	pleased	pline	%s as good as new!
 pray.c	1227	pleased	verbalize	Hark, %s!
 pray.c	1231	pleased	verbalize	To enter the castle, thou must play the right tune!
 pray.c	1237	pleased	You_hear	a divine music...
-pray.c	1238	pleased	pline	It sounds like: \"%s\".
+pray.c	1238	pleased	pline	It sounds like:  \"%s\".
 pray.c	1248	pleased	You	are surrounded by %s glow.
 pray.c	1288	pleased	You_feel	the power of %s.
 pray.c	1290	pleased	You	are surrounded by %s aura.
@@ -3057,7 +3057,7 @@ pray.c	2076	offer_corpse	You	have a hopeful feeling.
 pray.c	2081	offer_corpse	pline	Overall, there is a smell of fried onions.
 pray.c	2083	offer_corpse	You	have a feeling of reconciliation.
 pray.c	2111	offer_corpse	You	think %s brushed your %s.
-pray.c	2114	offer_corpse	You	<Hallucination ? "see crabgrass at your %s. A funny thing in a dungeon." : "glimpse a four-leaf clover at your %s.">
+pray.c	2114	offer_corpse	You	<Hallucination ? "see crabgrass at your %s.  A funny thing in a dungeon." : "glimpse a four-leaf clover at your %s.">
 pray.c	2134	can_pray	pline_The	very idea of praying to a %s god is repugnant to you.
 pray.c	2140	can_pray	You	begin praying to %s.
 pray.c	2268	dopray	You	are surrounded by a shimmering light.
@@ -3088,7 +3088,7 @@ priest.c	534	intemple	You	are frightened to death, and unable to move.
 priest.c	580	priest_talk	pline	%s doesn't want anything to do with you!
 priest.c	594	priest_talk	pline	%s breaks out of %s reverie!
 priest.c	601	priest_talk	verbalize1	<cranky_msg[rn2(3)]>
-priest.c	609	priest_talk	verbalize	Begone! Thou desecratest this holy place with thy presence.
+priest.c	609	priest_talk	verbalize	Begone!  Thou desecratest this holy place with thy presence.
 priest.c	622	priest_talk	pline	%s gives you %s%s for an ale.
 priest.c	626	priest_talk	pline	%s preaches the virtues of poverty.
 priest.c	629	priest_talk	pline	%s is not interested.
@@ -3102,9 +3102,9 @@ priest.c	680	priest_talk	verbalize	I bestow upon thee a blessing.
 priest.c	704	priest_talk	verbalize	Thou hast been rewarded for thy devotion.
 priest.c	706	priest_talk	verbalize	Thy selfless generosity is deeply appreciated.
 priest.c	710	priest_talk	verbalize	Thy selfless generosity is deeply appreciated.
-priest.c	853	ghod_hitsu	pline	%s roars in anger: \"Thou shalt suffer!\"
-priest.c	857	ghod_hitsu	pline	%s voice booms: \"How darest thou harm my servant!\"
-priest.c	861	ghod_hitsu	pline	%s roars: \"Thou dost profane my shrine!\"
+priest.c	853	ghod_hitsu	pline	%s roars in anger:  \"Thou shalt suffer!\"
+priest.c	857	ghod_hitsu	pline	%s voice booms:  \"How darest thou harm my servant!\"
+priest.c	861	ghod_hitsu	pline	%s roars:  \"Thou dost profane my shrine!\"
 quest.c	160	is_pure	You	are currently %s instead of %s.
 quest.c	163	is_pure	You	have converted.
 quest.c	165	is_pure	You	are currently %d and require %d.
@@ -3120,7 +3120,7 @@ read.c	394	doread	pline	%s features %s.
 read.c	413	doread	pline	It reads:
 read.c	415	doread	pline	\"%s\"%s
 read.c	434	doread	You_cant	find anything to read on this %s.
-read.c	438	doread	pline	%s on the %s. It reads: %s.
+read.c	438	doread	pline	%s on the %s.  It reads:  %s.
 read.c	469	doread	You	feel the embossed numbers:
 read.c	472	doread	pline	It reads:
 read.c	473	doread	pline	\"%s\"
@@ -3128,10 +3128,10 @@ read.c	479	doread	pline	\"%d0%d %ld%d1 0%d%d0\"%s
 read.c	493	doread	pline	This %s has no label.
 read.c	506	doread	You_cant	<find_any_braille>
 read.c	510	doread	pline	It reads:
-read.c	512	doread	pline	\"Magic Marker(TM) %s Red Ink Marker Pen. Water Soluble.\"
+read.c	512	doread	pline	\"Magic Marker(TM) %s Red Ink Marker Pen.  Water Soluble.\"
 read.c	521	doread	You	feel the embossed words:
 read.c	523	doread	You	read:
-read.c	524	doread	pline	\"1 Zorkmid. 857 GUE. In Frobs We Trust.\"
+read.c	524	doread	pline	\"1 Zorkmid.  857 GUE.  In Frobs We Trust.\"
 read.c	532	doread	You	feel the engraved signature:
 read.c	534	doread	pline	It is signed:
 read.c	535	doread	pline	\"Odin.\"
@@ -3214,7 +3214,7 @@ read.c	2079	seffect_identify	You	identify this as an identify scroll.
 read.c	2081	seffect_identify	pline	This is an identify scroll.
 read.c	2100	seffect_identify	pline	You're not carrying anything%s to be identified.
 read.c	2117	seffect_magic_mapping	Your	mind is filled with crazy lines!
-read.c	2119	seffect_magic_mapping	pline	Wow! Modern art.
+read.c	2119	seffect_magic_mapping	pline	Wow!  Modern art.
 read.c	2121	seffect_magic_mapping	Your	%s spins in bewilderment.
 read.c	2141	seffect_magic_mapping	Your	%s spins as %s blocks the spell!
 read.c	2146	seffect_magic_mapping	pline	A map coalesces in your mind!
@@ -3255,7 +3255,7 @@ read.c	2857	do_genocide	pline1	<thats_enough_tries>
 read.c	2872	do_genocide	pline	%s.
 read.c	2898	do_genocide	pline	Such creatures %s exist in this world.
 read.c	2926	do_genocide	pline	A thunderous voice booms through the caverns:
-read.c	2930	do_genocide	verbalize	No, mortal! That will not be done.
+read.c	2930	do_genocide	verbalize	No, mortal!  That will not be done.
 read.c	2971	do_genocide	pline	Wiped out %s%s.
 read.c	2992	do_genocide	You_feel	%s inside.
 read.c	3017	do_genocide	pline	Sent in %s%s.
@@ -3283,7 +3283,7 @@ region.c	1198	make_gas_cloud	You	are enveloped in a cloud of %s!
 region.c	1393	region_safety	You_feel	able to breathe.
 region.c	1397	region_safety	pline_The	gas cloud enveloping you dissipates.
 region.c	1400	region_safety	pline_The	gas cloud has dissipated.
-report.c	466	dobugreport	pline	Unable to send bug report. Please visit %s instead.
+report.c	466	dobugreport	pline	Unable to send bug report.  Please visit %s instead.
 restore.c	122	inven_inuse	pline	Finishing off %s...
 restore.c	556	restgamestate	pline	Saved game was not yours.
 restore.c	642	restgamestate	You	were not healthy enough to survive restoration.
@@ -3320,7 +3320,7 @@ shk.c	530	call_kops	pline	An alarm sounds!
 shk.c	539	call_kops	pline	But no one seems to respond to it.
 shk.c	555	call_kops	pline_The	Keystone Kops appear!
 shk.c	562	call_kops	pline_The	Keystone Kops are after you!
-shk.c	620	u_left_shop	verbalize	<not_upset ? "%s! Please pay before leaving." : "%s! Don't you leave without paying!">
+shk.c	620	u_left_shop	verbalize	<not_upset ? "%s!  Please pay before leaving." : "%s!  Don't you leave without paying!">
 shk.c	624	u_left_shop	pline	%s %s that you need to pay before leaving%s
 shk.c	668	credit_report	Your	%s by %ld %s.
 shk.c	706	rob_shop	Your	credit of %ld %s is used to cover your shopping bill.
@@ -3332,17 +3332,17 @@ shk.c	813	u_entered_shop	verbalize	Invisible customers are not welcome!
 shk.c	815	u_entered_shop	pline	%s stands firm as if %s knows you are there.
 shk.c	826	u_entered_shop	verbalize	So, %s, you dare return to %s %s?!
 shk.c	829	u_entered_shop	pline	%s seems %s over your return to %s %s!
-shk.c	836	u_entered_shop	verbalize	Back again, %s? I've got my %s on you.
+shk.c	836	u_entered_shop	verbalize	Back again, %s?  I've got my %s on you.
 shk.c	839	u_entered_shop	pline_The	atmosphere at %s %s seems unwelcoming.
 shk.c	845	u_entered_shop	pline	%s mutters imprecations against shoplifters.
 shk.c	848	u_entered_shop	pline	%s is combing through %s inventory list.
-shk.c	854	u_entered_shop	verbalize	%s, %s! Welcome%s to %s %s!
+shk.c	854	u_entered_shop	verbalize	%s, %s!  Welcome%s to %s %s!
 shk.c	858	u_entered_shop	You	enter %s %s%s!
 shk.c	894	u_entered_shop	verbalize	<not_upset ? "Will you please leave your %s%s outside?" : "Leave the %s%s outside.">
 shk.c	899	u_entered_shop	pline	%s %s to let you in with your %s%s.
 shk.c	908	u_entered_shop	verbalize	<not_upset ? "Will you please leave %s outside?" : "Leave %s outside.">
 shk.c	912	u_entered_shop	pline	%s %s to let you in while you're riding %s.
-shk.c	946	pick_pick	verbalize	You sneaky %s! Get out of here with that pick!
+shk.c	946	pick_pick	verbalize	You sneaky %s!  Get out of here with that pick!
 shk.c	949	pick_pick	pline	%s %s your pick!
 shk.c	1022	shopper_financial_report	You	have no credit or debt in here.
 shk.c	1035	shopper_financial_report	You	have %ld %s credit at %s %s.
@@ -3409,7 +3409,7 @@ shk.c	2696	inherits	pline	%s %s the %ld %s %sowed %s.
 shk.c	3153	special_stock	pline	%s seems %s that you want to sell that.
 shk.c	3158	special_stock	verbalize	No thanks, I'd hang onto that if I were you.
 shk.c	3161	special_stock	verbalize	You'll need %d%s candle%s to go along with it.
-shk.c	3172	special_stock	verbalize	I won't stock that. Take it out of here!
+shk.c	3172	special_stock	verbalize	I won't stock that.  Take it out of here!
 shk.c	3174	special_stock	pline	%s shakes %s %s in refusal.
 shk.c	3370	add_one_tobill	You	got that for free!
 shk.c	3486	shk_names_obj	pline	<fmtbuf>
@@ -3449,8 +3449,8 @@ shk.c	4874	repair_damage	pline	Suddenly, the shop door reappears!
 shk.c	4879	repair_damage	You_feel	more claustrophobic than before.
 shk.c	4881	repair_damage	Norep	The dungeon acoustics noticeably change.
 shk.c	4946	shk_move	Your	displaced image doesn't fool %s!
-shk.c	4954	shk_move	verbalize	%s, %s! I was looking for %s.
-shk.c	4963	shk_move	verbalize	%s, %s! Didn't you forget to pay?
+shk.c	4954	shk_move	verbalize	%s, %s!  I was looking for %s.
+shk.c	4963	shk_move	verbalize	%s, %s!  Didn't you forget to pay?
 shk.c	4966	shk_move	pline	%s holds out %s upturned %s.
 shk.c	4972	shk_move	pline	%s doesn't like customers who don't pay.
 shk.c	5076	shopdig	You_feel	like a common thief.
@@ -3473,14 +3473,14 @@ shk.c	5350	pay_for_damage	Your	invisibility does not fool %s!
 shk.c	5364	pay_for_damage	pline	Mollified, %s accepts your restitution.
 shk.c	5371	pay_for_damage	pline	%s returns to %s shop.
 shk.c	5374	pay_for_damage	pline	%s %s.
-shk.c	5382	pay_for_damage	verbalize	Oh, yes! You'll pay!
+shk.c	5382	pay_for_damage	verbalize	Oh, yes!  You'll pay!
 shk.c	5384	pay_for_damage	pline	%s lunges %s %s toward your %s!
 shk.c	5499	price_quote	verbalize	%s!
 shk.c	5506	price_quote	verbalize	%s, price %ld %s%s%s
 shk.c	5578	shk_chat	pline	%s asks whether you've seen any untended shops recently.
 shk.c	5588	shk_chat	pline	%s %s how much %s dislikes %s customers.
-shk.c	5596	shk_chat	verbalize	%s %s! I was looking for %s.
-shk.c	5603	shk_chat	verbalize	%s %s! Didn't you forget to pay?
+shk.c	5596	shk_chat	verbalize	%s %s!  I was looking for %s.
+shk.c	5603	shk_chat	verbalize	%s %s!  Didn't you forget to pay?
 shk.c	5606	shk_chat	pline	%s taps you on the %s.
 shk.c	5613	shk_chat	pline	%s %s that your bill comes to %ld %s.
 shk.c	5618	shk_chat	pline	%s %s that you owe %s %ld %s.
@@ -3563,7 +3563,7 @@ sit.c	455	dosit	pline	It's squishy...
 sit.c	459	dosit	pline	Squelch!
 sit.c	464	dosit	pline	It's not very comfortable...
 sit.c	470	dosit	You_cant	sit down with your %s in the bear trap.
-sit.c	475	dosit	You	sit down on a spike. Ouch!
+sit.c	475	dosit	You	sit down on a spike.  Ouch!
 sit.c	480	dosit	You	sit down in the pit.
 sit.c	483	dosit	You	sit in the spider web and get entangled further!
 sit.c	487	dosit	You	sit in the %s!
@@ -3630,7 +3630,7 @@ sounds.c	1231	domonnoise	verbalize1	<verbl_msg_mcan>
 sounds.c	1238	domonnoise	pline1	<ucase(strcpy(tmpbuf, verbl_msg))>
 sounds.c	1243	domonnoise	verbalize1	<verbl_msg>
 sounds.c	1290	dochat	pline	As %s, you cannot speak.
-sounds.c	1295	dochat	You_cant	speak. You're choking!
+sounds.c	1295	dochat	You_cant	speak.  You're choking!
 sounds.c	1299	dochat	pline	They won't hear you out there.
 sounds.c	1303	dochat	Your	speech is unintelligible underwater.
 sounds.c	1325	dochat	pline	%s seems not to notice you.
@@ -3674,7 +3674,7 @@ spell.c	300	deadbook	You	have a feeling that %s is amiss...
 spell.c	310	deadbook	You	raised the dead!
 spell.c	330	deadbook	Your	ancestors are annoyed with you!
 spell.c	333	deadbook	pline_The	headstones in the cemetery begin to move!
-spell.c	336	deadbook	pline	Oh my! Your name appears in the book!
+spell.c	336	deadbook	pline	Oh my!  Your name appears in the book!
 spell.c	348	book_cursed	pline	%s shut!
 spell.c	412	learn	pline	This spellbook is too faint to be read any more.
 spell.c	418	learn	Your	knowledge of %s is %s.
@@ -3714,7 +3714,7 @@ spell.c	1512	spelleffects	pline_The	magical energy is released!
 spell.c	1578	spelleffects	You	are %s ill.
 spell.c	1593	spelleffects	You	sense a pointy hat on top of your %s.
 spell.c	1600	spelleffects	pline1	<nothing_happens>
-spell.c	1675	throwspell	pline	You're joking! In this weather?
+spell.c	1675	throwspell	pline	You're joking!  In this weather?
 spell.c	1678	throwspell	You	had better wait for the sun to come out.
 spell.c	1682	throwspell	pline	Where do you want to cast the spell?
 spell.c	1693	throwspell	pline_The	spell dissipates over the distance!
@@ -3734,7 +3734,7 @@ steal.c	392	steal	pline	Somebody tries to rob you, but finds nothing to steal.
 steal.c	394	steal	pline	%s tries to rob you, but isn't interested in gold.
 steal.c	397	steal	pline	%s tries to rob you, but there is nothing to steal!
 steal.c	480	steal	pline	%s tries to %s %s%s but gives up.
-steal.c	532	steal	urgent_pline	%s charms you. You gladly %s your %s.
+steal.c	532	steal	urgent_pline	%s charms you.  You gladly %s your %s.
 steal.c	540	steal	urgent_pline	%s seduces you and %s off your %s.
 steal.c	603	steal	urgent_pline	%s stole %s.
 steal.c	650	mpickobj	pline	%s out.
@@ -3746,7 +3746,7 @@ steal.c	836	mdrop_obj	pline_mon	%s drops %s.
 steal.c	886	relobj	pline	%s gold %s.
 steed.c	19	rider_cant_reach	You	aren't skilled enough to reach from %s.
 steed.c	47	use_saddle	pline1	<Never_mind>
-steed.c	51	use_saddle	pline	Saddle yourself? Very funny...
+steed.c	51	use_saddle	pline	Saddle yourself?  Very funny...
 steed.c	56	use_saddle	pline	I see nobody there.
 steed.c	63	use_saddle	pline	%s doesn't need another one.
 steed.c	70	use_saddle	You	touch %s.
@@ -3784,8 +3784,8 @@ steed.c	432	kick_steed	pline	%s does not respond.
 steed.c	448	kick_steed	pline	%s gallops!
 steed.c	609	dismount_steed	You	%s off of %s!
 steed.c	621	dismount_steed	You	can no longer ride %s.
-steed.c	637	dismount_steed	You	can't. The saddle %s cursed.
-steed.c	643	dismount_steed	You	can't. There isn't anywhere for you to stand.
+steed.c	637	dismount_steed	You	can't.  The saddle %s cursed.
+steed.c	643	dismount_steed	You	can't.  There isn't anywhere for you to stand.
 steed.c	647	dismount_steed	pline	You've been through the dungeon on %s with no name.
 steed.c	650	dismount_steed	pline	It felt good to get out of the rain.
 steed.c	652	dismount_steed	You	dismount %s.
@@ -3873,7 +3873,7 @@ timeout.c	375	levitation_dialogue	pline1	<s>
 timeout.c	414	slime_dialogue	urgent_pline	<buf>
 timeout.c	416	slime_dialogue	urgent_pline	<buf>
 timeout.c	420	slime_dialogue	urgent_pline	%s
-timeout.c	507	slimed_to_death	urgent_pline	Yes, you do. %s
+timeout.c	507	slimed_to_death	urgent_pline	Yes, you do.  %s
 timeout.c	510	slimed_to_death	urgent_pline	Unfortunately, %s
 timeout.c	540	phaze_dialogue	pline	%s
 timeout.c	566	region_dialogue	pline	%s
@@ -3901,7 +3901,7 @@ timeout.c	1117	hatch_egg	pline	%s %s %s like \"%s%s\"
 timeout.c	1124	hatch_egg	verbalize	Gleep!
 timeout.c	1131	hatch_egg	You_see	%s hatch.
 timeout.c	1150	hatch_egg	You_see	%s %s out of %s!
-timeout.c	1249	slip_or_trip	pline	Egads! %s bite%s your %s!
+timeout.c	1249	slip_or_trip	pline	Egads!  %s bite%s your %s!
 timeout.c	1252	slip_or_trip	You	trip over %s.
 timeout.c	1264	slip_or_trip	pline	%s %s %s the ice.
 timeout.c	1283	slip_or_trip	You	lose your balance.
@@ -3936,7 +3936,7 @@ timeout.c	1598	burn_object	You_see	a candelabrum's flame%s die.
 timeout.c	1610	burn_object	pline	%s %s consumed!
 timeout.c	1618	burn_object	You_see	%s%s consumed!
 timeout.c	1625	burn_object	pline	<Hallucination ? (many ? "They shriek!" : "It shrieks!") : Blind ? "" : (many ? "Their flames die." : "Its flame dies.")>
-timeout.c	1879	do_storms	pline	Kaboom!!! Boom!! Boom!!
+timeout.c	1879	do_storms	pline	Kaboom!!!  Boom!!  Boom!!
 timeout.c	1889	do_storms	You_hear	a rumbling noise.
 trap.c	253	erode_obj	pline	%s %s %s not affected by %s.
 trap.c	260	erode_obj	pline	Somehow, %s %s %s not affected by the %s.
@@ -4019,13 +4019,13 @@ trap.c	1887	trapeffect_pit	You	move into an adjacent pit.
 trap.c	1889	trapeffect_pit	You	stumble over debris%s.
 trap.c	1896	trapeffect_pit	You	%s into %s pit!
 trap.c	1901	trapeffect_pit	pline	Fortunately it has a bottom after all...
-trap.c	1904	trapeffect_pit	pline	How pitiful. Isn't that the pits?
+trap.c	1904	trapeffect_pit	pline	How pitiful.  Isn't that the pits?
 trap.c	1907	trapeffect_pit	pline	%s protects you from the sharp iron spikes.
 trap.c	1913	trapeffect_pit	pline	%s %s %s!
 trap.c	1918	trapeffect_pit	You	%s %s!
 trap.c	1987	trapeffect_pit	pline_mon	%s doesn't fall into the pit.
 trap.c	1999	trapeffect_pit	pline_mon	%s %s into %s pit!
-trap.c	2004	trapeffect_pit	pline	How pitiful. Isn't that the pits?
+trap.c	2004	trapeffect_pit	pline	How pitiful.  Isn't that the pits?
 trap.c	2052	trapeffect_hole	pline_mon	A trap door opens, but %s doesn't fall through.
 trap.c	2056	trapeffect_hole	pline_mon	%s doesn't fall through the hole.
 trap.c	2064	trapeffect_hole	pline_mon	%s seems to be yanked down!
@@ -4046,12 +4046,12 @@ trap.c	2495	trapeffect_poly_trap	pline	%s warps strangely.
 trap.c	2503	trapeffect_poly_trap	You_feel	momentarily different.
 trap.c	2509	trapeffect_poly_trap	You_feel	a change coming over you.
 trap.c	2567	trapeffect_landmine	pline	%s %s in a pile of soil below you.
-trap.c	2573	trapeffect_landmine	pline	KAABLAMM!!! %s %s%s off!
-trap.c	2588	trapeffect_landmine	pline	KAABLAMM!!! You triggered %s land mine!
+trap.c	2573	trapeffect_landmine	pline	KAABLAMM!!!  %s %s%s off!
+trap.c	2588	trapeffect_landmine	pline	KAABLAMM!!!  You triggered %s land mine!
 trap.c	2632	trapeffect_landmine	pline_mon	A trigger appears in a pile of soil below %s.
 trap.c	2641	trapeffect_landmine	pline_The	air currents set %s off!
 trap.c	2646	trapeffect_landmine	pline_mon	%s%s triggers %s land mine!
-trap.c	2652	trapeffect_landmine	pline	Kaablamm! %s an explosion in the distance!
+trap.c	2652	trapeffect_landmine	pline	Kaablamm!  %s an explosion in the distance!
 trap.c	2690	trapeffect_rolling_boulder_trap	pline	%sYou trigger a rolling boulder trap!
 trap.c	2698	trapeffect_rolling_boulder_trap	pline	No boulder was released.
 trap.c	2700	trapeffect_rolling_boulder_trap	pline	Fortunately for you, no boulder was released.
@@ -4091,7 +4091,7 @@ trap.c	3988	float_up	You	float up slightly, but your %s is still stuck.
 trap.c	3994	float_up	pline	It feels as though you've lost some weight.
 trap.c	4001	float_up	You	float away from the %s.
 trap.c	4003	float_up	You	spiral up into %s.
-trap.c	4005	float_up	pline	Up, up, and awaaaay! You're walking on air!
+trap.c	4005	float_up	pline	Up, up, and awaaaay!  You're walking on air!
 trap.c	4007	float_up	You	gain control over your movements.
 trap.c	4009	float_up	You	start to float in the air!
 trap.c	4014	float_up	pline	%s magically floats up!
@@ -4104,10 +4104,10 @@ trap.c	4110	float_down	You	aren't able to maintain your hold on %s.
 trap.c	4113	float_down	pline	Startled, %s can no longer hold you!
 trap.c	4136	float_down	You	begin to tumble in place.
 trap.c	4138	float_down	You_feel	heavier.
-trap.c	4149	float_down	pline	Bummer! You've crashed.
+trap.c	4149	float_down	pline	Bummer!  You've crashed.
 trap.c	4151	float_down	You	fall over.
 trap.c	4158	float_down	You	settle more firmly in the saddle.
-trap.c	4160	float_down	pline	Bummer! You've %s.
+trap.c	4160	float_down	pline	Bummer!  You've %s.
 trap.c	4165	float_down	You	float gently to the %s.
 trap.c	4214	climb_pit	You	ascend from the %s.
 trap.c	4219	climb_pit	Your	%s gets stuck in a crevice.
@@ -4173,7 +4173,7 @@ trap.c	5150	drown	You	attempt a teleport spell.
 trap.c	5156	drown	pline_The	attempted teleport spell fails.
 trap.c	5180	drown	You	try to crawl out of the %s.
 trap.c	5182	drown	You	dump some of your gear to lose weight...
-trap.c	5184	drown	pline	Pheew! That was close.
+trap.c	5184	drown	pline	Pheew!  That was close.
 trap.c	5189	drown	pline	But in vain.
 trap.c	5192	drown	urgent_pline	You drown.
 trap.c	5213	drown	pline	You're still drowning.
@@ -4185,7 +4185,7 @@ trap.c	5478	try_disarm	There	is a boulder in your way.
 trap.c	5487	try_disarm	You	are unable to reach the %s!
 trap.c	5496	try_disarm	You	are unable to reach the %s!
 trap.c	5503	try_disarm	pline	Whoops...
-trap.c	5523	try_disarm	pline_The	web sticks to you. You're caught too!
+trap.c	5523	try_disarm	pline_The	web sticks to you.  You're caught too!
 trap.c	5531	try_disarm	pline	%s remains entangled.
 trap.c	5540	try_disarm	pline	%s %s is difficult to %s.
 trap.c	5560	reward_untrap	pline	%s is grateful.
@@ -4250,7 +4250,7 @@ trap.c	6502	chest_trap	You	momentarily stiffen.
 trap.c	6507	chest_trap	pline	A cloud of %s gas billows from %s.
 trap.c	6512	chest_trap	pline	What a groovy feeling!
 trap.c	6514	chest_trap	You	%s%s...
-trap.c	6733	b_trapped	pline	KABOOM!! %s was booby-trapped!
+trap.c	6733	b_trapped	pline	KABOOM!!  %s was booby-trapped!
 trap.c	6766	thitm	pline_mon	%s is almost hit by %s!
 trap.c	6774	thitm	pline_mon	%s is hit by %s%s
 trap.c	6898	lava_effects	pline	%s into flame!
@@ -4267,13 +4267,13 @@ trap.c	7071	sink_into_lava	pline	<sink_deeper>
 trap.c	7074	sink_into_lava	Norep	<sink_deeper>
 uhitm.c	92	mhitm_mgc_atk_negated	You	avoid harm.
 uhitm.c	94	mhitm_mgc_atk_negated	pline_mon	%s avoids harm.
-uhitm.c	233	attack_checks	pline	Wait! There's %s there you can't see!
+uhitm.c	233	attack_checks	pline	Wait!  There's %s there you can't see!
 uhitm.c	286	attack_checks	pline	A %s %s %s!
-uhitm.c	290	attack_checks	pline	Wait! There's a hidden monster there!
-uhitm.c	292	attack_checks	pline	Wait! There's %s hiding under %s!
+uhitm.c	290	attack_checks	pline	Wait!  There's a hidden monster there!
+uhitm.c	292	attack_checks	pline	Wait!  There's %s hiding under %s!
 uhitm.c	340	check_caitiff	You	caitiff!
 uhitm.c	344	check_caitiff	You	dishonorably attack the innocent!
-uhitm.c	500	do_attack	You	stop. %s is in the way!
+uhitm.c	500	do_attack	You	stop.  %s is in the way!
 uhitm.c	505	do_attack	pline	%s doesn't seem to move!
 uhitm.c	526	do_attack	You	have no way to attack monsters physically.
 uhitm.c	543	do_attack	You	begin bashing monsters with %s.
@@ -4283,10 +4283,10 @@ uhitm.c	606	known_hitum	Your	bloodthirsty blade attacks!
 uhitm.c	905	hmon_hitmon_weapon_ranged	pline	As you hit %s, %s%s breaks into splinters.
 uhitm.c	965	hmon_hitmon_weapon_melee	You	strike %s from behind!
 uhitm.c	1008	hmon_hitmon_weapon_melee	pline	%s%s
-uhitm.c	1134	hmon_hitmon_misc_obj	You	break %s. That's bad luck!
-uhitm.c	1146	hmon_hitmon_misc_obj	You	succeed in destroying %s. Congratulations!
+uhitm.c	1134	hmon_hitmon_misc_obj	You	break %s.  That's bad luck!
+uhitm.c	1146	hmon_hitmon_misc_obj	You	succeed in destroying %s.  Congratulations!
 uhitm.c	1158	hmon_hitmon_misc_obj	You	hit %s with %s.
-uhitm.c	1210	hmon_hitmon_misc_obj	pline	Splat! You hit %s with %s %s egg%s!
+uhitm.c	1210	hmon_hitmon_misc_obj	pline	Splat!  You hit %s with %s %s egg%s!
 uhitm.c	1233	hmon_hitmon_misc_obj	You	hit %s with %s egg%s.
 uhitm.c	1236	hmon_hitmon_misc_obj	pline_The	egg%s %s alive any more...
 uhitm.c	1255	hmon_hitmon_misc_obj	pline	Splat!
@@ -4315,7 +4315,7 @@ uhitm.c	2058	shade_miss	pline	%s %s%s%s.
 uhitm.c	2092	m_slips_free	You	%s %s %s %s!
 uhitm.c	2103	m_slips_free	pline_The	grease wears off.
 uhitm.c	2155	demonpet	pline	Some hell-p has arrived!
-uhitm.c	2226	steal_it	You	charm %s. %s gladly hands over %s%s possessions.
+uhitm.c	2226	steal_it	You	charm %s.  %s gladly hands over %s%s possessions.
 uhitm.c	2230	steal_it	You	seduce %s and %s starts to take off %s clothes.
 uhitm.c	2259	steal_it	pline	%s finishes taking off %s suit.
 uhitm.c	2308	mhitm_ad_rust	pline	%s %s to pieces!
@@ -4350,7 +4350,7 @@ uhitm.c	2728	mhitm_ad_elec	pline_The	zap doesn't shock you!
 uhitm.c	2745	mhitm_ad_elec	pline_mon	%s gets zapped!
 uhitm.c	2748	mhitm_ad_elec	pline_The	zap doesn't shock %s!
 uhitm.c	2771	mhitm_ad_acid	pline	You're covered in %s, but it seems harmless.
-uhitm.c	2776	mhitm_ad_acid	pline	You're covered in %s! It burns!
+uhitm.c	2776	mhitm_ad_acid	pline	You're covered in %s!  It burns!
 uhitm.c	2790	mhitm_ad_acid	pline	%s is covered in %s, but it seems harmless.
 uhitm.c	2794	mhitm_ad_acid	pline_mon	%s is covered in %s!
 uhitm.c	2795	mhitm_ad_acid	pline	It burns %s!
@@ -4449,7 +4449,7 @@ uhitm.c	4240	mhitm_ad_ston	pline	%s appears to be blowing you a kiss...
 uhitm.c	4243	mhitm_ad_ston	You_hear	%s hissing!
 uhitm.c	4245	mhitm_ad_ston	pline	%s seems to grimace.
 uhitm.c	4299	mhitm_ad_were	urgent_pline	You feel feverish.
-uhitm.c	4338	mhitm_ad_heal	pline_mon	%s hits! (I hope you don't mind.)
+uhitm.c	4338	mhitm_ad_heal	pline_mon	%s hits!  (I hope you don't mind.)
 uhitm.c	4390	mhitm_ad_heal	verbalize	Doc, I can't help you unless you cooperate.
 uhitm.c	4414	mhitm_ad_stun	pline	%s %s for a moment.
 uhitm.c	4432	mhitm_ad_stun	pline_mon	%s %s for a moment.
@@ -4548,14 +4548,14 @@ vault.c	449	invault	pline	Suddenly one of the Vault's %s enters!
 vault.c	453	invault	pline	Someone else has entered the Vault.
 vault.c	464	invault	verbalize	What's going on here?
 vault.c	467	invault	pline_The	other presence vanishes.
-vault.c	476	invault	verbalize	Hey! Who left that %s in here?
+vault.c	476	invault	verbalize	Hey!  Who left that %s in here?
 vault.c	480	invault	pline	Puzzled, %s turns around and leaves.
 vault.c	489	invault	pline	%s huffs and turns to leave.
 vault.c	492	invault	verbalize	I'll be back when you're ready to speak to me!
 vault.c	522	invault	pline	%s waves goodbye.
-vault.c	525	invault	verbalize	Oh, yes, of course. Sorry to have disturbed you.
+vault.c	525	invault	verbalize	Oh, yes, of course.  Sorry to have disturbed you.
 vault.c	533	invault	pline	%s mouths something and looks very angry!
-vault.c	537	invault	verbalize	Back from the dead, are you? I'll remedy that!
+vault.c	537	invault	verbalize	Back from the dead, are you?  I'll remedy that!
 vault.c	549	invault	pline	%s doesn't %srecognize you.
 vault.c	553	invault	verbalize	I don't know you.
 vault.c	558	invault	pline	%s stomps%s.
@@ -4786,7 +4786,7 @@ write.c	272	dowrite	Your	marker dries out!
 write.c	275	dowrite	pline_The	spellbook is left unfinished and your writing fades.
 write.c	278	dowrite	pline_The	scroll is now useless and disappears!
 write.c	323	dowrite	You	%s to write that.
-write.c	326	dowrite	You	write in your best handwriting: \"My Diary\", but it quickly fades.
+write.c	326	dowrite	You	write in your best handwriting:  \"My Diary\", but it quickly fades.
 write.c	335	dowrite	You	write \"%s\" and the scroll disappears.
 write.c	349	dowrite	You	fail to write the scroll correctly and it disappears.
 write.c	361	dowrite	pline_The	spellbook warps strangely, then turns %s.
@@ -4854,7 +4854,7 @@ zap.c	2792	zapyourself	pline	You've set yourself afire!
 zap.c	2809	zapyourself	You_feel	a little chill.
 zap.c	2813	zapyourself	You	imitate a popsicle!
 zap.c	2825	zapyourself	pline_The	missiles bounce!
-zap.c	2829	zapyourself	pline	Idiot! You've shot yourself!
+zap.c	2829	zapyourself	pline	Idiot!  You've shot yourself!
 zap.c	2863	zapyourself	You_feel	rather itchy under %s.
 zap.c	2886	zapyourself	You	don't feel sleepy!
 zap.c	2890	zapyourself	pline_The	sleep ray hits you!

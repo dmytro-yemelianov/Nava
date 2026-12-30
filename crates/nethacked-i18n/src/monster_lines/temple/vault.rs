@@ -156,7 +156,11 @@ impl Messages {
     /// C `invault` (vault.c:472): "Hey!  Who left that %s in here?"
     pub fn who_left_that(what: &str, locale: Locale) -> String {
         let en = format!("\"Hey!  Who left that {what} in here?\"");
-        tr(locale, en, format!("«Гей!  Хто залишив тут {what}?»"))
+        tr(
+            locale,
+            en,
+            format!("«Гей!  Хто залишив тут {what}?»", what = crate::acc(what)),
+        )
     }
 
     /// C `invault` (vault.c:476): "Puzzled, %s turns around and leaves."

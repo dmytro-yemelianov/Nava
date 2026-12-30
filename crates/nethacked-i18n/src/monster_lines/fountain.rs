@@ -269,7 +269,7 @@ impl Messages {
         let who = a_monnam(mon, locale);
         match locale {
             Locale::En => format!("You unleash {who}!"),
-            Locale::Uk => format!("Ви випускаєте на волю: {who}!"),
+            Locale::Uk => format!("Ви випускаєте на волю {who}!", who = crate::acc(&who)),
         }
     }
 
@@ -287,7 +287,7 @@ impl Messages {
         let who = a_monnam(mon, locale);
         match locale {
             Locale::En => format!("You attract {who}!"),
-            Locale::Uk => format!("Ви приваблюєте: {who}!"),
+            Locale::Uk => format!("Ви приваблюєте {who}!", who = crate::acc(&who)),
         }
     }
 

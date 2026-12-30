@@ -106,7 +106,7 @@ impl Messages {
     pub fn itchy_under(feels: &str, cloak: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{feels} rather itchy under {cloak}."),
-            Locale::Uk => format!("{feels} свербіж під цим: {cloak}."),
+            Locale::Uk => format!("{feels} свербіж під {}.", crate::ins(cloak)),
         }
     }
 

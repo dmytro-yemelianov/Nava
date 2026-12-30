@@ -64,6 +64,24 @@ fn everb_uk(script: Script, adding: bool, frosted: bool) -> (&'static str, &'sta
     }
 }
 
+/// The implement in the instrumental; one of no known words stays in brackets.
+fn by_uk(writer: &str) -> String {
+    let by = crate::ins(writer);
+    match by == writer {
+        true => format!("({writer})"),
+        false => by,
+    }
+}
+
+/// "тут у пилу", "тут на підлозі": after "тут" the place takes "у", not "в".
+fn here_on_uk(surface: &str) -> String {
+    let place = on_uk(surface).to_string();
+    match place.strip_prefix("в ") {
+        Some(rest) => format!("тут у {rest}"),
+        None => format!("тут {place}"),
+    }
+}
+
 impl Messages {
     /// C `wand_explode(obj, 0)`; `whose` is `Yname2`.
     pub fn wand_suddenly_explodes(whose: &str, locale: Locale) -> String {
@@ -85,7 +103,14 @@ impl Messages {
     /// `doengrave`'s name of her fingers: "your fingertip".
     pub fn your_fingertip(finger: &str, locale: Locale) -> String {
         let uk = crate::imagined::your_part_uk(finger);
-        let uk = uk.unwrap_or_else(|| "ваш кінчик пальця".into());
+        // Ukrainian writes with "the fingertip": the possessive says nothing
+        let uk = uk.map_or_else(
+            || "кінчик пальця".into(),
+            |yours| {
+                let bare = yours.split_once(' ').map(|(_, part)| part.to_owned());
+                bare.unwrap_or(yours)
+            },
+        );
         tr(locale, format!("your {finger}"), uk)
     }
 
@@ -105,7 +130,7 @@ impl Messages {
         tr(
             locale,
             format!("You tickle {whom} with {writer}."),
-            format!("Ви лоскочете ({writer}): {whom}."),
+            format!("Ви лоскочете {} {}.", crate::acc(whom), by_uk(writer)),
         )
     }
 
@@ -127,7 +152,7 @@ impl Messages {
             format!("{en} {what}."),
             format!(
                 "Паличка більше нічого не робить, а її кінчик не дістає до {}.",
-                super::dig::reach_uk(what)
+                crate::gnt(super::dig::reach_uk(what))
             ),
         )
     }
@@ -136,7 +161,7 @@ impl Messages {
         tr(
             locale,
             format!("You make a motion towards the altar with {writer}."),
-            format!("Ви робите рух у бік вівтаря ({writer})."),
+            format!("Ви робите рух {} у бік вівтаря.", by_uk(writer)),
         )
     }
 
@@ -244,7 +269,7 @@ impl Messages {
     pub fn nowhere_with_your_dust(frosted: bool, locale: Locale) -> String {
         let (en, uk) = match frosted {
             true => ("frost", "на інеї"),
-            false => ("dust", "у пилу"),
+            false => ("dust", "в пилу"),
         };
         tr(
             locale,
@@ -278,7 +303,7 @@ impl Messages {
         tr(
             locale,
             format!("You cannot wipe out the message that is {en} the {surface} here."),
-            format!("Ви не можете стерти напис, {uk} тут {}.", on_uk(surface)),
+            format!("Ви не можете стерти напис, {uk} {}.", here_on_uk(surface)),
         )
     }
 
@@ -294,7 +319,7 @@ impl Messages {
         tr(
             locale,
             format!("You {en} the {eloc} with {with}."),
-            format!("Ви {uk} {} ({with}).", on_uk(eloc)),
+            format!("Ви {uk} {} {}.", on_uk(eloc), by_uk(with)),
         )
     }
 
@@ -388,7 +413,19 @@ impl Messages {
         tr(
             locale,
             format!("What do you want to {en} the {eloc} here?"),
-            format!("Що ви хочете {uk} тут {}?", on_uk(eloc)),
+            format!("Що ви хочете {uk} {}?", here_on_uk(eloc)),
         )
+    }
+}
+
+#[cfg(test)]
+mod place_tests {
+    use super::*;
+
+    #[test]
+    fn the_preposition_fits_the_word_before_it() {
+        assert_eq!(here_on_uk("dust"), "тут у пилу");
+        assert_eq!(on_uk("dust"), "в пилу");
+        assert!(here_on_uk("floor").starts_with("тут на "));
     }
 }

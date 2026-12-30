@@ -330,3 +330,53 @@ fn a_count_behind_the_armors_delay_lives_through_a_stop() {
     assert_eq!((&open.0, &open.1), (&json!("direction"), &json!("ask")));
     assert_eq!(kicked(true), open);
 }
+
+/// Walks west until a wall or the like stops her: the lines of the move that went nowhere.
+fn bump(c: &mut Client, game: &str) -> Value {
+    for _ in 0..80 {
+        let args = json!({"game": game, "command": "west"});
+        let turn = c.ok("command", args);
+        if turn["moved"]["squares"] == 0 {
+            return turn["messages"].clone();
+        }
+    }
+    panic!("no wall to the west");
+}
+
+#[test]
+fn a_game_of_the_server_tells_of_walls_after_a_restart_and_in_a_branch_too() {
+    let dir = Dir::new();
+    let mut c = Client::stdio(&dir, true);
+    let game = c.begin(1);
+    let told = bump(&mut c, &game);
+    assert_eq!(told, json!(["It's a wall."]));
+    let before = c.ok("observe", json!({"game": game}))["state"].clone();
+    drop(c);
+    let mut c = Client::stdio(&dir, true);
+    let after = c.ok("observe", json!({"game": game}));
+    assert_eq!(after["state"], before);
+    assert_eq!(bump(&mut c, &game), told);
+    let turn = before["turn"].as_u64().unwrap();
+    let branch = c.ok("branch_game", json!({"game": game, "turn": turn}));
+    let branch = branch["game"].as_str().unwrap().to_string();
+    assert_eq!(bump(&mut c, &branch), told);
+    // the client's word is kept, and recorded
+    let off = json!({"game": game, "option": "!mention_walls"});
+    c.ok("set_option", off);
+    assert_eq!(bump(&mut c, &game), json!([]));
+    drop(c);
+    let mut c = Client::stdio(&dir, true);
+    // the welcome back is in the first reply of a command
+    c.ok("command", json!({"game": game, "command": "search"}));
+    assert_eq!(bump(&mut c, &game), json!([]));
+    let without = json!({"seed": 1, "role": "valkyrie", "options": ["!mention_walls"]});
+    let quiet = c.ok("new_game", without)["game"]
+        .as_str()
+        .unwrap()
+        .to_string();
+    assert_eq!(bump(&mut c, &quiet), json!([]));
+    drop(c);
+    for id in [&game, &branch, &quiet] {
+        played(&dir, id).unwrap();
+    }
+}

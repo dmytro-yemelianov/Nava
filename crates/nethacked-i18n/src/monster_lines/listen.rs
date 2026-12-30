@@ -94,7 +94,7 @@ impl Messages {
             (Locale::Uk, Healthy(surface)) => {
                 format!("Тут усе начебто здорове: {}.", t_explain(surface, locale))
             }
-            (Locale::Uk, Moved) => "Невидимий монстр, мабуть, пішов.".into(),
+            (Locale::Uk, Moved) => "Невидиме чудовисько, мабуть, пішло.".into(),
         }
     }
 

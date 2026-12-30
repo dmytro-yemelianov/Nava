@@ -213,7 +213,10 @@ impl Messages {
             tr(
                 locale,
                 format!("{who} puts {ring} on your {en} {hand}."),
-                format!("{who} надягає {ring} вам на {uk} руку."),
+                format!(
+                    "{who} надягає {ring} вам на {uk} руку.",
+                    ring = crate::acc(ring)
+                ),
             )
         };
         crate::imagined::body_line(line, locale, "hand", hand)
@@ -224,7 +227,11 @@ impl Messages {
         tr(
             locale,
             format!("{who} replaces {old} with {ring}."),
-            format!("{who} замінює {old} на {ring}."),
+            format!(
+                "{who} замінює {old} на {ring}.",
+                old = crate::acc(old),
+                ring = crate::acc(ring)
+            ),
         )
     }
 
@@ -306,7 +313,10 @@ impl Messages {
         tr(
             locale,
             format!("Time stands still while you and {who} lie in each other's arms..."),
-            format!("Час зупиняється, поки ви з {who} лежите в обіймах одне одного..."),
+            format!(
+                "Час зупиняється, поки ви з {who} лежите в обіймах одне одного...",
+                who = crate::ins(who)
+            ),
         )
     }
 
@@ -335,7 +345,7 @@ impl Messages {
         tr(
             locale,
             format!("You will always remember {who}..."),
-            format!("Ви завжди пам'ятатимете {who}..."),
+            format!("Ви завжди пам'ятатимете {who}...", who = crate::acc(who)),
         )
     }
 
@@ -387,7 +397,7 @@ impl Messages {
         tr(
             locale,
             format!("{who} takes off your {what}."),
-            format!("{who} знімає з вас {what}."),
+            format!("{who} знімає з вас {what}.", what = crate::acc(what)),
         )
     }
 
@@ -401,7 +411,7 @@ impl Messages {
         tr(
             locale,
             format!("\"Shall I remove your {what}, {en}?\""),
-            format!("\"Зняти з тебе {what}, {uk}?\""),
+            format!("\"Зняти з тебе {what}, {uk}?\"", what = crate::acc(what)),
         )
     }
 
@@ -430,7 +440,7 @@ impl Messages {
         tr(
             locale,
             format!("\"Take off your {what}; {en}.\""),
-            format!("\"Зніми {what}; {uk}.\""),
+            format!("\"Зніми {what}; {uk}.\"", what = crate::acc(what)),
         )
     }
 }

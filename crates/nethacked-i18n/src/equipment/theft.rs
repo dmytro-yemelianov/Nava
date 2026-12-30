@@ -43,8 +43,12 @@ impl Messages {
             (Locale::En, true, _) => format!("{monnam} disarms {obj}."),
             (Locale::En, false, true) => format!("{monnam} removes {obj}."),
             (Locale::En, false, false) => format!("{monnam} takes off {obj}."),
-            (Locale::Uk, true, _) => format!("{monnam} обеззброює вас: {obj}."),
-            (Locale::Uk, false, _) => format!("{monnam} знімає з вас: {obj}."),
+            (Locale::Uk, true, _) => {
+                format!("{monnam} відбирає у вас {obj}.", obj = crate::acc(obj))
+            }
+            (Locale::Uk, false, _) => {
+                format!("{monnam} знімає з вас {obj}.", obj = crate::acc(obj))
+            }
         }
     }
 }

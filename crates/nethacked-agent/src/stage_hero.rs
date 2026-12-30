@@ -3,14 +3,16 @@
 //!
 //! ```json
 //! {"hero":{"held_by":0,"engulfed_by":1,"swallow_turns":5,
-//!          "stoning":5,"slimed":10,"sick":{"turns":20,"kind":"food"}}}
+//!          "stoning":5,"slimed":10,"sick":{"turns":20,"kind":"food",
+//!                                             "cause":"rotted newt corpse"}}}
 //! ```
 //!
 //! `held_by` and `engulfed_by` index the staged `monsters` (a holder is next
 //! to her; an engulfer is moved onto her square, as `gulpmu` does).
 //! `swallow_turns` is C `u.uswldtim` (default 2, the least `gulpmu` gives).
 //! `sick.kind` is `food` (`SICK_VOMITABLE`) or `illness`
-//! (`SICK_NONVOMITABLE`). The states go through `make_stoned`, `make_slimed`
+//! (`SICK_NONVOMITABLE`). `sick.cause` is the `cause` of C `make_sick`: an
+//! illness that kills her is "poisoned by" it. The states go through `make_stoned`, `make_slimed`
 //! and `make_sick`, so the engine's timers run them.
 
 use nethacked_sim::SimulationWorld;
@@ -34,6 +36,7 @@ pub(crate) struct StageHero {
 struct StageSick {
     turns: u32,
     kind: String,
+    cause: Option<String>,
 }
 
 /// C `SICK_VOMITABLE` and `SICK_NONVOMITABLE` (you.h:399).
@@ -98,6 +101,7 @@ pub(crate) fn apply_hero(
     }
     if let Some(s) = &h.sick {
         let kind = sick_kind(&s.kind).unwrap_or(1);
-        w.make_sick(i64::from(s.turns), None, false, kind, &mut events);
+        let cause = s.cause.as_deref();
+        w.make_sick(i64::from(s.turns), cause, false, kind, &mut events);
     }
 }

@@ -21,7 +21,10 @@ impl Messages {
     pub fn check_box_for_trap(box_: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Check {box_} for a trap?"),
-            Locale::Uk => format!("Перевірити, чи нема пастки ({box_})?"),
+            Locale::Uk => format!(
+                "Перевірити, чи нема пастки на {box_}?",
+                box_ = crate::loc_(box_)
+            ),
         }
     }
 

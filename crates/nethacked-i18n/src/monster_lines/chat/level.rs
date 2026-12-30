@@ -81,8 +81,8 @@ fn heard_uk(sound: &LevelSound) -> String {
         S::Zoo(0) => "звук, ніби слон наступив на арахіс.",
         S::Zoo(1) => "звук, схожий на гавкіт тюленя.",
         S::Zoo(_) => "доктора Дуліттла!",
-        S::Temple(0, god) => return format!("когось, хто славить {}.", praised(god)),
-        S::Temple(1, god) => return format!("когось, хто благає {}.", praised(god)),
+        S::Temple(0, god) => return format!("когось, хто славить {}.", crate::acc(praised(god))),
+        S::Temple(1, god) => return format!("когось, хто благає {}.", crate::acc(praised(god))),
         S::Temple(2, _) => "як у жертву приносять тушу тварини.",
         S::Temple(..) => "пронизливе благання про пожертви.",
         S::Oracle(i) => oracle_uk(*i),
@@ -181,7 +181,10 @@ impl Messages {
             Locale::En => THRONE_MSG[2].replace("%s", if female { "her" } else { "his" }),
             Locale::Uk => {
                 let whom = if female { "їй" } else { "йому" };
-                format!("Хтось кричить: \"Відрубати {whom} голову!\"")
+                format!(
+                    "Хтось кричить: \"Відрубати {whom} голову!\"",
+                    whom = crate::dat(whom)
+                )
             }
         }
     }

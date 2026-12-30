@@ -7,6 +7,7 @@
 //! is `knows.rs`, I2's.
 
 mod knows;
+mod pack_kit;
 mod roleplay;
 
 use nethacked_arena::ItemId;
@@ -163,7 +164,10 @@ impl SimulationWorld {
             }
             _ => kit(0),
         };
-        self.ini_inv_with(main, &mut nc);
+        match self.pack_kit(role) {
+            Some(kit) => self.ini_inv_of_pack(&kit, main, &mut nc),
+            None => self.ini_inv_with(main, &mut nc),
+        }
         if role == RoleId::Knight {
             // C u_init.c:691: chess-like mobility.
             self.set_intrinsic(Prop::Jumping, FROMOUTSIDE);

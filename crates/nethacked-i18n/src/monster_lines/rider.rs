@@ -98,7 +98,11 @@ impl Messages {
         let steed = capitalize_first(steed);
         match locale {
             Locale::En => format!("{steed} pushes {boulder} into the {}.", what.en()),
-            Locale::Uk => format!("{steed} зіштовхує {boulder} у {}.", what.acc()),
+            Locale::Uk => format!(
+                "{steed} зіштовхує {boulder} у {}.",
+                what.acc(),
+                boulder = crate::acc(boulder)
+            ),
         }
     }
 
@@ -149,7 +153,7 @@ fn rider_en(line: RiderLine) -> String {
 fn rider_uk(line: RiderLine) -> String {
     use RiderLine::*;
     match line {
-        CannotStayOn(who) => format!("Вам не втриматися верхи: {who}."),
+        CannotStayOn(who) => format!("Вам не втриматися верхи на {who}.", who = crate::loc_(who)),
         SettlesInSaddle => "Ви міцніше вмощуєтеся в сідлі.".into(),
         IceSlip { who, on: true, .. } => format!("{who} ковзає на льоду."),
         IceSlip { who, on: false, .. } => format!("{who} зісковзує з льоду."),
@@ -160,10 +164,16 @@ fn rider_uk(line: RiderLine) -> String {
         Fumbles(..) => "Ви з'їжджаєте на один бік сідла.".into(),
         Wobbles => "Ви хитаєтеся в сідлі.".into(),
         ReturnGently(who, _) => format!("Ви та {who} плавно опускаєтеся вниз."),
-        CannotLead(who) => format!("Крізь зачинені двері не проїхати: {who}."),
+        CannotLead(who) => format!(
+            "Крізь зачинені двері на {who} не проїхати.",
+            who = crate::loc_(who)
+        ),
         Noisy(who) => format!("Ви та {who} галасуєте."),
         DontBudge(who) => format!("Ви та {who} не зрушуєте з місця."),
-        NoLongerResistant(who) => format!("Без захисту від скам'яніння ви торкаєтеся: {who}."),
+        NoLongerResistant(who) => format!(
+            "Без захисту від скам'яніння ви торкаєтеся {who}.",
+            who = crate::gnt(who)
+        ),
     }
 }
 

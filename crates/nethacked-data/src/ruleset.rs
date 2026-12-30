@@ -553,9 +553,9 @@ impl Ruleset {
 }
 
 /// The fixed entries of C's kit for `role` ([`role_kit`](crate::role_kit)), with
-/// their `trspe` (`None` for C's `UNDEF_SPE`): a pack's view of the kit. The
-/// game gives C's kit itself (the simulation's `ini_inv`).
-pub(crate) fn vanilla_starting_items(role: RoleId) -> Vec<StartingItem> {
+/// their `trspe` (`None` for C's `UNDEF_SPE`): a pack's view of the kit. A role
+/// whose list a pack changed starts with the pack's (the simulation's `pack_kit`).
+pub fn vanilla_starting_items(role: RoleId) -> Vec<StartingItem> {
     crate::role_kit(role)
         .iter()
         .filter_map(|entry| {

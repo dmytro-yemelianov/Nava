@@ -1,6 +1,5 @@
-//! The text names of M4's naming, dropping and picking actions, for MCP,
-//! JSON-RPC and the wasm `step`: `parse_action`'s fallback before
-//! M3's. The sim answers each with its not-yet line until its card lands.
+//! The text names of M4's naming, dropping and picking actions, for the
+//! wasm `step`: `parse_action`'s fallback before M3's. The sim answers each with its not-yet line until its card lands.
 //!
 //! The item (or the discovery) is `index` or, when `index` is absent, the
 //! first word of `text`; the other words carry the rest:
@@ -8,8 +7,8 @@
 //! - `pickup_some`: `index:count` picks (count 0 or absent: all of the
 //!   pile's object), e.g. `0:2 3`;
 //! - `call_type`, `name_item`: the name, the rest of `text`; empty clears;
-//! - `call_floor`: the name, all of `text`; the map square is `x`/`y` (or
-//!   `target_x`/`target_y`), none: the square under the hero;
+//! - `call_floor`: the name, all of `text`; the map square is `target`,
+//!   none: the square under the hero;
 //! - `rename_discovery`: the row's number (its place in C's `disco[]`: the
 //!   class's base and the order of discovery; it tells no type), then the
 //!   name. A client learns the number from a row of the discoveries list

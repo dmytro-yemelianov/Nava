@@ -149,8 +149,11 @@ impl Messages {
         match (locale, carefully) {
             (Locale::En, false) => format!("You open {}...", the(xname)),
             (Locale::En, true) => format!("You carefully open {}...", the(xname)),
-            (Locale::Uk, false) => format!("Ви відкриваєте {xname}..."),
-            (Locale::Uk, true) => format!("Ви обережно відкриваєте {xname}..."),
+            (Locale::Uk, false) => format!("Ви відкриваєте {xname}...", xname = crate::acc(xname)),
+            (Locale::Uk, true) => format!(
+                "Ви обережно відкриваєте {xname}...",
+                xname = crate::acc(xname)
+            ),
         }
     }
 
@@ -181,7 +184,7 @@ impl Messages {
                 let see = if blind { "notice" } else { "see" };
                 format!("You {see} {doname} disappear!")
             }
-            (Locale::Uk, true) => format!("{}: зникло!", capitalize_first(doname)),
+            (Locale::Uk, true) => format!("{} зникає!", capitalize_first(doname)),
             (Locale::Uk, false) => format!("На ваших очах зникає {doname}!"),
         }
     }

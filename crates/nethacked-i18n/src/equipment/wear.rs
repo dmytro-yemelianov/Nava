@@ -87,7 +87,7 @@ impl Messages {
                 } else {
                     "роздягатися"
                 };
-                format!("Ви {verb} {what}.")
+                format!("Ви {verb} {what}.", what = crate::acc(what))
             }
         }
     }
@@ -107,7 +107,10 @@ impl Messages {
         match (locale, what) {
             (_, None) => Self::already_wearing_that(locale).into(),
             (Locale::En, Some(w)) => format!("You are already wearing {w}."),
-            (Locale::Uk, Some(w)) => format!("Ви вже носите: {}.", wear_word_uk(strip_article(w))),
+            (Locale::Uk, Some(w)) => format!(
+                "Ви вже носите {}.",
+                crate::acc(wear_word_uk(strip_article(w)))
+            ),
         }
     }
 
@@ -118,7 +121,10 @@ impl Messages {
             Locale::En => {
                 format!("You can't wear {cc1} because you're wearing {cc2} there already.")
             }
-            Locale::Uk => format!("Ви не можете вдягнути {cc1}, бо там уже {cc2}."),
+            Locale::Uk => format!(
+                "Ви не можете вдягнути {cc1}, бо там уже {cc2}.",
+                cc1 = crate::acc(cc1)
+            ),
         }
     }
 
@@ -129,7 +135,7 @@ impl Messages {
             Locale::En => format!("You cannot do that while holding your {what}."),
             Locale::Uk => format!(
                 "Ви не можете цього зробити, тримаючи {}.",
-                wear_word_uk(what)
+                crate::acc(wear_word_uk(what))
             ),
         }
     }
@@ -160,7 +166,7 @@ impl Messages {
             Locale::En => format!("You cannot wear gloves over your {what}."),
             Locale::Uk => format!(
                 "Ви не можете вдягнути рукавиці поверх {}.",
-                wear_word_uk(what)
+                crate::gnt(wear_word_uk(what))
             ),
         }
     }
@@ -177,7 +183,7 @@ impl Messages {
                     } else {
                         parts_uk(fingers)
                     },
-                    wear_word_uk(gloves)
+                    crate::acc(wear_word_uk(gloves))
                 ),
             }
         };
@@ -189,7 +195,10 @@ impl Messages {
     pub fn cant_wear_over(what: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You can't wear that over your {what}."),
-            Locale::Uk => format!("Ви не можете вдягнути це поверх {}.", wear_word_uk(what)),
+            Locale::Uk => format!(
+                "Ви не можете вдягнути це поверх {}.",
+                crate::gnt(wear_word_uk(what))
+            ),
         }
     }
 
@@ -198,8 +207,8 @@ impl Messages {
         match locale {
             Locale::En => format!("You cannot wear armor over a {cloak}."),
             Locale::Uk => format!(
-                "Ви не можете вдягнути обладунок поверх: {}.",
-                wear_word_uk(cloak)
+                "Ви не можете вдягнути обладунок поверх {}.",
+                crate::gnt(wear_word_uk(cloak))
             ),
         }
     }
@@ -215,7 +224,10 @@ impl Messages {
                     .map(wear_word_uk)
                     .collect::<Vec<_>>()
                     .join(" і ");
-                format!("Ви не можете зняти це, не знявши спершу {what}.")
+                format!(
+                    "Ви не можете зняти це, не знявши спершу {what}.",
+                    what = crate::acc(&what)
+                )
             }
         }
     }
@@ -259,8 +271,9 @@ impl Messages {
                     "зняти"
                 };
                 format!(
-                    "Ви не можете {verb} {}, щоб зняти: {what}.",
-                    wear_word_uk(noun)
+                    "Ви не можете {verb} {}, щоб зняти {what}.",
+                    crate::acc(wear_word_uk(noun)),
+                    what = crate::acc(what)
                 )
             }
         }
@@ -297,7 +310,7 @@ impl Messages {
     pub fn were_wearing(what: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You were wearing {what}."),
-            Locale::Uk => format!("Ви носили: {what}."),
+            Locale::Uk => format!("Ви носили {what}.", what = crate::acc(what)),
         }
     }
 
@@ -307,8 +320,10 @@ impl Messages {
         match (locale, towel) {
             (Locale::En, false) => format!("You are now wearing {what}."),
             (Locale::En, true) => format!("You are now wearing {what} around your head."),
-            (Locale::Uk, false) => format!("Тепер ви носите: {what}."),
-            (Locale::Uk, true) => format!("Тепер ви носите на голові: {what}."),
+            (Locale::Uk, false) => format!("Тепер ви носите {what}.", what = crate::acc(what)),
+            (Locale::Uk, true) => {
+                format!("Тепер ви носите на голові {what}.", what = crate::acc(what))
+            }
         }
     }
 
@@ -341,7 +356,7 @@ impl Messages {
     pub fn finish_taking_off(what: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You finish taking off your {what}."),
-            Locale::Uk => format!("Ви закінчуєте знімати: {}.", wear_word_uk(what)),
+            Locale::Uk => format!("Ви закінчуєте знімати {}.", crate::acc(wear_word_uk(what))),
         }
     }
 
@@ -351,8 +366,12 @@ impl Messages {
         match (locale, putting_on) {
             (Locale::En, true) => format!("You stop putting on {what}."),
             (Locale::En, false) => format!("You stop taking off {what}."),
-            (Locale::Uk, true) => format!("Ви припиняєте вдягати {what}."),
-            (Locale::Uk, false) => format!("Ви припиняєте знімати {what}."),
+            (Locale::Uk, true) => {
+                format!("Ви припиняєте вдягати {what}.", what = crate::acc(what))
+            }
+            (Locale::Uk, false) => {
+                format!("Ви припиняєте знімати {what}.", what = crate::acc(what))
+            }
         }
     }
 }

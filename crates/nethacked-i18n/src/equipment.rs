@@ -16,7 +16,7 @@ impl Messages {
     pub fn you_drop(doname: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You drop {doname}."),
-            Locale::Uk => format!("Ви викидаєте {doname}."),
+            Locale::Uk => format!("Ви викидаєте {doname}.", doname = crate::acc(doname)),
         }
     }
 
@@ -98,7 +98,7 @@ impl Messages {
     pub fn trip_over(what: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You trip over {what}."),
-            Locale::Uk => format!("Ви спотикаєтеся об {what}."),
+            Locale::Uk => format!("Ви спотикаєтеся об {what}.", what = crate::acc(what)),
         }
     }
 
@@ -255,7 +255,10 @@ impl Messages {
     pub fn find_trap(trap: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You find {}.", crate::an(trap)),
-            Locale::Uk => format!("Ви знаходите {}.", crate::t_explain(trap, locale)),
+            Locale::Uk => format!(
+                "Ви знаходите {}.",
+                crate::acc(crate::t_explain(trap, locale))
+            ),
         }
     }
 

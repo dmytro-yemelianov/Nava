@@ -7,7 +7,7 @@ fill empty quiver automatically when firing|самому заповнювати 
 action to take when encountering locked door or chest|що робити, натрапивши на замкнені двері чи скриню
 deprecated (use S_boulder in sym file instead)|застаріле (замість цього використовуйте S_boulder у файлі символів)
 give help for errors on direction input|підказувати, коли напрямок введено неправильно
-ask before hitting tame or peaceful monsters|перепитувати перед ударом по приборканих чи мирних монстрах
+ask before hitting tame or peaceful monsters|перепитувати перед ударом по приборканих чи мирних чудовиськах
 don't autopickup dropped items|не підбирати автоматично викинуті речі
 fire-command tries to be helpful|команда стрільби намагається допомогти
 inventory items keep their letters|речі в торбі зберігають свої літери
@@ -19,7 +19,7 @@ use a/b/c rather than o/i/c when looting|під час обшуку викори
 give feedback when walking over interesting features|повідомляти, коли проходите повз визначні речі
 give feedback when interesting map locations change|повідомляти про зміни у важливих місцях карти
 give feedback when walking into walls|повідомляти, коли натикаєтеся на стіну
-message when hero sees monster movement|повідомлення, коли персонаж бачить рух монстра
+message when hero sees monster movement|повідомлення, коли персонаж бачить рух чудовиська
 the inventory order of the items in your pack|порядок видів речей у вашій торбі
 extra prompting in certain situations|додаткові запитання в певних ситуаціях
 maximum burden picked up before prompt|найбільше навантаження, перш ніж вас перепитають
@@ -37,8 +37,8 @@ show your character by race rather than role|позначати персонаж
 preferred order when displaying discovered objects|бажаний порядок переліку відкриттів
 sort object selection lists by description|сортувати переліки речей за описом
 group inventory items by type|групувати речі в торбі за типом
-preferred order when displaying vanquished monsters|бажаний порядок переліку переможених монстрів
-message when hero spots a monster|повідомляти, коли персонаж помічає монстра
+preferred order when displaying vanquished monsters|бажаний порядок переліку переможених чудовиськ
+message when hero spots a monster|повідомляти, коли персонаж помічає чудовисько
 show some helpful tips during gameplay|іноді показувати корисні поради під час гри
 enable traveling via mouse click|дозволити подорож клацанням миші
 show coordinates when auto-describing cursor position|показувати координати, коли описується місце під курсором

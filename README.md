@@ -55,7 +55,7 @@ What is and is not claimed:
 * The Rust engine is an **independent, hand-written implementation**, tested against those models with property tests (`proptest`). The Lean models and the Rust code are **not formally linked**; nothing machine-checks that the Rust code satisfies the Lean theorems.
 * Fidelity to the NetHack C source is **tested, not proven**; known divergences are listed in [docs/formal-mechanics-spec.md](docs/formal-mechanics-spec.md).
 
-Frontends: a **WebAssembly (WASM)** browser terminal, a human **terminal TUI**, a **Model Context Protocol (MCP)** server, and a line-delimited **JSON** stdio stream for autonomous agents and reinforcement learning.
+Frontends: a **WebAssembly (WASM)** browser terminal, a human **terminal TUI**, and a **Model Context Protocol (MCP)** server.
 
 > `NetHack-5.0.1/` is a local, git-ignored reference copy of the NetHack source; obtain it from nethack.org. Paths into it in this repository are plain code paths, not links.
 
@@ -129,9 +129,9 @@ NetHackED/
 │   ├── nethacked-sim/                       # Seeded simulation world, AI, containers, altars
 │   ├── nethacked-core/                      # Rust mirror of modeled mechanics + proptests
 │   ├── nethacked-mcp/                       # MCP server: a game from the player's seat
-│   ├── nethacked-agent/                     # Agent session, JSON server, bones server
-│   │   └── src/bin/                       # nethacked-jsonrpc,
-│   │                                      # nethacked-benchmark, nethacked-demo, nethacked-bones-server
+│   ├── nethacked-agent/                     # Agent session, arena, bones server
+│   │   └── src/bin/                       # nethacked-benchmark, nethacked-batch,
+│   │                                      # nethacked-demo, nethacked-bones-server
 │   ├── nethacked-tui/                       # Terminal UI (binary: nethacked)
 │   ├── nethacked-wasm/                      # WebAssembly bindings and browser simulation runner
 │   ├── nethacked-pack/                      # Rule pack format and CLI
@@ -286,13 +286,7 @@ Demonstrates an agent perceiving structured FOV state and navigating the generat
 cargo run --example autonomous_bot -p nethacked-agent
 ```
 
-### 5. Streaming JSON Line-Protocol for RL Agents
-```bash
-cargo run --bin nethacked-jsonrpc
-```
-Feeds line-delimited JSON state snapshots and consumes JSON action commands via stdio.
-
-### 6. Networked Bones Server
+### 5. Networked Bones Server
 ```bash
 cargo run --bin nethacked-bones-server   # default 127.0.0.1:7777
 ```

@@ -21,7 +21,7 @@ lootabc|літери a/b/c у меню обшуку
 mention_decor|згадувати, що під ногами
 mention_map|згадувати зміни на карті
 mention_walls|згадувати стіни
-mon_movement|рухи монстрів
+mon_movement|рухи чудовиськ
 packorder|порядок речей у торбі
 paranoid_confirmation|особливі підтвердження
 pickup_burden|межа навантаження
@@ -40,7 +40,7 @@ sortdiscoveries|порядок відкриттів
 sortloot|сортування здобичі
 sortpack|групувати речі за типом
 sortvanquished|порядок переможених
-spot_monsters|помічені монстри
+spot_monsters|помічені чудовиська
 tips|поради
 travel|подорож клацанням
 verbose|докладні повідомлення

@@ -200,6 +200,7 @@ impl SimulationWorld {
         (gvariant, tryct): (&mut MonGender, &mut i32),
         events: &mut Vec<GameEvent>,
     ) -> Named {
+        let buf = &*self.form_in_english(buf);
         let mut variant = Some(*gvariant);
         let named = name_to_mon(buf.as_bytes(), &mut variant);
         *gvariant = variant.unwrap_or(MonGender::Neutral);

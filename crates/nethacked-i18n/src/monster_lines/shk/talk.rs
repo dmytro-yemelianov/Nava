@@ -322,7 +322,10 @@ impl Messages {
                 } else {
                     "ви вирішили"
                 };
-                format!("{shk} {angry}, що {who} {dmgstr} {what}!")
+                format!(
+                    "{shk} {angry}, що {who} {dmgstr} {what}!",
+                    what = crate::acc(what)
+                )
             }
         }
     }

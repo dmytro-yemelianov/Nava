@@ -22,7 +22,8 @@ impl Messages {
                 };
                 format!(
                     "Промінь відбивається від {what} й б'є в {}.",
-                    ceiling_uk(ceiling)
+                    ceiling_uk(ceiling),
+                    what = crate::gnt(what)
                 )
             }
         }
@@ -32,7 +33,10 @@ impl Messages {
     pub fn loosen_a_rock(ceiling: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You loosen a rock from the {ceiling}."),
-            Locale::Uk => format!("Ви відколюєте камінь від {}.", reach_uk(ceiling)),
+            Locale::Uk => format!(
+                "Ви відколюєте камінь від {}.",
+                crate::gnt(reach_uk(ceiling))
+            ),
         }
     }
 

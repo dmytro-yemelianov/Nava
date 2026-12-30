@@ -87,7 +87,7 @@ impl Messages {
         let steed = mon_nam(steed, locale);
         match locale {
             Locale::En => format!("You whip {steed}!"),
-            Locale::Uk => format!("Ви шмагаєте батогом: {steed}!"),
+            Locale::Uk => format!("Ви шмагаєте батогом {steed}!", steed = crate::acc(&steed)),
         }
     }
 
@@ -128,7 +128,10 @@ impl Messages {
         };
         match locale {
             Locale::En => format!("You wrap your bullwhip around {what}."),
-            Locale::Uk => format!("Ваш батіг обвивається навколо: {what}."),
+            Locale::Uk => format!(
+                "Ваш батіг обвивається навколо {what}.",
+                what = crate::gnt(&what)
+            ),
         }
     }
 
@@ -174,9 +177,15 @@ impl Messages {
                 format!("You yank {} from {whose} {hand}!", the(what))
             }
             (Locale::Uk, Yank::ToFloor(surface)) => {
-                format!("Ви збиваєте на {}: {what}!", surface_onto_uk(surface))
+                format!(
+                    "Ви збиваєте {what} на {}!",
+                    surface_onto_uk(surface),
+                    what = crate::acc(what)
+                )
             }
-            (Locale::Uk, Yank::Snatched) => format!("Ви вихоплюєте: {what}!"),
+            (Locale::Uk, Yank::Snatched) => {
+                format!("Ви вихоплюєте {what}!", what = crate::acc(what))
+            }
             (Locale::Uk, Yank::From(mon, _)) => {
                 format!("Ви вибиваєте зброю ({}): {what}!", mon_nam(mon, locale))
             }
@@ -187,7 +196,10 @@ impl Messages {
     pub fn snatching_is_fatal(what: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Snatching {what} is a fatal mistake."),
-            Locale::Uk => format!("Схопити голіруч ({what}) — фатальна помилка."),
+            Locale::Uk => format!(
+                "Схопити голіруч {what} — фатальна помилка.",
+                what = crate::acc(what)
+            ),
         }
     }
 
@@ -196,7 +208,7 @@ impl Messages {
         let who = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("You flick your bullwhip towards {who}."),
-            Locale::Uk => format!("Ви хльоскаєте батогом у бік цілі: {who}."),
+            Locale::Uk => format!("Ви хльоскаєте батогом у бік {who}.", who = crate::gnt(&who)),
         }
     }
 }
@@ -210,7 +222,10 @@ pub(crate) fn whip_killer_uk(name: &str) -> Option<String> {
     let own = ["killed himself with his ", "killed herself with her "];
     let tool = own.iter().find_map(|own| name.strip_prefix(own))?;
     Some(format!(
-        "вбиває себе власним предметом: {}",
-        t_item(tool, Locale::Uk)
+        "вбиває себе {}",
+        crate::declension::decline(
+            &format!("власний {}", t_item(tool, Locale::Uk)),
+            crate::imagined::Case::Instrumental
+        )
     ))
 }

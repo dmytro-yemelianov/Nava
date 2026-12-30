@@ -1,17 +1,12 @@
-//! One call run to its end or to a question: windows turned, the engine's question, the rest
-//! of a count and the end of the game follow without a call.
+//! What a call has said so far, and the question it leaves open.
 
 use std::collections::VecDeque;
 
-use nethacked_agent::{
-    Answer, Command, EndSummary, GameObservation, MenuMode, Prompt, PromptKind, Reply,
-};
+use nethacked_agent::{Answer, Command, GameObservation, MenuMode, Prompt, PromptKind};
 use nethacked_sim::GameEvent;
 use serde::{Deserialize, Serialize};
 
-use crate::reading::{read, Read};
-use crate::seat::Seat;
-use crate::turn::{End, Outcome, Window};
+use crate::turn::{Used, Window};
 
 /// A question that waits for its answer, with the command and the answers so far.
 pub(crate) struct Open {
@@ -20,6 +15,8 @@ pub(crate) struct Open {
     pub(crate) prompt: Prompt,
     /// The `m` and the count that wait with the command.
     pub(crate) prefix: Prefix,
+    /// The lines said before the question, which were told with it.
+    pub(crate) said: Vec<String>,
 }
 
 /// What stands before a command.
@@ -35,7 +32,15 @@ pub(crate) struct Told {
     pub(crate) messages: Vec<String>,
     pub(crate) windows: Vec<Window>,
     /// A part of the call was done.
-    stepped: bool,
+    pub(crate) stepped: bool,
+    pub(crate) used: Vec<Used>,
+    pub(crate) unused: Vec<Option<String>>,
+    /// The squares the hero went over.
+    pub(crate) squares: usize,
+    /// The last answer taken was Escape or no.
+    pub(crate) left: bool,
+    /// The lines the client has already, told with the question that the call answers.
+    pub(crate) heard: Vec<String>,
 }
 
 impl Told {
@@ -55,7 +60,12 @@ impl Told {
     }
 
     /// The lines of a step and the windows among them.
-    fn step(&mut self, events: &[GameEvent], messages: Vec<String>, seen: &GameObservation) {
+    pub(crate) fn step(
+        &mut self,
+        events: &[GameEvent],
+        messages: Vec<String>,
+        seen: &GameObservation,
+    ) {
         let titles = events.iter().filter_map(|event| match event {
             GameEvent::Page { title, .. } => Some(title.as_str()),
             GameEvent::ShowFile { .. } => Some(""),
@@ -74,8 +84,55 @@ impl Told {
         self.stepped = true;
     }
 
+    /// The answer `text`, read as `answer`, went to `prompt`.
+    pub(crate) fn took(&mut self, prompt: &Prompt, text: Option<&str>, answer: Option<&Answer>) {
+        // a window has a prompt of no words
+        let question = match prompt.text.is_empty() {
+            true => "(a window with no question)".to_string(),
+            false => prompt.text.clone(),
+        };
+        self.used.push(Used {
+            question,
+            answer: text.map(String::from),
+        });
+        self.left = matches!(answer, Some(Answer::Cancel | Answer::YesNo('n' | 'q')));
+    }
+
+    /// After a square, `.` or `,` confirms it: it is no answer to the next question.
+    pub(crate) fn confirmed(&mut self, prompt: &Prompt, given: &mut VecDeque<Option<&str>>) {
+        let confirms = matches!(given.front(), Some(Some("." | ",")));
+        if confirms && prompt.kind == PromptKind::Position {
+            self.used.push(Used {
+                question: prompt.text.clone(),
+                answer: given.pop_front().flatten().map(String::from),
+            });
+        }
+    }
+
+    /// Drops the first message that is `line`; the windows stay where they were.
+    fn drop_line(&mut self, line: &str) {
+        let Some(at) = self.messages.iter().position(|said| said == line) else {
+            return;
+        };
+        self.messages.remove(at);
+        let after = self.windows.iter_mut().filter(|window| window.after > at);
+        after.for_each(|window| window.after -= 1);
+    }
+
+    /// Takes out what the client has: the lines told with the question it answered, and the
+    /// questions answered, which C also prints.
+    pub(crate) fn once(&mut self) {
+        for line in std::mem::take(&mut self.heard) {
+            self.drop_line(&line);
+        }
+        let asked: Vec<String> = self.used.iter().map(|u| u.question.clone()).collect();
+        for question in asked {
+            self.drop_line(&question);
+        }
+    }
+
     /// Whether `prompt` is a window that nothing answers, taken as shown.
-    fn turned(&mut self, prompt: &Prompt) -> bool {
+    pub(crate) fn turned(&mut self, prompt: &Prompt) -> bool {
         match &prompt.kind {
             PromptKind::Page { lines } => self.window(&prompt.text, lines.clone()),
             PromptKind::Menu {
@@ -85,131 +142,5 @@ impl Told {
             _ => return false,
         }
         true
-    }
-}
-
-impl Seat {
-    /// The next answer that fits `prompt`, of those given ahead. One that does not fit drops
-    /// them all: the question is asked.
-    fn ahead(
-        &self,
-        prompt: &Prompt,
-        given: &mut VecDeque<Option<&str>>,
-        told: &mut Told,
-    ) -> Option<Answer> {
-        while let Some(text) = given.pop_front() {
-            match read(prompt, text) {
-                Read::Answer(answer) => return Some(answer),
-                Read::Help => told.window("", self.session.direction_help()),
-                Read::Unfit(_) => given.clear(),
-            }
-        }
-        None
-    }
-
-    /// The command that follows a step without a call: the engine's question, the end of the
-    /// game, the rest of a count.
-    fn follows(&mut self) -> Option<Command> {
-        if self.session.pending_question().is_some() {
-            return Some(Command::Answer);
-        }
-        if self.over() {
-            if let Some(before) = self.before_end.as_mut() {
-                before(&mut self.session);
-            }
-            return Some(Command::Disclose);
-        }
-        self.session.take_client_again()
-    }
-
-    /// The prompt of the question the engine waits on.
-    pub(crate) fn engine_question(&mut self) -> Option<Open> {
-        self.session.pending_question()?;
-        match self.session.command(Command::Answer, &[]) {
-            Reply::Ask(prompt) => Some(Open {
-                cmd: Command::Answer,
-                answers: Vec::new(),
-                prompt,
-                prefix: Prefix::default(),
-            }),
-            _ => None,
-        }
-    }
-
-    /// Runs `cmd` with `answers`, and takes the answers `given` ahead as questions come.
-    pub(crate) fn run(
-        &mut self,
-        mut cmd: Command,
-        mut answers: Vec<Answer>,
-        mut given: VecDeque<Option<&str>>,
-        mut prefix: Prefix,
-        told: &mut Told,
-    ) -> Outcome {
-        self.open = None;
-        loop {
-            match self.session.command(cmd.clone(), &answers) {
-                Reply::Ask(prompt) if told.turned(&prompt) => answers.push(Answer::Cancel),
-                Reply::Ask(prompt) => match self.ahead(&prompt, &mut given, told) {
-                    Some(answer) => answers.push(answer),
-                    None => {
-                        self.open = Some(Open {
-                            cmd,
-                            answers,
-                            prompt,
-                            prefix,
-                        });
-                        return Outcome::Ask;
-                    }
-                },
-                Reply::Done {
-                    events,
-                    messages,
-                    observation,
-                } => {
-                    told.step(&events, messages, &observation);
-                    let Some(next) = self.follows() else {
-                        return Outcome::Done;
-                    };
-                    // the same command after the armor's delay still has its `m` and its count;
-                    // one run for the rest of a count has not
-                    if next != cmd || self.session.waiting_again(&next).is_some() {
-                        prefix = Prefix::default();
-                    }
-                    (cmd, answers) = (next, Vec::new());
-                }
-                Reply::Refused { message } => return self.refused(message, told),
-                Reply::Saved { bytes } => {
-                    told.messages.extend(self.session.save_lines());
-                    self.saved = Some(bytes);
-                    return Outcome::Saved;
-                }
-                Reply::Ended(summary) => {
-                    self.ended(summary);
-                    return Outcome::Ended;
-                }
-            }
-        }
-    }
-
-    fn refused(&mut self, message: String, told: &mut Told) -> Outcome {
-        told.messages
-            .extend((!message.is_empty()).then_some(message));
-        self.open = self.engine_question();
-        match told.stepped {
-            true if self.open.is_some() => Outcome::Ask,
-            true => Outcome::Done,
-            false => Outcome::Refused,
-        }
-    }
-
-    fn ended(&mut self, summary: EndSummary) {
-        // C prints lines of its own only when an answer stopped the disclosure
-        let stopped = !summary.lines.is_empty();
-        self.end = Some(End {
-            how: summary.how.clone(),
-            points: summary.score,
-            lines: self.session.end_lines(stopped),
-        });
-        self.summary = Some(summary);
     }
 }

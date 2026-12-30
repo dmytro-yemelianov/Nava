@@ -32,7 +32,8 @@ pub enum GulpLine {
 }
 
 impl GulpLine {
-    /// English and Ukrainian; `{}` is the monster.
+    /// English and Ukrainian; `{}` is the monster, `{a}` and `{g}` are it in
+    /// the accusative and the genitive.
     fn texts(self) -> (&'static str, &'static str) {
         use GulpLine::*;
         match self {
@@ -41,31 +42,31 @@ impl GulpLine {
                 "{} просякає вашою вологою.",
             ),
             Unharmed => ("{} seems unharmed.", "{}: схоже, без ушкоджень."),
-            Squashed => ("{} is being squashed!", "{}: ви розчавлюєте!"),
+            Squashed => ("{} is being squashed!", "Ви розчавлюєте {a}!"),
             Pummeled => (
                 "{} is pummeled with your debris!",
-                "{}: ваше сміття б'є з усіх боків!",
+                "Ваше сміття б'є {a} з усіх боків!",
             ),
             Goo => (
                 "{} is covered with your goo!",
-                "{}: з голови до п'ят у вашому слизу!",
+                "Ваш слиз укриває {a} з голови до п'ят!",
             ),
-            GooHarmless => ("It seems harmless to {}.", "Для {} це, схоже, нешкідливо."),
+            GooHarmless => ("It seems harmless to {}.", "Для {g} це, схоже, нешкідливо."),
             CantSee => ("{} can't see in there!", "{} нічого там не бачить!"),
             Crackles => (
                 "The air around {} crackles with electricity.",
-                "Повітря навколо {} потріскує від електрики.",
+                "Повітря навколо {g} потріскує від електрики.",
             ),
             Unhurt => ("{} seems unhurt.", "{}: схоже, неушкоджено."),
             Chilly => ("{} seems mildly chilly.", "{}: схоже, трохи холодно."),
             Freezing => ("{} is freezing to death!", "{} замерзає на смерть!"),
             Hot => ("{} seems mildly hot.", "{}: схоже, трохи жарко."),
             Burning => ("{} is burning to a crisp!", "{} згоряє дотла!"),
-            Digest => ("You digest {}.", "Ви перетравлюєте {}."),
-            TotallyDigest => ("You totally digest {}.", "Ви повністю перетравлюєте {}."),
+            Digest => ("You digest {}.", "Ви перетравлюєте {a}."),
+            TotallyDigest => ("You totally digest {}.", "Ви повністю перетравлюєте {a}."),
             DislikeTaste => (
                 "Obviously, you didn't like {} taste.",
-                "Очевидно, смак {} вам не сподобався.",
+                "Очевидно, смак {g} вам не сподобався.",
             ),
         }
     }
@@ -90,7 +91,11 @@ impl Messages {
         let (take, whole) = (verbs(how, locale).0, how == Engulfer::Digests);
         match locale {
             Locale::En => format!("You {take} {whom}{}!", if whole { " whole" } else { "" }),
-            Locale::Uk => format!("Ви {take} {whom}{}!", if whole { " цілком" } else { "" }),
+            Locale::Uk => format!(
+                "Ви {take} {whom}{}!",
+                if whole { " цілком" } else { "" },
+                whom = crate::acc(whom)
+            ),
         }
     }
 
@@ -110,7 +115,7 @@ impl Messages {
         let out = verbs(how, locale).1;
         match locale {
             Locale::En => format!("You {out} {whom}!"),
-            Locale::Uk => format!("Ви {out} {whom}!"),
+            Locale::Uk => format!("Ви {out} {whom}!", whom = crate::acc(whom)),
         }
     }
 
@@ -120,8 +125,8 @@ impl Messages {
         match (locale, digests) {
             (Locale::En, true) => format!("You englut {whom}."),
             (Locale::En, false) => format!("You engulf {whom}."),
-            (Locale::Uk, true) => format!("Ви заковтуєте {whom}."),
-            (Locale::Uk, false) => format!("Ви поглинаєте {whom}."),
+            (Locale::Uk, true) => format!("Ви заковтуєте {whom}.", whom = crate::acc(whom)),
+            (Locale::Uk, false) => format!("Ви поглинаєте {whom}.", whom = crate::acc(whom)),
         }
     }
 
@@ -160,7 +165,10 @@ impl Messages {
         let text = match locale {
             Locale::En if taste => en.replace("{}", &s_suffix(whom)),
             Locale::En => en.replace("{}", whom),
-            Locale::Uk => uk.replace("{}", whom),
+            Locale::Uk => uk
+                .replace("{}", whom)
+                .replace("{a}", &crate::acc(whom))
+                .replace("{g}", &crate::gnt(whom)),
         };
         capitalize_first(&text)
     }

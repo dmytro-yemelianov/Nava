@@ -89,8 +89,8 @@ impl Messages {
         match (locale, rotten) {
             (Locale::En, true) => format!("Blecch!  Rotten {word}!"),
             (Locale::En, false) => format!("Blecch!  Awful {word}!"),
-            (Locale::Uk, true) => format!("Тьху!  Гнилля: {}!", foodword_uk(word)),
-            (Locale::Uk, false) => format!("Тьху!  Гидота: {}!", foodword_uk(word)),
+            (Locale::Uk, true) => format!("Тьху!  {}!", foul("гнилий", word)),
+            (Locale::Uk, false) => format!("Тьху!  {}!", foul("гидкий", word)),
         }
     }
 
@@ -155,20 +155,20 @@ impl Messages {
         locale: Locale,
     ) -> String {
         const TASTES: [(&str, &str, &str); 5] = [
-            ("tastes", "okay", "нічого собі"),
-            ("is", "stringy", "жилаво"),
+            ("tastes", "okay", "на смак нічого"),
+            ("is", "stringy", "— самі жили"),
             ("is", "gamey", "відгонить дичиною"),
-            ("is", "fatty", "жирно"),
-            ("is", "tough", "жорстко"),
+            ("is", "fatty", "на смак жирний"),
+            ("is", "tough", "важко жувати"),
         ];
         let (verb, en, uk) = match (taste, hallu) {
-            (Taste::Yummy(true), true) => ("is", "gr-r-reat", "чудово-о-о"),
-            (Taste::Yummy(false), true) => ("is", "gnarly", "відпадно"),
-            (Taste::Palatable(_), true) => ("is", "copacetic", "усе пучком"),
-            (Taste::Terrible, true) => ("is", "grody", "гидота"),
-            (Taste::Yummy(_), false) => ("tastes", "delicious", "смачно"),
+            (Taste::Yummy(true), true) => ("is", "gr-r-reat", "на смак чудово-о-о"),
+            (Taste::Yummy(false), true) => ("is", "gnarly", "на смак відпадно"),
+            (Taste::Palatable(_), true) => ("is", "copacetic", "— усе пучком"),
+            (Taste::Terrible, true) => ("is", "grody", "— гидота"),
+            (Taste::Yummy(_), false) => ("tastes", "delicious", "на смак чудовий"),
             (Taste::Palatable(i), false) => TASTES[i],
-            (Taste::Terrible, false) => ("tastes", "terrible", "жахливо"),
+            (Taste::Terrible, false) => ("tastes", "terrible", "— жах на смак"),
         };
         let end = if matches!(taste, Taste::Palatable(_)) {
             '.'
@@ -177,7 +177,7 @@ impl Messages {
         };
         match locale {
             Locale::En => format!("{article}{corpse} {verb} {en}{end}"),
-            Locale::Uk => format!("{}: {uk}{end}", capitalize_first(corpse)),
+            Locale::Uk => format!("{} {uk}{end}", capitalize_first(corpse)),
         }
     }
 
@@ -186,8 +186,8 @@ impl Messages {
         match locale {
             Locale::En => format!("You feel that eating the {pet} was a bad idea."),
             Locale::Uk => format!(
-                "Ви відчуваєте, що їсти це було поганою ідеєю: {}.",
-                crate::t_monster(pet, locale)
+                "Ви відчуваєте, що їсти {} було поганою ідеєю.",
+                crate::acc(crate::t_monster(pet, locale))
             ),
         }
     }
@@ -196,7 +196,7 @@ impl Messages {
     pub fn choke_over(word: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You choke over your {word}."),
-            Locale::Uk => format!("Ви давитеся: {}.", foodword_uk(word)),
+            Locale::Uk => format!("Ви давитеся {}.", crate::ins(foodword_uk(word))),
         }
     }
 
@@ -204,7 +204,7 @@ impl Messages {
     pub fn finish_consuming(food: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You finish consuming {food}."),
-            Locale::Uk => format!("Ви дожираєте: {food}."),
+            Locale::Uk => format!("Ви дожираєте {food}.", food = crate::acc(food)),
         }
     }
 
@@ -213,8 +213,8 @@ impl Messages {
         match (locale, hallu) {
             (Locale::En, true) => format!("My, this is a primo {fruit}!"),
             (Locale::En, false) => format!("My, this is a yummy {fruit}!"),
-            (Locale::Uk, true) => format!("Ого, вищий клас: {fruit}!"),
-            (Locale::Uk, false) => format!("Ох, яка смакота: {fruit}!"),
+            (Locale::Uk, true) => format!("Ого, {fruit} — вищий клас!"),
+            (Locale::Uk, false) => format!("Ох, {fruit} — яка смакота!"),
         }
     }
 
@@ -256,7 +256,10 @@ impl Messages {
     pub fn was_rustproofed(item: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Ulch - that {item} was rustproofed!"),
-            Locale::Uk => format!("Бе, це захищено від іржі: {item}!"),
+            Locale::Uk => format!(
+                "Бе, {item} — {} від іржі!",
+                crate::gendered(item, ["захищений", "захищена", "захищене", "захищені"])
+            ),
         }
     }
 
@@ -266,10 +269,14 @@ impl Messages {
         match (locale, surface) {
             (Locale::En, None) => format!("You spit out {the_item}."),
             (Locale::En, Some(at)) => format!("You spit {the_item} out onto the {at}."),
-            (Locale::Uk, None) => format!("Ви випльовуєте: {the_item}."),
+            (Locale::Uk, None) => format!(
+                "Ви випльовуєте {the_item}.",
+                the_item = crate::acc(the_item)
+            ),
             (Locale::Uk, Some(at)) => format!(
-                "Ви випльовуєте на {}: {the_item}.",
-                crate::equipment::surface_onto_uk(at)
+                "Ви випльовуєте {the_item} на {}.",
+                crate::equipment::surface_onto_uk(at),
+                the_item = crate::acc(the_item)
             ),
         }
     }
@@ -354,4 +361,11 @@ fn foodword_uk(word: &str) -> &str {
         "stone" => "камінь",
         other => other,
     }
+}
+
+/// "Гнила страва", the adjective agreeing with what is eaten.
+fn foul(adjective: &str, word: &str) -> String {
+    let word = foodword_uk(word);
+    let said = crate::declension::agreeing(adjective, word, false);
+    format!("{} {word}", capitalize_first(&said))
 }

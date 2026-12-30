@@ -64,7 +64,9 @@ fn leader_line_en(line: LeaderLine<'_>) -> String {
 fn leader_line_uk(line: LeaderLine<'_>) -> String {
     let said = |words: &str| Messages::verbalize(words, Locale::Uk);
     match line {
-        LeaderLine::Catches { who, what } => format!("{who} ловить: {what}."),
+        LeaderLine::Catches { who, what } => {
+            format!("{who} ловить {what}.", what = crate::acc(what))
+        }
         LeaderLine::Finished { what } => said(&format!("Ця річ ({what}) уже зробила свою справу.")),
         LeaderLine::WeGuardIt { god } => said(&format!(
             "Ми берегтимемо її на випадок, якщо вона знову знадобиться, хай {} боронить.",
@@ -72,9 +74,12 @@ fn leader_line_uk(line: LeaderLine<'_>) -> String {
         )),
         LeaderLine::GivesBack { who, next2u, what } => {
             let how = if next2u { "віддає" } else { "кидає" };
-            format!("{who} {how} вам назад: {what}.")
+            format!("{who} {how} вам назад {what}.", what = crate::acc(what))
         }
         LeaderLine::Imitation => said("На жаль, це лише підробка справжнього Амулета Єндора."),
-        LeaderLine::YouFound { what } => said(&format!("О, бачу, ви знайшли: {what}.")),
+        LeaderLine::YouFound { what } => said(&format!(
+            "О, бачу, ви знайшли {what}.",
+            what = crate::acc(what)
+        )),
     }
 }

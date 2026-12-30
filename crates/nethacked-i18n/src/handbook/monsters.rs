@@ -152,7 +152,7 @@ close|lets you come close|підпускає близько
 covetous|covets something|жадає чогось
 infravision|has infravision|має інфрачервоний зір
 infravisible|seen by infravision|видимий інфрачервоним зором
-displaces|moves other monsters aside|відсуває інших монстрів";
+displaces|moves other monsters aside|відсуває інших чудовиськ";
 
 /// C's `G_*` (monflag.h).
 pub(super) const GENERATION_FLAG: &str = "geno|can be genocided|піддається геноциду

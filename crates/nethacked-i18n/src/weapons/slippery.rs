@@ -38,8 +38,14 @@ impl Messages {
         match (locale, both) {
             (Locale::En, true) => format!("Your rings slip off your {fingers}."),
             (Locale::En, false) => format!("Your ring slips off your {fingers}."),
-            (Locale::Uk, true) => format!("Ваші каблучки зісковзують з {}.", from_uk(fingers)),
-            (Locale::Uk, false) => format!("Ваша каблучка зісковзує з {}.", from_uk(fingers)),
+            (Locale::Uk, true) => format!(
+                "Ваші каблучки зісковзують з {}.",
+                crate::gnt(from_uk(fingers))
+            ),
+            (Locale::Uk, false) => format!(
+                "Ваша каблучка зісковзує з {}.",
+                crate::gnt(from_uk(fingers))
+            ),
         }
     }
 
@@ -62,7 +68,12 @@ impl Messages {
                     (Some(RingHand::Right), "hand") => "правої ",
                     _ => "",
                 };
-                format!("З {which}{} {also}вислизає: {}.", from_uk(s.hand), s.what)
+                format!(
+                    "{} {also}{} з {which}{}.",
+                    crate::capitalize_first(s.what),
+                    crate::many(s.what, "вислизає", "вислизають"),
+                    from_uk(s.hand)
+                )
             }
         }
     }

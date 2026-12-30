@@ -8,7 +8,7 @@ use nethacked_arena::{ItemLocation, ItemRecord};
 use nethacked_core::ac::ArmorSlot;
 use nethacked_data::u_init::ELF_INSTRUMENTS;
 use nethacked_data::{
-    race_kit_substitute, role_kits, CharacterConfig, ItemKindId as K, RaceId, RoleId,
+    race_kit_substitute, role_kits, CharacterConfig, ItemKindId as K, RaceId, RoleId, StartingItem,
 };
 use nethacked_replay::{self as oracle, Draw, Trace, TraceEvent};
 use nethacked_sim::{ActionAst, SimulationWorld};
@@ -338,4 +338,45 @@ fn room_loot_goes_through_mkobj() {
         }
     }
     assert!(made > 200 && boxes > 0, "{made} objects, {boxes} in boxes");
+}
+
+fn hero_of_pack(role: RoleId, items: &[(&str, Option<i8>)]) -> SimulationWorld {
+    let mut rules = (*nethacked_data::Ruleset::vanilla()).clone();
+    let def = rules.roles.iter_mut().find(|r| r.id == role);
+    let own = items.iter().map(|&(item, spe)| StartingItem {
+        item: item.into(),
+        spe,
+    });
+    def.expect("a role").starting_items = own.collect();
+    let config = CharacterConfig {
+        role,
+        ..CharacterConfig::default()
+    };
+    let rules_ref = nethacked_data::RulesetRef::vanilla();
+    let rules = std::sync::Arc::new(rules);
+    SimulationWorld::new_with_character_and_ruleset(3, config, rules, rules_ref)
+}
+
+/// F260: a pack's `starting_items` stand in place of C's fixed ones.
+#[test]
+fn a_pack_changes_what_a_role_starts_with() {
+    let items = [("long sword", Some(2)), ("potion of healing", None)];
+    let w = hero_of_pack(RoleId::Valkyrie, &items);
+    let (sword, it) = find(&w, K::LONG_SWORD).expect("the sword");
+    assert_eq!((it.enchantment, it.quantity), (2, 1));
+    assert_eq!(w.uwep(), Some(sword), "she wields it");
+    assert_eq!(find(&w, K::POT_HEALING).expect("the potion").1.quantity, 1);
+    assert!(find(&w, K::DAGGER).is_none() && find(&w, K::SMALL_SHIELD).is_none());
+
+    let none = hero_of_pack(RoleId::Samurai, &[]);
+    assert!(find(&none, K::KATANA).is_none());
+}
+
+/// What C draws at random and the number it gives stay with a changed kit.
+#[test]
+fn a_changed_kit_keeps_the_random_entries() {
+    let w = hero_of_pack(RoleId::Wizard, &[("quarterstaff", Some(1))]);
+    assert_eq!(count(&w, ItemClass::Ring), 2);
+    let w = hero_of_pack(RoleId::Samurai, &[("ya", Some(0))]);
+    assert!(find(&w, K::YA).expect("the arrows").1.quantity > 20);
 }

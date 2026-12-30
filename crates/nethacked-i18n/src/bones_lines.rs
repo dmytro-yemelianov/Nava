@@ -44,7 +44,10 @@ impl Messages {
             }
             Locale::Uk => {
                 let hand = if right { "праву" } else { "ліву" };
-                format!("Ви припасовуєте під {hand} руку: {name}.")
+                format!(
+                    "Ви припасовуєте {name} під {hand} руку.",
+                    name = crate::acc(name)
+                )
             }
         }
     }

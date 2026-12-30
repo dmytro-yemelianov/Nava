@@ -107,13 +107,16 @@ impl SimulationWorld {
         let title = self.enl_an(&Messages::rank_title_by(rank, female, loc));
         if rank.eq_ignore_ascii_case(role_titl) {
             // omit role when rank title matches it
-            let noun = t_monster(race.noun, loc);
+            let noun = match loc {
+                Locale::Uk => Messages::race_of(race.noun, female),
+                Locale::En => race.noun.to_string(),
+            };
             let text = phrase!("%s%s, level %s %s%s", actually, title, level, gender, noun);
             return en.you_are(text, "");
         }
         let adj = match loc {
             Locale::En => race.adjective.to_string(),
-            Locale::Uk => t_monster(race.noun, loc),
+            Locale::Uk => Messages::race_of(race.noun, female),
         };
         let name = self.enl_role(female);
         let text = "%s%s, a level %s %s%s %s";
@@ -138,24 +141,41 @@ impl SimulationWorld {
             false => "now ",
             true => "belatedly ",
         };
-        let word = |a| self.enl_word(align_str(a));
+        let female = self.hero_female();
         let (adverb, god) = (self.enl_word(adverb), self.enl_god(own, Case::Genitive));
         let mission = match en.past {
             false => " You are %s, %son a mission for %s",
             true => " You were %s, %son a mission for %s",
         };
-        en.plain(phrase!(mission, word(own), adverb, god));
+        en.plain(phrase!(mission, self.enl_aligned(own, female), adverb, god));
         let others = [Alignment::Lawful, Alignment::Neutral, Alignment::Chaotic];
         let mut others = others.into_iter().filter(|a| *a != own);
         let (Some(a), Some(b)) = (others.next(), others.next()) else {
             return;
         };
-        let opposed = match en.past {
-            false => " who is opposed by %s (%s) and %s (%s).",
-            true => " who was opposed by %s (%s) and %s (%s).",
+        let opposed = match (en.past, self.enl_goddess(own)) {
+            (false, false) => " who is opposed by %s (%s) and %s (%s).",
+            (true, false) => " who was opposed by %s (%s) and %s (%s).",
+            (false, true) => " she who is opposed by %s (%s) and %s (%s).",
+            (true, true) => " she who was opposed by %s (%s) and %s (%s).",
         };
         let [god_a, god_b] = [a, b].map(|a| self.enl_god(a, Case::Nominative));
-        en.plain(phrase!(opposed, god_a, word(a), god_b, word(b)));
+        let [word_a, word_b] = [a, b].map(|a| self.enl_aligned(a, self.enl_goddess(a)));
+        en.plain(phrase!(opposed, god_a, word_a, god_b, word_b));
+    }
+
+    /// Is the god of `align` one a Ukrainian line calls "she".
+    fn enl_goddess(&self, align: Alignment) -> bool {
+        self.locale == Locale::Uk && Messages::is_goddess(&self.align_gname(Some(align)))
+    }
+
+    /// The word of `align`, as it agrees with a woman where one is meant.
+    fn enl_aligned(&self, align: Alignment, woman: bool) -> String {
+        let word = self.enl_word(align_str(align));
+        match self.locale == Locale::Uk && woman {
+            true => Messages::of_a_woman(word),
+            false => word.to_string(),
+        }
     }
 
     /// What she began as, if that has changed.
@@ -163,13 +183,13 @@ impl SimulationWorld {
     fn enl_started_out(&self, en: &mut Enlightenment) {
         let [current, original] = [A_CURRENT, A_ORIGINAL].map(|i| self.gods.ualignbase[i]);
         if self.hero_alignment() != current {
-            let word = self.enl_word(align_str(current));
+            let word = self.enl_aligned(current, self.hero_female());
             en.you_are(phrase!("actually %s", word), "");
         }
         let began = self.progress.history.started_female;
         let difgend = self.innate_female() != began;
         let gender = self.enl_word(gender_adj(began).trim_end());
-        let align = self.enl_word(align_str(original));
+        let align = self.enl_aligned(original, self.hero_female());
         match (difgend, current != original) {
             (true, true) => en.plain(phrase!(" You started out %s and %s.", gender, align)),
             (true, false) => en.plain(phrase!(" You started out %s.", gender)),
@@ -227,6 +247,9 @@ impl SimulationWorld {
     /// The name of the dungeon `dnum` within a sentence.
     // C: part of insight.c background_enlightenment
     fn enl_dungeon(&self, dnum: i32) -> String {
+        if self.locale == Locale::Uk {
+            return Messages::dungeon_name_in(dnum).into();
+        }
         let dname = Messages::dungeon_name(dnum, self.locale);
         match dname.strip_prefix("The ") {
             Some(rest) => format!("the {rest}"),

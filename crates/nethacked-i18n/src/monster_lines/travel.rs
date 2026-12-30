@@ -120,7 +120,10 @@ impl Messages {
     pub fn you_see_hide(mon: &str, how: &str, under: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You see {mon} {how} under {under}."),
-            Locale::Uk => format!("Ви бачите, як {mon} ховається під {under}."),
+            Locale::Uk => format!(
+                "Ви бачите, як {mon} ховається під {under}.",
+                under = crate::ins(under)
+            ),
         }
     }
 
@@ -131,8 +134,8 @@ impl Messages {
         match (locale, see) {
             (Locale::En, true) => format!("You see {mon}."),
             (Locale::En, false) => format!("You notice {mon}."),
-            (Locale::Uk, true) => format!("Ви бачите: {mon}."),
-            (Locale::Uk, false) => format!("Ви помічаєте: {mon}."),
+            (Locale::Uk, true) => format!("Ви бачите {mon}.", mon = crate::acc(mon)),
+            (Locale::Uk, false) => format!("Ви помічаєте {mon}.", mon = crate::acc(mon)),
         }
     }
 
@@ -143,7 +146,9 @@ impl Messages {
             (Locale::En, true) => format!("Pardon me, {}.", m_monnam(mon, locale)),
             (Locale::En, false) => format!("You move right into {}.", mon_nam(mon, locale)),
             (Locale::Uk, true) => format!("Перепрошую, {}.", m_monnam(mon, locale)),
-            (Locale::Uk, false) => format!("Ви наштовхуєтеся: {}.", mon_nam(mon, locale)),
+            (Locale::Uk, false) => {
+                format!("Ви наштовхуєтеся на {}.", crate::acc(mon_nam(mon, locale)))
+            }
         }
     }
 }

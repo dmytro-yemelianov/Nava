@@ -3,15 +3,17 @@
 use std::collections::VecDeque;
 
 use nethacked_agent::{
-    command_for_name, unknown_command_text, AgentSession, Command, DiscoveryRow, EndSummary,
-    InventoryRow,
+    command_for_name, unknown_command_text, AgentSession, Answer, Command, DiscoveryRow,
+    EndSummary, InventoryRow,
 };
+use nethacked_sim::Unreached;
 use nethacked_types::Coord;
 
 use crate::ask::ask_of;
 use crate::flow::{Open, Prefix, Told};
-use crate::reading::{read, Read};
-use crate::turn::{End, Outcome, Square, State, Turn};
+use crate::play::complaint;
+use crate::reading::Read;
+use crate::turn::{End, Moved, Outcome, Placed, Square, State, Turn, Used};
 
 const OVER: &str = "The game is over.";
 const CLOSED: &str = "The game is saved and closed.";
@@ -30,6 +32,35 @@ pub struct Seat {
     pub(crate) saved: Option<Vec<u8>>,
     /// What the host does before the questions of the end.
     pub(crate) before_end: Option<BeforeEnd>,
+    /// Where the journey in hand was asked to go.
+    pub(crate) destination: Option<Coord>,
+}
+
+/// Why a journey ended short when a way to its square is known.
+const INTERRUPTED: &str = "something interrupted it";
+
+/// Where a call started.
+struct Start {
+    turn: u64,
+    level: String,
+}
+
+/// Whether the command is one that moves.
+fn moves(cmd: &Command) -> bool {
+    use Command::{Move, Retravel, Run, Rush, RushMove, ShiftMove, Travel};
+    matches!(
+        cmd,
+        Move(_) | ShiftMove(_) | RushMove(_) | Run | Rush | Travel | Retravel
+    )
+}
+
+fn why(unreached: Unreached) -> &'static str {
+    match unreached {
+        Unreached::Wall => "the target is a wall",
+        Unreached::Rock => "the target is rock",
+        Unreached::Unseen => "the target has not been seen",
+        Unreached::NoWay => "no way is known; a journey does not cross a trap that you know",
+    }
 }
 
 /// The command of a name of C, or of one of the eight directions.
@@ -48,6 +79,7 @@ impl Seat {
             summary: None,
             saved: None,
             before_end: None,
+            destination: None,
         };
         seat.open = seat.engine_question();
         seat
@@ -81,6 +113,31 @@ impl Seat {
         }
     }
 
+    /// Leaves an open window that only shows, for the command behind it, and tells that in
+    /// an entry of `used` with no answer; nothing is lost by it. Any other question stays.
+    fn leave_window(&mut self) -> Option<Used> {
+        let prompt = &self.open.as_ref()?.prompt;
+        let spells = self.session.view().shows_spells();
+        if !(spells || prompt.id.starts_with("display_inventory:")) {
+            return None;
+        }
+        let question = match prompt.text.is_empty() {
+            true => "(a window, left for this command)".to_string(),
+            false => format!("{} (left for this command)", prompt.text),
+        };
+        // the engine's own question is answered as Escape; the session's is dropped
+        if spells {
+            self.session.command(Command::Answer, &[Answer::Cancel]);
+            self.open = self.engine_question();
+        } else {
+            self.drop_open();
+        }
+        Some(Used {
+            question,
+            answer: None,
+        })
+    }
+
     /// Takes back a save that the host could not keep: the game stays open.
     pub fn reopen(&mut self) {
         self.saved = None;
@@ -103,7 +160,7 @@ impl Seat {
     }
 
     /// Runs the command `name` with its `count` and the `m` before it, answering the
-    /// questions it asks with `answers`, in order.
+    /// questions it asks with `answers`, in order. While a question is open nothing runs.
     pub fn command(
         &mut self,
         name: &str,
@@ -112,25 +169,113 @@ impl Seat {
         answers: &[Option<String>],
     ) -> Turn {
         if let Some(why) = self.no_command() {
-            return self.turn(Outcome::Refused, Told::say(why));
+            return self.not_run(why.to_string(), answers);
         }
         let Some(cmd) = command_of(name) else {
             let line = unknown_command_text(name, self.session.view().locale());
-            return self.turn(Outcome::Refused, Told::say(line));
+            return self.not_run(line, answers);
         };
-        if let Some(question) = self.session.pending_question() {
-            return self.turn(Outcome::Refused, Told::say(question.text));
+        if self.open.is_none() {
+            self.open = self.engine_question();
         }
-        self.drop_open();
+        let left = self.leave_window();
+        if self.open.is_some() {
+            let why = format!(
+                "A question is open, so `{name}` was not run. Answer it with `answer`; \
+                 `answer [null]` leaves it."
+            );
+            return self.not_run(why, answers);
+        }
         let prefix = Prefix {
             menu,
             count: count.filter(|&n| n > 0),
         };
+        // what the hero sees about her is not for `^P` to bury the game under
+        let mark = (cmd == Command::Lookaround).then(|| self.session.recall_mark());
+        let before = self.begin();
+        // a journey that asks for no square goes where the engine has it
+        let goal = self.session.view().journey_goal(&cmd);
         self.type_prefix(prefix);
         let given: VecDeque<_> = answers.iter().map(Option::as_deref).collect();
         let mut told = Told::default();
+        told.used.extend(left);
+        let journey = matches!(cmd, Command::Travel | Command::Retravel) || goal.is_some();
+        if journey {
+            self.destination = goal;
+        }
+        let (moves, repeat) = (moves(&cmd) || journey, cmd == Command::Repeat);
         let outcome = self.run(cmd, Vec::new(), given, prefix, &mut told);
-        self.turn(outcome, told)
+        if let Some(mark) = mark {
+            self.session.forget_since(mark);
+        }
+        // `^A` moves when what it repeats did
+        let moves = moves || (repeat && told.squares > 0);
+        self.finish(outcome, told, before, moves.then_some(journey))
+    }
+
+    fn not_run(&self, why: String, answers: &[Option<String>]) -> Turn {
+        let mut told = Told::say(why);
+        told.unused = answers.to_vec();
+        self.turn(Outcome::Refused, told)
+    }
+
+    /// The turn and the level a call starts in; the places of what was said before it are
+    /// let go.
+    fn begin(&mut self) -> Start {
+        self.session.take_placed();
+        let view = self.session.view();
+        Start {
+            turn: view.turn(),
+            level: view.level_key(),
+        }
+    }
+
+    /// The reply of a call that began at `before` and ran: with the turns that passed,
+    /// what a command that moves came to (`journey`: whether it is one; none: it moves not)
+    /// and the places of its lines.
+    fn finish(
+        &mut self,
+        outcome: Outcome,
+        told: Told,
+        before: Start,
+        journey: Option<bool>,
+    ) -> Turn {
+        let ran = told.stepped || matches!(outcome, Outcome::Done);
+        let moved = journey.filter(|_| ran).map(|journey| {
+            let ended = outcome == Outcome::Done && told.stepped;
+            // a square of the level she left says nothing of the one she is on
+            let there = self.session.view().level_key() == before.level;
+            self.moved(told.squares, journey && ended && there)
+        });
+        let passed = self.session.view().turn().saturating_sub(before.turn);
+        let mut at: Vec<Placed> = Vec::new();
+        for (square, message) in self.session.take_placed() {
+            let placed = Placed {
+                x: square.x,
+                y: square.y,
+                message,
+            };
+            if told.messages.contains(&placed.message) && !at.contains(&placed) {
+                at.push(placed);
+            }
+        }
+        let mut turn = self.turn(outcome, told);
+        (turn.moved, turn.at) = (moved, at);
+        turn.turns = (passed > 0).then_some(passed);
+        turn
+    }
+
+    /// How far a command went, and of a journey that ended short, where it was to go and
+    /// why it cannot have come there.
+    fn moved(&self, squares: usize, journey: bool) -> Moved {
+        let view = self.session.view();
+        let hero = view.hero_coord();
+        let short = self.destination.filter(|&to| journey && to != hero);
+        Moved {
+            squares,
+            short_of: short.map(|to| format!("{},{}", to.x, to.y)),
+            why: short.map(|to| view.why_unreached(to).map_or(INTERRUPTED, why)),
+        }
     }
 
     /// Types the `m` and the count before a command.
@@ -162,25 +307,39 @@ impl Seat {
                 () if self.end.is_some() || self.over() => OVER,
                 () => "No question is open.",
             };
-            return self.turn(Outcome::Refused, Told::say(why));
+            return self.not_run(why.to_string(), answers);
         };
+        let (cmd, mut kept, prefix) = (open.cmd.clone(), open.answers.clone(), open.prefix);
+        let (prompt, heard) = (open.prompt.clone(), open.said.clone());
         let Some(first) = given.pop_front() else {
-            return self.turn(Outcome::Refused, Told::say("No answer was given."));
+            return self.not_run("No answer was given.".into(), answers);
         };
-        let answer = match read(&open.prompt, first) {
+        let before = self.begin();
+        let mut told = Told {
+            heard,
+            ..Told::default()
+        };
+        let answer = match self.read_for(&prompt, first) {
             Read::Answer(answer) => answer,
-            Read::Unfit(how) => return self.turn(Outcome::Refused, Told::say(how)),
+            unfit @ (Read::Unfit(_) | Read::Absent(_)) => {
+                return self.not_run(complaint(first, &unfit), answers);
+            }
             Read::Help => {
-                let mut told = Told::default();
+                told.took(&prompt, first, None);
                 told.window("", self.session.direction_help());
+                told.unused = given.into_iter().map(|t| t.map(String::from)).collect();
                 return self.turn(Outcome::Ask, told);
             }
         };
-        let (cmd, mut kept, prefix) = (open.cmd.clone(), open.answers.clone(), open.prefix);
+        told.took(&prompt, first, Some(&answer));
+        told.confirmed(&prompt, &mut given);
         kept.push(answer);
-        let mut told = Told::default();
+        // the engine asks for the square of a journey that `^A` runs
+        let journey = matches!(cmd, Command::Travel | Command::Retravel);
+        let journey = journey || self.session.view().asks_travel_goal();
+        let moving = (moves(&cmd) || journey).then_some(journey);
         let outcome = self.run(cmd, kept, given, prefix, &mut told);
-        self.turn(outcome, told)
+        self.finish(outcome, told, before, moving)
     }
 
     /// The state again, with the open question; no time passes.
@@ -224,6 +383,7 @@ impl Seat {
                 x: hero.x,
                 y: hero.y,
             },
+            here: self.session.here(),
             map: map.split('\n').map(str::to_string).collect(),
             things: self.session.things(),
         }
@@ -236,6 +396,12 @@ impl Seat {
             messages: told.messages,
             windows: told.windows,
             ask: self.open.as_ref().map(|open| ask_of(&open.prompt)),
+            used: told.used,
+            unused: told.unused,
+            turns: None,
+            moved: None,
+            at: Vec::new(),
+            level: self.session.view().level_key(),
             state: self.state(),
             end: self.end.clone(),
             branch: None,

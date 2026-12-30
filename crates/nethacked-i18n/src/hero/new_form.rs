@@ -177,8 +177,8 @@ fn change_uk(line: ChangeLine<'_>) -> String {
                     _ => kind,
                 });
             format!(
-                "Ви не можете перетворитися на таке: {}.",
-                t_monster(bare, Locale::Uk)
+                "Ви не можете перетворитися на {}.",
+                crate::acc(t_monster(bare, Locale::Uk))
             )
         }
         MergeWithScales => "Ви зростаєтеся зі своєю лускою.".into(),

@@ -534,7 +534,7 @@ function applyLocalization(locale) {
   const lblEngravePrompt = document.getElementById('lblEngravePrompt');
   if (lblEngravePrompt) lblEngravePrompt.textContent = isUk ? 'Що ви бажаєте написати пальцем?' : 'What do you want to engrave with your fingertips?';
   const lblEngraveHelp = document.getElementById('lblEngraveHelp');
-  if (lblEngraveHelp) lblEngraveHelp.innerHTML = isUk ? 'Напис <strong style="color:var(--text-yellow);">Elbereth</strong> захищає клітинку та відлякує не-гуманоїдних монстрів!' : 'Writing <strong style="color:var(--text-yellow);">Elbereth</strong> wards the tile and prevents non-humanoid monsters from attacking!';
+  if (lblEngraveHelp) lblEngraveHelp.innerHTML = isUk ? 'Напис <strong style="color:var(--text-yellow);">Elbereth</strong> захищає клітинку та відлякує не-гуманоїдних чудовиськ!' : 'Writing <strong style="color:var(--text-yellow);">Elbereth</strong> wards the tile and prevents non-humanoid monsters from attacking!';
 
   if (isUk) {
     messageBarEl.textContent = 'Ласкаво просимо до NetHackED! Формалізовано та математично доведено в Lean 4.';

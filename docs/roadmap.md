@@ -23,7 +23,7 @@ What already worked well then:
 - C-faithful melee dice, peacefulness and alignment rules;
 - the invocation endgame;
 - rule packs that are byte-identical between the CLI and the browser;
-- browser, terminal, MCP and JSON-RPC frontends;
+- browser, terminal and MCP frontends;
 - Lean 4 models of selected mechanics. They are machine-checked but not formally linked to the Rust code.
 
 The roadmap below ordered the work to 1.0 by what a player notices first. Each milestone was defined by the parity-table rows it had to turn green; M9 comes after 1.0.

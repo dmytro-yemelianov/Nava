@@ -197,10 +197,10 @@ impl Messages {
         if locale == Locale::Uk {
             let bottle = capitalize_first(Self::bottle_uk(bottle));
             let where_ = match on {
-                CrashOn::Saddle => format!("сідло ({})", owner(mon, locale)),
-                CrashOn::Head => format!("голову ({name})"),
-                CrashOn::Body => format!("тіло ({name})"),
-                CrashOn::Whole => format!("ціль ({name})"),
+                CrashOn::Saddle => format!("сідло {}", crate::gnt(owner(mon, locale))),
+                CrashOn::Head => format!("голову {name}", name = crate::gnt(&name)),
+                CrashOn::Body => format!("тіло {name}", name = crate::gnt(&name)),
+                CrashOn::Whole => format!("ціль {name}", name = crate::gnt(&name)),
             };
             return format!("{bottle} влучає в {where_} і розлітається на друзки.");
         }
@@ -238,18 +238,22 @@ impl Messages {
         match locale {
             Locale::En => format!("{} {saddle}", capitalize_first(&owner(mon, locale))),
             Locale::Uk => format!(
-                "{}: {saddle} світиться",
-                capitalize_first(&owner(mon, locale))
+                "{} {} світиться",
+                capitalize_first(saddle),
+                crate::gnt(owner(mon, locale))
             ),
         }
     }
 
     /// C `potionhit` (potion.c:1741): `saddle` is `aobjnam(saddle, "get")`.
     pub fn saddle_gets_wet(mon: &MonsterView, saddle: &str, locale: Locale) -> String {
-        let whose = capitalize_first(&owner(mon, locale));
+        let whose = owner(mon, locale);
         match locale {
-            Locale::En => format!("{whose} {saddle} wet."),
-            Locale::Uk => format!("{whose}: {saddle} намокає."),
+            Locale::En => format!("{} {saddle} wet.", capitalize_first(&whose)),
+            Locale::Uk => {
+                let whose = crate::gnt(&whose);
+                format!("{} {whose} намокає.", capitalize_first(saddle))
+            }
         }
     }
 

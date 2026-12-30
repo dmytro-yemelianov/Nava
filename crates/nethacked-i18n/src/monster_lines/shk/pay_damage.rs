@@ -97,7 +97,7 @@ impl Messages {
     pub fn shk_sees_invisible(shk: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Your invisibility does not fool {shk}!"),
-            Locale::Uk => format!("Ваша невидимість не обманює {shk}!"),
+            Locale::Uk => format!("Ваша невидимість не обманює {shk}!", shk = crate::acc(shk)),
         }
     }
 
@@ -246,7 +246,10 @@ impl Messages {
     pub fn you_owe_for_goods(shk: &str, amt: i64, unit: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You owe {shk} {amt} {unit} for goods lost."),
-            Locale::Uk => format!("Ви винні {shk} {amt} {unit} за втрачений товар."),
+            Locale::Uk => format!(
+                "Ви винні {shk} {amt} {unit} за втрачений товар.",
+                shk = crate::dat(shk)
+            ),
         }
     }
 }

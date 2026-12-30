@@ -244,8 +244,12 @@ impl Messages {
                 if into { "into " } else { "" }
             ),
             format!(
-                "Книга заклять дивно викривляється, а тоді набуває нового вигляду: {}.",
-                crate::objnam::look_text_uk(ItemClass::Spellbook, descr)
+                "Книга заклять дивно викривляється, і тепер вона {}.",
+                crate::declension::agreeing(
+                    &crate::objnam::look_text_uk(ItemClass::Spellbook, descr),
+                    "книга",
+                    false
+                )
             ),
         )
     }

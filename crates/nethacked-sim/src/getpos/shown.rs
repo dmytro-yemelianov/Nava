@@ -112,7 +112,7 @@ impl SimulationWorld {
     /// The symbol of the map drawn at `at`, an engraving's too; `None` for all that is no map
     /// symbol.
     // C: display.h glyph_is_cmap, glyph_to_cmap
-    fn cmap_shown(&self, at: Coord) -> Option<usize> {
+    pub(crate) fn cmap_shown(&self, at: Coord) -> Option<usize> {
         let ground = self.browsed().is_none_or(BrowseView::keeps_map);
         match self.map_shows(at) {
             Shown::Cmap(sym) => Some(self.shows_engraving(at).filter(|_| ground).unwrap_or(sym)),
@@ -122,7 +122,7 @@ impl SimulationWorld {
 
     /// The symbol of what she remembers of `at` under a monster that stands there now.
     // C: `levl[x][y].glyph`, a cmap one
-    fn cmap_remembered(&self, at: Coord) -> Option<usize> {
+    pub(crate) fn cmap_remembered(&self, at: Coord) -> Option<usize> {
         let unseen = self.level.remembered_unseen.contains(&at);
         let saw = self.level.last_seen.get(&at)?;
         if unseen || saw.object.is_some() || self.level.posed.contains_key(&at) {

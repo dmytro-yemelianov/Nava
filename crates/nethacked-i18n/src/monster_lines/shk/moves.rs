@@ -10,7 +10,10 @@ impl Messages {
     pub fn shk_displaced_image(shk: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Your displaced image doesn't fool {shk}!"),
-            Locale::Uk => format!("Ваш зміщений образ не обманює {shk}!"),
+            Locale::Uk => format!(
+                "Ваш зміщений образ не обманює {shk}!",
+                shk = crate::acc(shk)
+            ),
         }
     }
 

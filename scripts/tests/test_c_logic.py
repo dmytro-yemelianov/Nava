@@ -173,6 +173,15 @@ class SheetTests(Base):
                                                    (7, "m", "pline1", "<foo>")])
         self.assertTrue(c_logic.render_messages(rows).startswith("file\tline\tfunction\tcall\ttext\n"))
 
+    def test_messages_keep_the_spaces_of_the_c_strings(self):
+        path = self.write("nh/src/s.c", "void pline(const char *, ...);\n"
+                          "static void\ns(int x)\n{\n    pline(\"Egads!  %s\", x);\n"
+                          "    pline(x ? \"a.  B\"\n          :   \"c\");\n}\n")
+        idx = c_logic.build(path.parent.parent, areas={"s.c": "items"}, use_clang=False,
+                            cache_dir=self.tmp / "cache")
+        rows = c_logic.message_rows(idx, path.parent.parent)
+        self.assertEqual([r[4] for r in rows], ["Egads!  %s", '<x ? "a.  B" : "c">'])
+
 
 if __name__ == "__main__":
     unittest.main()

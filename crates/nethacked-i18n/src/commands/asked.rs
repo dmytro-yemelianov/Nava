@@ -117,7 +117,14 @@ impl Messages {
                 let are = if plural { "are" } else { "is" };
                 format!("There {are} {name} {under}.")
             }
-            Locale::Uk => format!("{}: {name}.", crate::capitalize_first(under)),
+            Locale::Uk => {
+                let lies = if plural {
+                    "лежать"
+                } else {
+                    "лежить"
+                };
+                format!("{} {lies} {name}.", crate::capitalize_first(under))
+            }
         }
     }
 

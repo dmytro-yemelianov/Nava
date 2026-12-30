@@ -136,8 +136,9 @@ impl Messages {
                 format!("{who} {verb} {one_of}{} {obj}.", his.his(Locale::En))
             }
             Locale::Uk => {
-                let one_of = if one_of { "одним із: " } else { "" };
-                format!("{who} {verb} {one_of}{obj}.")
+                // of a stack the one in the swing is named alone
+                let _ = one_of;
+                format!("{who} {verb} {}.", crate::ins(obj))
             }
         }
     }
@@ -205,9 +206,11 @@ impl Messages {
             (Locale::En, HiddenUnder::Something) => format!("{who} was hidden under something!"),
             (Locale::En, HiddenUnder::Water) => format!("{who} was hidden under the water!"),
             (Locale::En, HiddenUnder::Obj(o)) => format!("{who} was hidden under {o}!"),
-            (Locale::Uk, HiddenUnder::Something) => format!("{who} ховалося під чимось!"),
-            (Locale::Uk, HiddenUnder::Water) => format!("{who} ховалося під водою!"),
-            (Locale::Uk, HiddenUnder::Obj(o)) => format!("{who} ховалося під: {o}!"),
+            (Locale::Uk, HiddenUnder::Something) => format!("{who} ховається під чимось!"),
+            (Locale::Uk, HiddenUnder::Water) => format!("{who} ховається під водою!"),
+            (Locale::Uk, HiddenUnder::Obj(o)) => {
+                format!("{who} ховається під {o}!", o = crate::ins(o))
+            }
         }
     }
 
@@ -300,7 +303,10 @@ impl Messages {
                         format!("{who} намагається схопити вас, але проходить крізь вас!")
                     }
                     GrabTarget::Mon(m) => {
-                        format!("{who}: хватка проходить крізь {}!", mon_nam(m, locale))
+                        format!(
+                            "{who}: хватка проходить крізь {}!",
+                            crate::acc(mon_nam(m, locale))
+                        )
                     }
                     GrabTarget::Tail(m) => {
                         format!("{who}: хвіст ({}) не втримати!", some_mon_nam(m, locale))
@@ -336,7 +342,10 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} hits you with the {species} corpse."),
-            Locale::Uk => format!("{who} б'є вас трупом ({}).", tn(species, locale)),
+            Locale::Uk => {
+                let corpse = crate::objnam::corpse_of_uk(&tn(species, locale));
+                format!("{who} б'є вас {}.", crate::ins(corpse))
+            }
         }
     }
 
@@ -354,7 +363,10 @@ impl Messages {
         let whom = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("You divide as {whom} hits you!"),
-            Locale::Uk => format!("Ви розділяєтеся від удару: {whom}!"),
+            Locale::Uk => format!(
+                "Ви розділяєтеся від удару {whom}!",
+                whom = crate::gnt(&whom)
+            ),
         }
     }
 
@@ -364,7 +376,7 @@ impl Messages {
         let who = monnam_cap(magr, locale);
         match locale {
             Locale::En => format!("{who} hits {whom}."),
-            Locale::Uk => format!("{who} влучає: {whom}."),
+            Locale::Uk => format!("{who} влучає в {whom}.", whom = crate::acc(whom)),
         }
     }
 }

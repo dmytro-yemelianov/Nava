@@ -144,8 +144,14 @@ impl Messages {
         match (locale, gloves) {
             (Locale::En, true) => format!("You now wield {corpse} in your bare hands."),
             (Locale::En, false) => format!("You are wielding {corpse} in your bare hands."),
-            (Locale::Uk, true) => format!("Тепер ви тримаєте {corpse} голими руками."),
-            (Locale::Uk, false) => format!("Ви тримаєте {corpse} голими руками."),
+            (Locale::Uk, true) => format!(
+                "Тепер ви тримаєте {corpse} голими руками.",
+                corpse = crate::acc(corpse)
+            ),
+            (Locale::Uk, false) => format!(
+                "Ви тримаєте {corpse} голими руками.",
+                corpse = crate::acc(corpse)
+            ),
         }
     }
 

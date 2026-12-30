@@ -1,7 +1,7 @@
 //! What an angry god says and sends (pray.c `god_zaps_you`, `angrygods`, `desecrate_altar`,
 //! `altar_wrath`).
 
-use crate::imagined::{god_in, Case};
+use crate::imagined::{god_in, of_god, Case};
 use crate::monnam::{mon_nam, monnam_cap, MonsterView};
 use crate::{Locale, Messages};
 
@@ -87,7 +87,7 @@ impl WrathLine {
                 "Thou cannot escape my wrath, mortal!",
                 "Тобі не втекти від мого гніву, смертна істото!",
             ),
-            Self::Angered => ("Thou hast angered me.", "Ти мене прогнівив."),
+            Self::Angered => ("Thou hast angered me.", "Ти накликаєш мій гнів."),
             Self::RelearnLessons => (
                 "Thou must relearn thy lessons!",
                 "Мусиш вивчити свої уроки наново!",
@@ -96,8 +96,8 @@ impl WrathLine {
                 "How darest thou desecrate my altar!",
                 "Як смієш ти оскверняти мій вівтар!",
             ),
-            Self::ShaltPay => ("Thou shalt pay, infidel!", "Ти заплатиш, невірний!"),
-            _ => ("Suffer, infidel!", "Страждай, невірний!"),
+            Self::ShaltPay => ("Thou shalt pay, infidel!", "Ти заплатиш, невірна душе!"),
+            _ => ("Suffer, infidel!", "Страждай, невірна душе!"),
         }
     }
 }
@@ -135,10 +135,13 @@ impl Messages {
             }
             (Locale::En, S::Dust) => format!("{cap} disintegrates into a pile of dust!"),
             (Locale::En, S::Unaffected) => format!("{cap} seems unaffected."),
-            (Locale::Uk, S::Lightning) => format!("Вона влучає в ціль: {nam}!"),
+            (Locale::Uk, S::Lightning) => format!("Вона влучає в {nam}!", nam = crate::acc(&nam)),
             (Locale::Uk, S::Fried) => format!("{cap} згорає на вугіль!"),
             (Locale::Uk, S::Beam) => {
-                format!("Широкий промінь розпаду, націлений у вас, влучає в ціль: {nam}!")
+                format!(
+                    "Широкий промінь розпаду, націлений у вас, влучає в {nam}!",
+                    nam = crate::acc(&nam)
+                )
             }
             (Locale::Uk, S::Dust) => format!("{cap} розсипається на купу пороху!"),
             (Locale::Uk, S::Unaffected) => format!("{cap} не зазнає шкоди."),
@@ -150,7 +153,7 @@ impl Messages {
         let god = &god_in(god, Case::Nominative, locale);
         match locale {
             Locale::En => format!("{god} is not deterred..."),
-            Locale::Uk => format!("{god} на цьому не спиняється..."),
+            Locale::Uk => format!("{} на цьому не спиняється...", crate::capitalize_first(god)),
         }
     }
 
@@ -166,11 +169,13 @@ impl Messages {
 
     /// C `angrygods` cases 0 and 1.
     pub fn god_is_displeased(god: &str, hallucinating: bool, locale: Locale) -> String {
+        let angry = ["невдоволений", "невдоволена", "невдоволене", "невдоволені"];
+        let angry = of_god(god, angry);
         let god = &god_in(god, Case::Nominative, locale);
         match (locale, hallucinating) {
             (Locale::En, false) => format!("You feel that {god} is displeased."),
             (Locale::En, true) => format!("You feel that {god} is bummed."),
-            (Locale::Uk, false) => format!("Ви відчуваєте, що {god} невдоволено."),
+            (Locale::Uk, false) => format!("Ви відчуваєте, що {god} {angry}."),
             (Locale::Uk, true) => format!("Ви відчуваєте, що {god} в печалі."),
         }
     }
@@ -234,7 +239,7 @@ impl Messages {
             }
             (Locale::Uk, false) => format!("Голос (невже це {god}?) шепоче:"),
             (Locale::Uk, true) => {
-                format!("Попри глухоту, ви, здається, чуєте слова божества {god}:")
+                format!("Попри глухоту, ви, здається, чуєте, як каже {god}:")
             }
         }
     }

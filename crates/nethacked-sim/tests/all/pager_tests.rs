@@ -97,7 +97,7 @@ fn farlook_tells_how_the_hero_sees_it() {
     assert_eq!(look(&mut w, at(7, 5)).1, "normal vision, monster detection");
     w.locale = Locale::Uk;
     let uk = look(&mut w, at(7, 5)).1;
-    assert_eq!(uk, "звичайний зір, виявлення монстрів");
+    assert_eq!(uk, "звичайний зір, виявлення чудовиськ");
     w.locale = Locale::En;
     let mut w = hall();
     spawn(&mut w, Pm::HILL_ORC, at(7, 5));

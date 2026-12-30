@@ -60,7 +60,7 @@ impl Messages {
                     "wolf" => "вовка",
                     other => other,
                 };
-                format!("{who} перетворюється на {form}.")
+                format!("{who} перетворюється на {form}.", form = crate::acc(form))
             }
         }
     }

@@ -4,53 +4,14 @@
 
 mod afflict;
 mod words;
+pub use words::Holder;
 
 use nethacked_types::{ItemClass, Locale};
 
-use crate::grammar::{cap_the, s_suffix, vtense};
+use crate::grammar::{cap_the, vtense};
+use crate::imagined::Case;
 use crate::monnam::{mon_nam, monnam_cap, MonsterView};
 use crate::{capitalize_first, Imagined, Messages};
-
-/// Who holds an object a line of erosion names: the hero ("Your"), nobody
-/// ("The") or a monster (its possessive name).
-#[derive(Debug, Clone, Copy)]
-pub enum Holder<'a> {
-    /// The hero.
-    You,
-    /// Nobody: the object lies where the hero sees it.
-    Nobody,
-    /// A monster the hero sees.
-    Mon(&'a MonsterView),
-}
-
-impl Holder<'_> {
-    /// "Your", "The", "The gnome's".
-    fn cap(self, locale: Locale) -> String {
-        match self {
-            Holder::You => "Your".into(),
-            Holder::Nobody => "The".into(),
-            Holder::Mon(m) => s_suffix(&monnam_cap(m, locale)),
-        }
-    }
-
-    /// "your", "the", "the gnome's".
-    fn low(self, locale: Locale) -> String {
-        match self {
-            Holder::You => "your".into(),
-            Holder::Nobody => "the".into(),
-            Holder::Mon(m) => s_suffix(&mon_nam(m, locale)),
-        }
-    }
-
-    /// The Ukrainian owner after the object: "(ваш)", "", "(гнома)".
-    fn uk(self) -> String {
-        match self {
-            Holder::You => "ваш ".into(),
-            Holder::Nobody => String::new(),
-            Holder::Mon(m) => format!("{}: ", monnam_cap(m, Locale::Uk)),
-        }
-    }
-}
 
 /// C `ERODE_*` as `erode_obj`'s three word lists (trap.c:177-181) have them.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -147,8 +108,8 @@ impl Messages {
                 e.bythe()
             ),
             Locale::Uk => capitalize_first(&format!(
-                "{}{ostr} не зазнає шкоди від {}.",
-                h.uk(),
+                "{} не зазнає шкоди від {}.",
+                h.uk(ostr, Case::Nominative),
                 e.bythe_uk()
             )),
         }
@@ -163,7 +124,10 @@ impl Messages {
                 vtense(Some(ostr), "are"),
                 e.bythe()
             ),
-            Locale::Uk => format!("Якимось чином {}{ostr} не зазнає шкоди.", h.uk()),
+            Locale::Uk => format!(
+                "Якимось чином {} не зазнає шкоди.",
+                h.uk(ostr, Case::Nominative)
+            ),
         }
     }
 
@@ -178,7 +142,8 @@ impl Messages {
             }
             Locale::Uk => {
                 let adv = ["", " ще більше", " повністю"][usize::from(adverb.min(2))];
-                format!("{}{ostr} {}{adv}!", h.uk(), e.uk().0)
+                let verb = crate::many(ostr, e.uk().0, e.uk().2);
+                capitalize_first(&format!("{} {verb}{adv}!", h.uk(ostr, Case::Nominative)))
             }
         }
     }
@@ -189,7 +154,11 @@ impl Messages {
         if e == Erosion::Crack {
             return match locale {
                 Locale::En => format!("{} {ostr} shatters!", h.cap(locale)),
-                Locale::Uk => format!("{}{ostr} розлітається на друзки!", h.uk()),
+                Locale::Uk => {
+                    let verb = crate::many(ostr, "розлітається", "розлітаються");
+                    let what = capitalize_first(&h.uk(ostr, Case::Nominative));
+                    format!("{what} {verb} на друзки!")
+                }
             };
         }
         match locale {
@@ -198,7 +167,11 @@ impl Messages {
                 h.cap(locale),
                 vtense(Some(ostr), e.action())
             ),
-            Locale::Uk => format!("{}{ostr} {} дотла!", h.uk(), e.uk().0),
+            Locale::Uk => {
+                let verb = crate::many(ostr, e.uk().0, e.uk().2);
+                let what = capitalize_first(&h.uk(ostr, Case::Nominative));
+                format!("{what} {verb} дотла!")
+            }
         }
     }
 
@@ -215,7 +188,12 @@ impl Messages {
                 let verb = vtense(Some(ostr), if blind { "feel" } else { "look" });
                 format!("{} {ostr} {verb} completely {}.", h.cap(locale), e.msg())
             }
-            Locale::Uk => format!("{}{ostr} здається повністю {}.", h.uk(), e.uk().1),
+            Locale::Uk => {
+                let state = crate::declension::agreeing(e.uk().1, ostr, false);
+                let what = capitalize_first(&h.uk(ostr, Case::Nominative));
+                let seems = crate::many(ostr, "здається", "здаються");
+                format!("{what} {seems}: повністю {state}.")
+            }
         }
     }
 
@@ -231,7 +209,10 @@ impl Messages {
                     _ => format!("Your {ostr} {are} {txt}"),
                 }
             }
-            Locale::Uk => capitalize_first(&format!("{}{ostr} захищає шар мастила!", h.uk())),
+            Locale::Uk => capitalize_first(&format!(
+                "{} захищає шар мастила!",
+                h.uk(ostr, Case::Accusative)
+            )),
         }
     }
 
@@ -256,7 +237,7 @@ impl Messages {
     pub fn scroll_fades(h: Holder, aobjnam: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{} {aobjnam}.", h.cap(locale)),
-            Locale::Uk => capitalize_first(&format!("{}{aobjnam}.", h.uk())),
+            Locale::Uk => capitalize_first(&format!("{}.", h.uk(aobjnam, Case::Nominative))),
         }
     }
 
@@ -413,9 +394,15 @@ impl Messages {
             (Locale::En, Element::Cold, false) => format!("The frost doesn't chill {who}!"),
             (Locale::En, Element::Cold, true) => format!("The frost doesn't seem to chill {who}!"),
             (Locale::En, Element::Elec, _) => format!("The zap doesn't shock {who}!"),
-            (Locale::Uk, Element::Fire, _) => format!("Вогонь не обпікає {who}!"),
-            (Locale::Uk, Element::Cold, _) => format!("Мороз не холодить {who}!"),
-            (Locale::Uk, Element::Elec, _) => format!("Розряд не б'є {who}!"),
+            (Locale::Uk, Element::Fire, _) => {
+                format!("Вогонь не обпікає {who}!", who = crate::acc(&who))
+            }
+            (Locale::Uk, Element::Cold, _) => {
+                format!("Мороз не холодить {who}!", who = crate::acc(&who))
+            }
+            (Locale::Uk, Element::Elec, _) => {
+                format!("Розряд не б'є {who}!", who = crate::acc(&who))
+            }
         }
     }
 
@@ -448,7 +435,7 @@ impl Messages {
         let who = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("It burns {who}!"),
-            Locale::Uk => format!("Кислота пече {who}!"),
+            Locale::Uk => format!("Кислота пече {who}!", who = crate::acc(&who)),
         }
     }
 

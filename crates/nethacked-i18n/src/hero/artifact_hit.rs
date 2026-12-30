@@ -96,16 +96,37 @@ fn brand_en(brand: Brand, applies: bool, whom: &str) -> String {
 
 fn brand_uk(brand: Brand, applies: bool, whom: &str) -> String {
     match (brand, applies) {
-        (Brand::Fire | Brand::Vaporizes, false) => format!("Вогненний клинок влучає: {whom}."),
-        (Brand::Fire, true) => format!("Вогненний клинок обпалює: {whom}!"),
-        (Brand::Vaporizes, true) => format!("Вогненний клинок випаровує частину: {whom}!"),
-        (Brand::Cold, false) => format!("Крижаний клинок влучає: {whom}."),
-        (Brand::Cold, true) => format!("Крижаний клинок заморожує: {whom}!"),
-        (Brand::Shock, false) => format!("Масивний молот влучає: {whom}."),
-        (Brand::Shock, true) => format!("Масивний молот влучає! Блискавка вражає: {whom}!"),
-        (Brand::Missiles, false) => format!("Уявна штукенція влучає: {whom}."),
+        (Brand::Fire | Brand::Vaporizes, false) => {
+            format!("Вогненний клинок влучає в {whom}.", whom = crate::acc(whom))
+        }
+        (Brand::Fire, true) => {
+            format!("Вогненний клинок обпалює {whom}!", whom = crate::acc(whom))
+        }
+        (Brand::Vaporizes, true) => format!(
+            "Вогненний клинок випаровує частину {whom}!",
+            whom = crate::gnt(whom)
+        ),
+        (Brand::Cold, false) => {
+            format!("Крижаний клинок влучає в {whom}.", whom = crate::acc(whom))
+        }
+        (Brand::Cold, true) => {
+            format!("Крижаний клинок заморожує {whom}!", whom = crate::acc(whom))
+        }
+        (Brand::Shock, false) => {
+            format!("Масивний молот влучає в {whom}.", whom = crate::acc(whom))
+        }
+        (Brand::Shock, true) => format!(
+            "Масивний молот влучає! Блискавка вражає {whom}!",
+            whom = crate::acc(whom)
+        ),
+        (Brand::Missiles, false) => {
+            format!("Уявна штукенція влучає в {whom}.", whom = crate::acc(whom))
+        }
         (Brand::Missiles, true) => {
-            format!("Уявна штукенція влучає! Град магічних стріл вражає: {whom}!")
+            format!(
+                "Уявна штукенція влучає! Град магічних стріл вражає {whom}!",
+                whom = crate::acc(whom)
+            )
         }
     }
 }
@@ -156,25 +177,30 @@ fn blow_en(blow: ArtiBlow<'_>, whom: Option<&str>) -> String {
     }
 }
 
+/// What a draining blade takes.
+fn life(force: bool) -> &'static str {
+    if force {
+        "рушійну силу"
+    } else {
+        "життя"
+    }
+}
+
 fn blow_uk(blow: ArtiBlow<'_>, whom: Option<&str>) -> String {
     let who = whom.unwrap_or("ви");
-    let life = |force| {
-        if force {
-            "рушійну силу"
-        } else {
-            "життя"
-        }
-    };
+    let (a, d) = (crate::acc(who), crate::dat(who));
     match blow {
         ArtiBlow::Brand(brand, applies) => brand_uk(brand, applies, who),
-        ArtiBlow::SlicesOpen => format!("Ви розпанахуєте навстіж: {who}!"),
-        ArtiBlow::YouSliceDeeply => format!("Ви глибоко врізаєтеся: {who}!"),
+        ArtiBlow::SlicesOpen => format!("Ви розпанахуєте навстіж {a}!"),
+        ArtiBlow::YouSliceDeeply => {
+            format!("Ви глибоко врізаєтеся в {a}!")
+        }
         ArtiBlow::CutsDeeply(by) => {
             let by = by.unwrap_or("Гострий як бритва клинок");
-            format!("{by} завдає глибокої рани: {who}!")
+            format!("{by} завдає глибокої рани {d}!")
         }
-        ArtiBlow::CutsInHalf => format!("Гострий як бритва клинок розрубує навпіл: {who}!"),
-        ArtiBlow::YouMissWildly => format!("Якимось дивом ви геть не влучаєте: {who}."),
+        ArtiBlow::CutsInHalf => format!("Гострий як бритва клинок розрубує навпіл {a}!"),
+        ArtiBlow::YouMissWildly => format!("Якимось дивом ви геть не влучаєте в {a}."),
         ArtiBlow::MissesWildly(by) => {
             let by = by.unwrap_or("Гостросічний меч");
             match whom {
@@ -183,14 +209,17 @@ fn blow_uk(blow: ArtiBlow<'_>, whom: Option<&str>) -> String {
             }
         }
         ArtiBlow::SlicesThrough(_) => match whom {
-            Some(w) => format!("Гостросічний меч проходить крізь шию: {w}."),
+            Some(w) => format!(
+                "Гостросічний меч проходить крізь шию {w}.",
+                w = crate::gnt(w)
+            ),
             None => "Гостросічний меч проходить крізь вашу шию.".into(),
         },
         ArtiBlow::Beheads { decapitates: false } => {
-            format!("Гостросічний меч відтинає голову: {who}!")
+            format!("Гостросічний меч відтинає голову {d}!")
         }
         ArtiBlow::Beheads { decapitates: true } => {
-            format!("Гостросічний меч обезголовлює: {who}!")
+            format!("Гостросічний меч обезголовлює {a}!")
         }
         ArtiBlow::Draws { by, force } => {
             let by = match by {
@@ -198,8 +227,8 @@ fn blow_uk(blow: ArtiBlow<'_>, whom: Option<&str>) -> String {
                 Err(black) => format!("{} клинок", capitalize_first(&black.uk("чорний"))),
             };
             match whom {
-                Some(w) => format!("{by} витягує {}: {w}!", life(force)),
-                None => format!("{by} висмоктує з вас {}!", life(force)),
+                Some(w) => format!("{by} витягує {} з {w}!", life(force), w = crate::gnt(w)),
+                None => format!("{by} висмоктує з вас {}!", crate::acc(life(force))),
             }
         }
         ArtiBlow::DrainFelt { unholy, force } => {
@@ -207,7 +236,10 @@ fn blow_uk(blow: ArtiBlow<'_>, whom: Option<&str>) -> String {
                 true => "нечестивий клинок",
                 false => "якась річ",
             };
-            format!("Ви відчуваєте, як {what} висмоктує з вас {}!", life(force))
+            format!(
+                "Ви відчуваєте, як {what} висмоктує з вас {}!",
+                crate::acc(life(force))
+            )
         }
     }
 }
@@ -261,7 +293,10 @@ impl Messages {
             }
             Locale::Uk => {
                 let who = whom.unwrap_or("ви");
-                format!("Клинок, що вбирає магію, {word}: {who}!")
+                format!(
+                    "Клинок, що вбирає магію, {word} {who}!",
+                    who = crate::acc(who)
+                )
             }
         }
     }

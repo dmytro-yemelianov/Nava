@@ -39,7 +39,11 @@ impl Messages {
     pub fn cannot_fit_into(obj: &str, container: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You cannot fit {} into {}.", the(obj), the(container)),
-            Locale::Uk => format!("Ви не можете вмістити {obj} сюди: {container}."),
+            Locale::Uk => format!(
+                "Ви не можете вмістити {obj} у {container}.",
+                obj = crate::acc(obj),
+                container = crate::acc(container)
+            ),
         }
     }
 
@@ -51,7 +55,10 @@ impl Messages {
                 format!("As you put {doname} inside, you are blasted by a magical explosion!")
             }
             Locale::Uk => {
-                format!("Щойно ви кладете {doname} всередину, вас вражає магічний вибух!")
+                format!(
+                    "Щойно ви кладете {doname} всередину, вас вражає магічний вибух!",
+                    doname = crate::acc(doname)
+                )
             }
         }
     }

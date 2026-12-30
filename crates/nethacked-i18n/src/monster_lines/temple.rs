@@ -160,7 +160,10 @@ impl Messages {
     pub fn displaced_image_no_fool(who: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Your displaced image doesn't fool {who}!"),
-            Locale::Uk => format!("Ваш зміщений образ не обманює {who}!"),
+            Locale::Uk => format!(
+                "Ваш зміщений образ не обманює {who}!",
+                who = crate::acc(who)
+            ),
         }
     }
 
@@ -299,7 +302,10 @@ impl Messages {
             (Locale::En, GodRoar::Profane) => {
                 format!("{god} roars:  \"Thou dost profane my shrine!\"")
             }
-            (Locale::Uk, GodRoar::Suffer) => format!("{god} гнівно реве: «Ти страждатимеш!»"),
+            (Locale::Uk, GodRoar::Suffer) => format!(
+                "{} гнівно реве: «Ти страждатимеш!»",
+                crate::capitalize_first(god)
+            ),
             (Locale::Uk, GodRoar::Servant) => {
                 format!(
                     "Голос {} гримить: «Як смієш ти кривдити мого слугу!»",
@@ -307,7 +313,10 @@ impl Messages {
                 )
             }
             (Locale::Uk, GodRoar::Profane) => {
-                format!("{god} реве: «Ти оскверняєш мою святиню!»")
+                format!(
+                    "{} реве: «Ти оскверняєш мою святиню!»",
+                    crate::capitalize_first(god)
+                )
             }
         }
     }

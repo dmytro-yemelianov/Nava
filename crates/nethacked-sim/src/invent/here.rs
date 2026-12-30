@@ -56,7 +56,7 @@ impl SimulationWorld {
 
     /// [`Self::look_here`], and the place among `events` at which its window opens.
     // C: invent.c look_here
-    fn look_with_window(
+    pub fn look_with_window(
         &mut self,
         obj_cnt: usize,
         flags: LookHere,

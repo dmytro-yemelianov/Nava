@@ -337,7 +337,10 @@ impl Messages {
         let steed = mon_nam(steed, locale);
         match locale {
             Locale::En => format!("You are already sitting on {steed}."),
-            Locale::Uk => format!("Ви вже сидите верхи: {steed}."),
+            Locale::Uk => format!(
+                "Ви вже сидите верхи на {steed}.",
+                steed = crate::loc_(&steed)
+            ),
         }
     }
 
@@ -357,8 +360,13 @@ impl Messages {
         match (locale, coils) {
             (Locale::En, true) => format!("You coil up around {the_obj}."),
             (Locale::En, false) => format!("You sit on {the_obj}."),
-            (Locale::Uk, true) => format!("Ви згортаєтеся довкола: {the_obj}."),
-            (Locale::Uk, false) => format!("Ви сідаєте на: {the_obj}."),
+            (Locale::Uk, true) => format!(
+                "Ви згортаєтеся довкола {the_obj}.",
+                the_obj = crate::gnt(the_obj)
+            ),
+            (Locale::Uk, false) => {
+                format!("Ви сідаєте на {the_obj}.", the_obj = crate::acc(the_obj))
+            }
         }
     }
 
@@ -437,7 +445,7 @@ impl Messages {
     pub fn sit_on_the(what: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You sit on the {what}."),
-            Locale::Uk => format!("Ви сідаєте на {}.", seat_uk(what)),
+            Locale::Uk => format!("Ви сідаєте на {}.", crate::acc(seat_uk(what))),
         }
     }
 
@@ -445,7 +453,7 @@ impl Messages {
     pub fn fun_sitting(what: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Having fun sitting on the {what}?"),
-            Locale::Uk => format!("Весело сідати на {}?", seat_uk(what)),
+            Locale::Uk => format!("Весело сідати на {}?", crate::acc(seat_uk(what))),
         }
     }
 }

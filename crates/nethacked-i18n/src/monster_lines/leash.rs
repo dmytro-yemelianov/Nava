@@ -162,8 +162,10 @@ impl Messages {
         match (locale, tie) {
             (Locale::En, true) => format!("You slip the leash around {your}{who}."),
             (Locale::En, false) => format!("You remove the leash from {your}{who}."),
-            (Locale::Uk, true) => format!("Ви надягаєте повідець: {who}."),
-            (Locale::Uk, false) => format!("Ви знімаєте повідець: {who}."),
+            (Locale::Uk, true) => {
+                format!("Ви надягаєте повідець на {who}.", who = crate::acc(who))
+            }
+            (Locale::Uk, false) => format!("Ви знімаєте повідець з {who}.", who = crate::gnt(who)),
         }
     }
 
@@ -331,13 +333,22 @@ fn no_leash_uk(why: NoLeash) -> String {
     use NoLeash::*;
     match why {
         Inside(who, LeashedTo::Nothing) => {
-            format!("Ви не можете надягнути повідець зсередини: {who}.")
+            format!(
+                "Ви не можете надягнути повідець на {who} зсередини.",
+                who = crate::acc(who)
+            )
         }
         Inside(who, LeashedTo::Engulfer) => {
-            format!("Ви не можете зняти повідець зсередини: {who}.")
+            format!(
+                "Ви не можете зняти повідець з {who} зсередини.",
+                who = crate::gnt(who)
+            )
         }
         Inside(who, LeashedTo::Another) => {
-            format!("Ви не можете нікого відв\u{2bc}язати зсередини: {who}.")
+            format!(
+                "Ви не можете відвʼязати {who} зсередини.",
+                who = crate::acc(who)
+            )
         }
         TooMany => "Ви не можете взяти на повідець більше улюбленців.".into(),
         Yourself => "Взяти на повідець себе?  Дуже смішно...".into(),
@@ -346,13 +357,19 @@ fn no_leash_uk(why: NoLeash) -> String {
         Something { tied: true } => "Вам не вдається щось відв\u{2bc}язати.".into(),
         Wild { who, tied: false } => format!("{who} не дається на повідець!"),
         Wild { who, tied: true } => format!("{who} не на повідку!"),
-        Already(who) => format!("Уже на повідку: {}.", who.unwrap_or("ця істота")),
+        Already(who) => format!(
+            "{} вже на повідку.",
+            crate::capitalize_first(who.unwrap_or("ця істота"))
+        ),
         FallsOff => "Повідець просто спаде.".into(),
         NoExtremities(who) => format!("{who} не має кінцівок, на яких тримався б повідець."),
         WontFit {
             who, tail: true, ..
-        } => format!("Повідець не налазить на хвіст: {who}."),
-        WontFit { who, .. } => format!("Повідець не налазить: {who}."),
+        } => format!(
+            "Повідець не налазить на хвіст {who}.",
+            who = crate::gnt(who)
+        ),
+        WontFit { who, .. } => format!("Повідець не налазить на {who}.", who = crate::acc(who)),
         OtherCreature => "Цей повідець не на тій істоті.".into(),
         Cursed => "Повідець не знімається!".into(),
     }
@@ -361,7 +378,10 @@ fn no_leash_uk(why: NoLeash) -> String {
 fn leash_line_uk(line: LeashLine) -> String {
     use LeashLine::*;
     match line {
-        Chokes(who) => format!("Ваш повідець душить на смерть: {who}!"),
+        Chokes(who) => format!(
+            "Ваш повідець душить на смерть {who}!",
+            who = crate::acc(who)
+        ),
         Choked(who) => format!("{who} задихається від повідка!"),
         SnapsLoose(who) => format!("{who} зривається з повідка!"),
         Pulled => "Ви тягнете за повідець.".into(),
@@ -389,7 +409,10 @@ fn whistle_line_uk(line: WhistleLine) -> String {
     use WhistleLine::*;
     match line {
         Incapable => "Ви не здатні скористатися свистком.".into(),
-        Bubbles(whistle) => format!("Ви пускаєте бульбашки крізь {whistle}."),
+        Bubbles(whistle) => format!(
+            "Ви пускаєте бульбашки крізь {whistle}.",
+            whistle = crate::acc(whistle)
+        ),
         Tickles(_) => "Ви відчуваєте, як порив повітря лоскоче вам ніс.".into(),
         Tin { shrill: true } => "Ви видаєте пронизливий свист.".into(),
         Tin { shrill: false } => "Ви видаєте високий свист.".into(),

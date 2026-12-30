@@ -6,7 +6,7 @@ use super::games::Games;
 use super::tools;
 use crate::player::Performed;
 use crate::tape::Op;
-use crate::Turn;
+use crate::{Outcome, Turn};
 
 const OVER: &str = "The game is over.";
 
@@ -25,6 +25,21 @@ fn answers(args: &Args) -> Vec<Option<String>> {
 
 fn value(turn: &Turn) -> Result<Value, String> {
     serde_json::to_value(turn).map_err(|e| e.to_string())
+}
+
+/// The pack's rows with the charges of a wand or a tool under their own name.
+fn charged(mut rows: Value) -> Value {
+    for row in rows.as_array_mut().into_iter().flatten() {
+        // C: objnam.c doname writes charges as `(recharged:charges)`
+        let text = row["text"].as_str().unwrap_or_default();
+        let number = row["enchantment"].as_i64();
+        let charges = number.filter(|n| text.contains(&format!(":{n})")));
+        if charges.is_some() {
+            row["enchantment"] = Value::Null;
+        }
+        row["charges"] = json!(charges);
+    }
+    rows
 }
 
 /// The square `x`, `y` of a call.
@@ -51,7 +66,10 @@ impl Games {
     pub(crate) fn call(&mut self, name: &str, args: &Args) -> Result<Value, String> {
         tools::check(name, args)?;
         match name {
-            "new_game" => value(&self.begin(args)?),
+            "new_game" => {
+                let turn = self.begin(args)?;
+                self.reply(&turn, true)
+            }
             "command" | "answer" => self.play(name, args),
             "observe" => self.observe(text(args, "game")),
             "look_at" => self.look_at(args),
@@ -65,13 +83,26 @@ impl Games {
             "set_option" => self.set_option(args),
             "branch_game" => {
                 let turn = args.get("turn").and_then(Value::as_u64).unwrap_or_default();
-                value(&self.branch(text(args, "game"), turn)?)
+                let turn = self.branch(text(args, "game"), turn)?;
+                self.reply(&turn, true)
             }
             "list_games" => Ok(self.list()),
             "stage" => self.stage(args),
             "inspect_tile" => self.inspect_tile(args),
             _ => Err(format!("Unknown tool: {name}")),
         }
+    }
+
+    /// The reply of `turn` as its client is given it, the whole state when `full`.
+    fn reply(&mut self, turn: &Turn, full: bool) -> Result<Value, String> {
+        let mut reply = value(turn)?;
+        let sent = self.sent.entry(turn.game.clone()).or_default();
+        sent.present(&mut reply, full, &turn.level);
+        // a game that is closed is sent whole when it is opened again
+        if turn.outcome == Outcome::Saved {
+            self.sent.remove(&turn.game);
+        }
+        Ok(reply)
     }
 
     fn play(&mut self, name: &str, args: &Args) -> Result<Value, String> {
@@ -99,17 +130,23 @@ impl Games {
         };
         turn.messages.extend(warning);
         self.after_play(id, &mut turn)?;
-        value(&turn)
+        self.reply(&turn, false)
     }
 
     fn observe(&mut self, id: &str) -> Result<Value, String> {
         let game = self.get(id)?;
-        if let Some(last) = game.meta.last.clone() {
-            return Ok(last);
-        }
-        let mut turn = game.seat.observe();
-        turn.put_first(Vec::new(), std::mem::take(&mut game.greeting));
-        value(&turn)
+        let level = game.seat.session_mut().view().level_key();
+        let mut reply = match game.meta.last.clone() {
+            Some(last) => last,
+            None => {
+                let mut turn = game.seat.observe();
+                turn.put_first(Vec::new(), std::mem::take(&mut game.greeting));
+                value(&turn)?
+            }
+        };
+        let sent = self.sent.entry(id.to_string()).or_default();
+        sent.present(&mut reply, true, &level);
+        Ok(reply)
     }
 
     fn look_at(&mut self, args: &Args) -> Result<Value, String> {
@@ -121,7 +158,7 @@ impl Games {
 
     fn inventory(&mut self, id: &str) -> Result<Value, String> {
         let rows = self.get(id)?.seat.inventory();
-        Ok(json!({ "game": id, "rows": without(rows, "index") }))
+        Ok(json!({ "game": id, "rows": charged(without(rows, "index")) }))
     }
 
     fn discoveries(&mut self, id: &str) -> Result<Value, String> {
@@ -190,7 +227,7 @@ impl Games {
         };
         turn.messages.extend(warning);
         self.write(id)?;
-        value(&turn)
+        self.reply(&turn, false)
     }
 
     fn inspect_tile(&mut self, args: &Args) -> Result<Value, String> {

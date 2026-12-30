@@ -1,8 +1,8 @@
 //! The headers of 2026-07-28, which repeat what the body says so that a middle box can
 //! read it: a request whose headers and body differ is refused.
 
+use crate::rpc::RpcRequest;
 use axum::http::HeaderMap;
-use nethacked_agent::rpc::RpcRequest;
 use serde_json::Value;
 
 use crate::protocol::version_of;

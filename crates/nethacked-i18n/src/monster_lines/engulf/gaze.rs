@@ -46,7 +46,10 @@ impl Messages {
                 "The gaze is reflected away by {} {what}{end}",
                 s_suffix(&whose)
             ),
-            Locale::Uk => format!("Погляд відбивається від: {what} ({whose}){end}"),
+            Locale::Uk => format!(
+                "Погляд відбивається від {} ({whose}){end}",
+                crate::gnt(what),
+            ),
         }
     }
 
@@ -87,7 +90,7 @@ impl Messages {
         let whom = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("You meet {} gaze.", s_suffix(&whom)),
-            Locale::Uk => format!("Ви зустрічаєте погляд: {whom}."),
+            Locale::Uk => format!("Ви зустрічаєте погляд {whom}.", whom = crate::gnt(&whom)),
         }
     }
 
@@ -114,7 +117,7 @@ impl Messages {
         let whom = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("You are blinded by {} radiance!", s_suffix(&whom)),
-            Locale::Uk => format!("Вас засліплює сяйво: {whom}!"),
+            Locale::Uk => format!("Вас засліплює сяйво {whom}!", whom = crate::gnt(&whom)),
         }
     }
 
@@ -173,8 +176,11 @@ impl Messages {
             }
             Locale::Uk => {
                 let whom = whom.unwrap_or_else(|| "щось".into());
-                let toward = if blinded { "у бік" } else { "на" };
-                format!("{who} дивиться {toward}: {whom}...")
+                let (toward, whom) = match blinded {
+                    true => ("у бік", crate::gnt(whom)),
+                    false => ("на", crate::acc(whom)),
+                };
+                format!("{who} дивиться {toward} {whom}...")
             }
         }
     }

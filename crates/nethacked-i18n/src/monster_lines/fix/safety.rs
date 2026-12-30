@@ -29,7 +29,7 @@ impl Messages {
                 "Are you waiting to get hit?  Use 'm' prefix to force a no-op (to rest)."
             }
             (Locale::Uk, SafeCmd::Search) => {
-                "Ви вже знайшли монстра.  Префікс 'm' змусить шукати ще раз."
+                "Ви вже знайшли чудовисько.  Префікс 'm' змусить шукати ще раз."
             }
             (Locale::Uk, SafeCmd::Wait) => {
                 "Чекаєте, поки вас ударять?  Префікс 'm' змусить нічого не робити (відпочити)."

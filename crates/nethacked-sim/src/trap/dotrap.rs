@@ -285,7 +285,7 @@ impl SimulationWorld {
 
     /// The line of what a monster in a trap does, when it is seen.
     fn mon_says(
-        &self,
+        &mut self,
         mon: ActorId,
         line: impl Fn(&nethacked_i18n::monnam::MonsterView, nethacked_types::Locale) -> String,
         events: &mut Vec<GameEvent>,

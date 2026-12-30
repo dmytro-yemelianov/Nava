@@ -65,16 +65,25 @@ impl Deal {
             _ => "",
         };
         match self {
-            Deal::PaidFor => format!("заплатили за {it}: {amt} {zm}."),
-            Deal::Bought => format!("купили {it} за {amt} {zm}."),
-            Deal::Traded(_) => format!("обміняли {it} на {amt} {zm} {additional}кредиту."),
+            Deal::PaidFor => format!("заплатили за {it}: {amt} {zm}.", it = crate::acc(it)),
+            Deal::Bought => format!("купили {it} за {amt} {zm}.", it = crate::acc(it)),
+            Deal::Traded(_) => format!(
+                "обміняли {it} на {amt} {zm} {additional}кредиту.",
+                it = crate::acc(it)
+            ),
             Deal::RelinquishForCredit(_) => {
-                format!("поступаєтеся: {it}, і отримуєте {amt} {zm} {additional}кредиту.")
+                format!(
+                    "поступаєтеся {it} і отримуєте {amt} {zm} {additional}кредиту.",
+                    it = crate::ins(it)
+                )
             }
             Deal::SoldSomeInside => format!("продали дещо з умісту ({it}) за {amt} {zm}."),
-            Deal::Sold => format!("продали {it} за {amt} {zm}."),
+            Deal::Sold => format!("продали {it} за {amt} {zm}.", it = crate::acc(it)),
             Deal::Relinquish => {
-                format!("поступаєтеся: {it}, і отримуєте {amt} {zm} відшкодування.")
+                format!(
+                    "поступаєтеся {it} і отримуєте {amt} {zm} відшкодування.",
+                    it = crate::ins(it)
+                )
             }
         }
     }
@@ -186,7 +195,10 @@ impl Messages {
                     (true, false) => "жодну з речей рахунку",
                     (false, false) => "річ із вашого рахунку",
                 };
-                format!("У вас не досить золота, щоб купити {what}.")
+                format!(
+                    "У вас не досить золота, щоб сплатити за {what}.",
+                    what = crate::acc(what)
+                )
             }
         }
     }
@@ -258,7 +270,10 @@ impl Messages {
             Locale::Uk => {
                 let seem = if seem { ", здається," } else { "" };
                 let credit = if credit { " чи кредиту" } else { "" };
-                format!("У вас{seem} не досить золота{credit}, щоб заплатити за {item}.")
+                format!(
+                    "У вас{seem} не досить золота{credit}, щоб заплатити за {item}.",
+                    item = crate::acc(item)
+                )
             }
         }
     }

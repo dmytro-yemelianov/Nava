@@ -11,8 +11,8 @@ impl Messages {
         match (locale, destroy) {
             (Locale::En, false) => format!("You kill {who}!"),
             (Locale::En, true) => format!("You destroy {who}!"),
-            (Locale::Uk, false) => format!("Ви вбиваєте: {who}!"),
-            (Locale::Uk, true) => format!("Ви знищуєте: {who}!"),
+            (Locale::Uk, false) => format!("Ви вбиваєте {who}!", who = crate::acc(who)),
+            (Locale::Uk, true) => format!("Ви знищуєте {who}!", who = crate::acc(who)),
         }
     }
 

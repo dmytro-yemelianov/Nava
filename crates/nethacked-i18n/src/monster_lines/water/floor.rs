@@ -22,7 +22,11 @@ impl Messages {
     pub fn you_push_into(the_boulder: &str, what: WaterPlace, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You push {the_boulder} into the {}.", what.en()),
-            Locale::Uk => format!("Ви зіштовхуєте {the_boulder} у {}.", what.acc()),
+            Locale::Uk => format!(
+                "Ви зіштовхуєте {the_boulder} у {}.",
+                what.acc(),
+                the_boulder = crate::acc(the_boulder)
+            ),
         }
     }
 
@@ -40,9 +44,15 @@ impl Messages {
                 what.en()
             ),
             Locale::Uk if fills => {
-                format!("Гучний сплеск: {the_boulder} заповнює {}.", what.acc())
+                format!(
+                    "Гучний сплеск: {the_boulder} заповнює {}.",
+                    crate::acc(what.acc())
+                )
             }
-            Locale::Uk => format!("Гучний сплеск: {the_boulder} падає у {}.", what.acc()),
+            Locale::Uk => format!(
+                "Гучний сплеск: {the_boulder} падає у {}.",
+                crate::acc(what.acc())
+            ),
         }
     }
 

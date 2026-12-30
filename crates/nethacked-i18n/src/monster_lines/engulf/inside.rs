@@ -44,10 +44,10 @@ impl Messages {
             (Locale::En, Inside::Interior) => format!("{} interior", s_suffix(&name)),
             (Locale::En, Inside::Entrails) => format!("{} entrails", s_suffix(&name)),
             (Locale::En, Inside::Currents) => format!("{} currents", s_suffix(&name)),
-            (Locale::Uk, Inside::Stomach) => format!("шлунок ({name})"),
-            (Locale::Uk, Inside::Interior) => format!("нутро ({name})"),
-            (Locale::Uk, Inside::Entrails) => format!("нутрощі ({name})"),
-            (Locale::Uk, Inside::Currents) => format!("вихори ({name})"),
+            (Locale::Uk, Inside::Stomach) => format!("шлунок {name}", name = crate::gnt(&name)),
+            (Locale::Uk, Inside::Interior) => format!("нутро {name}", name = crate::gnt(&name)),
+            (Locale::Uk, Inside::Entrails) => format!("нутрощі {name}", name = crate::gnt(&name)),
+            (Locale::Uk, Inside::Currents) => format!("вихори {name}", name = crate::gnt(&name)),
         }
     }
 
@@ -91,7 +91,7 @@ impl Messages {
     pub fn cant_pick_up(what: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You can't pick {what} up."),
-            Locale::Uk => format!("Ви не можете підібрати {what}."),
+            Locale::Uk => format!("Ви не можете підібрати {what}.", what = crate::acc(what)),
         }
     }
 
@@ -99,7 +99,11 @@ impl Messages {
     pub fn drop_into(what: &str, into: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You drop {what} into {into}."),
-            Locale::Uk => format!("Ви кидаєте {what} у {into}."),
+            Locale::Uk => format!(
+                "Ви кидаєте {what} у {into}.",
+                what = crate::acc(what),
+                into = crate::acc(into)
+            ),
         }
     }
 
@@ -107,7 +111,7 @@ impl Messages {
     pub fn gold_disappears_into(into: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("The gold disappears into {into}."),
-            Locale::Uk => format!("Золото зникає в {into}."),
+            Locale::Uk => format!("Золото зникає в {into}.", into = crate::loc_(into)),
         }
     }
 
@@ -116,7 +120,11 @@ impl Messages {
     pub fn vanishes_into(o: &ObjView, whose: Whose, into: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{} into {into}.", tobjnam(o, whose, Some("vanish"), locale)),
-            Locale::Uk => format!("{} зникає в {into}.", tobjnam(o, whose, None, locale)),
+            Locale::Uk => format!(
+                "{} зникає в {into}.",
+                tobjnam(o, whose, None, locale),
+                into = crate::loc_(into)
+            ),
         }
     }
 
@@ -139,7 +147,7 @@ impl Messages {
             }
             Locale::Uk => {
                 let what = capitalize_first(what.unwrap_or("щось"));
-                format!("{what} падає в {into}.")
+                format!("{what} падає в {into}.", into = crate::acc(into))
             }
         }
     }
@@ -172,7 +180,7 @@ impl Messages {
     pub fn you_release(mon: &MonsterView, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You release {}.", mon_nam(mon, locale)),
-            Locale::Uk => format!("Ви відпускаєте {}.", mon_nam(mon, locale)),
+            Locale::Uk => format!("Ви відпускаєте {}.", crate::acc(mon_nam(mon, locale))),
         }
     }
 
@@ -186,7 +194,7 @@ impl Messages {
                     "husk" => "оболонки",
                     _ => "нічого",
                 };
-                format!("Ви спливаєте від {from}.")
+                format!("Ви спливаєте від {from}.", from = crate::gnt(from))
             }
         }
     }
@@ -195,7 +203,10 @@ impl Messages {
     pub fn spiral_up_into(mon: &MonsterView, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You spiral up into {}.", mon_nam(mon, locale)),
-            Locale::Uk => format!("Ви по спіралі здіймаєтеся в {}.", mon_nam(mon, locale)),
+            Locale::Uk => format!(
+                "Ви по спіралі здіймаєтеся в {}.",
+                crate::acc(mon_nam(mon, locale))
+            ),
         }
     }
 
@@ -216,7 +227,10 @@ impl Messages {
                 "You aren't able to maintain your hold on {}.",
                 mon_nam(mon, locale)
             ),
-            Locale::Uk => format!("Ви не можете втримати {}.", mon_nam(mon, locale)),
+            Locale::Uk => format!(
+                "Ви не можете втримати {}.",
+                crate::acc(mon_nam(mon, locale))
+            ),
         }
     }
 
@@ -254,7 +268,7 @@ impl Messages {
     pub fn sense_presence_of_monsters(locale: Locale) -> &'static str {
         match locale {
             Locale::En => "You sense the presence of monsters.",
-            Locale::Uk => "Ви відчуваєте присутність монстрів.",
+            Locale::Uk => "Ви відчуваєте присутність чудовиськ.",
         }
     }
 
@@ -298,8 +312,14 @@ impl Messages {
         match (locale, blind) {
             (Locale::En, true) => format!("You try to feel what is lying in {into}."),
             (Locale::En, false) => format!("You look around to see what is lying in {into}."),
-            (Locale::Uk, true) => format!("Ви намагаєтеся намацати, що лежить у {into}."),
-            (Locale::Uk, false) => format!("Ви роззираєтеся, щоб побачити, що лежить у {into}."),
+            (Locale::Uk, true) => format!(
+                "Ви намагаєтеся намацати, що лежить у {into}.",
+                into = crate::loc_(into)
+            ),
+            (Locale::Uk, false) => format!(
+                "Ви роззираєтеся, щоб побачити, що лежить у {into}.",
+                into = crate::loc_(into)
+            ),
         }
     }
 

@@ -191,7 +191,9 @@ impl SimulationWorld {
             let line = if ammo {
                 Messages::mon_misfires(&view, self.locale)
             } else {
-                let slips = self.tobjnam_observe(single, Some("slip"));
+                // Ukrainian has its own verb, agreed with the name
+                let verb = (self.locale == nethacked_i18n::Locale::En).then_some("slip");
+                let slips = self.tobjnam_observe(single, verb);
                 Messages::missile_slips(&slips, &view, self.locale)
             };
             say(events, &line);

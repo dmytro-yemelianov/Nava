@@ -127,8 +127,8 @@ pub(crate) fn summary(w: &SimulationWorld, end: &GameEnd) -> Vec<String> {
         vec![Messages::ended_beyond(how, dlevel < 0, end.score, loc)]
     } else {
         let dungeon = match w.u_uz() == w.dungeon.topology.astral_level {
-            true => Messages::astral_where(loc),
-            false => Messages::dungeon_name(dnum(w.current_branch), loc),
+            true => Messages::astral_at(loc),
+            false => Messages::dungeon_at(dnum(w.current_branch), loc),
         };
         let single =
             w.current_branch == BranchId::ElementalPlanes || w.single_level_branch(w.u_uz());

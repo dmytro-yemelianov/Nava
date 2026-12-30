@@ -180,7 +180,7 @@ impl Messages {
     pub fn using_tool_on_tin(tool: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Using {tool} you try to open the tin."),
-            Locale::Uk => format!("Ви намагаєтеся відкрити бляшанку. Знаряддя: {tool}."),
+            Locale::Uk => format!("Ви намагаєтеся відкрити бляшанку {}.", crate::ins(tool)),
         }
     }
 
@@ -210,7 +210,7 @@ impl Messages {
         };
         match locale {
             Locale::En => format!("It smells like {what}."),
-            Locale::Uk => format!("Пахне так: {what}."),
+            Locale::Uk => format!("Пахне, як {what}."),
         }
     }
 
@@ -274,9 +274,15 @@ impl Messages {
                 "Tinning {} without wearing gloves is a fatal mistake...",
                 an(corpse)
             ),
-            (Locale::Uk, true) => format!("Ви консервуєте без рукавичок: {corpse}."),
+            (Locale::Uk, true) => format!(
+                "Ви консервуєте {corpse} без рукавичок.",
+                corpse = crate::acc(corpse)
+            ),
             (Locale::Uk, false) => {
-                format!("Консервувати без рукавичок ({corpse}) - фатальна помилка...")
+                format!(
+                    "Консервувати {corpse} без рукавичок — фатальна помилка...",
+                    corpse = crate::acc(corpse)
+                )
             }
         }
     }
@@ -285,7 +291,10 @@ impl Messages {
     pub fn cannot_pick_up_tin(tin: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You make, but cannot pick up, {tin}."),
-            Locale::Uk => format!("Ви зробили, але не можете підняти: {tin}."),
+            Locale::Uk => format!(
+                "Ви зробили, але не можете підняти {tin}.",
+                tin = crate::acc(tin)
+            ),
         }
     }
 }

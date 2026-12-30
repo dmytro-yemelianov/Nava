@@ -232,8 +232,16 @@ impl Messages {
                 };
                 format!("{first}{name} {}!", vtense(Some(name), "explode"))
             }
-            Locale::Uk if exploded => format!("Ще одне вибухає: {name}!"),
-            Locale::Uk => format!("Вибухає: {name}!"),
+            Locale::Uk if exploded => format!(
+                "{} теж {}!",
+                crate::capitalize_first(name),
+                crate::many(name, "вибухає", "вибухають")
+            ),
+            Locale::Uk => format!(
+                "{} {}!",
+                crate::capitalize_first(name),
+                crate::many(name, "вибухає", "вибухають")
+            ),
         }
     }
 
@@ -251,10 +259,14 @@ impl Messages {
         match (locale, gets) {
             (Locale::En, true) => format!("Some {} gets into your {box_}!", water.en()),
             (Locale::En, false) => format!("The {} cannot get into your {box_}.", water.en()),
-            (Locale::Uk, true) => water.line_uk(format!("Всередину ({box_}) затікає вода!")),
-            (Locale::Uk, false) => {
-                water.line_uk(format!("Вода не може потрапити всередину ({box_})."))
-            }
+            (Locale::Uk, true) => water.line_uk(format!(
+                "Всередину {box_} затікає вода!",
+                box_ = crate::gnt(box_)
+            )),
+            (Locale::Uk, false) => water.line_uk(format!(
+                "Вода не може потрапити всередину {box_}.",
+                box_ = crate::gnt(box_)
+            )),
         }
     }
 
@@ -263,7 +275,13 @@ impl Messages {
         match (locale, plural) {
             (Locale::En, _) => format!("Your {item} {}.", vtense(Some(item), "fade")),
             (Locale::Uk, true) => format!("Ваші {item} вицвітають."),
-            (Locale::Uk, false) => format!("Ваш предмет вицвітає: {item}."),
+            (Locale::Uk, false) => format!(
+                "{} вицвітає.",
+                crate::capitalize_first(&crate::declension::yours(
+                    item,
+                    crate::imagined::Case::Nominative
+                ))
+            ),
         }
     }
 
@@ -274,8 +292,20 @@ impl Messages {
                 format!("Your {item} {} further.", vtense(Some(item), "dilute"))
             }
             (Locale::En, false) => format!("Your {item} {}.", vtense(Some(item), "dilute")),
-            (Locale::Uk, true) => format!("Розбавляється ще більше: {item}."),
-            (Locale::Uk, false) => format!("Розбавляється: {item}."),
+            (Locale::Uk, true) => format!(
+                "{} розбавляються ще більше.",
+                crate::capitalize_first(&crate::declension::yours(
+                    item,
+                    crate::imagined::Case::Nominative
+                ))
+            ),
+            (Locale::Uk, false) => format!(
+                "{} розбавляється.",
+                crate::capitalize_first(&crate::declension::yours(
+                    item,
+                    crate::imagined::Case::Nominative
+                ))
+            ),
         }
     }
 

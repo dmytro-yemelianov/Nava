@@ -45,7 +45,7 @@ impl BodyBlow {
             BodyBlow::Touch => ("торкаєтеся", "Ваш дотик проходить"),
             BodyBlow::Claws => ("дряпаєте", "Ваші пазурі проходять"),
             BodyBlow::Tentacles => ("обвиваєте", "Ваші щупальця проходять"),
-            BodyBlow::Kick => ("копаєте", "Ваш копняк проходить"),
+            BodyBlow::Kick => ("б'єте ногою", "Ваш копняк проходить"),
             BodyBlow::HeadButt => ("буцаєте", "Ваш удар головою проходить"),
             BodyBlow::Bite => ("кусаєте", "Ваш укус проходить"),
             BodyBlow::Sting => ("жалите", "Ваше жало проходить"),
@@ -92,7 +92,7 @@ impl Messages {
     pub fn you_strike_with_body(blow: BodyBlow, whom: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You {} {whom}.", blow.en()),
-            Locale::Uk => format!("Ви {} {whom}.", blow.uk().0),
+            Locale::Uk => format!("Ви {} {whom}.", blow.uk().0, whom = crate::acc(whom)),
         }
     }
 
@@ -101,7 +101,7 @@ impl Messages {
     pub fn your_tentacles_suck(whom: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Your tentacles suck {whom}."),
-            Locale::Uk => format!("Ваші щупальця висмоктують {whom}."),
+            Locale::Uk => format!("Ваші щупальця висмоктують {whom}.", whom = crate::acc(whom)),
         }
     }
 
@@ -113,7 +113,11 @@ impl Messages {
                 let pass = vtense(Some(blow.en()), "pass");
                 format!("Your {} {pass} harmlessly through {whom}.", blow.en())
             }
-            Locale::Uk => format!("{} крізь {whom}, не завдавши шкоди.", blow.uk().1),
+            Locale::Uk => format!(
+                "{} крізь {whom}, не завдавши шкоди.",
+                blow.uk().1,
+                whom = crate::acc(whom)
+            ),
         }
     }
 
@@ -122,7 +126,10 @@ impl Messages {
     pub fn kick_passes_through(whom: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Your kick passes harmlessly through {whom}."),
-            Locale::Uk => format!("Ваш копняк проходить крізь {whom}, не завдавши шкоди."),
+            Locale::Uk => format!(
+                "Ваш копняк проходить крізь {whom}, не завдавши шкоди.",
+                whom = crate::acc(whom)
+            ),
         }
     }
 
@@ -151,7 +158,7 @@ impl Messages {
                 } else {
                     "звабливо"
                 };
-                format!("Ви {how} {act} {whom}.")
+                format!("Ви {how} {act} {whom}.", whom = crate::acc(whom))
             }
         }
     }
@@ -162,8 +169,8 @@ impl Messages {
         match (locale, byhand) {
             (Locale::En, true) => format!("You grasp {whom}{end}"),
             (Locale::En, false) => format!("You hug {whom}{end}"),
-            (Locale::Uk, true) => format!("Ви стискаєте {whom}{end}"),
-            (Locale::Uk, false) => format!("Ви обіймаєте {whom}{end}"),
+            (Locale::Uk, true) => format!("Ви стискаєте {whom}{end}", whom = crate::acc(whom)),
+            (Locale::Uk, false) => format!("Ви обіймаєте {whom}{end}", whom = crate::acc(whom)),
         }
     }
 
@@ -173,9 +180,15 @@ impl Messages {
         match (locale, byhand) {
             (Locale::En, true) => format!("Your grasp passes harmlessly through {whom}."),
             (Locale::En, false) => format!("Your hug passes harmlessly through {whom}."),
-            (Locale::Uk, true) => format!("Ваша хватка проходить крізь {whom}, не завдавши шкоди."),
+            (Locale::Uk, true) => format!(
+                "Ваша хватка проходить крізь {whom}, не завдавши шкоди.",
+                whom = crate::acc(whom)
+            ),
             (Locale::Uk, false) => {
-                format!("Ваші обійми проходять крізь {whom}, не завдавши шкоди.")
+                format!(
+                    "Ваші обійми проходять крізь {whom}, не завдавши шкоди.",
+                    whom = crate::acc(whom)
+                )
             }
         }
     }
@@ -212,7 +225,7 @@ impl Messages {
     pub fn you_grab(whom: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You grab {whom}!"),
-            Locale::Uk => format!("Ви хапаєте {whom}!"),
+            Locale::Uk => format!("Ви хапаєте {whom}!", whom = crate::acc(whom)),
         }
     }
 
@@ -221,7 +234,10 @@ impl Messages {
     pub fn surrounding_is_harmless(whom: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Your attempt to surround {whom} is harmless."),
-            Locale::Uk => format!("Ваша спроба оточити {whom} не завдає шкоди."),
+            Locale::Uk => format!(
+                "Ваша спроба оточити {whom} не завдає шкоди.",
+                whom = crate::acc(whom)
+            ),
         }
     }
 
@@ -232,8 +248,12 @@ impl Messages {
         match (locale, blinded) {
             (Locale::En, true) => format!("{who} is blinded by your flash of light!"),
             (Locale::En, false) => format!("{who} is affected by your flash of light!"),
-            (Locale::Uk, true) => format!("Ваш спалах світла засліплює: {who}!"),
-            (Locale::Uk, false) => format!("Ваш спалах світла вражає: {who}!"),
+            (Locale::Uk, true) => {
+                format!("Ваш спалах світла засліплює {who}!", who = crate::acc(who))
+            }
+            (Locale::Uk, false) => {
+                format!("Ваш спалах світла вражає {who}!", who = crate::acc(who))
+            }
         }
     }
 
@@ -306,7 +326,7 @@ impl Messages {
     pub fn you_joust(whom: &str, end: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You joust {whom}{end}"),
-            Locale::Uk => format!("Ви тараните списом {whom}{end}"),
+            Locale::Uk => format!("Ви тараните списом {whom}{end}", whom = crate::acc(whom)),
         }
     }
 
@@ -345,7 +365,10 @@ impl Messages {
                 };
                 format!("{who} {pass} harmlessly through {target}.")
             }
-            Locale::Uk => format!("{what}: проходить крізь {target}, не завдавши шкоди."),
+            Locale::Uk => format!(
+                "{what}: проходить крізь {target}, не завдавши шкоди.",
+                target = crate::acc(target)
+            ),
         }
     }
 

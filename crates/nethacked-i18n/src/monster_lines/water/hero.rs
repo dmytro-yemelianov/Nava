@@ -14,8 +14,8 @@ impl Messages {
         match (locale, plunge) {
             (Locale::En, true) => format!("You plunge into the {}{end}", what.en()),
             (Locale::En, false) => format!("You fall into the {}{end}", what.en()),
-            (Locale::Uk, true) => format!("Ви пірнаєте у {}{end}", what.acc()),
-            (Locale::Uk, false) => format!("Ви падаєте у {}{end}", what.acc()),
+            (Locale::Uk, true) => format!("Ви пірнаєте у {}{end}", crate::acc(what.acc())),
+            (Locale::Uk, false) => format!("Ви падаєте у {}{end}", crate::acc(what.acc())),
         }
     }
 
@@ -84,7 +84,7 @@ impl Messages {
     pub fn anchored_by(what: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You are anchored by the {what}."),
-            Locale::Uk => format!("Вас тримає: {}.", trap_uk(what)),
+            Locale::Uk => format!("Вас тримає {}.", trap_uk(what)),
         }
     }
 
@@ -92,7 +92,7 @@ impl Messages {
     pub fn trapped_in_the(what: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You are trapped in the {what}."),
-            Locale::Uk => format!("Ви застрягли: {}.", trap_uk(what)),
+            Locale::Uk => format!("Ви застрягли в {}.", crate::loc_(trap_uk(what))),
         }
     }
 
@@ -101,7 +101,7 @@ impl Messages {
     pub fn you_avoid_into(stepping: &str, what: WaterPlace, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You avoid {stepping} into the {}.", what.en()),
-            Locale::Uk => format!("Ви остерігаєтеся ступати у {}.", what.acc()),
+            Locale::Uk => format!("Ви остерігаєтеся ступати у {}.", crate::acc(what.acc())),
         }
     }
 
@@ -117,7 +117,7 @@ impl Messages {
     pub fn bridged_with_ice(what: WaterPlace, locale: Locale) -> String {
         match locale {
             Locale::En => format!("The {} is bridged with ice!", what.en()),
-            Locale::Uk => format!("Крига вкриває {}!", what.acc()),
+            Locale::Uk => format!("Крига вкриває {}!", crate::acc(what.acc())),
         }
     }
 
@@ -170,7 +170,10 @@ impl Messages {
                     "lava" => "лави",
                     _ => "землі",
                 };
-                format!("Ви більше не намагаєтеся злетіти з {floor}.")
+                format!(
+                    "Ви більше не намагаєтеся злетіти з {floor}.",
+                    floor = crate::gnt(floor)
+                )
             }
         }
     }
@@ -179,7 +182,7 @@ impl Messages {
     pub fn drops_to_the(surface: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You drop to the {surface}."),
-            Locale::Uk => format!("Ви падаєте на: {}.", crate::surface_uk(surface)),
+            Locale::Uk => format!("Ви падаєте на {}.", crate::acc(crate::surface_uk(surface))),
         }
     }
 }

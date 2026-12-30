@@ -178,6 +178,7 @@ starting_items = [
     { item = "food ration" },
 ]
 ```
+The list stands in place of the role's fixed items. An item that the role has in the original too comes in the original's number and blessing; another one comes alone and uncursed. Without `spe` an item has the enchantment it was made with. What the original draws at random stays: a Wizard's rings and potions, a Monk's spellbook, the chance of a lamp.
 
 ### 5. `i18n/<lang>.toml`
 Flat key-value mappings of English names to translations:

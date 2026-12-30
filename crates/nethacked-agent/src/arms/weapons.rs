@@ -258,7 +258,11 @@ impl AgentSession {
             return Ok(Plan::Queue { steps, shotlimit });
         }
         let dir = match key.map_or_else(|| ask_direction("fire", loc, answers), Ok) {
-            Err(Reply::Ask(p)) => return Err(Reply::Ask(said_first(&lines, p))),
+            Err(Reply::Ask(p)) => {
+                let p = said_first(&lines, p);
+                answers.ahead = lines;
+                return Err(Reply::Ask(p));
+            }
             dir => dir?,
         };
         let Some(dir) = dir else {

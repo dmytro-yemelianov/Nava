@@ -54,6 +54,13 @@ impl SimulationWorld {
         events
     }
 
+    /// Whether C would read no key now: the hero is busy or helpless (`multi < 0`) and no
+    /// question is open.
+    // C: allmain.c moveloop_core
+    pub fn reads_no_key(&self) -> bool {
+        self.hero_helpless() && self.pending.is_none() && self.hero_in_play()
+    }
+
     /// Whether the armor's delay has turns left that can pass now. An open question stops
     /// them, as C waits inside it: its answer comes first.
     pub fn armor_delay_runs(&self) -> bool {

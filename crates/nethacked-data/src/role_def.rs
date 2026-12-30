@@ -43,8 +43,9 @@ pub struct RoleDef {
     pub ac: i32,
     pub speed: u32,
     pub default_alignment: Alignment,
-    /// The fixed items of the role's kit, for packs. The game gives C's kit
-    /// ([`role_kit`](crate::role_kit)) through the simulation's `ini_inv`.
+    /// The fixed items of the role's kit. While a pack leaves them alone the game
+    /// gives C's kit itself ([`role_kit`](crate::role_kit)), else these in place
+    /// of C's fixed items.
     pub starting_items: Vec<StartingItem>,
     pub pantheon: [String; 3],
     pub quest: Option<QuestDef>,

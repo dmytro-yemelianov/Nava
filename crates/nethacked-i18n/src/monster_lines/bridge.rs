@@ -157,7 +157,7 @@ impl Messages {
                     true => "Решітка проходить",
                     false => "Підйомний міст проходить",
                 };
-                format!("{what} крізь ціль: {}!", e_nam(who, locale))
+                format!("{what} крізь {}!", crate::acc(e_nam(who, locale)))
             }
         }
     }
@@ -167,7 +167,7 @@ impl Messages {
     pub fn portcullis_misses(who: Option<&MonsterView>, locale: Locale) -> String {
         match locale {
             Locale::En => format!("The portcullis misses {}!", e_nam(who, locale)),
-            Locale::Uk => format!("Решітка не влучає: {}!", e_nam(who, locale)),
+            Locale::Uk => format!("Решітка не влучає в {}!", crate::acc(e_nam(who, locale))),
         }
     }
 
@@ -206,7 +206,7 @@ impl Messages {
         let who = mon_nam(view, locale);
         match locale {
             Locale::En => format!("Unfortunately for {who}, {he} is still crushed."),
-            Locale::Uk => format!("На жаль, {he} все одно гине: {who}."),
+            Locale::Uk => format!("На жаль для {}, {he} все одно гине.", crate::gnt(&who)),
         }
     }
 

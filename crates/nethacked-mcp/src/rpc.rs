@@ -1,4 +1,4 @@
-//! Shared JSON-RPC 2.0 request parsing and response builders for stdio servers.
+//! JSON-RPC 2.0 request parsing and response builders.
 
 use serde_json::{json, Value};
 
@@ -6,7 +6,6 @@ pub const PARSE_ERROR: i64 = -32700;
 pub const INVALID_REQUEST: i64 = -32600;
 pub const METHOD_NOT_FOUND: i64 = -32601;
 pub const INVALID_PARAMS: i64 = -32602;
-pub const INTERNAL_ERROR: i64 = -32603;
 
 /// A structurally valid JSON-RPC request. `id == None` means notification.
 #[derive(Debug, Clone)]
@@ -53,4 +52,34 @@ pub fn parse_request(line: Result<&str, ()>) -> Result<RpcRequest, Value> {
     })
 }
 
-pub use crate::commands::parse_direction;
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parse_request_classifies_errors() {
+        let e = parse_request(Ok("{not json")).unwrap_err();
+        assert_eq!(e["error"]["code"], PARSE_ERROR);
+        assert!(e["id"].is_null());
+
+        let e = parse_request(Err(())).unwrap_err();
+        assert_eq!(e["error"]["code"], PARSE_ERROR);
+
+        let e = parse_request(Ok(r#"{"jsonrpc":"2.0","id":7}"#)).unwrap_err();
+        assert_eq!(e["error"]["code"], INVALID_REQUEST);
+        assert_eq!(e["id"], 7);
+
+        let e = parse_request(Ok(r#"[1,2]"#)).unwrap_err();
+        assert_eq!(e["error"]["code"], INVALID_REQUEST);
+
+        let r = parse_request(Ok(r#"{"jsonrpc":"2.0","id":0,"method":"ping"}"#)).unwrap();
+        assert_eq!(r.id, Some(json!(0)));
+        assert_eq!(r.method, "ping");
+
+        let r = parse_request(Ok(
+            r#"{"jsonrpc":"2.0","method":"notifications/initialized"}"#,
+        ))
+        .unwrap();
+        assert!(r.id.is_none());
+    }
+}

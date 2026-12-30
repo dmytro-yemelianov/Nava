@@ -67,7 +67,10 @@ impl Messages {
     pub fn bump_into_boulder(boulder: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You bump into a {boulder}.  Ouch!"),
-            Locale::Uk => format!("Ви врізаєтеся у {boulder}.  Ой!"),
+            Locale::Uk => format!(
+                "Ви врізаєтеся у {boulder}.  Ой!",
+                boulder = crate::acc(boulder)
+            ),
         }
     }
 
@@ -98,8 +101,16 @@ impl Messages {
                 format!("You find {mnam} by bumping into {him}.")
             }
             (Locale::En, None) => format!("You bump into {mnam}."),
-            (Locale::Uk, Some(_)) => format!("Ви знаходите {mnam}, врізавшись у нього."),
-            (Locale::Uk, None) => format!("Ви врізаєтеся у {mnam}."),
+            (Locale::Uk, Some(g)) => format!(
+                "Ви знаходите {mnam}, врізавшись у {}.",
+                if matches!(g, Sex::Female) {
+                    "неї"
+                } else {
+                    "нього"
+                },
+                mnam = crate::acc(mnam)
+            ),
+            (Locale::Uk, None) => format!("Ви врізаєтеся у {mnam}.", mnam = crate::acc(mnam)),
         }
     }
 
@@ -126,7 +137,10 @@ impl Messages {
     pub fn pass_right_over(trap: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You pass right over {}.", an(trap)),
-            Locale::Uk => format!("Ви пролітаєте прямо над пасткою: {trap}."),
+            Locale::Uk => format!(
+                "Ви пролітаєте прямо над {}.",
+                crate::ins(crate::t_explain(trap, locale))
+            ),
         }
     }
 
@@ -136,7 +150,7 @@ impl Messages {
             (Locale::En, true) => "You move over some lava.".into(),
             (Locale::En, false) => format!("You move over {}.", an(what)),
             (Locale::Uk, true) => "Ви пролітаєте над лавою.".into(),
-            (Locale::Uk, false) => format!("Ви пролітаєте над {what}."),
+            (Locale::Uk, false) => format!("Ви пролітаєте над {what}.", what = crate::ins(what)),
         }
     }
 
@@ -154,7 +168,7 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} bumps into {other}."),
-            Locale::Uk => format!("{who} врізається у {other}."),
+            Locale::Uk => format!("{who} врізається у {other}.", other = crate::acc(other)),
         }
     }
 
@@ -213,8 +227,14 @@ impl Messages {
                     "потужним"
                 };
                 match agr {
-                    Some(agr) => format!("{agr} відкидає {def} {how} {force} ударом!"),
-                    None => format!("Ви відкидаєте {def} {how} {force} ударом!"),
+                    Some(agr) => format!(
+                        "{agr} відкидає {def} {how} {force} ударом!",
+                        def = crate::acc(def)
+                    ),
+                    None => format!(
+                        "Ви відкидаєте {def} {how} {force} ударом!",
+                        def = crate::acc(def)
+                    ),
                 }
             }
         }

@@ -72,7 +72,7 @@ impl Messages {
             Locale::En => format!("Your {face} is already clean."),
             Locale::Uk => {
                 let your = your_part_uk(face).unwrap_or_else(|| "ваше обличчя".into());
-                format!("Бруду вже немає: {your}.")
+                format!("{} вже чисте.", crate::capitalize_first(&your))
             }
         }
     }

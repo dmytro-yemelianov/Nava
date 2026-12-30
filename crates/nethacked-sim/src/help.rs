@@ -94,10 +94,6 @@ const HELP_ROWS: [(HelpItem, &str); 12] = [
     (HelpItem::File(HelpFile::License), "The NetHack license."),
 ];
 
-/// C's name of the command that sets options, which has no key of its own.
-// C: pager.c setopt_cmd
-const SETOPT_CMD: &str = "'#optionsfull' or 'm O'";
-
 fn page(events: &mut Vec<GameEvent>, title: &str, lines: Vec<String>) {
     let title = title.to_string();
     events.push(GameEvent::Page { title, lines });
@@ -137,7 +133,7 @@ impl SimulationWorld {
         let row = |((_, text), letter): (&(HelpItem, &str), char)| QuestionRow {
             item: ItemId::default(),
             letter,
-            text: words.fill(text, &[SETOPT_CMD], loc),
+            text: words.fill(text, &[Messages::setopt_cmd(loc)], loc),
         };
         let form = AskForm::Menu {
             rows: HELP_ROWS.iter().zip('a'..).map(row).collect(),

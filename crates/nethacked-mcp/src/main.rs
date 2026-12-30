@@ -82,6 +82,7 @@ fn run() -> Result<(), String> {
         packs: Packs::new(nethacked_pack::default_packs_dir(), &parsed.packs)?,
         dev: dev_from_env(),
         live: true,
+        costly: Config::COSTLY,
     };
     if !parsed.http {
         return run_stdio(config);

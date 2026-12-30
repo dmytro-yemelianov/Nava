@@ -53,7 +53,7 @@ impl Messages {
             (PlayMode::Normal, _) => pick(
                 locale,
                 format!("You start playing {yname}."),
-                format!("Ви починаєте грати: {yname}."),
+                format!("Ви починаєте грати на {yname}.", yname = crate::loc_(yname)),
             ),
             (PlayMode::Stunned, None) => pick(
                 locale,
@@ -140,7 +140,7 @@ impl Messages {
         pick(
             locale,
             format!("{feels} {yname} {verb}."),
-            format!("{feels} {uk}: {yname}."),
+            format!("{feels} {uk} {}.", crate::gnt(yname)),
         )
     }
 
@@ -187,7 +187,10 @@ impl Messages {
         pick(
             locale,
             format!("You extract a loud{familiar} noise from {yname}."),
-            format!("Ви видобуваєте гучний{uk_familiar} звук: {yname}."),
+            format!(
+                "Ви видобуваєте гучний{uk_familiar} звук із {yname}.",
+                yname = crate::gnt(yname)
+            ),
         )
     }
 

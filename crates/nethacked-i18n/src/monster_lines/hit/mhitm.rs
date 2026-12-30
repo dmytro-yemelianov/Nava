@@ -77,7 +77,7 @@ impl Messages {
     pub fn suddenly_notice(whom: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Suddenly, you notice {whom}."),
-            Locale::Uk => format!("Раптом ви помічаєте: {whom}."),
+            Locale::Uk => format!("Раптом ви помічаєте {whom}.", whom = crate::acc(whom)),
         }
     }
 
@@ -86,7 +86,10 @@ impl Messages {
     pub fn divides_as_hits(who: &str, magr: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{who} divides as {magr} hits it!"),
-            Locale::Uk => format!("{who} розділяється від удару: {magr}!"),
+            Locale::Uk => format!(
+                "{who} розділяється від удару {magr}!",
+                magr = crate::gnt(magr)
+            ),
         }
     }
 
@@ -94,7 +97,10 @@ impl Messages {
     pub fn engulf_futile(who: &str, mdef: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{} attempt to engulf {mdef} is futile.", s_suffix(who)),
-            Locale::Uk => format!("{who} марно намагається поглинути: {mdef}."),
+            Locale::Uk => format!(
+                "{who} марно намагається поглинути {mdef}.",
+                mdef = crate::acc(mdef)
+            ),
         }
     }
 
@@ -104,8 +110,12 @@ impl Messages {
         match (locale, friendly) {
             (Locale::En, false) => format!("{who} misses {whom}."),
             (Locale::En, true) => format!("{who} pretends to be friendly to {whom}."),
-            (Locale::Uk, false) => format!("{who} промахується повз: {whom}."),
-            (Locale::Uk, true) => format!("{who} вдає з себе друга: {whom}."),
+            (Locale::Uk, false) => {
+                format!("{who} не влучає в {whom}.", whom = crate::acc(whom))
+            }
+            (Locale::Uk, true) => {
+                format!("{who} вдає з себе друга {whom}.", whom = crate::gnt(whom))
+            }
         }
     }
 
@@ -146,17 +156,17 @@ impl Messages {
                 format!("{who} {verb} {whom} {how}.")
             }
             Locale::Uk => {
-                let verb = if sees {
-                    "усміхається"
+                let said = if sees {
+                    format!("усміхається {}", crate::dat(whom))
                 } else {
-                    "розмовляє з"
+                    format!("розмовляє з {}", crate::ins(whom))
                 };
                 let how = if engagingly {
                     "привабливо"
                 } else {
                     "спокусливо"
                 };
-                format!("{who} {how} {verb}: {whom}.")
+                format!("{who} {how} {said}.")
             }
         }
     }
@@ -169,7 +179,14 @@ impl Messages {
                 format!("{} {} {whom}.", s_suffix(who), verb.en())
             }
             Locale::En => format!("{who} {} {whom}.", verb.en()),
-            Locale::Uk => format!("{who} {}: {whom}.", verb.uk()),
+            Locale::Uk => {
+                let said = match verb {
+                    MmVerb::Touches => format!("торкається {}", crate::gnt(whom)),
+                    MmVerb::Tentacles => format!("б'є щупальцями {}", crate::acc(whom)),
+                    _ => format!("{} {}", verb.uk(), crate::acc(whom)),
+                };
+                format!("{who} {said}.")
+            }
         }
     }
 
@@ -199,8 +216,11 @@ impl Messages {
                 };
                 format!("{} {weapon} sears {whose}!", s_suffix(who))
             }
-            Locale::Uk if flesh => format!("{weapon} ({who}) пече плоть: {whom}!"),
-            Locale::Uk => format!("{weapon} ({who}) пече: {whom}!"),
+            Locale::Uk if flesh => format!(
+                "{weapon} ({who}) пече плоть {whom}!",
+                whom = crate::gnt(whom)
+            ),
+            Locale::Uk => format!("{weapon} ({who}) пече {whom}!", whom = crate::acc(whom)),
         }
     }
 
@@ -225,8 +245,12 @@ impl Messages {
                 )
             }
             Locale::Uk => {
-                let one_of = if one_of { "одним із: " } else { "" };
-                format!("{who} {verb} {one_of}{obj} на {whom}.")
+                let _ = one_of;
+                format!(
+                    "{who} {verb} {} на {whom}.",
+                    crate::ins(obj),
+                    whom = crate::acc(whom)
+                )
             }
         }
     }

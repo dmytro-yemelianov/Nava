@@ -1,8 +1,8 @@
 //! The MCP resources: the handbook's data (H1), the committed files of `web/handbook/data`,
 //! and the list of the commands. Read-only and apart from the games.
 
+use crate::rpc::INVALID_PARAMS;
 use nethacked_agent::command_for_name;
-use nethacked_agent::rpc::INVALID_PARAMS;
 use serde_json::{json, Value};
 
 /// The older revisions' code for a `uri` that names no resource; 2026-07-28 has

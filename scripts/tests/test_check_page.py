@@ -2,6 +2,7 @@
 """check-page.sh skips (exit 77, with the reason) where node or wasm-pack is absent, and
 check-all.sh runs it as its last step; check-lane.py runs the page tests also for the crate."""
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -42,6 +43,37 @@ class Skips(unittest.TestCase):
     def test_check_all_lists_the_page_step_last(self):
         r = subprocess.run(["bash", str(ROOT / "scripts/check-all.sh"), "--list"], capture_output=True, text=True, cwd=ROOT)
         self.assertTrue(r.stdout.rstrip().endswith("page flow tests  [slow=1]"), r.stdout[-200:])
+
+
+def check_all_on_a_stub_repo(page_exit):
+    """A full check-all.sh in a clean repository of its own: one CI step that passes, and a
+    check-page.sh that exits `page_exit`. Returns the output and the stamps written."""
+    with tempfile.TemporaryDirectory() as d:
+        scripts = Path(d) / "scripts"
+        scripts.mkdir()
+        shutil.copy(ROOT / "scripts/check-all.sh", scripts)
+        (scripts / "check-page.sh").write_text(f"exit {page_exit}\n")
+        (scripts / "ci_steps.py").write_text(
+            "import sys\nfrom pathlib import Path\nd = Path(sys.argv[-1])\n"
+            "(d / 'step-01.sh').write_text('true')\n(d / 'step-01.name').write_text('one')\n"
+            "(d / 'step-01.slow').write_text('0')\n")
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        git = ["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@t", "-c", "core.hooksPath=/dev/null"]
+        for args in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "stub"]):
+            subprocess.run(git + args, check=True, env=env)
+        r = subprocess.run(["bash", str(scripts / "check-all.sh")], capture_output=True, text=True, env=env)
+        return r, list(Path(d).glob(".git/nethacked-checked/*"))
+
+
+class Stamp(unittest.TestCase):
+    def test_a_passed_run_writes_the_stamp(self):
+        r, stamps = check_all_on_a_stub_repo(0)
+        self.assertEqual((r.returncode, len(stamps)), (0, 1), r.stdout + r.stderr)
+
+    def test_a_skipped_page_step_writes_no_stamp_and_says_why(self):
+        r, stamps = check_all_on_a_stub_repo(77)
+        self.assertEqual((r.returncode, stamps), (0, []), r.stdout + r.stderr)
+        self.assertIn("no stamp written: the page flow tests were skipped", r.stdout)
 
 
 class Lane(unittest.TestCase):

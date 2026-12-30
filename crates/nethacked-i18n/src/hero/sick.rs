@@ -119,7 +119,10 @@ impl Messages {
                     HatchedFrom::Water => "просто з води".into(),
                     HatchedFrom::Air => "просто з повітря".into(),
                 };
-                format!("{you}, як з'являється {from}: {who}!")
+                format!(
+                    "{you}, як {from} {} {who}!",
+                    crate::many(who, "з'являється", "з'являються")
+                )
             }
         }
     }
@@ -128,7 +131,10 @@ impl Messages {
     pub fn see_hatch(you: &str, who: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{you} {who} hatch."),
-            Locale::Uk => format!("{you}, як з яйця вилуплюється: {who}."),
+            Locale::Uk => format!(
+                "{you}, як з яйця {} {who}.",
+                crate::many(who, "вилуплюється", "вилуплюються")
+            ),
         }
     }
 

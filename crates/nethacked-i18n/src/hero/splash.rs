@@ -40,8 +40,12 @@ impl Messages {
                 let further = if further { " further" } else { "" };
                 format!("The venom blinds {who}{further}!")
             }
-            Splash::Blinds { further: true } => format!("Отрута ще більше засліплює {who}!"),
-            Splash::Blinds { further: false } => format!("Отрута засліплює {who}!"),
+            Splash::Blinds { further: true } => {
+                format!("Отрута ще більше засліплює {who}!", who = crate::acc(&who))
+            }
+            Splash::Blinds { further: false } => {
+                format!("Отрута засліплює {who}!", who = crate::acc(&who))
+            }
             Splash::Pie { what, face } if en => {
                 let whom = match face {
                     Some(face) => format!("{} {face}", s_suffix(&who)),
@@ -49,11 +53,16 @@ impl Messages {
                 };
                 format!("{what} {} over {whom}!", vtense(Some(what), "splash"))
             }
-            Splash::Pie { what, .. } => format!("{what} розляпується по {who}!"),
+            Splash::Pie { what, .. } => {
+                format!("{what} розляпується по {who}!", who = crate::loc_(&who))
+            }
             Splash::Harmless if en => format!("Your venom hits {who} harmlessly."),
-            Splash::Harmless => format!("Ваша отрута влучає в {who}, але не шкодить."),
+            Splash::Harmless => format!(
+                "Ваша отрута влучає в {who}, але не шкодить.",
+                who = crate::acc(&who)
+            ),
             Splash::Burns if en => format!("Your venom burns {who}!"),
-            Splash::Burns => format!("Ваша отрута обпікає {who}!"),
+            Splash::Burns => format!("Ваша отрута обпікає {who}!", who = crate::acc(&who)),
         }
     }
 

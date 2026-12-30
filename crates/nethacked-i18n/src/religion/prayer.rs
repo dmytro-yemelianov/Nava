@@ -1,6 +1,6 @@
 //! The lines of a prayer that take no words from the world (pray.c).
 
-use crate::imagined::{god_in, Case};
+use crate::imagined::{god_in, of_god, Case};
 use crate::{Locale, Messages};
 
 /// A line of `dopray`, `prayer_done`, `fix_worst_trouble`, `pleased` or `gcrownu`.
@@ -144,7 +144,7 @@ impl PrayerLine {
             ),
             Self::HandOfElbereth => (
                 "I crown thee...  The Hand of Elbereth!",
-                "Вінчаю тебе...  Рука Елберет!",
+                "Вінчаю тебе...  Рука Ельберет!",
             ),
             Self::EnvoyOfBalance => (
                 "Thou shalt be my Envoy of Balance!",
@@ -189,10 +189,10 @@ impl Messages {
 
     /// C `can_pray`: "You begin praying to Mitra."
     pub fn begin_praying(god: &str, locale: Locale) -> String {
-        let god = &god_in(god, Case::Nominative, locale);
+        let god = &god_in(god, Case::Dative, locale);
         match locale {
             Locale::En => format!("You begin praying to {god}."),
-            Locale::Uk => format!("Ви починаєте молитися: {god}."),
+            Locale::Uk => format!("Ви починаєте молитися {god}."),
         }
     }
 
@@ -226,18 +226,34 @@ impl Messages {
 
     /// C `pleased`'s first line.
     pub fn god_is_pleased(god: &str, how: Contentment, halluc: bool, locale: Locale) -> String {
+        let agreed = |forms| of_god(god, forms);
+        let well = agreed([
+            "дуже вдоволений",
+            "дуже вдоволена",
+            "дуже вдоволене",
+            "дуже вдоволені",
+        ]);
+        let pleased = agreed(["задоволений", "задоволена", "задоволене", "задоволені"]);
+        let satisfied = agreed(["вдоволений", "вдоволена", "вдоволене", "вдоволені"]);
+        let full = agreed(["наївся", "наїлася", "наїлося", "наїлися"]);
+        let ticklish = agreed([
+            "боїться лоскоту",
+            "боїться лоскоту",
+            "боїться лоскоту",
+            "бояться лоскоту",
+        ]);
         let god = &god_in(god, Case::Nominative, locale);
         let (en, uk) = match (how, halluc) {
             (Contentment::WellPleased, true) => ("pleased as punch", "на сьомому небі"),
-            (Contentment::WellPleased, false) => ("well-pleased", "дуже вдоволене"),
-            (Contentment::Pleased, true) => ("ticklish", "боїться лоскоту"),
-            (Contentment::Pleased, false) => ("pleased", "вдоволене"),
-            (Contentment::Satisfied, true) => ("full", "наїлося"),
-            (Contentment::Satisfied, false) => ("satisfied", "задоволене"),
+            (Contentment::WellPleased, false) => ("well-pleased", well),
+            (Contentment::Pleased, true) => ("ticklish", ticklish),
+            (Contentment::Pleased, false) => ("pleased", pleased),
+            (Contentment::Satisfied, true) => ("full", full),
+            (Contentment::Satisfied, false) => ("satisfied", satisfied),
         };
         match locale {
             Locale::En => format!("You feel that {god} is {en}."),
-            Locale::Uk => format!("Ви відчуваєте, що божество {god} {uk}."),
+            Locale::Uk => format!("Ви відчуваєте, що {god} {uk}."),
         }
     }
 

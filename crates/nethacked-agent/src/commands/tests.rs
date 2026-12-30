@@ -2,44 +2,6 @@ use super::*;
 use nethacked_sim::{ActionAst, Coord, Direction};
 
 #[test]
-fn action_args_from_json_validates_types() {
-    use serde_json::json;
-    let ok = action_args_from_json(&json!({"index": 3, "direction": "north"}), None).unwrap();
-    assert_eq!(ok.index, Some(3));
-    assert_eq!(ok.direction.as_deref(), Some("north"));
-    assert!(action_args_from_json(&json!({"index": "3"}), None).is_err());
-    assert!(action_args_from_json(&json!({"direction": 5}), None).is_err());
-    assert!(action_args_from_json(&json!({"text": 5}), None).is_err());
-    let t = action_args_from_json(&json!({"x": 4, "y": 7}), None).unwrap();
-    assert_eq!(t.target, Some((4, 7)));
-    let t = action_args_from_json(&json!({"target_x": 1, "target_y": 2}), None).unwrap();
-    assert_eq!(t.target, Some((1, 2)));
-    assert_eq!(
-        action_args_from_json(&json!({"x": 1}), None)
-            .unwrap()
-            .target,
-        None
-    );
-}
-
-#[test]
-fn target_pair_selection_and_mixing() {
-    use serde_json::json;
-    // Malformed target_x is ignored when x/y are used.
-    let t = action_args_from_json(&json!({"x": 1, "y": 2, "target_x": "bad"}), None).unwrap();
-    assert_eq!(t.target, Some((1, 2)));
-    // x/y wins over a well-formed target pair too.
-    let t = action_args_from_json(&json!({"x": 1, "y": 2, "target_x": 8, "target_y": 9}), None)
-        .unwrap();
-    assert_eq!(t.target, Some((1, 2)));
-    // Mixing x with target_y is an error.
-    assert!(action_args_from_json(&json!({"x": 1, "target_y": 2}), None).is_err());
-    assert!(action_args_from_json(&json!({"target_x": 1, "y": 2}), None).is_err());
-    // Malformed x/y still errors.
-    assert!(action_args_from_json(&json!({"x": "a", "y": 2}), None).is_err());
-}
-
-#[test]
 fn every_mcp_step_action_parses() {
     let p = ActionArgs {
         player: Coord::new(10, 10),
@@ -306,7 +268,7 @@ fn simple_and_unknown() {
 
 #[test]
 fn every_legacy_name_still_parses() {
-    // Names accepted by STEP_ACTIONS, JSON-RPC nethacked.step, bin/jsonrpc.rs, WASM step
+    // Names accepted by STEP_ACTIONS and WASM step
     let p = at(10, 10);
     let legacy = [
         "move_north",

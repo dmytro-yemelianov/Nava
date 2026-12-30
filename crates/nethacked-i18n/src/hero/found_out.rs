@@ -87,7 +87,10 @@ impl Messages {
             (Locale::En, Some(form)) => format!("You appear to be {} again.", an(form)),
             (Locale::En, None) => "You appear to be yourself again.".into(),
             (Locale::Uk, Some(form)) => {
-                format!("Ви знову маєте свій вигляд: {}.", t_monster(form, locale))
+                format!(
+                    "Ви знову маєте вигляд {}.",
+                    crate::gnt(t_monster(form, locale))
+                )
             }
             (Locale::Uk, None) => "Ви знову схожі на себе.".into(),
         }
@@ -97,7 +100,10 @@ impl Messages {
     pub fn you_fall_from_the(ceiling: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You fall from the {ceiling}!"),
-            Locale::Uk => format!("Ви падаєте згори, покинувши {}!", ceiling_uk(ceiling)),
+            Locale::Uk => format!(
+                "Ви падаєте згори, покинувши {}!",
+                crate::acc(ceiling_uk(ceiling))
+            ),
         }
     }
 
@@ -115,7 +121,10 @@ impl Messages {
         let whom = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("Your blow glances off {} {helm}.", s_suffix(&whom)),
-            Locale::Uk => format!("Ваш удар ковзає по шолому: {whom}."),
+            Locale::Uk => format!(
+                "Ваш удар ковзає по шолому {whom}.",
+                whom = crate::gnt(&whom)
+            ),
         }
     }
 
@@ -125,8 +134,13 @@ impl Messages {
         match (locale, hit) {
             (Locale::En, true) => format!("{who} is hit by a falling piercer (you)!"),
             (Locale::En, false) => format!("{who} is almost hit by a falling piercer (you)!"),
-            (Locale::Uk, true) => format!("На голову падає пронизувач (це ви): {who}!"),
-            (Locale::Uk, false) => format!("Пронизувач (це ви) падає зовсім поруч: {who}!"),
+            (Locale::Uk, true) => {
+                format!("Пронизувач (це ви) падає на голову {}!", crate::gnt(who))
+            }
+            (Locale::Uk, false) => format!(
+                "Пронизувач (це ви) падає зовсім поруч із {}!",
+                crate::ins(who)
+            ),
         }
     }
 

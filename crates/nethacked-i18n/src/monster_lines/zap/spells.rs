@@ -82,7 +82,7 @@ impl CasterLine {
             ),
             C::NoChant => (
                 "You are unable to chant the incantation.",
-                "Ви не можете проказати заклинання.",
+                "Ви не можете проказати закляття.",
             ),
             C::ArmsNotFree => (
                 "Your arms are not free to cast!",
@@ -210,7 +210,7 @@ impl Messages {
     pub fn you_shock(mon: &str, exclam: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You shock {mon}{exclam}"),
-            Locale::Uk => format!("Ваша блискавка вражає ціль: {mon}{exclam}"),
+            Locale::Uk => format!("Ваша блискавка вражає {mon}{exclam}", mon = crate::acc(mon)),
         }
     }
 

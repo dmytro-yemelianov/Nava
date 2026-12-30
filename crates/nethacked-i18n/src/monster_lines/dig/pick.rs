@@ -104,7 +104,7 @@ impl Messages {
     pub fn hit_yourself_with(tool: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You hit yourself with {tool}."),
-            Locale::Uk => format!("Ви б'єте себе: {tool}."),
+            Locale::Uk => format!("Ви б'єте себе {tool}.", tool = crate::ins(tool)),
         }
     }
 
@@ -134,9 +134,14 @@ impl Messages {
             }
             (Locale::En, false) => format!("You swing {tool} through thin air."),
             (Locale::Uk, true) => {
-                format!("Ви замахуєтеся ({tool}), але уламкам нікуди подітися.")
+                format!(
+                    "Ви замахуєтеся {tool}, але уламкам нікуди подітися.",
+                    tool = crate::ins(tool)
+                )
             }
-            (Locale::Uk, false) => format!("Ви розсікаєте повітря: {tool}."),
+            (Locale::Uk, false) => {
+                format!("Ви розсікаєте повітря {tool}.", tool = crate::ins(tool))
+            }
         }
     }
 
@@ -175,7 +180,12 @@ impl Messages {
     pub fn merely_scratches(tool: &str, surface: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{tool} merely scratches the {surface}."),
-            Locale::Uk => format!("{tool}: {} лише подряпана.", surface_nom_uk(surface)),
+            Locale::Uk => format!(
+                "{} лише {} {}.",
+                crate::capitalize_first(tool),
+                crate::many(tool, "дряпає", "дряпають"),
+                crate::acc(surface_nom_uk(surface))
+            ),
         }
     }
 
@@ -234,12 +244,16 @@ impl Messages {
                 format!("Bang!  You hit with the broad side of {tool}!")
             }
             (Locale::En, Fumble::Miss) => "Your swing misses its mark.".into(),
-            (Locale::Uk, Fumble::Drop(tool)) => format!("Ви незграбно впускаєте: {tool}."),
+            (Locale::Uk, Fumble::Drop(tool)) => {
+                format!("Ви незграбно впускаєте {tool}.", tool = crate::acc(tool))
+            }
             (Locale::Uk, Fumble::Bounce { tool, steed, .. }) => match steed {
                 Some(steed) => format!("{tool}: відскік, і удар приймає {steed}!"),
                 None => format!("Ой!  {tool}: відскік, і удар дістається вам!"),
             },
-            (Locale::Uk, Fumble::BroadSide(tool)) => format!("Бах!  Ви б'єте плазом: {tool}!"),
+            (Locale::Uk, Fumble::BroadSide(tool)) => {
+                format!("Бах!  Ви б'єте плазом {tool}!", tool = crate::ins(tool))
+            }
             (Locale::Uk, Fumble::Miss) => "Ваш замах не влучає в ціль.".into(),
         }
     }
@@ -259,7 +273,7 @@ impl Messages {
     pub fn destroy_the_bear_trap(tool: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You destroy the bear trap with {tool}."),
-            Locale::Uk => format!("Ви знищуєте капкан: {tool}."),
+            Locale::Uk => format!("Ви знищуєте капкан {tool}.", tool = crate::ins(tool)),
         }
     }
 
@@ -279,7 +293,9 @@ impl Messages {
             (Locale::Uk, DigDone::Rock) => "Вам вдається вирубати трохи каменю.".into(),
             (Locale::Uk, DigDone::Wall) => "Ви робите отвір у стіні.".into(),
             (Locale::Uk, DigDone::SecretDoor) => "Ви проламуєте потаємні двері!".into(),
-            (Locale::Uk, DigDone::Door(tool)) => format!("Ви проламуєте двері: {tool}."),
+            (Locale::Uk, DigDone::Door(tool)) => {
+                format!("Ви проламуєте двері {tool}.", tool = crate::ins(tool))
+            }
         }
     }
 

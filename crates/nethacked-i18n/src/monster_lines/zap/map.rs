@@ -22,8 +22,12 @@ impl Messages {
         match (locale, up) {
             (Locale::En, true) => format!("You probe towards the {surf}."),
             (Locale::En, false) => format!("You probe beneath {surf}."),
-            (Locale::Uk, true) => format!("Ви зондуєте вгору: {}.", t_explain(surf, locale)),
-            (Locale::Uk, false) => format!("Ви зондуєте внизу: {}.", t_explain(surf, locale)),
+            (Locale::Uk, true) => {
+                format!("Ви зондуєте {} вгорі.", crate::acc(t_explain(surf, locale)))
+            }
+            (Locale::Uk, false) => {
+                format!("Ви зондуєте під {}.", crate::ins(t_explain(surf, locale)))
+            }
         }
     }
 
@@ -179,7 +183,7 @@ impl Messages {
             (Locale::En, false) => format!("You find {}.", an(trap)),
             (Locale::Uk, _) => {
                 let end = if sure { '!' } else { '.' };
-                format!("Ви знаходите {}{end}", t_explain(trap, locale))
+                format!("Ви знаходите {}{end}", crate::acc(t_explain(trap, locale)))
             }
         }
     }

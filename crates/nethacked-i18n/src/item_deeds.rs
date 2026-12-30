@@ -356,10 +356,10 @@ impl ItemDeed {
         match self {
             Self::Unwield { quivered: true, .. } => "Q-: прибрати це з напоготові".into(),
             Self::Unwield { .. } => "w-: випустити це з рук".into(),
-            Self::Name { named, name, .. } => {
-                let verb = pick(*named, "Змінити чи забрати ім'я", "Дати ім'я");
-                format!("{verb}: {name}")
-            }
+            Self::Name { named, name, .. } => match *named {
+                true => format!("Змінити чи забрати ім'я {}", crate::gnt(name)),
+                false => format!("Дати ім'я {}", crate::dat(name)),
+            },
             Self::Call { called, name } => {
                 let verb = pick(*called, "Змінити чи забрати назву виду", "Назвати вид");
                 format!("{verb}: {name}")
@@ -419,7 +419,7 @@ impl ItemDeed {
             Self::Remove(WornKind::Amulet) => "Зняти цей амулет".into(),
             Self::Remove(WornKind::Ring) => "Зняти цю каблучку".into(),
             Self::Remove(WornKind::Eyewear) => "Зняти це з очей".into(),
-            Self::RubLamp(name) => format!("Потерти: {name}"),
+            Self::RubLamp(name) => format!("Потерти {name}", name = crate::acc(name)),
             Self::Throw {
                 shoots,
                 many,
@@ -439,12 +439,12 @@ impl ItemDeed {
             }
             Self::WieldWeapon { stack } => {
                 let what = pick(*stack, "цю купку", "цю річ");
-                format!("Взяти {what} як зброю")
+                format!("Взяти {what} як зброю", what = crate::acc(what))
             }
             Self::WieldInHands { stack, hand } => {
                 let what = pick(*stack, "цю купку", "цю річ");
                 let hands = body_part_uk(hand).map_or("руки", |p| p.plural(Case::Accusative));
-                format!("Взяти {what} в {hands}")
+                format!("Взяти {what} в {hands}", what = crate::acc(what))
             }
             Self::ArmorWorn(_) => "[на цьому місці вже щось вдягнено]".into(),
             Self::TwoWeapon { on } => {
@@ -464,7 +464,7 @@ impl Messages {
             Locale::En => format!("dip into {}{name}", pick(many, "one of ", "")),
             Locale::Uk => {
                 let what = pick(many, "в одне з цих", "в це");
-                format!("занурити {what} ({name})")
+                format!("занурити {what} ({name})", what = crate::acc(what))
             }
         }
     }

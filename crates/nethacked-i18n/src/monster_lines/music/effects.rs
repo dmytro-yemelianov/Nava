@@ -80,7 +80,7 @@ impl Messages {
         pick(
             locale,
             format!("You destroy {who}!"),
-            format!("Ви знищуєте: {who}!"),
+            format!("Ви знищуєте {who}!", who = crate::acc(&who)),
         )
     }
 

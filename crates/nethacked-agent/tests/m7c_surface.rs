@@ -138,7 +138,7 @@ fn loot_asks_the_direction_and_whether_to_take_the_saddle_off() {
 fn a_rider_is_told_so_and_asked_about_her_steed() {
     for (locale, ride, kick) in [
         (Locale::En, "Ride", "Kick your steed?"),
-        (Locale::Uk, "Верхи", "Копнути свого скакуна?"),
+        (Locale::Uk, "Верхи", "Вдарити ногою свого скакуна?"),
     ] {
         let mut s = saddled(locale);
         for _ in 0..40 {
@@ -275,7 +275,7 @@ fn the_scene_shows_the_monsters_a_detection_found() {
     assert!(scene.creatures.iter().any(|c| c.sense == Sense::Detected));
 }
 
-/// MCP and JSON-RPC answer by text actions.
+/// A text client answers by text actions.
 #[test]
 fn a_text_client_answers_the_spider_and_the_hat() {
     let act = |s: &mut AgentSession, name: &str, text: &str| {

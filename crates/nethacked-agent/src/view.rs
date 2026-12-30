@@ -1,9 +1,11 @@
 //! What a frontend reads of the game, in the hero's terms: no method gives out the world,
 //! the arena or an engine id.
 
-use nethacked_sim::{Coord, COST_CONTENTS};
+use nethacked_sim::question::{MagicAsk, PendingQuestion, PositionPurpose};
+use nethacked_sim::{ActionAst, Coord, COST_CONTENTS};
 use nethacked_types::Locale;
 
+use crate::command::Command;
 use crate::naming::InventoryRow;
 use crate::screen::Screen;
 use crate::session::AgentSession;
@@ -31,6 +33,54 @@ impl AgentSession {
 }
 
 impl<'a> View<'a> {
+    /// The hero among the actors of the events.
+    pub fn hero_id(self) -> nethacked_arena::ActorId {
+        self.session.world().player_id
+    }
+
+    /// The level the hero is on, to tell one from another.
+    pub fn level_key(self) -> String {
+        let world = self.session.world();
+        format!("{:?} {}", world.current_branch, world.depth)
+    }
+
+    /// Whether the engine waits on the square of a journey, as after `^A` of one.
+    pub fn asks_travel_goal(self) -> bool {
+        let pending = &self.session.world().pending;
+        matches!(pending, Some(PendingQuestion::Position(q)) if q.purpose == PositionPurpose::Travel)
+    }
+
+    /// Whether the engine waits on C's list of known spells, which only shows: leaving it
+    /// loses nothing.
+    pub fn shows_spells(self) -> bool {
+        let pending = &self.session.world().pending;
+        matches!(pending, Some(PendingQuestion::Magic(q)) if q.ask == MagicAsk::SpellList)
+    }
+
+    /// Where `cmd` goes on a journey that asks nothing: `retravel`, or `^A` of a journey.
+    pub fn journey_goal(self, cmd: &Command) -> Option<Coord> {
+        let world = self.session.world();
+        // C isok: x >= 1; unset is (0, 0) or (-1, -1)
+        let cached = || {
+            let (x, y) = world.move_ctx.travelcc;
+            (x > 0).then(|| Coord::new_unchecked(x as usize, y as usize))
+        };
+        match cmd {
+            Command::Retravel => cached(),
+            Command::Repeat => match world.repeated_action() {
+                Some(&ActionAst::Travel(at)) => Some(at),
+                Some(ActionAst::Retravel) => cached(),
+                _ => None,
+            },
+            _ => None,
+        }
+    }
+
+    /// What keeps a journey from `to`, as far as she knows.
+    pub fn why_unreached(self, to: Coord) -> Option<nethacked_sim::Unreached> {
+        self.session.world().why_unreached(to)
+    }
+
     pub fn hero_coord(self) -> Coord {
         self.session.world().hero_coord()
     }

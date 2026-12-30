@@ -63,7 +63,7 @@ impl PowerLine {
             Self::YouShriek => ("You shriek.", "Ви верещите."),
             Self::SoundInRock => ("Unfortunately sound does not carry well through rock.", "На жаль, крізь камінь звук розходиться погано."),
             Self::PurelyReflexive => ("Any special ability you may have is purely reflexive.", "Якщо ви й маєте особливу здатність, вона діє лише сама собою."),
-            Self::NoAbility => ("You don't have a special ability in your normal form!", "У своїй звичайній подобі ви не маєте особливих здатностей!"),
+            Self::NoAbility => ("You don't have a special ability in your normal form!", "У своїй звичайній подобі ви не маєте особливих здібностей!"),
             Self::CantBreathe => ("You can't breathe.  Sorry.", "Ви не можете дихати.  Шкода."),
             Self::NoEnergyToBreathe => ("You don't have enough energy to breathe!", "Вам бракує енергії, щоб дихнути!"),
             Self::NotChained => ("You are not chained to anything!", "Ви ні до чого не прикуті!"),
@@ -158,11 +158,11 @@ impl Hiding {
 
     fn uk(&self) -> String {
         match self {
-            Self::Mimicking(what) => format!("вдаєте предмет: {what}"),
+            Self::Mimicking(what) => format!("вдаєте {}", crate::acc(what)),
             Self::MimickingSomething => "вдаєте щось інше".into(),
             Self::MimickingSomeone => "вдаєте когось іншого".into(),
             Self::InWater(_) => "ховаєтеся у воді".into(),
-            Self::Underneath(what) => format!("ховаєтеся під предметом: {what}"),
+            Self::Underneath(what) => format!("ховаєтеся під {}", crate::ins(what)),
             Self::OnCeiling(_) => "ховаєтеся вгорі".into(),
             Self::OnSurface(what) => format!("ховаєтеся на {}", surface_uk(what)),
             Self::InPit { spiked: true } => "ховаєтеся в ямі з шипами".into(),
@@ -191,27 +191,47 @@ impl Messages {
         match line {
             GazeLine::SeemsNotToNotice if uk => format!("{who} наче не помічає вашого погляду."),
             GazeLine::SeemsNotToNotice => format!("{who} seems not to notice your gaze."),
-            GazeLine::CantSeeWhere if uk => format!("Ви не бачите, куди дивитися: {whom}."),
+            GazeLine::CantSeeWhere if uk => format!(
+                "Ви не бачите, куди спрямувати погляд на {whom}.",
+                whom = crate::acc(&whom)
+            ),
             GazeLine::CantSeeWhere => format!("You can't see where to gaze at {who}."),
             GazeLine::AvoidGazing if uk => {
-                format!("Ви відводите погляд: {}.", y_monnam(mon, locale))
+                format!(
+                    "Ви відводите погляд від {}.",
+                    crate::gnt(y_monnam(mon, locale))
+                )
             }
             GazeLine::AvoidGazing => format!("You avoid gazing at {}.", y_monnam(mon, locale)),
-            GazeLine::Confuses if uk => format!("Ваш погляд збиває з пантелику: {whom}!"),
+            GazeLine::Confuses if uk => format!(
+                "Ваш погляд збиває з пантелику {whom}!",
+                whom = crate::acc(&whom)
+            ),
             GazeLine::Confuses => format!("Your gaze confuses {whom}!"),
             GazeLine::MoreConfused if uk => format!("{who} дедалі більше бентежиться."),
             GazeLine::MoreConfused => format!("{who} is getting more and more confused."),
-            GazeLine::Fiery if uk => format!("Ви вражаєте вогненним поглядом: {whom}!"),
+            GazeLine::Fiery if uk => format!(
+                "Ви вражаєте вогненним поглядом {whom}!",
+                whom = crate::acc(&whom)
+            ),
             GazeLine::Fiery => format!("You attack {whom} with a fiery gaze!"),
-            GazeLine::DoesntBurn if uk => format!("Вогонь не обпікає: {whom}!"),
+            GazeLine::DoesntBurn if uk => {
+                format!("Вогонь не обпікає {whom}!", whom = crate::acc(&whom))
+            }
             GazeLine::DoesntBurn => format!("The fire doesn't burn {whom}!"),
-            GazeLine::Stiffen if uk => format!("Ви на мить ціпенієте під поглядом: {whom}."),
+            GazeLine::Stiffen if uk => format!(
+                "Ви на мить ціпенієте під поглядом {whom}.",
+                whom = crate::gnt(&whom)
+            ),
             GazeLine::Stiffen => {
                 format!("You stiffen momentarily under {} gaze.", s_suffix(&whom))
             }
             GazeLine::BadIdea if uk => {
                 let who = l_monnam(mon, locale);
-                format!("Дивитися на того, хто не спить, — не найкраща думка: {who}.")
+                format!(
+                    "Дивитися на {who}, коли той не спить, — не найкраща думка.",
+                    who = crate::acc(&who)
+                )
             }
             GazeLine::BadIdea => format!(
                 "Gazing at the awake {} is not a very good idea.",
@@ -226,8 +246,11 @@ impl Messages {
         match (locale, confuse) {
             (Locale::En, true) => format!("Really confuse {whom}?"),
             (Locale::En, false) => format!("Really attack {whom}?"),
-            (Locale::Uk, true) => format!("Справді збити з пантелику: {whom}?"),
-            (Locale::Uk, false) => format!("Справді напасти: {whom}?"),
+            (Locale::Uk, true) => format!(
+                "Справді збити з пантелику {whom}?",
+                whom = crate::acc(&whom)
+            ),
+            (Locale::Uk, false) => format!("Справді напасти на {whom}?", whom = crate::acc(&whom)),
         }
     }
 
@@ -241,7 +264,7 @@ impl Messages {
         };
         match locale {
             Locale::En => format!("You lock in on {} {en}.", s_suffix(&whom)),
-            Locale::Uk => format!("Ви дотягуєтеся до {uk}: {whom}."),
+            Locale::Uk => format!("Ви дотягуєтеся до {uk} {}.", crate::gnt(&whom)),
         }
     }
 
@@ -268,7 +291,10 @@ impl Messages {
         let whom = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("You release web fluid inside {whom}."),
-            Locale::Uk => format!("Ви випускаєте павутинну рідину всередині: {whom}."),
+            Locale::Uk => format!(
+                "Ви випускаєте павутинну рідину всередині {whom}.",
+                whom = crate::gnt(&whom)
+            ),
         }
     }
 
@@ -293,7 +319,10 @@ impl Messages {
         let whom = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("The web dissolves into {whom}."),
-            Locale::Uk => format!("Павутина розчиняється всередині: {whom}."),
+            Locale::Uk => format!(
+                "Павутина розчиняється всередині {whom}.",
+                whom = crate::gnt(&whom)
+            ),
         }
     }
 
@@ -343,7 +372,10 @@ impl Messages {
     pub fn hiding_is_fatal(corpses: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Hiding under {corpses} is a fatal mistake..."),
-            Locale::Uk => format!("Ховатися під цим — фатальна помилка: {corpses}..."),
+            Locale::Uk => format!(
+                "Ховатися під {corpses} — фатальна помилка...",
+                corpses = crate::ins(corpses)
+            ),
         }
     }
 
@@ -361,7 +393,10 @@ impl Messages {
     pub fn you_transform_into(form: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You transform into {}.", an(form)),
-            Locale::Uk => format!("Ви перетворюєтеся: {}.", t_monster(form, locale)),
+            Locale::Uk => format!(
+                "Ви перетворюєтеся на {}.",
+                crate::acc(t_monster(form, locale))
+            ),
         }
     }
 }

@@ -82,7 +82,7 @@ impl Messages {
             }
             Locale::Uk => {
                 let re = if again { "знову " } else { "" };
-                format!("Ви {re}відкрили кредит: {delta} {zm}.")
+                format!("Ви {re}відкрили кредит на {delta} {zm}.")
             }
         }
     }
@@ -123,8 +123,8 @@ impl Messages {
         match (locale, in_the_rest) {
             (Locale::En, false) => format!("{shk} seems uninterested."),
             (Locale::En, true) => format!("{shk} seems uninterested in the rest."),
-            (Locale::Uk, false) => format!("Схоже, {shk} не має інтересу."),
-            (Locale::Uk, true) => format!("Схоже, {shk} не має інтересу до решти."),
+            (Locale::Uk, false) => format!("{shk} цим не цікавиться."),
+            (Locale::Uk, true) => format!("{shk} не цікавиться рештою."),
         }
     }
 
@@ -209,8 +209,11 @@ impl Messages {
                 };
                 let it = if offer.one { "це" } else { "їх" };
                 (
-                    format!("{shk} пропонує{only} {gold} {zm} за {items}"),
-                    format!("{inside}.  Продати {it}?"),
+                    format!(
+                        "{shk} пропонує{only} {gold} {zm} за {items}",
+                        items = crate::acc(items)
+                    ),
+                    format!("{inside}.  Продати {it}?", it = crate::acc(it)),
                 )
             }
         }
@@ -310,7 +313,10 @@ impl Messages {
                 } else {
                     ""
                 };
-                format!("{shk} спритно {over}ловить {the_obj}.")
+                format!(
+                    "{shk} спритно {over}ловить {the_obj}.",
+                    the_obj = crate::acc(the_obj)
+                )
             }
         }
     }

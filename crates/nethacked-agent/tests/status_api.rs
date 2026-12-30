@@ -14,6 +14,7 @@ use nethacked_data::role_tables::ROLE_STATS;
 use nethacked_data::roles::CharacterConfig;
 use nethacked_data::{ItemKindId as I, Prop};
 use nethacked_i18n::Messages;
+use nethacked_sim::{ActionAst, GameEvent};
 use nethacked_types::{BranchId, Buc, Direction, Locale, PetrificationState};
 
 #[path = "support/made.rs"]
@@ -167,7 +168,11 @@ fn fainted_shows_on_the_status_line() {
     w.player_nutrition = 2;
     wait(&mut s);
     assert_eq!(s.status().hunger, "Weak");
-    assert_eq!(wait(&mut s), ["You faint from lack of food."]);
+    // the engine alone: a command would play the faint to its end
+    let events = s.world_mut().step_player_action(ActionAst::Wait);
+    assert!(events.iter().any(
+        |e| matches!(e, GameEvent::LogMessage { text } if text == "You faint from lack of food.")
+    ));
     assert!(s.world().fainted());
     assert_eq!(s.status().hunger, "Fainted");
     let [_, two] = s.status_lines(80, false, false);

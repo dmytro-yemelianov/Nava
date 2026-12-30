@@ -10,6 +10,7 @@ use nethacked_dungeon::Posed;
 use nethacked_i18n::{t_explain, Messages};
 use nethacked_types::{Alignment, Coord, DoorState, Tile, TrapType};
 
+use super::describe::is_trap;
 use crate::detect::ttyp_of;
 use crate::world::SimulationWorld;
 
@@ -21,9 +22,15 @@ impl SimulationWorld {
         let marked = self
             .shown_trap_sym(c)
             .filter(|_| self.marks_a_trapped_place(c));
-        let Some(sym) = marked.or_else(|| self.seen_trap_sym(c)) else {
-            return String::new();
-        };
+        match marked.or_else(|| self.seen_trap_sym(c)) {
+            Some(sym) => self.trap_description(sym, c),
+            None => String::new(),
+        }
+    }
+
+    /// The trap that the map shows at `c` as the symbol `sym`.
+    // C: pager.c trap_description
+    pub(super) fn trap_description(&mut self, sym: usize, c: Coord) -> String {
         let tnum = ttyp_of(sym);
         let sym = if self.trapped_chest_at(tnum, c) {
             S_trapped_chest // might actually be a large box
@@ -52,25 +59,35 @@ impl SimulationWorld {
             };
             return t_explain(en, self.locale);
         }
-        let sym = self.darkened(c, self.terrain_sym(c));
+        self.ground_lookat(c, self.darkened(c, self.terrain_sym(c)))
+    }
+
+    /// C `lookat` for the map symbol `sym`, a trap's too, that the map shows at `c`.
+    // C: pager.c lookat
+    pub(super) fn symbol_lookat(&mut self, c: Coord, sym: usize) -> String {
+        match is_trap(sym) {
+            true => self.trap_description(sym, c),
+            false => self.ground_lookat(c, sym),
+        }
+    }
+
+    /// The name of the ground that the map shows at `c` as `sym`. As in C, the god of an altar
+    /// (none if it is gone), a broken door and the kind of a liquid are those of the square now.
+    // C: part of lookat (pager.c)
+    fn ground_lookat(&self, c: Coord, sym: usize) -> String {
         if sym == S_ndoor && self.is_drawbridge_wall(c).is_some() {
             return Messages::portcullis(self.locale).into();
         }
-        let en = match self.level.get_tile(c) {
-            Tile::Altar {
-                align,
-                sanctum: false,
-                ..
-            } => altar(*align, false),
-            // endgame high altars are only recognizable when immediately adjacent
-            Tile::Altar { sanctum: true, .. } if self.is_astral_level() && !self.next2u(c) => {
-                "aligned high altar"
-            }
-            Tile::Altar {
-                align,
-                sanctum: true,
-                ..
-            } => altar(*align, true),
+        let tile = self.level.get_tile(c);
+        let en = match tile {
+            _ if sym == S_altar => match tile.altar_of() {
+                // endgame high altars are only recognizable when immediately adjacent
+                Some((_, true)) if self.is_astral_level() && !self.next2u(c) => {
+                    "aligned high altar"
+                }
+                Some((align, high)) => altar(align, high),
+                None => altar(Alignment::Unaligned, false),
+            },
             Tile::Door { state, .. } if sym == S_ndoor && *state == DoorState::Broken => {
                 "broken door"
             }

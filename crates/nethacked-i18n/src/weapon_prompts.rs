@@ -155,6 +155,7 @@ impl Messages {
         locale: Locale,
     ) -> String {
         let names = simple(name, locale);
+        let first = crate::capitalize_first(&names);
         let your = owner.unwrap_or("Your ");
         let remain = if quan == 1 { "remains" } else { "remain" };
         match (locale, stack) {
@@ -165,11 +166,11 @@ impl Messages {
             (Locale::En, Stack::Alternate(false)) => {
                 format!("{your}{names} {remain} as secondary weapon.")
             }
-            (Locale::Uk, Stack::Readied) => format!("{names} лишається напоготові."),
+            (Locale::Uk, Stack::Readied) => format!("{first} лишається напоготові."),
             (Locale::Uk, Stack::Wielded | Stack::Alternate(true)) => {
-                format!("{names} лишається у ваших руках.")
+                format!("{first} лишається у ваших руках.")
             }
-            (Locale::Uk, Stack::Alternate(false)) => format!("{names} лишається запасною зброєю."),
+            (Locale::Uk, Stack::Alternate(false)) => format!("{first} лишається запасною зброєю."),
         }
     }
 

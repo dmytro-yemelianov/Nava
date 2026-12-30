@@ -378,7 +378,7 @@ fn the_list_is_ukrainian_for_a_ukrainian_hero() {
     ];
     assert_eq!(list[2..6], relics);
     assert!(
-        list.contains(&"  каблучка під назвою Alpha (залізна)".to_string()),
+        list.contains(&"  каблучка під назвою «Alpha» (залізна)".to_string()),
         "{list:#?}"
     );
     // and no row shows C's word for a look; a name the hero gave is hers

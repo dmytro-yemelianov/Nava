@@ -1,7 +1,6 @@
 //! M5c Z2: the priest's offer and the guard's name are `Text` questions on every API
 //! (priest.c `priest_talk`, minion.c `bribe`, vault.c `invault`).
 
-use nethacked_agent::jsonrpc::handle_jsonrpc_request;
 use nethacked_agent::{ActionArgs, AgentSession, Answer, Command, PromptKind, Reply};
 use nethacked_i18n::Locale;
 use nethacked_sim::question::QuestionKind;
@@ -133,8 +132,6 @@ fn the_command_api_answers_the_guard_and_asks_again_for_an_empty_name() {
 }
 
 /// One `step` of a text transport: the observation's JSON.
-type Step = fn(&mut AgentSession, &str, Option<&str>) -> Value;
-
 fn by_name(s: &mut AgentSession, action: &str, text: Option<&str>) -> Value {
     let args = ActionArgs {
         text: text.map(Into::into),
@@ -143,35 +140,24 @@ fn by_name(s: &mut AgentSession, action: &str, text: Option<&str>) -> Value {
     json!(s.step_named(action, &args).unwrap())
 }
 
-fn by_jsonrpc(s: &mut AgentSession, action: &str, text: Option<&str>) -> Value {
-    let req = json!({"jsonrpc":"2.0","id":1,"method":"nethacked.step",
-        "params":{"action": action, "text": text.unwrap_or("")}});
-    let r = handle_jsonrpc_request(s, &req.to_string()).unwrap();
-    assert!(r.get("error").is_none(), "{r}");
-    r["result"].clone()
-}
-
 #[test]
-fn the_text_transports_answer_both_questions() {
-    let transports: [Step; 2] = [by_name, by_jsonrpc];
-    for step in transports {
-        let (mut s, asked) = at_the_offer(Locale::En);
-        let high = suggested(&asked);
-        let obs = step(&mut s, "answer", Some(&high.to_string()));
-        assert!(obs["question"].is_null(), "{obs}");
-        assert_eq!(gold(&s), 5000 - high);
-        let (mut s, _) = at_the_offer(Locale::En);
-        assert!(step(&mut s, "answer_quit", None)["question"].is_null());
-        assert_eq!(gold(&s), 5000);
-        let mut s = at_the_name(Locale::En);
-        let obs = step(&mut s, "answer", Some(""));
-        assert_eq!(obs["question"]["text"], name_prompt(), "asked again");
-        assert!(step(&mut s, "answer", Some("Croesus"))["question"].is_null());
-        assert!(s.world_mut().findgd().is_none());
-        let mut s = at_the_name(Locale::En);
-        assert!(step(&mut s, "answer_quit", None)["question"].is_null());
-        assert!(s.world_mut().findgd().is_some());
-    }
+fn the_text_actions_answer_both_questions() {
+    let (mut s, asked) = at_the_offer(Locale::En);
+    let high = suggested(&asked);
+    let obs = by_name(&mut s, "answer", Some(&high.to_string()));
+    assert!(obs["question"].is_null(), "{obs}");
+    assert_eq!(gold(&s), 5000 - high);
+    let (mut s, _) = at_the_offer(Locale::En);
+    assert!(by_name(&mut s, "answer_quit", None)["question"].is_null());
+    assert_eq!(gold(&s), 5000);
+    let mut s = at_the_name(Locale::En);
+    let obs = by_name(&mut s, "answer", Some(""));
+    assert_eq!(obs["question"]["text"], name_prompt(), "asked again");
+    assert!(by_name(&mut s, "answer", Some("Croesus"))["question"].is_null());
+    assert!(s.world_mut().findgd().is_none());
+    let mut s = at_the_name(Locale::En);
+    assert!(by_name(&mut s, "answer_quit", None)["question"].is_null());
+    assert!(s.world_mut().findgd().is_some());
 }
 
 // C: apply.c dorub (:1806-1812): the wield and the rub follow one command

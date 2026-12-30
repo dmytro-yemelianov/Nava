@@ -256,7 +256,7 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} eats {item}."),
-            Locale::Uk => format!("{who} з'їдає {item}."),
+            Locale::Uk => format!("{who} з'їдає {item}.", item = crate::acc(item)),
         }
     }
 
@@ -322,7 +322,7 @@ impl Messages {
         let whom = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("It locks on to {whom}."),
-            Locale::Uk => format!("Вона чіпляється за {whom}."),
+            Locale::Uk => format!("Вона чіпляється за {whom}.", whom = crate::acc(&whom)),
         }
     }
 
@@ -369,7 +369,7 @@ impl Messages {
             (Locale::En, false) => format!("{} drowns.", monnam_cap(mon, locale)),
             (Locale::En, true) => format!("You drown {}.", mon_nam(mon, locale)),
             (Locale::Uk, false) => format!("{} тоне.", monnam_cap(mon, locale)),
-            (Locale::Uk, true) => format!("Ви топите: {}.", mon_nam(mon, locale)),
+            (Locale::Uk, true) => format!("Ви топите {}.", crate::acc(mon_nam(mon, locale))),
         }
     }
 
@@ -456,7 +456,7 @@ impl Messages {
             (Locale::Uk, Stop::NoDiagonal) => uk("не може рухатися навскіс."),
             (Locale::Uk, Stop::NoRoomByTheBoulder) => uk("не вміститься поруч із вами."),
             (Locale::Uk, Stop::WontFitThrough) => uk("не пролізе."),
-            (Locale::Uk, Stop::CantMoveOutOf(trap)) => uk(&format!("не може вибратися: {trap}.")),
+            (Locale::Uk, Stop::CantMoveOutOf(trap)) => uk(&super::overview::out_of(trap)),
             (Locale::Uk, Stop::WontSwap) => uk("не хоче мінятися місцями."),
         }
     }
@@ -475,7 +475,7 @@ impl Messages {
     pub fn you_frighten(who: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You frighten {who}."),
-            Locale::Uk => format!("Ви лякаєте: {who}."),
+            Locale::Uk => format!("Ви лякаєте {who}.", who = crate::acc(who)),
         }
     }
 
@@ -495,6 +495,6 @@ pub(super) fn heat_reason(heat: Option<Option<&MonsterView>>, locale: Locale) ->
         (Locale::En, Some(None)) => " from your heat".to_string(),
         (Locale::En, Some(Some(m))) => format!(" from {} heat", s_suffix(&mon_nam(m, locale))),
         (Locale::Uk, Some(None)) => " від вашого тепла".to_string(),
-        (Locale::Uk, Some(Some(m))) => format!(" від тепла: {}", mon_nam(m, locale)),
+        (Locale::Uk, Some(Some(m))) => format!(" від тепла {}", crate::gnt(mon_nam(m, locale))),
     }
 }

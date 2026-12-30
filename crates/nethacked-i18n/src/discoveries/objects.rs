@@ -132,7 +132,11 @@ impl Messages {
     pub fn you_put_into(doname: &str, container: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You put {doname} into {}.", the(container)),
-            Locale::Uk => format!("Ви кладете {doname} сюди: {container}."),
+            Locale::Uk => format!(
+                "Ви кладете {doname} у {container}.",
+                doname = crate::acc(doname),
+                container = crate::acc(container)
+            ),
         }
     }
 
@@ -158,7 +162,7 @@ impl Messages {
     pub fn you_snuff_out(yname: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You snuff out {yname}."),
-            Locale::Uk => format!("Ви гасите: {yname}."),
+            Locale::Uk => format!("Ви гасите {yname}.", yname = crate::acc(yname)),
         }
     }
 
@@ -181,7 +185,7 @@ impl Messages {
     pub fn you_ring(xname: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You ring {}.", the(xname)),
-            Locale::Uk => format!("Ви дзвоните: {xname}."),
+            Locale::Uk => format!("Ви дзвоните в {xname}.", xname = crate::acc(xname)),
         }
     }
 
@@ -227,7 +231,10 @@ impl Messages {
                 format!("To attach candles, apply them instead of the {xname}.")
             }
             Locale::Uk => {
-                format!("Щоб приєднати свічки, застосуйте їх, а не це: {xname}.")
+                format!(
+                    "Щоб приєднати свічки, застосуйте їх, а не {xname}.",
+                    xname = crate::acc(xname)
+                )
             }
         }
     }
@@ -286,7 +293,10 @@ impl Messages {
                 let more = if more { " more" } else { "" };
                 format!("You attach {n}{more} {s} to {}.", the(xname))
             }
-            Locale::Uk => format!("Ви приєднуєте свічки ({n} шт.): {xname}."),
+            Locale::Uk => format!(
+                "Ви приєднуєте свічки ({n} шт.) до {xname}.",
+                xname = crate::gnt(xname)
+            ),
         }
     }
 
@@ -309,7 +319,7 @@ impl Messages {
         let monnam = capitalize_first(mon_nam);
         match locale {
             Locale::En => format!("{monnam} stole {doname}."),
-            Locale::Uk => format!("{monnam} краде: {doname}."),
+            Locale::Uk => format!("{monnam} краде {}.", crate::acc(doname)),
         }
     }
 
@@ -317,7 +327,7 @@ impl Messages {
     pub fn she_stole(doname: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("She stole {doname}."),
-            Locale::Uk => format!("Вона краде: {doname}."),
+            Locale::Uk => format!("Вона краде {doname}.", doname = crate::acc(doname)),
         }
     }
 }

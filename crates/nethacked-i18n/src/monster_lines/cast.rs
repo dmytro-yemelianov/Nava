@@ -131,7 +131,7 @@ impl Messages {
     pub fn air_crackles(who: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("The air crackles around {who}."),
-            Locale::Uk => format!("Повітря тріщить навколо: {who}."),
+            Locale::Uk => format!("Повітря тріщить навколо {who}.", who = crate::gnt(who)),
         }
     }
 
@@ -281,7 +281,9 @@ impl Messages {
                 "{you} someone summoning something, and {arg} {}.",
                 vtense(Some(arg), "appear")
             ),
-            (Locale::Uk, None) => format!("{you}, як хтось скликає {what}."),
+            (Locale::Uk, None) => {
+                format!("{you}, як хтось скликає {what}.", what = crate::acc(&what))
+            }
             (Locale::Uk, Some(_)) => {
                 format!("{you}, як хтось щось скликає, і з'являється {arg}.")
             }

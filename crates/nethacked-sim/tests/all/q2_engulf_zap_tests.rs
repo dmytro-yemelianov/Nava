@@ -73,7 +73,7 @@ fn the_ukrainian_hero_pierces_the_wall_too() {
     let said = zap(&mut w, K::WAN_DIGGING);
     assert!(
         said.iter()
-            .any(|l| l.starts_with("Ви пробиваєте стінку — шлунок (")),
+            .any(|l| l.starts_with("Ви пробиваєте стінку — шлунок ")),
         "{said:?}"
     );
 }

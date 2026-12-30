@@ -45,9 +45,14 @@ impl Messages {
             }
             (Locale::En, Some(into)) => format!("The drawbridge collapses into the {into}!"),
             (Locale::Uk, Some(into)) if raised => {
-                format!("Решітка підйомного мосту падає вниз: {into}!")
+                format!(
+                    "Решітка підйомного мосту падає в {into}!",
+                    into = crate::acc(into)
+                )
             }
-            (Locale::Uk, Some(into)) => format!("Підйомний міст валиться вниз: {into}!"),
+            (Locale::Uk, Some(into)) => {
+                format!("Підйомний міст валиться в {into}!", into = crate::acc(into))
+            }
         }
     }
 

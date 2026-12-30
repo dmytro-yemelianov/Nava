@@ -50,7 +50,10 @@ impl Messages {
     pub fn throw_corpse_bare_handed(species: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You throw the {species} corpse with your bare hands."),
-            Locale::Uk => format!("Ви кидаєте труп ({species}) голими руками."),
+            Locale::Uk => {
+                let corpse = crate::objnam::corpse_of_uk(&crate::t_monster(species, locale));
+                format!("Ви кидаєте {} голими руками.", crate::acc(corpse))
+            }
         }
     }
 
@@ -155,8 +158,9 @@ impl Messages {
                 crate::an(launcher)
             ),
             Locale::Uk => format!(
-                "У вас немає в руках зброї ({launcher}), тож ви кидаєте {} рукою.",
-                tn(descr, locale)
+                "У вас немає в руках зброї ({}), тож ви кидаєте {} рукою.",
+                tn(launcher, locale),
+                crate::acc(tn(descr, locale))
             ),
         }
     }
@@ -248,7 +252,11 @@ impl Messages {
                 let hit = vtense(Some(&missile), "hit");
                 format!("{} {hit} {target}{force}", cap_the(&missile))
             }
-            Locale::Uk => format!("{} влучає в {target}{force}", capitalize_first(&missile)),
+            Locale::Uk => format!(
+                "{} влучає в {target}{force}",
+                capitalize_first(&missile),
+                target = crate::acc(target)
+            ),
         }
     }
 
@@ -261,7 +269,11 @@ impl Messages {
                 let miss = vtense(Some(&missile), "miss");
                 format!("{} {miss} {target}.", cap_the(&missile))
             }
-            Locale::Uk => format!("{} не влучає в {target}.", capitalize_first(&missile)),
+            Locale::Uk => format!(
+                "{} не влучає в {target}.",
+                capitalize_first(&missile),
+                target = crate::acc(target)
+            ),
         }
     }
 
@@ -281,7 +293,8 @@ impl Messages {
             ),
             Locale::Uk => format!(
                 "Коли ви влучаєте в {mon}, {} розлітається на скалки.",
-                xname(o, locale)
+                xname(o, locale),
+                mon = crate::acc(mon)
             ),
         }
     }
@@ -295,8 +308,17 @@ impl Messages {
                 format!("{} {miss} you.", capitalize_first(onm))
             }
             (Locale::En, true) => format!("You are almost hit by {onm}."),
-            (Locale::Uk, false) => format!("{} пролітає повз вас.", capitalize_first(onm)),
-            (Locale::Uk, true) => format!("{} ледь не влучає у вас.", capitalize_first(onm)),
+            (Locale::Uk, false) => {
+                let onm = super::blow::shot_uk(onm);
+                let miss = crate::many(&onm, "влучає", "влучають");
+                format!("{} не {miss} у вас.", capitalize_first(&onm))
+            }
+            (Locale::Uk, true) => {
+                format!(
+                    "{} ледь не влучає у вас.",
+                    capitalize_first(&super::blow::shot_uk(onm))
+                )
+            }
         }
     }
 
@@ -311,7 +333,7 @@ impl Messages {
         };
         match locale {
             Locale::En => format!("You are hit by {onm}{force}"),
-            Locale::Uk => format!("У вас влучає {onm}{force}"),
+            Locale::Uk => format!("У вас влучає {}{force}", super::blow::shot_uk(onm)),
         }
     }
 
@@ -372,7 +394,11 @@ impl Messages {
     pub fn toss_up_breaks(o: &ObjView, ceiling: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{} hits the {ceiling}.", doname2(o, locale)),
-            Locale::Uk => format!("{} б'ється об {}.", doname2(o, locale), ceiling_uk(ceiling)),
+            Locale::Uk => format!(
+                "{} б'ється об {}.",
+                crate::acc(doname2(o, locale)),
+                ceiling_uk(ceiling)
+            ),
         }
     }
 

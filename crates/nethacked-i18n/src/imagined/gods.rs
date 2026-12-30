@@ -1,68 +1,71 @@
 //! The gods of the roles and Moloch in Ukrainian, which `halu_gname` draws
-//! beside `hallu_gods[]`: the nominative and the genitive.
+//! beside `hallu_gods[]`: in their cases.
 
-use super::{hallu_god_uk, Case};
+use super::{hallu_god_uk, nth_form, Case, UkGender};
 use nethacked_types::Locale;
+use UkGender::{Feminine as F, Masculine as M};
 
-/// (C's name, nominative, genitive).
+/// (C's name, gender, the six cases); one form does not decline.
 #[rustfmt::skip]
-const GODS: &[(&str, &str, &str)] = &[
-    ("Quetzalcoatl", "Кетцалькоатль", "Кетцалькоатля"),
-    ("Camaxtli", "Камаштлі", "Камаштлі"),
-    ("Huhetotl", "Уеуетотль", "Уеуетотля"),
-    ("Mitra", "Мітра", "Мітри"),
-    ("Crom", "Кром", "Крома"),
-    ("Set", "Сет", "Сета"),
-    ("Anu", "Ану", "Ану"),
-    ("Ishtar", "Іштар", "Іштар"),
-    ("Anshar", "Аншар", "Аншара"),
-    ("Athena", "Афіна", "Афіни"),
-    ("Hermes", "Гермес", "Гермеса"),
-    ("Poseidon", "Посейдон", "Посейдона"),
-    ("Lugh", "Луґ", "Луґа"),
-    ("Brigit", "Бригіта", "Бригіти"),
-    ("Manannan Mac Lir", "Мананнан мак Лір", "Мананнана мак Ліра"),
-    ("Shan Lai Ching", "Шань Лай Чін", "Шань Лай Чіна"),
-    ("Chih Sung-tzu", "Чи Сун-цзи", "Чи Сун-цзи"),
-    ("Huan Ti", "Хуан-ді", "Хуан-ді"),
-    ("Issek", "Іссек", "Іссека"),
-    ("Mog", "Мог", "Мога"),
-    ("Kos", "Кос", "Коса"),
-    ("Mercury", "Меркурій", "Меркурія"),
-    ("Venus", "Венера", "Венери"),
-    ("Mars", "Марс", "Марса"),
-    ("Amaterasu Omikami", "Аматерасу Омікамі", "Аматерасу Омікамі"),
-    ("Raijin", "Райдзін", "Райдзіна"),
-    ("Susanowo", "Сусаноо", "Сусаноо"),
-    ("Blind Io", "Сліпий Іо", "Сліпого Іо"),
-    ("The Lady", "Пані", "Пані"),
-    ("Offler", "Оффлер", "Оффлера"),
-    ("Tyr", "Тюр", "Тюра"),
-    ("Odin", "Одін", "Одіна"),
-    ("Loki", "Локі", "Локі"),
-    ("Ptah", "Птах", "Птаха"),
-    ("Thoth", "Тот", "Тота"),
-    ("Anhur", "Анхур", "Анхура"),
-    ("Moloch", "Молох", "Молоха"),
+const GODS: &[(&str, UkGender, &str)] = &[
+    ("Quetzalcoatl", M, "Кетцалькоатль,Кетцалькоатля,Кетцалькоатлю,Кетцалькоатля,Кетцалькоатлем,Кетцалькоатлі"),
+    ("Camaxtli", M, "Камаштлі"),
+    ("Huhetotl", M, "Уеуетотль,Уеуетотля,Уеуетотлю,Уеуетотля,Уеуетотлем,Уеуетотлі"),
+    ("Mitra", M, "Мітра,Мітри,Мітрі,Мітру,Мітрою,Мітрі"),
+    ("Crom", M, "Кром,Крома,Крому,Крома,Кромом,Кромі"),
+    ("Set", M, "Сет,Сета,Сету,Сета,Сетом,Сеті"),
+    ("Anu", M, "Ану"),
+    ("Ishtar", F, "Іштар"),
+    ("Anshar", M, "Аншар,Аншара,Аншару,Аншара,Аншаром,Аншарі"),
+    ("Athena", F, "Афіна,Афіни,Афіні,Афіну,Афіною,Афіні"),
+    ("Hermes", M, "Гермес,Гермеса,Гермесу,Гермеса,Гермесом,Гермесі"),
+    ("Poseidon", M, "Посейдон,Посейдона,Посейдону,Посейдона,Посейдоном,Посейдоні"),
+    ("Lugh", M, "Луґ,Луґа,Луґу,Луґа,Луґом,Луґові"),
+    ("Brigit", F, "Бригіта,Бригіти,Бригіті,Бригіту,Бригітою,Бригіті"),
+    ("Manannan Mac Lir", M, "Мананнан мак Лір,Мананнана мак Ліра,Мананнану мак Ліру,Мананнана мак Ліра,Мананнаном мак Ліром,Мананнані мак Лірі"),
+    ("Shan Lai Ching", M, "Шань Лай Чін,Шань Лай Чіна,Шань Лай Чіну,Шань Лай Чіна,Шань Лай Чіном,Шань Лай Чіні"),
+    ("Chih Sung-tzu", M, "Чи Сун-цзи"),
+    ("Huan Ti", M, "Хуан-ді"),
+    ("Issek", M, "Іссек,Іссека,Іссеку,Іссека,Іссеком,Іссеку"),
+    ("Mog", M, "Мог,Мога,Могу,Мога,Могом,Могу"),
+    ("Kos", M, "Кос,Коса,Косу,Коса,Косом,Косі"),
+    ("Mercury", M, "Меркурій,Меркурія,Меркурію,Меркурія,Меркурієм,Меркурії"),
+    ("Venus", F, "Венера,Венери,Венері,Венеру,Венерою,Венері"),
+    ("Mars", M, "Марс,Марса,Марсу,Марса,Марсом,Марсі"),
+    ("Amaterasu Omikami", F, "Аматерасу Омікамі"),
+    ("Raijin", M, "Райдзін,Райдзіна,Райдзіну,Райдзіна,Райдзіном,Райдзіні"),
+    ("Susanowo", M, "Сусаноо"),
+    ("Blind Io", M, "Сліпий Іо,Сліпого Іо,Сліпому Іо,Сліпого Іо,Сліпим Іо,Сліпому Іо"),
+    ("The Lady", F, "Пані"),
+    ("Offler", M, "Оффлер,Оффлера,Оффлеру,Оффлера,Оффлером,Оффлері"),
+    ("Tyr", M, "Тюр,Тюра,Тюрові,Тюра,Тюром,Тюрові"),
+    ("Odin", M, "Одін,Одіна,Одіну,Одіна,Одіном,Одіні"),
+    ("Loki", M, "Локі"),
+    ("Ptah", M, "Птах,Птаха,Птаху,Птаха,Птахом,Птахові"),
+    ("Thoth", M, "Тот,Тота,Тоту,Тота,Тотом,Тоті"),
+    ("Anhur", M, "Анхур,Анхура,Анхуру,Анхура,Анхуром,Анхурі"),
+    ("Moloch", M, "Молох,Молоха,Молохові,Молоха,Молохом,Молохові"),
 ];
 
-/// The god `halu_gname` named, nominative, genitive or the accusative of one
-/// who is praised; a name of neither table stays as it is.
+/// The god `halu_gname` named, in `case`; a name of neither table stays.
 pub fn drawn_god_uk(en: &str, case: Case) -> String {
     if let Some(noun) = hallu_god_uk(en) {
         return noun.form(case).to_string();
     }
-    let Some(&(_, nominative, genitive)) = GODS.iter().find(|row| row.0 == en) else {
-        return en.to_string();
-    };
-    match case {
-        Case::Genitive => genitive.to_string(),
-        // an animate noun: the genitive's form, but "Мітру", "Венеру"
-        Case::Accusative => match nominative.strip_suffix('а') {
-            Some(stem) => format!("{stem}у"),
-            None => genitive.to_string(),
-        },
-        _ => nominative.to_string(),
+    match GODS.iter().find(|row| row.0 == en) {
+        Some(&(_, _, forms)) => nth_form(forms, case as usize).to_string(),
+        None => en.to_string(),
+    }
+}
+
+/// Which of `[masculine, feminine, neuter, plural]` agrees with the god.
+pub(crate) fn of_god<'a>(en: &str, [m, f, n, pl]: [&'a str; 4]) -> &'a str {
+    let role = || GODS.iter().find(|row| row.0 == en).map(|row| row.1);
+    match hallu_god_uk(en).map(|noun| noun.gender).or_else(role) {
+        Some(F) => f,
+        Some(UkGender::Neuter) => n,
+        Some(UkGender::Plural) => pl,
+        _ => m,
     }
 }
 

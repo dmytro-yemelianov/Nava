@@ -25,3 +25,22 @@ pub fn serve_lines<R: BufRead, W: Write>(
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::io::Cursor;
+
+    #[test]
+    fn serve_lines_survives_invalid_utf8() {
+        let mut input: Vec<u8> = vec![0xff, 0xfe, b'\n'];
+        input.extend_from_slice(b"hello\n\n");
+        let mut out = Vec::new();
+        serve_lines(Cursor::new(input), &mut out, |line| match line {
+            Ok(s) => Some(format!("ok:{s}")),
+            Err(()) => Some("bad".to_string()),
+        })
+        .unwrap();
+        assert_eq!(String::from_utf8(out).unwrap(), "bad\nok:hello\n");
+    }
+}

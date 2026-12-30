@@ -7,11 +7,12 @@
 
 use nethacked_i18n::{GetposGoal, Messages};
 use nethacked_sim::question::{ItemsAsk, PendingQuestion};
-use nethacked_sim::{ActionAst, SimulationWorld};
+use nethacked_sim::ActionAst;
 use nethacked_types::Coord;
 
 use crate::command::{refuse, Answer, Plan, Prompt, PromptKind, Reply};
 use crate::getobj::Answers;
+use crate::getpos_keys::GetposCursor;
 use crate::session::AgentSession;
 
 /// [`AgentSession::cursor_tip`].
@@ -53,6 +54,45 @@ impl AgentSession {
             Coord::new_unchecked(x as usize, y as usize)
         } else {
             hero()
+        }
+    }
+
+    /// The square the cursor of the question `text` goes to for `key`, one of C's `getpos`
+    /// keys that is no step: a symbol of the map (`<`, `_`), or a key for the next monster,
+    /// object, door or the like. A key that picks gives the square the cursor starts on.
+    /// `None`: no such key; `Some(None)`: nothing of its kind is shown.
+    // C: getpos.c getpos
+    pub fn cursor_jump(&mut self, prompt_id: &str, text: &str, key: char) -> Option<Option<Coord>> {
+        let mut cursor = GetposCursor::open(self, prompt_id, text);
+        let start = cursor.at();
+        match key {
+            '.' | ',' | ';' | ':' => Some(Some(start)),
+            '@' => Some(self.player_coord()),
+            'm' | 'M' | 'o' | 'O' | 'd' | 'D' | 'x' | 'X' | 'a' | 'A' | 'z' | 'Z' => {
+                let step = cursor.key(self, key);
+                step.menu
+                    .is_none()
+                    .then_some((step.at != start).then_some(step.at))
+            }
+            // these move the cursor by steps
+            'h'
+            | 'j'
+            | 'k'
+            | 'l'
+            | 'y'
+            | 'u'
+            | 'b'
+            | 'n'
+            | 'H'
+            | 'J'
+            | 'K'
+            | 'L'
+            | 'Y'
+            | 'U'
+            | 'B'
+            | 'N'
+            | '0'..='9' => None,
+            _ => self.world().getpos_symbol(key, start),
         }
     }
 
@@ -120,11 +160,4 @@ pub(crate) fn ask_position(cmd: &str, text: &str, answers: &mut Answers) -> Resu
             Err(refuse(""))
         }
     }
-}
-
-/// The objects under the hero at `c`, top first, as `look_here` names them:
-/// `doname`, which observes each (C `invent.c look_here`).
-pub(crate) fn floor_names(w: &mut SimulationWorld, c: Coord) -> Vec<String> {
-    let ids = w.arena.items_at_floor(c);
-    ids.iter().map(|&id| w.doname_observe(id)).collect()
 }

@@ -1,7 +1,8 @@
 //! The reply of a turn, as JSON.
 
 use nethacked_agent::{Status, Thing};
-use serde::Serialize;
+use serde::{Serialize, Serializer};
+use serde_json::json;
 
 use crate::tape::BranchOf;
 
@@ -39,7 +40,8 @@ pub enum AskKind {
     Item,
     /// A direction by name (`east`, `up`, `self`) or by key.
     Direction,
-    /// A square of the map, `x,y`.
+    /// A square of the map, `x,y`, or a key by which C's cursor jumps: `<`, `>`, `_`, `m`,
+    /// `o`, `d` and the other symbols of the map.
     Position,
     /// One key of a yes-or-no question.
     YesNo,
@@ -84,12 +86,54 @@ pub struct Square {
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct State {
     pub turn: u64,
+    #[serde(serialize_with = "named_attrs")]
     pub status: Status,
     pub hero: Square,
+    /// What `:` would say lies or stands under the hero; empty when nothing does.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub here: Vec<String>,
     /// The 21 rows of the map.
     pub map: Vec<String>,
     /// Each monster, object, trap and feature that the map shows.
     pub things: Vec<Thing>,
+}
+
+/// The status, its attributes by C's names rather than in C's order of them.
+fn named_attrs<S: Serializer>(status: &Status, serializer: S) -> Result<S::Ok, S::Error> {
+    let mut value = serde_json::to_value(status).map_err(serde::ser::Error::custom)?;
+    // C: attrib.h A_STR, A_INT, A_WIS, A_DEX, A_CON, A_CHA
+    let [st, int, wi, dx, co, ch] = &status.attrs;
+    value["attrs"] = json!({ "St": st, "Dx": dx, "Co": co, "In": int, "Wi": wi, "Ch": ch });
+    value.serialize(serializer)
+}
+
+/// A question that an answer given with the call went to.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Used {
+    pub question: String,
+    /// `null` was Escape.
+    pub answer: Option<String>,
+}
+
+/// What a command that moves came to.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Moved {
+    /// The squares the hero went over; 0: she did not move.
+    pub squares: usize,
+    /// The square `x,y` asked for, when the journey ended elsewhere.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub short_of: Option<String>,
+    /// Why it cannot have come there, when the map tells.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub why: Option<&'static str>,
+}
+
+/// A line that the game placed on a square.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Placed {
+    pub message: String,
+    pub x: usize,
+    pub y: usize,
 }
 
 /// How the game ended.
@@ -123,6 +167,20 @@ pub struct Turn {
     pub windows: Vec<Window>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ask: Option<Ask>,
+    /// The questions the call's answers went to, in order.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub used: Vec<Used>,
+    /// The answers of the call that no question took.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub unused: Vec<Option<String>>,
+    /// The turns that passed in the call, when any did.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub turns: Option<u64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub moved: Option<Moved>,
+    /// The squares of the messages that have one.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub at: Vec<Placed>,
     pub state: State,
     /// Only once the game is over.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -130,4 +188,7 @@ pub struct Turn {
     /// Only in the reply of `branch_game`: the game it was made from.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub branch: Option<BranchOf>,
+    /// The level of the state, which the client's things are of.
+    #[serde(skip)]
+    pub level: String,
 }
