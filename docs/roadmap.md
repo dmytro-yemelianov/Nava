@@ -68,7 +68,7 @@ The initial counts above are historical. The checked-in parity summary has chang
 | v0.20.0 | M8d NetHack 5.0.1 ([PR #101](https://github.com/dmytro-yemelianov/NetHackED/pull/101)): the functions, tables, texts and level files that 5.0.1 changed; the scenes of C recorded again. Parity stays 525 ✅ of 543. |
 | v1.0.0 | M8e release 1.0 ([PR #103](https://github.com/dmytro-yemelianov/NetHackED/pull/103)): the settings of the interface, `number_pad` and `perm_invent`, the tap, the quest in Ukrainian, `-s`, the monsters' turn. Parity 525 → 540 ✅ of 544. |
 | v1.1.0 | M9a the API and the replay ([PR #105](https://github.com/dmytro-yemelianov/NetHackED/pull/105)): a view of the game for the frontends and the world closed to them, the replay in the crate `nethacked-replay`, species as numbers, the maps of a level as arrays, saves and bones about half the size, `nethacked-py` removed. Nothing changes in play; parity stays 540 ✅ of 544. |
-| 1.2.0, not released | M9b data: a rule pack changes 34 numbers of play (`mechanics.toml`: prices, generation, durations, prayer); an item of a pack has its own price, material and translated name. The trial of the rings' effects as data failed on its count of lines, so effects stay in code. Nothing changes in play; parity stays 540 ✅ of 544. |
+| v1.2.0 | M9b data ([PR #107](https://github.com/dmytro-yemelianov/NetHackED/pull/107)): a rule pack changes 34 numbers of play (`mechanics.toml`: prices, generation, durations, prayer); an item of a pack has its own price, material and translated name. The trial of the rings' effects as data failed on its count of lines, so effects stay in code. Nothing changes in play; parity stays 540 ✅ of 544. |
 
 ## Milestones
 

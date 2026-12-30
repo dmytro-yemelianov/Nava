@@ -936,3 +936,24 @@ At list prices, for the window of `pipeline_metrics.py` from 17:05 UTC on 2026-1
 - **The page's wasm went from 16,432,368 to 16,376,594 bytes.**
 - **The build after a changed line of the engine, the size of a save and the frontends' uses of the world** are in [m9-measurements.md](m9-measurements.md).
 - **The tests of the porting tools left the daily check after this release.** They were 427 of the 1209 seconds that the steps of `check-all.sh` add up to on the release commit, and now run only when `scripts/` or a workflow changes (`porting_tools.yml`).
+
+## M9b, effects and balance as data, to v1.2.0 (2026-12-30)
+
+At list prices, for the window of `pipeline_metrics.py` from 00:40 to 06:00 UTC on 2026-12-30. The tests and the replays are by `gate_metrics.py v1.1.0 origin/main`.
+
+| Group | Agents | Dollars | Active minutes | Note |
+|---|---:|---:|---:|---|
+| Plan review (Opus) | 1 | 2.3 | 6.5 | 18 findings, all put into the plan |
+| R0, R1, B1 (Sonnet) | 3 | 8.0 | 128.1 | R1, $1.0, was not merged: the trial of the rings failed |
+| Gate review (Opus) | 1 | 2.5 | 7.8 | GR44, 9 findings |
+| Final review (Fable) | 1 | 8.3 | 15.5 | GR45, 5 findings |
+| Repairs after both reviews (Sonnet) | 2 | 4.6 | 53.8 | |
+| Z1, version and measurements (Sonnet) | 1 | 1.0 | 81.5 | |
+| The orchestrator | 1 | 14.8 | 195.3 | |
+| Total | 10 | 41 | 488 | cache write 49%, cache read 28%, output 24% |
+
+- **The three reviews cost $13.1, 32% of the release (v1.1.0: 35%).**
+- **Tests and full checks took 24% of the wall time (v1.1.0: 29%),** and loops of `sleep` less than 1%.
+- **As many scenes replay whole as at v1.1.0: 4234 of 4286.**
+- **The `#[test]` count went from 5474 to 5518, and `#[ignore` stayed at 3.**
+- **CI failed once on what the Mac's check had passed:** a test read a built pack that git ignores. The full check of the repair ran without the built packs.
