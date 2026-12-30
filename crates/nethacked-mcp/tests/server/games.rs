@@ -54,6 +54,36 @@ fn a_killed_server_loses_no_command() {
     assert_eq!(after["state"], before["state"]);
 }
 
+/// On a slow disk the file may be behind only while the recording has the rest.
+#[cfg(unix)]
+#[test]
+fn a_game_whose_recording_stopped_is_written_after_each_command() {
+    use std::os::unix::fs::PermissionsExt;
+    let dir = Dir::new();
+    let mut slow = config(&dir, false);
+    slow.costly = std::time::Duration::ZERO;
+    let games = Box::new(Games::new(slow).unwrap());
+    let mut c = Client::new(crate::client::Transport::Direct(games), true);
+    let game = c.begin(1);
+    let search = json!({"game": game, "command": "search"});
+    let written = || std::fs::read(dir.file(&game)).unwrap();
+    let old = written();
+    c.ok("command", search.clone());
+    assert_eq!(written(), old, "the recording has it");
+    let recording = dir.file(&game).with_extension("record");
+    let read_only = std::fs::Permissions::from_mode(0o444);
+    std::fs::set_permissions(&recording, read_only).unwrap();
+    let superuser = std::fs::OpenOptions::new().append(true).open(&recording);
+    if superuser.is_ok() {
+        return;
+    }
+    c.ok("command", search.clone());
+    let stopped = written();
+    assert_ne!(stopped, old);
+    c.ok("command", search);
+    assert_ne!(written(), stopped);
+}
+
 #[test]
 fn a_second_server_on_the_directory_is_refused() {
     let dir = Dir::new();

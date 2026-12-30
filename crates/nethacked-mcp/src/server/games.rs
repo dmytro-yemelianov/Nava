@@ -18,8 +18,6 @@ use crate::{Outcome, Seat, Turn};
 
 /// The games open at once; one more closes the one used longest ago.
 pub(crate) const MAX_OPEN: usize = 16;
-/// A game whose write takes longer is not written after each command.
-const COSTLY: Duration = Duration::from_millis(20);
 /// The turns between two writes of such a game.
 const TURNS_BETWEEN: u64 = 10;
 
@@ -32,6 +30,13 @@ pub struct Config {
     pub dev: bool,
     /// Games run on the host's clock.
     pub live: bool,
+    /// A recorded game whose write takes this long is not written after each command.
+    pub costly: Duration,
+}
+
+impl Config {
+    /// The `costly` of the binary.
+    pub const COSTLY: Duration = Duration::from_millis(20);
 }
 
 /// A game in memory.
@@ -137,6 +142,7 @@ pub struct Games {
     pub(crate) packs: Packs,
     pub(crate) dev: bool,
     pub(crate) live: bool,
+    costly: Duration,
     open: HashMap<String, Game>,
     uses: u64,
     /// What the client of each game has: a server that begins has sent nothing.
@@ -150,6 +156,7 @@ impl Games {
             packs: config.packs,
             dev: config.dev,
             live: config.live,
+            costly: config.costly,
             open: HashMap::new(),
             uses: 0,
             sent: HashMap::new(),
@@ -281,7 +288,9 @@ impl Games {
         match turn.outcome {
             Outcome::Saved => self.shut(id),
             outcome => {
-                let due = game.cost < COSTLY
+                // without a recording only the file has the calls
+                let due = game.cost < self.costly
+                    || game.tape.is_none()
                     || outcome != Outcome::Done
                     || turn.state.turn >= game.written + TURNS_BETWEEN;
                 if let Some(Err(e)) = due.then(|| self.write(id)) {
