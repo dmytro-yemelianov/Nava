@@ -275,7 +275,7 @@ cargo run -p nethacked-pack -- build packs/examples/hard-mode -o hard-mode.nhpac
 ```
 
 An `.nhpack` file is a deterministic, canonical JSON file containing:
-- `format`: Pack format version (`2`). A file of another version is refused with the instruction to build the pack again from its directory; older files are not converted.
+- `format`: Pack format version (`3`). A file of another version is refused with the instruction to build the pack again from its directory; older files are not converted.
 - `manifest`: Pack metadata (`id`, `name`, `version`, `base`, `description`).
 - `ruleset`: Complete resolved ruleset data.
 - `hash`: Cryptographic SHA-256 digest (`sha256:<hex>`) of the canonical ruleset JSON.
