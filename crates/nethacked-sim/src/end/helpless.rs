@@ -69,7 +69,7 @@ impl SimulationWorld {
     /// hero helpless, in at most `siz - 1` characters.
     // C: topten.c formatkiller
     pub fn formatkiller(&self, killer: &Killer, how: EndHow, siz: usize, locale: Locale) -> String {
-        let text = killer.text(how, locale);
+        let text = self.pack_named(killer.text(how, locale), locale);
         let mut death: String = text.chars().take(siz - 1).collect();
         if let Some(reason) = self.helpless_reason(how) {
             // ", while <reason>" if it fits, else ", while helpless" if that does
@@ -80,4 +80,39 @@ impl SimulationWorld {
         }
         death
     }
+
+    /// A killer's words, as they are said. The record keeps C's English, which
+    /// the engine's tables translate; an item of a pack takes the pack's name.
+    pub(crate) fn pack_named(&self, line: String, locale: Locale) -> String {
+        let names = self.ruleset.i18n.get("uk").filter(|_| locale == Locale::Uk);
+        let Some(names) = names else {
+            return line;
+        };
+        let items = self.ruleset.items.iter().filter(|d| d.id.is_none());
+        let mut own: Vec<_> = items
+            .filter_map(|d| Some((&d.name, names.get(&d.name)?)))
+            .collect();
+        // "moon blade" before "moon"
+        own.sort_by_key(|(en, _)| std::cmp::Reverse(en.len()));
+        own.into_iter().fold(line, |line, (en, uk)| {
+            // the tables drop the article of some lines before they get here
+            let articles = ["a ", "an ", "the ", ""].iter();
+            articles.fold(line, |l, a| replace_words(&l, &format!("{a}{en}"), uk))
+        })
+    }
+}
+
+/// `line` with `new` for each `old` that is not part of a longer word.
+fn replace_words(line: &str, old: &str, new: &str) -> String {
+    let (mut out, mut done) = (String::new(), 0);
+    let apart = |c: Option<char>| !c.is_some_and(char::is_alphanumeric);
+    for (at, _) in line.match_indices(old) {
+        let after = at + old.len();
+        if apart(line[..at].chars().next_back()) && apart(line[after..].chars().next()) {
+            out.push_str(&line[done..at]);
+            out.push_str(new);
+            done = after;
+        }
+    }
+    out + &line[done..]
 }
