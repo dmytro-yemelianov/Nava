@@ -34,9 +34,9 @@ impl SimulationWorld {
         let i = if self.uprop(Prop::DetectMonsters).intrinsic & TIMEOUT >= 300 {
             1
         } else if otmp.class == ItemClass::Spellbook {
-            self.rn1(40, 21)
+            self.lasts(self.durations().detect_monsters_spell, 0)
         } else {
-            self.rn1(100, 100) // C: rn2(100) + 100
+            self.lasts(self.durations().monster_detection, 0) // C: rn2(100) + 100
         };
         self.incr_itimeout(Prop::DetectMonsters, i);
         for at in std::mem::take(&mut self.level.remembered_unseen) {

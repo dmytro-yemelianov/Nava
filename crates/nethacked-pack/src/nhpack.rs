@@ -11,12 +11,13 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
 use crate::files::PackFiles;
+use crate::format::MechanicsToml;
 use crate::merge::resolve;
 use crate::validate::{validate, Diagnostic, Report};
 use crate::PackError;
 
 /// Number of the .nhpack format specification.
-pub const PACK_FORMAT_VERSION: u32 = 2;
+pub const PACK_FORMAT_VERSION: u32 = 3;
 
 /// Packed rule pack bundle containing the manifest, resolved ruleset, and SHA-256 hash.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -207,9 +208,22 @@ pub fn diff(a: &Ruleset, b: &Ruleset) -> Vec<DiffEntry> {
     // Races
     diff_named_list("races", &a.races, &b.races, |r| &r.name, &mut diffs);
 
+    diff_mechanics(a, b, &mut diffs);
+
     diffs.sort_by(|x, y| (&x.table, &x.entry, &x.field).cmp(&(&y.table, &y.entry, &y.field)));
 
     diffs
+}
+
+/// The numbers of play, group by group, with those that are the original's written out.
+fn diff_mechanics(a: &Ruleset, b: &Ruleset, diffs: &mut Vec<DiffEntry>) {
+    let all = |r: &Ruleset| serde_json::to_value(MechanicsToml::from(r.mechanics.clone())).unwrap();
+    let (a, b) = (all(a), all(b));
+    for (group, old) in a.as_object().into_iter().flatten() {
+        if let (Some(old), Some(new)) = (old.as_object(), b[group].as_object()) {
+            diff_json_objects("mechanics", group, old, new, diffs);
+        }
+    }
 }
 
 fn diff_json_objects(

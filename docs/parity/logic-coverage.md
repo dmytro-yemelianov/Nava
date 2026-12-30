@@ -9,16 +9,16 @@ Referenced is not the same as ported exactly.
 
 |  | Functions | Mechanics | Referenced | Tested |
 |---|---:|---:|---:|---:|
-| all | 5132 | 1666 | 1562 | 913 |
+| all | 5132 | 1666 | 1562 | 916 |
 
 ## By area
 
 | Area | Functions | Mechanics | Referenced | Tested |
 |---|---:|---:|---:|---:|
 | combat | 251 | 169 | 169 | 113 |
-| hero | 232 | 90 | 89 | 38 |
-| interface | 1643 | 233 | 155 | 93 |
-| items | 1315 | 541 | 524 | 276 |
+| hero | 232 | 90 | 89 | 39 |
+| interface | 1643 | 233 | 155 | 94 |
+| items | 1315 | 541 | 524 | 277 |
 | levelgen | 577 | 127 | 122 | 42 |
 | monsters | 464 | 184 | 184 | 138 |
 | world | 650 | 322 | 319 | 213 |
@@ -27,7 +27,7 @@ Referenced is not the same as ported exactly.
 
 | File | Area | Functions | Mechanics | Referenced | Tested |
 |---|---:|---:|---:|---:|---:|
-| allmain.c | interface | 16 | 10 | 10 | 8 |
+| allmain.c | interface | 16 | 10 | 10 | 9 |
 | alloc.c | interface | 12 | 0 | 0 | 0 |
 | apply.c | items | 76 | 43 | 43 | 18 |
 | artifact.c | items | 76 | 23 | 23 | 9 |
@@ -107,8 +107,8 @@ Referenced is not the same as ported exactly.
 | pickup.c | items | 66 | 32 | 28 | 19 |
 | pline.c | interface | 31 | 11 | 4 | 1 |
 | polyself.c | hero | 36 | 20 | 20 | 4 |
-| potion.c | items | 66 | 50 | 50 | 19 |
-| pray.c | hero | 45 | 28 | 28 | 6 |
+| potion.c | items | 66 | 50 | 50 | 20 |
+| pray.c | hero | 45 | 28 | 28 | 7 |
 | priest.c | monsters | 23 | 6 | 6 | 6 |
 | quest.c | hero | 22 | 4 | 4 | 4 |
 | questpgr.c | hero | 22 | 3 | 3 | 2 |

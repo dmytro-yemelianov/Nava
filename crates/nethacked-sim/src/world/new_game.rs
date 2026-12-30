@@ -11,6 +11,14 @@ fn initial_record(ruleset: &Ruleset, config: &CharacterConfig) -> i32 {
         .unwrap_or(INITIAL_ALIGNMENT_RECORD)
 }
 
+/// C `u_init_misc`: the hero's gods, with no prayers just yet.
+// C: u_init.c u_init_misc
+fn starting_gods(ruleset: &Ruleset, config: &CharacterConfig) -> crate::gods::HeroGods {
+    let mut gods = crate::gods::HeroGods::aligned(config.alignment);
+    gods.ublesscnt = ruleset.mechanics.prayer.timeout_at_start as i32;
+    gods
+}
+
 /// A game's seed and its random stream where the world takes it over, from the start or
 /// where the character's choice left it, and the options it starts with.
 pub struct Stream {
@@ -39,6 +47,7 @@ impl SimulationWorld {
         let sim = Self {
             alignment_record: initial_record(&ruleset, &config),
             objects: crate::obj_classes::ObjClasses::new(&ruleset),
+            gods: starting_gods(&ruleset, &config),
             ruleset,
             ruleset_ref,
             current_branch: nethacked_types::BranchId::DungeonsOfDoom,
@@ -58,7 +67,6 @@ impl SimulationWorld {
             ball_chain: Default::default(),
             clock: Default::default(),
             zapping: Default::default(),
-            gods: crate::gods::HeroGods::aligned(config.alignment),
             divine_protection: 0,
             priest_cheapskate: 0,
             player_luck: 0,

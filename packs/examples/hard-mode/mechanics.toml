@@ -1,0 +1,12 @@
+# Numbers of play; a name left out has the original's value (see docs/rule-packs.md).
+[prices]
+# shopkeepers offer a third instead of a half
+offered = { num = 1, den = 3 }
+
+[generation]
+# a random monster about every 50 turns instead of 70
+new_monster_one_in = 50
+
+[prayer]
+timeout_at_start = 600
+timeout_after_answered_prayer = 500

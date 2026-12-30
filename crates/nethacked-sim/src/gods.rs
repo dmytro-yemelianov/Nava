@@ -2,6 +2,7 @@
 //! globals of a prayer, with C's names.
 
 use nethacked_data::achievements::LL_ALIGNMENT;
+use nethacked_data::ruleset::PrayerMechanics;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
 use nethacked_i18n::{t_align, Messages, OfferLine};
 use nethacked_types::{Alignment, Locale};
@@ -58,7 +59,8 @@ impl Default for HeroGods {
         Self {
             ugangr: 0,
             ugifts: 0,
-            ublesscnt: 300,
+            // a new world takes its ruleset's
+            ublesscnt: PrayerMechanics::default().timeout_at_start as i32,
             uinvulnerable: false,
             ualign_abuse: 0,
             ualignbase: [Alignment::Neutral; 2],

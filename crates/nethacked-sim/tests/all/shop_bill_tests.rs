@@ -34,7 +34,7 @@ fn at(x: usize, y: usize) -> Coord {
 
 /// A shop (walls x 10..16, y 2..7, door at (10, 4)) with its keeper inside
 /// the door, the hero inside it at (13, 4) with Cha 10.
-fn shop() -> (SimulationWorld, ActorId) {
+pub(crate) fn shop() -> (SimulationWorld, ActorId) {
     let mut w = one_hero::new(11);
     w.level = nethacked_dungeon::DungeonLevel::new_solid(Tile::Room);
     w.level.lit = Some(vec![
@@ -85,7 +85,7 @@ fn unpaid_wand(w: &mut SimulationWorld, shk: ActorId, spe: i8) -> ItemId {
 }
 
 /// The same of any `kind`.
-fn unpaid(w: &mut SimulationWorld, shk: ActorId, kind: K, spe: i8) -> ItemId {
+pub(crate) fn unpaid(w: &mut SimulationWorld, shk: ActorId, kind: K, spe: i8) -> ItemId {
     let hero = ItemLocation::CarriedBy(w.player_id);
     let mut wand = create_item_record(kind, hero, Buc::Uncursed);
     // seen, and an o_id that is not a multiple of 4: no oid_price_adjustment
@@ -109,7 +109,7 @@ fn unpaid(w: &mut SimulationWorld, shk: ActorId, kind: K, spe: i8) -> ItemId {
     wand
 }
 
-fn eshk(w: &SimulationWorld, shk: ActorId) -> &Eshk {
+pub(crate) fn eshk(w: &SimulationWorld, shk: ActorId) -> &Eshk {
     w.arena.actors[shk].mon.eshk.as_deref().unwrap()
 }
 

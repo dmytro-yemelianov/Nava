@@ -79,7 +79,8 @@ impl SimulationWorld {
     /// The sleeping monster of the room (mklev.c:973-979); a giant spider has its web.
     // C: mklev.c fill_ordinary_room
     fn room_sleeper(&mut self, room: &Room, events: &mut Vec<GameEvent>) {
-        if !self.hero_has_amulet() && self.rn2(3) != 0 {
+        let one_in = self.ruleset.mechanics.generation.room_sleeper_one_in;
+        if !self.hero_has_amulet() && self.rn2(one_in) != 0 {
             return;
         }
         let Some(pos) = self.somexyspace(room) else {
@@ -104,7 +105,7 @@ impl SimulationWorld {
             trycnt += 1;
             self.mktrap(0, 0, Some(croom), None, events);
         }
-        if self.rn2(3) == 0 {
+        if self.rn2(self.ruleset.mechanics.generation.room_gold_one_in) == 0 {
             if let Some(pos) = self.somexyspace(room) {
                 self.mkgold(0, pos);
             }
@@ -235,7 +236,9 @@ impl SimulationWorld {
     /// (mklev.c:1137-1155).
     // C: mklev.c fill_ordinary_room
     fn room_box_and_graffiti(&mut self, room: &Room, skip_chests: bool) {
-        let boxes = (self.level.nroom * 5 / 2) as u32;
+        let per_room = self.ruleset.mechanics.generation.room_box_one_in_per_room;
+        let rooms = self.level.nroom as u64 * u64::from(per_room.num) / u64::from(per_room.den);
+        let boxes = (rooms as u32).max(1);
         if !skip_chests && self.rn2(boxes) == 0 {
             if let Some(pos) = self.somexyspace(room) {
                 let kind = match self.rn2(3) {
@@ -267,10 +270,11 @@ impl SimulationWorld {
         }
     }
 
-    /// The random objects of the room (mklev.c:1158-1170): one time in three one, then more.
+    /// The random objects of the room (mklev.c:1158-1170): at times one, then more.
     // C: mklev.c fill_ordinary_room
     fn room_objects(&mut self, room: &Room) {
-        if self.rn2(3) != 0 {
+        let chances = self.ruleset.mechanics.generation;
+        if self.rn2(chances.room_object_one_in) != 0 {
             return;
         }
         let Some(pos) = self.somexyspace(room) else {
@@ -278,7 +282,7 @@ impl SimulationWorld {
         };
         self.mkobj_at(None, pos, true);
         let mut trycnt = 0;
-        while self.rn2(5) == 0 {
+        while self.rn2(chances.room_another_object_one_in) == 0 {
             trycnt += 1;
             if trycnt > 100 {
                 break; // impossible("trycnt overflow4")

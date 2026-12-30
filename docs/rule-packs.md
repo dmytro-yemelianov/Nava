@@ -16,7 +16,7 @@ Packs can:
 Packs **cannot**:
 - Introduce arbitrary code execution. NetHackED rule packs are pure data (declarative TOML or JSON).
 - Break replay determinism. Given the same ruleset and seed, simulation execution is 100% reproducible bit-for-bit across platforms.
-- Add new roles or attack types in P1 (roles may only be patched; new roles and mechanics knobs arrive in P2).
+- Add new roles or attack types in P1 (roles may only be patched; new roles arrive in P2).
 
 ---
 
@@ -30,7 +30,7 @@ my-pack/
 ├── monsters.toml      # Optional: monster patches, new monsters, monster removals
 ├── items.toml         # Optional: item patches, new items, item removals
 ├── roles.toml         # Optional: role starting inventory patches
-├── mechanics.toml     # Optional: reserved for P2 mechanics knobs (must be empty or omitted in P1)
+├── mechanics.toml     # Optional: numbers of play (prices, generation, durations, prayer)
 └── i18n/              # Optional: localized entity name translations
     └── uk.toml        # Key-value mappings: "english name" = "українська назва"
 ```
@@ -189,6 +189,62 @@ The Ukrainian file (`uk`) names the items that the pack adds in play: the name i
 
 ---
 
+### 6. `mechanics.toml`
+
+Numbers of play, in four groups. A name left out has the original's value; a value is given whole (a duration with `base` and `spread`, and no step if `per_blessing` is left out).
+
+```toml
+[prices]
+offered = { num = 1, den = 3 }
+
+[prayer]
+timeout_at_start = 600
+```
+
+- A factor is `num` over `den`; the engine multiplies, divides and rounds in the original's order.
+- A duration lasts `base` to `base + spread - 1` turns, with `per_blessing` more for a blessed potion and fewer for a cursed one (the other way round when it is negative). Where the original has no step, none may be given.
+- The timeouts after a prayer, a god's anger and a gift are scaled at random, as the original does.
+- A value that would draw from nothing, divide by zero, last a negative time or overflow is refused, with its key and range.
+
+The calculators of the handbook show the original's rules, not a pack's.
+
+| Name | The original's | What it is |
+|---|---|---|
+| `prices.asked_from_dunce_or_tourist` | `{ num = 4, den = 3 }` | factor on what is asked of a dunce or a tourist |
+| `prices.asked_for_unidentified` | `{ num = 4, den = 3 }` | factor on what is asked, at times, for a thing the hero does not know |
+| `prices.anger_surcharge` | `{ num = 1, den = 3 }` | what an angry shopkeeper adds; taken back when he is pacified |
+| `prices.offered` | `{ num = 1, den = 2 }` | the share of the price a shopkeeper offers |
+| `prices.offered_to_dunce_or_tourist` | `{ num = 1, den = 3 }` | the same, to a dunce or a tourist |
+| `prices.price_per_enchantment` | `10` | added to the price of a weapon or armor for each point |
+| `generation.new_monster_one_in` | `70` | a random monster each turn, one chance in so many |
+| `generation.new_monster_below_castle_one_in` | `50` | the same, below the Castle |
+| `generation.new_monster_demigod_one_in` | `25` | the same, for a demigod |
+| `generation.room_sleeper_one_in` | `3` | a sleeping monster in a new room |
+| `generation.room_gold_one_in` | `3` | gold in a new room |
+| `generation.room_object_one_in` | `3` | a first object in a new room |
+| `generation.room_another_object_one_in` | `5` | each further object; at least 2 |
+| `generation.room_box_one_in_per_room` | `{ num = 5, den = 2 }` | a box, one chance in this many times the rooms of the level |
+| `durations.hallucination` | `{ base = 600, spread = 200, per_blessing = -300 }` | hallucination from a potion |
+| `durations.see_invisible` | `{ base = 750, spread = 100 }` | see invisible |
+| `durations.paralysis` | `{ base = 25, spread = 10, per_blessing = -12 }` | paralysis from a potion |
+| `durations.sleeping` | `{ base = 25, spread = 10, per_blessing = -12 }` | sleep from a potion |
+| `durations.confusion` | `{ base = 16, spread = 7, per_blessing = -8 }` | confusion from a potion |
+| `durations.speed` | `{ base = 100, spread = 10, per_blessing = 60 }` | speed |
+| `durations.blindness` | `{ base = 250, spread = 200, per_blessing = -125 }` | blindness from a potion |
+| `durations.levitation_blessed` | `{ base = 250, spread = 50 }` | blessed levitation |
+| `durations.levitation_uncursed` | `{ base = 10, spread = 140 }` | uncursed levitation |
+| `durations.monster_detection` | `{ base = 100, spread = 100 }` | monster detection from a potion |
+| `durations.detect_monsters_spell` | `{ base = 21, spread = 40 }` | the spell of detect monsters |
+| `durations.protection_layer_turns` | `10` | turns a layer of the spell of protection holds, 1 to 255 |
+| `durations.protection_layer_turns_expert` | `20` | the same, for an expert |
+| `prayer.timeout_at_start` | `300` | the timeout of a new hero |
+| `prayer.timeout_after_answered_prayer` | `350` | after an answered prayer |
+| `prayer.timeout_added_for_praying_too_soon` | `250` | added for praying too soon |
+| `prayer.timeout_after_god_is_angered` | `300` | after a god is angered; never shortens |
+| `prayer.timeout_after_gift` | `{ base = 300, per_artifact = 50 }` | after a gift, more for each artifact made |
+| `prayer.safe_timeout_major_trouble` | `200` | the longest timeout still heard in major trouble |
+| `prayer.safe_timeout_minor_trouble` | `100` | the same, in minor trouble |
+
 ## Validation Rules
 
 When a pack is validated (`nethacked-pack validate`) or built (`nethacked-pack build`), the engine verifies:
@@ -263,7 +319,7 @@ cargo run -p nethacked-pack -- export-vanilla packs/vanilla-exported
 ```
 
 ### `schema`
-Generate JSON Schema files (`pack.schema.json`, `monsters.schema.json`, `items.schema.json`, `roles.schema.json`) for IDE auto-completion and linting:
+Generate JSON Schema files (`pack.schema.json`, `monsters.schema.json`, `items.schema.json`, `roles.schema.json`, `mechanics.schema.json`) for IDE auto-completion and linting:
 ```bash
 cargo run -p nethacked-pack -- schema -o schemas/
 ```

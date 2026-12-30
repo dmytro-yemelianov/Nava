@@ -426,7 +426,8 @@ impl SimulationWorld {
     /// The time until the god hears her again.
     // C: part of `pleased` (pray.c)
     fn sate_the_god(&mut self) {
-        let mut ublesscnt = self.rnz(350);
+        let answered = self.ruleset.mechanics.prayer.timeout_after_answered_prayer;
+        let mut ublesscnt = self.rnz(answered as i32);
         let uevent = &self.plight.uevent;
         let kick_on_butt = i32::from(uevent.udemigod) + i32::from(uevent.uhand_of_elbereth != 0);
         if kick_on_butt != 0 {

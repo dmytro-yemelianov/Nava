@@ -1,6 +1,7 @@
 //! Owned game definition types, vanilla ruleset generator, and indexed accessors.
 
 mod item;
+mod mechanics;
 mod reference;
 mod species;
 mod translations;
@@ -27,6 +28,10 @@ use crate::roles::{CharacterConfig, RaceId, RoleId, RACES, ROLES};
 
 pub use crate::monster_def::MonsterDef;
 pub use item::ItemDef;
+pub use mechanics::{
+    DurationMechanics, Factor, GenerationMechanics, GiftTimeout, Lasting, MechanicsSection,
+    PrayerMechanics, PriceMechanics,
+};
 pub use reference::RulesetRef;
 pub use translations::Translations;
 
@@ -147,12 +152,6 @@ pub struct PackManifest {
     #[serde(default)]
     pub description: String,
 }
-
-/// Mechanics parameters section (reserved for P2).
-#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-#[serde(deny_unknown_fields)]
-pub struct MechanicsSection {}
 
 #[derive(Debug, Clone, Default)]
 struct RulesetIndex {

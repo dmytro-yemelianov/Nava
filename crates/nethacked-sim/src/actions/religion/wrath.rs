@@ -193,7 +193,8 @@ impl SimulationWorld {
             return;
         }
         // even though this might not be in response to prayer, set pray timer
-        let new_ublesscnt = self.rnz(300);
+        let angered = self.ruleset.mechanics.prayer.timeout_after_god_is_angered;
+        let new_ublesscnt = self.rnz(angered as i32);
         self.gods.ublesscnt = self.gods.ublesscnt.max(new_ublesscnt);
     }
 
