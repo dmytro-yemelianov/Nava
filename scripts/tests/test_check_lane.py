@@ -148,6 +148,10 @@ class Plan(unittest.TestCase):
                 return [p["action"] for p in cl.build_plan(files, WS, steps)[3][:2]]
             self.assertEqual(actions(["crates/t/a.rs"]), ["run", "skip"])
             self.assertEqual(actions(["docs/x.md"]), ["skip", "skip"])
+            for s in steps:
+                s["porting"] = True
+            self.assertEqual(actions(["crates/t/a.rs"]), ["skip", "skip"])
+            self.assertEqual(actions(["scripts/a.py"]), ["run", "run"])
             self.assertEqual(actions(["scripts/x.py"]), ["run", "run"])
 
     def test_the_handbook_data_alone_runs_the_tests_that_compare_it(self):

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""The `run:` steps of the CI workflow, as data. One parser for check-all.sh and check-lane.sh,
-so neither drifts from .github/workflows/lean_action_ci.yml.
+"""The `run:` steps of the CI workflows, as data. One parser for check-all.sh and check-lane.sh,
+so neither drifts from .github/workflows/lean_action_ci.yml and porting_tools.yml.
 
-  ci_steps.py WORKFLOW OUTDIR      write step-NN.sh (the command), step-NN.name and step-NN.slow
+  ci_steps.py WORKFLOW... OUTDIR   write step-NN.sh (the command), step-NN.name and step-NN.slow
                                    for each step (what check-all.sh reads)
 
 As a module: `steps(path)` -> [{"n", "job", "name", "cmd", "slow"}]. The Lean job and the
@@ -51,9 +51,9 @@ def steps(path):
 
 
 def main(argv):
-    path, out = argv
-    for s in steps(path):
-        base = f"{out}/step-{s['n']:02d}"
+    *paths, out = argv
+    for n, s in enumerate((s for path in paths for s in steps(path)), 1):
+        base = f"{out}/step-{n:02d}"
         open(base + ".sh", "w").write("set -e\n" + s["cmd"] + "\n")
         open(base + ".name", "w").write(s["name"])
         open(base + ".slow", "w").write("1" if s["slow"] else "0")

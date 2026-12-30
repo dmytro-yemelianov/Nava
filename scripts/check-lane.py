@@ -43,6 +43,7 @@ import milestones  # noqa: E402
 import nhversion as nhv  # noqa: E402  (the one place that names the C version)
 
 WORKFLOW = ".github/workflows/lean_action_ci.yml"
+PORTING = ".github/workflows/porting_tools.yml"   # its tests run only when scripts/ changed
 ALL_FILES = ("Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "rust-toolchain")
 ALL_PREFIXES = (".cargo/",)
 # Folders that no crate reads unless a crate's sources name a path inside them.
@@ -217,6 +218,11 @@ def reads_crates(cmd):
                for t in re.findall(r"scripts/tests/test_\w+\.py", cmd) if (ROOT / t).is_file())
 
 
+def workflow_steps():
+    porting = [dict(s, porting=True) for s in ci_steps.steps(ROOT / PORTING)]
+    return ci_steps.steps(ROOT / WORKFLOW) + porting
+
+
 def build_plan(files, ws, trunk_steps):
     aff, why, all_reason = plan_packages(ws, files)
     everything = len(aff) == len(ws)
@@ -244,7 +250,7 @@ def build_plan(files, ws, trunk_steps):
         elif re.search(r"scripts/tests/test_\w+\.py", cmd):
             if scripts_changed:
                 item["why"] = "scripts/ changed"
-            elif crates_changed and reads_crates(cmd):
+            elif crates_changed and not s.get("porting") and reads_crates(cmd):
                 item["why"] = "it reads the source of the crates, and crates/ changed"
             else:
                 item.update(action="skip", why="scripts/ did not change")
@@ -261,7 +267,7 @@ def main(argv=None):
     trunk = a.trunk or milestones.trunk(ROOT)
     base, files = changed_files(trunk)
     ws = workspace()
-    aff, why, all_reason, plan = build_plan(files, ws, ci_steps.steps(ROOT / WORKFLOW))
+    aff, why, all_reason, plan = build_plan(files, ws, workflow_steps())
 
     print(f"check-lane: trunk {trunk}, base {base[:8]}, {len(files)} changed file(s)")
     for f in files:

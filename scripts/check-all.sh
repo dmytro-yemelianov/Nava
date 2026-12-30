@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Every CI check, locally, in CI's order. The commands are the `run:` lines of
-# .github/workflows/lean_action_ci.yml, so this script never drifts from CI.
+# .github/workflows/lean_action_ci.yml, so this script never drifts from CI. The steps of
+# porting_tools.yml join them when scripts/ or a workflow differs from origin/main, as in CI.
 #
 #   scripts/check-all.sh            all steps
 #   scripts/check-all.sh --fast     skip `cargo test --workspace` and the wasm build
@@ -25,7 +26,7 @@ while [ $# -gt 0 ]; do
     --fast) fast=1 ;;
     --from) shift; from="${1:?--from needs a step number}" ;;
     --list) list=1 ;;
-    -h|--help) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "unknown option $1" >&2; exit 2 ;;
   esac
   shift
@@ -34,13 +35,18 @@ done
 # GR7-9: the stamp says "HEAD, clean" only if both were the same before the first step and after the last
 head0=$(git rev-parse HEAD 2>/dev/null) clean0=$(git status --porcelain 2>/dev/null | wc -l | tr -d ' ')
 
-workflow=.github/workflows/lean_action_ci.yml
+workflows=(.github/workflows/lean_action_ci.yml)
+# without origin/main there is nothing to compare with: run them
+base=$(git merge-base origin/main HEAD 2>/dev/null)
+if [ -z "$base" ] || ! git diff --quiet "$base" -- scripts .github/workflows; then
+  workflows+=(.github/workflows/porting_tools.yml)
+fi
 dir=$(mktemp -d)
 trap 'rm -rf "$dir"' EXIT
 
 # Write step-NN.sh (the command), step-NN.name and step-NN.slow for each CI `run:` step
 # (the parser is scripts/ci_steps.py, shared with check-lane.sh).
-python3 scripts/ci_steps.py "$workflow" "$dir"
+python3 scripts/ci_steps.py "${workflows[@]}" "$dir"
 
 total=$(ls "$dir"/step-*.sh | wc -l | tr -d ' ')
 if [ "$list" = 1 ]; then
