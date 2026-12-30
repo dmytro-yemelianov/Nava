@@ -957,3 +957,22 @@ At list prices, for the window of `pipeline_metrics.py` from 00:40 to 06:00 UTC 
 - **As many scenes replay whole as at v1.1.0: 4234 of 4286.**
 - **The `#[test]` count went from 5474 to 5518, and `#[ignore` stayed at 3.**
 - **CI failed once on what the Mac's check had passed:** a test read a built pack that git ignores. The full check of the repair ran without the built packs.
+
+## M10, the agent API, to v1.3.0 (2026-12-30)
+
+At list prices, for the window of `pipeline_metrics.py` from 06:00 UTC on 2026-12-30 to the release. The tests and the replays are by `gate_metrics.py v1.2.0 v1.3.0`.
+
+| Group | Agents | Dollars | Active minutes | Note |
+|---|---:|---:|---:|---|
+| A1 to A5 (Sonnet) | 5 | 8.9 | 107.9 | |
+| Gate review (Opus) | 8 | 11.2 | 49.2 | GR46, 17 findings, 1 refuted |
+| Final review (Fable) | 1 | 6.7 | 15.0 | GR47, 2 findings |
+| Repairs after the gate review (Opus, Sonnet) | 2 | 5.3 | 49.3 | the orchestrator repaired GR46-11 to 16 and GR47 |
+| The orchestrator | 1 | 14.5 | 177.4 | with the plan and Z1 |
+| Total | 17 | 47 | 399 | cache write 45%, cache read 24%, output 30% |
+
+- **The two reviews cost $17.9, 38% of the release (v1.2.0: 32%), and twice as much as writing the cards.**
+- **Tests and full checks took 26% of the wall time (v1.2.0: 24%),** and polling 5%.
+- **As many scenes replay whole as at v1.2.0: 4234 of 4286.** No golden or replay table changed.
+- **The `#[test]` count went from 5518 to 5599, and `#[ignore` from 3 to 4.**
+- **The full check failed once on a test that hung on the speed of the disk:** it copied a game without its recording, which has the last calls when a write is slow.

@@ -1,17 +1,8 @@
 # Status
 
-**In flight: M10, the agent API**, for v1.3.0 ([plan](superpowers/plans/2026-12-30-m10-agent-api.md)).
+**Nothing is in flight.** M10, the agent API, is released.
 
-| Wave | Cards | Lane | State |
-|---|---|---|---|
-| 1 | A1 the player's seat | `api` | merged |
-| 1 | A2 GraphQL goes | `sim` | merged |
-| 2 | A3 the server: games by id, both revisions of MCP | `api` | merged |
-| 3 | A4 the recording | `api` | merged |
-| 3 | A5 the programs in the release | `sim` | merged; tried on GitHub |
-| 4 | Z1 version 1.3.0 | `sim` | merged; both reviews (GR46, GR47) are repaired |
-
-Latest release: [v1.2.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.2.0) (M9b, [PR #107](https://github.com/dmytro-yemelianov/NetHackED/pull/107); [plan](superpowers/plans/2026-12-30-m9b-data.md)). The board of M9b is in the git history (`1abfc4b63`).
+Latest release: [v1.3.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.3.0) (M10, [PR #110](https://github.com/dmytro-yemelianov/NetHackED/pull/110); [plan](superpowers/plans/2026-12-30-m10-agent-api.md)). The board of M10 is in the git history (`6d74f79f7`).
 
 ## Open, for later milestones
 
