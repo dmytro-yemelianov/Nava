@@ -8,11 +8,12 @@
 #   scripts/check-all.sh --from N   resume at step N (the numbers of the table)
 #   scripts/check-all.sh --list     print the steps and stop
 #
-# A full run (no --fast, no --from) in which every step passed on a clean tree writes the stamp
-# <git common dir>/nethacked-checked/<sha>; scripts/hooks/pre-push wants it for a push to main or feat/*.
+# A full run (no --fast, no --from) in which every step passed, none skipped, on a clean tree writes
+# the stamp <git common dir>/nethacked-checked/<sha>; scripts/hooks/pre-push wants it for a push to
+# main or feat/*.
 #
 # After the CI steps comes one more, the page flow tests of the Pages workflow (scripts/check-page.sh);
-# it says SKIP where `node` or `wasm-pack` is absent, and --fast leaves it out.
+# it says SKIP where `node` or `wasm-pack` is absent (such a run writes no stamp), and --fast leaves it out.
 #
 # Skipped as CI-only: the Lean job, `git fetch`, toolchain, cache and checkout steps.
 # It keeps going after a failure and ends with a one-line PASS/FAIL table;
@@ -26,7 +27,7 @@ while [ $# -gt 0 ]; do
     --fast) fast=1 ;;
     --from) shift; from="${1:?--from needs a step number}" ;;
     --list) list=1 ;;
-    -h|--help) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "unknown option $1" >&2; exit 2 ;;
   esac
   shift
@@ -99,6 +100,7 @@ for f in "$dir"/step-*.sh; do
 done
 
 # the page flow tests: not a `run:` of lean_action_ci.yml, a job of pages.yml
+page_skipped=0
 k=$((total + 1)); label="page flow tests"
 if [ "$k" -ge "$from" ]; then
   if [ "$fast" = 1 ]; then
@@ -108,7 +110,7 @@ if [ "$k" -ge "$from" ]; then
     t0=$SECONDS
     bash scripts/check-page.sh; rc=$?
     if [ "$rc" = 0 ]; then table+=("$k $label PASS $((SECONDS - t0))s")
-    elif [ "$rc" = 77 ]; then table+=("$k $label SKIP")
+    elif [ "$rc" = 77 ]; then table+=("$k $label SKIP"); page_skipped=1
     else table+=("$k $label FAIL"); failed=$((failed + 1)); echo "== FAILED: $label" >&2; fi
   fi
 fi
@@ -120,7 +122,9 @@ echo "$line"
 if [ "$failed" -gt 0 ]; then echo "check-all: $failed step(s) failed"; exit 1; fi
 echo "check-all: all steps passed"
 if [ "$fast" = 0 ] && [ "$from" = 1 ]; then
-  if [ "$clean0" = 0 ] && [ -z "$(git status --porcelain 2>/dev/null)" ] && [ "$(git rev-parse HEAD)" = "$head0" ]; then
+  if [ "$page_skipped" = 1 ]; then
+    echo "check-all: no stamp written: the page flow tests were skipped (node or wasm-pack is not installed)"
+  elif [ "$clean0" = 0 ] && [ -z "$(git status --porcelain 2>/dev/null)" ] && [ "$(git rev-parse HEAD)" = "$head0" ]; then
     stamps=$(git rev-parse --path-format=absolute --git-common-dir)/nethacked-checked
     mkdir -p "$stamps" && printf '%s\n%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$line" > "$stamps/$(git rev-parse HEAD)" \
       && echo "check-all: stamp written for $(git rev-parse --short=12 HEAD)"
