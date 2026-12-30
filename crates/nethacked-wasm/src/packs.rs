@@ -252,10 +252,10 @@ impl WasmGameSession {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
 
-    fn hard_mode_files_json() -> String {
+    pub(crate) fn hard_mode_files_json() -> String {
         let dir =
             std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../packs/examples/hard-mode");
         let files = nethacked_pack::read_pack_files_from_dir(&dir).unwrap();

@@ -131,8 +131,8 @@ mod tests {
 
     #[test]
     fn a_pack_game_goes_on_as_if_it_was_never_saved() {
-        let bytes = include_bytes!("../../../web/packs/hard-mode.nhpack");
-        let pack = WasmPack::from_nhpack_impl(bytes).unwrap();
+        let files = crate::packs::tests::hard_mode_files_json();
+        let pack = WasmPack::from_files_impl(&files).unwrap();
         let mut kept = WasmGameSession::new_with_pack(7, "wizard", "human", "T", &pack).unwrap();
         walk(&mut kept);
         let saved = kept.save_bytes();
