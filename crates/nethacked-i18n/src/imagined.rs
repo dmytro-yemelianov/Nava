@@ -168,18 +168,28 @@ pub fn bogon_uk(en: &str) -> Option<Bogon> {
     gendered(BOGONS, en).map(|(gender, forms)| Bogon { gender, forms })
 }
 
-/// Decline an adjective given in the masculine nominative. Only the hard
-/// "-ий" ending occurs; any other word stays as it is.
+/// Decline an adjective given in the masculine nominative: the hard "-ий",
+/// the soft "-ій" and the possessive "ваш", "наш"; any other word stays as it
+/// is.
 pub(crate) fn adjective(word: &str, gender: UkGender, case: Case) -> String {
-    let Some(stem) = word.strip_suffix("ий") else {
+    let soft = word.strip_suffix("ій");
+    let possessive = matches!(word, "ваш" | "наш").then_some(word);
+    let Some(stem) = word.strip_suffix("ий").or(soft).or(possessive) else {
         return word.into();
     };
     // nominative, genitive, dative, accusative, instrumental, locative
-    let endings = match gender {
-        UkGender::Masculine => ["ий", "ого", "ому", "ий", "им", "ому"],
-        UkGender::Feminine => ["а", "ої", "ій", "у", "ою", "ій"],
-        UkGender::Neuter => ["е", "ого", "ому", "е", "им", "ому"],
-        UkGender::Plural => ["і", "их", "им", "і", "ими", "их"],
+    let mut endings = match (gender, soft.is_some()) {
+        (UkGender::Masculine, false) => ["ий", "ого", "ому", "ий", "им", "ому"],
+        (UkGender::Feminine, false) => ["а", "ої", "ій", "у", "ою", "ій"],
+        (UkGender::Neuter, false) => ["е", "ого", "ому", "е", "им", "ому"],
+        (UkGender::Plural, false) => ["і", "их", "им", "і", "ими", "их"],
+        (UkGender::Masculine, true) => ["ій", "ього", "ьому", "ій", "ім", "ьому"],
+        (UkGender::Feminine, true) => ["я", "ьої", "ій", "ю", "ьою", "ій"],
+        (UkGender::Neuter, true) => ["є", "ього", "ьому", "є", "ім", "ьому"],
+        (UkGender::Plural, true) => ["і", "іх", "ім", "і", "іми", "іх"],
     };
+    if possessive.is_some() && gender == UkGender::Masculine {
+        (endings[0], endings[3]) = ("", "");
+    }
     format!("{stem}{}", endings[case as usize])
 }

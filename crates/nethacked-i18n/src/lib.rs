@@ -8,6 +8,7 @@ mod bones_lines;
 mod chooser_lines;
 mod commands;
 mod counts;
+pub mod declension;
 mod deeds;
 mod discoveries;
 mod ending;
