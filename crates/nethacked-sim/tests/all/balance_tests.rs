@@ -2,11 +2,18 @@
 
 use std::sync::Arc;
 
+use nethacked_core::ActionAst;
 use nethacked_data::ruleset::{Factor, MechanicsSection};
 use nethacked_data::ItemKindId as K;
+use nethacked_dungeon::{DungeonLevel, Rect, Room, RoomType};
 use nethacked_sim::SimulationWorld;
+use nethacked_types::Tile;
 
 use crate::shop_bill_tests::{eshk, shop, unpaid};
+
+#[allow(dead_code)]
+#[path = "support/one_hero.rs"]
+mod one_hero;
 
 /// The world with `change` made to its ruleset's numbers, as a pack makes it.
 fn tune(w: &mut SimulationWorld, change: impl FnOnce(&mut MechanicsSection)) {
@@ -47,4 +54,70 @@ fn a_third_taken_back_is_the_quarter_that_c_takes() {
         assert_eq!(anger.share_of(price), (price + 2) / 3);
         assert_eq!(anger.share_back_of(price), (price + 3) / 4);
     }
+}
+
+const NEVER: u32 = 1_000_000;
+
+/// The monsters, gold piles, boxes and all the items that one ordinary room is filled with,
+/// its sleeper, gold, objects and box at one chance in the given numbers.
+fn filled([sleeper, gold, object, boxes]: [u32; 4]) -> [usize; 4] {
+    let mut w = one_hero::new(3);
+    w.level = DungeonLevel::new_solid(Tile::Room);
+    let room = Room::new(Rect::new(10, 3, 12, 8), RoomType::Normal);
+    w.level.set_rooms(vec![room]);
+    w.level.nroom = 1;
+    tune(&mut w, |m| {
+        let g = &mut m.generation;
+        g.room_sleeper_one_in = sleeper;
+        g.room_gold_one_in = gold;
+        g.room_object_one_in = object;
+        g.room_another_object_one_in = NEVER;
+        g.room_box_one_in_per_room = Factor::new(boxes, 1);
+    });
+    let before = tally(&w);
+    w.fill_ordinary_room(0, false, &mut Vec::new());
+    let after = tally(&w);
+    std::array::from_fn(|i| after[i] - before[i])
+}
+
+/// The monsters, gold piles, boxes and items of the world.
+fn tally(w: &SimulationWorld) -> [usize; 4] {
+    let count = |names: &[&str]| {
+        let all = w.arena.items.values();
+        all.filter(|i| names.contains(&i.name.as_str())).count()
+    };
+    [
+        w.arena.actors.len(),
+        count(&["gold piece"]),
+        count(&["chest", "large box"]),
+        w.arena.items.len(),
+    ]
+}
+
+// C: mklev.c fill_ordinary_room
+#[test]
+fn a_room_is_filled_by_the_chances_of_the_ruleset() {
+    let none = filled([NEVER; 4]);
+    assert_eq!(none[..3], [0, 0, 0]);
+    let all = filled([1, 1, NEVER, 1]);
+    assert!(all[..3].iter().all(|&made| made >= 1), "{all:?}");
+    // the objects come last, so nothing else differs
+    let with_object = filled([NEVER, NEVER, 1, NEVER]);
+    assert!(with_object[3] > none[3], "{with_object:?} {none:?}");
+}
+
+// C: allmain.c maybe_generate_rnd_mon
+#[test]
+fn a_new_monster_appears_as_often_as_the_ruleset_says() {
+    let born = |one_in: u32| {
+        let (mut w, _) = shop();
+        tune(&mut w, |m| m.generation.new_monster_one_in = one_in);
+        let before = w.arena.actors.len();
+        for _ in 0..5 {
+            w.step_player_action(ActionAst::Wait);
+        }
+        w.arena.actors.len() - before
+    };
+    assert_eq!(born(1_000_000), 0);
+    assert!(born(1) >= 4);
 }

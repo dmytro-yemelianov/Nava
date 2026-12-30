@@ -57,6 +57,14 @@ fn a_number_out_of_range_is_refused_with_its_key_and_range() {
             "[prices]\nprice_per_enchantment = 2000000\n",
             "prices.price_per_enchantment is 2000000: it must be from 0 to 1000000",
         ),
+        (
+            "[generation]\nroom_another_object_one_in = 1\n",
+            "generation.room_another_object_one_in is 1: it must be from 2 to 1000000",
+        ),
+        (
+            "[generation]\nnew_monster_one_in = 0\n",
+            "generation.new_monster_one_in is 0: it must be from 1 to 1000000",
+        ),
     ] {
         assert_eq!(refusals(text), expected);
     }

@@ -4,7 +4,9 @@ use std::collections::BTreeMap;
 use std::path::Path;
 
 use nethacked_data::monsters::{CorpseThawPolicy, CorpseTimeoutPolicy};
-use nethacked_data::ruleset::{ArmorDef, MechanicsSection, PriceMechanics, QuestDef, StartingItem};
+use nethacked_data::ruleset::{
+    ArmorDef, GenerationMechanics, MechanicsSection, PriceMechanics, QuestDef, StartingItem,
+};
 use nethacked_data::{AiBehavior, MonsterSize, MonsterSound, RaceId, WandDir};
 use nethacked_types::{Alignment, Attack, Intrinsics, ItemClass, MonsterAbility};
 use serde::{Deserialize, Serialize};
@@ -226,11 +228,15 @@ pub struct RolesToml {
 #[derive(Debug, Clone, Serialize)]
 pub struct MechanicsToml {
     pub prices: PriceMechanics,
+    pub generation: GenerationMechanics,
 }
 
 impl From<MechanicsSection> for MechanicsToml {
     fn from(m: MechanicsSection) -> Self {
-        Self { prices: m.prices }
+        Self {
+            prices: m.prices,
+            generation: m.generation,
+        }
     }
 }
 

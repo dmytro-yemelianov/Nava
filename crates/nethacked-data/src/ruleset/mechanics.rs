@@ -64,6 +64,38 @@ impl Default for PriceMechanics {
     }
 }
 
+/// How often monsters and objects appear: each `_one_in` is one chance in so many.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(default, deny_unknown_fields)]
+pub struct GenerationMechanics {
+    pub new_monster_one_in: u32,
+    pub new_monster_below_castle_one_in: u32,
+    pub new_monster_demigod_one_in: u32,
+    pub room_sleeper_one_in: u32,
+    pub room_gold_one_in: u32,
+    pub room_object_one_in: u32,
+    pub room_another_object_one_in: u32,
+    /// Times the rooms of the level.
+    pub room_box_one_in_per_room: Factor,
+}
+
+impl Default for GenerationMechanics {
+    // C: allmain.c maybe_generate_rnd_mon, mklev.c fill_ordinary_room
+    fn default() -> Self {
+        Self {
+            new_monster_one_in: 70,
+            new_monster_below_castle_one_in: 50,
+            new_monster_demigod_one_in: 25,
+            room_sleeper_one_in: 3,
+            room_gold_one_in: 3,
+            room_object_one_in: 3,
+            room_another_object_one_in: 5,
+            room_box_one_in_per_room: Factor::new(5, 2),
+        }
+    }
+}
+
 fn is_default<T: Default + PartialEq>(group: &T) -> bool {
     *group == T::default()
 }
@@ -75,4 +107,6 @@ fn is_default<T: Default + PartialEq>(group: &T) -> bool {
 pub struct MechanicsSection {
     #[serde(skip_serializing_if = "is_default")]
     pub prices: PriceMechanics,
+    #[serde(skip_serializing_if = "is_default")]
+    pub generation: GenerationMechanics,
 }

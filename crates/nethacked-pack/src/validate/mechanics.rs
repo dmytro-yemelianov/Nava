@@ -1,7 +1,7 @@
 //! The ranges of the numbers of `mechanics.toml`. What is refused would draw from nothing,
 //! divide by zero, last a negative time or overflow.
 
-use nethacked_data::ruleset::{Factor, MechanicsSection, PriceMechanics};
+use nethacked_data::ruleset::{Factor, GenerationMechanics, MechanicsSection, PriceMechanics};
 
 use super::{Diagnostic, Report};
 
@@ -40,9 +40,54 @@ fn prices(report: &mut Report, p: &PriceMechanics) {
     within(report, key, p.price_per_enchantment.into(), 0, BIG);
 }
 
+fn generation(report: &mut Report, g: &GenerationMechanics) {
+    for (name, value, min) in [
+        ("new_monster_one_in", g.new_monster_one_in, 1),
+        (
+            "new_monster_below_castle_one_in",
+            g.new_monster_below_castle_one_in,
+            1,
+        ),
+        (
+            "new_monster_demigod_one_in",
+            g.new_monster_demigod_one_in,
+            1,
+        ),
+        ("room_sleeper_one_in", g.room_sleeper_one_in, 1),
+        ("room_gold_one_in", g.room_gold_one_in, 1),
+        ("room_object_one_in", g.room_object_one_in, 1),
+        // one in one would add objects until C's own stop at 100
+        (
+            "room_another_object_one_in",
+            g.room_another_object_one_in,
+            2,
+        ),
+    ] {
+        let key = format!("generation.{name}");
+        within(report, &key, value.into(), min, BIG);
+    }
+    let boxes = g.room_box_one_in_per_room;
+    let key = "generation.room_box_one_in_per_room";
+    within(
+        report,
+        &format!("{key}.num"),
+        boxes.num.into(),
+        1,
+        FACTOR_MAX,
+    );
+    within(
+        report,
+        &format!("{key}.den"),
+        boxes.den.into(),
+        1,
+        FACTOR_MAX,
+    );
+}
+
 /// A report that starts with what is out of range in `m`.
 pub(super) fn check(m: &MechanicsSection) -> Report {
     let mut report = Report::new();
     prices(&mut report, &m.prices);
+    generation(&mut report, &m.generation);
     report
 }
