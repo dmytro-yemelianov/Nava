@@ -80,6 +80,7 @@ fn check_translations(rs: &Ruleset, mut report: Report) -> Report {
 /// Validates a Ruleset against all game constraints and invariants.
 pub fn validate(rs: &Ruleset) -> Report {
     let mut report = check_translations(rs, mechanics::check(&rs.mechanics));
+    mechanics::priced(rs, &mut report);
     let mut artifact_ids = std::collections::BTreeSet::new();
     let mut artifact_items = std::collections::BTreeSet::new();
     for a in &rs.artifacts {
@@ -314,14 +315,6 @@ pub fn validate(rs: &Ruleset) -> Report {
                 entry: item.name.clone(),
                 field: Some("weight".into()),
                 message: format!("weight out of range (0..=10000): {}", item.weight),
-            });
-        }
-        if item.cost > 1_000_000 {
-            report.errors.push(Diagnostic {
-                file: "items.toml".into(),
-                entry: item.name.clone(),
-                field: Some("cost".into()),
-                message: format!("cost out of range (0..=1000000): {}", item.cost),
             });
         }
         // damage dice sides: 0..=255 (0 only for non-weapons)

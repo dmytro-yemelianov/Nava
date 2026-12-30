@@ -397,7 +397,7 @@ fn test_range_validation_rules() {
         ("monsters.toml", "[[monster]]\nname = \"jackal\"\nglyph = \"🦀\"", "glyph"),
         ("monsters.toml", "[[monster]]\nname = \"jackal\"\nattacks = [{ at = \"Bite\", ad = \"Phys\", n = 1, d = 0 }]", "attacks"),
         ("items.toml", "[[item]]\nname = \"dagger\"\nweight = 10001", "weight"),
-        ("items.toml", "[[item]]\nname = \"dagger\"\ncost = 1000001", "cost"),
+        ("items.toml", "[[item]]\nname = \"dagger\"\ncost = 100001", "cost"),
         ("items.toml", "[[item]]\nname = \"dagger\"\ndamage_small = [1, 0]", "damage_small"),
     ];
 

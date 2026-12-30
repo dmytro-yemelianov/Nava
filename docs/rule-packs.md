@@ -205,6 +205,7 @@ timeout_at_start = 600
 - A duration lasts `base` to `base + spread - 1` turns, with `per_blessing` more for a blessed potion and fewer for a cursed one (the other way round when it is negative). Where the original has no step, none may be given.
 - The timeouts after a prayer, a god's anger and a gift are scaled at random, as the original does.
 - A value that would draw from nothing, divide by zero, last a negative time or overflow is refused, with its key and range.
+- A price factor's `num` is 0 to 100 and its `den` 1 to 100; `price_per_enchantment` is 0 to 1000.
 
 The calculators of the handbook show the original's rules, not a pack's.
 
@@ -259,7 +260,8 @@ When a pack is validated (`nethacked-pack validate`) or built (`nethacked-pack b
    - `base_hp` / `max_hp`: 1 to 10,000 (with `base_hp <= max_hp`)
    - `attacks`: `n` and `d` in 0..=255; `N`d0 with `N > 0` is invalid. C uses 0d0 for special attacks (engulf, gaze, seduction) and 0dN for "monster level + 1 dice"
    - `weight`: 0 to 10,000
-   - `cost`: 0 to 1,000,000
+   - `cost`: 0 to 100,000
+   - `corpse_nutrition`: 0 to 100,000
    - `glyph`: single printable ASCII character
 6. **Materials**: `material` on one of C's items is an error; a new item without it is a warning.
 7. **Unknown Fields**: Unknown fields in TOML files are rejected immediately with file and field diagnostics.

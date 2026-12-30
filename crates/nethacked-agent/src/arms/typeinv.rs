@@ -134,7 +134,7 @@ fn dounpaid(w: &mut SimulationWorld, pack: &[ItemId], answers: &mut Answers) -> 
         return Ok(Plan::Tell(lines.split_off(lines.len() - 1)));
     }
     lines.push(String::new());
-    let unit = w.currency(total.into());
+    let unit = w.currency(total);
     lines.push(Messages::total_cost(total, &unit, w.locale));
     if beside != (0, 0) {
         lines.push(String::new());
@@ -157,21 +157,20 @@ fn in_unknown_container(w: &SimulationWorld, mut id: ItemId) -> bool {
 }
 
 /// The line of an unpaid object, whose price is added to `total`.
-fn unpaid_line(w: &mut SimulationWorld, id: ItemId, letter: char, total: &mut u32) -> String {
+fn unpaid_line(w: &mut SimulationWorld, id: ItemId, letter: char, total: &mut i64) -> String {
     let cost = w.unpaid_cost(id, nethacked_sim::COST_NOCONTENTS);
-    let cost = u32::try_from(cost).unwrap_or(0);
     *total += cost;
     w.move_ctx.suppress_price += 1; // suppress "(unpaid)" suffix
     let name = w.distant_name(id, objnam::doname);
     w.move_ctx.suppress_price -= 1;
-    let unit = w.currency(cost.into());
+    let unit = w.currency(cost);
     Messages::cost_line(letter, &name, cost, &unit)
 }
 
 /// The lines of what is unpaid inside `holder`: each object, or only their
 /// sum when the hero does not know what is in it.
 // C: part of `dounpaid` (invent.c)
-fn unpaid_contents(w: &mut SimulationWorld, holder: ItemId, total: &mut u32) -> Vec<String> {
+fn unpaid_contents(w: &mut SimulationWorld, holder: ItemId, total: &mut i64) -> Vec<String> {
     let mut unpaid = Vec::new();
     find_unpaid(w, holder, &mut unpaid);
     let before = *total;
@@ -182,7 +181,7 @@ fn unpaid_contents(w: &mut SimulationWorld, holder: ItemId, total: &mut u32) -> 
     }
     let contents = Messages::contents_of(&w.xname_observe(holder), w.locale);
     let sum = *total - before;
-    let unit = w.currency(sum.into());
+    let unit = w.currency(sum);
     vec![Messages::cost_line(CONTAINED_SYM, &contents, sum, &unit)]
 }
 
