@@ -89,6 +89,12 @@ impl SimulationWorld {
         self.reassign_for(&action);
         self.note_the_map();
         let mut events = self.finish_armor_delay(&action);
+        if self.pending.is_some() && !matches!(action, ActionAst::Answer(_)) {
+            // a turn of the delay asks: C has not read the command yet
+            self.command_ends();
+            self.tell_map_changes(&mut events);
+            return events;
+        }
         let asked = self.asked_way();
         if asked.is_none() {
             self.begin_command(&action); // else C is still in the step that asks

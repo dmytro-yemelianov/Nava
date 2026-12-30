@@ -212,3 +212,25 @@ fn a_save_under_a_pack_opens_under_the_same_pack_only() {
         "{why}"
     );
 }
+
+// C: allmain.c moveloop_core reads no command while the armor's delay runs
+#[test]
+fn a_page_opened_while_the_armor_comes_off_can_be_left() {
+    for command in ["?", "options", "optionsfull"] {
+        let dir = Dir::new();
+        let mut c = Client::direct(&dir, true);
+        let game = c.ok("new_game", json!({"seed": 1, "role": "barbarian"}));
+        let game = game["game"].as_str().unwrap().to_string();
+        let taken = c.ok(
+            "command",
+            json!({"game": game, "command": "takeoff", "answers": ["c"]}),
+        );
+        let turn = taken["state"]["turn"].as_u64().unwrap();
+        let page = c.ok("command", json!({"game": game, "command": command}));
+        assert!(page.get("ask").is_some(), "{command}: {page}");
+        let left = c.ok("answer", json!({"game": game, "answers": [null]}));
+        assert!(left.get("ask").is_none(), "{command}: {left}");
+        assert!(left["state"]["turn"].as_u64().unwrap() > turn, "{left}");
+        c.ok("command", json!({"game": game, "command": "search"}));
+    }
+}

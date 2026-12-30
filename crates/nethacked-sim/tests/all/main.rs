@@ -11,6 +11,7 @@ mod actor_sex_tests;
 mod adjust_tests;
 mod affliction_timer_tests;
 mod afflictions_tests;
+mod armor_delay_tests;
 mod attribute_tests;
 mod balance_tests;
 mod bars_tests;

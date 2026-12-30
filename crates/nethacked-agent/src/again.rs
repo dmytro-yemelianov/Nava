@@ -111,10 +111,14 @@ impl AgentSession {
         }
     }
 
-    /// The command that the rest of its count runs once more, given once: the frontend runs it
-    /// as if it were typed. The session does not count it again.
+    /// The command that the rest of its count runs once more, or that asks once the armor's
+    /// delay is over, given once: the frontend runs it as if it were typed. The session does
+    /// not count it again.
     // C: allmain.c moveloop_core
     pub fn take_client_again(&mut self) -> Option<Command> {
+        if let Some(cmd) = self.after_delay.take() {
+            return Some(cmd);
+        }
         let (cmd, menu, _) = self.client_again.take().and_then(|w| parsed(&w))?;
         self.menu_prefix |= menu;
         self.rerun = Some(cmd.clone());

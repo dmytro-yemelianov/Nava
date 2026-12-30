@@ -49,6 +49,8 @@ pub struct AgentSession {
     pub(crate) count: u32,
     /// What [`Self::take_client_again`] gives.
     pub(crate) client_again: Option<String>,
+    /// The command to ask anew, now that the armor's delay is over.
+    pub(crate) after_delay: Option<crate::command::Command>,
     /// The lines of C's `xlogfile` the host keeps, and those written since.
     pub(crate) xlog: String,
     /// The command running again for the rest of its count.
@@ -152,6 +154,7 @@ impl AgentSession {
             end_attributes: None,
             count: 0,
             client_again: None,
+            after_delay: None,
             rerun: None,
             xlog: String::new(),
             menu_prefix: false,
