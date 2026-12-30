@@ -83,11 +83,15 @@ fn letters(p: Prompt) -> String {
     }
 }
 
-/// `cmd` with `answers` steps like `action` on a twin world.
+/// `cmd` with `answers` steps like `action` on a twin world, and the turns after it in
+/// which no key is read.
 fn assert_done_like(w: SimulationWorld, cmd: Command, answers: &[Answer], action: ActionAst) {
     let mut twin = w.clone();
     let mut s = session(w);
-    let expected = twin.step_player_action(action);
+    let mut expected = twin.step_player_action(action);
+    while twin.reads_no_key() {
+        expected.extend(twin.step_player_action(ActionAst::Wait));
+    }
     // the session draws the map after every command, one that took no time too
     twin.update_memory();
     match s.command(cmd, answers) {

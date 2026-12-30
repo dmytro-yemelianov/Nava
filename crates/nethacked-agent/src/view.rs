@@ -31,6 +31,11 @@ impl AgentSession {
 }
 
 impl<'a> View<'a> {
+    /// The hero among the actors of the events.
+    pub fn hero_id(self) -> nethacked_arena::ActorId {
+        self.session.world().player_id
+    }
+
     pub fn hero_coord(self) -> Coord {
         self.session.world().hero_coord()
     }

@@ -10,7 +10,8 @@ fn a_server_stopped_in_a_game_goes_on_with_it() {
     let dir = Dir::new();
     let mut c = Client::stdio(&dir, true);
     let game = c.begin(1);
-    let before = c.ok("command", json!({"game": game, "command": "search"}));
+    c.ok("command", json!({"game": game, "command": "search"}));
+    let before = c.ok("observe", json!({"game": game}));
     drop(c);
     let mut c = Client::stdio(&dir, true);
     let after = c.ok("observe", json!({"game": game}));
@@ -39,7 +40,8 @@ fn a_killed_server_loses_no_command() {
     let dir = Dir::new();
     let mut c = Client::direct(&dir, true);
     let game = c.begin(1);
-    let before = c.ok("command", json!({"game": game, "command": "search"}));
+    c.ok("command", json!({"game": game, "command": "search"}));
+    let before = c.ok("observe", json!({"game": game}));
     // the game and its recording as a killed server leaves them, with no close: on a slow
     // disk the game's file is behind, and the recording has the rest
     let other = Dir::new();
@@ -73,8 +75,8 @@ fn more_games_than_are_open_at_once_are_all_kept() {
     let mut states = Vec::new();
     for game in &games {
         // (a monster next to the hero makes `search` refuse, as C's `safe_wait`)
-        let turn = c.ok("command", json!({"game": game, "command": "search"}));
-        states.push(turn["state"].clone());
+        c.ok("command", json!({"game": game, "command": "search"}));
+        states.push(c.ok("observe", json!({"game": game}))["state"].clone());
     }
     for (game, state) in games.iter().zip(states) {
         assert_eq!(c.ok("observe", json!({"game": game}))["state"], state);
@@ -167,6 +169,7 @@ fn a_game_over_keeps_its_last_reply_and_is_recorded() {
     assert!(asked >= 2, "{asked}");
     assert_eq!(turn["outcome"], "ended", "{turn}");
     assert!(turn["end"]["how"].is_string());
+    let turn = c.ok("observe", json!({"game": game}));
     drop(c);
     // a score of no points stays off the record (C topten.c, POINTSMIN)
     assert!(dir.0.join("record").exists());
@@ -223,6 +226,7 @@ fn a_page_opened_while_the_armor_comes_off_can_be_left() {
         let mut c = Client::direct(&dir, true);
         let game = c.ok("new_game", json!({"seed": 1, "role": "barbarian"}));
         let game = game["game"].as_str().unwrap().to_string();
+        // the delay is played in the call that takes the armor off
         let taken = c.ok(
             "command",
             json!({"game": game, "command": "takeoff", "answers": ["c"]}),
@@ -232,7 +236,8 @@ fn a_page_opened_while_the_armor_comes_off_can_be_left() {
         assert!(page.get("ask").is_some(), "{command}: {page}");
         let left = c.ok("answer", json!({"game": game, "answers": [null]}));
         assert!(left.get("ask").is_none(), "{command}: {left}");
-        assert!(left["state"]["turn"].as_u64().unwrap() > turn, "{left}");
+        assert!(turn > 1, "{taken}");
+        assert_eq!(left["state"]["turn"].as_u64().unwrap(), turn, "{left}");
         c.ok("command", json!({"game": game, "command": "search"}));
     }
 }

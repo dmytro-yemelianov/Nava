@@ -27,7 +27,7 @@ const NEED_PICK_OR_AXE: u8 = 6;
 impl SimulationWorld {
     /// C `itsstuck(mon)`: the hero, in a form that sticks, holds it.
     // C: monmove.c itsstuck
-    pub fn itsstuck(&self, mon: ActorId, events: &mut Vec<GameEvent>) -> bool {
+    pub fn itsstuck(&mut self, mon: ActorId, events: &mut Vec<GameEvent>) -> bool {
         let holds = self.youmonst_data().is_some_and(sticks);
         if !holds || self.plight.ustuck != Some(mon) || self.plight.uswallow {
             return false;

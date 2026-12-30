@@ -28,6 +28,9 @@ const NAMES: [(&str, Direction); 11] = [
     ("self", Direction::None),
 ];
 
+pub(crate) const SQUARE: &str = "Answer with a square x,y, a key by which the cursor jumps \
+                          (<, >, _, m, o, d, x, a or another symbol the map shows), or null.";
+
 /// `None` is Escape.
 pub(crate) fn read(prompt: &Prompt, text: Option<&str>) -> Read {
     let Some(text) = text else {
@@ -38,7 +41,7 @@ pub(crate) fn read(prompt: &Prompt, text: Option<&str>) -> Read {
             "Answer with a letter of the pack, a count before it if wanted (b, 5b), or null.",
         ),
         PromptKind::Direction => return direction(text),
-        PromptKind::Position => square(text).ok_or("Answer with a square x,y, or null."),
+        PromptKind::Position => square(text).ok_or(SQUARE),
         PromptKind::YesNo { choices, default } => single(text)
             .and_then(|key| yn_key(choices, *default, key))
             .ok_or("Answer with one of the keys of the choices, or null."),
@@ -55,7 +58,7 @@ pub(crate) fn read(prompt: &Prompt, text: Option<&str>) -> Read {
 }
 
 /// `text` when it is one character.
-fn single(text: &str) -> Option<char> {
+pub(crate) fn single(text: &str) -> Option<char> {
     let mut chars = text.chars();
     chars.next().filter(|_| chars.next().is_none())
 }
@@ -90,7 +93,10 @@ fn direction(text: &str) -> Read {
     }
 }
 
+/// `x,y`; a `.` or `,` after it is the confirmation.
 fn square(text: &str) -> Option<Answer> {
+    let text = text.trim();
+    let text = text.strip_suffix(['.', ',']).unwrap_or(text);
     let (x, y) = text.split_once(',')?;
     let at = Coord::new(x.trim().parse().ok()?, y.trim().parse().ok()?)?;
     Some(Answer::Position(at))

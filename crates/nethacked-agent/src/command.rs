@@ -85,6 +85,7 @@ impl AgentSession {
     pub fn command(&mut self, cmd: Command, answers: &[Answer]) -> Reply {
         self.urgent_said.clear();
         self.after_delay = None;
+        self.asked_said.clear();
         let typed = cmd.clone();
         // the answer to the prompt shown last, which `^P` keeps with it
         let shown = self.shown_prompt.take();
@@ -107,7 +108,7 @@ impl AgentSession {
             self.end_count_mode();
         }
         let mut reply =
-            self.after_armor_delay(typed, cmd, |s, cmd| s.asked(cmd, &answers, repeated));
+            self.when_a_key_is_read(typed, cmd, |s, cmd| s.asked(cmd, &answers, repeated));
         crate::dress::dress(self.world(), &mut reply);
         if let Reply::Ask(prompt) = &reply {
             self.shown_prompt = Some(prompt.clone());
@@ -249,7 +250,7 @@ impl AgentSession {
                 }
             }
             Ok(Plan::Quit(said)) => self.quit(said),
-            Err(reply) => self.remember(reply, cursor.said()),
+            Err(reply) => self.unplanned(reply, &cursor),
         };
         if failed {
             self.world_mut().forget_command();
@@ -258,6 +259,14 @@ impl AgentSession {
             Some(events) => self.with_stray(events, before, reply),
             None => reply,
         }
+    }
+
+    /// The reply of a command that asks or is refused before any step.
+    fn unplanned(&mut self, reply: Reply, cursor: &Answers) -> Reply {
+        if matches!(reply, Reply::Ask(_)) {
+            self.asked_said = [&cursor.ahead[..], cursor.said()].concat();
+        }
+        self.remember(reply, cursor.said())
     }
 
     /// C `remember_topl` keeps every line it prints: what an `Ask` shows

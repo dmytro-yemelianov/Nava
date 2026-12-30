@@ -43,7 +43,7 @@ impl SimulationWorld {
     /// water walking boots she knows).
     // C: hack.c avoid_moving_on_liquid
     pub(crate) fn avoid_moving_on_liquid(
-        &self,
+        &mut self,
         at: Coord,
         msg: bool,
         events: &mut Vec<GameEvent>,

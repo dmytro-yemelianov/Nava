@@ -52,7 +52,10 @@ fn new_game() -> Value {
     tool(
         "new_game",
         "Begin a game of NetHack. Gives the game's id, the greeting and the first state. \
-         `options` are lines of NetHack's config file (`!autopickup`); `pack` is the id of \
+         `state.map` is a line of column numbers (every ten) and then each row of the map \
+         that shows something, after its number y; x is counted from the first character \
+         after that number and its space. `state.things` has each monster, object, trap and \
+         feature shown, `state.here` what is under the hero. `options` are lines of NetHack's config file (`!autopickup`); `pack` is the id of \
          an installed rule pack.",
         input(properties, &[]),
         schema::turn(),
@@ -71,8 +74,13 @@ fn command() -> Value {
         "command",
         "Run one command of the player: C's name of it (`search`, `eat`, `pray`) or a \
          direction, which moves. `count` repeats it, `menu` is the `m` prefix. A question \
-         it asks comes as `ask`; `answers` may answer it ahead. The resource commands.json \
-         says what each command does.",
+         it asks comes as `ask`; `answers` may answer it ahead, and `used` and `unused` say \
+         what became of them. While a question is open no command runs. The turns in which \
+         the hero cannot act pass within the call. In the reply `state.map` is \"same\" when \
+         it has not changed, and `state.things` lists only what is new or changed since the \
+         last reply, `state.gone` the squares where something is no longer shown: `observe` \
+         gives all. After a movement `moved` tells how far. The resource commands.json says \
+         what each command does.",
         input(properties, &["game", "command"]),
         schema::turn(),
     )
@@ -84,8 +92,9 @@ fn answer() -> Value {
         "answer",
         "Answer the question the last reply asked, and those that follow. An answer is a \
          text, or null for Escape: a letter of the pack with an optional count (`b`, `5b`), \
-         a direction (`east`), a square `x,y`, a key of a yes-or-no question, a line of \
-         text, or the rows of a menu (`a,c`, `2:5`).",
+         a direction (`east`), a square `x,y` or a key by which the cursor jumps (`>`, `_`, \
+         `m`), a key of a yes-or-no question, a line of text, or the rows of a menu (`a,c`, \
+         `2:5`). The state is given as `command` gives it: what changed.",
         input(properties, &["game", "answers"]),
         schema::turn(),
     )
@@ -153,7 +162,8 @@ pub(crate) fn all(dev: bool) -> Vec<Value> {
         answer(),
         game_only(
             "observe",
-            "The state again, with the open question. Takes no time.",
+            "The whole state again, the map and every thing, with the open question. Takes \
+             no time.",
             schema::turn(),
         ),
         look_at,
