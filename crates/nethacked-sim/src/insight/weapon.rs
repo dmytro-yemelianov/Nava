@@ -86,7 +86,7 @@ impl SimulationWorld {
             &descr
         };
         if self.locale == Locale::Uk {
-            return en.you_are(phrase!("wielding %s", self.enl_word(what)), "");
+            return en.you_are(phrase!("wielding %s", Messages::wielded_uk(what)), "");
         }
         // typed: C tells a class of no article by its name
         if ["armor", "food", "venom"].contains(&what) {

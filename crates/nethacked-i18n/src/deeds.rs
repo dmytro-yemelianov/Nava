@@ -126,12 +126,16 @@ impl Messages {
                 let diet = "суворої веганської дієти";
                 now(past, "дотримуєтеся ", "дотримувалися ") + diet
             }
-            Deed::Vegetarian => now(past, "вегетаріанець", "були вегетаріанцем"),
-            Deed::Atheist => now(past, "атеїст", "були атеїстом"),
+            Deed::Vegetarian => now(
+                past,
+                "дотримуєтеся вегетаріанства",
+                "дотримувалися вегетаріанства",
+            ),
+            Deed::Atheist => now(past, "дотримуєтеся атеїзму", "дотримувалися атеїзму"),
             Deed::WieldedHits(0) => never(past, "вдарили зброєю в руках"),
             Deed::WieldedHits(n) => format!("Ви вдарили зброєю в руках {}", times(n)),
-            Deed::Pacifist => now(past, "пацифіст", "були пацифістом"),
-            Deed::Literate(0) => now(past, "неписьменні", "були неписьменним"),
+            Deed::Pacifist => now(past, "дотримуєтеся пацифізму", "дотримувалися пацифізму"),
+            Deed::Literate(0) => now(past, "не володієте грамотою", "не володіли грамотою"),
             Deed::Literate(n) => format!("Ви читали чи гравіювали {}", times(n)),
             Deed::Petless => never(past, "мали улюбленця"),
             Deed::Genocides(0) => "Ви ніколи не винищували чудовиськ".into(),

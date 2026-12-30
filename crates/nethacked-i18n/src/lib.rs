@@ -3,9 +3,11 @@
 //! Provides first-class English (canonical NetHack) and Ukrainian (uk-UA)
 //! localized ontologies, UI strings, message formatters, and status descriptions.
 
+mod agreement;
 pub mod body_parts;
 mod bones_lines;
 mod chooser_lines;
+mod chronicle;
 mod commands;
 mod counts;
 pub mod declension;

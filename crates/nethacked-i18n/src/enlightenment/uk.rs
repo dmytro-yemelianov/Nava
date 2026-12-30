@@ -771,8 +771,8 @@ pub(super) const PREDICATES: &[(&str, &str, &str)] = &[
     ),
     (
         "are wielding %s",
-        "тримаєте напоготові: %s",
-        "тримали напоготові: %s",
+        "тримаєте напоготові %s",
+        "тримали напоготові %s",
     ),
     ("have %s due to your %s", "%s через %s", ""),
     ("are not wearing any armor", "без обладунку", ""),
@@ -1032,6 +1032,14 @@ pub(super) const WORDS: &[(&str, &str)] = &[
     (
         " who was opposed by %s (%s) and %s (%s).",
         " якому протистояли %s (%s) і %s (%s).",
+    ),
+    (
+        " she who is opposed by %s (%s) and %s (%s).",
+        " якій протистоять %s (%s) і %s (%s).",
+    ),
+    (
+        " she who was opposed by %s (%s) and %s (%s).",
+        " якій протистояли %s (%s) і %s (%s).",
     ),
     (" You started out %s and %s.", " Спочатку ви були: %s, %s."),
     (" You started out %s.", " Спочатку ви були: %s."),

@@ -7,6 +7,7 @@ use nethacked_data::achievements::VANQ_ORDERS;
 use nethacked_data::mondata::{is_rider, type_is_pname, unique_corpstat};
 use nethacked_data::symbols::{MonsterClassSym, MONSTER_CLASS_SYMS};
 use nethacked_data::{MonsterDef, MonsterSpeciesId as M};
+use nethacked_i18n::declension::counted_form;
 use nethacked_i18n::{an, capitalize_first, makeplural, t_explain, t_monster, Messages};
 use nethacked_types::Locale;
 
@@ -264,7 +265,7 @@ impl SimulationWorld {
             1 if en => an(&name),
             1 => name,
             n if en => format!("{n:3} {}", makeplural(&name)),
-            n => format!("{n:3} {name}"),
+            n => format!("{n:3} {}", counted_form(n.unsigned_abs(), &name)),
         }
     }
 
