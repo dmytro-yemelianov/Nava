@@ -63,7 +63,8 @@ On macOS the programs are not signed or notarized; if the system refuses one, ru
 | `discoveries` | `game` | The rows of `\`. |
 | `messages` | `game` | The last messages, as `^P` recalls them. |
 | `set_option` | `game`, `option` | Sets an option: a line of NetHack's config file (`!autopickup`, `pickup_types:$`). |
-| `list_games` | none | Each game's id, name, role, turn, place, pack and whether it is over. |
+| `branch_game` | `game`, `turn` | Begins a new game that is the game up to that turn; see [Recording, replay and branches](#recording-replay-and-branches). |
+| `list_games` | none | Each game's id, name, role, turn, place, pack, whether it is over and, of a branch, the game and turn it was made from. |
 
 An argument that a tool does not have is an error that names it. Each tool has an input schema and an output schema; the input schema of `command` names every command, and the resource `nethacked://commands.json` says what each does.
 
@@ -90,12 +91,29 @@ A new `command` while a question of the command itself is open drops that questi
 ### Games
 
 * A game is kept in `NETHACKED_GAMES`, else in `mcp` in the data folder of the terminal game. A call with its id opens it again, after a restart too, and the open question is asked again.
-* A game is written after each command, as long as a write takes under 20 ms; a slower one (a very long game) every 10 turns, and whenever it asks, ends or is saved. The end of the input, the stop of the server and more than 16 open games write the rest.
+* A game is written after each command, as long as a write takes under 20 ms; a slower one (a very long game) every 10 turns, and whenever it asks, ends or is saved. The end of the input, the stop of the server and more than 16 open games write the rest. A server that died goes on from the last write: the calls its recording has after it are played once more on that save.
 * `save` keeps the game and closes it; the next call goes on. A game that is over keeps its last reply.
 * The record of scores, `xlogfile`, the dumplogs and the bones are the directory's, shared by its games.
 * One server serves a directory: a second one refuses to start.
 * `--pack PATH` offers the rule pack at `PATH` beside the installed ones; `pack` of `new_game` is its id. A game played under a pack opens under the same pack only.
 * A game runs on the host's clock, for C's night, moon and Friday the 13th. `NETHACKED_TIME` (local seconds since 1970) fixes it.
+
+### Recording, replay and branches
+
+Beside each game, `<id>.record` is its recording, written as it runs: one JSON line each.
+
+* The header: the format, the engine (version and commit), the rule pack, the arguments of `new_game` with the seed (the character, the options, the language), the host's time and zone, the bones the game was given.
+* A line for each call that may change the game (`command`, `answer`, `set_option`, `discoveries`, `stage`): its time, its arguments, the bones given before it, the record of scores if it ended the game, the turn it reached and a hash of its reply. `observe`, `look_at`, `inventory` and `messages` change nothing and are not written.
+* A line for each time the save is opened again (after a stop or `save`), and a mark with the hash of the save for each write of the game. A game's recording ends with the write of its end.
+
+```bash
+nethacked-mcp replay /path/to/games/<id>.record [--pack PATH]...
+```
+plays it again and compares each reply and each mark. It prints the turn, the end, the points and the hash of the save, or the first line of the file that differs, and it writes nothing. A game under a pack needs that pack, installed or given with `--pack`.
+
+A game cannot be repeated by another build of the program, without its pack, or when a line of its recording could not be written (the game goes on, and the reply says so). A call that stops the engine with a panic is not in the recording. The text of the greetings is not compared.
+
+`branch_game` plays the recording of a game up to `turn` into a new game: the calls that reached no later turn, without the one that ended the game. The old game stays as it is. The new one is a branch, and its reply, its recording and `list_games` say so: its score does not go into the record or `xlogfile`, and, as in C's explore mode, it takes and leaves no bones.
 
 ### Protocol
 
