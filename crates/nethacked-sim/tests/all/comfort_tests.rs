@@ -3,11 +3,13 @@
 use std::collections::BTreeSet;
 use std::sync::Arc;
 
-use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
+use nethacked_arena::MApType;
+use nethacked_data::symbols::cmap::S_vcdoor;
+use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop};
 use nethacked_dungeon::DungeonLevel;
 use nethacked_sim::ecmd::Typed;
 use nethacked_sim::{ActionAst, SimulationWorld};
-use nethacked_types::{Coord, Direction, DoorState, Tile, COLNO, ROWNO};
+use nethacked_types::{Coord, Direction, DoorState, Tile, TrapType, COLNO, ROWNO};
 
 #[allow(dead_code)]
 #[path = "support/one_hero.rs"]
@@ -121,7 +123,7 @@ fn a_hostile_monster_stops_her_and_a_peaceful_one_does_not() {
 #[test]
 fn a_blind_hero_does_not_explore() {
     let mut w = two_rooms();
-    walk::grant(&mut w, nethacked_data::Prop::Blinded);
+    walk::grant(&mut w, Prop::Blinded);
     let turn = w.scheduler.turn;
     let said = explore(&mut w);
     assert_eq!(said, ["You are in no state to explore."]);
@@ -257,4 +259,194 @@ fn exploring_a_real_level_ends() {
     }
     assert!(finished >= 50, "{finished} of 60 levels explored");
     assert!(turns > 60 * 100, "she walked them: {turns} turns");
+}
+
+/// The first call that finds nothing more, or the last of `calls`.
+fn explore_all(w: &mut SimulationWorld, calls: u32) -> Vec<String> {
+    let mut said = Vec::new();
+    for _ in 0..calls {
+        said = explore(w);
+        if said.iter().any(|l| l == NOTHING_LEFT) {
+            break;
+        }
+    }
+    said
+}
+
+#[test]
+fn she_changes_places_with_a_pet_and_goes_on() {
+    let mut w = two_rooms();
+    let pet = spawn(&mut w, M::KITTEN, at(11, 6));
+    let cat = &mut w.arena.actors[pet];
+    (cat.is_tame, cat.is_peaceful) = (true, true);
+    w.vision_recalc();
+    let said = explore_all(&mut w, 20);
+    assert_eq!(said.last().unwrap(), NOTHING_LEFT);
+    assert!(w.level.seenv(at(33, 12)) != 0);
+}
+
+#[test]
+fn the_pet_of_a_real_level_does_not_hold_her() {
+    let (mut calls, mut pardons) = (0, 0);
+    for seed in 1..=20 {
+        let mut w = one_hero::new(seed);
+        comfort(&mut w);
+        w.vision_recalc();
+        for _ in 0..40 {
+            let turn = w.scheduler.turn;
+            let said = explore(&mut w);
+            calls += 1;
+            pardons += usize::from(said.iter().any(|l| l.starts_with("Pardon me")));
+            if w.pending_question().is_some() || w.scheduler.turn == turn {
+                break;
+            }
+        }
+    }
+    assert!(calls > 60, "{calls}");
+    assert_eq!(pardons, 0, "of {calls} calls");
+}
+
+#[test]
+fn she_does_not_cross_water_or_lava_though_she_could() {
+    for tile in [Tile::Moat, Tile::Pool, Tile::Lava] {
+        let mut w = two_rooms();
+        for x in 14..=18 {
+            w.level.set_tile(at(x, 6), tile.clone());
+        }
+        walk::grant(&mut w, Prop::Levitation);
+        w.vision_recalc();
+        assert_eq!(explore_all(&mut w, 5), [NOTHING_LEFT], "{tile:?}");
+        assert!(w.hero_coord().x < 14, "{:?}", w.hero_coord());
+    }
+}
+
+#[test]
+fn she_does_not_walk_into_poisonous_gas() {
+    let mut w = two_rooms();
+    let mut lua = w.nhl_init().unwrap();
+    let cloud = b"des.gas_cloud({ x = 15, y = 6, damage = 8, ttl = 90 })";
+    lua.exec(&mut w, "t.lua", cloud).unwrap();
+    w.nhl_done(lua);
+    assert!(!w.level.regions.is_empty());
+    w.vision_recalc();
+    let hp = w.arena.actors[w.player_id].hp;
+    for _ in 0..5 {
+        explore(&mut w);
+    }
+    assert!(w.hero_coord().x < 15, "{:?}", w.hero_coord());
+    assert_eq!(w.arena.actors[w.player_id].hp, hp);
+}
+
+#[test]
+fn a_mimic_that_plays_a_door_is_treated_as_the_door() {
+    let explored = |posed: bool| {
+        let mut w = two_rooms();
+        if posed {
+            let mimic = spawn(&mut w, M::GIANT_MIMIC, at(20, 9));
+            let m = &mut w.arena.actors[mimic].mon;
+            (m.m_ap_type, m.mappearance) = (MApType::Furniture, S_vcdoor as _);
+        } else {
+            let (state, trapped) = (DoorState::Closed, false);
+            w.level.set_tile(at(20, 9), Tile::Door { state, trapped });
+        }
+        w.vision_recalc();
+        let said = explore(&mut w);
+        (said, w.hero_coord())
+    };
+    let real = explored(false);
+    assert_eq!(real.1, at(20, 8), "{:?}", real.0);
+    assert!(real.0[0].starts_with("Only what is behind"), "{:?}", real.0);
+    assert_eq!(explored(true), real);
+}
+
+#[test]
+fn what_has_changed_out_of_her_sight_she_does_not_know() {
+    let mut w = two_rooms();
+    assert_eq!(explore(&mut w), [NOTHING_LEFT]);
+    let before = (w.hero_coord(), w.scheduler.turn);
+    assert!(!w.cansee(at(4, 8)) && w.level.seenv(at(4, 8)) != 0);
+    for x in 1..=4 {
+        w.level.set_tile(at(x, 8), Tile::Corr);
+    }
+    assert_eq!(explore(&mut w), [NOTHING_LEFT]);
+    assert_eq!((w.hero_coord(), w.scheduler.turn), before);
+}
+
+#[test]
+fn a_form_that_chews_rock_walks_the_corridor() {
+    let mut w = two_rooms();
+    w.hero.set_form(usize::from(M::UMBER_HULK.0), 50, 5000);
+    let rock = |w: &SimulationWorld| {
+        let all = (1..COLNO).flat_map(|x| (0..ROWNO).map(move |y| at(x, y)));
+        all.filter(|&c| *w.level.get_tile(c) == Tile::Stone).count()
+    };
+    let before = rock(&w);
+    assert_eq!(explore_all(&mut w, 5), [NOTHING_LEFT]);
+    assert_eq!(rock(&w), before);
+    assert!(w.level.seenv(at(33, 12)) != 0);
+}
+
+#[test]
+fn a_journey_takes_no_gold_from_the_deep_nor_in_a_form_that_takes_nothing() {
+    let taken = |tile: Tile, form: Option<M>, prop: Option<Prop>| {
+        let mut w = room();
+        comfort(&mut w);
+        w.level.set_tile(at(18, 10), tile);
+        pack::floor(&mut w, K::GOLD_PIECE, 40, at(18, 10));
+        if let Some(form) = form {
+            w.hero.set_form(usize::from(form.0), 50, 5000);
+        }
+        if let Some(prop) = prop {
+            walk::grant(&mut w, prop);
+        }
+        w.vision_recalc();
+        for _ in 0..3 {
+            w.step_player_action(ActionAst::Travel(at(18, 10)));
+        }
+        assert_eq!(w.hero_coord(), at(18, 10), "{form:?} {prop:?}");
+        w.arena.items_at_floor(at(18, 10)).is_empty()
+    };
+    assert!(taken(Tile::Room, None, None));
+    assert!(!taken(Tile::Room, Some(M::LICHEN), None));
+    assert!(!taken(Tile::Pool, None, Some(Prop::Flying)));
+}
+
+#[test]
+fn the_players_journey_goes_on_after_she_has_explored() {
+    let mut w = two_rooms();
+    w.move_ctx.travelcc = (5, 5);
+    (w.hero_rooms.tx, w.hero_rooms.ty) = (5, 5);
+    explore(&mut w);
+    assert_ne!(w.hero_coord(), at(5, 5));
+    for _ in 0..3 {
+        w.step_player_action(ActionAst::Retravel);
+    }
+    assert_eq!(w.hero_coord(), at(5, 5));
+}
+
+#[test]
+fn a_fall_to_another_level_forgets_the_goal_of_the_journey() {
+    let mut fell = 0;
+    for seed in 1..=12 {
+        let mut w = one_hero::new(seed);
+        comfort(&mut w);
+        let me = w.player_id;
+        w.arena.actors.retain(|id, _| id == me);
+        w.vision_recalc();
+        // the ground gives way wherever she steps
+        let here = w.hero_coord();
+        let floor = |c: &Coord| matches!(w.level.get_tile(*c), Tile::Room) && *c != here;
+        let all = (1..COLNO).flat_map(|x| (0..ROWNO).map(move |y| at(x, y)));
+        for c in all.filter(floor).collect::<Vec<_>>() {
+            walk::set_trap(&mut w, c, TrapType::TrapDoor);
+        }
+        w.move_ctx.travelcc = (here.x as i16, here.y as i16);
+        let depth = w.depth;
+        explore(&mut w);
+        if w.depth != depth {
+            fell += 1;
+            assert_eq!(w.move_ctx.travelcc, (0, 0), "seed {seed}");
+        }
+    }
+    assert!(fell > 0);
 }

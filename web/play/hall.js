@@ -37,9 +37,10 @@ function heroes() {
 export function hallShow(view) {
   // On a phone the bar's buttons say the rest.
   const hints = MOUSE.matches ? hallHints(STR, STR.pets[PETS[state.pet]], saves(), state.pickMessage, exploreLabel(), tutorialLabel()) : [state.pickMessage].filter(Boolean);
-  if (MOUSE.matches) hints.push(`& - ${nameLabel()}`);
   const rules = rulesWords(STR);
-  if (MOUSE.matches && rules) hints.push(`+ - ${rulesLabel()}`, ...(rules.note ? [rules.note] : []));
+  // A low picture has no room for a line more: the rules stand beside the name, their note goes.
+  if (MOUSE.matches) hints.push(`& - ${nameLabel()}${rules ? `   + - ${rulesLabel()}` : ''}`);
+  if (MOUSE.matches && rules?.note && window.innerHeight * (window.devicePixelRatio || 1) >= 600) hints.push(rules.note);
   view.hall({ title: 'NetHackED', heroes: heroes(), hints }, at);
 }
 

@@ -4,10 +4,10 @@
 
 | Card | What | State |
 |---|---|---|
-| C1 | the engine: the switches, `explore`, the pack | in work |
-| C2 | scores of a ruleset of its own | next |
-| C3 | `explore` in the terminal, on the page and on the server | next |
-| C4 | gate and review GR50 | |
+| C1 | the engine: the switches, `explore`, the pack | done |
+| C2 | scores of a ruleset of its own | done |
+| C3 | `explore` in the terminal, on the page and on the server | done |
+| C4 | gate and review GR50 | review done, 13 findings fixed; full check next |
 | C5 | agents replay the eight games | |
 
 Latest release: [v1.4.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.4.0) (M11, [PR #112](https://github.com/dmytro-yemelianov/NetHackED/pull/112)). The board of M11 is in the git history (`142c742a7`).

@@ -25,7 +25,10 @@ globalThis.location = { search: '' };
 const stored = new Map();
 globalThis.localStorage = { getItem: (k) => stored.get(k) ?? null, setItem: (k, v) => stored.set(k, v) };
 const index = [{ id: 'comfort', title: 'Comfort', file: 'comfort.nhpack' }, { id: 'other', title: 'Other', file: 'other.nhpack' }];
+let down = false;
 globalThis.fetch = async (url) => ({
+  ok: !down,
+  status: down ? 503 : 200,
   json: async () => index,
   arrayBuffer: async () => new TextEncoder().encode(url.split('/').pop()).buffer,
 });
@@ -50,6 +53,16 @@ test('the original is chosen first, and the packs follow in turn with their name
   assert.equal(new TextDecoder().decode(await packBytes()), 'other.nhpack');
   nextRules();
   assert.equal(rulesChosen(), '');
+});
+
+test('an error of the server is not kept as the pack', async () => {
+  nextRules();
+  down = true;
+  await assert.rejects(packBytes(), /503/);
+  down = false;
+  assert.equal(new TextDecoder().decode(await packBytes()), 'comfort.nhpack');
+  nextRules();
+  nextRules();
 });
 
 test("each ruleset has its record and xlogfile, and the original's keys are as they were", () => {

@@ -14,7 +14,12 @@ export function seedNow() {
 }
 export function forgetSeed() { seed = null; }
 
-const index = async () => (await fetch(`${BASE}packs/index.json`)).json();
+async function got(file) {
+  const answer = await fetch(`${BASE}packs/${file}`);
+  if (!answer.ok) throw new Error(`${file}: HTTP ${answer.status}`);
+  return answer;
+}
+const index = async () => (await got('index.json')).json();
 
 // The packs the page is built with, for the start screen; none when the page has no list.
 export async function listPacksBuilt() {
@@ -45,7 +50,7 @@ export function packBytes() {
     const bytes = (async () => {
       const entry = (await index()).find((p) => p.id === id);
       if (!entry) throw new Error(`unknown pack "${id}"`);
-      return new Uint8Array(await (await fetch(`${BASE}packs/${entry.file}`)).arrayBuffer());
+      return new Uint8Array(await (await got(entry.file)).arrayBuffer());
     })();
     bytes.catch(() => { if (pack?.bytes === bytes) pack = null; }); // the next try fetches again
     pack = { id, bytes };

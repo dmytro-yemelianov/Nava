@@ -20,6 +20,7 @@ impl SimulationWorld {
         self.maybe_reset_pick(None);
         self.reset_trapset(); // even if to-be-armed trap obj is accompanying hero
         self.move_ctx.travelcc = (0, 0); // travel destination cache
+        self.explore_forgets_goal();
         let here = self.hero_coord();
         if falling {
             // assuming this is only trap door or hole

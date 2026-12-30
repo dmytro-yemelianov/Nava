@@ -1368,3 +1368,23 @@ One reviewer (Fable) of what came after GR48, `ec9cccf3f..047cb0e29`: 9 findings
 | GR49-7 | crates/nethacked-i18n/data/words/help/ | "був невидиме чудовисько"; two columns of the options' help out of line | low | fixed (gate) |
 | GR49-8 | crates/nethacked-i18n/src/monster_lines/potion.rs | A capital letter in the middle of the line about a wet saddle | low | fixed (gate) |
 | GR49-9 | crates/nethacked-i18n/data/nouns.uk.tsv | "самоцвіт" is not declined or counted | low | fixed (gate) |
+
+## Review of M12 (GR50)
+
+Four finders (`explore`, the other switches, the hosts, the page) and a refuter for each; 14 findings, 13 after the one met twice is counted once, none refuted.
+
+| ID | Where | What | Severity | Status |
+|---|---|---|---|---|
+| GR50-1 | crates/nethacked-sim/src/explore.rs | `explore` does not change places with a pet: "Pardon me", and a turn lost with each call | high | fixed (gate) |
+| GR50-2 | crates/nethacked-sim/src/explore.rs | A levitating or flying hero is sent out over water or lava | medium | fixed (gate) |
+| GR50-3 | crates/nethacked-sim/src/explore.rs | `explore` walks into the poisonous gas it has just named | medium | fixed (gate) |
+| GR50-4 | crates/nethacked-sim/src/explore.rs | A mimic that plays a door or a thing is told from the real one by where she goes | medium | fixed (gate) |
+| GR50-5 | crates/nethacked-sim/src/explore.rs | It goes by the real ground where the map shows another: a tunnel dug, a door opened out of her sight | medium | fixed (gate) |
+| GR50-6 | crates/nethacked-sim/src/explore.rs | A form that chews rock digs instead of walking the corridors | medium | fixed (gate) |
+| GR50-7 | crates/nethacked-sim/src/explore.rs | After `explore` the retravel command no longer goes to the player's goal | medium | fixed (gate) |
+| GR50-8 | crates/nethacked-sim/src/explore.rs | A fall to another level during `explore` leaves the old level's goal | low | fixed (gate) |
+| GR50-9 | crates/nethacked-sim/src/pickup/here.rs | A journey's end picks up gold from under water or lava | medium | fixed (gate) |
+| GR50-10 | crates/nethacked-sim/src/pickup/here.rs | A form that can pick nothing up takes gold at a journey's end | low | fixed (gate) |
+| GR50-11 | docs/agent-and-mcp-integration.md | The guide does not say where the scores of a game under a pack lie | low | fixed (gate) |
+| GR50-12 | web/play/start.js | An error page of the server is kept as the pack until the page is reloaded | low | fixed (gate) |
+| GR50-13 | web/play/hall.js | The lines of the rules do not fit the panel of a low picture | low | fixed (gate) |
