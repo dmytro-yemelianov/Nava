@@ -20,6 +20,12 @@ pub fn local_now() -> i64 {
     utc + zone_offset()
 }
 
+/// The seconds the host's zone is ahead of UTC.
+#[cfg(not(target_arch = "wasm32"))]
+pub fn host_zone() -> i64 {
+    zone_offset()
+}
+
 /// The zone's offset, asked once: each command reads the time.
 #[cfg(not(target_arch = "wasm32"))]
 fn zone_offset() -> i64 {

@@ -76,6 +76,17 @@ pub fn set_end_context(session: &mut AgentSession, dir: &Path) {
     session.set_end_time(time);
 }
 
+/// [`set_end_context`] with the host's time `now`, local seconds since 1970, and the record's
+/// text given: what a recording of a game says, so that its end is made again.
+pub fn set_end_context_at(session: &mut AgentSession, now: i64, record: &str) {
+    let secs = u64::try_from(now).unwrap_or(0);
+    let (year, date) = civil_date(secs);
+    session.set_end_context(year, date, parse_record(record));
+    let day = secs % 86_400;
+    let time = day / 3_600 * 10_000 + day / 60 % 60 * 100 + day % 60;
+    session.set_end_time(time as u32);
+}
+
 /// Add this game's line to the record file (C `topten`'s rewrite).
 pub fn update_record(dir: &Path, line: &str) -> io::Result<()> {
     std::fs::create_dir_all(dir)?;
