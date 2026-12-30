@@ -976,3 +976,24 @@ At list prices, for the window of `pipeline_metrics.py` from 06:00 UTC on 2026-1
 - **As many scenes replay whole as at v1.2.0: 4234 of 4286.** No golden or replay table changed.
 - **The `#[test]` count went from 5518 to 5599, and `#[ignore` from 3 to 4.**
 - **The full check failed once on a test that hung on the speed of the disk:** it copied a game without its recording, which has the last calls when a write is slow.
+
+## M11, what agents met in play (2026-12-30)
+
+At list prices, for the window of `pipeline_metrics.py` from 09:00 UTC on 2026-12-30 to the opening of the PR. The tests and the replays are by `gate_metrics.py v1.3.0 HEAD` at `8b5fb2896`.
+
+| Group | Agents | Dollars | Active minutes | Note |
+|---|---:|---:|---:|---|
+| Cards D1, J1, P2, U1, U2, N1 (Sonnet) | 6 | 22.6 | 329.5 | |
+| P1, the game's repairs (Opus) | 1 | 4.8 | 32.5 | |
+| Gate review (Opus) | 6 | 7.5 | 35.2 | GR48, 24 findings, none refuted |
+| Final review (Fable) | 1 | 13.2 | 31.5 | GR49, 9 findings |
+| The orchestrator | 1 | 19.5 | 253.9 | with the repairs after GR49 and F260 |
+| Total | 15 | 68 | 683 | cache write 43%, cache read 30%, output 27% |
+
+- **Eight games played by agents cost $29.8 more.** They ran outside the session (`claude -p`), so the table does not have them.
+- **The two reviews cost $20.7, 31% of the table (v1.3.0: 38%).**
+- **Tests and full checks took 34% of the wall time (v1.3.0: 26%),** and polling 4%.
+- **As many scenes replay whole as at v1.3.0: 4234 of 4286.**
+- **The `#[test]` count went from 5599 to 5670, and `#[ignore` stayed at 4.** 21 tests went, 20 of them with `nethacked-jsonrpc`.
+- **The page's wasm went from 16.6 to 11.7 MB.**
+- **Two of the three workspace runs after GR49 stopped at a build error in the orchestrator's own edits.** A build of the changed crates before the full run would have shown both.
