@@ -12,6 +12,8 @@ pub(crate) enum Read {
     Help,
     /// The text does not fit; how to answer.
     Unfit(&'static str),
+    /// A key of the cursor for which the map has nothing.
+    Absent(char),
 }
 
 const NAMES: [(&str, Direction); 11] = [

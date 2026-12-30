@@ -39,7 +39,8 @@ impl Seat {
         let key = text.and_then(single);
         match key.filter(|_| prompt.kind == PromptKind::Position) {
             Some(key) => match self.session.cursor_jump(&prompt.id, &prompt.text, key) {
-                Some(at) => Read::Answer(Answer::Position(at)),
+                Some(Some(at)) => Read::Answer(Answer::Position(at)),
+                Some(None) => Read::Absent(key),
                 None => Read::Unfit(SQUARE),
             },
             None => read(prompt, text),
@@ -65,8 +66,8 @@ impl Seat {
                     told.took(prompt, text, None);
                     told.window("", self.session.direction_help());
                 }
-                Read::Unfit(how) => {
-                    told.messages.push(unfit(text, how));
+                unfit @ (Read::Unfit(_) | Read::Absent(_)) => {
+                    told.messages.push(complaint(text, &unfit));
                     told.unused.push(text.map(String::from));
                     told.unused
                         .extend(given.drain(..).map(|t| t.map(String::from)));
@@ -260,9 +261,12 @@ impl Seat {
     }
 }
 
-fn unfit(text: Option<&str>, how: &str) -> String {
-    format!(
-        "`{}` does not answer the question. {how}",
-        text.unwrap_or_default()
-    )
+/// What is said of an answer `text` that was read as `read`, which is none.
+pub(crate) fn complaint(text: Option<&str>, read: &Read) -> String {
+    let text = text.unwrap_or_default();
+    match read {
+        Read::Absent(key) => format!("The map shows no `{key}` yet."),
+        Read::Unfit(how) => format!("`{text}` does not answer the question. {how}"),
+        Read::Answer(_) | Read::Help => String::new(),
+    }
 }

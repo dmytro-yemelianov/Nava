@@ -12,8 +12,11 @@ fn the_map_is_sent_when_it_changed_and_its_rows_are_numbered() {
     let game = c.begin(1);
     let new = c.ok("observe", json!({"game": game}));
     let rows = new["state"]["map"].as_array().unwrap();
-    assert!(rows[0].as_str().unwrap().starts_with("   0         10"));
-    for row in &rows[1..] {
+    let ruler = |n: usize| rows[n].as_str().unwrap();
+    assert_eq!(ruler(0).len(), 83);
+    assert!(ruler(0).starts_with("   00000000001111111111"), "{rows:?}");
+    assert!(ruler(1).starts_with("   01234567890123456789"), "{rows:?}");
+    for row in &rows[2..] {
         let row = row.as_str().unwrap();
         assert!(row[..2].trim().parse::<usize>().is_ok(), "{row}");
         assert!(!row.ends_with(' ') && row.len() > 3, "{row}");
@@ -51,6 +54,43 @@ fn a_reply_lists_the_things_that_changed() {
     );
     let full = c.ok("observe", json!({"game": game}));
     assert_eq!(squares(&full["state"]["things"]).len(), listed.len());
+}
+
+#[test]
+fn a_thing_that_moved_is_listed_where_it_stands_and_its_old_square_is_gone() {
+    let dir = Dir::new();
+    let mut c = Client::direct(&dir, true);
+    let game = c.begin(1);
+    let mut held = squares(&c.ok("observe", json!({"game": game}))["state"]["things"]);
+    let mut left = 0;
+    for _ in 0..30 {
+        let turn = c.ok("command", json!({"game": game, "command": "search"}));
+        let gone = squares(&turn["state"]["gone"]);
+        left += gone.len();
+        held.retain(|at| !gone.contains(at));
+        held.extend(squares(&turn["state"]["things"]));
+        held.sort_unstable();
+        held.dedup();
+        let mut all = squares(&c.ok("observe", json!({"game": game}))["state"]["things"]);
+        all.sort_unstable();
+        // what a client keeps by these rules is what there is
+        assert_eq!(held, all, "{turn}");
+    }
+    assert!(left > 0, "nothing moved");
+}
+
+#[test]
+fn another_level_has_its_whole_list_and_nothing_gone() {
+    let dir = Dir::new();
+    let mut c = Client::dev(&dir);
+    let game = c.begin(1);
+    let before = c.ok("observe", json!({"game": game}));
+    assert!(!squares(&before["state"]["things"]).is_empty(), "{before}");
+    let stage = json!({"goto": "oracle"});
+    let there = c.ok("stage", json!({"game": game, "stage": stage}));
+    assert!(there["state"].get("gone").is_none(), "{there}");
+    let all = c.ok("observe", json!({"game": game}));
+    assert_eq!(there["state"]["things"], all["state"]["things"]);
 }
 
 #[test]

@@ -36,6 +36,17 @@ impl<'a> View<'a> {
         self.session.world().player_id
     }
 
+    /// The level the hero is on, to tell one from another.
+    pub fn level_key(self) -> String {
+        let world = self.session.world();
+        format!("{:?} {}", world.current_branch, world.depth)
+    }
+
+    /// What keeps a journey from `to`, as far as she knows.
+    pub fn why_unreached(self, to: Coord) -> Option<nethacked_sim::Unreached> {
+        self.session.world().why_unreached(to)
+    }
+
     pub fn hero_coord(self) -> Coord {
         self.session.world().hero_coord()
     }

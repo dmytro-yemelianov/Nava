@@ -52,11 +52,13 @@ fn new_game() -> Value {
     tool(
         "new_game",
         "Begin a game of NetHack. Gives the game's id, the greeting and the first state. \
-         `state.map` is a line of column numbers (every ten) and then each row of the map \
-         that shows something, after its number y; x is counted from the first character \
-         after that number and its space. `state.things` has each monster, object, trap and \
+         `state.map` is two lines of column numbers (the tens over the units) and then each \
+         row of the map that shows something, after its number y; a column's x is read \
+         from the two lines above it. `state.things` has each monster, object, trap and \
          feature shown, `state.here` what is under the hero. `options` are lines of NetHack's config file (`!autopickup`); `pack` is the id of \
-         an installed rule pack.",
+         an installed rule pack. The server turns C's option \
+         `mention_walls` on, so that a blocked move says what blocks it; `!mention_walls` \
+         turns it off.",
         input(properties, &[]),
         schema::turn(),
     )
@@ -79,7 +81,9 @@ fn command() -> Value {
          the hero cannot act pass within the call. In the reply `state.map` is \"same\" when \
          it has not changed, and `state.things` lists only what is new or changed since the \
          last reply, `state.gone` the squares where something is no longer shown: `observe` \
-         gives all. After a movement `moved` tells how far. The resource commands.json says \
+         gives all; after a change of level `things` is the whole of it and there is no `gone`. \
+         `turns` says how many turns passed, when any did. After a movement `moved` tells \
+         how far, and of a journey that ended short `short_of` and, when known, `why`. The resource commands.json says \
          what each command does.",
         input(properties, &["game", "command"]),
         schema::turn(),

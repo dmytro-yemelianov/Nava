@@ -26,7 +26,7 @@ pub fn play_each_tool(c: &mut Client) {
         "{new}"
     );
     let rows = new["state"]["map"].as_array().unwrap();
-    assert!(rows[0].as_str().unwrap().contains("10        20"), "{new}");
+    assert!(rows[1].as_str().unwrap().contains("0123456789"), "{new}");
 
     let searched = c.ok("command", json!({"game": game, "command": "search"}));
     assert_eq!(searched["state"]["turn"], 2);

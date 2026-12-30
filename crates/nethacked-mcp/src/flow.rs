@@ -86,8 +86,13 @@ impl Told {
 
     /// The answer `text`, read as `answer`, went to `prompt`.
     pub(crate) fn took(&mut self, prompt: &Prompt, text: Option<&str>, answer: Option<&Answer>) {
+        // a window has a prompt of no words
+        let question = match prompt.text.is_empty() {
+            true => "(a window with no question)".to_string(),
+            false => prompt.text.clone(),
+        };
         self.used.push(Used {
-            question: prompt.text.clone(),
+            question,
             answer: text.map(String::from),
         });
         self.left = matches!(answer, Some(Answer::Cancel | Answer::YesNo('n' | 'q')));

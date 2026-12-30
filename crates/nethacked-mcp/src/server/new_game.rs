@@ -3,13 +3,23 @@
 use nethacked_agent::datadir::sync_bones;
 use nethacked_agent::{host_zone, local_now};
 use rand::RngCore;
-use serde_json::{Map, Value};
+use serde_json::{json, Map, Value};
 
 use super::games::{Game, Games};
 use super::store::{new_id, Meta};
 use crate::player::{self, Performed, Shared};
 use crate::tape::{Header, Tape, FORMAT};
 use crate::{Turn, Window};
+
+/// The server's games begin with C's `mention_walls`, so that a blocked move says what
+/// blocks it. It is one of the options of `new_game`, which the recording keeps; the client's
+/// own come after it and may turn it off.
+fn with_wall_lines(new_game: &mut Map<String, Value>) {
+    let given = new_game.get("options").and_then(Value::as_array);
+    let mut options = vec![json!("mention_walls")];
+    options.extend(given.into_iter().flatten().cloned());
+    new_game.insert("options".into(), options.into());
+}
 
 impl Games {
     /// Begins a game, its recording and its file.
@@ -21,6 +31,7 @@ impl Games {
         let seed = args.get("seed").and_then(Value::as_u64);
         let seed = seed.unwrap_or_else(|| rand::rngs::OsRng.next_u64());
         new_game.insert("seed".into(), seed.into());
+        with_wall_lines(&mut new_game);
         let mut session = player::character(&new_game, rules)?;
         let (legend, mut greeting) = session.opening();
         let (at, zone) = (local_now(), host_zone());

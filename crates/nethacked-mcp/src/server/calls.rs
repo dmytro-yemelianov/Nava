@@ -97,7 +97,7 @@ impl Games {
     fn reply(&mut self, turn: &Turn, full: bool) -> Result<Value, String> {
         let mut reply = value(turn)?;
         let sent = self.sent.entry(turn.game.clone()).or_default();
-        sent.present(&mut reply, full);
+        sent.present(&mut reply, full, &turn.level);
         // a game that is closed is sent whole when it is opened again
         if turn.outcome == Outcome::Saved {
             self.sent.remove(&turn.game);
@@ -135,6 +135,7 @@ impl Games {
 
     fn observe(&mut self, id: &str) -> Result<Value, String> {
         let game = self.get(id)?;
+        let level = game.seat.session_mut().view().level_key();
         let mut reply = match game.meta.last.clone() {
             Some(last) => last,
             None => {
@@ -144,7 +145,7 @@ impl Games {
             }
         };
         let sent = self.sent.entry(id.to_string()).or_default();
-        sent.present(&mut reply, true);
+        sent.present(&mut reply, true, &level);
         Ok(reply)
     }
 
