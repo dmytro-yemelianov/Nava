@@ -6,10 +6,12 @@ use nethacked_agent::{
     command_for_name, unknown_command_text, AgentSession, Command, DiscoveryRow, EndSummary,
     InventoryRow,
 };
+use nethacked_sim::Unreached;
 use nethacked_types::Coord;
 
 use crate::ask::ask_of;
 use crate::flow::{Open, Prefix, Told};
+use crate::play::complaint;
 use crate::reading::Read;
 use crate::turn::{End, Moved, Outcome, Placed, Square, State, Turn};
 
@@ -41,6 +43,15 @@ fn moves(cmd: &Command) -> bool {
         cmd,
         Move(_) | ShiftMove(_) | RushMove(_) | Run | Rush | Travel | Retravel
     )
+}
+
+fn why(unreached: Unreached) -> &'static str {
+    match unreached {
+        Unreached::Wall => "the target is a wall",
+        Unreached::Rock => "the target is rock",
+        Unreached::Unseen => "the target has not been seen",
+        Unreached::NoWay => "no way is known; a journey does not cross a trap that you know",
+    }
 }
 
 /// The command of a name of C, or of one of the eight directions.
@@ -159,7 +170,7 @@ impl Seat {
         if let Some(mark) = mark {
             self.session.forget_since(mark);
         }
-        self.finish(outcome, told, moves.then_some((before, journey)))
+        self.finish(outcome, told, before, moves.then_some(journey))
     }
 
     fn not_run(&self, why: String, answers: &[Option<String>]) -> Turn {
@@ -174,21 +185,16 @@ impl Seat {
         self.session.view().turn()
     }
 
-    /// The reply of a call that ran: with what a command that moves came to, `moving` being
-    /// the turn it started in and whether it is a journey, and the places of its lines.
-    fn finish(&mut self, outcome: Outcome, told: Told, moving: Option<(u64, bool)>) -> Turn {
+    /// The reply of a call that began in turn `before` and ran: with the turns that passed,
+    /// what a command that moves came to (`journey`: whether it is one; none: it moves not)
+    /// and the places of its lines.
+    fn finish(&mut self, outcome: Outcome, told: Told, before: u64, journey: Option<bool>) -> Turn {
         let ran = told.stepped || matches!(outcome, Outcome::Done);
-        let moved = moving.filter(|_| ran).map(|(before, journey)| {
-            let hero = self.session.view().hero_coord();
-            let short = self
-                .destination
-                .filter(|&to| journey && to != hero && outcome == Outcome::Done && told.stepped);
-            Moved {
-                squares: told.squares,
-                turns: self.session.view().turn().saturating_sub(before),
-                short_of: short.map(|to| format!("{},{}", to.x, to.y)),
-            }
+        let moved = journey.filter(|_| ran).map(|journey| {
+            let ended = outcome == Outcome::Done && told.stepped;
+            self.moved(told.squares, journey && ended)
         });
+        let passed = self.session.view().turn().saturating_sub(before);
         let mut at: Vec<Placed> = Vec::new();
         for (square, message) in self.session.take_placed() {
             let placed = Placed {
@@ -202,7 +208,21 @@ impl Seat {
         }
         let mut turn = self.turn(outcome, told);
         (turn.moved, turn.at) = (moved, at);
+        turn.turns = (passed > 0).then_some(passed);
         turn
+    }
+
+    /// How far a command went, and of a journey that ended short, where it was to go and
+    /// why it cannot have come there.
+    fn moved(&self, squares: usize, journey: bool) -> Moved {
+        let view = self.session.view();
+        let hero = view.hero_coord();
+        let short = self.destination.filter(|&to| journey && to != hero);
+        Moved {
+            squares,
+            short_of: short.map(|to| format!("{},{}", to.x, to.y)),
+            why: short.and_then(|to| view.why_unreached(to)).map(why),
+        }
     }
 
     /// Types the `m` and the count before a command.
@@ -248,10 +268,8 @@ impl Seat {
         };
         let answer = match self.read_for(&prompt, first) {
             Read::Answer(answer) => answer,
-            Read::Unfit(how) => {
-                let text = first.unwrap_or_default();
-                let why = format!("`{text}` does not answer the question. {how}");
-                return self.not_run(why, answers);
+            unfit @ (Read::Unfit(_) | Read::Absent(_)) => {
+                return self.not_run(complaint(first, &unfit), answers);
             }
             Read::Help => {
                 told.took(&prompt, first, None);
@@ -263,12 +281,9 @@ impl Seat {
         told.took(&prompt, first, Some(&answer));
         told.confirmed(&prompt, &mut given);
         kept.push(answer);
-        let moving = moves(&cmd).then(|| {
-            let journey = matches!(cmd, Command::Travel | Command::Retravel);
-            (before, journey)
-        });
+        let moving = moves(&cmd).then_some(matches!(cmd, Command::Travel | Command::Retravel));
         let outcome = self.run(cmd, kept, given, prefix, &mut told);
-        self.finish(outcome, told, moving)
+        self.finish(outcome, told, before, moving)
     }
 
     /// The state again, with the open question; no time passes.
@@ -327,8 +342,10 @@ impl Seat {
             ask: self.open.as_ref().map(|open| ask_of(&open.prompt)),
             used: told.used,
             unused: told.unused,
+            turns: None,
             moved: None,
             at: Vec::new(),
+            level: self.session.view().level_key(),
             state: self.state(),
             end: self.end.clone(),
             branch: None,

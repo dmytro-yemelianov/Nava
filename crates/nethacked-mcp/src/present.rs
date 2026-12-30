@@ -8,14 +8,19 @@ use serde_json::{json, Value};
 /// What the client of a game has of its map and things.
 #[derive(Default)]
 pub(crate) struct Sent {
+    /// The level the client's things are of.
+    level: String,
     map: Option<Value>,
     things: BTreeMap<(u64, u64), Value>,
 }
 
-/// The line of column numbers, above the three characters of a row's number.
-fn ruler() -> String {
-    let tens = (0..80).step_by(10).map(|x| format!("{x:<10}"));
-    format!("   {}", tens.collect::<String>().trim_end())
+/// The tens and the units of every column, above the three characters of a row's number.
+fn ruler() -> [String; 2] {
+    let digits = |of: fn(u32) -> u32| {
+        let each = (0..80).filter_map(|x| std::char::from_digit(of(x), 10));
+        format!("   {}", each.collect::<String>())
+    };
+    [digits(|x| x / 10), digits(|x| x % 10)]
 }
 
 /// The rows that show something, each with its number, under the column numbers.
@@ -25,7 +30,7 @@ fn numbered(map: &Value) -> Value {
         let row = row.as_str()?.trim_end();
         (!row.is_empty()).then(|| format!("{y:>2} {row}"))
     });
-    json!(std::iter::once(ruler()).chain(rows).collect::<Vec<_>>())
+    json!(ruler().into_iter().chain(rows).collect::<Vec<_>>())
 }
 
 fn square(thing: &Value) -> (u64, u64) {
@@ -35,8 +40,9 @@ fn square(thing: &Value) -> (u64, u64) {
 
 impl Sent {
     /// Rewrites the state of the reply `reply`, the whole of it when `full`, and remembers
-    /// what the client now has.
-    pub(crate) fn present(&mut self, reply: &mut Value, full: bool) {
+    /// what the client now has. The things of another `level` than the client's are all
+    /// new, and none of the old are told gone.
+    pub(crate) fn present(&mut self, reply: &mut Value, full: bool, level: &str) {
         let Some(state) = reply.get_mut("state").and_then(Value::as_object_mut) else {
             return;
         };
@@ -50,7 +56,9 @@ impl Sent {
             .cloned()
             .unwrap_or_default();
         let now: BTreeMap<_, _> = all.iter().map(|t| (square(t), t.clone())).collect();
-        if !full {
+        let arrived = self.level != level;
+        self.level = level.to_string();
+        if !full && !arrived {
             let news = all
                 .iter()
                 .filter(|t| self.things.get(&square(t)) != Some(*t));

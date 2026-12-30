@@ -155,8 +155,8 @@ fn a_movement_tells_how_far_it_went() {
     for _ in 0..20 {
         let turn = run(&mut s, "west");
         let moved = turn.moved.expect("a move");
-        walked |= moved.squares == 1 && moved.turns == 1;
-        blocked |= moved.squares == 0;
+        walked |= moved.squares == 1 && turn.turns == Some(1);
+        blocked |= moved.squares == 0 && turn.turns.is_none();
         if blocked {
             break;
         }
@@ -203,4 +203,107 @@ fn a_thing_has_its_exact_name() {
     for thing in things {
         assert!(!thing.what.contains(" or "), "{thing:?}");
     }
+}
+
+#[test]
+fn a_cursor_key_for_which_the_map_has_nothing_is_said_so() {
+    let mut s = seat("");
+    let turn = command(&mut s, "travel", &[">"]);
+    assert_eq!(turn.messages.last().unwrap(), "The map shows no `>` yet.");
+    assert!(turn.ask.is_some() && turn.unused == texts(&[">"]));
+    let turn = answer(&mut s, "\\");
+    assert_eq!(turn.messages, ["The map shows no `\\` yet."]);
+}
+
+fn why(seat: &mut Seat, square: String) -> Option<&'static str> {
+    let turn = command(seat, "travel", &[&square, "."]);
+    turn.moved.expect("a journey").why
+}
+
+#[test]
+fn a_journey_that_ends_short_says_why_from_the_map() {
+    let mut s = seat("");
+    let hero = s.observe().state.hero;
+    assert_eq!(
+        why(&mut s, "1,0".into()),
+        Some("the target has not been seen")
+    );
+    let map = s.observe().state.map;
+    let row: Vec<char> = map[hero.y].chars().collect();
+    let wall = (0..hero.x).rev().find(|&x| row[x] == '|').expect("a wall");
+    let square = format!("{wall},{}", hero.y);
+    assert_eq!(why(&mut s, square), Some("the target is a wall"));
+}
+
+#[test]
+fn a_journey_that_known_traps_shut_in_says_that_no_way_is_known() {
+    let mut s = seat("");
+    let state = s.observe().state;
+    let floor = |dx: isize, dy: isize| {
+        let (x, y) = (state.hero.x as isize + dx, state.hero.y as isize + dy);
+        let ch = state.map[y as usize].chars().nth(x as usize);
+        ch == Some('.') || ch.is_some_and(|c| c.is_ascii_alphabetic())
+    };
+    let ring = (-1..=1).flat_map(|dx| (-1..=1).map(move |dy| (dx, dy)));
+    let traps: Vec<String> = ring
+        .filter(|&(dx, dy)| (dx, dy) != (0, 0) && floor(dx, dy))
+        .map(|(dx, dy)| format!(r#"{{"kind":"bear_trap","dx":{dx},"dy":{dy},"seen":true}}"#))
+        .collect();
+    let stage = format!(r#"{{"terrain":[{}]}}"#, traps.join(","));
+    s.session_mut().stage(&stage).unwrap();
+    let dx = [2, -2, 3, -3].into_iter().find(|&dx| floor(dx, 0));
+    let x = state.hero.x as isize + dx.expect("floor beyond the traps");
+    let turn = command(&mut s, "travel", &[&format!("{x},{}", state.hero.y), "."]);
+    let moved = turn.moved.clone().expect("a journey");
+    let no_way = "no way is known; a journey does not cross a trap that you know";
+    assert_eq!(moved.why, Some(no_way), "{turn:?}");
+}
+
+#[test]
+fn the_answer_that_leaves_a_window_has_a_question_named() {
+    let mut s = seat("");
+    run(&mut s, "help");
+    let turn = s.answer(&[None]);
+    assert!(turn.used.iter().all(|u| !u.question.is_empty()), "{turn:?}");
+}
+
+#[test]
+fn the_dead_are_turned_in_the_call_that_asks_for_it() {
+    let config = CharacterConfig {
+        role: RoleId::Priest,
+        ..CharacterConfig::default()
+    };
+    let session = AgentSession::new_with_character(10, config).unwrap();
+    let mut s = Seat::new("g", session);
+    let turn = run(&mut s, "turn");
+    assert!(said(&turn).contains("you chant"), "{turn:?}");
+    let now = turn.state.turn;
+    assert!(turn.turns > Some(1), "{turn:?}");
+    assert_eq!(run(&mut s, "search").state.turn, now + 1);
+}
+
+#[test]
+fn a_blind_hero_is_told_nothing_of_what_is_here() {
+    let mut s = seat(r#"{"items":[{"name":"blindfold"},{"name":"dagger"}]}"#);
+    let (fold, dagger) = (letter(&s, "blindfold"), letter(&s, "dagger"));
+    command(&mut s, "drop", &[&dagger]);
+    assert!(!run(&mut s, "search").state.here.is_empty());
+    let turn = command(&mut s, "puton", &[&fold]);
+    assert!(said(&turn).contains("can't see"), "{turn:?}");
+    assert_eq!(turn.state.here, Vec::<String>::new());
+}
+
+#[test]
+fn a_pickup_menu_stays_open_under_another_command() {
+    let mut s = seat(r#"{"items":[{"name":"dagger"},{"name":"food ration"}]}"#);
+    for name in ["dagger", "food ration"] {
+        let letter = letter(&s, name);
+        command(&mut s, "drop", &[&letter]);
+    }
+    let turn = run(&mut s, "pickup");
+    let question = asked(&turn).to_string();
+    let turn = run(&mut s, "search");
+    assert_eq!(turn.outcome, Outcome::Refused, "{turn:?}");
+    assert_eq!(turn.ask.expect("still open").text, question);
+    assert_eq!(turn.turns, None);
 }

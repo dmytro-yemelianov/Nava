@@ -54,7 +54,7 @@ On macOS the programs are not signed or notarized; if the system refuses one, ru
 
 | Tool | Arguments | What it does |
 | :--- | :--- | :--- |
-| `new_game` | `name`, `role`, `race`, `gender`, `alignment`, `pet`, `fruit`, `seed`, `options`, `language` (`en`, `uk`), `pack`; none is required | Begins a game. Gives its id, the greeting and the first state, with the whole map. |
+| `new_game` | `name`, `role`, `race`, `gender`, `alignment`, `pet`, `fruit`, `seed`, `options`, `language` (`en`, `uk`), `pack`; none is required | Begins a game. Gives its id, the greeting and the first state, with the whole map. The server turns on C's option `mention_walls`, so that a blocked move says what blocks it (`!mention_walls` turns it off). |
 | `command` | `game`, `command`, `count`, `menu`, `answers` | Runs one command of the player: C's name of it (`search`, `eat`, `pray`, `save`) or a direction, which moves. `count` repeats it; `menu` is the `m` prefix. The map and `things` are told when they changed. |
 | `answer` | `game`, `answers` | Answers the question that is open, and those that follow. Replies as `command` does. |
 | `observe` | `game` | The state again, whole: all the map and all the things, with the open question. Takes no time. |
@@ -79,23 +79,39 @@ An argument that a tool does not have is an error that names it. Each tool has a
 * `windows`: the texts it showed, each with a `title`, its `lines`, and `after`, the number of messages said before it;
 * `ask`, only while a question is open: its `text` (the question alone), its `kind` (`item`, `direction`, `position`, `yes_no`, `text`, `menu`, `menu_any`) and the `choices`;
 * `used`, when answers were given: `{question, answer}` in the order taken; `unused`: the answers no question took;
-* `moved`, after a command that moves: `squares` and `turns` (`squares: 0` when nothing happened), and `short_of: "x,y"` for a journey that ended elsewhere than asked;
+* `turns`, after a `command` or an `answer` that took time: how many turns passed;
+* `moved`, after a command that moves: `squares` (0 when she did not move), and for a journey that ended elsewhere than asked `short_of: "x,y"` with `why`, when the map tells it: the target is a wall or rock, it has not been seen, or no way is known;
 * `state`: the `turn`, the `status` lines (`attrs` is `{St, Dx, Co, In, Wi, Ch}`), the `hero`'s square, `here`, `map` and `things`;
 * `end`, only once the game is over: how it ended, the points and the lines.
 
-`here` is what lies or stands under the hero, as `look` says it; it is absent when there is nothing or she cannot see. The `map` is a list of rows, each with its number before it and no spaces at its end, under one line of column numbers; empty rows are left out. It is `"same"` when it did not change since the last reply that carried it. `things` have a square, a symbol, the exact name (`what`) and whether it is only remembered; a reply of `command` or `answer` lists the new and the changed ones and, in `gone`, the squares where something is no longer shown. `new_game` and `observe` give the whole map and every thing, and so does the first reply after a restart of the server. No reply tells what the hero does not know.
+`here` is what lies or stands under the hero, as `look` says it; it is absent when there is nothing or she cannot see. The `map` is a list of rows, each with its number before it and no spaces at its end, under two lines of column numbers, the tens over the units; empty rows are left out. It is `"same"` when it did not change since the last reply that carried it. `things` have a square, a symbol, the exact name (`what`) and whether it is only remembered; a reply of `command` or `answer` lists the new and the changed ones and, in `gone`, the squares where nothing is shown any more (a thing that moved is listed at its new square). On another level than the last reply's, `things` is the whole list and there is no `gone`. `new_game` and `observe` give the whole map and every thing, and so does the first reply after a restart of the server. No reply tells what the hero does not know.
 
 A call returns when the game would read a key again: the turns in which the hero is busy or helpless (armor put on or taken off, a prayer, `#turn`, sleep) are played in the call that began them. It stops at a question and at the end of the game.
 
-One reply of `command`, `north` into a wall:
+The reply of `command` `travel` with the answers `21,15` and `.`, a square of the west wall, in a new game of a Valkyrie with seed 1 (from a run; laid out by hand):
 
 ```json
-{"game": "9146f915...", "outcome": "done", "messages": [], "windows": [],
- "moved": {"squares": 0, "turns": 0},
- "state": {"turn": 4, "hero": {"x": 26, "y": 14}, "map": "same", "things": [],
+{"game": "ed40d154b5a9e6921e4480a2290628d7", "outcome": "done", "windows": [],
+ "messages": ["It's a wall."], "at": [{"message": "It's a wall.", "x": 21, "y": 15}],
+ "used": [{"question": "Where do you want to travel to?", "answer": "21,15"},
+          {"question": "Where do you want to travel to?", "answer": "."}],
+ "turns": 4,
+ "moved": {"squares": 4, "short_of": "21,15", "why": "the target is a wall"},
+ "state": {"turn": 5, "hero": {"x": 22, "y": 15},
+   "map": ["   00000000001111111111222222222233333333334444444444555555555566666666667777777777",
+           "   01234567890123456789012345678901234567890123456789012345678901234567890123456789",
+           "13                      --------",
+           "14                      ........",
+           "15                      |@f..<.|",
+           "16                      |.......",
+           "17                      |......|",
+           "18                      --------"],
+   "things": [{"x": 23, "y": 15, "ch": "f", "what": "tame kitten", "remembered": false},
+              {"x": 26, "y": 15, "ch": "<", "what": "staircase up", "remembered": false}],
+   "gone": [{"x": 26, "y": 14}],
    "status": {"title": "Hero the Stripling", "attrs": {"St": "18/03", "Dx": "11", "Co": "18",
      "In": "7", "Wi": "8", "Ch": "10"}, "align": "Neutral", "dlvl": "Dlvl:1", "gold": 0,
-     "hp": 16, "hpmax": 16, "pw": 2, "pwmax": 2, "ac": 6, "xl": 1, "exp": 0, "turn": 4,
+     "hp": 16, "hpmax": 16, "pw": 2, "pwmax": 2, "ac": 6, "xl": 1, "exp": 0, "turn": 5,
      "hunger": "", "encumbrance": "", "conditions": []}}}
 ```
 

@@ -135,8 +135,8 @@ pub(crate) fn turn() -> Value {
         &[],
     );
     let moved = object(
-        json!({ "squares": of("integer"), "turns": of("integer"), "short_of": of("string") }),
-        &["short_of"],
+        json!({ "squares": of("integer"), "short_of": of("string"), "why": of("string") }),
+        &["short_of", "why"],
     );
     let placed = object(
         json!({ "message": of("string"), "x": of("integer"), "y": of("integer") }),
@@ -151,13 +151,16 @@ pub(crate) fn turn() -> Value {
             "ask": ask(),
             "used": list(used),
             "unused": list(or_null("string")),
+            "turns": of("integer"),
             "moved": moved,
             "at": list(placed),
             "state": state(),
             "end": end,
             "branch": branch(),
         }),
-        &["ask", "used", "unused", "moved", "at", "end", "branch"],
+        &[
+            "ask", "used", "unused", "turns", "moved", "at", "end", "branch",
+        ],
     )
 }
 

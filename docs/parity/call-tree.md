@@ -10,13 +10,13 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3241 | 2872 | 369 | 9,298 | 520 | 863 |
-| M6b | 340 | 322 | 18 | 541 | 9 | 56 |
+| done | 3241 | 2872 | 369 | 9,298 | 520 | 861 |
+| M6b | 340 | 322 | 18 | 541 | 9 | 55 |
 | M6c | 72 | 70 | 2 | 30 | 4 | 29 |
 | M8 | 215 | 159 | 56 | 1,356 | 4 | 64 |
-| ui | 1252 | 340 | 912 | 23,694 | 32 | 118 |
+| ui | 1252 | 340 | 912 | 23,694 | 32 | 117 |
 | ? | 6 | 0 | 6 | 132 | 0 | 0 |
-| **all** | 5126 | 3763 | 1363 | 35,051 | 569 | 1130 |
+| **all** | 5126 | 3763 | 1363 | 35,051 | 569 | 1126 |
 
 ## The plan's tree (M9b)
 
@@ -186,7 +186,7 @@ Silent calls are in italics.
 | dig.c `dig_check` | *`altarmask_at`*, *`is_pool_or_lava`*, *`on_level`*, *`stairway_at`* |
 | dig.c `dig_typ` | *`isok`* |
 | dig.c `dig_up_grave` | *`isok`* |
-| dig.c `digactualhole` | *`assign_level`*, *`ledger_no`*, *`on_level`* |
+| dig.c `digactualhole` | *`assign_level`*, *`on_level`* |
 | dig.c `dighole` | *`is_pool_or_lava`*, *`isok`* |
 | dig.c `liquid_flow` | *`is_pool_or_lava`* |
 | dig.c `mdig_tunnel` | *`closed_door`* |
@@ -301,7 +301,7 @@ Silent calls are in italics.
 | dungeon.c `lev_by_name` | *`ledger_to_dlev`*, *`ledger_to_dnum`* |
 | dungeon.c `mapseen_temple` | *`find_mapseen`*, *`on_level`* |
 | dungeon.c `print_dungeon` | *`on_level`* |
-| dungeon.c `print_mapseen` | *`ledger_no`*, *`on_level`* |
+| dungeon.c `print_mapseen` | *`on_level`* |
 | dungeon.c `query_annotation` | *`on_level`* |
 | dungeon.c `recalc_mapseen` | *`on_level`* |
 | dungeon.c `recbranch_mapseen` | *`find_mapseen`*, *`on_level`* |
@@ -499,7 +499,7 @@ Silent calls are in italics.
 | mon.c `corpse_chance` | *`Mgender`*, *`on_level`* |
 | mon.c `dead_species` | *`big_to_little`* |
 | mon.c `deal_with_overcrowding` | `m_monnam` |
-| mon.c `elemental_clog` | *`ledger_no`*, *`on_level`* |
+| mon.c `elemental_clog` | *`on_level`* |
 | mon.c `hideunder` | *`is_pool_or_lava`*, *`on_level`* |
 | mon.c `m_consume_obj` | *`dmgtype`* |
 | mon.c `m_detach` | *`del_light_source`*, `stinky_nemesis` |
@@ -701,7 +701,7 @@ Silent calls are in italics.
 | region.c `rest_regions` | *`clear_regions`* |
 | region.c `update_monster_region` | *`mon_in_region`* |
 | restore.c `dorecover` | *`init_oclass_probs`*, *`ledger_no`*, *`on_level`*, `check_special_room`, `save_currentstate`, `setworn`, `welcome` |
-| restore.c `getlev` | *`assign_level`*, *`ledger_no`*, *`on_level`*, *`place_monster`*, *`place_wsegs`*, *`rest_worm`*, *`stairway_add`*, `mazexy`, `set_ustuck` |
+| restore.c `getlev` | *`assign_level`*, *`on_level`*, *`place_monster`*, *`place_wsegs`*, *`rest_worm`*, *`stairway_add`*, `mazexy`, `set_ustuck` |
 | restore.c `inven_inuse` | `xname` |
 | restore.c `rest_stairs` | *`stairway_add`*, *`stairway_at`*, *`stairway_free_all`* |
 | restore.c `restgamestate` | *`assign_level`*, *`relink_timers`*, *`restore_timers`*, `setworn` |

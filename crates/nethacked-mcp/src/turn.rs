@@ -120,10 +120,12 @@ pub struct Used {
 pub struct Moved {
     /// The squares the hero went over; 0: she did not move.
     pub squares: usize,
-    pub turns: u64,
     /// The square `x,y` asked for, when the journey ended elsewhere.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub short_of: Option<String>,
+    /// Why it cannot have come there, when the map tells.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub why: Option<&'static str>,
 }
 
 /// A line that the game placed on a square.
@@ -171,6 +173,9 @@ pub struct Turn {
     /// The answers of the call that no question took.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub unused: Vec<Option<String>>,
+    /// The turns that passed in the call, when any did.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub turns: Option<u64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub moved: Option<Moved>,
     /// The squares of the messages that have one.
@@ -183,4 +188,7 @@ pub struct Turn {
     /// Only in the reply of `branch_game`: the game it was made from.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub branch: Option<BranchOf>,
+    /// The level of the state, which the client's things are of.
+    #[serde(skip)]
+    pub level: String,
 }
