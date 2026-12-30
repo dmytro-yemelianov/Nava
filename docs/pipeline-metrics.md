@@ -912,3 +912,27 @@ At list prices, for the window of `pipeline_metrics.py` from 22:10 UTC on 2026-1
 - **Parity is 540 present and 4 left out by decision, of 544 rows.** At v0.20.0 it was 525, 13 and 5 of 543; the row of `|` had not been counted.
 - **The page's wasm grew by 4.8%, from 15,672,998 to 16,432,368 bytes.**
 - **Agents waited in loops of `sleep` for 27% of their wall time** (439 of 1600 minutes), beside 26% in tests and full checks. `pipeline_metrics.py` counted those loops as reading code until 2026-12-29; it has the column `polling` now, and the agents' rules forbid them.
+
+## M9a, the API and the replay, to v1.1.0 (2026-12-30)
+
+At list prices, for the window of `pipeline_metrics.py` from 17:05 UTC on 2026-12-29 to 00:40 UTC on 2026-12-30. The tests and the replays are by `gate_metrics.py v1.0.0 feat/m9`.
+
+| Group | Agents | Dollars | Active minutes | Note |
+|---|---:|---:|---:|---|
+| Plan review (Opus) | 1 | 2.2 | 5.8 | 15 findings, all put into the plan |
+| P1, O1, W1 and W2, W3 (Sonnet) | 4 | 5.7 | 68.5 |  |
+| I1 and I2, S1 (Sonnet) | 2 | 7.4 | 167.0 |  |
+| Gate review (Opus) | 5 | 4.9 | 12.8 | 1 finding, in a planning tool |
+| Final review (Fable) | 1 | 6.9 | 13.2 | 1 finding, in the save |
+| Z1, version and measurements (Sonnet) | 1 | 2.1 | 109.8 |  |
+| The orchestrator | 1 | 11.2 | 352.1 |  |
+| Total | 15 | 40 | 729 | cache write 46%, cache read 30%, output 24% |
+
+- **The three reviews cost $14.0, 35% of the release (v1.0.0: 37%).** M9a had two reviews of code: the gate's, and a final one limited to three parts of the change.
+- **Agents waited in loops of `sleep` for 1% of the wall time (v1.0.0: 27%).** The rule against them came with this release.
+- **Tests and full checks took 29% of the wall time.**
+- **As many scenes replay whole as at v1.0.0: 4234 of 4286.**
+- **The `#[test]` count went from 5462 to 5474, and `#[ignore` stayed at 3.** The 12 tests of `nethacked-py` went with it.
+- **The page's wasm went from 16,432,368 to 16,376,594 bytes.**
+- **The build after a changed line of the engine, the size of a save and the frontends' uses of the world** are in [m9-measurements.md](m9-measurements.md).
+- **The tests of the porting tools left the daily check after this release.** They were 427 of the 1209 seconds that the steps of `check-all.sh` add up to on the release commit, and now run only when `scripts/` or a workflow changes (`porting_tools.yml`).

@@ -1,0 +1,55 @@
+name: Porting tools
+
+# The tests of the tools that read C, cut the work and record traces. They say nothing of the game,
+# so they run only when scripts/ changes; check-all.sh and check-lane.sh go by the same rule.
+on:
+  push:
+    paths: ["scripts/**", ".github/workflows/**"]
+  pull_request:
+    paths: ["scripts/**", ".github/workflows/**"]
+  workflow_dispatch:
+
+jobs:
+  tools:
+    name: porting tools
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: NetHack/NetHack
+          ref: NetHack-5.0.1_Release
+          path: NetHack-5.0.1
+          sparse-checkout: |
+            /src/
+            /include/
+            /sys/
+            /dat/
+            /util/
+            /nhlua/
+          sparse-checkout-cone-mode: false
+      - run: C_LOGIC_NO_CLANG=1 python3 scripts/tests/test_c_logic.py
+      - run: C_LOGIC_NO_CLANG=1 python3 scripts/tests/test_sheet_skeleton.py
+      - run: C_LOGIC_NO_CLANG=1 python3 scripts/tests/test_c_expr.py
+      - run: C_LOGIC_NO_CLANG=1 python3 scripts/tests/test_c_rust_map.py
+      - run: python3 scripts/tests/test_map_lines.py
+      - run: python3 scripts/tests/test_marker_defs.py
+      - run: python3 scripts/tests/test_c_tables_shop.py
+      - run: C_LOGIC_NO_CLANG=1 python3 scripts/tests/test_engine_map.py
+      - run: python3 scripts/tests/test_api_map.py
+      - run: python3 scripts/tests/test_brief.py
+      - run: python3 scripts/tests/test_stubs.py
+      - run: python3 scripts/tests/test_call_clusters.py
+      - run: python3 scripts/tests/test_upstream_diff.py
+      - run: python3 scripts/tests/test_upstream.py
+      - run: python3 scripts/tests/test_lane_collisions.py
+      - run: python3 scripts/tests/test_apply_rows.py
+      - run: python3 scripts/tests/test_exit_rows.py
+      - run: python3 scripts/tests/test_check_k2.py
+      - run: python3 scripts/tests/test_milestones.py
+      - run: python3 scripts/tests/test_c_tables_attack.py
+      - run: python3 scripts/tests/test_c_tables_materials.py
+      - run: python3 scripts/tests/test_wizard_tables.py
+      - run: python3 scripts/tests/test_engrave_tables.py
+      - run: python3 scripts/tests/test_oracle_record.py
+      - run: python3 scripts/tests/test_trial_merge.py

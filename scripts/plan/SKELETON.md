@@ -24,9 +24,8 @@ C_LOGIC_NO_CLANG=1 python3 -m unittest scripts/tests/test_sheet_skeleton.py scri
 function. A cluster's functions are read from its row of the clusters page
 (`call_clusters.split_cells`), so a stale page needs `call_clusters.py` first.
 
-Each skeleton takes about 0.1 s. The tests are not in CI yet; adding them
-would need a line in `.github/workflows/lean_action_ci.yml` next to
-`test_c_logic.py`.
+Each skeleton takes about 0.1 s. The tests run in
+`.github/workflows/porting_tools.yml`, when `scripts/` changes.
 
 ## What the skeleton contains
 
