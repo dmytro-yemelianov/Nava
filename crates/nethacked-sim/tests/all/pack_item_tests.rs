@@ -1,12 +1,21 @@
-//! An item that a rule pack adds has no C id (card R0): its price comes from its definition.
+//! An item that a rule pack adds has no C id (card R0): its price and its
+//! cancelling come from its definition.
 
 use std::sync::Arc;
 
 use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_data::ItemKindId as K;
 use nethacked_sim::obj_classes::ObjClasses;
-use nethacked_sim::{Buc, SimulationWorld};
+use nethacked_sim::{Buc, Direction, SimulationWorld};
 
+#[allow(dead_code)]
+#[path = "support/one_hero.rs"]
+mod one_hero;
+#[allow(dead_code)]
+#[path = "support/pack_hero.rs"]
+mod pack_hero;
+
+use crate::by_zap_tests::zap;
 use crate::p1_pay_tests::store;
 
 /// Adds to the rules of `w` a copy of `base` under `name`, as a pack does.
@@ -46,4 +55,30 @@ fn a_packs_item_is_asked_and_offered_the_price_of_its_definition() {
     let row = w.obj_idx(blade).unwrap();
     let seen = w.objects.row(row).buy_seen;
     assert_eq!(seen, Some((asked as u64, asked as u64)));
+}
+
+// C: zap.c cancel_item: the general rule, for objects with no rule of their own
+#[test]
+fn cancellation_takes_the_magic_of_a_packs_items() {
+    let mut w = pack_hero::hero();
+    add_item(&mut w, K::WAN_COLD, "wand of rime");
+    add_item(&mut w, K::SCR_IDENTIFY, "scroll of sorrow");
+    add_item(&mut w, K::LONG_SWORD, "moon blade");
+    let pack = ItemLocation::CarriedBy(w.player_id);
+    let wand = put(&mut w, "wand of rime", pack.clone(), Buc::Blessed, 4);
+    let scroll = put(&mut w, "scroll of sorrow", pack.clone(), Buc::Cursed, 0);
+    let blade = put(&mut w, "moon blade", pack, Buc::Cursed, 3);
+    let cancel = pack_hero::carry_spe(&mut w, K::WAN_CANCELLATION, Buc::Uncursed, 5);
+    zap(&mut w, cancel, Direction::None);
+    let item = |id: ItemId| &w.arena.items[id];
+    assert_eq!(
+        (item(wand).enchantment, item(wand).buc),
+        (-1, Buc::Uncursed)
+    );
+    assert_eq!(w.otyp(scroll), Some(K::SCR_BLANK_PAPER));
+    assert_eq!(item(scroll).buc, Buc::Uncursed);
+    assert_eq!(
+        (item(blade).enchantment, item(blade).buc),
+        (0, Buc::Uncursed)
+    );
 }

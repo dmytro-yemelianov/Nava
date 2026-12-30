@@ -3,7 +3,7 @@
 
 use nethacked_arena::ItemId;
 use nethacked_data::mondata::is_rider;
-use nethacked_data::{objclass, ItemKindId as K, WornMask};
+use nethacked_data::{ItemKindId as K, ObjIdx, WornMask};
 use nethacked_types::{Buc, ItemClass};
 
 use crate::attributes::Attr;
@@ -19,13 +19,14 @@ impl SimulationWorld {
     // decided: C updates disp.botl: the frontends draw the status line at every step
     // C: zap.c cancel_item
     pub(crate) fn cancel_item(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) {
-        let Some(otyp) = self.otyp(obj) else {
+        let Some(row) = self.obj_idx(obj) else {
             return;
         };
+        let otyp = self.otyp(obj); // none for a pack's item
         if self.is_carried(obj) {
             self.cancel_worn(obj, otyp);
         }
-        if self.is_cancellable(obj, otyp) {
+        if self.is_cancellable(obj, row, otyp) {
             self.cancel_charge(obj, otyp, events);
             self.cancel_kind(obj, otyp, events);
         }
@@ -36,7 +37,10 @@ impl SimulationWorld {
 
     /// The bonus of a worn ring, of the gauntlets and of the helm.
     // C: part of zap.c cancel_item
-    fn cancel_worn(&mut self, obj: ItemId, otyp: K) {
+    fn cancel_worn(&mut self, obj: ItemId, otyp: Option<K>) {
+        let Some(otyp) = otyp else {
+            return; // no bonus to give back: only C's items have one
+        };
         let spe = self.spe(obj);
         let worn = self.owornmask(obj);
         let on = |mask: WornMask| worn.0 & mask.0 != 0;
@@ -60,24 +64,24 @@ impl SimulationWorld {
 
     /// Whether `cancel_item` has something to take from the object.
     // C: part of zap.c cancel_item
-    fn is_cancellable(&self, obj: ItemId, otyp: K) -> bool {
+    fn is_cancellable(&self, obj: ItemId, row: ObjIdx, otyp: Option<K>) -> bool {
         let item = &self.arena.items[obj];
         let weptool = self
             .weapon_obj(obj)
             .is_some_and(|o| is_weptool(o.class, o.skill));
         let enchanted = item.enchantment != 0
             && (matches!(item.class, ItemClass::Armor | ItemClass::Weapon) || weptool);
-        objclass(otyp.obj_index()).magic
+        self.oc_magic_at(row)
             || enchanted
-            || matches!(otyp, K::POT_ACID | K::POT_SICKNESS)
-            || (otyp == K::POT_WATER && item.buc != Buc::Uncursed)
-            || otyp == K::SPE_NOVEL // not magic; cancels to blank spellbook
+            || matches!(otyp, Some(K::POT_ACID | K::POT_SICKNESS))
+            || (otyp == Some(K::POT_WATER) && item.buc != Buc::Uncursed)
+            || otyp == Some(K::SPE_NOVEL) // not magic; cancels to blank spellbook
     }
 
     // C: part of zap.c cancel_item
-    fn cancel_charge(&mut self, obj: ItemId, otyp: K, events: &mut Vec<GameEvent>) {
+    fn cancel_charge(&mut self, obj: ItemId, otyp: Option<K>, events: &mut Vec<GameEvent>) {
         let wand = self.arena.items[obj].class == ItemClass::Wand;
-        let cancelled_spe = if wand || otyp == K::CRYSTAL_BALL {
+        let cancelled_spe = if wand || otyp == Some(K::CRYSTAL_BALL) {
             -1
         } else {
             0
@@ -85,7 +89,7 @@ impl SimulationWorld {
         // can't cancel cancellation; cancelling doesn't remove djinni
         let keeps = matches!(
             otyp,
-            K::WAN_CANCELLATION | K::MAGIC_LAMP | K::CANDELABRUM_OF_INVOCATION
+            Some(K::WAN_CANCELLATION | K::MAGIC_LAMP | K::CANDELABRUM_OF_INVOCATION)
         );
         if self.arena.items[obj].enchantment != cancelled_spe && !keeps {
             self.costly_alteration(obj, COST_CANCEL, events);
@@ -95,7 +99,7 @@ impl SimulationWorld {
 
     /// The scroll, the book or the potion that the object becomes.
     // C: part of zap.c cancel_item
-    fn cancel_kind(&mut self, obj: ItemId, otyp: K, events: &mut Vec<GameEvent>) {
+    fn cancel_kind(&mut self, obj: ItemId, otyp: Option<K>, events: &mut Vec<GameEvent>) {
         match self.arena.items[obj].class {
             ItemClass::Scroll => {
                 self.costly_alteration(obj, COST_CANCEL, events);
@@ -103,23 +107,23 @@ impl SimulationWorld {
                 self.arena.items[obj].enchantment = 0;
             }
             ItemClass::Spellbook
-                if !matches!(otyp, K::SPE_CANCELLATION | K::SPE_BOOK_OF_THE_DEAD) =>
+                if !matches!(otyp, Some(K::SPE_CANCELLATION | K::SPE_BOOK_OF_THE_DEAD)) =>
             {
                 self.costly_alteration(obj, COST_CANCEL, events);
                 self.set_otyp(obj, K::SPE_BLANK_PAPER);
                 // cancelling a novel is more involved than a spellbook
-                if otyp == K::SPE_NOVEL {
+                if otyp == Some(K::SPE_NOVEL) {
                     self.blank_novel(obj, events);
                 }
             }
             ItemClass::Potion => {
                 let cost = match self.arena.items[obj].buc {
-                    _ if otyp != K::POT_WATER => COST_CANCEL,
+                    _ if otyp != Some(K::POT_WATER) => COST_CANCEL,
                     Buc::Cursed => COST_UNCURS,
                     _ => COST_UNBLSS,
                 };
                 self.costly_alteration(obj, cost, events);
-                if matches!(otyp, K::POT_SICKNESS | K::POT_SEE_INVISIBLE) {
+                if matches!(otyp, Some(K::POT_SICKNESS | K::POT_SEE_INVISIBLE)) {
                     // both are fruit juice with something in it
                     self.set_otyp(obj, K::POT_FRUIT_JUICE);
                 } else {
