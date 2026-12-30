@@ -21,11 +21,7 @@ fn hp(w: &nethacked_sim::SimulationWorld) -> u32 {
 
 /// A level-10 kobold shaman's spell of level `spellval`, cast at her with
 /// `rn2(100)` 50 and `d(6, 6)` = `dmg`, then `more`.
-fn wizard(
-    spellval: i64,
-    dmg: i64,
-    more: &[(&str, &[i64], i64)],
-) -> Vec<nethacked_sim::oracle::Draw> {
+fn wizard(spellval: i64, dmg: i64, more: &[(&str, &[i64], i64)]) -> Vec<nethacked_replay::Draw> {
     let mut tape = vec![
         draw("rn2", &[10], spellval),
         draw("rn2", &[100], 50),
@@ -266,7 +262,7 @@ fn death_inflicted_by_names_a_unique_with_the_and_a_shifter_with_imitating() {
     let oracle = crate::cast_tests::spawn(&mut w, Pm::ORACLE, at(10));
     let medusa = crate::cast_tests::spawn(&mut w, Pm::MEDUSA, at(12));
     let lich = crate::cast_tests::spawn(&mut w, Pm::LICH, at(14));
-    w.arena.actors[lich].mon.cham = Some(ActorSpecies::Vanilla(Pm::CHAMELEON.c_name().into()));
+    w.arena.actors[lich].mon.cham = Some(ActorSpecies::Vanilla(Pm::CHAMELEON));
     let by =
         |w: &mut nethacked_sim::SimulationWorld, m| w.death_inflicted_by("the touch of death", m);
     assert_eq!(by(&mut w, None), "the touch of death");

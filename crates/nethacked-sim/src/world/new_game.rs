@@ -41,7 +41,6 @@ impl SimulationWorld {
             objects: crate::obj_classes::ObjClasses::new(&ruleset),
             ruleset,
             ruleset_ref,
-            levels: Vec::new(),
             current_branch: nethacked_types::BranchId::DungeonsOfDoom,
             stored_levels: Vec::new(),
             depth: 1,
@@ -187,7 +186,6 @@ impl SimulationWorld {
         self.u_init_misc(); // C allmain.c:794, before mklev
         self.arena.actors[player_id].coord = Coord::new_unchecked(0, 0);
         self.mklev(&mut Vec::new());
-        self.levels = vec![self.level.clone()];
         let mut events = Vec::new();
         self.carry.goto.arriving = true; // C: `u.uz0` is no level yet
         self.u_on_upstairs(&mut events);

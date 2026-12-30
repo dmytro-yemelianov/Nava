@@ -68,7 +68,7 @@ pub fn worn(w: &SimulationWorld, id: ItemId) -> u32 {
 /// The draws of a call in C's order: function, argument, result. The test then
 /// asks `tape_left() == 0`.
 pub fn tape(w: &mut SimulationWorld, draws: &[(&str, i64, i64)]) {
-    let draw = |(func, arg, result): &(&str, i64, i64)| nethacked_sim::oracle::Draw {
+    let draw = |(func, arg, result): &(&str, i64, i64)| nethacked_replay::Draw {
         func: (*func).into(),
         args: vec![*arg],
         result: *result,
@@ -79,10 +79,12 @@ pub fn tape(w: &mut SimulationWorld, draws: &[(&str, i64, i64)]) {
 
 /// Writes C `obj->corpsenm`, by the C name of the species.
 pub fn of_species(w: &mut SimulationWorld, obj: ItemId, species: &str) {
-    let species = nethacked_arena::CorpseSpecies::Vanilla(species.into());
+    let species = nethacked_arena::CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::from_c_name(species).expect("a C species"),
+    );
     let item = &mut w.arena.items[obj];
     if item.corpse_species.is_some() {
-        item.corpse_species = Some(species.clone());
+        item.corpse_species = Some(species);
     }
     item.obj.corpsenm = Some(species);
 }

@@ -10,7 +10,7 @@ use nethacked_data::u_init::ELF_INSTRUMENTS;
 use nethacked_data::{
     race_kit_substitute, role_kits, CharacterConfig, ItemKindId as K, RaceId, RoleId,
 };
-use nethacked_sim::oracle::{self, Draw, Trace, TraceEvent};
+use nethacked_replay::{self as oracle, Draw, Trace, TraceEvent};
 use nethacked_sim::{ActionAst, SimulationWorld};
 use nethacked_types::{Buc, ItemClass};
 

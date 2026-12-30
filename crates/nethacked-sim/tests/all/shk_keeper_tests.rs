@@ -9,7 +9,7 @@
 
 use nethacked_arena::{ActorId, Eshk};
 use nethacked_data::ItemKindId as K;
-use nethacked_sim::oracle::{self, Loader, TraceEvent};
+use nethacked_replay::{self as oracle, Loader, TraceEvent};
 use nethacked_sim::{ActionAst, DoorState, GameEvent, SimulationWorld, Tile};
 use nethacked_types::{Coord, Direction};
 

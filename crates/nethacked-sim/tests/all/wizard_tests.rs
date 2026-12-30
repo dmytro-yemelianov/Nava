@@ -14,11 +14,11 @@ use nethacked_data::mflags::{
 };
 use nethacked_data::monster_tables::NASTIES;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop, WornMask, WIZAPP};
+use nethacked_replay::{self as oracle, replay_calls, CallOutcome, CallReport, CallRet, Draw};
 use nethacked_sim::makemon::{
     STRAT_GOAL, STRAT_GROUND, STRAT_HEAL, STRAT_MONSTR, STRAT_NONE, STRAT_PLAYER, STRAT_STRATMASK,
     STRAT_WAITFORU,
 };
-use nethacked_sim::oracle::{self, replay_calls, CallOutcome, CallReport, CallRet, Draw};
 use nethacked_sim::{GameEvent, SimulationWorld};
 use nethacked_types::{AttackType, BranchId, Coord, Tile};
 use rand::SeedableRng;
@@ -373,7 +373,7 @@ fn vlad_with_a_special_item_keeps_his_form() {
     for k in specials {
         let mut w = room();
         let bat = spawn(&mut w, M::VAMPIRE_BAT, at(8, 8));
-        let vlad = nethacked_arena::ActorSpecies::Vanilla(M::VLAD_THE_IMPALER.c_name().into());
+        let vlad = nethacked_arena::ActorSpecies::Vanilla(M::VLAD_THE_IMPALER);
         w.arena.actors[bat].mon.cham = Some(vlad);
         give(&mut w, bat, k);
         let index = |m: M| w.ruleset.monsters.iter().position(|d| d.id == Some(m));

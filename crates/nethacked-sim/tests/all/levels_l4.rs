@@ -3,7 +3,7 @@
 
 use nethacked_arena::{ActorId, ActorRecord, ActorSex, ItemId, ItemLocation, ItemRecord};
 use nethacked_data::ItemKindId as K;
-use nethacked_sim::oracle::{Draw, LevelMode};
+use nethacked_replay::{Draw, LevelMode};
 use nethacked_sim::world::SimulationWorld;
 use nethacked_types::{Alignment, Buc, Coord, Tile};
 

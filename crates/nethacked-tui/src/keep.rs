@@ -50,7 +50,7 @@ impl Keeper {
             bones_files::sync(session, dir);
         }
         session.set_drawn(self.kept.drawn());
-        self.kept.watch(session.world());
+        self.kept.watch(session);
     }
 
     /// Keeps the bones `session` made and deletes those it took, and writes the file if
@@ -59,7 +59,7 @@ impl Keeper {
         if let Some(dir) = self.dir() {
             bones_files::keep(session, dir);
         }
-        if !self.kept.note(session.world(), session.drawn()) {
+        if !self.kept.note(session, session.drawn()) {
             return None;
         }
         let path = self.path.as_ref()?;

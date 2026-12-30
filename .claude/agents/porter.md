@@ -17,4 +17,5 @@ Every turn re-reads your whole context, so its size is what the run costs:
 
 - Send tool calls that do not depend on each other in one response, not one per turn.
 - Print a range (`sed -n 'A,Bp'`), not a whole file, and keep command output short (`cargo test -q`, `| tail -20`).
+- A long command runs with `run_in_background`: its notice comes by itself. Never wait in a loop of `sleep` over a log.
 - Read a file once. Do not re-read what you just edited or what the brief quotes.

@@ -13,9 +13,9 @@ mod walk;
 
 use nethacked_arena::{ActorId, ItemLocation};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop};
+use nethacked_replay::{self as oracle, load_mhitm_table, replay_calls, replay_mhitm};
+use nethacked_replay::{CallArgs, CallOutcome, CallReport, CallRet};
 use nethacked_sim::mon_types::{DoorTools, MAttk, MMove};
-use nethacked_sim::oracle::{self, load_mhitm_table, replay_calls, replay_mhitm};
-use nethacked_sim::oracle::{CallArgs, CallOutcome, CallReport, CallRet};
 use nethacked_sim::{ActionAst, Buc, GameEvent, SimulationWorld};
 use nethacked_types::{Attack, AttackType, Coord, DamageType};
 
@@ -558,7 +558,7 @@ fn a_purple_worm_swallows_a_monster_whole() {
 fn a_vampire_that_rises_from_a_fog_cloud_expels_her() {
     let mut w = lit_room();
     let fog = spawn(&mut w, M::FOG_CLOUD, east());
-    let vampire = nethacked_arena::ActorSpecies::Vanilla("VAMPIRE".into());
+    let vampire = nethacked_arena::ActorSpecies::Vanilla(nethacked_data::MonsterSpeciesId::VAMPIRE);
     w.arena.actors[fog].mon.cham = Some(vampire);
     let mattk = attack(AttackType::Engulf, DamageType::Phys, 1, 6);
     swallowed_by(&mut w, fog, &mattk);

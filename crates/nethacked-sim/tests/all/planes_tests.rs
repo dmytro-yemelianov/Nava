@@ -1,7 +1,7 @@
 //! M6c W1: the Planes of Water, Air and Fire: the replays of their traces, and a saved bubble.
 
 use nethacked_arena::DLevel;
-use nethacked_sim::oracle::{self, replay_turns_from, world_from_trace};
+use nethacked_replay::{self as oracle, replay_turns_from, world_from_trace};
 use nethacked_sim::{ActionAst, SimulationWorld};
 use nethacked_types::{BranchId, Tile, COLNO, ROWNO};
 

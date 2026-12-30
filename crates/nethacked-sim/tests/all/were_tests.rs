@@ -8,11 +8,12 @@ use std::collections::BTreeSet;
 use nethacked_arena::{ActorId, ItemLocation};
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop, RaceId};
+use nethacked_replay::{
+    self as oracle, load_mhitm_table, replay_mhitm, CallArgs, CallOutcome, CallRet, Draw,
+    TraceEvent,
+};
 use nethacked_sim::mdeath::NC_SHOW_MSG;
 use nethacked_sim::mhitm_ad::MhitmData;
-use nethacked_sim::oracle::{
-    self, load_mhitm_table, replay_mhitm, CallArgs, CallOutcome, CallRet, Draw, TraceEvent,
-};
 use nethacked_sim::{Buc, Coord, SimulationWorld};
 use nethacked_types::{Attack, AttackType, DamageType};
 

@@ -7,7 +7,7 @@ use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_core::ac::ArmorSlot;
 use nethacked_data::props::intrinsic::TIMEOUT;
 use nethacked_data::{CharacterConfig, ItemKindId as K, Prop, RaceId, RoleId};
-use nethacked_sim::oracle::{self, Trace, TraceEvent};
+use nethacked_replay::{self as oracle, Trace, TraceEvent};
 use nethacked_sim::{ActionAst, Attr, Buc, GameEvent, SimulationWorld, ALL_WORN};
 use nethacked_sim::{Coord, Gender, Tile};
 use nethacked_types::{Alignment, Locale};

@@ -81,12 +81,11 @@ impl SimulationWorld {
             .corpse_species
             .as_ref()
             .or(item.obj.corpsenm.as_ref())?;
-        let is = |d: &MonsterDef| match species {
-            CorpseSpecies::Unspecified => false,
-            CorpseSpecies::Vanilla(key) => d.id.is_some_and(|i| i.c_name() == key),
-            CorpseSpecies::Custom(key) => d.id.is_none() && d.name.eq_ignore_ascii_case(key),
-        };
-        self.ruleset.monsters.iter().position(is)
+        match *species {
+            CorpseSpecies::Unspecified => None,
+            CorpseSpecies::Vanilla(id) => self.species_index(id),
+            CorpseSpecies::Custom(slot) => self.ruleset.own_species(slot).map(|_| slot.into()),
+        }
     }
 
     /// Writes C `obj->corpsenm` and nothing else: a corpse's record also
@@ -99,10 +98,7 @@ impl SimulationWorld {
             Some(def) if item.is_corpse() => rules.set_corpse_species(item, def),
             None if item.is_corpse() => item.corpse_species = Some(CorpseSpecies::Unspecified),
             def => {
-                item.obj.corpsenm = def.map(|d| match d.id {
-                    Some(i) => CorpseSpecies::Vanilla(i.c_name().to_owned()),
-                    None => CorpseSpecies::Custom(d.name.clone()),
-                });
+                item.obj.corpsenm = def.map(MonsterDef::corpse_species);
             }
         }
     }

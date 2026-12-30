@@ -59,8 +59,7 @@ fn two_kinds() -> (SimulationWorld, ItemId, ItemId) {
 
 fn cockatrice(w: &mut SimulationWorld, quan: u32) -> ItemId {
     let corpse = carry(w, K::CORPSE, quan);
-    w.arena.items[corpse].corpse_species =
-        Some(CorpseSpecies::Vanilla(M::COCKATRICE.c_name().into()));
+    w.arena.items[corpse].corpse_species = Some(CorpseSpecies::Vanilla(M::COCKATRICE));
     corpse
 }
 

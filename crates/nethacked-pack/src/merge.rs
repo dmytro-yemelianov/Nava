@@ -50,8 +50,8 @@ pub fn resolve(pack: &PackDir, base: &Ruleset) -> Result<Ruleset, PackError> {
                     })?
                 };
             }
-
             let mut def = MonsterDef {
+                slot: Default::default(),
                 id: None,
                 name: patch.name.clone(),
                 glyph: req_m_field!(glyph),

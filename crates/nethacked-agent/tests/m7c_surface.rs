@@ -275,7 +275,7 @@ fn the_scene_shows_the_monsters_a_detection_found() {
     assert!(scene.creatures.iter().any(|c| c.sense == Sense::Detected));
 }
 
-/// MCP, JSON-RPC and the Python environment's `act` answer by text actions.
+/// MCP and JSON-RPC answer by text actions.
 #[test]
 fn a_text_client_answers_the_spider_and_the_hat() {
     let act = |s: &mut AgentSession, name: &str, text: &str| {

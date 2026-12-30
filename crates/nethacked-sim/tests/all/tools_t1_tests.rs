@@ -50,7 +50,9 @@ fn a_figurine_needs_a_free_place_and_comes_to_life_there() {
     let mut w = room();
     let here = w.hero_coord();
     let figurine = carried(&mut w, K::FIGURINE, 'f');
-    w.arena.items[figurine].obj.corpsenm = Some(CorpseSpecies::Vanilla("NEWT".into()));
+    w.arena.items[figurine].obj.corpsenm = Some(CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::NEWT,
+    ));
     w.level.set_tile(at(here.x + 1, here.y), Tile::Stone);
     walk::drop_at(&mut w, at(here.x - 1, here.y), K::BOULDER);
     for (key, line) in [

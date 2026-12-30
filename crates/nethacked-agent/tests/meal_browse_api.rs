@@ -141,7 +141,7 @@ fn object_detection_draws_what_it_found() {
     assert_eq!(drawn.filter(|c| c.kind != CellKind::Blank).count(), 2);
 }
 
-/// The text actions, which MCP and the Python environment play by.
+/// The text actions, which MCP plays by.
 #[test]
 fn the_text_actions_and_their_answers_play_terrain_and_a_meal() {
     let mut w = hero();

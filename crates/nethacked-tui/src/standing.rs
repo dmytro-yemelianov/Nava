@@ -27,8 +27,8 @@ pub(crate) struct Place {
 /// Under the game or at its right; `None` when neither has the room.
 // C: wintty.c assesstty
 pub(crate) fn place(session: &AgentSession, (cols, rows): (u16, u16)) -> Option<Place> {
-    let mode = session.world().options.screen.pack_window()?;
-    let status = u16::from(session.world().options.screen.statuslines);
+    let mode = session.view().pack_window()?;
+    let status = u16::from(session.view().statuslines());
     let least = match (mode & 8 != 0, mode & 2 != 0) {
         (true, _) => IN_USE_ROWS,
         (false, gold) => BELOW_ROWS + u16::from(gold),
@@ -62,7 +62,7 @@ pub(crate) fn check_room(
     if app.session.standing().is_none() || place(&app.session, size).is_some() {
         return Ok(());
     }
-    let status = u16::from(app.session.world().options.screen.statuslines);
+    let status = u16::from(app.session.view().statuslines());
     let needs = format!(
         "{}x{}, or {}x{}",
         BELOW_ROWS + 1 + MAP_ROWS + status,

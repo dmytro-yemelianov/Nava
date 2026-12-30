@@ -7,10 +7,15 @@ use nethacked_sim::{SimulationWorld, StoredLevel};
 use nethacked_types::{Alignment, Buc, Coord, Intrinsics, MonsterAbility, MonsterSpell};
 use rand::RngCore;
 
+/// A place among the monsters that the vanilla rules do not fill.
+const OWNED_TROLL: u16 = 500;
+
 fn troll() -> ActorRecord {
     ActorRecord {
         sex: Some(ActorSex::Female),
-        species: Some(ActorSpecies::Vanilla("TROLL".into())),
+        species: Some(ActorSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::TROLL,
+        )),
         name: "Individual troll".into(),
         coord: Coord::new_unchecked(12, 11),
         hp: 0,
@@ -113,7 +118,7 @@ fn literal_hp_boundaries_keep_zero_dead_and_clamp_excess() {
 fn payload_identity_and_unknown_sex_are_independent_of_corpse_and_display() {
     let rules = Ruleset::vanilla();
     let mut actor = troll();
-    actor.species = Some(ActorSpecies::Custom("owned troll".into()));
+    actor.species = Some(ActorSpecies::Custom(OWNED_TROLL));
     actor.sex = None;
     actor.name = "Medusa".into();
     let traits = SavedMonsterTraits::from_actor(&actor, 7);
@@ -122,7 +127,9 @@ fn payload_identity_and_unknown_sex_are_independent_of_corpse_and_display() {
         .unwrap();
     assert!(corpse.saved_monster_traits.is_none());
     corpse.saved_monster_traits = Some(Box::new(traits.clone()));
-    corpse.corpse_species = Some(CorpseSpecies::Vanilla("JACKAL".into()));
+    corpse.corpse_species = Some(CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::JACKAL,
+    ));
     corpse.name = "red dragon corpse".into();
     corpse.enchantment = 2;
     let roundtrip: nethacked_arena::ItemRecord =
@@ -131,7 +138,7 @@ fn payload_identity_and_unknown_sex_are_independent_of_corpse_and_display() {
     assert_eq!(roundtrip.saved_monster_traits.as_deref(), Some(&traits));
     assert_eq!(
         traits.actor.species,
-        Some(ActorSpecies::Custom("owned troll".into()))
+        Some(ActorSpecies::Custom(OWNED_TROLL))
     );
     assert_eq!(traits.actor.sex, None);
 }
@@ -152,7 +159,9 @@ fn full_active_cached_save_preserves_snapshot_after_source_and_inventory_removal
         .create_item_record_by_id(K::CORPSE, ItemLocation::Limbo, Buc::Uncursed)
         .unwrap();
     corpse.saved_monster_traits = Some(Box::new(traits.clone()));
-    corpse.corpse_species = Some(CorpseSpecies::Vanilla("TROLL".into()));
+    corpse.corpse_species = Some(CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::TROLL,
+    ));
     corpse.location = ItemLocation::Floor(world.hero_coord());
     let active = world.arena.spawn_item(corpse.clone());
     let cached_id = world.arena.spawn_item(corpse);
@@ -220,7 +229,9 @@ fn legacy_full_save_keeps_active_cached_corpse_payloads_absent_without_rng() {
         .ruleset
         .create_item_record_by_id(K::CORPSE, ItemLocation::Limbo, Buc::Uncursed)
         .unwrap();
-    corpse.corpse_species = Some(CorpseSpecies::Vanilla("TROLL".into()));
+    corpse.corpse_species = Some(CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::TROLL,
+    ));
     let active = world.arena.spawn_item(corpse.clone());
     let cached_id = world.arena.spawn_item(corpse);
     let cached = world.arena.items.remove(cached_id).unwrap();

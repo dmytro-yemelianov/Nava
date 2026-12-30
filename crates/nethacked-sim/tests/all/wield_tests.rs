@@ -9,7 +9,7 @@ use nethacked_data::{
     create_item_record, create_monster_record, CharacterConfig, ItemKindId as K, MonsterSpeciesId,
     RoleId, WornMask,
 };
-use nethacked_sim::oracle::{self, Trace};
+use nethacked_replay::{self as oracle, Trace};
 use nethacked_sim::{ActionAst, EndHow, GameEvent, SimulationWorld};
 use nethacked_types::{Buc, Coord, Locale, Tile};
 

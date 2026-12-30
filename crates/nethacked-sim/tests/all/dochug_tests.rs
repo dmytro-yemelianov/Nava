@@ -6,8 +6,8 @@ mod walk;
 
 use nethacked_arena::ActorId;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
+use nethacked_replay::{replay_turns, DiffKind, Draw, Trace, TraceEvent, TurnDiff};
 use nethacked_sim::mgear::NEED_WEAPON;
-use nethacked_sim::oracle::{replay_turns, DiffKind, Draw, Trace, TraceEvent, TurnDiff};
 use nethacked_sim::{ActionAst, GameEvent, SimulationWorld};
 use nethacked_types::{Coord, Tile};
 use walk::{at, drop_at, give, put_hero, room, spawn, HERO};
@@ -380,7 +380,7 @@ fn the_turns_of_the_traces() {
     let (mut agreed, mut draws, mut bad) = (0, 0, Vec::new());
     let mut used = [false; STOPS.len()];
     for name in turn_traces() {
-        let t = nethacked_sim::oracle::load(&name);
+        let t = nethacked_replay::load(&name);
         let r = replay_turns(&t);
         agreed += r.agreed;
         // the draws of the commands played, up to the one that differs or stopped

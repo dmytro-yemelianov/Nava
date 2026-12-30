@@ -9,7 +9,24 @@ members = [
     "crates/nethacked-agent",
     "crates/nethacked-tui",
     "crates/nethacked-wasm",
-    "crates/nethacked-py",
+    "crates/nethacked-i18n",
+    "crates/nethacked-pack",
+    "crates/nethacked-lua",
+    "crates/nethacked-handbook",
+    "crates/nethacked-replay",
+]
+# Every member but nethacked-replay: it turns the engine's feature `oracle` on, and Cargo
+# joins features over the packages of one build.
+default-members = [
+    "crates/nethacked-types",
+    "crates/nethacked-arena",
+    "crates/nethacked-dungeon",
+    "crates/nethacked-data",
+    "crates/nethacked-sim",
+    "crates/nethacked-core",
+    "crates/nethacked-agent",
+    "crates/nethacked-tui",
+    "crates/nethacked-wasm",
     "crates/nethacked-i18n",
     "crates/nethacked-pack",
     "crates/nethacked-lua",

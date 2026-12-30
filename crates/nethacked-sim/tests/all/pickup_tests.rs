@@ -7,7 +7,7 @@ mod stacks;
 use nethacked_arena::{CorpseSpecies, ItemId, ItemLocation};
 use nethacked_core::Reply;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId};
-use nethacked_sim::oracle::{self, Draw, TraceEvent};
+use nethacked_replay::{self as oracle, Draw, TraceEvent};
 use nethacked_sim::{ActionAst, SimulationWorld};
 use nethacked_types::{Buc, Tile};
 use stacks::{act, carry, floor, hero, hero_with_kit, pack, HERE};
@@ -358,7 +358,7 @@ fn a_bare_hand_on_a_cockatrice_corpse_is_fatal() {
             w.setworn(Some(gloves), nethacked_sim::WornMask::W_ARMG);
         }
         let corpse = floor(&mut w, K::CORPSE, 1, HERE);
-        let species = MonsterSpeciesId::COCKATRICE.c_name().into();
+        let species = MonsterSpeciesId::COCKATRICE;
         w.arena.items[corpse].corpse_species = Some(CorpseSpecies::Vanilla(species));
         let said = act(&mut w, ActionAst::PickUp);
         if gloves {

@@ -184,7 +184,9 @@ fn the_menu_of_the_square_offers_the_corpse_on_the_altar() {
         Buc::Uncursed,
         0,
     );
-    w.arena.items[corpse].corpse_species = Some(CorpseSpecies::Vanilla("JACKAL".into()));
+    w.arena.items[corpse].corpse_species = Some(CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::JACKAL,
+    ));
     let sacrifice = |w: &mut SimulationWorld| {
         act(w, ActionAst::HereMenu);
         pick(w, "Sacrifice something", 0)
@@ -215,7 +217,9 @@ fn on_an_altar() -> SimulationWorld {
 
 fn corpse(w: &mut SimulationWorld, kind: &str, at: ItemLocation) -> ItemId {
     let id = new_object(w, K::CORPSE, at, Buc::Uncursed, 0);
-    w.arena.items[id].corpse_species = Some(CorpseSpecies::Vanilla(kind.into()));
+    w.arena.items[id].corpse_species = Some(CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::from_c_name(kind).expect("a C species"),
+    ));
     w.arena.items[id].obj.invlet = 'x';
     id
 }

@@ -180,7 +180,7 @@ fn a_run_stops_in_the_doorway_where_she_swaps_with_her_pet() {
     let dog = walk::spawn(&mut w, M::LITTLE_DOG, at(21, 10));
     let m = &mut w.arena.actors[dog];
     (m.is_tame, m.tameness, m.is_peaceful, m.speed) = (true, 10, true, 0);
-    w.attach_open_tape(vec![nethacked_sim::oracle::Draw {
+    w.attach_open_tape(vec![nethacked_replay::Draw {
         func: "rn2".into(),
         args: vec![7],
         result: 3,

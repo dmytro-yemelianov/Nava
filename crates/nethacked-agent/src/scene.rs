@@ -12,7 +12,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use nethacked_arena::{ActorId, MApType};
 use nethacked_data::symbols::cmap;
 use nethacked_data::MonsterSpeciesId;
-use nethacked_dungeon::{LastSeen, SeenGround, SeenObject, SeenShape, Shown};
+use nethacked_dungeon::{LastSeen, SeenGround, SeenObject, SeenShape, Shown, Squares};
 use nethacked_scene::{
     AltarAlign, Axis, Cell, Creature, Feature, Level, Objects, Pos, Scene, Sense, Terrain, Theme,
     Trap, CONTRACT,
@@ -48,7 +48,7 @@ impl SceneTracker {
     }
 
     /// Translate `world` into a [`Scene`] with the supplied HUD lines.
-    pub fn translate(
+    pub(crate) fn translate(
         &mut self,
         world: &SimulationWorld,
         messages: &[String],
@@ -133,7 +133,7 @@ impl SceneTracker {
     fn build_creatures(
         &mut self,
         world: &SimulationWorld,
-        (seen, spotted): &(HashSet<Coord>, HashSet<ActorId>),
+        (seen, spotted): &(Squares, HashSet<ActorId>),
         hero_coord: Coord,
         view: Option<&BrowseView>,
     ) -> Vec<Creature> {
@@ -229,7 +229,7 @@ fn statue_on_top(world: &SimulationWorld, at: Coord) -> bool {
 /// The statues in sight that a hallucinating hero takes for monsters.
 // C: display.h statue_to_glyph
 fn push_imagined(world: &SimulationWorld, occupied: &mut HashSet<Coord>, out: &mut Vec<Creature>) {
-    let mut squares: Vec<Coord> = world.level.shown.keys().copied().collect();
+    let mut squares: Vec<Coord> = world.level.shown.keys().collect();
     squares.retain(|&at| at != world.hero_coord() && statue_on_top(world, at));
     squares.sort_by_key(|c| (c.y, c.x));
     for at in squares {
@@ -288,7 +288,7 @@ fn push_warnings_and_unseen(
 
 fn build_cells(
     world: &SimulationWorld,
-    (seen, spotted): &(HashSet<Coord>, HashSet<ActorId>),
+    (seen, spotted): &(Squares, HashSet<ActorId>),
 ) -> Vec<Cell> {
     let piles = world.floor_piles();
     let poses: HashMap<Coord, ActorId> = spotted
@@ -304,7 +304,7 @@ fn build_cells(
     for y in 0..ROWNO {
         for x in 0..COLNO {
             let c = Coord::new_unchecked(x, y);
-            cells.push(if seen.contains(&c) {
+            cells.push(if seen.contains(c) {
                 let pile = piles.get(&c).copied().filter(|_| !world.covers_objects(c));
                 let mut now = world.sight_of(c, pile, poses.get(&c).copied());
                 imagine_object(world, c, &mut now);

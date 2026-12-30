@@ -5,7 +5,7 @@ use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_core::ac::ArmorSlot;
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::{objclass_of, CharacterConfig, ItemKindId as K, Prop, RaceId, RoleId};
-use nethacked_sim::oracle::{self, TraceEvent};
+use nethacked_replay::{self as oracle, TraceEvent};
 use nethacked_sim::{ActionAst, Buc, GameEvent, SimulationWorld, Tile, WornMask, ALL_WORN};
 use nethacked_types::{Locale, RingHand};
 #[allow(dead_code)]

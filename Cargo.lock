@@ -809,15 +809,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "indoc"
-version = "2.0.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "79cf5c93f93228cf8efb3ba362535fb11199ac548a09ce117c9b1adc3030d706"
-dependencies = [
- "rustversion",
-]
-
-[[package]]
 name = "is_terminal_polyfill"
 version = "1.70.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -892,15 +883,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
-name = "memoffset"
-version = "0.9.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "488016bfae457b036d996092f6cb448677611ce4449e970ceaf42695203f218a"
-dependencies = [
- "autocfg",
-]
-
-[[package]]
 name = "mime"
 version = "0.3.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -952,7 +934,7 @@ checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
 
 [[package]]
 name = "nethacked-agent"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "async-graphql",
  "async-graphql-axum",
@@ -960,11 +942,13 @@ dependencies = [
  "async-graphql-parser",
  "async-graphql-value",
  "axum",
+ "nethacked-agent",
  "nethacked-arena",
  "nethacked-core",
  "nethacked-data",
  "nethacked-dungeon",
  "nethacked-i18n",
+ "nethacked-replay",
  "nethacked-scene",
  "nethacked-sim",
  "nethacked-types",
@@ -977,7 +961,7 @@ dependencies = [
 
 [[package]]
 name = "nethacked-arena"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "nethacked-types",
  "proptest",
@@ -988,7 +972,7 @@ dependencies = [
 
 [[package]]
 name = "nethacked-core"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "nethacked-types",
  "proptest",
@@ -999,7 +983,7 @@ dependencies = [
 
 [[package]]
 name = "nethacked-data"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "miniz_oxide",
  "nethacked-arena",
@@ -1013,7 +997,7 @@ dependencies = [
 
 [[package]]
 name = "nethacked-dungeon"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "nethacked-core",
  "nethacked-types",
@@ -1021,11 +1005,12 @@ dependencies = [
  "rand 0.9.5",
  "rand_chacha 0.9.0",
  "serde",
+ "serde_json",
 ]
 
 [[package]]
 name = "nethacked-handbook"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "nethacked-arena",
  "nethacked-data",
@@ -1040,7 +1025,7 @@ dependencies = [
 
 [[package]]
 name = "nethacked-i18n"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "nethacked-data",
  "nethacked-types",
@@ -1050,11 +1035,11 @@ dependencies = [
 
 [[package]]
 name = "nethacked-lua"
-version = "1.0.0"
+version = "1.1.0"
 
 [[package]]
 name = "nethacked-pack"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "clap",
  "nethacked-agent",
@@ -1072,16 +1057,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "nethacked-py"
-version = "1.0.0"
+name = "nethacked-replay"
+version = "1.1.0"
 dependencies = [
- "nethacked-agent",
  "nethacked-arena",
  "nethacked-core",
+ "nethacked-data",
+ "nethacked-dungeon",
+ "nethacked-i18n",
  "nethacked-sim",
  "nethacked-types",
- "pyo3",
- "serde",
  "serde_json",
 ]
 
@@ -1095,7 +1080,7 @@ dependencies = [
 
 [[package]]
 name = "nethacked-sim"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "nethacked-arena",
  "nethacked-core",
@@ -1103,6 +1088,7 @@ dependencies = [
  "nethacked-dungeon",
  "nethacked-i18n",
  "nethacked-lua",
+ "nethacked-replay",
  "nethacked-sim",
  "nethacked-types",
  "proptest",
@@ -1116,7 +1102,7 @@ dependencies = [
 
 [[package]]
 name = "nethacked-tui"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "crossterm",
  "libc",
@@ -1135,7 +1121,7 @@ dependencies = [
 
 [[package]]
 name = "nethacked-types"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "proptest",
  "schemars",
@@ -1146,7 +1132,7 @@ dependencies = [
 
 [[package]]
 name = "nethacked-wasm"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "console_error_panic_hook",
  "getrandom 0.2.17",
@@ -1293,12 +1279,6 @@ version = "0.1.0"
 source = "git+https://github.com/dmytro-yemelianov/pixel-ssh?rev=3a5287887adbe6b925520eab139cbee6b5ab1c49#3a5287887adbe6b925520eab139cbee6b5ab1c49"
 
 [[package]]
-name = "portable-atomic"
-version = "1.15.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "05c8b63e8d9609db387f0324918f81d68fe27748f084ef092fb35954d0539a85"
-
-[[package]]
 name = "ppv-lite86"
 version = "0.2.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1343,69 +1323,6 @@ dependencies = [
  "rusty-fork",
  "tempfile",
  "unarray",
-]
-
-[[package]]
-name = "pyo3"
-version = "0.23.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7778bffd85cf38175ac1f545509665d0b9b92a198ca7941f131f85f7a4f9a872"
-dependencies = [
- "cfg-if",
- "indoc",
- "libc",
- "memoffset",
- "once_cell",
- "portable-atomic",
- "pyo3-build-config",
- "pyo3-ffi",
- "pyo3-macros",
- "unindent",
-]
-
-[[package]]
-name = "pyo3-build-config"
-version = "0.23.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "94f6cbe86ef3bf18998d9df6e0f3fc1050a8c5efa409bf712e661a4366e010fb"
-dependencies = [
- "once_cell",
- "target-lexicon",
-]
-
-[[package]]
-name = "pyo3-ffi"
-version = "0.23.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e9f1b4c431c0bb1c8fb0a338709859eed0d030ff6daa34368d3b152a63dfdd8d"
-dependencies = [
- "libc",
- "pyo3-build-config",
-]
-
-[[package]]
-name = "pyo3-macros"
-version = "0.23.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fbc2201328f63c4710f68abdf653c89d8dbc2858b88c5d88b0ff38a75288a9da"
-dependencies = [
- "proc-macro2",
- "pyo3-macros-backend",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "pyo3-macros-backend"
-version = "0.23.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fca6726ad0f3da9c9de093d6f116a93c1a38e417ed73bf138472cf4064f72028"
-dependencies = [
- "heck 0.5.0",
- "proc-macro2",
- "pyo3-build-config",
- "quote",
- "syn 2.0.119",
 ]
 
 [[package]]
@@ -1874,12 +1791,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0bf256ce5efdfa370213c1dabab5935a12e49f2c58d15e9eac2870d3b4f27263"
 
 [[package]]
-name = "target-lexicon"
-version = "0.12.16"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "61c41af27dd6d1e27b1b16b489db798443478cef1f06a660c96db617ba5de3b1"
-
-[[package]]
 name = "tempfile"
 version = "3.27.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2116,12 +2027,6 @@ name = "unicode-ident"
 version = "1.0.26"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d245f478577f809a851594d02313b640fb437e0bb33866753cff937863096954"
-
-[[package]]
-name = "unindent"
-version = "0.2.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7264e107f553ccae879d21fbea1d6724ac785e8c3bfc762137959b5802826ef3"
 
 [[package]]
 name = "utf-8"

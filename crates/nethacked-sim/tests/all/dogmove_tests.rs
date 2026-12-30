@@ -4,7 +4,7 @@
 use std::collections::BTreeMap;
 
 use nethacked_arena::ItemLocation;
-use nethacked_sim::oracle::{replay_calls, stub_call, CallArgs, CallOutcome};
+use nethacked_replay::{replay_calls, stub_call, CallArgs, CallOutcome};
 use nethacked_sim::SimulationWorld;
 
 #[path = "support/replay_traces.rs"]
@@ -103,7 +103,7 @@ fn every_dog_move_of_the_traces() {
 mod walk;
 use nethacked_arena::ActorId;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
-use nethacked_sim::oracle::Draw;
+use nethacked_replay::Draw;
 use nethacked_sim::{Buc, Coord, GameEvent};
 use nethacked_types::Locale;
 use nethacked_types::{DoorState, Tile};

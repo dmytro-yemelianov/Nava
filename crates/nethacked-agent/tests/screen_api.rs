@@ -171,7 +171,7 @@ fn memory_belongs_to_the_level() {
     s.step(ActionAst::Descend).unwrap();
     assert_eq!(s.world().depth, 2);
     let (seen, _) = s.world().compute_perception();
-    assert_eq!(s.world().remembered_glyph(x).is_some(), seen.contains(&x));
+    assert_eq!(s.world().remembered_glyph(x).is_some(), seen.contains(x));
     let remembered = (0..COLNO)
         .flat_map(|cx| (0..ROWNO).map(move |cy| at(cx, cy)))
         .filter(|&c| s.world().remembered_glyph(c).is_some())
@@ -185,7 +185,7 @@ fn memory_belongs_to_the_level() {
     s.step(ActionAst::Ascend).unwrap();
     assert_eq!(s.world().depth, 1);
     let (seen, _) = s.world().compute_perception();
-    assert!(!seen.contains(&x), "x is out of sight on return");
+    assert!(!seen.contains(x), "x is out of sight on return");
     assert!(s.world().remembered_glyph(x).is_some());
 }
 

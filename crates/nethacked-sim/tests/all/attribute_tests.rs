@@ -3,7 +3,7 @@
 
 use nethacked_arena::{ItemLocation, ItemRecord};
 use nethacked_core::ac::ArmorSlot;
-use nethacked_sim::oracle;
+use nethacked_replay as oracle;
 use nethacked_sim::{
     attr_text, ActionAst, Attr, Buc, GameEvent, ItemClass, Killer, SimulationWorld,
 };

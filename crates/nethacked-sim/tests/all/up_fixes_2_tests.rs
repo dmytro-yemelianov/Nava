@@ -7,10 +7,10 @@ use nethacked_core::{ActionAst, Reply};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop};
 use nethacked_dungeon::room::{rtype::SHOPBASE, Room};
 use nethacked_dungeon::{Rect, RoomType};
+use nethacked_replay::{self as oracle, replay_turns};
 use nethacked_sim::mdeath::XKILL_GIVEMSG;
 use nethacked_sim::mon_types::DogFood;
 use nethacked_sim::object_timers::{ObjectTimerKind, ObjectTimerTarget};
-use nethacked_sim::oracle::{self, replay_turns};
 use nethacked_sim::{GameEvent, Killer, SimulationWorld};
 use nethacked_types::{Direction, Locale, Tile, TrapType};
 
@@ -101,9 +101,7 @@ fn a_pyrolisks_egg_explodes_in_the_eater() {
         (w.arena.actors[dog].hp, w.arena.actors[dog].max_hp) = (200, 200);
         let here = w.arena.actors[dog].coord;
         let egg = drop_at(&mut w, here, K::EGG);
-        w.arena.items[egg].corpse_species = Some(nethacked_arena::CorpseSpecies::Vanilla(
-            species.c_name().into(),
-        ));
+        w.arena.items[egg].corpse_species = Some(nethacked_arena::CorpseSpecies::Vanilla(species));
         w.dog_eat(dog, egg, here, false, false, &mut Vec::new());
         assert_eq!(w.arena.actors[dog].hp < 200, boom, "{species:?}");
         assert!(!w.arena.items.contains_key(egg));
@@ -220,7 +218,7 @@ fn a_named_chest_kills_as_an_exploding_chest() {
 /// A chameleon explodes as a flaming sphere next to the hero.
 fn morphed_sphere(w: &mut SimulationWorld, events: &mut Vec<GameEvent>) {
     let sphere = spawn(w, M::FLAMING_SPHERE, at(HERO.0 + 1, HERO.1));
-    let cham = ActorSpecies::Vanilla(M::CHAMELEON.c_name().into());
+    let cham = ActorSpecies::Vanilla(M::CHAMELEON);
     w.arena.actors[sphere].mon.cham = Some(cham);
     let def = w.ruleset.monster_for_actor(&w.arena.actors[sphere]);
     let blast = def.unwrap().attacks[0];

@@ -43,7 +43,9 @@ fn inside(species: M) -> (SimulationWorld, ActorId) {
 fn cockatrice_corpse(w: &mut SimulationWorld) -> ItemId {
     let at = ItemLocation::CarriedBy(w.player_id);
     let mut rec = create_item_record(K::CORPSE, at, Buc::Uncursed);
-    rec.corpse_species = Some(CorpseSpecies::Vanilla("COCKATRICE".into()));
+    rec.corpse_species = Some(CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::COCKATRICE,
+    ));
     w.arena.spawn_item(rec)
 }
 
@@ -88,7 +90,9 @@ fn a_shifted_vampire_rises_rather_than_turn_to_stone() {
     w.vision_recalc();
     let at = walk::at(w.hero_coord().x + 2, w.hero_coord().y);
     let bat = spawn(&mut w, M::VAMPIRE_BAT, at);
-    w.arena.actors[bat].mon.cham = Some(ActorSpecies::Vanilla("VAMPIRE".into()));
+    w.arena.actors[bat].mon.cham = Some(ActorSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::VAMPIRE,
+    ));
     let mut events = Vec::new();
     w.minstapetrify(bat, false, &mut events);
     let said = lines(&events);
@@ -98,6 +102,11 @@ fn a_shifted_vampire_rises_rather_than_turn_to_stone() {
         "A vampire rises from the floor with renewed agility!"
     );
     let m = &w.arena.actors[bat];
-    assert_eq!(m.species, Some(ActorSpecies::Vanilla("VAMPIRE".into())));
+    assert_eq!(
+        m.species,
+        Some(ActorSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::VAMPIRE
+        ))
+    );
     assert!(m.hp == m.max_hp && m.max_hp >= 10 && m.mon.cham.is_none());
 }

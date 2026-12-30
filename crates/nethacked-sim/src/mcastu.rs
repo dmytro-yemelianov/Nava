@@ -376,9 +376,7 @@ impl SimulationWorld {
         let rec = &self.arena.actors[mtmp];
         let mptr = self.mdat(mtmp).cloned();
         let cham = rec.mon.cham.as_ref();
-        let champtr = cham
-            .and_then(|c| self.ruleset.monster_for_species(c))
-            .cloned();
+        let champtr = cham.and_then(|c| self.ruleset.species_def(*c)).cloned();
         let real = champtr.clone().or_else(|| mptr.clone());
         let mut realnm = mon_pmname(real.as_ref(), rec);
         let fakenm = mon_pmname(mptr.as_ref(), rec);

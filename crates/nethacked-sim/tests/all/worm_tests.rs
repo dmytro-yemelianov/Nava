@@ -9,7 +9,7 @@ mod walk;
 
 use nethacked_arena::{ActorId, ItemId, ItemLocation};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
-use nethacked_sim::oracle::{self, replay_calls, CallOutcome, CallReport, CallRet, Draw};
+use nethacked_replay::{self as oracle, replay_calls, CallOutcome, CallReport, CallRet, Draw};
 use nethacked_sim::{ActionAst, Buc, GameEvent, SimulationWorld};
 use nethacked_types::{Coord, Direction, ItemClass};
 use walk::{at, drop_at, put_hero, room, spawn};

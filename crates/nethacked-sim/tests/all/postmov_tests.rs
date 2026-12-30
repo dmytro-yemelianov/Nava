@@ -7,7 +7,7 @@ mod replay;
 
 use std::collections::BTreeMap;
 
-use nethacked_sim::oracle::{self, replay_calls, stub_call};
+use nethacked_replay::{self as oracle, replay_calls, stub_call};
 #[allow(dead_code)]
 #[path = "support/one_hero.rs"]
 mod one_hero;
@@ -76,9 +76,9 @@ mod walk;
 use nethacked_arena::ActorId;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
 use nethacked_dungeon::Stairway;
+use nethacked_replay::Draw;
 use nethacked_sim::mon_types::{DoorTools, MMove};
 use nethacked_sim::mturn::post::{SEEN, SPOTTED};
-use nethacked_sim::oracle::Draw;
 use nethacked_sim::{GameEvent, SimulationWorld};
 use nethacked_types::{Coord, DoorState, Tile, TrapType, ROWNO};
 use walk::{at, drop_at, give, room, set_trap, spawn};
@@ -579,8 +579,7 @@ fn a_monster_dead_of_its_meal_goes_on_to_pick_up() {
     let ghoul = spawn(&mut w, M::GHOUL, at(12, 10));
     let corpse = drop_at(&mut w, at(12, 10), K::CORPSE);
     drop_at(&mut w, at(12, 10), K::DAGGER);
-    w.arena.items[corpse].corpse_species =
-        Some(nethacked_arena::CorpseSpecies::Vanilla("jackal".into()));
+    w.arena.items[corpse].corpse_species = Some(nethacked_arena::CorpseSpecies::Custom(u16::MAX));
     (w.arena.actors[ghoul].hp, w.arena.actors[ghoul].is_dead) = (0, true);
     let (r, _) = after_step(&mut w, ghoul, at(11, 10), MMove::Done, DoorTools::default());
     assert_eq!(r, MMove::Done);

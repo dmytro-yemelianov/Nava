@@ -8,7 +8,7 @@ use nethacked_core::{ActionAst, Reply};
 use nethacked_data::attack_tables::ZT_FIRE;
 use nethacked_data::ItemKindId as K;
 use nethacked_dungeon::region::NhRect;
-use nethacked_sim::oracle::{self, replay_turns, world_from_trace};
+use nethacked_replay::{self as oracle, replay_turns, world_from_trace};
 use nethacked_sim::sight::UTrapType;
 use nethacked_sim::{GameEvent, ObjectTimerKind, ObjectTimerTarget, SimulationWorld};
 use nethacked_types::{Coord, Direction, Tile, TrapType};

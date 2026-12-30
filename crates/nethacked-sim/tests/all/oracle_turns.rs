@@ -10,7 +10,7 @@ mod isaac64;
 use nethacked_arena::{ItemLocation, ItemRecord};
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::Prop;
-use nethacked_sim::oracle::{self, Trace, TraceEvent};
+use nethacked_replay::{self as oracle, Trace, TraceEvent};
 use nethacked_sim::{ActionAst, Buc, CharacterConfig, Coord, GameEvent, ItemClass};
 use nethacked_sim::{Direction, Gender, RaceId, RoleId, SimulationWorld, Tile};
 use nethacked_types::{Alignment, Locale};
@@ -213,7 +213,7 @@ fn a_random_monster_arrives_out_of_sight() {
         ))
     })
     .take(50)
-    .find(|&s| w.level.is_passable(s) && !seen.contains(&s) && s != HERE);
+    .find(|&s| w.level.is_passable(s) && !seen.contains(s) && s != HERE);
     w.attach_raw(std::iter::once(0).chain(raw).collect());
     w.step_player_action(ActionAst::Search);
     let pid = w.player_id;
@@ -225,7 +225,7 @@ fn a_random_monster_arrives_out_of_sight() {
         .map(|(_, a)| a.coord)
         .collect();
     assert_eq!(spawned, want.into_iter().collect::<Vec<_>>());
-    assert!(!seen.contains(&spawned[0]), "out of sight");
+    assert!(!seen.contains(spawned[0]), "out of sight");
 }
 
 /// rest-xl1's first turn with C's engraving wipe forced (allmain.c:360-361

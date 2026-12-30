@@ -34,7 +34,7 @@ Hashing takes about a sixth of the samples by itself and building short lists ab
 | 9 levels visited | 1.49 MB | 0.10 MB | 13 ms | 47 ms |
 | 10 levels visited | 1.79 MB | 0.11 MB | 16 ms | 42 ms |
 
-A level takes about 160 KB, because each square is written with the names of its fields. The current level is written twice (`level` and `levels`).
+A level takes about 160 KB. Of the 1.79 MB save, what is kept per square about rooms (`sq`) is 641 KB, the terrain (`tiles`) 174 KB, `lit` 99 KB and `last_seen` 90 KB, all written square by square, most with the names of their fields. A copy of the first level (`levels`, which nothing reads) is another 97 KB.
 
 ## Build and tests
 
@@ -69,3 +69,90 @@ A touch changes a file's time and not its text, so an incremental build after a 
 - **Numbers in code:** about 1,850 dice rolls carry their numbers in the call.
 
 **So:** the oracle can leave the engine first. The one type is what M9's plan has to answer; repeats by themselves are not worth a milestone.
+
+## After part A (v1.1.0)
+
+Taken on 2026-12-30 on the same Mac, v1.0.0 beside v1.1.0: both built from exported trees with sccache off, runs alternating, medians unless a range is given. Other work ran on the machine the whole time, so the load average stands beside each group. The first figures above are of v0.20.0 and were taken on a quieter machine: compare the two columns here with each other, not with them.
+
+### Speed of the game
+
+| What | v1.0.0 | v1.1.0 | Load |
+|---|---:|---:|---|
+| 200 bot games, 151,620 turns, on the clock (10 runs) | 2.14 s | 1.71 s | 22 to 25 |
+| The same, CPU | 11.8 s | 9.6 s | |
+| A turn of a bot, CPU | 78 µs | 63 µs | |
+| The page: wasm size / gzip -9 | 16.44 / 5.83 MB | 16.38 / 5.83 MB | |
+| The page: compile and start the wasm (7 runs) | 14.0 ms | 12.6 ms | 21 to 25 |
+| The page: a new game | 3.3 ms | 3.2 ms | |
+| The page: one search command, with its JSON | 0.37 ms | 0.32 ms | |
+
+Both versions play the same games: the benchmark's table of results is the same. The page's compile time has the same minimum in both (12.4 and 12.5 ms).
+
+Where a turn goes (three sampled runs each; shares of the samples that are not waiting):
+
+| Part | v1.0.0 | v1.1.0 |
+|---|---:|---:|
+| the monsters' moves (`movemon_pass`) | 38% | 44% |
+| what the hero remembers of the map (`update_memory`) | 32% | 22% |
+| sight (`view`) | 15% | 18% |
+| level creation (`makelevel`) | 7% | 9% |
+| lookups of a monster's species | 6% | 3% |
+| hashing | 17% | 8% |
+| the allocator | 8% | 10% |
+
+A share that rose is a part of a shorter turn; these figures do not say that any part got slower.
+
+### Saves
+
+The page's wasm in node, a wizard, seeds 7, 8 and 9, 7 runs; load 21 to 25.
+
+| Save | Size | gzip | Write | Read |
+|---|---:|---:|---:|---:|
+| level 1 | 0.32 to 0.15 MB | 0.02 to 0.01 MB | 2.8 to 1.6 ms | 9.4 to 5.4 ms |
+| 9 levels visited | 1.49 to 0.68 MB | 0.10 to 0.06 MB | 15 to 8 ms | 44 to 21 ms |
+| 10 levels visited | 1.79 to 0.88 MB | 0.11 to 0.07 MB | 20 to 10 ms | 49 to 26 ms |
+
+### Build and tests
+
+A changed line is one number in `nethacked-sim/src/hunger.rs`, changed and put back, six times each (load 6 to 29, median 11).
+
+| What | v1.0.0 | v1.1.0 |
+|---|---:|---:|
+| After a changed line: `cargo check -p nethacked-sim` | 3.1 s (2.5 to 4.1) | 3.1 s (2.1 to 3.7) |
+| After a changed line: the engine's test binary, incremental | 56 s (48 to 93) | 55 s (50 to 74) |
+| The same, not incremental (4 times each; load 8 to 72) | 84 s (82 to 206) | 90 s (84 to 100) |
+| After a changed line: `cargo build` | 48 s (44 to 70) | 57 s (42 to 71) |
+| Clean build of the workspace (dev), two runs | 108, 220 s | 210, 235 s |
+| All test binaries on top of it, two runs | 452, 244 s | 242, 181 s |
+| Run of the engine's tests (opt-level 1), two runs | 53, 66 s (3771 tests) | 51, 61 s (3772 tests) |
+
+**So:** part A did not make the build after a changed line faster or slower in a way these figures can show: the ranges lie on one another, the higher median of `cargo build` included (the new tree was the faster one in four of its six pairs). The clean builds ran at loads from 6 to 62 and support no comparison.
+
+### The frontends' uses of the world
+
+Lines of shipped code (comments and `#[cfg(test)]` items left out) that call `world()` or `world_mut()`, name `SimulationWorld` or read `world.`:
+
+| Crate | v1.0.0 | v1.1.0 |
+|---|---:|---:|
+| nethacked-tui | 22 lines in 6 files | 0 |
+| nethacked-wasm | 72 lines in 8 files | 0 |
+| nethacked-py | 81 lines in 6 files | gone |
+| nethacked-pack | 0 | 0 |
+| nethacked-handbook (builds its tables from the engine) | 48 lines in 6 files | 48 lines in 6 files |
+| `world()` calls in the agent's JSON-RPC, MCP and GraphQL sources | 7 | 2 |
+
+The agent crate holds the session and stays on the world inside.
+
+### Shape of the code
+
+| What | v1.0.0 | v1.1.0 |
+|---|---:|---:|
+| Source lines of all crates | 407,423 | 407,561 |
+| Test lines | 173,980 | 174,698 |
+| `nethacked-sim`, source lines | 243,272 | 230,580 |
+| `nethacked-replay`, source lines | – | 13,074 |
+| Engine files / of them adding methods to `SimulationWorld` | 1203 / 998 | 1155 / 998 |
+| Functions in the engine's sources | about 10,700 | about 10,200 |
+| Product files over 450 / over 500 lines, exempt ones left out | 92 / 5 | 89 / 5 |
+
+The repeated lines and the dice rolls with numbers were not counted again: part A did not set out to change them.

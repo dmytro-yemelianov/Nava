@@ -1,7 +1,7 @@
 //! The carried items as JSON for a page: each named as the hero sees it
 //! (C `doname`), with the look of its glyph and no kind.
 
-use nethacked_agent::AgentSession;
+use nethacked_agent::{AgentSession, PackRow};
 use serde_json::{json, Value};
 
 /// One object per carried item, in the order of the list (the purse first,
@@ -12,26 +12,16 @@ use serde_json::{json, Value};
 /// where `doname` prints a number (`InventoryRow`); a weight or a container flag would name a kind that the hero has
 /// not identified, so they are not here.
 pub(crate) fn inventory_value(session: &AgentSession) -> Vec<Value> {
-    let w = session.world();
-    let pack = w.invent();
     session
-        .inventory_rows()
+        .view()
+        .pack()
         .into_iter()
-        .filter(|row| !row.heading)
-        .filter_map(|row| {
+        .filter(|owed| !owed.row.heading)
+        .map(|PackRow { row, unpaid_cost }| {
             // The purse (`$`) has no `index` (no item action takes it); it is
             // still a row of the list, with `index: null` and no unpaid cost.
-            let (index, unpaid) = match row.index {
-                Some(index) => {
-                    let id = *pack.get(index)?;
-                    let item = w.arena.items.get(id)?;
-                    let cost = || w.unpaid_cost(id, nethacked_sim::COST_CONTENTS);
-                    (Some(index), item.obj.unpaid.then(cost))
-                }
-                None => (None, None),
-            };
-            Some(json!({
-                "index": index,
+            json!({
+                "index": row.index,
                 "letter": row.letter,
                 "name": row.text,
                 "display_name": row.text,
@@ -40,8 +30,8 @@ pub(crate) fn inventory_value(session: &AgentSession) -> Vec<Value> {
                 "color": row.color,
                 "buc": row.buc,
                 "enchantment": row.enchantment,
-                "unpaid_cost": unpaid,
-            }))
+                "unpaid_cost": unpaid_cost,
+            })
         })
         .collect()
 }

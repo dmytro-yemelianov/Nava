@@ -10,7 +10,7 @@ use nethacked_arena::{CorpseSpecies, ItemId, ItemLocation, ItemRecord};
 use nethacked_core::Reply;
 use nethacked_data::{objclass, ItemKindId as K, ObjIdx};
 use nethacked_i18n::Messages;
-use nethacked_sim::oracle::{self, probe_field, Draw, Trace, TraceEvent};
+use nethacked_replay::{self as oracle, probe_field, Draw, Trace, TraceEvent};
 use nethacked_sim::question::WishGiver;
 use nethacked_sim::wish::Wished;
 use nethacked_sim::{ActionAst, GameEvent, InvRow, InvView, SimulationWorld};
@@ -277,7 +277,7 @@ fn name(item: &ItemRecord) -> String {
 
 fn species(item: &ItemRecord) -> Option<String> {
     match item.corpse_species.as_ref().or(item.obj.corpsenm.as_ref()) {
-        Some(CorpseSpecies::Vanilla(key)) => Some(key.clone()),
+        Some(CorpseSpecies::Vanilla(id)) => Some(id.c_name().to_owned()),
         _ => None,
     }
 }

@@ -3,7 +3,7 @@
 
 use nethacked_arena::ActorId;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, WornMask};
-use nethacked_sim::oracle::{self, replay_calls, CallOutcome, CallRet};
+use nethacked_replay::{self as oracle, replay_calls, CallOutcome, CallRet};
 use nethacked_sim::{GameEvent, SimulationWorld};
 use nethacked_types::{AttackType, Coord, ItemClass};
 

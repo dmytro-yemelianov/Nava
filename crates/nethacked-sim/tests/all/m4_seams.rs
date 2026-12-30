@@ -119,7 +119,9 @@ fn state_round_trips_through_save() {
         o.age = -3;
         o.invlet = 'q';
         o.oname = Some("Sting".into());
-        o.corpsenm = Some(nethacked_arena::CorpseSpecies::Vanilla("NEWT".into()));
+        o.corpsenm = Some(nethacked_arena::CorpseSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::NEWT,
+        ));
     }
     sim.set_oc_uname(K::SCR_IDENTIFY, Some("papers".into()));
     sim.set_oc_name_known(K::POT_SLEEPING, false);

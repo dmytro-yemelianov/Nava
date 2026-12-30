@@ -9,7 +9,7 @@ use nethacked_data::props::intrinsic::{I_SPECIAL, TIMEOUT};
 use nethacked_data::{
     create_monster_record, ItemKindId as K, MonsterSpeciesId as M, Prop, WornMask,
 };
-use nethacked_sim::oracle::{self, Trace};
+use nethacked_replay::{self as oracle, Trace};
 use nethacked_sim::{ActionAst, EndHow, SimulationWorld};
 use nethacked_types::{BranchId, Buc, Coord, ItemClass};
 use rand::{rngs::StdRng, SeedableRng};

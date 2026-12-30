@@ -169,7 +169,9 @@ fn public_death_captures_actual_cancelled_troll_and_replays_full_save_cache_rng(
         .unwrap();
     assert_eq!(
         item.corpse_species,
-        Some(CorpseSpecies::Vanilla("TROLL".into()))
+        Some(CorpseSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::TROLL
+        ))
     );
     assert_eq!(
         (item.enchantment, item.corpse_no_revive, item.corpse_age),
@@ -296,7 +298,9 @@ fn public_generic_wish_uses_gameplay_clock_hero_geography_and_zero_final_gender(
             .unwrap();
         assert_eq!(
             corpse.corpse_species,
-            Some(CorpseSpecies::Vanilla("JACKAL".into()))
+            Some(CorpseSpecies::Vanilla(
+                nethacked_data::MonsterSpeciesId::JACKAL
+            ))
         );
         assert_eq!((corpse.enchantment, corpse.buc), (0, Buc::Blessed));
         assert!(corpse.saved_monster_traits.is_none());
@@ -351,7 +355,9 @@ fn public_wish_passes_actual_genocide_registry_to_initial_selection() {
         .unwrap();
     assert_eq!(
         corpse.corpse_species,
-        Some(CorpseSpecies::Vanilla("HUMAN".into()))
+        Some(CorpseSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::HUMAN
+        ))
     );
     assert_eq!(world.object_timers.entries()[0].due, 73 + delay as u64);
 }
@@ -416,7 +422,9 @@ fn actual_melee_kill_creates_troll_traits_timer_and_final_actor_sex() {
             .unwrap();
         assert_eq!(
             corpse.corpse_species,
-            Some(CorpseSpecies::Vanilla("TROLL".into()))
+            Some(CorpseSpecies::Vanilla(
+                nethacked_data::MonsterSpeciesId::TROLL
+            ))
         );
         assert_eq!((corpse.enchantment, corpse.corpse_no_revive), (1, true));
         let actor = &corpse.saved_monster_traits.as_ref().unwrap().actor;
@@ -563,9 +571,10 @@ fn literal_birth_transition_streams_preserve_installed_and_cancelled_serials() {
                 3 => Policy::Rider,
                 _ => Policy::Ordinary,
             };
-            let actor = final_def.create_record_with_hp(Coord::new_unchecked(8, 8), 0, 3, 7);
             rules.monsters.push(final_def);
             rules.reindex();
+            let placed = rules.monsters.last().expect("just pushed");
+            let actor = placed.create_record_with_hp(Coord::new_unchecked(8, 8), 0, 3, 7);
             let tree = rules
                 .create_initialized_corpse_for_actor(
                     &actor,

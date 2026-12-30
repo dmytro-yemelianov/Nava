@@ -331,7 +331,7 @@ fn call_tool(session: &mut AgentSession, name: &str, args: &Value) -> Result<Str
             let insp = session.inspect_tile(x, y)?;
             Ok(serde_json::to_string_pretty(&insp).unwrap_or_default())
         }
-        "nethacked_render_map" => Ok(crate::ascii::render_ascii_map(session.world())),
+        "nethacked_render_map" => Ok(crate::ascii::render_ascii_map(session)),
         "nethacked_reset_game" => reset_game(session, args),
         "nethacked_set_option" => set_option(session, args),
         "nethacked_give_files" => give_files(session, args),

@@ -1,12 +1,12 @@
 //! Owned game definition types, vanilla ruleset generator, and indexed accessors.
 
+mod species;
+
 use crate::fast_hash::FastMap;
 use std::sync::{Arc, OnceLock};
 
 use crate::monsters::{compute_monster_hp, monster_spawn_level, MonsterSpawnContext};
-use nethacked_arena::{
-    ActorId, ActorRecord, ActorSex, ActorSpecies, EntityArena, ItemLocation, ItemRecord,
-};
+use nethacked_arena::{ActorId, ActorRecord, ActorSex, EntityArena, ItemLocation, ItemRecord};
 use nethacked_core::ac::ArmorSlot;
 use nethacked_types::{Buc, Coord, Intrinsics, ItemClass, ItemDefinition};
 use rand::Rng;
@@ -18,7 +18,7 @@ use crate::items::{get_item_archetype, ItemKindId, Material, WandDir, ITEM_CATAL
 const MAX_RADIUS: u32 = 15;
 use crate::monsters::{MonsterSpeciesId, BESTIARY};
 use crate::role_def::vanilla_role;
-pub use crate::role_def::RoleDef;
+pub use crate::role_def::{RoleDef, SpeciesKey};
 pub use crate::roles::{quest_enemies, role_monster};
 use crate::roles::{CharacterConfig, RaceId, RoleId, RACES, ROLES};
 
@@ -380,6 +380,9 @@ impl Ruleset {
         for m in &mut self.monsters {
             m.sync_flag_words();
         }
+        for (slot, m) in (0..).zip(&mut self.monsters) {
+            m.slot = crate::monster_def::Slot(slot);
+        }
         let mut idx = RulesetIndex::default();
         for (i, m) in self.monsters.iter().enumerate() {
             idx.monsters_by_name.insert(m.name.to_ascii_lowercase(), i);
@@ -414,36 +417,6 @@ impl Ruleset {
             .monsters_by_name
             .get(base)
             .and_then(|&i| self.monsters.get(i))
-    }
-
-    /// Resolve persisted identity first. An explicit missing identity never
-    /// falls back to a mutable display name. Old saves retain decorated lookup.
-    pub fn monster_for_actor(&self, actor: &ActorRecord) -> Option<&MonsterDef> {
-        match &actor.species {
-            Some(species) => self.monster_for_species(species),
-            None => self.monster(&actor.name),
-        }
-    }
-
-    /// Resolve an explicit owned species key without a display-name fallback.
-    pub fn monster_for_species(&self, species: &ActorSpecies) -> Option<&MonsterDef> {
-        match species {
-            ActorSpecies::Vanilla(key) => self.monster_by_id(MonsterSpeciesId::from_c_name(key)?),
-            ActorSpecies::Custom(key) => self
-                .index
-                .monsters_by_name
-                .get(key)
-                .and_then(|&i| self.monsters.get(i))
-                .filter(|def| def.id.is_none()),
-        }
-    }
-
-    /// Legacy absent role.mnum metadata uses only the canonical source role ID.
-    pub fn original_monster_for_role(&self, id: RoleId) -> Option<&MonsterDef> {
-        match &self.role(id)?.original_monster {
-            Some(species) => self.monster_for_species(species),
-            None => self.monster_by_id(role_monster(id)),
-        }
     }
 
     /// Look up a monster by its canonical species ID.
@@ -866,16 +839,6 @@ pub const ENGINE_REQUIRED_ITEMS: &[&str] = &[
     "The Staff of Aesculapius",
     "The Orb of Detection",
 ];
-
-// ActorSpecies belongs to arena, which has no schema feature. Preserve its exact
-// externally tagged wire shape without changing that runtime owner.
-#[cfg(feature = "schema")]
-#[derive(schemars::JsonSchema)]
-#[allow(dead_code)]
-pub(crate) enum OriginalMonsterSchema {
-    Vanilla(String),
-    Custom(String),
-}
 
 #[cfg(test)]
 mod tests {

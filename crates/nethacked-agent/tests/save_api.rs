@@ -345,10 +345,8 @@ fn restore_refuses_a_broken_map() {
     assert_eq!(restore_err(env.to_string().as_bytes()), refusal);
 
     let mut env = envelope(&bytes);
-    let tiles = env["world"]["level"]["tiles"].as_array_mut().unwrap();
-    for column in tiles.iter_mut() {
-        column.as_array_mut().unwrap().truncate(10);
-    }
+    let runs = env["world"]["level"]["tiles"].as_array_mut().unwrap();
+    runs.pop();
     assert_eq!(restore_err(env.to_string().as_bytes()), refusal);
 }
 

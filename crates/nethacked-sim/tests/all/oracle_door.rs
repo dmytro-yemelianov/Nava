@@ -2,7 +2,7 @@
 //! and of a locked door through `step_player_action(ActionAst::OpenDoor)`.
 
 use nethacked_i18n::Messages;
-use nethacked_sim::oracle::{self, Trace};
+use nethacked_replay::{self as oracle, Trace};
 use nethacked_sim::{ActionAst, Coord, DoorState, GameEvent, SimulationWorld, Tile};
 use nethacked_types::Locale;
 

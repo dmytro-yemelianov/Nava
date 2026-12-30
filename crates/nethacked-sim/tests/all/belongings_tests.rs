@@ -379,7 +379,7 @@ fn a_quantum_mechanic_may_have_the_box_with_the_cat() {
             let [cat] = inside[..] else {
                 panic!("{inside:?}");
             };
-            let housecat = CorpseSpecies::Vanilla(M::HOUSECAT.c_name().into());
+            let housecat = CorpseSpecies::Vanilla(M::HOUSECAT);
             assert_eq!(w.otyp(cat), Some(K::CORPSE));
             assert_eq!(w.arena.items[cat].corpse_species, Some(housecat));
             assert!(w.object_timers.entries().is_empty(), "it won't rot");

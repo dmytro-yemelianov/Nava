@@ -47,7 +47,7 @@ impl SimulationWorld {
     /// C `mon->cham` as an index of the ruleset's monsters.
     pub(crate) fn cham_of(&self, mon: ActorId) -> Option<Mndx> {
         let cham = self.arena.actors[mon].mon.cham.as_ref()?;
-        let def = self.ruleset.monster_for_species(cham)?;
+        let def = self.ruleset.species_def(*cham)?;
         self.ruleset
             .monsters
             .iter()

@@ -14,7 +14,7 @@ use nethacked_agent::{messages_for, AgentSession, Answer, Command, PromptKind, R
 use nethacked_arena::{ItemLocation, ObjState};
 use nethacked_data::{create_item_record, ItemKindId};
 use nethacked_i18n::Messages;
-use nethacked_sim::oracle::{self, DiffKind, Trace, TraceEvent, TurnReport};
+use nethacked_replay::{self as oracle, DiffKind, Trace, TraceEvent, TurnReport};
 use nethacked_sim::topten::record_line;
 use nethacked_sim::{Buc, GameEvent, SimulationWorld};
 use nethacked_types::{Coord, Locale};

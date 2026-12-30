@@ -7,8 +7,8 @@ mod walk;
 
 use nethacked_arena::{ActorId, ActorSex, ActorSpecies, MApType};
 use nethacked_data::{ItemKindId as K, MonsterSound, MonsterSpeciesId as M, Prop, WornMask};
+use nethacked_replay::Draw;
 use nethacked_sim::mon_types::{MAttk, MMove};
-use nethacked_sim::oracle::Draw;
 use nethacked_sim::{ActionAst, Coord, GameEvent, SimulationWorld};
 use nethacked_types::{BranchId, Locale, Tile};
 use walk::{at, give, grant, room, spawn, HERO};
@@ -165,7 +165,9 @@ fn a_vampire_in_a_bats_shape_weighs_itself_as_a_vampire() {
     w.attach_tape(vec![fuzz(1)]);
     assert_eq!(w.score_targ(bat, jackal), worth - (13 - 2) * 20 + 1);
     // a vampire (level 10) in the bat's shape: rn2(10 / 2 + 1) more
-    w.arena.actors[bat].mon.cham = Some(ActorSpecies::Vanilla("VAMPIRE".into()));
+    w.arena.actors[bat].mon.cham = Some(ActorSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::VAMPIRE,
+    ));
     assert!(w.is_vampshifter(bat));
     w.attach_tape(vec![draw("rn2", 6, 0, "score_targ dogmove.c:813"), fuzz(1)]);
     assert_eq!(w.score_targ(bat, jackal), worth + 1);

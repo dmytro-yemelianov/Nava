@@ -185,7 +185,7 @@ fn a_blind_hero_feels_a_cockatrice_in_the_pile_before_she_picks() {
     let mut w = hero();
     blind(&mut w);
     let corpse = floor(&mut w, K::CORPSE, 1, HERE);
-    let species = CorpseSpecies::Vanilla(M::COCKATRICE.c_name().into());
+    let species = CorpseSpecies::Vanilla(M::COCKATRICE);
     w.arena.items[corpse].corpse_species = Some(species);
     floor(&mut w, K::DAGGER, 1, HERE);
     let log = act(

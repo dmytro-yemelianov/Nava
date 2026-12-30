@@ -2,7 +2,6 @@
 //! Initial rot/Troll recipes are transient; simulation callbacks and glob
 //! conversion remain separate.
 use crate::generation::{reservoir, rndmonst_candidates, MonsterGenContext};
-use crate::roles::RaceId;
 use crate::{MonsterDef, MonsterSpeciesId as M, Ruleset};
 use nethacked_arena::{
     ActorRecord, ActorSex, CorpseSpecies, ItemLocation, ItemRecord, SavedMonsterTraits,
@@ -148,13 +147,8 @@ impl Ruleset {
     /// Display names never replace a supplied canonical/custom corpse key.
     pub fn corpse_body_definition<'a>(&'a self, item: &ItemRecord) -> CorpseDefinition<'a> {
         let definition = match &item.corpse_species {
-            Some(CorpseSpecies::Vanilla(key)) => {
-                M::from_c_name(key).and_then(|id| self.monster_by_id(id))
-            }
-            Some(CorpseSpecies::Custom(key)) => self
-                .monsters
-                .iter()
-                .find(|def| def.id.is_none() && def.name.eq_ignore_ascii_case(key)),
+            Some(CorpseSpecies::Vanilla(id)) => self.monster_by_id(*id),
+            Some(CorpseSpecies::Custom(slot)) => self.own_species(*slot),
             Some(CorpseSpecies::Unspecified) => return CorpseDefinition::OrdinaryUnspecified,
             None if item.corpse_race.is_some() => return CorpseDefinition::OrdinaryUnspecified,
             None => return CorpseDefinition::Unresolved,
@@ -346,20 +340,8 @@ impl Ruleset {
 
     /// Apply owned corpse facts without modifying BUC, age or other food state.
     pub fn set_corpse_species(&self, item: &mut ItemRecord, def: &MonsterDef) {
-        item.corpse_species = Some(match def.id {
-            Some(id) => CorpseSpecies::Vanilla(id.c_name().to_owned()),
-            None => CorpseSpecies::Custom(def.name.clone()),
-        });
-        item.corpse_race = def.m2_race.map(|race| {
-            match race {
-                RaceId::Human => "human",
-                RaceId::Elf => "elf",
-                RaceId::Dwarf => "dwarf",
-                RaceId::Gnome => "gnome",
-                RaceId::Orc => "orc",
-            }
-            .to_owned()
-        });
+        item.corpse_species = Some(def.corpse_species());
+        item.corpse_race = def.m2_race;
         item.weight =
             nethacked_core::item_init::corpse_stack_weight(def.body_weight, item.quantity);
     }

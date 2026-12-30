@@ -9,6 +9,7 @@ use nethacked_data::choice_ok::{
     RACE_IDS,
 };
 use nethacked_data::role_tables::race_stats;
+use nethacked_data::roles::RaceAllowed;
 use nethacked_i18n::role_choice::{Facet, PickPrompt};
 use nethacked_i18n::Messages;
 use nethacked_types::Locale;

@@ -6,7 +6,7 @@ mod objects;
 
 use nethacked_arena::ItemLocation;
 use nethacked_data::ItemKindId as K;
-use nethacked_sim::oracle::{self, Draw};
+use nethacked_replay::{self as oracle, Draw};
 use nethacked_sim::{ActionAst, SimulationWorld};
 use nethacked_types::BranchId;
 

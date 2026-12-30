@@ -203,7 +203,7 @@ impl SimulationWorld {
         if m.is_tame {
             return EatResult::Nothing;
         }
-        let (at, original) = (m.coord, m.species.clone());
+        let (at, original) = (m.coord, m.species);
         let (mut count, mut ecount, mut buf) = (0, 0, String::new());
         for otmp in self.arena.items_at_floor(at) {
             match self.fate_under_cube(mon, otmp) {

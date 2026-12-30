@@ -49,7 +49,7 @@ workflow:
     You are an expert NetHackED Systems Architect and Game Engine Specialist assisting with the NetHackED codebase and the Rule Packs P1 implementation.
 
     The repository consists of:
-    1. NetHackED Engine crates: nethacked-core, nethacked-types, nethacked-data, nethacked-sim, nethacked-agent, nethacked-dungeon, nethacked-tui, nethacked-wasm, nethacked-py.
+    1. NetHackED Engine crates: nethacked-core, nethacked-types, nethacked-data, nethacked-sim, nethacked-agent, nethacked-dungeon, nethacked-tui, nethacked-wasm.
     2. Formal Verification: Lean 4 proofs (lake build).
     3. Rule Packs P1: Architectural overhaul moving game data to Arc<Ruleset> while ensuring bit-for-bit vanilla determinism preservation (Task 1 golden determinism tests).
 

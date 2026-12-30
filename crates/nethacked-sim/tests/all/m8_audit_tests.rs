@@ -6,7 +6,7 @@ use nethacked_arena::{ActorId, ItemId};
 use nethacked_core::Reply;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop, WornMask};
 use nethacked_dungeon::room::{Rect, Room, RoomType, ROOMOFFSET};
-use nethacked_sim::oracle::TapeMiss;
+use nethacked_replay::TapeMiss;
 use nethacked_sim::progress::A_DEX;
 use nethacked_sim::question::PendingQuestion;
 use nethacked_sim::sight::UTrapType;

@@ -14,7 +14,7 @@ mod support_made;
 use nethacked_arena::DLevel;
 use nethacked_core::Reply;
 use nethacked_data::{ItemKindId as K, WornMask};
-use nethacked_sim::oracle::{self, Trace, TraceEvent};
+use nethacked_replay::{self as oracle, Trace, TraceEvent};
 use nethacked_sim::{ActionAst, Buc, Coord, SimulationWorld};
 use nethacked_types::{BranchId, Direction, Locale, Tile, COLNO, ROWNO};
 

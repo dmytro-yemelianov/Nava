@@ -26,7 +26,9 @@ fn corpse_of(sim: &mut SimulationWorld, pm: &str) -> nethacked_arena::ItemId {
     let at = nethacked_arena::ItemLocation::CarriedBy(sim.player_id);
     let item = sim.ruleset.create_item_record("corpse", at, Buc::Uncursed);
     let mut item = item.unwrap();
-    item.corpse_species = Some(nethacked_arena::CorpseSpecies::Vanilla(pm.into()));
+    item.corpse_species = Some(nethacked_arena::CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::from_c_name(pm).expect("a C species"),
+    ));
     item.obj.age = sim.scheduler.turn as i64;
     sim.arena.spawn_item(item)
 }
@@ -2645,7 +2647,7 @@ fn test_dynamic_lighting_oil_lamp_and_dark_room() {
     // Without a lit lamp, in a dark room:
     let (vis_before, _) = sim.compute_perception();
     // Only adjacent tiles (dist <= 1) are felt/seen in darkness
-    for &c in &vis_before {
+    for c in vis_before.iter() {
         assert!(
             p_coord.chebyshev_distance(c) <= 1,
             "In darkness without light, only melee distance is visible"
@@ -2678,7 +2680,7 @@ fn test_dynamic_lighting_oil_lamp_and_dark_room() {
         "Lighting lamp must illuminate more tiles in dark room"
     );
     assert!(
-        vis_lit.iter().any(|&c| p_coord.chebyshev_distance(c) >= 2),
+        vis_lit.iter().any(|c| p_coord.chebyshev_distance(c) >= 2),
         "Lit lamp must illuminate beyond melee reach"
     );
 
@@ -2706,7 +2708,7 @@ fn test_blindness_and_telepathy_perception() {
     // Pick two visible, passable floor tiles in player's field of view
     let (vis_initial, _) = sim.compute_perception();
     let mut candidates: Vec<Coord> = vis_initial
-        .into_iter()
+        .iter()
         .filter(|&c| c != p_coord && sim.level.is_passable(c) && p_coord.chebyshev_distance(c) >= 2)
         .collect();
     candidates.sort_by_key(|c| (c.x, c.y));
@@ -2732,8 +2734,8 @@ fn test_blindness_and_telepathy_perception() {
 
     // Case 1: Normal sight (not blind) -> both monsters visible
     let (vis_normal, detected_normal) = sim.compute_perception();
-    assert!(vis_normal.contains(&gnome_coord));
-    assert!(vis_normal.contains(&skel_coord));
+    assert!(vis_normal.contains(gnome_coord));
+    assert!(vis_normal.contains(skel_coord));
     assert!(detected_normal.contains(&gnome));
     assert!(detected_normal.contains(&skel));
 
@@ -3578,7 +3580,9 @@ fn t22_the_corpse_is_known_by_its_species_not_its_name() {
         ItemLocation::CarriedBy(sim.player_id),
         Buc::Uncursed,
     );
-    rec.corpse_species = Some(nethacked_arena::CorpseSpecies::Vanilla("LIZARD".into()));
+    rec.corpse_species = Some(nethacked_arena::CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::LIZARD,
+    ));
     rec.name = "the thing the cat left".into();
     let id = sim.arena.spawn_item(rec);
     let idx = sim.invent().iter().position(|&c| c == id).unwrap();
@@ -3592,7 +3596,9 @@ fn t22_the_corpse_is_known_by_its_species_not_its_name() {
         ItemLocation::CarriedBy(sim.player_id),
         Buc::Uncursed,
     );
-    rec.corpse_species = Some(nethacked_arena::CorpseSpecies::Vanilla("NEWT".into()));
+    rec.corpse_species = Some(nethacked_arena::CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::NEWT,
+    ));
     rec.name = "lizard-green newt corpse".into();
     let id = sim.arena.spawn_item(rec);
     let idx = sim.invent().iter().position(|&c| c == id).unwrap();

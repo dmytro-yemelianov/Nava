@@ -4,7 +4,7 @@
 
 use nethacked_arena::ItemLocation;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
-use nethacked_sim::oracle::CallDiff;
+use nethacked_replay::CallDiff;
 use nethacked_sim::Buc;
 use nethacked_types::{AttackType, TrapType};
 
@@ -32,7 +32,7 @@ fn traces_calling(function: &str) -> Vec<String> {
 /// Why a difference is no fault of the engine: two things that a call replayed
 /// alone cannot show.
 fn gap(name: &str, d: &CallDiff) -> Option<&'static str> {
-    let ac = |x: &nethacked_sim::oracle::Diff| x.text == "hero ac";
+    let ac = |x: &nethacked_replay::Diff| x.text == "hero ac";
     if d.diffs.iter().all(ac) {
         // C's find_ac of the next command (allmain.c:453) is in the hero line
         // of the call's end; a call alone has no next input
@@ -40,7 +40,7 @@ fn gap(name: &str, d: &CallDiff) -> Option<&'static str> {
             "a lone call has no next input, where the engine does find_ac (actions/mod.rs)",
         );
     }
-    let again = |x: &nethacked_sim::oracle::Diff| x.text.contains(" again!");
+    let again = |x: &nethacked_replay::Diff| x.text.contains(" again!");
     if d.diffs.iter().all(again) {
         return Some(
             "a `hitmu` alone has no `mattacku` before it, which hitmsg's \" again\" needs",

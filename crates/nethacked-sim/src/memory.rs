@@ -14,7 +14,8 @@ mod light;
 mod seen_state;
 mod symset;
 
-use std::collections::{HashMap, HashSet};
+use nethacked_dungeon::Squares;
+use std::collections::HashMap;
 
 use nethacked_arena::{ActorId, ItemId, ItemRecord, MApType, MonState};
 use nethacked_data::symbols::{cmap::*, MAP_SYMS};
@@ -100,7 +101,7 @@ impl SimulationWorld {
                 self.shows_up(id); // display_monster: one drawn as itself is seen
             }
             let at = self.arena.actors[id].coord;
-            if seen.contains(&at) {
+            if seen.contains(at) {
                 self.level.remembered_unseen.remove(&at);
                 disguises.extend(self.disguise_in_sight(id).map(|shown| (at, (id, shown))));
             }
@@ -109,10 +110,10 @@ impl SimulationWorld {
         let piles = self.floor_piles();
         self.remember_light();
         for (at, ep) in &mut self.level.engravings {
-            ep.erevealed |= seen.contains(at); // even when covered
+            ep.erevealed |= seen.contains(*at); // even when covered
         }
         let recalculated = self.sees_from_vision();
-        for &c in &seen {
+        for c in seen.iter() {
             if self.shown_region(c).is_some() {
                 continue; // a cloud is drawn, not what is under it
             }
@@ -322,9 +323,9 @@ impl SimulationWorld {
     /// map shows what it showed as generic. `cansee` are the squares she saw
     /// last. Its caller asks whether she sees at all.
     // C: display.c see_nearby_objects
-    pub(crate) fn see_nearby_objects(&mut self, cansee: &HashSet<Coord>) {
+    pub(crate) fn see_nearby_objects(&mut self, cansee: &Squares) {
         for (c, id) in self.unseen_objects_near(self.hero_coord()) {
-            if !cansee.contains(&c) {
+            if !cansee.contains(c) {
                 continue;
             }
             let (glyph, generic) = self.map_glyph_of(id);
@@ -339,12 +340,12 @@ impl SimulationWorld {
     /// it becomes a specific one. Any other object waits for her next move
     /// ([`Self::see_nearby_objects`]).
     // C: part of `map_object` (display.c)
-    fn specify_near_generics(&mut self, cansee: &HashSet<Coord>) {
+    fn specify_near_generics(&mut self, cansee: &Squares) {
         if !self.observes() {
             return; // blind, C's `cansee` is false
         }
         for (c, id) in self.unseen_objects_near(self.hero_coord()) {
-            if cansee.contains(&c) && self.map_glyph_of(id).1 {
+            if cansee.contains(c) && self.map_glyph_of(id).1 {
                 self.observe_object(id);
             }
         }

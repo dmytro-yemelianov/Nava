@@ -340,7 +340,7 @@ fn the_traces_of_kicked_trees() {
 fn whole(names: &[&str]) {
     let mut bad = Vec::new();
     for name in names {
-        let r = nethacked_sim::oracle::replay_turns(&nethacked_sim::oracle::load(name));
+        let r = nethacked_replay::replay_turns(&nethacked_replay::load(name));
         let end = r.difference.map(|d| d.text).or(r.stopped);
         if end.is_some() || r.agreed != r.played {
             bad.push(format!("{name}: {} of {}: {end:?}", r.agreed, r.played));

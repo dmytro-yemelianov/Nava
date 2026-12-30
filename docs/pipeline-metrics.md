@@ -16,7 +16,7 @@ total line says how many requests were dropped as copies (a session continued in
 transcripts).
 
 - **wall**: first to last line of the transcript. **active**: wall minus idle.
-- **model, full checks, crate tests, C logic map, read C, read docs, read code, edit, oracle, other**: where
+- **model, full checks, crate tests, polling (a `sleep` in a loop over a log, or alone), C logic map, read C, read docs, read code, edit, oracle, other**: where
   the active time went; the model's time before a tool call counts with that call.
 - **idle**: a gap of more than 10 minutes that nothing the agent did explains (a background command or a
   test run of its own does), and the time the Mac slept in any gap of more than 10 minutes. The sleep is taken
@@ -911,3 +911,4 @@ At list prices, for the window of `pipeline_metrics.py` from 22:10 UTC on 2026-1
 - **Idle time was 717 of 2728 wall minutes:** 602 with the Mac asleep, 45 unexplained, 43 waiting for a message, 15 at a usage limit, 12 waiting for background work.
 - **Parity is 540 present and 4 left out by decision, of 544 rows.** At v0.20.0 it was 525, 13 and 5 of 543; the row of `|` had not been counted.
 - **The page's wasm grew by 4.8%, from 15,672,998 to 16,432,368 bytes.**
+- **Agents waited in loops of `sleep` for 27% of their wall time** (439 of 1600 minutes), beside 26% in tests and full checks. `pipeline_metrics.py` counted those loops as reading code until 2026-12-29; it has the column `polling` now, and the agents' rules forbid them.

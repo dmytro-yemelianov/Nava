@@ -3,7 +3,7 @@
 use nethacked_arena::{CorpseSpecies, ItemId, ItemLocation};
 use nethacked_data::{create_item_record, objclass, ItemKindId as K, ObjIdx, WornMask};
 use nethacked_i18n::objnam;
-use nethacked_sim::oracle::{self, TraceEvent};
+use nethacked_replay::{self as oracle, TraceEvent};
 use nethacked_sim::{ActionAst, Buc, EndHow, GameEvent, Killer, SimulationWorld};
 use nethacked_types::{Direction, ItemClass, Locale};
 #[allow(dead_code)]
@@ -161,12 +161,16 @@ fn artifacts_and_monsters_of_objects() {
         ("MEDUSA", "statue of Medusa"),
         ("ORACLE", "statue of the Oracle"),
     ] {
-        sim.arena.items[statue].obj.corpsenm = Some(CorpseSpecies::Vanilla(pm.into()));
+        sim.arena.items[statue].obj.corpsenm = Some(CorpseSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::from_c_name(pm).expect("a C species"),
+        ));
         assert_eq!(sim.xname_observe(statue), want);
     }
     // xname leaves a corpse's monster out
     let corpse = known(&mut sim, K::CORPSE);
-    sim.arena.items[corpse].corpse_species = Some(CorpseSpecies::Vanilla("NEWT".into()));
+    sim.arena.items[corpse].corpse_species = Some(CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::NEWT,
+    ));
     assert_eq!(sim.xname_observe(corpse), "corpse");
 }
 
@@ -178,7 +182,9 @@ fn a_monster_is_named_by_the_gender_in_spe() {
         let id = known(sim, kind);
         let item = &mut sim.arena.items[id];
         item.enchantment = spe;
-        let species = CorpseSpecies::Vanilla(pm.into());
+        let species = CorpseSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::from_c_name(pm).expect("a C species"),
+        );
         // a corpse keeps its species in the record (`corpse_species`, which
         // `corpsenm` reads first); the others in `obj.corpsenm`
         if item.is_corpse() {
@@ -378,7 +384,11 @@ fn names_pack_replays_the_trace() {
             }
         }
     }
-    let name_of = |pm: &str| Some(CorpseSpecies::Vanilla(pm.into()));
+    let name_of = |pm: &str| {
+        Some(CorpseSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::from_c_name(pm).expect("a C species"),
+        ))
+    };
     let (mut now, mut all) = (Vec::new(), Vec::new());
     for (kind, quan, spe, buc, _) in PACK {
         let id = unknown_object(&mut sim, *kind);

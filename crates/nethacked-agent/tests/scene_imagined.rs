@@ -48,8 +48,8 @@ fn the_view_and_the_map_imagine_one_glyph_for_a_square() {
         let screen = s.screen();
         let hero = s.world().hero_coord();
         for (at, _) in s.world().level.shown.iter() {
-            let Coord { x, y } = *at;
-            if *at == hero {
+            let Coord { x, y } = at;
+            if at == hero {
                 continue;
             }
             let map = &screen.rows[y][x];

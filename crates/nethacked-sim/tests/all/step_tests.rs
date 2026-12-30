@@ -66,7 +66,9 @@ fn closed_door() -> Tile {
 
 /// A corpse, tin or egg of `species`.
 fn of(w: &mut SimulationWorld, item: ItemId, species: &str) {
-    let species = CorpseSpecies::Vanilla(species.into());
+    let species = CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::from_c_name(species).expect("a C species"),
+    );
     let o = &mut w.arena.items[item];
     if o.is_corpse() || o.name.contains("corpse") {
         o.corpse_species = Some(species);

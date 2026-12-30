@@ -216,6 +216,8 @@ pub struct MonsterArchetype {
     pub flags: &'static [&'static str],
 }
 
+pub use nethacked_types::MonsterSpeciesId;
+
 include!("generated/monsters.rs");
 
 /// NetHack monster class letter (bestiary glyph) for a species name, case-insensitive.

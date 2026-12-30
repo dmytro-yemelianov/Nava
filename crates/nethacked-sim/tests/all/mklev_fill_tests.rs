@@ -3,8 +3,8 @@
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
 use nethacked_arena::ItemLocation;
+use nethacked_replay::{self as oracle, Draw, Loader, TapeMiss, TraceEvent};
 use nethacked_sim::options::PlayMode;
-use nethacked_sim::oracle::{self, Draw, Loader, TapeMiss, TraceEvent};
 use nethacked_sim::SimulationWorld;
 use nethacked_types::{Coord, Tile};
 

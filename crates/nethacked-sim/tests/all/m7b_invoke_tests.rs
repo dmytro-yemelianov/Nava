@@ -87,7 +87,7 @@ fn a_changed_side_brings_every_fury_down_on_the_abuser() {
         let helm = carry_spe(&mut w, K::HELM_OF_OPPOSITE_ALIGNMENT, Buc::Cursed, 0);
         let item = index(&w, helm);
         act(&mut w, ActionAst::Wear(item));
-        let fury = Some(ActorSpecies::Vanilla(M::ERINYS.c_name().into()));
+        let fury = Some(ActorSpecies::Vanilla(M::ERINYS));
         (w.arena.actors.values())
             .filter(|a| a.species == fury)
             .count()

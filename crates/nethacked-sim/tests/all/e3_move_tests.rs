@@ -93,7 +93,7 @@ fn a_shape_with_attacks_does_not_use_them_in_the_turn_it_got_them() {
         let bat = attacker(&mut w, M::VAMPIRE_BAT, AttackType::Spit, DamageType::Blind);
         w.arena.actors.remove(bat);
         let blob = spawn(&mut w, M::ACID_BLOB, at(HERO.0 + 7, HERO.1));
-        w.arena.actors[blob].mon.cham = Some(ActorSpecies::Vanilla(M::VAMPIRE.c_name().into()));
+        w.arena.actors[blob].mon.cham = Some(ActorSpecies::Vanilla(M::VAMPIRE));
         for y in [HERO.1 - 1, HERO.1, HERO.1 + 1] {
             set_trap(&mut w, at(HERO.0 + 6, y), TrapType::Polymorph);
         }
@@ -230,7 +230,7 @@ fn a_steed_that_loses_her_in_its_flight_is_stunned_after_the_answer_only() {
         }
         asked += 1;
         w.arena.actors[pony].mon.mstun = false; // `mhurtle` stunned it already
-        let in_flight = w.arena.actors[pony].species.clone();
+        let in_flight = w.arena.actors[pony].species;
         w.attack = serde_json::from_str(&serde_json::to_string(&w.attack).unwrap()).unwrap();
         let to = at(HERO.0 + 6, HERO.1 + 3);
         w.step_player_action(ActionAst::Answer(Reply::Position(to)));

@@ -290,6 +290,18 @@ class K4Test(unittest.TestCase):
         self.assertNotIn("helper_t", r.by_name)         # a test fn is no hop of reaches()
         self.assertIn("render", r.by_name)
 
+    def test_a_generic_name_is_no_way_to_a_port(self):
+        text = "// C: a.c hit\nfn hit() {}\n\nfn len() { hit(); }\n\nfn helper() { hit(); }\n\n"\
+               "fn vec_user() { v.len(); }\nfn caller() { helper(); }\n"
+        def item(name, start, calls):
+            return {"file": "x/src/lib.rs", "name": name, "owner": None, "start": start, "sig": start,
+                    "end": start, "test": False, "calls": calls}
+        f = [item("hit", 2, []), item("len", 4, ["hit"]), item("helper", 6, ["hit"]),
+             item("vec_user", 8, ["len"]), item("caller", 9, ["helper"])]
+        r = self.rust(text, f, [fn("hit", 1, 1, [])])
+        self.assertFalse(r.reaches({3}, r.ports[("a.c", "hit")]))  # `.len()` of a Vec, not the helper's
+        self.assertTrue(r.reaches({4}, r.ports[("a.c", "hit")]))
+
     def test_part_of_tag_reaches_but_ports_nothing(self):
         text = "// C: part of `hit` (a.c)\nfn view() {}\n\nfn root() { view(); }\n"
         def item(name, start, calls):

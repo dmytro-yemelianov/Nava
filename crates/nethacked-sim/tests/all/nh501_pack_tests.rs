@@ -77,7 +77,7 @@ fn the_questions_about_loot_name_the_container() {
 fn corpse(w: &mut SimulationWorld, species: M, spe: i8, invlet: char) -> ItemId {
     let id = carry_spe(w, K::CORPSE, Buc::Uncursed, spe);
     let item = &mut w.arena.items[id];
-    item.corpse_species = Some(CorpseSpecies::Vanilla(species.c_name().into()));
+    item.corpse_species = Some(CorpseSpecies::Vanilla(species));
     item.obj.invlet = invlet;
     id
 }

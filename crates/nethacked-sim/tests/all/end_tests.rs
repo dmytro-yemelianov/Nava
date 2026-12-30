@@ -5,7 +5,7 @@
 
 use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_core::Reply;
-use nethacked_sim::oracle::{self, Trace, TraceEvent};
+use nethacked_replay::{self as oracle, Trace, TraceEvent};
 use nethacked_sim::progress::A_CON;
 use nethacked_sim::{
     ActionAst, Buc, Coord, EndHow, EndState, GameEvent, ItemKindId, Killer, MonsterSpeciesId,

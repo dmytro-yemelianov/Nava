@@ -166,7 +166,9 @@ fn literal_old_or_final_special_transitions_preserve_every_draw_and_operation() 
             assert_eq!(tree.item.enchantment, 2); // actual actor overrides initial female
             assert_eq!(
                 tree.item.corpse_species,
-                Some(CorpseSpecies::Custom("final specimen".into()))
+                Some(CorpseSpecies::Custom(
+                    rules.monster("final specimen").unwrap().slot.0
+                ))
             );
             assert_eq!(
                 tree.item.saved_monster_traits.is_some(),

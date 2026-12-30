@@ -94,9 +94,9 @@ fn renamed_owned_attacks_continue_identically_after_full_save_reload() {
         assert_eq!(
             actor.species,
             Some(if custom {
-                ActorSpecies::Custom("pack fighter".into())
+                ActorSpecies::Custom(world.ruleset.monster("pack fighter").unwrap().slot.0)
             } else {
-                ActorSpecies::Vanilla("GIANT_ANT".into())
+                ActorSpecies::Vanilla(nethacked_data::MonsterSpeciesId::GIANT_ANT)
             })
         );
         let saved = world.to_save_json().unwrap();
@@ -174,7 +174,10 @@ fn pet_promotion_updates_identity_even_with_renamed_owned_definitions() {
     };
     let before = eat_a_wraith(&mut world);
     let pet = &world.arena.actors[id];
-    assert_eq!(pet.species, Some(ActorSpecies::Vanilla("DOG".into())));
+    assert_eq!(
+        pet.species,
+        Some(ActorSpecies::Vanilla(nethacked_data::MonsterSpeciesId::DOG))
+    );
     assert!((before + 1..=before + 8).contains(&pet.max_hp));
     assert_eq!(
         world.ruleset.monster_for_actor(pet).unwrap().name,
@@ -190,7 +193,10 @@ fn pet_promotion_updates_identity_even_with_renamed_owned_definitions() {
     eat_a_wraith(&mut world);
     let pet = &world.arena.actors[id];
     assert_eq!(pet.level, 7);
-    assert_eq!(pet.species, Some(ActorSpecies::Vanilla("DOG".into())));
+    assert_eq!(
+        pet.species,
+        Some(ActorSpecies::Vanilla(nethacked_data::MonsterSpeciesId::DOG))
+    );
     assert_eq!(
         world.ruleset.monster_for_actor(pet).unwrap().name,
         "Owned adult"

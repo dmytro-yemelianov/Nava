@@ -13,8 +13,8 @@ use nethacked_arena::{ActorId, ItemId, ItemLocation, MApType};
 use nethacked_data::mondata::{corpse_eater, metallivorous};
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::{ItemKindId as K, Material, MonsterSpeciesId as Pm, Prop, WornMask};
+use nethacked_replay::{CallArgs, CallOutcome, CallRet};
 use nethacked_sim::mgear::EatResult::{Ate, Died, Nothing};
-use nethacked_sim::oracle::{CallArgs, CallOutcome, CallRet};
 use nethacked_sim::{Buc, SimulationWorld};
 use pack_hero::{hero, new_object};
 #[allow(dead_code)]
@@ -443,7 +443,7 @@ fn a_rock_mole_dies_of_a_tin_of_cockatrice_meat() {
     of_species(&mut w, tin, "COCKATRICE");
     // no draw for the rock; mon.c monstone's statue then draws next_ident's
     // rnd(2) and mksobj's rndmonnum (a statue made without init), the world's
-    let frail = nethacked_sim::oracle::Draw {
+    let frail = nethacked_replay::Draw {
         func: FRAIL.0.into(),
         args: vec![FRAIL.1],
         result: FRAIL.2,

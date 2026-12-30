@@ -12,7 +12,7 @@ mod walk;
 use nethacked_arena::{ActorSex, CorpseSpecies};
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop, RoleId, WornMask};
-use nethacked_sim::oracle::{self, replay_turns};
+use nethacked_replay::{self as oracle, replay_turns};
 use nethacked_sim::question::PendingQuestion;
 use nethacked_sim::sight::UTrapType;
 use nethacked_sim::{ActionAst, GameEvent, SimulationWorld};
@@ -268,11 +268,15 @@ fn who_lays_an_egg() {
         let egg = w.arena.items_at_floor(at(HERO.0, HERO.1))[0];
         let egg = &w.arena.items[egg];
         assert_eq!((egg.enchantment, egg.quantity), (1, 1));
-        kinds.push(egg.obj.corpsenm.clone());
+        kinds.push(egg.obj.corpsenm);
         assert!(w.player_nutrition <= 820);
     }
     let laid = |name: &str| {
-        let is = |k: &&Option<CorpseSpecies>| **k == Some(CorpseSpecies::Vanilla(name.into()));
+        let is = |k: &&Option<CorpseSpecies>| {
+            **k == Some(CorpseSpecies::Vanilla(
+                nethacked_data::MonsterSpeciesId::from_c_name(name).expect("a C species"),
+            ))
+        };
         kinds.iter().filter(is).count()
     };
     let (queens, workers) = (laid("QUEEN_BEE"), laid("KILLER_BEE"));

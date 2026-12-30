@@ -11,15 +11,14 @@ use crate::oracle::{self, TraceEvent};
 use crate::world::SimulationWorld;
 use crate::GameEvent;
 
-/// The trace's hero, wearing the cloak, with Death beside her.
-fn world(t: &oracle::Trace) -> (SimulationWorld, ActorId) {
+/// The trace's role, a Valkyrie, wearing the cloak, with Death beside her.
+fn world() -> (SimulationWorld, ActorId) {
     let mut w = SimulationWorld::new_with_seed(7);
     w.locale = Locale::En;
     let pid = w.player_id;
     w.arena.actors.retain(|id, _| id == pid);
     w.setworn(None, crate::ALL_WORN);
     w.role_id = Some(RoleId::Valkyrie);
-    oracle::hero_from_header(&mut w, t);
     let at = w.arena.actors[pid].coord;
     let east = Coord::new_unchecked(at.x + 1, at.y);
     w.level.set_tile(east, Tile::Room);
@@ -65,7 +64,7 @@ fn touches(t: &oracle::Trace) -> Vec<(oracle::Draw, Vec<String>)> {
 #[test]
 fn cloak_mr_touch_replays_mhitm_ad_deth() {
     let t = oracle::load("cloak-mr-touch");
-    let (mut w, death) = world(&t);
+    let (mut w, death) = world();
     assert!(w.antimagic(), "the cloak's EAntimagic");
     let attack = Attack {
         at: AttackType::Touch,

@@ -141,9 +141,9 @@ fn public_exact_location_sampled_custom_and_renamed_native_order_no_groups() {
         assert_eq!(
             actor.species,
             Some(if custom {
-                ActorSpecies::Custom("owned candidate".into())
+                ActorSpecies::Custom(w.ruleset.monster("owned candidate").unwrap().slot.0)
             } else {
-                ActorSpecies::Vanilla("GIANT_ANT".into())
+                ActorSpecies::Vanilla(nethacked_data::MonsterSpeciesId::GIANT_ANT)
             })
         );
         assert_eq!(w.arena.actors.len(), 2); // source MM_NOGRP despite owned SGROUP
@@ -467,7 +467,9 @@ fn public_random_spawn_noncanonical_actor_removals_preserve_full_save_ids_and_na
         );
         assert_eq!(
             actor.species,
-            Some(ActorSpecies::Custom("owned candidate".into()))
+            Some(ActorSpecies::Custom(
+                w.ruleset.monster("owned candidate").unwrap().slot.0
+            ))
         );
         assert_eq!(actor.sex, Some(ActorSex::Female));
         assert!(!actor.is_peaceful);

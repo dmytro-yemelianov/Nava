@@ -127,10 +127,7 @@ impl SimulationWorld {
         };
         let m = &self.arena.actors[mon].mon;
         let vlad = Some(M::VLAD_THE_IMPALER);
-        let cham = m
-            .cham
-            .as_ref()
-            .and_then(|c| self.ruleset.monster_for_species(c));
+        let cham = m.cham.as_ref().and_then(|c| self.ruleset.species_def(*c));
         let goes = m.iswiz
             || def.id == Some(M::MEDUSA)
             || matches!(def.msound, MonsterSound::Nemesis | MonsterSound::Leader)

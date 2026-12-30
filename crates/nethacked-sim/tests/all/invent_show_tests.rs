@@ -7,7 +7,8 @@ mod support;
 use nethacked_arena::{CorpseSpecies, ItemId, ItemLocation};
 use nethacked_data::{item_color, monster_color, ItemKindId as K, MonsterSpeciesId as M, NO_COLOR};
 use nethacked_i18n::Messages;
-use nethacked_sim::{oracle, InvRow, InvView, SimulationWorld};
+use nethacked_replay as oracle;
+use nethacked_sim::{InvRow, InvView, SimulationWorld};
 use nethacked_types::{ItemClass, Locale};
 use support::{carry, floor, hero, letters, set_look, steps, texts, HERE};
 #[allow(dead_code)]
@@ -35,7 +36,11 @@ fn give(w: &mut SimulationWorld, (kind, quan, look): (K, u32, &str)) -> ItemId {
         set_look(w, kind, look);
     }
     let id = floor(w, kind, quan, HERE);
-    let species = |pm: &str| Some(CorpseSpecies::Vanilla(pm.into()));
+    let species = |pm: &str| {
+        Some(CorpseSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::from_c_name(pm).expect("a C species"),
+        ))
+    };
     let item = &mut w.arena.items[id];
     match kind {
         K::DWARVISH_IRON_HELM => item.erosion = 1,
@@ -413,7 +418,7 @@ fn a_corpse_has_the_color_of_its_species() {
     let color_of = |kind: K, species: M| {
         let mut w = hero();
         let id = carry(&mut w, kind, 1);
-        let is = CorpseSpecies::Vanilla(species.c_name().into());
+        let is = CorpseSpecies::Vanilla(species);
         let item = &mut w.arena.items[id];
         match kind {
             K::CORPSE => item.corpse_species = Some(is),

@@ -6,7 +6,7 @@ use nethacked_core::{ActionAst, Reply};
 use nethacked_data::{
     create_item_record, ItemKindId as K, MonsterSpeciesId as M, Prop, RaceId, RoleId,
 };
-use nethacked_sim::oracle::{self, replay_turns};
+use nethacked_replay::{self as oracle, replay_turns};
 use nethacked_sim::question::PendingQuestion;
 use nethacked_sim::sight::UTrapType;
 use nethacked_sim::{Buc, GameEvent, ObjectTimerKind, ObjectTimerTarget, SimulationWorld};

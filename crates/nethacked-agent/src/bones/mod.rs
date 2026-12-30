@@ -15,6 +15,7 @@ pub use server::{
     SharedGraveyard,
 };
 
+use crate::session::AgentSession;
 use nethacked_sim::{GameEvent, SimulationWorld};
 use nethacked_types::GraveRecord;
 
@@ -24,7 +25,7 @@ pub const MAX_KILLER_CHARS: usize = 100;
 /// Keeps the server in step with a game's events: uploads the bones it made and deletes
 /// those it took. Returns the headstones of the uploads.
 pub fn sync_bones(
-    world: &SimulationWorld,
+    session: &AgentSession,
     client: &BonesClient,
     events: &[GameEvent],
 ) -> Result<Vec<GraveRecord>, String> {
@@ -33,7 +34,7 @@ pub fn sync_bones(
         match event {
             GameEvent::BonesTaken { bonesid } => client.delete_bones(bonesid)?,
             GameEvent::BonesMade { bonesid, file } => {
-                graves.push(client.upload_bones(&upload(world, bonesid, file))?);
+                graves.push(client.upload_bones(&upload(session.world(), bonesid, file))?);
             }
             _ => {}
         }
@@ -56,12 +57,12 @@ fn upload(world: &SimulationWorld, bonesid: &str, file: &str) -> BonesUpload {
 }
 
 /// Gives a new or loaded game the bones the server keeps.
-pub fn load_bones(world: &mut SimulationWorld, client: &BonesClient) -> Result<usize, String> {
+pub fn load_bones(session: &mut AgentSession, client: &BonesClient) -> Result<usize, String> {
     let ids = client.list_bones()?;
     let mut given = 0;
     for id in ids {
         if let Some(file) = client.fetch_bones(&id)? {
-            world.give_bones(id, file);
+            session.world_mut().give_bones(id, file);
             given += 1;
         }
     }

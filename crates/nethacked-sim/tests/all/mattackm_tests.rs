@@ -12,8 +12,8 @@ mod walk;
 
 use nethacked_arena::ActorId;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop};
+use nethacked_replay::{self as oracle, replay_calls, CallArgs, CallOutcome, CallReport, CallRet};
 use nethacked_sim::mon_types::MAttk;
-use nethacked_sim::oracle::{self, replay_calls, CallArgs, CallOutcome, CallReport, CallRet};
 use nethacked_sim::{GameEvent, SimulationWorld};
 use nethacked_types::{Attack, AttackType, DamageType, Locale};
 use rand::SeedableRng;
@@ -296,7 +296,7 @@ fn a_chameleon_digested_in_wraith_form_gives_a_wraiths_level() {
     let mut w = arena();
     let worm = spawn(&mut w, M::PURPLE_WORM, at(HERO.0 + 3, HERO.1));
     let cham = spawn(&mut w, M::CHAMELEON, at(HERO.0 + 4, HERO.1));
-    let own = w.arena.actors[cham].species.clone();
+    let own = w.arena.actors[cham].species;
     let wraith = w
         .ruleset
         .monsters

@@ -191,7 +191,9 @@ fn custom_species_payload_and_body_facts_are_owned_and_old_definitions_default()
         .unwrap();
     assert_eq!(
         corpse.corpse_species,
-        Some(CorpseSpecies::Custom("pack creature".into()))
+        Some(CorpseSpecies::Custom(
+            rules.monster("pack creature").unwrap().slot.0
+        ))
     );
     assert_eq!(corpse.weight, 73);
     assert_eq!(selected.corpse_nutrition, 81);
@@ -206,9 +208,11 @@ fn custom_species_payload_and_body_facts_are_owned_and_old_definitions_default()
         .unwrap();
     assert_eq!(
         corpse.corpse_species,
-        Some(CorpseSpecies::Vanilla("HUMAN".into()))
+        Some(CorpseSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::HUMAN
+        ))
     );
-    assert_eq!(corpse.corpse_race.as_deref(), Some("human"));
+    assert_eq!(corpse.corpse_race, Some(nethacked_data::RaceId::Human));
     assert_eq!(corpse.weight, human.body_weight);
 }
 

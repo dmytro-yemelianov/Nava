@@ -455,7 +455,9 @@ fn put_cockatrice_corpse(w: &mut SimulationWorld, c: Coord) {
         .ruleset
         .create_item_record_by_id(I::CORPSE, loc, Buc::Uncursed)
         .unwrap();
-    item.corpse_species = Some(nethacked_arena::CorpseSpecies::Vanilla("COCKATRICE".into()));
+    item.corpse_species = Some(nethacked_arena::CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::COCKATRICE,
+    ));
     w.arena.spawn_item(item);
 }
 

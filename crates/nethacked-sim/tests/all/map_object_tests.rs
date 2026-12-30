@@ -5,7 +5,7 @@
 
 use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_data::ItemKindId as K;
-use nethacked_sim::oracle::Draw;
+use nethacked_replay::Draw;
 use nethacked_sim::{ActionAst, Buc, Coord, SimulationWorld, Tile};
 
 #[path = "support/pack_hero.rs"]
@@ -247,8 +247,9 @@ fn a_mimic_posing_as_a_corpse_or_a_statue_shows_its_species() {
         assert_eq!(w.look_at_object(next).as_deref(), Some(said));
         // a real one of the type under it is not what she looks at
         let real = new_object(&mut w, kind, ItemLocation::Floor(next), Buc::Uncursed, 0);
-        w.arena.items[real].corpse_species =
-            Some(nethacked_arena::CorpseSpecies::Vanilla("JACKAL".into()));
+        w.arena.items[real].corpse_species = Some(nethacked_arena::CorpseSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::JACKAL,
+        ));
         w.update_memory();
         assert_eq!(w.look_at_object(next).as_deref(), Some(said));
     }

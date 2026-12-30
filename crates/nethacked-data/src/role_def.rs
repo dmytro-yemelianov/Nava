@@ -1,6 +1,5 @@
 //! The owned definition of a player character role.
 
-use nethacked_arena::ActorSpecies;
 use nethacked_types::Alignment;
 use serde::{Deserialize, Serialize};
 
@@ -8,10 +7,26 @@ use crate::choice_ok::stats_of;
 use crate::pantheons::get_pantheon_for_role;
 use crate::role_tables::RoleSpells;
 use crate::roles::{RoleId, RoleSpec};
-#[cfg(feature = "schema")]
-use crate::ruleset::OriginalMonsterSchema;
 use crate::ruleset::{role_monster, vanilla_starting_items, QuestDef, StartingItem};
 use nethacked_core::quest::get_role_quest_config;
+
+/// The species a role's rules name, as text: the pack's schema and hash hold it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum SpeciesKey {
+    /// A C `PM_*` name without its prefix.
+    Vanilla(String),
+    /// The lower-case name of a pack's own species.
+    Custom(String),
+}
+
+// The published schema keeps this name for [`SpeciesKey`].
+#[cfg(feature = "schema")]
+#[derive(schemars::JsonSchema)]
+#[allow(dead_code)]
+pub(crate) enum OriginalMonsterSchema {
+    Vanilla(String),
+    Custom(String),
+}
 
 /// Owned definition of a player character role.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -22,7 +37,7 @@ pub struct RoleDef {
     /// Source role.mnum for original, unpolymorphed byhero placement.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[cfg_attr(feature = "schema", schemars(with = "Option<OriginalMonsterSchema>"))]
-    pub original_monster: Option<ActorSpecies>,
+    pub original_monster: Option<SpeciesKey>,
     pub name: String,
     pub base_hp: u32,
     pub ac: i32,
@@ -61,7 +76,7 @@ pub(crate) fn vanilla_role(role: &RoleSpec) -> RoleDef {
 
     RoleDef {
         id: role.id,
-        original_monster: Some(ActorSpecies::Vanilla(
+        original_monster: Some(SpeciesKey::Vanilla(
             role_monster(role.id).c_name().to_owned(),
         )),
         name: role.name.to_string(),

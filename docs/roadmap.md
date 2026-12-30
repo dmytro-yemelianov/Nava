@@ -4,7 +4,7 @@
 
 ## Where NetHackED stands
 
-NetHackED 1.0 is an independent reimplementation of NetHack 5.0.1 in Rust. The [parity tables](parity/README.md) compare it with the C source feature by feature, with evidence for every row: of 544 player-visible features, 540 work as in C and 4 are left out by decision.
+NetHackED 1.1 is an independent reimplementation of NetHack 5.0.1 in Rust. The [parity tables](parity/README.md) compare it with the C source feature by feature, with evidence for every row: of 544 player-visible features, 540 work as in C and 4 are left out by decision.
 
 The work started from the 2026-10-05 baseline, when 542 features were audited:
 
@@ -67,6 +67,7 @@ The initial counts above are historical. The checked-in parity summary has chang
 | v0.19.0 | M8c the end and the bones ([PR #99](https://github.com/dmytro-yemelianov/NetHackED/pull/99)): C's questions before the end, the tombstone, the points and the list of scores; bones, in place of our own; the explore mode and the tutorial; brief effects on the map; the rest of the cursor's keys; more options of the screen; the hero's name on the page. M8 is complete. Parity 417 → 525 ✅ of 543. |
 | v0.20.0 | M8d NetHack 5.0.1 ([PR #101](https://github.com/dmytro-yemelianov/NetHackED/pull/101)): the functions, tables, texts and level files that 5.0.1 changed; the scenes of C recorded again. Parity stays 525 ✅ of 543. |
 | v1.0.0 | M8e release 1.0 ([PR #103](https://github.com/dmytro-yemelianov/NetHackED/pull/103)): the settings of the interface, `number_pad` and `perm_invent`, the tap, the quest in Ukrainian, `-s`, the monsters' turn. Parity 525 → 540 ✅ of 544. |
+| v1.1.0 | M9a the API and the replay ([plan](superpowers/plans/2026-12-29-m9a-api.md)): a view of the game for the frontends and the world closed to them, the replay in the crate `nethacked-replay`, species as numbers, the maps of a level as arrays, saves and bones about half the size, `nethacked-py` removed. Nothing changes in play; parity stays 540 ✅ of 544. |
 
 ## Milestones
 
@@ -267,14 +268,14 @@ M8e closed the list of what stood between v0.20.0 and 1.0: the settings of the i
 
 ### M9 — Shape of the engine and its data · after 1.0 (owner, 2026-12-26)
 
-The measurements come first, right after v0.20.0 and before 1.0 (owner, 2026-12-28): the speed of a turn, the build, the tests, the largest modules, the repeats, the numbers written in code. They change no code of the game and are in [m9-measurements.md](m9-measurements.md). The plan of M9 is written after 1.0, from them.
+The measurements come first, right after v0.20.0 and before 1.0 (owner, 2026-12-28): the speed of a turn, the build, the tests, the largest modules, the repeats, the numbers written in code. They change no code of the game and are in [m9-measurements.md](m9-measurements.md). The design is [M9](superpowers/specs/2026-12-29-m9-shape-design.md): part A, the API and the replay, is v1.1.0; part B, effects and balance as data, is v1.2.0.
 
-**Goal.** The engine is easier to read, change and extend, and plays exactly as before. Not planned yet; nothing of it starts before M8 is released.
+**Goal.** The engine is easier to read, change and extend, and plays exactly as before. 
 
 Measured 2026-12-26, in `nethacked-sim`: about 1,900 dice rolls with their numbers in the code (C has about 1,970), and 413 of 1,052 files name single objects.
 
 - **Measure first:** the time of a turn, of a save, of the page's load, of a build and of the tests. What is not slow is not made faster.
-- **Architecture:** the engine in smaller crates; doubled code and the detours of the port removed; one clean API for the frontends, MCP and the first-person view; a decision on `nethacked-py`.
+- **Architecture:** the rules stay one crate, since 98% of their lines call each other in a circle (owner, 2026-12-29); the replay of C's traces leaves it; doubled code and the detours of the port removed; one clean API for the frontends, MCP and the first-person view; `nethacked-py` and the Gym environment are removed.
 - **Effects as data:** what an object or a monster gives, resists, teaches and says stands in the tables, so that a common new one needs no code. One group first, the rings; the rest only if it became simpler.
 - **Numbers of balance** (chances, prices, durations) that someone would want to change move into data. A number that belongs to one rule stays beside it, and rules such as prayer and shopkeeping stay code.
 - **Repeated sequences** of the rules become shared parts.

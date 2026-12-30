@@ -153,7 +153,7 @@ async def cargo_runner_function(config: CargoRunnerConfig, builder: Builder) -> 
 
         Args:
             command: One of 'all_gates' (run all standard PR verification gates),
-                     'test' (cargo test --workspace --exclude nethacked-py),
+                     'test' (cargo test --workspace),
                      'clippy' (cargo clippy --workspace --all-targets --locked -- -D warnings),
                      'fmt' (cargo fmt --all --check),
                      'wasm' (cargo build -p nethacked-wasm --target wasm32-unknown-unknown --locked),
@@ -167,17 +167,15 @@ async def cargo_runner_function(config: CargoRunnerConfig, builder: Builder) -> 
         cmd_map = {
             "fmt": "cargo fmt --all --check",
             "clippy": "cargo clippy --workspace --all-targets --locked -- -D warnings",
-            "test": "cargo test --workspace --exclude nethacked-py --locked",
+            "test": "cargo test --workspace --locked",
             "wasm": "cargo build -p nethacked-wasm --target wasm32-unknown-unknown --locked",
-            "nethacked_py": "cargo check -p nethacked-py",
             "doc_links": "bash scripts/check-doc-links.sh",
             "lean": "lake build",
             "all_gates": (
                 "cargo fmt --all --check && "
                 "cargo clippy --workspace --all-targets --locked -- -D warnings && "
-                "cargo test --workspace --exclude nethacked-py --locked && "
+                "cargo test --workspace --locked && "
                 "cargo build -p nethacked-wasm --target wasm32-unknown-unknown --locked && "
-                "cargo check -p nethacked-py && "
                 "bash scripts/check-doc-links.sh && "
                 "lake build"
             ),

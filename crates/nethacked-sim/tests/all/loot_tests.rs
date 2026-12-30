@@ -364,7 +364,7 @@ fn saddled_pony(w: &mut SimulationWorld) -> nethacked_arena::ActorId {
 #[test]
 fn the_traces_of_saddles() {
     for name in ["saddle-take", "saddle-stuck"] {
-        let r = nethacked_sim::oracle::replay_turns(&nethacked_sim::oracle::load(name));
+        let r = nethacked_replay::replay_turns(&nethacked_replay::load(name));
         let end = r.difference.map(|d| d.text).or(r.stopped);
         assert_eq!((end, r.agreed), (None, r.played), "{name}");
         assert!(r.played > 0, "{name}");

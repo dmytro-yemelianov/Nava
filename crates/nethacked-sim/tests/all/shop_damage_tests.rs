@@ -12,8 +12,8 @@ use nethacked_arena::{ActorId, ItemId, ItemLocation};
 use nethacked_core::Reply;
 use nethacked_data::{create_item_record, create_monster_record, ItemKindId as K};
 use nethacked_data::{MonsterSpeciesId as M, RoleId, WornMask};
+use nethacked_replay::{self as oracle, Loader, TraceEvent};
 use nethacked_sim::mon_types::{DoorTools, MMove};
-use nethacked_sim::oracle::{self, Loader, TraceEvent};
 use nethacked_sim::question::PendingQuestion;
 use nethacked_sim::sight::UTrapType;
 use nethacked_sim::{ActionAst, DoorState, SimulationWorld, Tile};
@@ -30,7 +30,7 @@ const GAP: Coord = at(24, 4);
 
 /// The draws of a call in C's order: function, argument, result.
 fn tape(w: &mut SimulationWorld, draws: &[(&str, i64, i64)]) {
-    let draw = |(func, arg, result): &(&str, i64, i64)| nethacked_sim::oracle::Draw {
+    let draw = |(func, arg, result): &(&str, i64, i64)| nethacked_replay::Draw {
         func: (*func).into(),
         args: vec![*arg],
         result: *result,

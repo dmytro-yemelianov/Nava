@@ -9,9 +9,10 @@
 //! See `a_shop_scene_replays_from_its_first_block`, and
 //! `every_new_trace_replay_stops_where_a_card_owns_the_stop` for where each trace stops.
 
-use nethacked_sim::oracle::{
-    self, block_of, hero_diff, hero_fields, level_diff, mon_diff, mon_fields, replay_turns,
-    sq_diff, sq_fields, DiffKind, Fields, Loader, MonLine, StateLine, Trace, TraceEvent,
+use nethacked_replay::{
+    self as oracle, block_of, hero_diff, hero_fields, level_diff, mon_diff, mon_fields,
+    replay_turns, sq_diff, sq_fields, DiffKind, Fields, Loader, MonLine, StateLine, Trace,
+    TraceEvent,
 };
 use nethacked_sim::SimulationWorld;
 use nethacked_types::{Coord, DoorState, Tile};
@@ -472,10 +473,10 @@ fn a_planted_difference_in_a_door_edge_orientation_or_room_number_is_found() {
     let w = end_world("level-door-02");
     let mut doors: Vec<Coord> = (w.level.sq.iter())
         .filter(|(c, _)| {
-            let tile = w.level.get_tile(**c);
+            let tile = w.level.get_tile(*c);
             matches!(tile, Tile::Door { state, .. } if *state != DoorState::NoDoor)
         })
-        .map(|(c, _)| *c)
+        .map(|(c, _)| c)
         .collect();
     doors.sort_by_key(|c| (c.x, c.y));
     let c = *doors.first().expect("a door");

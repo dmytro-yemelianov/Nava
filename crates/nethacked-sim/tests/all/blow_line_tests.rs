@@ -113,7 +113,7 @@ fn an_iron_blow_divides_a_pudding_and_a_wooden_one_does_not() {
         let (lines, _) = blow(&mut w, pudding, true);
         let split = lines.contains(&"The brown pudding divides as you hit it!".to_string());
         assert_eq!(split, divides, "{weapon:?}: {lines:?}");
-        let kind = w.arena.actors[pudding].species.clone();
+        let kind = w.arena.actors[pudding].species;
         let puddings = w.arena.actors.iter().filter(|(_, a)| a.species == kind);
         assert_eq!(puddings.count(), 1 + usize::from(divides), "{weapon:?}");
         // the line of the divide is the line of the blow

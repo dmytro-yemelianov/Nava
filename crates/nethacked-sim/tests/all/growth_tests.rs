@@ -43,7 +43,7 @@ fn every_growth_of_a_pet_by_a_kill_agrees() {
             let [m_id] = gone.as_slice() else {
                 continue; // which newt it was is not known
             };
-            let Some(newt) = nethacked_sim::oracle::mon_by_id(&d.world, *m_id) else {
+            let Some(newt) = nethacked_replay::mon_by_id(&d.world, *m_id) else {
                 continue;
             };
             let pet = the_pet(&d.world);
@@ -178,7 +178,7 @@ fn a_pet_that_kills_grows() {
     let dog = pet(&mut w, "little dog");
     let newt = monster(&mut w, "newt", 12);
     let hp = w.arena.actors[dog].max_hp;
-    let draw = |func: &str, args: Vec<i64>, result| nethacked_sim::oracle::Draw {
+    let draw = |func: &str, args: Vec<i64>, result| nethacked_replay::Draw {
         func: func.into(),
         args,
         result,

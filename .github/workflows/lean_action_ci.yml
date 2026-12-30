@@ -55,6 +55,27 @@ jobs:
           components: clippy
       - uses: Swatinem/rust-cache@v2
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: No shipped build turns the replay's feature on
+        run: |
+          set -eo pipefail
+          for packages in "" "-p nethacked-tui -p nethacked-wasm"; do
+            tree="$(cargo tree --offline --locked -e features,no-dev -i nethacked-sim $packages)"
+            if grep -F 'nethacked-sim feature "oracle"' <<<"$tree"; then
+              echo "the feature oracle is on in the build of: ${packages:-the default members}"
+              exit 1
+            fi
+          done
+      # A build without dev-dependencies: the steps above and below have the feature staging on.
+      - name: No shipped build reaches the agent's world
+        run: |
+          set -eo pipefail
+          packages="-p nethacked-agent -p nethacked-tui -p nethacked-wasm -p nethacked-pack"
+          cargo check --locked $packages --lib --bins
+          tree="$(cargo tree --offline --locked -e features,no-dev -i nethacked-agent $packages)"
+          if grep -F 'nethacked-agent feature "staging"' <<<"$tree"; then
+            echo "the feature staging is on in a shipped build"
+            exit 1
+          fi
 
   test:
     name: cargo test
@@ -63,7 +84,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@1.88.0
       - uses: Swatinem/rust-cache@v2
-      - run: cargo test --workspace --exclude nethacked-py --locked --no-fail-fast
+      - run: cargo test --workspace --locked --no-fail-fast
       - name: Validate, build and simulate example rule pack
         run: |
           cargo run -p nethacked-pack --locked -- validate packs/examples/hard-mode

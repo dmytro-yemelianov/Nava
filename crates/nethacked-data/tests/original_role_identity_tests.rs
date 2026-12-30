@@ -1,5 +1,7 @@
-use nethacked_arena::ActorSpecies;
-use nethacked_data::{ruleset::RoleDef, MonsterSpeciesId as M, RoleId, Ruleset};
+use nethacked_data::{
+    ruleset::{RoleDef, SpeciesKey},
+    MonsterSpeciesId as M, RoleId, Ruleset,
+};
 
 const ROLES: [(RoleId, M); 9] = [
     (RoleId::Archaeologist, M::ARCHEOLOGIST),
@@ -19,7 +21,7 @@ fn nine_source_original_roles_and_legacy_owned_canonical_fallback() {
     for (role, species) in ROLES {
         assert_eq!(
             rs.role(role).unwrap().original_monster,
-            Some(ActorSpecies::Vanilla(species.c_name().into()))
+            Some(SpeciesKey::Vanilla(species.c_name().into()))
         );
         assert_eq!(
             rs.original_monster_for_role(role).unwrap().id,
@@ -85,7 +87,7 @@ fn explicit_custom_override_and_missing_identity_never_infer_names() {
         .find(|d| d.id == RoleId::Healer)
         .unwrap();
     role.name = "Renamed profession".into();
-    role.original_monster = Some(ActorSpecies::Custom("owned original".into()));
+    role.original_monster = Some(SpeciesKey::Custom("owned original".into()));
     rs.reindex();
     assert_eq!(
         rs.original_monster_for_role(RoleId::Healer).unwrap().name,
@@ -96,11 +98,11 @@ fn explicit_custom_override_and_missing_identity_never_infer_names() {
         .iter_mut()
         .find(|d| d.id == RoleId::Healer)
         .unwrap();
-    role.original_monster = Some(ActorSpecies::Vanilla("MISSING".into()));
+    role.original_monster = Some(SpeciesKey::Vanilla("MISSING".into()));
     rs.reindex();
     assert!(rs.original_monster_for_role(RoleId::Healer).is_none());
     assert!(rs
-        .monster_for_species(&ActorSpecies::Custom("healer".into()))
+        .monster_for_species(&SpeciesKey::Custom("healer".into()))
         .is_none());
     rs.roles.retain(|d| d.id != RoleId::Healer);
     rs.reindex();
@@ -117,9 +119,9 @@ fn original_role_schema_describes_exact_optional_species_wire_shape() {
     assert_eq!(variants.len(), 2);
     for (index, key) in ["Vanilla", "Custom"].into_iter().enumerate() {
         let actual = if index == 0 {
-            ActorSpecies::Vanilla("owned-key".into())
+            SpeciesKey::Vanilla("owned-key".into())
         } else {
-            ActorSpecies::Custom("owned-key".into())
+            SpeciesKey::Custom("owned-key".into())
         };
         let expected = if index == 0 {
             serde_json::json!({"Vanilla": "owned-key"})

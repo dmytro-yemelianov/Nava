@@ -1,31 +1,22 @@
 # Status
 
-**v1.0.0 is released** (2026-12-29). Next: the plan of M9, the shape of the engine and its data, from the [measurements](m9-measurements.md).
-Latest release: [v1.0.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.0.0) (M8e, [PR #103](https://github.com/dmytro-yemelianov/NetHackED/pull/103); [plan](superpowers/plans/2026-12-29-m8e-v1.md)). The board below is M8e's.
-The board of M8d is in the git history (`a0e839372`).
+**In flight: M9a, the API and the replay** ([plan](superpowers/plans/2026-12-29-m9a-api.md)), for v1.1.0. The design of M9 is [here](superpowers/specs/2026-12-29-m9-shape-design.md).
+Latest release: [v1.0.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.0.0) (M8e, [PR #103](https://github.com/dmytro-yemelianov/NetHackED/pull/103); [plan](superpowers/plans/2026-12-29-m8e-v1.md)). The board of M8e is in the git history (`1a36917e6`).
 
 | Task | Lane | Model | State | Commit | Note |
 |---|---|---|---|---|---|
-| P | orchestrator | Opus | done | |  |
-| P review | orchestrator | Opus | done | | 54 findings confirmed and put into the plan |
-| R1 | bones | Sonnet | done | `6fc7e5c57` | two true gaps: F89 to U2, F224 to E2 |
-| Q1 | lore | Sonnet | done | `a282f8dbd` | the section common, the legend, the curses and the arrivals are Ukrainian |
-| E0 | rest | Opus | done | `dacaf1b03` | 15 settings, two lists of patterns, every question's default |
-| E3 | beasts | Opus | done | `547424beb` | twelve functions against C, eight differences repaired |
-| K1 | oracle | Opus | done | `a5fbf194f` | the replays see more; no slip of the engine found |
-| Q2 | lore | Sonnet | done | `fd086a3e0` | six roles in Ukrainian, read by an Opus reviewer: 107 corrections |
-| Q3 | book | Sonnet | done | `2cb89126c` | seven roles in Ukrainian, read by an Opus reviewer: about 230 corrections |
-| E1 | rest | Opus | done | `fc0726a96` | names, coins, the hero's recorded sex, questions one after another |
-| E2 | rest | Opus | done | `3f0eceaca` | `^A` and counts in the engine, the cursed book's charge, a game saved at "Die?" |
-| U1 | surface | Sonnet | done | `49e427750` | status in two or three lines, menu colours and symbols, `force_invmenu`, `query_menu` |
-| U2 | surface | Sonnet | done | `49e427750` | defaults, `--More--`, `number_pad`, `perm_invent`, `^A` in both frontends |
-| U3 | surface | Sonnet | done | `49e427750` | the tap, `-s`, the extended log, limits of MCP over HTTP |
-| Y1 | surface | Sonnet | done | | the review's repairs in the frontends |
-| Y2 | rest | Opus | done | `8c0d4dd73` | the review's repairs in the engine |
-| Z1 | sim | Sonnet | done | `c95ba67e4` | version 1.0.0, README, the last leftovers; old saves and bones are refused |
-| V1 | surface | Sonnet | done | `7d2020a59` | the final review's repairs in the frontends |
-| V2 | rest | Opus | done | `b880d9ea4` | the final review's repairs in the engine |
-| V3 | sim | Sonnet | done | `a0cd9451e` | the final review's repairs in the documents |
+| P | orchestrator | Opus | done | | |
+| P review | orchestrator | Opus | done | | 15 findings, all put into the plan |
+| P1 | book | Sonnet | done | `7a7531689` | the Python module and the Gym environment are gone |
+| O1 | oracle | Sonnet | done | `6780b80e9` | the crate `nethacked-replay`; 4793 tests before and after, the replay tables unchanged |
+| W1 | surface | Sonnet | done | `a53b8acce` | `Session::view()`, 149 lines, gives out no world and no engine id |
+| W2 | surface | Sonnet | done | `3ca46043a` | the page and the terminal read the view; the page's JSON is byte for byte the same |
+| I1 | sim | Sonnet | done | `51cc98232` | species are ids; 1560 batch games give the same save |
+| I2 | sim | Sonnet | done | `2b10edfcb` | `Grid<T>`; the same 1560 games; 5732 tests; the benchmark takes about 17% less CPU |
+| W3 | surface | Sonnet | done | `c396db1df` | the world is public only with `staging`; a CI step guards it; 1080 tests of the four crates |
+| S1 | sim | Sonnet | done | `89ceeac36` | the squares as runs, `levels` gone; a 10-level save 1.79 -> 0.88 MB; 5749 tests, 1560 games end in the same world |
+| Final review | orchestrator | Fable | done | `9dc69c9bd` | 1 finding, in the save's runs, repaired with tests |
+| Z1 | sim | Sonnet | done | `2b6a05712` | version 1.1.0; a bot's turn 78 -> 63 µs of CPU; the build after a changed line is no faster |
 
 ## Open, for later milestones
 

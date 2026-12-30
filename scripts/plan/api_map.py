@@ -36,7 +36,7 @@ ENUMS = {
 ENUM_ORDER = ["Command", "PromptKind", "Answer", "ActionAst"]
 SKIP_DIRS = {"target", "node_modules", ".git", "__pycache__"}
 SRC_SUFFIXES = {".rs", ".js", ".mjs", ".html", ".inc"}
-FRONTEND_CRATES = ("nethacked-agent", "nethacked-tui", "nethacked-wasm", "nethacked-py")
+FRONTEND_CRATES = ("nethacked-agent", "nethacked-tui", "nethacked-wasm")
 STRING_FILES = ("nethacked-wasm/src/", "nethacked-agent/src/mcp.rs", "nethacked-agent/src/graphql.rs",
                 "nethacked-agent/src/session.rs", "nethacked-agent/src/rpc.rs", "nethacked-agent/src/jsonrpc.rs")
 GROUP_CAP = 12

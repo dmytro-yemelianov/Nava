@@ -7,8 +7,8 @@ use std::collections::{BTreeMap, BTreeSet};
 use nethacked_arena::ItemLocation;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
 use nethacked_dungeon::RoomType;
+use nethacked_replay::{self as oracle, replay_calls, CallOutcome, CallRet, Trace, TraceEvent};
 use nethacked_sim::mon_types::MmFlags;
-use nethacked_sim::oracle::{self, replay_calls, CallOutcome, CallRet, Trace, TraceEvent};
 use nethacked_sim::{GameEvent, SimulationWorld};
 use nethacked_types::{BranchId, Coord, Tile};
 use rand::SeedableRng;
@@ -411,7 +411,7 @@ fn sokoban_takes_no_giant_at_the_first_try() {
             let mut w = at_level(10, seed);
             (w.current_branch, w.depth) = (branch, 12);
             let mon = w.makemon(None, Some(THERE), MmFlags::NOGRP, &mut Vec::new());
-            let glyph = w.arena.actors[mon.unwrap()].species.clone();
+            let glyph = w.arena.actors[mon.unwrap()].species;
             let def = w
                 .ruleset
                 .monsters

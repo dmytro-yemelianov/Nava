@@ -6,7 +6,7 @@ use nethacked_arena::{ActorId, ActorSpecies, ItemId};
 use nethacked_core::inventory::EncumbranceTier;
 use nethacked_core::Reply;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop, RoleId};
-use nethacked_sim::oracle::TapeMiss;
+use nethacked_replay::TapeMiss;
 use nethacked_sim::spell::{Spell, KEEN};
 use nethacked_sim::{ActionAst, Buc, SimulationWorld};
 use nethacked_types::{Direction, Skill, SkillLevel, TrapType};
@@ -98,7 +98,9 @@ fn a_revived_shapechanger_changes_its_shape_again() {
     let (w, new) = killed_and_revived(M::CHAMELEON);
     assert_eq!(
         w.arena.actors[new].mon.cham,
-        Some(ActorSpecies::Vanilla("CHAMELEON".into()))
+        Some(ActorSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::CHAMELEON
+        ))
     );
 }
 

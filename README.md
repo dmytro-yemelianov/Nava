@@ -11,11 +11,11 @@ NetHackED is a Rust reimplementation of **NetHack** 5.0.1 (derived from its sour
 ![NetHackED in the browser](docs/images/play-pixel.png)
 
 
-**Version 1.0.0.** Of 544 player-visible NetHack 5.0 features audited against the C source, 540 work as in C and 4 are left out by decision. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md). This is an independent port: a difference that no test or trace has met can still be in it.
+**Version 1.1.0.** Of 544 player-visible NetHack 5.0 features audited against the C source, 540 work as in C and 4 are left out by decision. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md). This is an independent port: a difference that no test or trace has met can still be in it.
 
-**Latest release: [v1.0.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.0.0) (M8e).** `number_pad` and the inventory window that stays open (`perm_invent`) work in the terminal and the page, and `O` has the options that change the status line, the colours of menus and the message types. A tap or click on the map does what C's mouse does. `^A` and `^P` behave as C's, `nethacked -s` lists the scores, and the Ukrainian game has the quest, the Wizard's insults and the arrival messages in Ukrainian. Games saved by an earlier version are not supported.
+**Latest release: [v1.1.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.1.0) (M9a, the API and the replay).** Nothing changes in play. A save is about half as big and loads about twice as fast. For programmers: the frontends read a view of the game and can no longer reach the engine's world, the replay of C's traces is the crate `nethacked-replay`, monster species are numbers, the maps of a level are arrays, and `nethacked-py` with the Gym environment is gone.
 
-**What of NetHack 1.0 leaves out:**
+**What of NetHack 1.1 leaves out:**
 
 - The encyclopedia and the rumors are English in the Ukrainian game.
 - Shell escape, suspending the game, the bug report, mail and its scroll.
@@ -25,7 +25,9 @@ NetHackED is a Rust reimplementation of **NetHack** 5.0.1 (derived from its sour
 - C's other menu styles: there is only the full one.
 - The symbol sets (`symset`, `roguesymset`) and the options `runmode`, `msghistory` and `use_inverse`.
 
-**[v0.20.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.20.0) (M8d, NetHack 5.0.1).** The port follows NetHack 5.0.1 in place of 5.0.0 with 30 of its later fixes, and nothing else is new. Among what a player meets: a thrown or swung aklys on its tether, explosions of bags, wands destroyed while they are zapped, wishes counted with the refused ones, questions that name the container, monsters that change shape over water or lava, and three wands that are rarer or commoner. Games saved by an earlier version are not supported.
+**[v1.0.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.0.0) (M8e, release 1.0).** `number_pad` and the inventory window that stays open (`perm_invent`) work in the terminal and the page, and `O` has the options that change the status line, the colours of menus and the message types. A tap or click on the map does what C's mouse does. `^A` and `^P` behave as C's, `nethacked -s` lists the scores, and the Ukrainian game has the quest, the Wizard's insults and the arrival messages in Ukrainian.
+
+**[v0.20.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.20.0) (M8d, NetHack 5.0.1).** The port follows NetHack 5.0.1 in place of 5.0.0 with 30 of its later fixes, and nothing else is new. Among what a player meets: a thrown or swung aklys on its tether, explosions of bags, wands destroyed while they are zapped, wishes counted with the refused ones, questions that name the container, monsters that change shape over water or lava, and three wands that are rarer or commoner.
 
 **[v0.19.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.19.0) (M8c, the end and the bones).** A death or a quit asks what to disclose, draws the tombstone and writes the list of scores (`#` on the start screen). A dead hero's level stays as bones, as in C, for a later hero to find, in the terminal, the page and the APIs. A new player is offered the tutorial, and `!` on the start screen (`-X` in the terminal) begins the explore mode. Blows, rays and explosions show briefly on the map (less motion in the browser turns them off), the cursor takes the keys of C's, `O` has more options of the screen (`color`, `dark_room`, `hilite_pile`, `lit_corridor`, `showdamage`), and the page asks for the hero's name.
 
@@ -39,7 +41,7 @@ Not in it: only the full menu style (C's `menustyle`); `runmode`, `number_pad`, 
 
 **[v0.15.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.15.0) (M7b, characters).** All thirteen roles of NetHack are there. The terminal and the page ask for role, race, gender and alignment as C does, offering only what fits, and any of them can be left to chance. Food is eaten as in C, off the floor first: corpses give what their species conveys, rotten and tainted food harms, a sated hero can choke, and tins are opened by hand, tool or opener, or made with a tinning kit. Lamps, lanterns and candles burn their fuel and go out, and a potion of oil can be lit. A wand of digging digs walls, rock, trees and doors, a hole or a pit downward and a falling rock upward. Artifacts strike by C's rules, give what they give when carried, refuse who may not hold them, and `#invoke` (`M-i`) runs their powers. Every scroll does what C's does, genocide included (`M-g` lists the dead kinds), and detection and `#terrain` are drawn on the map.
 
-Not in it: the page asks for no name and the Python environment cannot choose a character.
+Not in it: the page asks for no name.
 
 **Before it, [v0.14.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.14.0) (M7a)** brought magic: spells, prayer and sacrifice, wands, potions, engraving and the change of form, with spell failure and prayer calculators in the handbook. The game can be won since v0.13.0.
 
@@ -71,7 +73,7 @@ The repository includes a comprehensive, formal architectural reference suite in
 
 3. **[docs/c-to-rust-migration-architecture.md](docs/c-to-rust-migration-architecture.md)**:
    * **Architectural Blueprint**: Eliminating global ambient state (`ga`..`gz`, `sv*`, `u`), transitioning from intrusive pointers (`union vptrs`) to generational handle arenas (`slotmap`), event-driven presentation decoupling, and a single seeded ChaCha8 RNG (cross-platform replay not yet tested).
-   * **Crate Graph**: Multi-crate workspace organization (`nethacked-types`, `nethacked-core`, `nethacked-arena`, `nethacked-data`, `nethacked-dungeon`, `nethacked-lua`, `nethacked-sim`, `nethacked-agent`, `nethacked-tui`, `nethacked-wasm`, plus `nethacked-py`, `nethacked-i18n`, `nethacked-pack` and `nethacked-handbook`).
+   * **Crate Graph**: Multi-crate workspace organization (`nethacked-types`, `nethacked-core`, `nethacked-arena`, `nethacked-data`, `nethacked-dungeon`, `nethacked-lua`, `nethacked-sim`, `nethacked-agent`, `nethacked-tui`, `nethacked-wasm`, plus `nethacked-i18n`, `nethacked-pack`, `nethacked-handbook` and the tests' `nethacked-replay`).
 
 4. **[docs/lean4-verification-guide.md](docs/lean4-verification-guide.md)**:
    * **Verification Reference**: Formal catalog of machine-checked theorems in Lean 4.
@@ -129,16 +131,15 @@ NetHackED/
 │   │                                      # nethacked-benchmark, nethacked-demo, nethacked-bones-server
 │   ├── nethacked-tui/                       # Terminal UI (binary: nethacked)
 │   ├── nethacked-wasm/                      # WebAssembly bindings and browser simulation runner
-│   ├── nethacked-py/                        # PyO3 bindings used by the Gym environment
 │   ├── nethacked-pack/                      # Rule pack format and CLI
 │   ├── nethacked-handbook/                  # Makes the handbook's data from the engine's tables
+│   ├── nethacked-replay/                    # Replays C oracle traces; tests only
 │   └── nethacked-i18n/                      # Localized strings (English, Ukrainian)
-├── python/                                # Gymnasium environment (nethacked_gym), train_reinforce.py, demo_rl.py
 ├── web/                                   # Browser client
 │   ├── index.html                         # Playable client + agent telemetry inspector
 │   ├── handbook/                          # The handbook page and its generated data
 │   ├── benchmark_report.json              # Generated by nethacked-benchmark
-│   ├── policy_weights.json                # Generated by python/train_reinforce.py
+│   ├── policy_weights.json                # Weights of the page's RL bot; no longer made here
 │   └── pkg/                               # wasm-pack output (generated; see below)
 ├── examples/                              # Agent integration examples (mcp_agent_client.py)
 ├── scripts/                               # Repository tooling (check-doc-links.sh)
@@ -159,15 +160,15 @@ lake build
 
 ### 2. Run Rust Unit & Property-Based Tests
 ```bash
-cargo test --workspace --exclude nethacked-py
+cargo test --workspace
 ```
 The `proptest` suite in `crates/nethacked-core/tests/proptest_mechanics.rs` checks the Rust code against properties mirrored by hand from selected Lean theorems.
 
 ### 3. Regenerate Generated Data
 ```bash
 cargo run --release --bin nethacked-benchmark   # writes web/benchmark_report.json (run from the repo root)
-python3 python/train_reinforce.py                   # writes web/policy_weights.json (needs the python/ extras)
 ```
+`web/policy_weights.json`, the weights of the page's RL bot, is no longer made here: its trainer left with the Python environment.
 
 ### 4. Check Documentation Links
 ```bash
@@ -178,7 +179,7 @@ scripts/check-doc-links.sh
 ```bash
 cargo fmt --all --check
 cargo clippy --workspace --all-targets --locked -- -D warnings
-cargo test --workspace --exclude nethacked-py --locked
+cargo test --workspace --locked
 cargo build -p nethacked-wasm --target wasm32-unknown-unknown --locked   # needs: rustup target add wasm32-unknown-unknown
 bash scripts/check-doc-links.sh
 ```

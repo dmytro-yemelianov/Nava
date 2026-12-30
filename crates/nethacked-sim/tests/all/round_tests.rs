@@ -6,7 +6,7 @@ mod walk;
 
 use nethacked_arena::{ActorId, MSpeed};
 use nethacked_data::MonsterSpeciesId as M;
-use nethacked_sim::oracle::Draw;
+use nethacked_replay::Draw;
 use nethacked_sim::{ActionAst, SimulationWorld};
 use walk::{at, room, spawn};
 #[allow(dead_code)]

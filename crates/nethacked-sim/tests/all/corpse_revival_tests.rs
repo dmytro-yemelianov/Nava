@@ -319,7 +319,10 @@ fn carried_and_occupied_complete_ring_placement() {
             .actors
             .iter()
             .find(|(_, a)| {
-                a.species == Some(nethacked_arena::ActorSpecies::Vanilla("TROLL".into()))
+                a.species
+                    == Some(nethacked_arena::ActorSpecies::Vanilla(
+                        nethacked_data::MonsterSpeciesId::TROLL,
+                    ))
             })
             .unwrap()
             .1;
@@ -369,7 +372,10 @@ fn carried_and_occupied_complete_ring_placement() {
             .actors
             .iter()
             .find(|(_, a)| {
-                a.species == Some(nethacked_arena::ActorSpecies::Vanilla("TROLL".into()))
+                a.species
+                    == Some(nethacked_arena::ActorSpecies::Vanilla(
+                        nethacked_data::MonsterSpeciesId::TROLL,
+                    ))
             })
             .unwrap()
             .1;
@@ -755,7 +761,9 @@ fn actual_death_generated_and_wish_revival() {
         let (id, item) = w.arena.items.iter().find(|(_, i)| i.is_corpse()).unwrap();
         assert_eq!(
             item.corpse_species,
-            Some(CorpseSpecies::Vanilla("TROLL".into()))
+            Some(CorpseSpecies::Vanilla(
+                nethacked_data::MonsterSpeciesId::TROLL
+            ))
         );
         let t = *w.object_timers.entries().first().unwrap();
         assert_eq!(

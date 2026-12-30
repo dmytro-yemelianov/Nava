@@ -6,7 +6,7 @@ use nethacked_arena::{ActorId, BillX, ItemId};
 use nethacked_core::Reply;
 use nethacked_dungeon::room::rtype::VAULT;
 use nethacked_i18n::Locale;
-use nethacked_sim::oracle::{self, world_from_trace};
+use nethacked_replay::{self as oracle, world_from_trace};
 use nethacked_sim::{ActionAst, GoldUse, RunMode, SimulationWorld, Tile, COST_CONTENTS};
 use nethacked_types::{Coord, Direction};
 

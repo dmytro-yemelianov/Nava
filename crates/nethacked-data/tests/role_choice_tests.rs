@@ -1,6 +1,7 @@
 //! C's thirteen roles, their `allow` sets and the tables keyed by a role.
 
 use nethacked_data::choice::{CharacterPicks, Pick};
+use nethacked_data::roles::RaceAllowed;
 use nethacked_data::roles::{role_stats, Gender, RaceId, RoleId, ROLES};
 use nethacked_data::ruleset::Ruleset;
 use nethacked_data::{get_pantheon_for_role, role_kits};

@@ -62,7 +62,9 @@ fn two_turns_satisfy_check_pair_and_json_round_trip() {
 fn spawn_jackal(session: &mut AgentSession, coord: Coord) -> nethacked_arena::ActorId {
     let actor = ActorRecord {
         sex: Some(ActorSex::Male),
-        species: Some(ActorSpecies::Vanilla("JACKAL".into())),
+        species: Some(ActorSpecies::Vanilla(
+            nethacked_data::MonsterSpeciesId::JACKAL,
+        )),
         name: "jackal".into(),
         coord,
         hp: 5,

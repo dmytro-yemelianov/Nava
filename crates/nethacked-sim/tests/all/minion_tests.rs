@@ -11,8 +11,10 @@ mod walk;
 use nethacked_arena::{ActorId, Emin};
 use nethacked_core::Reply;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as Pm, Prop, WornMask};
+use nethacked_replay::{
+    self as oracle, replay_calls, CallOutcome, CallRet, Draw, Trace, TraceEvent,
+};
 use nethacked_sim::attributes::Attr;
-use nethacked_sim::oracle::{self, replay_calls, CallOutcome, CallRet, Draw, Trace, TraceEvent};
 use nethacked_sim::question::PendingQuestion;
 use nethacked_sim::SimulationWorld;
 use nethacked_types::{Alignment, Locale};

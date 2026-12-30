@@ -14,7 +14,7 @@ use nethacked_core::{Reply, RunMode};
 use nethacked_data::{ItemKindId as K, Prop, WornMask};
 use nethacked_dungeon::room::rtype::VAULT;
 use nethacked_dungeon::room::{Rect, Room, RoomType};
-use nethacked_sim::oracle::{self, replay_turns};
+use nethacked_replay::{self as oracle, replay_turns};
 use nethacked_sim::question::PendingQuestion;
 use nethacked_sim::{ActionAst, Buc, Coord, SimulationWorld};
 use nethacked_types::{BranchId, Direction, TrapType};

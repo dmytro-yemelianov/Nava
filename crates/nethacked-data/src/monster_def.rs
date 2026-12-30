@@ -1,6 +1,6 @@
 //! Owned definition of a monster species (`MonsterDef`), and the C bits it carries.
 
-use nethacked_arena::{ActorRecord, ActorSex, ActorSpecies};
+use nethacked_arena::{ActorRecord, ActorSex, ActorSpecies, CorpseSpecies};
 use nethacked_types::{Alignment, Attack, Coord, Intrinsics, MResist, MonsterAbility};
 use rand::Rng;
 use serde::{Deserialize, Serialize};
@@ -27,6 +27,24 @@ impl std::ops::BitAnd<u32> for FlagWord {
 
 fn is_zero_weight(value: &u32) -> bool {
     *value == 0
+}
+
+/// Where a definition stands in its rules' monsters. It is no part of what the
+/// definition is, so two places compare equal.
+#[derive(Debug, Clone, Copy)]
+pub struct Slot(pub u16);
+
+impl Default for Slot {
+    /// A definition that is in no rules yet: no monster stands there.
+    fn default() -> Self {
+        Self(u16::MAX)
+    }
+}
+
+impl PartialEq for Slot {
+    fn eq(&self, _: &Self) -> bool {
+        true
+    }
 }
 
 /// Owned definition of a monster species.
@@ -108,6 +126,9 @@ pub struct MonsterDef {
     #[serde(skip)]
     #[cfg_attr(feature = "schema", schemars(skip))]
     pub flags3: FlagWord,
+    /// Its place in the rules' monsters, which `Ruleset::reindex` sets.
+    #[serde(skip)]
+    pub slot: Slot,
 }
 
 fn is_zero_mr(value: &u8) -> bool {
@@ -129,8 +150,16 @@ fn is_default_color(value: &u8) -> bool {
 impl MonsterDef {
     pub fn actor_species(&self) -> ActorSpecies {
         match self.id {
-            Some(id) => ActorSpecies::Vanilla(id.c_name().to_owned()),
-            None => ActorSpecies::Custom(self.name.to_ascii_lowercase()),
+            Some(id) => ActorSpecies::Vanilla(id),
+            None => ActorSpecies::Custom(self.slot.0),
+        }
+    }
+
+    /// The species a corpse of this monster has.
+    pub fn corpse_species(&self) -> CorpseSpecies {
+        match self.id {
+            Some(id) => CorpseSpecies::Vanilla(id),
+            None => CorpseSpecies::Custom(self.slot.0),
         }
     }
 
@@ -254,6 +283,7 @@ impl From<&MonsterArchetype> for MonsterDef {
     fn from(arch: &MonsterArchetype) -> Self {
         let bits = &crate::mflags::SPECIES_BITS[arch.id.index()];
         let mut def = MonsterDef {
+            slot: Slot::default(),
             id: Some(arch.id),
             name: arch.name.to_string(),
             glyph: arch.glyph,

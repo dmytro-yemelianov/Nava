@@ -7,7 +7,7 @@ use nethacked_agent::{
 use nethacked_arena::{CorpseSpecies, ItemId, ItemLocation};
 use nethacked_data::{ItemKindId as K, Prop};
 use nethacked_i18n::Messages;
-use nethacked_sim::oracle::{self, TraceEvent};
+use nethacked_replay::{self as oracle, TraceEvent};
 use nethacked_sim::{ActionAst, Buc, SimulationWorld, WornMask};
 use nethacked_types::{Alignment, DoorState, Locale, Tile};
 
@@ -233,7 +233,9 @@ fn the_whole_pile_comes_in_menu_order() {
 fn a_blind_hero_who_would_feel_a_cockatrice_gets_no_menu() {
     let mut w = hero();
     let corpse = lay(&mut w, 1, K::CORPSE, 0);
-    w.arena.items[corpse].corpse_species = Some(CorpseSpecies::Vanilla("COCKATRICE".into()));
+    w.arena.items[corpse].corpse_species = Some(CorpseSpecies::Vanilla(
+        nethacked_data::MonsterSpeciesId::COCKATRICE,
+    ));
     lay(&mut w, 2, K::DAGGER, 0);
     let mut s = session(w.clone());
     ask(s.command(Command::Pickup, &[]));
@@ -343,7 +345,9 @@ fn a_part_of_the_trolls_corpses_is_not_offered_their_letter() {
             let id = carry(&mut w, 2, kind);
             w.arena.items[id].obj.invlet = letter;
             if kind == K::CORPSE {
-                let species = CorpseSpecies::Vanilla(species.into());
+                let species = CorpseSpecies::Vanilla(
+                    nethacked_data::MonsterSpeciesId::from_c_name(species).expect("a C species"),
+                );
                 w.arena.items[id].corpse_species = Some(species);
             }
         }

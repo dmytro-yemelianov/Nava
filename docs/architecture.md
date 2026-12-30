@@ -2,15 +2,15 @@
 
 This article is for contributors and engineers reading the repository. It describes how the NetHackED engine is put together today. It compares each part with the NetHack 5.0 C code it is modelled on, and it explains which choices aim to make the engine fast, reliable, compatible and fail-proof. It also lists where NetHackED falls short of NetHack and where it is known to diverge from it.
 
-The content and size figures describe v1.0.0; the timings of §5 were measured on 2026-10-04 (Apple Silicon, Rust 1.88.0). References to NetHack C use paths inside the local `NetHack-5.0.1/` reference tree. That tree is git-ignored, so those paths are written as code, not links.
+The content figures describe v1.1.0 and the size figures v1.0.0; the timings of §5 were measured on 2026-10-04 (Apple Silicon, Rust 1.88.0). References to NetHack C use paths inside the local `NetHack-5.0.1/` reference tree. That tree is git-ignored, so those paths are written as code, not links.
 
 ---
 
 ## 1. Summary
 
-NetHackED is a Rust reimplementation of a subset of NetHack. The game runs as a deterministic, serializable simulation library. Terminal, web, Python and network frontends all drive that library through one shared command parser.
+NetHackED is a Rust reimplementation of a subset of NetHack. The game runs as a deterministic, serializable simulation library. Terminal, web and network frontends all drive that library through one shared command parser.
 
-The workspace has 14 crates with about 354,000 lines of Rust in their `src/` folders (tables generated from C included). A separate Lean 4 project (`NetMechanics/`, 44 modules, 518 theorems, no `sorry`) holds simplified models of selected mechanics, and Rust property tests mirror a selection of them.
+The workspace has 13 crates with about 353,000 lines of Rust in their `src/` folders (tables generated from C included). A separate Lean 4 project (`NetMechanics/`, 44 modules, 518 theorems, no `sorry`) holds simplified models of selected mechanics, and Rust property tests mirror a selection of them.
 
 The content has C's 383 monster species, 440 object types and 33 artifacts as data, its dungeon and level files, and all thirteen roles. Of 544 audited features, 540 work as in C and 4 are left out by decision (see [parity/](parity/README.md)). Since v0.13.0 the game can be won. Known divergences are documented in the mechanics spec.
 
@@ -53,7 +53,6 @@ graph TD
     agent[nethacked-agent<br/>command parser, MCP, JSON-RPC, GraphQL, bones, benchmark]
     tui[nethacked-tui<br/>terminal binary]
     wasm[nethacked-wasm<br/>browser API]
-    py[nethacked-py<br/>PyO3 / Gymnasium]
 
     types --> arena
     types --> core
@@ -71,9 +70,9 @@ graph TD
     sim --> agent
     agent --> tui
     agent --> wasm
-    agent --> py
     data --> pack[nethacked-pack<br/>rule pack format and CLI]
     sim --> handbook[nethacked-handbook<br/>the handbook's data]
+    sim --> replay[nethacked-replay<br/>the replay of C traces, tests only]
 ```
 
 | Crate | Lines | Role |
@@ -89,14 +88,14 @@ graph TD
 | [nethacked-agent](../crates/nethacked-agent/src/) | 20,905 | Shared command parser, sessions, MCP / JSON-RPC / GraphQL servers, bones server and client, benchmark arena, 6 binaries |
 | [nethacked-tui](../crates/nethacked-tui/src/main.rs) | 5,767 | `nethacked` terminal binary (crossterm) |
 | [nethacked-wasm](../crates/nethacked-wasm/src/lib.rs) | 3,736 | `wasm-bindgen` API used by `web/index.html` |
-| [nethacked-py](../crates/nethacked-py/src/lib.rs) | 1,206 | PyO3 extension used by the Gymnasium environment |
 | [nethacked-pack](../crates/nethacked-pack/src/) | 2,937 | The rule pack format and the `nethacked-pack` CLI |
 | [nethacked-handbook](../crates/nethacked-handbook/src/) | 966 | Makes the data of the handbook (`web/handbook/data`) from the engine's tables and generated levels |
+| [nethacked-replay](../crates/nethacked-replay/src/) | 13,000 | Replays C oracle traces against the engine; a dev-dependency only, and not a default member |
 
 ### 3.2 Layering rules
 
 - **Dependencies point one way:** types → arena/core → dungeon/data → i18n → sim → agent → frontends. `nethacked-i18n` uses `nethacked-data` only as a dev-dependency, for its name-coverage tests. No crate depends on a crate above it.
-- The graph shows only the main edges. The frontends (`nethacked-tui`, `nethacked-wasm`, `nethacked-py`) also depend directly on lower crates such as `nethacked-sim`, `nethacked-core` and `nethacked-types`.
+- The graph shows only the main edges. The frontends (`nethacked-tui`, `nethacked-wasm`) also depend directly on lower crates such as `nethacked-sim`, `nethacked-core` and `nethacked-types`.
 - **`nethacked-core` has no I/O and no RNG.** Its only dependencies are `nethacked-types` and `serde` ([Cargo.toml](../crates/nethacked-core/Cargo.toml)). Every random outcome reaches it as an explicit argument.
 - **Engine crates do no I/O.** A grep for `std::fs`, `std::io` or `File::` in the `src/` of core, sim, dungeon, data, arena and types finds nothing. Files, sockets, terminals and the browser are handled only by the frontends.
 
@@ -104,7 +103,7 @@ graph TD
 
 ```mermaid
 sequenceDiagram
-    participant F as Frontend (TUI / Web / MCP / Gym)
+    participant F as Frontend (TUI / Web / MCP)
     participant P as Command parser (nethacked-agent::commands)
     participant W as SimulationWorld (nethacked-sim)
     participant C as nethacked-core (pure rules)
@@ -234,7 +233,7 @@ The benchmark's AI policies are weak: the mean depth reached is 1.0-2.8 and no p
 
 - **No I/O in the engine.** Stepping touches only memory. Rendering, file writes and network traffic happen outside `step_player_action`.
 - **Compact storage.** Slot maps give O(1) insert, remove and lookup in contiguous storage. Traps and engravings use sparse `HashMap<Coord, _>`. Breadth-first searches use `HashSet`s.
-- **No global locks or ambient state in the engine.** A `SimulationWorld` is a plain value, so many worlds can run side by side in one process. This is what the batch arena and the Python Gymnasium environment rely on.
+- **No global locks or ambient state in the engine.** A `SimulationWorld` is a plain value, so many worlds can run side by side in one process. This is what the batch arena relies on.
 - **Deterministic stepping.** Same seed and same actions give the same result, so a benchmark or training rollout can be reproduced exactly without saving any trace beyond the seed and the action list.
 
 ### 5.3 Performance caveats
@@ -283,11 +282,11 @@ CI ([.github/workflows/lean_action_ci.yml](../.github/workflows/lean_action_ci.y
 | `verify-lean` | `leanprover/lean-action` builds `NetMechanics` |
 | `fmt` | `cargo fmt --all --check` |
 | `clippy` | `cargo clippy --workspace --all-targets --locked -- -D warnings` |
-| `test` | `cargo test --workspace --exclude nethacked-py --locked` |
+| `test` | `cargo test --workspace --locked` |
 | `wasm` | `cargo build -p nethacked-wasm --target wasm32-unknown-unknown --locked` |
 | `docs` | `bash scripts/check-doc-links.sh` |
 
-The toolchain is pinned to Rust 1.88.0 in [rust-toolchain.toml](../rust-toolchain.toml), and CI installs the same version. `Cargo.lock` is committed and every command passes `--locked`. `async-graphql` is pinned to an exact version (`=7.0.2`). `nethacked-py` is left out of the CI test run because it needs a Python to link against.
+The toolchain is pinned to Rust 1.88.0 in [rust-toolchain.toml](../rust-toolchain.toml), and CI installs the same version. `Cargo.lock` is committed and every command passes `--locked`. `async-graphql` is pinned to an exact version (`=7.0.2`).
 
 ### 6.4 Testing in layers
 
@@ -323,7 +322,7 @@ The [formal mechanics spec](formal-mechanics-spec.md#known-divergences-from-neth
 ### 7.3 Structural simplifications
 
 - **Turns.** Each monster has its own movement, set by `mcalcmove` with its random rounding, and the hero's gain follows C's `u_calc_moveamt` ([turns.rs](../crates/nethacked-sim/src/turns.rs)).
-- **RNG streams.** NetHackED does not try to reproduce C's random number stream: it uses ChaCha8 where C uses ISAAC64. Fidelity is at the level of formulas and distributions, and the code aims to draw a random number only where C draws one, with C's bound, and traces recorded from C are replayed against those draws ([oracle/](../crates/nethacked-sim/src/oracle.rs)).
+- **RNG streams.** NetHackED does not try to reproduce C's random number stream: it uses ChaCha8 where C uses ISAAC64. Fidelity is at the level of formulas and distributions, and the code aims to draw a random number only where C draws one, with C's bound, and traces recorded from C are replayed against those draws ([nethacked-replay](../crates/nethacked-replay/src/), with the tape in [oracle.rs](../crates/nethacked-sim/src/oracle.rs)).
 
 ### 7.4 Determinism, replay and save compatibility
 
@@ -344,7 +343,6 @@ The [formal mechanics spec](formal-mechanics-spec.md#known-divergences-from-neth
 |---|---|---|
 | Terminal (`nethacked`) | [nethacked-tui](../crates/nethacked-tui/src/main.rs) | crossterm; pure key handler in [keys.rs](../crates/nethacked-tui/src/keys.rs); `--seed N`; panic hook restores the terminal |
 | Web | [nethacked-wasm](../crates/nethacked-wasm/src/lib.rs) + [web/index.html](../web/index.html), [web/play/](../web/play/) | `wasm-bindgen` API for stepping, rendering and observations; built with `wasm-pack` (see the README) |
-| Python / Gymnasium | [nethacked-py](../crates/nethacked-py/src/lib.rs), [python/nethacked_gym/env.py](../python/nethacked_gym/env.py) | PyO3 environment with action masking; REINFORCE example in [train_reinforce.py](../python/train_reinforce.py) |
 | MCP (stdio) | [mcp.rs](../crates/nethacked-agent/src/mcp.rs) | Tools for observing, stepping and resetting a game |
 | JSON-RPC 2.0 (stdio) | [jsonrpc.rs](../crates/nethacked-agent/src/jsonrpc.rs) | Standard error codes |
 | GraphQL (HTTP) | [graphql.rs](../crates/nethacked-agent/src/graphql.rs) | axum + async-graphql; game state, data tables and step mutations |
@@ -354,6 +352,27 @@ The [formal mechanics spec](formal-mechanics-spec.md#known-divergences-from-neth
 
 The tool, query and mutation names are listed in [agent-and-mcp-integration.md](agent-and-mcp-integration.md).
 
+A frontend holds an `AgentSession`. It acts through the session and reads through `AgentSession::view()` ([view.rs](../crates/nethacked-agent/src/view.rs)), which answers in the hero's terms and gives out no world, arena or engine id:
+
+```rust
+use nethacked_agent::AgentSession;
+use nethacked_sim::ActionAst;
+
+fn main() -> Result<(), String> {
+    let mut session = AgentSession::new(42)?;
+    session.step(ActionAst::Wait)?;
+    let view = session.view();
+    println!("{}", view.map().to_text());
+    println!("{}, turn {}, gold {}", view.hero_name(), view.turn(), view.purse());
+    for row in view.pack() {
+        println!("{}", row.row.text);
+    }
+    Ok(())
+}
+```
+
+The world itself (`world()`, `world_mut()`, `new_with_world`, `reset`) and the `AgentPolicy` trait, whose methods are handed it, are public only with the agent crate's feature `staging`. Tests turn it on in `dev-dependencies` to set up a scene; CI checks the shipped packages without them.
+
 Strings come from [nethacked-i18n](../crates/nethacked-i18n/src/lib.rs): 126 keys, English and Ukrainian, compiled in as `match` tables, with coverage tests. Monster and item names are translated too.
 
 C supports display back ends through one `window_procs` vtable. NetHackED has a separate crate for each frontend, all talking to the same simulation API.
@@ -362,7 +381,7 @@ C supports display back ends through one `window_procs` vtable. NetHackED has a 
 
 ## 9. Limitations and roadmap
 
-### 9.1 Scope of v1.0.0 compared with NetHack 5.0
+### 9.1 Scope of v1.1.0 compared with NetHack 5.0
 
 | | NetHack 5.0 C | NetHackED |
 |---|---:|---:|
@@ -379,14 +398,13 @@ The feature-by-feature status is in [parity/](parity/README.md).
 **Missing or reduced, among others:**
 
 - **Interface parts:** the commands of debug mode (decided: C's developers), shell, suspend, bug report and mail (decided: the system), sounds and the status line's highlights.
-- **Frontends:** in the Python environment a character cannot be chosen, the discrete APPLY action applies the first tool only and READ a spellbook only when there is no scroll; `env.act` takes the rest, counts no step and gives no reward.
 - **Configuration:** the options of the game are set in the menu of `O` and kept for the next game (the terminal in a file of its data folder, the page in the browser); there is no `nethackrc`.
 - **Options of C's screen:** only the full menu style (`menustyle`); `altmeta` does not change how keys are read.
 - **Languages:** the encyclopedia and the rumors are English in both languages.
 
 ### 9.2 Next
 
-v1.0.0 closes M8; what comes after it (M9, the shape of the engine) is in the [roadmap](roadmap.md).
+v1.0.0 closed M8, and v1.1.0 is the first part of M9, the shape of the engine: the API and the replay. What comes after it is in the [roadmap](roadmap.md).
 
 ### 9.3 Rule packs
 

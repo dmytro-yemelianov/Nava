@@ -51,7 +51,7 @@ impl WasmGameSession {
     /// The host's zone ahead of UTC, in seconds, beside the local time it gives.
     #[wasm_bindgen(js_name = setUtcOffset)]
     pub fn set_utc_offset(&mut self, seconds: i32) {
-        self.session.world_mut().set_utc_offset(seconds.into());
+        self.session.set_utc_offset(seconds.into());
     }
 
     /// The tombstone year, the date (yyyymmdd) and the record file's text

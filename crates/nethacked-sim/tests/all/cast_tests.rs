@@ -12,8 +12,8 @@ mod walk;
 use c_attack::call_attack;
 use nethacked_arena::{ActorId, ItemId, MSpeed};
 use nethacked_data::{ItemKindId, MonsterSpeciesId};
+use nethacked_replay::{self as oracle, replay_calls, CallOutcome, CallRet, Draw};
 use nethacked_sim::mon_types::MAttk;
-use nethacked_sim::oracle::{self, replay_calls, CallOutcome, CallRet, Draw};
 use nethacked_sim::SimulationWorld;
 use nethacked_types::{Attack, AttackType, Coord, Locale};
 

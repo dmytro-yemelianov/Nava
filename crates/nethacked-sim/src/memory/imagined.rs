@@ -5,6 +5,7 @@ use std::collections::HashSet;
 
 use nethacked_arena::{ActorId, ActorSex, ItemId, MApType};
 use nethacked_data::{ItemKindId as K, MonsterDef, MonsterSpeciesId, ObjIdx};
+use nethacked_dungeon::Squares;
 use nethacked_dungeon::{Posed, Shown};
 use nethacked_types::Coord;
 
@@ -28,7 +29,7 @@ impl SimulationWorld {
     /// `spotted` are of [`Self::compute_perception`].
     // C: allmain.c moveloop_core; display.c see_monsters, see_objects,
     // see_traps, swallowed
-    pub(super) fn imagine_the_map(&mut self, seen: &HashSet<Coord>, spotted: &HashSet<ActorId>) {
+    pub(super) fn imagine_the_map(&mut self, seen: &Squares, spotted: &HashSet<ActorId>) {
         self.level.shown.clear();
         if !self.hallucination() {
             self.level.imagined_objects.clear();
@@ -41,7 +42,7 @@ impl SimulationWorld {
             return self.imagine_the_engulfer();
         }
         let mut piles: Vec<_> = self.floor_piles().into_keys().collect();
-        piles.retain(|at| seen.contains(at));
+        piles.retain(|at| seen.contains(*at));
         piles.sort_by_key(|c| (c.y, c.x));
         for at in piles {
             let looks = self.imagined_object(at);
@@ -62,7 +63,7 @@ impl SimulationWorld {
         for mon in monsters {
             let at = self.arena.actors[mon].coord;
             let plays = self.arena.actors[mon].mon.m_ap_type == MApType::Object;
-            let plays = plays && seen.contains(&at) && self.disguise_in_sight(mon).is_some();
+            let plays = plays && seen.contains(at) && self.disguise_in_sight(mon).is_some();
             let looks = match plays {
                 true => Some(self.imagined_mimic(mon, at)),
                 false => self.imagined_monster(mon),
@@ -87,13 +88,13 @@ impl SimulationWorld {
 
     /// The squares where she sees the tail of the long worm `mon`.
     // C: display.c newsym (worm_tail)
-    fn tail_in_sight(&self, mon: ActorId, seen: &HashSet<Coord>) -> Vec<Coord> {
+    fn tail_in_sight(&self, mon: ActorId, seen: &Squares) -> Vec<Coord> {
         let m = &self.arena.actors[mon];
         if m.mon.wormno == 0 || !self.canseemon(m) {
             return Vec::new();
         }
         let segments = self.worms.segments[usize::from(m.mon.wormno)].iter();
-        let tail = segments.skip(1).filter(|c| c.x != 0 && seen.contains(c));
+        let tail = segments.skip(1).filter(|c| c.x != 0 && seen.contains(**c));
         tail.copied().collect()
     }
 

@@ -1,7 +1,7 @@
 [package]
 name = "nethacked-agent"
 license = "NGPL"
-version = "1.0.0"
+version = "1.1.0"
 authors = ["Dmytro Yemelianov (Emelyanov)"]
 edition = "2021"
 description = "Agent interfaces for NetHackED: Model Context Protocol (MCP) server, JSON-RPC, and structured LLM observations"
@@ -29,9 +29,15 @@ async-graphql-derive = "=7.0.2"
 async-graphql-parser = "=7.0.2"
 async-graphql-value = "=7.0.2"
 
+[features]
+# The session's world, for tests that set up a scene. No shipped build turns it on.
+staging = []
+
 [dev-dependencies]
+nethacked-agent = { path = ".", features = ["staging"] }
 # C oracle traces for the ending tests; never in the non-test build.
 nethacked-sim = { path = "../nethacked-sim", features = ["oracle"] }
+nethacked-replay = { path = "../nethacked-replay" }
 
 [[bin]]
 name = "nethacked-mcp"
