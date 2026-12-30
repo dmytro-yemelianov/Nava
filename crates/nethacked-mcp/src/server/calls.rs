@@ -4,6 +4,8 @@ use serde_json::{json, Map, Value};
 
 use super::games::Games;
 use super::tools;
+use crate::player::Performed;
+use crate::tape::Op;
 use crate::Turn;
 
 const OVER: &str = "The game is over.";
@@ -61,6 +63,10 @@ impl Games {
                 Ok(json!({ "game": id, "messages": lines }))
             }
             "set_option" => self.set_option(args),
+            "branch_game" => {
+                let turn = args.get("turn").and_then(Value::as_u64).unwrap_or_default();
+                value(&self.branch(text(args, "game"), turn)?)
+            }
             "list_games" => Ok(self.list()),
             "stage" => self.stage(args),
             "inspect_tile" => self.inspect_tile(args),
@@ -70,19 +76,28 @@ impl Games {
 
     fn play(&mut self, name: &str, args: &Args) -> Result<Value, String> {
         let id = text(args, "game");
-        self.get(id)?;
-        self.before_play(id);
-        let seat = &mut self.get(id)?.seat;
-        let mut turn = match name {
+        let op = match name {
             "command" => {
                 let count = args.get("count").and_then(Value::as_u64);
-                let count = count.map(|n| u32::try_from(n).unwrap_or(u32::MAX));
-                let menu = args.get("menu").and_then(Value::as_bool);
-                let command = text(args, "command");
-                seat.command(command, count, menu.unwrap_or(false), &answers(args))
+                Op::Command {
+                    name: text(args, "command").to_string(),
+                    count: count.map(|n| u32::try_from(n).unwrap_or(u32::MAX)),
+                    menu: args
+                        .get("menu")
+                        .and_then(Value::as_bool)
+                        .unwrap_or_default(),
+                    answers: answers(args),
+                }
             }
-            _ => seat.answer(&answers(args)),
+            _ => Op::Answer {
+                answers: answers(args),
+            },
         };
+        let (done, warning) = self.act(id, op)?;
+        let Performed::Turn(mut turn) = done else {
+            return Err("the game gave no turn".into());
+        };
+        turn.messages.extend(warning);
         self.after_play(id, &mut turn)?;
         value(&turn)
     }
@@ -110,28 +125,38 @@ impl Games {
     }
 
     fn discoveries(&mut self, id: &str) -> Result<Value, String> {
-        let rows = self.get(id)?.seat.discoveries();
+        let (done, _) = self.act(id, Op::Discoveries)?;
+        let Performed::Other(rows) = done else {
+            return Err("the game gave no rows".into());
+        };
         // to see the list is to have seen what is in it
         self.write(id)?;
-        Ok(json!({ "game": id, "rows": without(rows, "number") }))
+        Ok(json!({ "game": id, "rows": without(rows?, "number") }))
     }
 
     fn set_option(&mut self, args: &Args) -> Result<Value, String> {
         let id = text(args, "game");
-        let game = self.get(id)?;
-        if game.meta.over {
+        if self.get(id)?.meta.over {
             return Err(OVER.into());
         }
-        let outcome = game.session().set_named_option(text(args, "option"));
-        if !outcome.accepted {
+        let option = text(args, "option").to_string();
+        let (done, warning) = self.act(id, Op::Option { option })?;
+        let Performed::Other(set) = done else {
+            return Err("the option was not set".into());
+        };
+        let set = set?;
+        let mut said: Vec<Value> = set["messages"].as_array().cloned().unwrap_or_default();
+        if set["accepted"] != true {
             // C refuses some without a word, such as one of the start in play
-            return Err(match outcome.messages.is_empty() {
+            let said: Vec<&str> = said.iter().filter_map(Value::as_str).collect();
+            return Err(match said.is_empty() {
                 true => "The game does not take this option now.".into(),
-                false => outcome.messages.join("\n"),
+                false => said.join("\n"),
             });
         }
         self.write(id)?;
-        Ok(json!({ "game": id, "messages": outcome.messages }))
+        said.extend(warning.map(Value::from));
+        Ok(json!({ "game": id, "messages": said }))
     }
 
     fn list(&mut self) -> Value {
@@ -139,10 +164,16 @@ impl Games {
         let games = games.into_iter().map(|(id, filed)| {
             let meta = self.current(&id).or(filed);
             match meta {
-                Some(m) => json!({
-                    "game": id, "name": m.name, "role": m.role, "turn": m.turn,
-                    "place": m.place, "pack": m.pack, "over": m.over,
-                }),
+                Some(m) => {
+                    let mut line = json!({
+                        "game": id, "name": m.name, "role": m.role, "turn": m.turn,
+                        "place": m.place, "pack": m.pack, "over": m.over,
+                    });
+                    if let Some(of) = m.branch {
+                        line["branch"] = json!(of);
+                    }
+                    line
+                }
                 None => json!({ "game": id, "broken": true }),
             }
         });
@@ -152,10 +183,12 @@ impl Games {
     fn stage(&mut self, args: &Args) -> Result<Value, String> {
         let id = text(args, "game");
         let scene = args.get("stage").map(Value::to_string).unwrap_or_default();
-        let game = self.get(id)?;
-        game.session().stage(&scene)?;
-        game.seat.ask_again();
-        let turn = game.seat.observe();
+        let (done, warning) = self.act(id, Op::Stage { scene })?;
+        let mut turn = match done {
+            Performed::Turn(turn) => turn,
+            Performed::Other(refused) => return Err(refused.err().unwrap_or_default()),
+        };
+        turn.messages.extend(warning);
         self.write(id)?;
         value(&turn)
     }

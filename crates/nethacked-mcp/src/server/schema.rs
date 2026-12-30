@@ -112,6 +112,10 @@ fn ask() -> Value {
     )
 }
 
+fn branch() -> Value {
+    object(json!({ "game": of("string"), "turn": of("integer") }), &[])
+}
+
 /// The reply of a turn.
 pub(crate) fn turn() -> Value {
     let outcomes = ["done", "ask", "refused", "saved", "ended"];
@@ -132,8 +136,9 @@ pub(crate) fn turn() -> Value {
             "ask": ask(),
             "state": state(),
             "end": end,
+            "branch": branch(),
         }),
-        &["ask", "end"],
+        &["ask", "end", "branch"],
     )
 }
 
@@ -168,9 +173,11 @@ pub(crate) fn games() -> Value {
         json!({
             "game": of("string"), "name": of("string"), "role": of("string"),
             "turn": of("integer"), "place": of("string"), "pack": or_null("string"),
-            "over": of("boolean"), "broken": of("boolean"),
+            "over": of("boolean"), "broken": of("boolean"), "branch": branch(),
         }),
-        &["name", "role", "turn", "place", "pack", "over", "broken"],
+        &[
+            "name", "role", "turn", "place", "pack", "over", "broken", "branch",
+        ],
     );
     object(json!({ "games": list(game) }), &[])
 }

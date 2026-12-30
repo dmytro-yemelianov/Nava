@@ -43,17 +43,22 @@ fn headers(folder: &Path) -> BTreeMap<String, String> {
     entries.filter_map(read).collect()
 }
 
+/// What [`sync`] gave a game: each file by `bonesid`, or `None` where another game took it.
+pub type BonesGiven = Vec<(String, Option<String>)>;
+
 /// Keeps what the game made and took, then brings it level with the folder: another game
 /// may have taken a file or made one. It runs before every command, for C opens a bones
-/// file when the level is made (bones.c getbones).
+/// file when the level is made (bones.c getbones). What it gave is told, for a recording.
 // decided: two games that reach one level within one command can both load its bones
-pub fn sync(session: &mut AgentSession, dir: &Path) {
+pub fn sync(session: &mut AgentSession, dir: &Path) -> BonesGiven {
     keep(session, dir);
+    let mut given = BonesGiven::new();
     let folder = folder(dir).join(session.bones_ruleset());
     let found = headers(&folder);
     for id in session.held_bones() {
         if !found.contains_key(&id) {
             session.sync_bones(&id, None);
+            given.push((id, None));
         }
     }
     // only a new file, or one with another first line, is read whole
@@ -63,8 +68,10 @@ pub fn sync(session: &mut AgentSession, dir: &Path) {
         }
         if let Ok(file) = std::fs::read_to_string(folder.join(id)) {
             session.sync_bones(id, Some(&file));
+            given.push((id.clone(), Some(file)));
         }
     }
+    given
 }
 
 /// Writes `file` where no file is, whole or not at all.

@@ -1,8 +1,10 @@
 //! The server around the seat: the games of a directory, the rule packs, and the tools a
 //! client calls. No protocol: see [`crate::protocol`].
 
+mod branch;
 mod calls;
 mod games;
+mod load;
 mod new_game;
 mod packs;
 mod schema;

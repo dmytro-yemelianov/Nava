@@ -29,6 +29,8 @@ pub mod getpos_keys;
 mod here;
 pub mod host_store;
 mod host_time;
+#[cfg(not(target_arch = "wasm32"))]
+pub use host_time::{host_zone, local_now};
 pub mod jsonrpc;
 pub mod kept;
 pub mod keymap;

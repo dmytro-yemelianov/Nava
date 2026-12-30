@@ -8,9 +8,14 @@ mod bones;
 mod files;
 mod record;
 
-pub use bones::{folder as bones_folder, keep as keep_bones, make_room, sync as sync_bones};
+pub use bones::{
+    folder as bones_folder, keep as keep_bones, make_room, sync as sync_bones, BonesGiven,
+};
 pub use files::{safe_name, write_game, write_whole};
-pub use record::{append_xlog, keep_end, read_record, record_path, set_end_context, update_record};
+pub use record::{
+    append_xlog, keep_end, read_record, record_path, set_end_context, set_end_context_at,
+    update_record,
+};
 
 /// [`data_dir`] as a function of the variables `var` gives, on Windows or elsewhere.
 pub fn data_dir_from(windows: bool, var: impl Fn(&str) -> Option<OsString>) -> PathBuf {
