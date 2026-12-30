@@ -6,8 +6,8 @@
 |---|---|---|---|
 | 1 | A1 the player's seat | `api` | merged |
 | 1 | A2 GraphQL goes | `sim` | merged |
-| 2 | A3 the server: games by id, both revisions of MCP | `api` | running |
-| 3 | A4 the recording | `api` | waits for A3 |
+| 2 | A3 the server: games by id, both revisions of MCP | `api` | merged |
+| 3 | A4 the recording | `api` | running |
 | 3 | A5 the programs in the release | `sim` | merged; trial run on GitHub |
 | 4 | Z1 version 1.3.0 | `sim` | waits for the gate |
 

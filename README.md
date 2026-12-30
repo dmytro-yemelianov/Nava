@@ -128,8 +128,9 @@ NetHackED/
 │   ├── nethacked-lua/                       # Lua 5.4 interpreter for the level files
 │   ├── nethacked-sim/                       # Seeded simulation world, AI, containers, altars
 │   ├── nethacked-core/                      # Rust mirror of modeled mechanics + proptests
-│   ├── nethacked-agent/                     # Agent session, MCP / JSON servers, bones server
-│   │   └── src/bin/                       # nethacked-mcp, nethacked-jsonrpc,
+│   ├── nethacked-mcp/                       # MCP server: a game from the player's seat
+│   ├── nethacked-agent/                     # Agent session, JSON server, bones server
+│   │   └── src/bin/                       # nethacked-jsonrpc,
 │   │                                      # nethacked-benchmark, nethacked-demo, nethacked-bones-server
 │   ├── nethacked-tui/                       # Terminal UI (binary: nethacked)
 │   ├── nethacked-wasm/                      # WebAssembly bindings and browser simulation runner
@@ -195,7 +196,7 @@ Releases made after 1.2.0 carry `nethacked` (the game, in a terminal) and `netha
 
 **macOS** does not know who made these programs: they are not signed by an Apple developer and not notarized. If it says that it cannot check them for malicious software, or that the developer cannot be verified, and you trust the archive (compare its sum), run `xattr -d com.apple.quarantine nethacked nethacked-mcp` in its folder, or choose "Open Anyway" in System Settings, Privacy & Security, after the first try.
 
-**Windows:** without `HOME` or `XDG_DATA_HOME` set, the game keeps its saves in `.local\share\nethacked` under the folder you start it from.
+**Windows:** the games, saves and scores are kept in `%LOCALAPPDATA%\nethacked`.
 
 ### 1. Play in Web Browser (WebAssembly Terminal)
 **Play online:** https://dmytro-yemelianov.github.io/NetHackED/ — rule pack manager: https://dmytro-yemelianov.github.io/NetHackED/packs.html
@@ -248,10 +249,11 @@ claude mcp add nethacked -- "$PWD/target/release/nethacked-mcp"
 ```
 Other clients take the same path as the `command` of a stdio server.
 
-* Discover and call tools: `nethacked_get_observation`, `nethacked_step`, `nethacked_inspect_tile`, `nethacked_render_map`, `nethacked_reset_game`, `nethacked_get_roles`, `nethacked_reset_with_character`, `nethacked_get_inventory`, `nethacked_get_discoveries`.
-* The handbook's data (spoilers) are MCP resources, `nethacked://handbook/...`.
-* JSON-RPC 2.0 compliant: standard error codes, no reply to notifications, `ping` supported.
-* `--seed <n>` or `NETHACKED_SEED` sets the first game's seed (default 42).
+* A model plays from the player's seat: the commands a player types, the questions the game asks, and only what the hero sees and knows. Tools: `new_game`, `command`, `answer`, `observe`, `look_at`, `inventory`, `discoveries`, `messages`, `set_option`, `list_games`.
+* Each game has an id and is kept on disk: it goes on after the server stops. `new_game` takes a seed, a character, options and a rule pack.
+* The handbook's data (spoilers) are MCP resources, `nethacked://handbook/...`; `nethacked://commands.json` says what each command does.
+
+The [guide](docs/agent-and-mcp-integration.md) tells the tools and their replies.
 
 **Over HTTP.** Stdio is the default. `--http` serves MCP's Streamable HTTP transport instead, at `http://127.0.0.1:4001/mcp`:
 ```bash
@@ -263,10 +265,10 @@ claude mcp add --transport http nethacked http://127.0.0.1:4001/mcp
 # if the server was started with NETHACKED_TOKEN set (Claude Code stores the header in its configuration):
 claude mcp add --transport http nethacked http://127.0.0.1:4001/mcp --header "Authorization: Bearer $NETHACKED_TOKEN"
 ```
-* One process holds one game: every client plays it, and `initialize` does not reset it. No session id is given out.
+* Clients share the games of the server: who gives the id of a game plays it.
 * At most 64 connections are served at once (the next waits), and one the server has sent nothing to for 30 seconds is closed: a request that does not end, a reply nobody reads, an idle client.
 * A POST takes one JSON-RPC message of at most 64 KiB. A request is answered with JSON (no SSE), a notification or a response with 202; GET and DELETE are 405.
-* Protocol versions `2025-11-25`, `2025-06-18` and `2025-03-26` (stdio also `2024-11-05`).
+* Protocol versions `2026-07-28`, `2025-11-25`, `2025-06-18` and `2025-03-26` (stdio also `2024-11-05`).
 * `--bind <addr>` or `NETHACKED_BIND` changes the address (the flag wins). With `NETHACKED_TOKEN` set, every request needs `Authorization: Bearer <token>`; without it, the server refuses to start on an address that is not loopback.
 * A request whose `Origin` header names neither a loopback host nor the host of the bind address is refused (403), against DNS rebinding. The server speaks plain HTTP: beyond localhost, put it behind a TLS proxy or a tunnel.
 

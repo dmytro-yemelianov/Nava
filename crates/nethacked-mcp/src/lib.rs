@@ -1,15 +1,27 @@
-//! A game of NetHackED from the player's seat: the commands, the questions and the knowledge
-//! a player has, in the shape the server gives a client. No protocol, no files.
+//! NetHackED from the player's seat, and the MCP server over it.
 //!
-//! [`Seat`] drives [`nethacked_agent::AgentSession::command`], as the page and the terminal
-//! do. It holds no rule and no text of the game; its own words say only how to answer and
-//! why a call was not taken.
+//! [`Seat`] is one game: the commands, the questions and the knowledge a player has. It
+//! drives [`nethacked_agent::AgentSession::command`], as the page and the terminal do, and
+//! holds no rule and no text of the game. [`Games`] keeps the seats of a directory, and
+//! [`protocol`] and [`http`] give them to a client.
 
 mod ask;
 mod flow;
+mod headers;
+mod held;
+pub mod http;
+mod http_gate;
+pub mod protocol;
 mod reading;
+mod resources;
+mod run;
 mod seat;
+mod server;
+mod thread;
 mod turn;
 
+pub use held::Held;
+pub use run::{run_http, run_stdio};
 pub use seat::Seat;
+pub use server::{Config, Games, Packs};
 pub use turn::{Ask, AskKind, Choice, End, Outcome, Square, State, Turn, Window};

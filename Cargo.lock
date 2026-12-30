@@ -620,6 +620,7 @@ name = "nethacked-agent"
 version = "1.2.0"
 dependencies = [
  "axum",
+ "libc",
  "nethacked-agent",
  "nethacked-arena",
  "nethacked-core",
@@ -719,12 +720,17 @@ version = "1.2.0"
 name = "nethacked-mcp"
 version = "1.2.0"
 dependencies = [
+ "axum",
+ "libc",
  "nethacked-agent",
  "nethacked-data",
+ "nethacked-pack",
  "nethacked-sim",
  "nethacked-types",
+ "rand 0.8.8",
  "serde",
  "serde_json",
+ "tokio",
 ]
 
 [[package]]
@@ -1377,6 +1383,7 @@ dependencies = [
  "libc",
  "mio",
  "pin-project-lite",
+ "signal-hook-registry",
  "socket2",
  "tokio-macros",
  "windows-sys 0.61.2",

@@ -85,7 +85,8 @@ graph TD
 | [nethacked-i18n](../crates/nethacked-i18n/src/lib.rs) | 53,247 | English and Ukrainian strings, `t(key, locale)` |
 | [nethacked-lua](../crates/nethacked-lua/src/lib.rs) | 4,905 | A Lua 5.4 interpreter for C's level files over a host type; no dependencies, no I/O; the engine runs `dungeon.lua` and the level files through it |
 | [nethacked-sim](../crates/nethacked-sim/src/) | 204,051 | `SimulationWorld`, action dispatch, monster AI, turn processing, level persistence, bones |
-| [nethacked-agent](../crates/nethacked-agent/src/) | 20,905 | Shared command parser, sessions, MCP / JSON-RPC servers, bones server and client, benchmark arena, 6 binaries |
+| [nethacked-agent](../crates/nethacked-agent/src/) | 20,905 | Shared command parser, sessions, the JSON-RPC server, bones server and client, benchmark arena, 5 binaries |
+| [nethacked-mcp](../crates/nethacked-mcp/src/) | 3,000 | The MCP server: the player's seat, the games of a directory, the protocol |
 | [nethacked-tui](../crates/nethacked-tui/src/main.rs) | 5,767 | `nethacked` terminal binary (crossterm) |
 | [nethacked-wasm](../crates/nethacked-wasm/src/lib.rs) | 3,736 | `wasm-bindgen` API used by `web/index.html` |
 | [nethacked-pack](../crates/nethacked-pack/src/) | 2,937 | The rule pack format and the `nethacked-pack` CLI |
@@ -262,8 +263,8 @@ None of these has been a bottleneck at the current content size. They are the fi
 
 ### 6.2 Protocol and server hardening
 
-- **JSON-RPC 2.0 and MCP** ([rpc.rs](../crates/nethacked-agent/src/rpc.rs), [jsonrpc.rs](../crates/nethacked-agent/src/jsonrpc.rs), [mcp.rs](../crates/nethacked-agent/src/mcp.rs)) use the standard error codes -32700, -32600, -32601 and -32602. Handlers return `Err((code, msg))` rather than panicking. The stdio line reader ([stdio.rs](../crates/nethacked-agent/src/stdio.rs)) reports invalid UTF-8 as an error instead of aborting. [protocol_tests.rs](../crates/nethacked-agent/tests/protocol_tests.rs) has 17 tests for this.
-- **MCP over HTTP** ([mcp/http.rs](../crates/nethacked-agent/src/mcp/http.rs)) caps request bodies at 64 KiB.
+- **JSON-RPC 2.0 and MCP** ([rpc.rs](../crates/nethacked-agent/src/rpc.rs), [jsonrpc.rs](../crates/nethacked-agent/src/jsonrpc.rs), [protocol.rs](../crates/nethacked-mcp/src/protocol.rs)) use the standard error codes -32700, -32600, -32601 and -32602. Handlers return `Err((code, msg))` rather than panicking. The stdio line reader ([stdio.rs](../crates/nethacked-agent/src/stdio.rs)) reports invalid UTF-8 as an error instead of aborting. [protocol_tests.rs](../crates/nethacked-agent/tests/protocol_tests.rs) has 17 tests for this.
+- **MCP over HTTP** ([http.rs](../crates/nethacked-mcp/src/http.rs)) caps request bodies at 64 KiB.
 - **Bones server** ([bones/server.rs](../crates/nethacked-agent/src/bones/server.rs)) has these limits:
   - 64 KiB body limit
   - hero names of 1-32 characters, killer text of at most 64 characters
@@ -332,7 +333,7 @@ The [formal mechanics spec](formal-mechanics-spec.md#known-divergences-from-neth
 
 ### 7.5 One parser for every frontend
 
-[commands.rs](../crates/nethacked-agent/src/commands.rs) is the single place where text and keys become `ActionAst`. It accepts direction names and vi-keys and enforces the wish-length limit. MCP, JSON-RPC and WASM all use it, so the same command means the same thing in every frontend.
+[commands.rs](../crates/nethacked-agent/src/commands.rs) is the single place where text and keys become `ActionAst`. It accepts direction names and vi-keys and enforces the wish-length limit. JSON-RPC and WASM use it, so the same command means the same thing in every frontend.
 
 ---
 
@@ -342,9 +343,9 @@ The [formal mechanics spec](formal-mechanics-spec.md#known-divergences-from-neth
 |---|---|---|
 | Terminal (`nethacked`) | [nethacked-tui](../crates/nethacked-tui/src/main.rs) | crossterm; pure key handler in [keys.rs](../crates/nethacked-tui/src/keys.rs); `--seed N`; panic hook restores the terminal |
 | Web | [nethacked-wasm](../crates/nethacked-wasm/src/lib.rs) + [web/index.html](../web/index.html), [web/play/](../web/play/) | `wasm-bindgen` API for stepping, rendering and observations; built with `wasm-pack` (see the README) |
-| MCP (stdio) | [mcp.rs](../crates/nethacked-agent/src/mcp.rs) | Tools for observing, stepping and resetting a game |
+| MCP (stdio, HTTP) | [nethacked-mcp](../crates/nethacked-mcp/src/lib.rs) | The player's seat: commands, questions and what the hero knows |
 | JSON-RPC 2.0 (stdio) | [jsonrpc.rs](../crates/nethacked-agent/src/jsonrpc.rs) | Standard error codes |
-| Handbook (spoilers) | [web/handbook/](../web/handbook/), [mcp/resources.rs](../crates/nethacked-agent/src/mcp/resources.rs) | A page and MCP resources over the same generated data |
+| Handbook (spoilers) | [web/handbook/](../web/handbook/), [resources.rs](../crates/nethacked-mcp/src/resources.rs) | A page and MCP resources over the same generated data |
 | Bones server | [bones/](../crates/nethacked-agent/src/bones/) | Shares bones between players over HTTP; limits in §6.2 |
 | Benchmark / demo | [benchmark.rs](../crates/nethacked-agent/src/bin/benchmark.rs), [arena.rs](../crates/nethacked-agent/src/arena.rs) | Fixed tournament of 4 policies (§5.1) |
 

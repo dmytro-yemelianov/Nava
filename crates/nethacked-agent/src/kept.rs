@@ -146,6 +146,30 @@ impl KeptOptions {
         }
     }
 
+    /// These lines and then `more`, which may set what C takes only at the start: the
+    /// options of a new game and the lines to keep. `Err` is the setter's complaint of a
+    /// statement of `more` it refuses.
+    pub fn and(
+        &self,
+        more: &[String],
+        locale: Locale,
+    ) -> Result<(NewGameOptions, KeptOptions), String> {
+        let mut named = self.clone();
+        let (mut start, _) = named.new_game(locale);
+        let mut refused = Vec::new();
+        for statement in more {
+            let outcome = Self::read_line(&mut start, statement.trim(), locale);
+            if !outcome.accepted {
+                refused.extend(outcome.messages);
+            }
+            named.push(statement);
+        }
+        match refused.is_empty() {
+            true => Ok((start, named)),
+            false => Err(refused.join(" ")),
+        }
+    }
+
     /// The values of the drawn options.
     pub fn drawn(&self) -> Vec<(String, bool)> {
         let value = |name: &str, default: bool| {

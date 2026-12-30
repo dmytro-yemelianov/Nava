@@ -7,6 +7,7 @@ use nethacked_agent::{
     Answer, Command, EndSummary, GameObservation, MenuMode, Prompt, PromptKind, Reply,
 };
 use nethacked_sim::GameEvent;
+use serde::{Deserialize, Serialize};
 
 use crate::reading::{read, Read};
 use crate::seat::Seat;
@@ -17,8 +18,21 @@ pub(crate) struct Open {
     pub(crate) cmd: Command,
     pub(crate) answers: Vec<Answer>,
     pub(crate) prompt: Prompt,
-    /// A count or `m` waits with the command.
-    pub(crate) prefixed: bool,
+    /// The `m` and the count that wait with the command.
+    pub(crate) prefix: Prefix,
+}
+
+/// What stands before a command.
+#[derive(Debug, Clone, Copy, Default, Serialize, Deserialize)]
+pub(crate) struct Prefix {
+    pub(crate) menu: bool,
+    pub(crate) count: Option<u32>,
+}
+
+impl Prefix {
+    pub(crate) fn any(self) -> bool {
+        self.menu || self.count.is_some()
+    }
 }
 
 /// What a call has said so far.
@@ -106,6 +120,9 @@ impl Seat {
             return Some(Command::Answer);
         }
         if self.over() {
+            if let Some(before) = self.before_end.as_mut() {
+                before(&mut self.session);
+            }
             return Some(Command::Disclose);
         }
         self.session.take_client_again()
@@ -119,7 +136,7 @@ impl Seat {
                 cmd: Command::Answer,
                 answers: Vec::new(),
                 prompt,
-                prefixed: false,
+                prefix: Prefix::default(),
             }),
             _ => None,
         }
@@ -131,7 +148,7 @@ impl Seat {
         mut cmd: Command,
         mut answers: Vec<Answer>,
         mut given: VecDeque<Option<&str>>,
-        prefixed: bool,
+        mut prefix: Prefix,
         told: &mut Told,
     ) -> Outcome {
         self.open = None;
@@ -145,7 +162,7 @@ impl Seat {
                             cmd,
                             answers,
                             prompt,
-                            prefixed,
+                            prefix,
                         });
                         return Outcome::Ask;
                     }
@@ -159,7 +176,7 @@ impl Seat {
                     let Some(next) = self.follows() else {
                         return Outcome::Done;
                     };
-                    (cmd, answers) = (next, Vec::new());
+                    (cmd, answers, prefix) = (next, Vec::new(), Prefix::default());
                 }
                 Reply::Refused { message } => return self.refused(message, told),
                 Reply::Saved { bytes } => {

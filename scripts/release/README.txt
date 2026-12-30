@@ -21,8 +21,7 @@ remove the mark of the download:
 
 or choose "Open Anyway" in System Settings, Privacy & Security, after the first try.
 
-Windows: without HOME or XDG_DATA_HOME set, the game keeps its saves in
-.local\share\nethacked under the folder you start it from.
+Windows: the games, saves and scores are kept in %LOCALAPPDATA%\nethacked.
 
 The licence is in LICENSE (NetHack General Public License).
 The notices of the other software in the programs are in THIRD-PARTY-LICENSES.txt.

@@ -4,7 +4,7 @@ license = "NGPL"
 version = "1.2.0"
 authors = ["Dmytro Yemelianov (Emelyanov)"]
 edition = "2021"
-description = "Agent interfaces for NetHackED: Model Context Protocol (MCP) server, JSON-RPC, and structured LLM observations"
+description = "Agent interfaces for NetHackED: JSON-RPC, and structured LLM observations"
 
 [dependencies]
 nethacked-types = { path = "../nethacked-types" }
@@ -24,6 +24,9 @@ rand_chacha = "0.3"
 tokio = { version = "1.0", features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
 axum = "0.7"
 
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
 [features]
 # The session's world, for tests that set up a scene. No shipped build turns it on.
 staging = []
@@ -33,10 +36,6 @@ nethacked-agent = { path = ".", features = ["staging"] }
 # C oracle traces for the ending tests; never in the non-test build.
 nethacked-sim = { path = "../nethacked-sim", features = ["oracle"] }
 nethacked-replay = { path = "../nethacked-replay" }
-
-[[bin]]
-name = "nethacked-mcp"
-path = "src/bin/mcp.rs"
 
 [[bin]]
 name = "nethacked-jsonrpc"

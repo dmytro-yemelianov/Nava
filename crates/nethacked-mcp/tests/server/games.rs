@@ -1,0 +1,214 @@
+//! The games of a directory: what a stop, a second server, a bad disk and a bad file do.
+
+use serde_json::json;
+
+use crate::client::{config, Client, Dir};
+use nethacked_mcp::{Games, Packs};
+
+#[test]
+fn a_server_stopped_in_a_game_goes_on_with_it() {
+    let dir = Dir::new();
+    let mut c = Client::stdio(&dir, true);
+    let game = c.begin(1);
+    let before = c.ok("command", json!({"game": game, "command": "search"}));
+    drop(c);
+    let mut c = Client::stdio(&dir, true);
+    let after = c.ok("observe", json!({"game": game}));
+    assert_eq!(after["state"], before["state"]);
+}
+
+#[test]
+fn a_server_stopped_in_a_question_asks_it_again() {
+    let dir = Dir::new();
+    let mut c = Client::direct(&dir, true);
+    let game = c.begin(1);
+    // a question of the command path, and one of two steps with one answer given
+    let asked = c.ok("command", json!({"game": game, "command": "drop"}));
+    drop(c);
+    let mut c = Client::direct(&dir, true);
+    let again = c.ok("observe", json!({"game": game}));
+    assert_eq!(again["ask"], asked["ask"]);
+    let done = c.ok("answer", json!({"game": game, "answers": ["b"]}));
+    assert!(done.to_string().contains("drop"), "{done}");
+    let rows = c.ok("inventory", json!({"game": game}));
+    assert!(!rows.to_string().contains("\"b\""), "dropped once: {rows}");
+}
+
+#[test]
+fn a_killed_server_loses_no_command() {
+    let dir = Dir::new();
+    let mut c = Client::direct(&dir, true);
+    let game = c.begin(1);
+    let before = c.ok("command", json!({"game": game, "command": "search"}));
+    // the file is read as a killed server would leave it, with no close
+    let written = std::fs::read(dir.file(&game)).unwrap();
+    let other = Dir::new();
+    std::fs::create_dir_all(other.games()).unwrap();
+    std::fs::write(other.file(&game), written).unwrap();
+    let mut d = Client::direct(&other, true);
+    let after = d.ok("observe", json!({"game": game}));
+    assert_eq!(after["state"], before["state"]);
+}
+
+#[test]
+fn a_second_server_on_the_directory_is_refused() {
+    let dir = Dir::new();
+    let first = Games::new(config(&dir, false)).unwrap();
+    let why = Games::new(config(&dir, false)).err().expect("a lock");
+    assert!(why.contains("another server"), "{why}");
+    let out = crate::client::binary(&dir, &[]).output().unwrap();
+    assert!(!out.status.success());
+    assert!(String::from_utf8_lossy(&out.stderr).contains("another server"));
+    drop(first);
+    assert!(Games::new(config(&dir, false)).is_ok());
+}
+
+#[test]
+fn more_games_than_are_open_at_once_are_all_kept() {
+    let dir = Dir::new();
+    let mut c = Client::direct(&dir, true);
+    let games: Vec<String> = (0..20).map(|seed| c.begin(seed)).collect();
+    let mut states = Vec::new();
+    for game in &games {
+        // (a monster next to the hero makes `search` refuse, as C's `safe_wait`)
+        let turn = c.ok("command", json!({"game": game, "command": "search"}));
+        states.push(turn["state"].clone());
+    }
+    for (game, state) in games.iter().zip(states) {
+        assert_eq!(c.ok("observe", json!({"game": game}))["state"], state);
+    }
+    let listed = c.ok("list_games", json!({}));
+    assert_eq!(listed["games"].as_array().unwrap().len(), 20);
+}
+
+#[test]
+fn a_broken_save_is_said_and_left_as_it_is() {
+    let dir = Dir::new();
+    let mut c = Client::direct(&dir, true);
+    let game = c.begin(1);
+    drop(c);
+    let whole = std::fs::read(dir.file(&game)).unwrap();
+    let newline = whole.iter().position(|&b| b == b'\n').unwrap();
+    for broken in [&b"nonsense"[..], &whole[..newline + 40]] {
+        std::fs::write(dir.file(&game), broken).unwrap();
+        let mut c = Client::direct(&dir, true);
+        let why = c.call("observe", json!({"game": game})).unwrap_err();
+        assert!(why.contains("cannot be opened"), "{why}");
+        c.ok("list_games", json!({}));
+        assert_eq!(std::fs::read(dir.file(&game)).unwrap(), broken);
+    }
+}
+
+/// Unix: a directory that cannot be written to stands for a full disk too, the write
+/// beside the file failing the same way.
+#[cfg(unix)]
+#[test]
+fn a_game_that_cannot_be_written_is_kept_and_said() {
+    use std::os::unix::fs::PermissionsExt;
+    let dir = Dir::new();
+    let mut c = Client::direct(&dir, true);
+    let game = c.begin(1);
+    let mode = |m| {
+        let p = std::fs::Permissions::from_mode(m);
+        std::fs::set_permissions(dir.games(), p).unwrap();
+    };
+    let old = std::fs::read(dir.file(&game)).unwrap();
+    mode(0o500);
+    let turn = c.ok("command", json!({"game": game, "command": "search"}));
+    let why = c.call("new_game", json!({})).unwrap_err();
+    let saved = c.call(
+        "command",
+        json!({"game": game, "command": "save", "answers": ["y"]}),
+    );
+    let still = c.ok("observe", json!({"game": game}));
+    mode(0o700);
+    assert!(turn.to_string().contains("could not be written"), "{turn}");
+    assert!(why.contains("could not be written"), "{why}");
+    assert!(saved.unwrap_err().contains("stays open"));
+    assert_eq!(still["state"]["turn"], 2);
+    assert_eq!(std::fs::read(dir.file(&game)).unwrap(), old);
+    drop(c);
+    let mut c = Client::direct(&dir, true);
+    let after = c.ok("observe", json!({"game": game}));
+    assert_eq!(after["state"]["turn"], 2, "written at the close");
+    assert_eq!(
+        c.ok("list_games", json!({}))["games"]
+            .as_array()
+            .unwrap()
+            .len(),
+        1
+    );
+}
+
+#[test]
+fn a_game_over_keeps_its_last_reply_and_is_recorded() {
+    let dir = Dir::new();
+    let mut c = Client::direct(&dir, true);
+    let game = c.begin(1);
+    let mut turn = c.ok("command", json!({"game": game, "command": "quit"}));
+    let mut asked = 0;
+    while turn.get("ask").is_some() {
+        // a server stopped among the questions of the end goes on with them
+        asked += 1;
+        if asked == 2 {
+            drop(c);
+            c = Client::direct(&dir, true);
+            assert_eq!(c.ok("observe", json!({"game": game}))["ask"], turn["ask"]);
+        }
+        let kind = turn["ask"]["text"].as_str().unwrap();
+        let answer = match kind.starts_with("Really quit") {
+            true => "y",
+            false => "n",
+        };
+        turn = c.ok("answer", json!({"game": game, "answers": [answer]}));
+    }
+    assert!(asked >= 2, "{asked}");
+    assert_eq!(turn["outcome"], "ended", "{turn}");
+    assert!(turn["end"]["how"].is_string());
+    drop(c);
+    // a score of no points stays off the record (C topten.c, POINTSMIN)
+    assert!(dir.0.join("record").exists());
+    assert!(std::fs::read_to_string(dir.0.join("xlogfile"))
+        .unwrap()
+        .contains("Hero"));
+    let mut c = Client::direct(&dir, true);
+    assert_eq!(c.ok("observe", json!({"game": game})), turn);
+    let listed = c.ok("list_games", json!({}));
+    assert_eq!(listed["games"][0]["over"], true);
+    let more = c.ok("command", json!({"game": game, "command": "search"}));
+    assert_eq!(more["outcome"], "refused", "{more}");
+}
+
+#[test]
+fn a_save_under_a_pack_opens_under_the_same_pack_only() {
+    let dir = Dir::new();
+    let example = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../packs/examples/hard-mode"
+    );
+    let installed = dir.0.join("packs");
+    let pack = nethacked_pack::install_pack(example.as_ref(), &installed, false).unwrap();
+    let with = |packs| {
+        let mut config = config(&dir, false);
+        config.packs = Packs::new(packs, &[]).unwrap();
+        let games = Games::new(config).unwrap();
+        Client::new(crate::client::Transport::Direct(Box::new(games)), true)
+    };
+    let mut c = with(Some(installed.clone()));
+    let new = c.ok("new_game", json!({"seed": 1, "pack": pack.id}));
+    let game = new["game"].as_str().unwrap().to_string();
+    assert_eq!(
+        c.ok("list_games", json!({}))["games"][0]["pack"],
+        json!(pack.id)
+    );
+    drop(c);
+    let mut c = with(Some(installed));
+    c.ok("observe", json!({"game": game}));
+    drop(c);
+    let mut c = with(None);
+    let why = c.call("observe", json!({"game": game})).unwrap_err();
+    assert!(
+        why.contains(&pack.id) && why.contains("not installed"),
+        "{why}"
+    );
+}

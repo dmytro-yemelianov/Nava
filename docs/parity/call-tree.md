@@ -10,13 +10,13 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3241 | 2872 | 369 | 9,298 | 521 | 875 |
+| done | 3241 | 2872 | 369 | 9,298 | 521 | 863 |
 | M6b | 340 | 322 | 18 | 541 | 9 | 56 |
 | M6c | 72 | 70 | 2 | 30 | 4 | 29 |
 | M8 | 215 | 159 | 56 | 1,356 | 4 | 64 |
 | ui | 1252 | 340 | 912 | 23,694 | 32 | 118 |
 | ? | 6 | 0 | 6 | 132 | 0 | 0 |
-| **all** | 5126 | 3763 | 1363 | 35,051 | 570 | 1142 |
+| **all** | 5126 | 3763 | 1363 | 35,051 | 570 | 1130 |
 
 ## The plan's tree (M9b)
 
@@ -143,7 +143,7 @@ Silent calls are in italics.
 | cmd.c `movecmd` | *`cmdbind_get`*, `dodown` (table), `doup` (table) |
 | cmd.c `parse` | *`cmdbind_get`* |
 | cmd.c `reset_commands` | *`cmdbind_get`*, `cmd_from_func`, `dodown` (table), `dotypeinv` (callback), `doup` (table), `update_rest_on_space` |
-| cmd.c `rhack` | *`cmdbind_get`*, *`cmdq_peek`*, *`set_occupation`*, `cmd_from_func` |
+| cmd.c `rhack` | *`cmdbind_get`*, *`set_occupation`*, `cmd_from_func` |
 | cmd.c `set_occupation` | *`timed_occupation` (callback)* |
 | cmd.c `show_direction_keys` | `cmd_from_func` |
 | cmd.c `there_cmd_menu` | *`cmdq_add_ec`*, *`xytodir`* |
@@ -218,7 +218,6 @@ Silent calls are in italics.
 | do.c `boulder_hits_pool` | *`is_pool_or_lava`*, *`on_level`*, *`t_at`* |
 | do.c `cmd_safety_prevention` | `cmd_from_func` |
 | do.c `deferred_goto` | *`assign_level`*, *`on_level`*, *`t_at`* |
-| do.c `doddrop` | *`add_valid_menu_class`* |
 | do.c `dodown` | *`assign_level`*, *`is_pool_or_lava`*, *`on_level`*, `goto_level`, `losehp` |
 | do.c `dodrop` | *`any_obj_ok` (callback)* |
 | do.c `dowipe` | *`set_occupation`* |
@@ -253,11 +252,9 @@ Silent calls are in italics.
 | do_wear.c `better_not_take_that_off` | *`u_safe_from_fatal_corpse`* |
 | do_wear.c `cancel_don` | *`Shield_on` (callback)*, *`Shirt_on` (callback)*, `Armor_on` (callback), `Boots_on` (callback), `Cloak_on` (callback), `Gloves_on` (callback), `Helmet_on` (callback) |
 | do_wear.c `canwearobj` | `silly_thing` |
-| do_wear.c `doddoremarm` | *`add_valid_menu_class`* |
 | do_wear.c `doffing` | `Armor_off` (callback), `Boots_off` (callback), `Cloak_off` (callback), `Gloves_off` (callback), `Helmet_off` (callback), `Shield_off` (callback), `Shirt_off` (callback) |
 | do_wear.c `donning` | *`Shield_on` (callback)*, *`Shirt_on` (callback)*, `Armor_on` (callback), `Boots_on` (callback), `Cloak_on` (callback), `Gloves_on` (callback), `Helmet_on` (callback) |
-| do_wear.c `doremring` | *`cmdq_peek`* |
-| do_wear.c `menu_remarm` | *`add_valid_menu_class`*, *`is_worn` (callback)*, `query_category` |
+| do_wear.c `menu_remarm` | *`is_worn` (callback)*, `query_category` |
 | do_wear.c `remarm_swapwep` | *`cmdq_pop`* |
 | dog.c `discard_migrations` | `discard_minvent` |
 | dog.c `dogfood` | *`obj_has_timer`* |
@@ -420,7 +417,7 @@ Silent calls are in italics.
 | light.c `obj_split_light_source` | *`candle_light_range`* |
 | light.c `show_transient_light` | `simpleonames` |
 | lock.c `doforce` | *`set_occupation`* |
-| lock.c `doopen_indir` | *`cmdq_add_ec`*, *`recalc_block_point`*, `dokick` (callback) |
+| lock.c `doopen_indir` | *`recalc_block_point`*, `dokick` (callback) |
 | lock.c `doorlock` | *`on_level`*, *`unblock_point`* |
 | lock.c `pick_lock` | *`set_occupation`* |
 | makemon.c `clone_mon` | *`isok`*, *`place_monster`* |
@@ -627,20 +624,20 @@ Silent calls are in italics.
 | pickup.c `carry_count` | *`money_cnt`* |
 | pickup.c `do_boh_explosion` | `is_boh_item_gone` |
 | pickup.c `do_loot_cont` | `doforce` (callback) |
-| pickup.c `doloot_core` | *`nxtobj`*, *`sobj_at`* |
+| pickup.c `doloot_core` | *`nxtobj`* |
 | pickup.c `in_container` | *`sellobj_state`*, *`stop_timer`*, `weight` |
 | pickup.c `lift_object` | *`carrying`* |
-| pickup.c `menu_loot` | *`add_valid_menu_class`*, *`allow_category`*, *`count_justpicked`*, *`find_justpicked`*, `query_category` |
+| pickup.c `menu_loot` | *`allow_category`*, *`count_justpicked`*, *`find_justpicked`*, `query_category` |
 | pickup.c `observe_quantum_cat` | `obj_extract_self` |
 | pickup.c `out_container` | `obj_extract_self`, `weight` |
 | pickup.c `pick_obj` | `obj_extract_self` |
-| pickup.c `pickup` | *`add_valid_menu_class`*, *`allow_category`*, *`t_at`* |
+| pickup.c `pickup` | *`allow_category`*, *`t_at`* |
 | pickup.c `query_objlist` | *`check_for_puzzling_nonmerge`*, *`dmgtype_fromattack`* |
 | pickup.c `reverse_loot` | *`g_at`*, *`inv_cnt`* |
 | pickup.c `tipcontainer` | *`get_obj_location`*, `obj_extract_self`, `weight` |
 | pickup.c `tipcontainer_checks` | *`get_obj_location`* |
 | pickup.c `tipcontainer_gettarget` | *`rn2_on_display_rng`* |
-| pickup.c `use_container` | *`add_valid_menu_class`*, `weight` |
+| pickup.c `use_container` | `weight` |
 | pline.c `vpline` | *`isok`* |
 | polyself.c `dobreathe` | *`attacktype_fordmg`* |
 | polyself.c `dogaze` | *`Resists_Elem`*, *`nomul`* |
@@ -650,7 +647,6 @@ Silent calls are in italics.
 | polyself.c `polyself` | *`artifact_light`*, *`were_beastie`* |
 | polyself.c `set_uasmon` | *`dmgtype_fromattack`*, *`set_mon_data`* |
 | polyself.c `uasmon_light` | *`del_light_source`* |
-| potion.c `dip_into` | *`cmdq_peek`* |
 | potion.c `dodrink` | `remove_worn_item`, `splitobj` |
 | potion.c `dopotion` | `trycall`, `useup` |
 | potion.c `impact_arti_light` | *`dealloc_obj`* |
@@ -774,7 +770,6 @@ Silent calls are in italics.
 | spell.c `deadbook` | *`iter_mons`* |
 | spell.c `display_spell_target_positions` | *`In_hell`*, *`In_mines`*, *`can_center_spell_location`*, *`on_level`* |
 | spell.c `docast` | *`cmdq_add_key`* |
-| spell.c `getspell` | *`cmdq_pop`* |
 | spell.c `study_book` | *`set_occupation`*, `learn` (callback) |
 | spell.c `throwspell` | *`can_center_spell_location` (callback)*, *`on_level`*, `display_spell_target_positions` (callback) |
 | stairs.c `On_ladder` | *`stairway_at`* |

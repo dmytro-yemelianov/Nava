@@ -1,28 +1,47 @@
 //! Local packs directory: install, list, resolve by id, summarize.
 
+use std::ffi::OsString;
 use std::path::{Path, PathBuf};
 
+use nethacked_agent::datadir::data_dir_from;
 use nethacked_data::ruleset::{PackManifest, Ruleset};
 
 use crate::nhpack::{build, diff, load_nhpack_bytes, nhpack_to_bytes, NhPack};
 use crate::PackError;
 
-/// `$NETHACKED_PACKS_DIR`, else `$HOME/.nethacked/packs`.
+/// `$NETHACKED_PACKS_DIR`; else, on Windows, `packs` under the data folder, and elsewhere
+/// `$HOME/.nethacked/packs`.
 pub fn default_packs_dir() -> Option<PathBuf> {
-    // `NETRUST_PACKS_DIR` and `~/.netrust/packs` are the pre-rename (NetRust) names.
-    for var in ["NETHACKED_PACKS_DIR", "NETRUST_PACKS_DIR"] {
-        if let Some(d) = std::env::var_os(var) {
-            return Some(PathBuf::from(d));
+    let dir = packs_dir_from(cfg!(windows), |name| std::env::var_os(name))?;
+    // `~/.netrust/packs` is the pre-rename (NetRust) place.
+    if std::env::var_os("NETHACKED_PACKS_DIR").is_some()
+        || std::env::var_os("NETRUST_PACKS_DIR").is_some()
+    {
+        return Some(dir);
+    }
+    let old = std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".netrust").join("packs"));
+    Some(match old {
+        Some(old) if !cfg!(windows) && !dir.exists() && old.is_dir() => old,
+        _ => dir,
+    })
+}
+
+/// The packs folder that the variables `var` gives name, on Windows or elsewhere.
+pub fn packs_dir_from(windows: bool, var: impl Fn(&str) -> Option<OsString>) -> Option<PathBuf> {
+    // `NETRUST_PACKS_DIR` is the pre-rename name.
+    for name in ["NETHACKED_PACKS_DIR", "NETRUST_PACKS_DIR"] {
+        if let Some(dir) = var(name) {
+            return Some(PathBuf::from(dir));
         }
     }
-    let home = PathBuf::from(std::env::var_os("HOME")?);
-    let current = home.join(".nethacked").join("packs");
-    let legacy = home.join(".netrust").join("packs");
-    Some(if !current.exists() && legacy.is_dir() {
-        legacy
-    } else {
-        current
-    })
+    if !windows {
+        return Some(PathBuf::from(var("HOME")?).join(".nethacked").join("packs"));
+    }
+    let known = ["XDG_DATA_HOME", "LOCALAPPDATA", "USERPROFILE"];
+    known
+        .iter()
+        .any(|name| var(name).is_some_and(|v| !v.is_empty()))
+        .then(|| data_dir_from(true, var).join("packs"))
 }
 
 /// Pack file extensions: `.nhpack`, and the pre-rename `.nrpack`.
@@ -155,4 +174,38 @@ pub fn pack_info(src: &Path) -> Result<PackInfo, PackError> {
         hash: p.hash,
         manifest: p.manifest,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn of(windows: bool, vars: &[(&str, &str)]) -> Option<PathBuf> {
+        packs_dir_from(windows, |name| {
+            let found = vars.iter().find(|(n, _)| *n == name);
+            found.map(|(_, v)| OsString::from(v))
+        })
+    }
+
+    #[test]
+    fn packs_are_in_the_home_folder_and_on_windows_in_the_data_folder() {
+        let home = PathBuf::from("h").join(".nethacked").join("packs");
+        assert_eq!(
+            of(false, &[("HOME", "h"), ("LOCALAPPDATA", "l")]),
+            Some(home)
+        );
+        assert_eq!(of(false, &[("LOCALAPPDATA", "l")]), None);
+        let data = PathBuf::from("l").join("nethacked").join("packs");
+        assert_eq!(
+            of(true, &[("HOME", "h"), ("LOCALAPPDATA", "l")]),
+            Some(data)
+        );
+        let profile = PathBuf::from("u")
+            .join(".local/share/nethacked")
+            .join("packs");
+        assert_eq!(of(true, &[("USERPROFILE", "u")]), Some(profile));
+        assert_eq!(of(true, &[]), None);
+        let named = [("NETHACKED_PACKS_DIR", "p"), ("LOCALAPPDATA", "l")];
+        assert_eq!(of(true, &named), Some(PathBuf::from("p")));
+    }
 }

@@ -36,8 +36,8 @@ ENUMS = {
 ENUM_ORDER = ["Command", "PromptKind", "Answer", "ActionAst"]
 SKIP_DIRS = {"target", "node_modules", ".git", "__pycache__"}
 SRC_SUFFIXES = {".rs", ".js", ".mjs", ".html", ".inc"}
-FRONTEND_CRATES = ("nethacked-agent", "nethacked-tui", "nethacked-wasm")
-STRING_FILES = ("nethacked-wasm/src/", "nethacked-agent/src/mcp.rs",
+FRONTEND_CRATES = ("nethacked-agent", "nethacked-mcp", "nethacked-tui", "nethacked-wasm")
+STRING_FILES = ("nethacked-wasm/src/", "nethacked-agent/src/step_names.rs",
                 "nethacked-agent/src/session.rs", "nethacked-agent/src/rpc.rs", "nethacked-agent/src/jsonrpc.rs")
 GROUP_CAP = 12
 FN_RE = re.compile(r"^(\s*)(?:(?:pub(?:\([^)]*\))?|const|async|unsafe|extern\s+\"[^\"]*\")\s+)*fn\s+(\w+)")

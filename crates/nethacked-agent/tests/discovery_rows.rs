@@ -2,7 +2,7 @@
 //! number that `rename_discovery` takes (C `o_init.c dodiscovered`,
 //! `rename_disco`: the place in `disco[]`, which tells no type).
 
-use nethacked_agent::{handle_jsonrpc_request, handle_mcp_request, AgentSession};
+use nethacked_agent::{handle_jsonrpc_request, AgentSession};
 use nethacked_data::ItemKindId as K;
 use serde_json::{json, Value};
 
@@ -27,7 +27,7 @@ fn rows_of(rows: &Value) -> Vec<(String, Option<u64>)> {
 }
 
 #[test]
-fn a_discovered_type_is_listed_with_its_number_by_mcp_and_json_rpc() {
+fn a_discovered_type_is_listed_with_its_number_by_json_rpc() {
     let mut s = session();
     let direct = s.discovery_rows(None);
     let row = direct.iter().find(|r| r.text.contains("healing")).unwrap();
@@ -37,13 +37,6 @@ fn a_discovered_type_is_listed_with_its_number_by_mcp_and_json_rpc() {
         .iter()
         .filter(|r| r.kind != "row")
         .all(|r| r.number.is_none()));
-
-    let call = json!({"jsonrpc":"2.0","id":1,"method":"tools/call",
-        "params":{"name":"nethacked_get_discoveries","arguments":{}}});
-    let reply = handle_mcp_request(&mut s, &call.to_string()).unwrap();
-    let text = reply["result"]["content"][0]["text"].as_str().unwrap();
-    let mcp: Value = serde_json::from_str(text).unwrap();
-    assert!(rows_of(&mcp).contains(&(row.text.clone(), Some(idx))));
 
     let call = json!({"jsonrpc":"2.0","id":2,"method":"nethacked.getDiscoveries"});
     let reply = handle_jsonrpc_request(&mut s, &call.to_string()).unwrap();

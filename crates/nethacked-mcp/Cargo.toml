@@ -4,15 +4,27 @@ license = "NGPL"
 version = "1.2.0"
 authors = ["Dmytro Yemelianov (Emelyanov)"]
 edition = "2021"
-description = "A game of NetHackED from the player's seat, for the MCP server"
+description = "MCP server of NetHackED: a game from the player's seat"
 
 [dependencies]
 nethacked-agent = { path = "../nethacked-agent" }
+nethacked-data = { path = "../nethacked-data" }
+nethacked-pack = { path = "../nethacked-pack", default-features = false }
 nethacked-sim = { path = "../nethacked-sim" }
 nethacked-types = { path = "../nethacked-types" }
+axum = "0.7"
+rand = "0.8"
 serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.0", features = ["io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
 
 [dev-dependencies]
 nethacked-agent = { path = "../nethacked-agent", features = ["staging"] }
-nethacked-data = { path = "../nethacked-data" }
-serde_json = "1.0"
+tokio = { version = "1.0", features = ["net", "rt-multi-thread"] }
+
+[[bin]]
+name = "nethacked-mcp"
+path = "src/main.rs"

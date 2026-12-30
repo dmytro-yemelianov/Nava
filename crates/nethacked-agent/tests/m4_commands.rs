@@ -1,6 +1,6 @@
 //! M4 A0: the wiring of the identification commands. C's keys reach their
 //! commands, each M4 text action reaches its `ActionAst` and has its rules,
-//! every protocol takes every name of `M4_STEP_ACTIONS`, and the `stage`
+//! JSON-RPC takes every name of `M4_STEP_ACTIONS`, and the `stage`
 //! action sets the knowledge bits.
 //!
 //! C reference: `cmd.c extcmdlist[]` (`known` cmd.c:1750, `knownclass`
@@ -9,7 +9,7 @@
 
 use nethacked_agent::commands::action_args_from_json;
 use nethacked_agent::jsonrpc::handle_jsonrpc_request;
-use nethacked_agent::mcp::{handle_mcp_request, M4_STEP_ACTIONS};
+use nethacked_agent::step_names::M4_STEP_ACTIONS;
 use nethacked_agent::{
     command_for_key, command_for_name, default_keymap, ActionArgs, AgentSession, Command, Reply,
 };
@@ -195,31 +195,20 @@ fn no_m4_action_or_command_says_not_yet() {
 }
 
 #[test]
-fn mcp_and_jsonrpc_accept_every_m4_name() {
+fn jsonrpc_accepts_every_m4_name() {
     for (name, a, _) in cases() {
         let mut call = json!({"action": name, "text": a.text});
         if let Some(i) = a.index {
             call["index"] = json!(i);
         }
         let mut s = AgentSession::new(42).unwrap();
-        let req = json!({"jsonrpc":"2.0","id":1,"method":"tools/call",
-            "params":{"name":"nethacked_step","arguments":call}});
-        let r = handle_mcp_request(&mut s, &req.to_string()).unwrap();
-        assert!(r.get("result").is_some(), "mcp {name}: {r}");
         let req = json!({"jsonrpc":"2.0","id":2,"method":"nethacked.step","params":call});
         let r = handle_jsonrpc_request(&mut s, &req.to_string()).unwrap();
         assert!(r.get("result").is_some(), "jsonrpc {name}: {r}");
     }
-    let mut s = AgentSession::new(42).unwrap();
-    let list = json!({"jsonrpc":"2.0","id":3,"method":"tools/list"});
-    let r = handle_mcp_request(&mut s, &list.to_string()).unwrap();
-    let text = r.to_string();
-    for n in M4_STEP_ACTIONS {
-        assert!(text.contains(&format!("\"{n}\"")), "enum misses {n}");
-    }
 }
 
-/// GR1-24: half a position is an error, and the schema lists both fields.
+/// GR1-24: half a position is an error.
 #[test]
 fn call_floor_takes_a_whole_position_or_none() {
     let call = |args: serde_json::Value| action_args_from_json(&args, None);
@@ -238,23 +227,12 @@ fn call_floor_takes_a_whole_position_or_none() {
             .target,
         None
     );
-    let mut s = AgentSession::new(42).unwrap();
-    let list = json!({"jsonrpc":"2.0","id":3,"method":"tools/list"});
-    let r = handle_mcp_request(&mut s, &list.to_string()).unwrap();
-    let tools = r["result"]["tools"].as_array().unwrap();
-    let step = tools
-        .iter()
-        .find(|t| t["name"] == "nethacked_step")
-        .unwrap();
-    for field in ["x", "y"] {
-        assert_eq!(step["inputSchema"]["properties"][field]["type"], "integer");
-    }
 }
 
 /// GR2-28: the number of `rename_discovery` is the row's place in `disco[]`
-/// (no type), as the text says.
+/// (no type).
 #[test]
-fn rename_discovery_says_which_number_it_takes() {
+fn rename_discovery_takes_the_number_of_a_row() {
     let s = AgentSession::new(42).unwrap();
     let named = s
         .parse_named("rename_discovery", &args(None, "9 pointy"))
@@ -266,19 +244,6 @@ fn rename_discovery_says_which_number_it_takes() {
             name: "pointy".into()
         }
     );
-    let mut s = AgentSession::new(42).unwrap();
-    let list = json!({"jsonrpc":"2.0","id":3,"method":"tools/list"});
-    let r = handle_mcp_request(&mut s, &list.to_string()).unwrap();
-    let text = r["result"]["tools"].to_string();
-    assert!(
-        text.contains("disco[]") && text.contains("order in which you met it"),
-        "{text}"
-    );
-    assert!(
-        !text.contains("ObjIdx") && !text.contains("minus 18"),
-        "{text}"
-    );
-    assert!(!text.contains("objects-index"), "{text}");
 }
 
 #[test]

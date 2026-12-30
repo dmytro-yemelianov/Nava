@@ -3,7 +3,6 @@
 //! the marker, the spell list.
 
 use nethacked_agent::jsonrpc::handle_jsonrpc_request;
-use nethacked_agent::mcp::handle_mcp_request;
 use nethacked_agent::{parse_new_game, ActionArgs, AgentSession};
 use serde_json::{json, Value};
 
@@ -124,14 +123,6 @@ fn by_name(s: &mut AgentSession, action: &str, args: Value) -> Value {
     json!(s.step_named(action, &args).unwrap())
 }
 
-fn by_mcp(s: &mut AgentSession, action: &str, args: Value) -> Value {
-    let req = json!({"jsonrpc":"2.0","id":1,"method":"tools/call","params":
-        {"name":"nethacked_step","arguments": with_action(action, args)}});
-    let r = handle_mcp_request(s, &req.to_string()).unwrap();
-    assert!(r.get("error").is_none(), "{r}");
-    serde_json::from_str(r["result"]["content"][0]["text"].as_str().unwrap()).unwrap()
-}
-
 fn by_jsonrpc(s: &mut AgentSession, action: &str, args: Value) -> Value {
     let req = json!({"jsonrpc":"2.0","id":1,"method":"nethacked.step",
         "params": with_action(action, args)});
@@ -142,7 +133,7 @@ fn by_jsonrpc(s: &mut AgentSession, action: &str, args: Value) -> Value {
 
 #[test]
 fn the_text_transports_ask_and_answer() {
-    for step in [by_name as Step, by_mcp, by_jsonrpc] {
+    for step in [by_name as Step, by_jsonrpc] {
         for case in &CASES {
             let mut s = session(case);
             for (i, (action, args)) in case.steps.iter().enumerate() {
