@@ -200,22 +200,22 @@ impl SimulationWorld {
         };
         let new: Vec<Coord> = now.difference(&at_work.known).copied().collect();
         at_work.known.extend(&new);
-        let mut names: Vec<String> = Vec::new();
+        let mut found: Vec<String> = Vec::new();
         for at in new {
             let hidden = matches!(self.glyph_at(at), Shown::Monster(_)) || at == self.hero_coord();
             if hidden || self.is_gold_to_take(at) {
                 continue;
             }
-            let name = self.first_match(at);
-            if !names.contains(&name) {
-                names.push(name);
+            let thing = self.first_match(at);
+            if !found.contains(&thing) {
+                found.push(thing);
             }
         }
-        if !names.is_empty() {
-            let line = Messages::explore_finds(&names.join(", "), self.locale);
+        if !found.is_empty() {
+            let line = Messages::explore_finds(&found.join(", "), self.locale);
             say(events, &line);
         }
-        !names.is_empty()
+        !found.is_empty()
     }
 
     /// The squares where she knows of a thing, furniture, stairs, a trap or an engraving, and

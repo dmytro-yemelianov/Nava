@@ -13,7 +13,7 @@ pub use bones::{
 };
 pub use files::{safe_name, write_game, write_whole};
 pub use record::{
-    append_xlog, keep_end, read_record, record_path, scores_dir, set_end_context,
+    append_xlog, keep_end, read_record, record_path, scores_dir, scores_dir_of, set_end_context,
     set_end_context_at, update_record,
 };
 

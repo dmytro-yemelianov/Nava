@@ -33,6 +33,11 @@ pub fn scores_dir(dir: &Path, ruleset: &RulesetRef) -> PathBuf {
     }
 }
 
+/// [`scores_dir`] of the rules this game is played by.
+pub fn scores_dir_of(dir: &Path, session: &AgentSession) -> PathBuf {
+    scores_dir(dir, &session.world().ruleset_ref)
+}
+
 pub fn record_path(dir: &Path) -> PathBuf {
     dir.join("record")
 }
@@ -98,7 +103,7 @@ fn local_stamp() -> (i32, u32, u32) {
 /// again when the end flow starts: C takes the time in `really_done`.
 pub fn set_end_context(session: &mut AgentSession, dir: &Path) {
     let (year, date, time) = local_stamp();
-    let own = scores_dir(dir, &session.world().ruleset_ref);
+    let own = scores_dir_of(dir, session);
     session.set_end_context(year, date, read_record(&own));
     session.set_end_time(time);
 }
@@ -177,7 +182,7 @@ fn write_dumplog(dir: &Path, name: &str, turn: u64, text: &str) -> io::Result<()
 /// Keeps what the end of `session`'s game produced in the data folder `dir`, under its
 /// rules: the line of the record, that of `xlogfile` and the dumplog.
 pub fn keep_end(dir: &Path, session: &AgentSession, summary: &EndSummary) -> io::Result<()> {
-    let own = scores_dir(dir, &session.world().ruleset_ref);
+    let own = scores_dir_of(dir, session);
     update_record(&own, &summary.record_line)?;
     append_xlog(&own, &summary.xlog_line)?;
     let view = session.view();

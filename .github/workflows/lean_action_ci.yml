@@ -58,7 +58,7 @@ jobs:
       - name: No shipped build turns the replay's feature on
         run: |
           set -eo pipefail
-          for packages in "" "-p nethacked-tui -p nethacked-wasm"; do
+          for packages in "" "-p nethacked-tui -p nethacked-wasm -p nethacked-mcp"; do
             tree="$(cargo tree --offline --locked -e features,no-dev -i nethacked-sim $packages)"
             if grep -F 'nethacked-sim feature "oracle"' <<<"$tree"; then
               echo "the feature oracle is on in the build of: ${packages:-the default members}"
@@ -69,7 +69,7 @@ jobs:
       - name: No shipped build reaches the agent's world
         run: |
           set -eo pipefail
-          packages="-p nethacked-agent -p nethacked-tui -p nethacked-wasm -p nethacked-pack"
+          packages="-p nethacked-agent -p nethacked-tui -p nethacked-wasm -p nethacked-pack -p nethacked-mcp"
           cargo check --locked $packages --lib --bins
           tree="$(cargo tree --offline --locked -e features,no-dev -i nethacked-agent $packages)"
           if grep -F 'nethacked-agent feature "staging"' <<<"$tree"; then
