@@ -40,11 +40,13 @@ fn a_killed_server_loses_no_command() {
     let mut c = Client::direct(&dir, true);
     let game = c.begin(1);
     let before = c.ok("command", json!({"game": game, "command": "search"}));
-    // the file is read as a killed server would leave it, with no close
-    let written = std::fs::read(dir.file(&game)).unwrap();
+    // the game and its recording as a killed server leaves them, with no close: on a slow
+    // disk the game's file is behind, and the recording has the rest
     let other = Dir::new();
     std::fs::create_dir_all(other.games()).unwrap();
-    std::fs::write(other.file(&game), written).unwrap();
+    let recording = |dir: &Dir| dir.file(&game).with_extension("record");
+    std::fs::copy(dir.file(&game), other.file(&game)).unwrap();
+    std::fs::copy(recording(&dir), recording(&other)).unwrap();
     let mut d = Client::direct(&other, true);
     let after = d.ok("observe", json!({"game": game}));
     assert_eq!(after["state"], before["state"]);
