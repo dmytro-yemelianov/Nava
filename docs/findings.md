@@ -380,6 +380,8 @@ and the M3 slices. `#n` is the row in `SKELETON.md`.
 | F255 | engrave.c:399 `read_engr_at` | crates/nethacked-agent/src/here.rs | `:` on an engraving printed the text and did not keep it, so the map told an older one. Found by an agent that played v1.3.0 | low | v1.4 | fixed (P1, 725b97d2f) |
 | F256 | pager.c:561 `waterbody_name` | crates/nethacked-sim/src/pager/lookat.rs `imagined_liquid` | A remembered pool, lava or ice had its true name for a hero who hallucinates | low | v1.4 | fixed (gate) |
 | F257 | detect.c `reveal_terrain` | crates/nethacked-sim/src/memory/last_seen.rs | `#terrain` without objects shows the present ground where an object is remembered over ground that has changed since | low | v1.4 | wontfix: as C, which draws the present ground when its type is the last seen one (detect.c:2255) and the last seen type else |
+| F258 | allmain.c:1036 `interrupt_multi` | crates/nethacked-sim/src/moveloop.rs | Full health and full energy stopped a run and a journey, where C stops only a count. Found by an agent that played in Ukrainian | medium | v1.4 | fixed (c5f26d03e) |
+| F259 | objnam.c `readobjnam`, do_name.c names | crates/nethacked-sim/src/typed_names.rs | A Ukrainian game did not read the Ukrainian names that it shows: genocide, polymorph, wishes | medium | v1.4 | fixed (N1, 78fee1b5a) |
 | A26 | dothrow.c dofire (refill time passes after the throw) | crates/nethacked-agent/src/queue.rs `ahead` | With fire-assist, an unwielding refill may show monster turns before "In what direction?"; C passes that time after the throw | api | wontfix: C does the same, dothrow.c:568-579 queues `dowield` and `dofire` on `CQ_CANNED`, so the wield's turn passes before the direction is asked (`agent/queue.rs` `ahead`) |
 | A27 | crates/nethacked-tui menu modal | `MenuItem.heading` rows (A0, 38d6c4f) are drawn and selected like ordinary rows; a heading should be drawn apart and skipped | api | fixed (T1) |
 
@@ -1317,3 +1319,34 @@ One reader (Fable) at `38cde45a0`: the repairs of GR46, by playing the server. 6
 |---|---|---|---|---|
 | GR47-1 | crates/nethacked-mcp/src/flow.rs | The count of a command that waited for the armour is lost when the game is opened again at its question | low | fixed (gate) |
 | GR47-2 | crates/nethacked-agent/src/command/frontend.rs | After a dropped question of a counted command the next count of the same command does nothing | low | fixed (gate) |
+
+## Gate review of M11 (GR48)
+
+Three finders and three who tried to refute them (Opus) at `ec9cccf3f`: the server, the rules, the Ukrainian text. 24 findings, all confirmed.
+
+| id | where | text | severity | status |
+|---|---|---|---|---|
+| GR48-1 | crates/nethacked-mcp/src/seat.rs; destination kept at crates/nethacked-mcp/src/play.rs | A journey that falls to another level reports `short_of` and `why` against the new level's map | medium | fixed (da43110b5) |
+| GR48-2 | crates/nethacked-agent/src/here.rs // tile.is_pool;`) | `:` and `here` under water do not name the objects lying there; C lists them | low | fixed (da43110b5) |
+| GR48-3 | crates/nethacked-mcp/src/seat.rs and ; crates/nethacked-mcp/src/play.rs | `retravel` with no destination set reports `short_of` for an earlier journey, even one that arrived | low | fixed (da43110b5) |
+| GR48-4 | crates/nethacked-mcp/src/seat.rs | `repeat` that moves the hero has no `moved` | low | fixed (da43110b5) |
+| GR48-5 | crates/nethacked-agent/src/command/delay.rs; compare crates/nethacked-agent/src/count.rs | The 'Things that are here' window is lost when a helpless turn ends on a pile of objects | low | fixed (da43110b5) |
+| GR48-6 | crates/nethacked-i18n/data/nouns.uk.tsv | Broken stems in the noun table give non-words: "труп умбрового громилоа", "труп левкротаа", "труп тенгуа" | medium | fixed (f275001c2) |
+| GR48-7 | crates/nethacked-i18n/src/monster_lines/hit/mhitu.rs; .../hit/mhitm.rs; verbs in .../hit.rs | Weapon swings leave the weapon in the nominative: "Гоблін колить грубий кинджал", "Щось колить орківський кинджал на песика" | medium | fixed (f275001c2) |
+| GR48-8 | crates/nethacked-sim/src/trap/shoot.rs; .../nethacked-i18n/src/weapons/throw.rs and ; .../nethacked-sim/src/missile/flight.rs with .../nethacked-i18n/src/monster_lines/throw.rs | English words inside Ukrainian lines: dart and arrow traps, a slipping missile, the launcher name | medium | fixed (f275001c2) |
+| GR48-9 | crates/nethacked-sim/src/mdeath/grow.rs gives the English pmname); crates/nethacked-i18n/src/monster_lines/death.rs | A monster that grows up gets an English name: "Каналізаційний пацюк виростає в: giant rat." | medium | fixed (f275001c2) |
+| GR48-10 | crates/nethacked-sim/src/greeting.rs with the female role name) | The greeting names a woman's role in English: "Ви — Priestess", "Ви — Cavewoman" | medium | fixed (f275001c2) |
+| GR48-11 | crates/nethacked-i18n/src/monster_lines/shk/enter.rs | A shop's greeting keeps the English shop type and possessive: "до general store (Akalapi's)" | medium | fixed (f275001c2) |
+| GR48-12 | crates/nethacked-i18n/data/nouns.uk.tsv; crates/nethacked-i18n/src/declension.rs | Capital letter in the middle of a phrase: "труп летючого Ока" | low | fixed (f275001c2) |
+| GR48-13 | crates/nethacked-i18n/src/declension.rs | "домашній кіт" is declined as a hard adjective: "труп домашного кота" | medium | fixed (f275001c2) |
+| GR48-14 | crates/nethacked-i18n/src/declension/lexicon.rs | Plural-only nouns have no dative, instrumental or locative: "Яке ім'я дати: шкіряні рукавиці?" | low | fixed (f275001c2) |
+| GR48-15 | crates/nethacked-i18n/src/discoveries/reading.rs | Double quotes: "Ви тепер краще знаєте ««захист»»." | low | fixed (f275001c2) |
+| GR48-16 | crates/nethacked-i18n/src/monster_lines/throw.rs | "У Щось влучили.": capital in the middle of the line | low | fixed (f275001c2) |
+| GR48-17 | crates/nethacked-i18n/src/enlightenment/uk/predicates.rs | "Ви в Підземелля Загибелі": accusative for a place | low | fixed (f275001c2) |
+| GR48-18 | crates/nethacked-i18n/data/nouns.uk.tsv | Wrong locative of inanimate masculine nouns: "грати на шкіряному барабану" | low | fixed (f275001c2) |
+| GR48-19 | crates/nethacked-i18n/src/monster_lines/hit/mhitu.rs | "{who} ховалося під ..." is neuter for every monster | low | fixed (f275001c2) |
+| GR48-20 | crates/nethacked-i18n/src/monster_lines/pets.rs | "неохоче летить над" is followed by the accusative | low | fixed (f275001c2) |
+| GR48-21 | crates/nethacked-i18n/src/monster_lines/muse.rs; .../monster_lines/fix.rs; .../monster_lines/throw/hurtle.rs; .../monster_lines/mirror.rs | Fixed gender in several lines: "жезл, і та раптом вибухає", "Наляканий, {who}", "врізавшись у нього" | low | fixed (f275001c2) |
+| GR48-22 | crates/nethacked-i18n/src/objnam/doname_uk.rs; crates/nethacked-i18n/src/declension.rs | Marks in brackets agree with the wrong noun: "яйце (червоне дракон)", "скриня (зламана замок)" | medium | fixed (f275001c2) |
+| GR48-23 | crates/nethacked-i18n/src/declension/lexicon.rs | The rattlesnake is not declined in three cases | low | fixed (f275001c2) |
+| GR48-24 | crates/nethacked-i18n/src/item_names.rs against .../src/chronicle/words.rs; .../src/chronicle.rs against .../src/enlightenment/uk/predicates.rs | Two names for one thing: the Candelabrum and Elbereth | low | fixed (f275001c2) |
