@@ -781,6 +781,18 @@ def split_args(text, pos):
     return args
 
 
+def literal_spaces(body):
+    """A string literal's text for one TSV field: every space stays, as in C."""
+    return re.sub(r"[\t\r\n]", " ", body.replace("\\\n", ""))
+
+
+def squash_code(text):
+    """squash(), but the white space inside string literals stays."""
+    parts = re.split(r'''("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')''', text)
+    return "".join(literal_spaces(p) if i % 2 else re.sub(r"\s+", " ", p)
+                   for i, p in enumerate(parts)).strip()
+
+
 def message_rows(index, src):
     """(file, line, function, call, text) for every message call inside a mechanics function."""
     pat = re.compile(r"(?<![\w.>])(" + "|".join(sorted(MSG)) + r")\s*\(")
@@ -797,8 +809,11 @@ def message_rows(index, src):
                 continue
             args = split_args(text, m.end())
             lit = next((a for a in args[:3] if a.startswith('"')), None)
-            body = "".join(STRING_RE.findall(lit)) if lit else "<" + squash(args[0] if args else "") + ">"
-            rows.append((fname, line, owner["name"], m.group(1), re.sub(r"\s+", " ", body)))
+            if lit:
+                body = literal_spaces("".join(STRING_RE.findall(lit)))
+            else:
+                body = "<" + squash_code(args[0] if args else "") + ">"
+            rows.append((fname, line, owner["name"], m.group(1), body))
     return sorted(set(rows))
 
 

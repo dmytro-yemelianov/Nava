@@ -6,7 +6,8 @@
 use nethacked_agent::effects::ScreenEffect;
 use nethacked_agent::screen::CellKind;
 use nethacked_agent::AgentSession;
-use nethacked_sim::ActionAst;
+use nethacked_sim::{ActionAst, EndHow};
+use nethacked_types::Locale;
 use serde_json::{json, Value};
 
 #[path = "support/made.rs"]
@@ -165,6 +166,29 @@ fn stoning_sliming_and_sickness_are_staged_through_the_engine() {
     )
     .unwrap();
     assert!(owl.status().conditions.is_empty());
+}
+
+// C: potion.c make_sick's cause; timeout.c nh_timeout (SICK) dies of it
+#[test]
+fn a_staged_illness_kills_from_its_cause() {
+    let mut s = dev();
+    stage(
+        &mut s,
+        json!({"hero":{"sick":{"turns":2,"kind":"illness","cause":"giant louse"}}}),
+    )
+    .unwrap();
+    for _ in 0..12 {
+        if s.world().game_end().is_some() {
+            break;
+        }
+        s.step_menu_requested(ActionAst::Wait).unwrap();
+    }
+    let end = s.world().game_end().expect("the hero died of the illness");
+    assert_eq!(end.how, EndHow::Poisoning);
+    assert_eq!(
+        end.killer.text(end.how, Locale::En),
+        "poisoned by a giant louse"
+    );
 }
 
 #[test]

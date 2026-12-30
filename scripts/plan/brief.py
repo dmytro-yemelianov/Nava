@@ -396,7 +396,7 @@ def main():
     w("")
     w("## Rules\n")
     w("- No C fact from memory. Card and sheet each C function with `python3 scripts/extract/c_logic.py --card <function>` and `--sheet <function>`. "
-      f"Take every text from `data/{nhv.data_name(root=REPO)}/logic-messages.tsv`; it squeezes double spaces, so check each text against C with `sed`.")
+      f"Take every text from `data/{nhv.data_name(root=REPO)}/logic-messages.tsv`.")
     w("- Prompts and texts come from the engine and i18n, never from a frontend.")
     w("- A test reaches another card's stub only through a replay up to its first stub: it does not assert what the stub returns, "
       "and a tape does not end where another card's stub draws nothing (the 10 tests of gate 2 that S7 rewrites). "
