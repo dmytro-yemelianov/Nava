@@ -97,7 +97,7 @@ impl Store {
         std::fs::create_dir_all(dir.join("games"))
             .map_err(|e| format!("cannot make the games directory {shown}: {e}"))?;
         let lock = lock(&dir.join("lock")).map_err(|e| {
-            format!("cannot lock the games directory {shown} (is another server using it?): {e}")
+            format!("cannot lock the games directory {shown} (is another server using it? Share one with --http, or set NETHACKED_GAMES): {e}")
         })?;
         Ok(Self { dir, lock })
     }

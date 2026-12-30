@@ -50,7 +50,8 @@ graph TD
     lua[nethacked-lua<br/>Lua 5.4 interpreter]
     i18n[nethacked-i18n<br/>EN/UK strings]
     sim[nethacked-sim<br/>SimulationWorld, actions, AI, turns, persistence]
-    agent[nethacked-agent<br/>command parser, MCP, JSON-RPC, bones, benchmark]
+    agent[nethacked-agent<br/>command parser, JSON-RPC, bones, benchmark]
+    mcp[nethacked-mcp<br/>MCP server, games on disk]
     tui[nethacked-tui<br/>terminal binary]
     wasm[nethacked-wasm<br/>browser API]
 
@@ -70,7 +71,9 @@ graph TD
     sim --> agent
     agent --> tui
     agent --> wasm
+    agent --> mcp
     data --> pack[nethacked-pack<br/>rule pack format and CLI]
+    pack --> mcp
     sim --> handbook[nethacked-handbook<br/>the handbook's data]
     sim --> replay[nethacked-replay<br/>the replay of C traces, tests only]
 ```
@@ -263,7 +266,7 @@ None of these has been a bottleneck at the current content size. They are the fi
 
 ### 6.2 Protocol and server hardening
 
-- **JSON-RPC 2.0 and MCP** ([rpc.rs](../crates/nethacked-agent/src/rpc.rs), [jsonrpc.rs](../crates/nethacked-agent/src/jsonrpc.rs), [protocol.rs](../crates/nethacked-mcp/src/protocol.rs)) use the standard error codes -32700, -32600, -32601 and -32602. Handlers return `Err((code, msg))` rather than panicking. The stdio line reader ([stdio.rs](../crates/nethacked-agent/src/stdio.rs)) reports invalid UTF-8 as an error instead of aborting. [protocol_tests.rs](../crates/nethacked-agent/tests/protocol_tests.rs) has 17 tests for this.
+- **JSON-RPC 2.0 and MCP** ([rpc.rs](../crates/nethacked-agent/src/rpc.rs), [jsonrpc.rs](../crates/nethacked-agent/src/jsonrpc.rs), [protocol.rs](../crates/nethacked-mcp/src/protocol.rs)) use the standard error codes -32700, -32600, -32601 and -32602. Handlers return `Err((code, msg))` rather than panicking. The stdio line reader ([stdio.rs](../crates/nethacked-agent/src/stdio.rs)) reports invalid UTF-8 as an error instead of aborting. [protocol_tests.rs](../crates/nethacked-agent/tests/protocol_tests.rs) and [tests/server](../crates/nethacked-mcp/tests/server) test this.
 - **MCP over HTTP** ([http.rs](../crates/nethacked-mcp/src/http.rs)) caps request bodies at 64 KiB.
 - **Bones server** ([bones/server.rs](../crates/nethacked-agent/src/bones/server.rs)) has these limits:
   - 64 KiB body limit

@@ -83,7 +83,7 @@ The repository includes a comprehensive, formal architectural reference suite in
 
 5. **[docs/agent-and-mcp-integration.md](docs/agent-and-mcp-integration.md)**:
    * **AI Agent & LLM Guide**: Connecting autonomous agents and subagents via the Model Context Protocol (MCP) and JSON line streaming.
-   * **Tools**: `new_game`, `command`, `answer`, `observe`, `look_at`, `inventory`, `discoveries`, `messages`, `set_option`, `list_games`.
+   * **Tools**: `new_game`, `command`, `answer`, `observe`, `look_at`, `inventory`, `discoveries`, `messages`, `set_option`, `list_games`, `branch_game`.
 
 6. **[docs/architecture.md](docs/architecture.md)**:
    * **Architecture Article**: How NetHackED is built today compared with the original NetHack 5.0 C architecture: crate layering, entity arenas, action/event model, deterministic RNG, level persistence, measured performance, reliability measures, NetHack fidelity status, and known limitations.
@@ -219,7 +219,7 @@ Then visit **`http://localhost:8080`** in your browser:
 
 **Rule packs on the command line.**
 ```bash
-nethacked-pack install packs/examples/hard-mode   # build + copy into ~/.nethacked/packs (or $NETHACKED_PACKS_DIR)
+nethacked-pack install packs/examples/hard-mode   # build + copy into ~/.nethacked/packs (Windows: %LOCALAPPDATA%\nethacked\packs; or $NETHACKED_PACKS_DIR)
 nethacked-pack list                               # id, version, hash, path of installed packs
 nethacked-pack info hard-mode                     # manifest, hash, counts, diff size vs vanilla
 nethacked-tui --pack hard-mode                    # play an installed pack by id (or pass a path)
@@ -249,8 +249,11 @@ claude mcp add nethacked -- "$PWD/target/release/nethacked-mcp"
 ```
 Other clients take the same path as the `command` of a stdio server.
 
-* A model plays from the player's seat: the commands a player types, the questions the game asks, and only what the hero sees and knows. Tools: `new_game`, `command`, `answer`, `observe`, `look_at`, `inventory`, `discoveries`, `messages`, `set_option`, `list_games`.
+One server at a time uses a directory of games. For clients that run at once, start one server with `--http` and add its address to each (below), or give each server a directory of its own in `NETHACKED_GAMES`.
+
+* A model plays from the player's seat: the commands a player types, the questions the game asks, and only what the hero sees and knows. Tools: `new_game`, `command`, `answer`, `observe`, `look_at`, `inventory`, `discoveries`, `messages`, `set_option`, `list_games`, `branch_game`.
 * Each game has an id and is kept on disk: it goes on after the server stops. `new_game` takes a seed, a character, options and a rule pack.
+* Each game is recorded: `branch_game` goes on from an earlier turn as a new game, and `nethacked-mcp replay FILE` plays a recording again and says whether it comes out the same.
 * The handbook's data (spoilers) are MCP resources, `nethacked://handbook/...`; `nethacked://commands.json` says what each command does.
 
 The [guide](docs/agent-and-mcp-integration.md) tells the tools and their replies.

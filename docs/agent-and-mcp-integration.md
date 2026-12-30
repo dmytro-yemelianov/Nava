@@ -94,7 +94,7 @@ A new `command` while a question of the command itself is open drops that questi
 * A game is written after each command, as long as a write takes under 20 ms; a slower one (a very long game) every 10 turns, and whenever it asks, ends or is saved. The end of the input, the stop of the server and more than 16 open games write the rest. A server that died goes on from the last write: the calls its recording has after it are played once more on that save.
 * `save` keeps the game and closes it; the next call goes on. A game that is over keeps its last reply.
 * The record of scores, `xlogfile`, the dumplogs and the bones are the directory's, shared by its games.
-* One server serves a directory: a second one refuses to start.
+* One server serves a directory: a second one refuses to start. Clients that run at once share one server with `--http`, or each server gets a directory of its own.
 * `--pack PATH` offers the rule pack at `PATH` beside the installed ones; `pack` of `new_game` is its id. A game played under a pack opens under the same pack only.
 * A game runs on the host's clock, for C's night, moon and Friday the 13th. `NETHACKED_TIME` (local seconds since 1970) fixes it.
 
@@ -205,13 +205,16 @@ You can also embed the agent session directly in Rust binaries:
 use nethacked_agent::AgentSession;
 use nethacked_sim::ActionAst;
 
-let mut session = AgentSession::new(12345);
-let obs = session.get_observation();
-println!("Turn: {}, Player HP: {}", obs.turn, obs.player_hp);
+fn main() -> Result<(), String> {
+    let mut session = AgentSession::new(12345)?;
+    let obs = session.get_observation();
+    println!("Turn: {}, Player HP: {}", obs.turn, obs.player_hp);
 
-// Execute an action
-let next_obs = session.step(ActionAst::Wait);
-println!("New Turn: {}", next_obs.turn);
+    // Execute an action
+    let next_obs = session.step(ActionAst::Wait)?;
+    println!("New Turn: {}", next_obs.turn);
+    Ok(())
+}
 ```
 
 ---

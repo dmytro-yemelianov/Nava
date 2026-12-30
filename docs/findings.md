@@ -1298,9 +1298,9 @@ Four finders and four who tried to refute them (Opus) at `5af5e3a7f`: the seat, 
 | GR46-8 | crates/nethacked-agent/src/datadir/record.rs | Two games of one name and last turn write one dumplog | low | open (api) |
 | GR46-9 | crates/nethacked-mcp/src/server/branch.rs | After a recording has stopped, a branch begins earlier than asked without a word | low | open (api) |
 | GR46-10 | crates/nethacked-agent/src/commands/character.rs | A hero's name with line breaks, tabs or of any length goes into the files as it is | low | open (sim) |
-| GR46-11 | .github/workflows/release.yml | The release is public before its archives are there | low | open (Z1) |
-| GR46-12 | README.md; scripts/release/README.txt | Nothing says that a second client needs a shared server or a directory of its own | low | open (Z1) |
-| GR46-13 | README.md | The lists of the tools leave out `branch_game`, and nothing tells of the recording | low | open (Z1) |
-| GR46-14 | README.md; docs/rule-packs.md | The place of the rule packs on Windows is not told | low | open (Z1) |
-| GR46-15 | docs/agent-and-mcp-integration.md | The Rust example does not compile | low | open (Z1) |
-| GR46-16 | docs/architecture.md | The graph of the crates has no `nethacked-mcp` | low | open (Z1) |
+| GR46-11 | .github/workflows/release.yml | The release is public before its archives are there | low | fixed (gate) |
+| GR46-12 | README.md; scripts/release/README.txt | Nothing says that a second client needs a shared server or a directory of its own | low | fixed (gate) |
+| GR46-13 | README.md | The lists of the tools leave out `branch_game`, and nothing tells of the recording | low | fixed (gate) |
+| GR46-14 | README.md; docs/rule-packs.md | The place of the rule packs on Windows is not told | low | fixed (gate) |
+| GR46-15 | docs/agent-and-mcp-integration.md | The Rust example does not compile | low | fixed (gate) |
+| GR46-16 | docs/architecture.md | The graph of the crates has no `nethacked-mcp` | low | fixed (gate) |
