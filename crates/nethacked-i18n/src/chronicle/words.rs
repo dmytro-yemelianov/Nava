@@ -176,7 +176,7 @@ pub(super) fn kinds(en: &str) -> String {
         return format!("клас {class}");
     }
     let neutral = nethacked_data::PMNAMES.iter().flatten().flatten().copied();
-    let mut names = nethacked_data::BESTIARY
+    let mut names = nethacked_data::BESTIARY // static-ok: only names that the translation knows
         .iter()
         .map(|m| m.name)
         .chain(neutral);
