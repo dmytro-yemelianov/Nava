@@ -3,11 +3,14 @@
 use std::sync::Arc;
 
 use nethacked_arena::ItemLocation;
+use nethacked_core::ac::ArmorSlot;
 use nethacked_core::ActionAst;
 use nethacked_data::ruleset::RulesetRef;
 use nethacked_data::ruleset::{Factor, Lasting, MechanicsSection};
 use nethacked_data::{create_item_record, CharacterConfig, ItemKindId as K, Ruleset};
 use nethacked_dungeon::{DungeonLevel, Rect, Room, RoomType};
+use nethacked_sim::attributes::Attr;
+use nethacked_sim::worn::armor_mask;
 use nethacked_sim::SimulationWorld;
 use nethacked_types::{Buc, Tile};
 
@@ -168,4 +171,47 @@ fn prayer_follows_the_timeouts_of_the_ruleset() {
     assert_eq!(praying(30).gods.ublesscnt, 40);
     assert!(!praying(39).prayer_forecast().safe);
     assert!(praying(40).prayer_forecast().safe);
+}
+
+// The bound of `nethacked_pack`'s limits: every factor at its greatest, on the dearest thing.
+// C: shk.c get_cost, rile_shk, pacify_shk, doinvbill
+#[test]
+fn the_greatest_prices_a_pack_may_ask_neither_overflow_nor_read_as_nothing() {
+    let (mut w, shk) = shop();
+    let mut rules = (*w.ruleset).clone();
+    let kind = rules.item_by_id(K::LONG_SWORD).unwrap().name.clone();
+    let def = rules.items.iter_mut().find(|i| i.name == kind).unwrap();
+    def.cost = 100_000;
+    rules.reindex();
+    let prices = &mut rules.mechanics.prices;
+    let most = Factor::new(100, 1);
+    prices.asked_from_dunce_or_tourist = most;
+    prices.asked_for_unidentified = most;
+    prices.anger_surcharge = most;
+    prices.price_per_enchantment = 1000;
+    w.ruleset = Arc::new(rules);
+    let hero = ItemLocation::CarriedBy(w.player_id);
+    let shirt = create_item_record(K::HAWAIIAN_SHIRT, hero, Buc::Uncursed);
+    let shirt = w.arena.spawn_item(shirt);
+    w.setworn(Some(shirt), armor_mask(ArmorSlot::Shirt));
+    w.progress.attr_base[Attr::Cha.index()] = 3;
+    let sword = unpaid(&mut w, shk, K::LONG_SWORD, 127);
+    // not seen, and an o_id that asks the surcharge for it
+    let item = &mut w.arena.items[sword];
+    (item.obj.dknown, item.obj.o_id) = (false, 4);
+    let asked = (100_000 + 127 * 1000) * 100 * 100 * 2;
+    assert_eq!(w.get_cost(sword, shk), asked);
+    let bill = &mut w.arena.actors[shk].mon.eshk.as_mut().unwrap().bill;
+    (bill[0].bo_id, bill[0].price) = (4, asked);
+
+    w.rile_shk(shk);
+    assert_eq!(eshk(&w, shk).bill[0].price, 101 * asked);
+    w.pacify_shk(shk, true);
+    assert_eq!(eshk(&w, shk).bill[0].price, asked);
+
+    // five of them used up: more than 32 bits hold
+    w.arena.actors[shk].mon.eshk.as_mut().unwrap().bill[0].bquan = 6;
+    let window = w.used_up_window().join("\n");
+    let total = (5 * asked).to_string();
+    assert_eq!(window.matches(&total).count(), 2, "{window}");
 }

@@ -205,6 +205,7 @@ timeout_at_start = 600
 - A duration lasts `base` to `base + spread - 1` turns, with `per_blessing` more for a blessed potion and fewer for a cursed one (the other way round when it is negative). Where the original has no step, none may be given.
 - The timeouts after a prayer, a god's anger and a gift are scaled at random, as the original does.
 - A value that would draw from nothing, divide by zero, last a negative time or overflow is refused, with its key and range.
+- A price factor's `num` is 0 to 100 and its `den` 1 to 100; `price_per_enchantment` is 0 to 1000.
 
 The calculators of the handbook show the original's rules, not a pack's.
 
@@ -259,7 +260,8 @@ When a pack is validated (`nethacked-pack validate`) or built (`nethacked-pack b
    - `base_hp` / `max_hp`: 1 to 10,000 (with `base_hp <= max_hp`)
    - `attacks`: `n` and `d` in 0..=255; `N`d0 with `N > 0` is invalid. C uses 0d0 for special attacks (engulf, gaze, seduction) and 0dN for "monster level + 1 dice"
    - `weight`: 0 to 10,000
-   - `cost`: 0 to 1,000,000
+   - `cost`: 0 to 100,000
+   - `corpse_nutrition`: 0 to 100,000
    - `glyph`: single printable ASCII character
 6. **Materials**: `material` on one of C's items is an error; a new item without it is a warning.
 7. **Unknown Fields**: Unknown fields in TOML files are rejected immediately with file and field diagnostics.
@@ -275,7 +277,7 @@ cargo run -p nethacked-pack -- build packs/examples/hard-mode -o hard-mode.nhpac
 ```
 
 An `.nhpack` file is a deterministic, canonical JSON file containing:
-- `format`: Pack format version (`2`). A file of another version is refused with the instruction to build the pack again from its directory; older files are not converted.
+- `format`: Pack format version (`3`). A file of another version is refused with the instruction to build the pack again from its directory; older files are not converted.
 - `manifest`: Pack metadata (`id`, `name`, `version`, `base`, `description`).
 - `ruleset`: Complete resolved ruleset data.
 - `hash`: Cryptographic SHA-256 digest (`sha256:<hex>`) of the canonical ruleset JSON.
@@ -351,6 +353,8 @@ The developer web client includes a pack manager at [`packs.html`](https://dmytr
 ![Pack manager: Hard Mode vs vanilla](images/pack-manager-diff.png)
 
 To play on a pack in the browser, use **Play with this pack** in the manager, or the clean terminal's URL option: `https://nethacked.yemelianov.dev/?pack=hard-mode`.
+
+A saved game of a pack is continued with that pack, whatever `?pack=` says: the page looks for it among the bundled and the stored packs. When it is not there, the page says which pack and version the save needs and keeps the save.
 
 ---
 

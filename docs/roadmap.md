@@ -68,6 +68,7 @@ The initial counts above are historical. The checked-in parity summary has chang
 | v0.20.0 | M8d NetHack 5.0.1 ([PR #101](https://github.com/dmytro-yemelianov/NetHackED/pull/101)): the functions, tables, texts and level files that 5.0.1 changed; the scenes of C recorded again. Parity stays 525 ✅ of 543. |
 | v1.0.0 | M8e release 1.0 ([PR #103](https://github.com/dmytro-yemelianov/NetHackED/pull/103)): the settings of the interface, `number_pad` and `perm_invent`, the tap, the quest in Ukrainian, `-s`, the monsters' turn. Parity 525 → 540 ✅ of 544. |
 | v1.1.0 | M9a the API and the replay ([PR #105](https://github.com/dmytro-yemelianov/NetHackED/pull/105)): a view of the game for the frontends and the world closed to them, the replay in the crate `nethacked-replay`, species as numbers, the maps of a level as arrays, saves and bones about half the size, `nethacked-py` removed. Nothing changes in play; parity stays 540 ✅ of 544. |
+| 1.2.0, not released | M9b data: a rule pack changes 34 numbers of play (`mechanics.toml`: prices, generation, durations, prayer); an item of a pack has its own price, material and translated name. The trial of the rings' effects as data failed on its count of lines, so effects stay in code. Nothing changes in play; parity stays 540 ✅ of 544. |
 
 ## Milestones
 
@@ -276,7 +277,7 @@ Measured 2026-12-26, in `nethacked-sim`: about 1,900 dice rolls with their numbe
 
 - **Measure first:** the time of a turn, of a save, of the page's load, of a build and of the tests. What is not slow is not made faster.
 - **Architecture:** the rules stay one crate, since 98% of their lines call each other in a circle (owner, 2026-12-29); the replay of C's traces leaves it; doubled code and the detours of the port removed; one clean API for the frontends, MCP and the first-person view; `nethacked-py` and the Gym environment are removed.
-- **Effects as data:** what an object or a monster gives, resists, teaches and says stands in the tables, so that a common new one needs no code. One group first, the rings; the rest only if it became simpler.
+- **Effects as data:** what an object or a monster gives, resists, teaches and says stands in the tables, so that a common new one needs no code. One group first, the rings; the rest only if it became simpler. Tried on the rings and dropped (2026-12-30): the table was longer than the code it replaced.
 - **Numbers of balance** (chances, prices, durations) that someone would want to change move into data. A number that belongs to one rule stays beside it, and rules such as prayer and shopkeeping stay code.
 - **Repeated sequences** of the rules become shared parts.
 - The tables extracted from C keep their form, so that a new version of NetHack can still be taken in by the generators.

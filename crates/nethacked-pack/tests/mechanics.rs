@@ -47,15 +47,15 @@ fn a_number_out_of_range_is_refused_with_its_key_and_range() {
     for (text, expected) in [
         (
             "[prices]\noffered = { num = 1, den = 0 }\n",
-            "prices.offered.den is 0: it must be from 1 to 1000",
+            "prices.offered.den is 0: it must be from 1 to 100",
         ),
         (
-            "[prices]\nanger_surcharge = { num = 2000, den = 1 }\n",
-            "prices.anger_surcharge.num is 2000: it must be from 0 to 1000",
+            "[prices]\nanger_surcharge = { num = 101, den = 1 }\n",
+            "prices.anger_surcharge.num is 101: it must be from 0 to 100",
         ),
         (
-            "[prices]\nprice_per_enchantment = 2000000\n",
-            "prices.price_per_enchantment is 2000000: it must be from 0 to 1000000",
+            "[prices]\nprice_per_enchantment = 1001\n",
+            "prices.price_per_enchantment is 1001: it must be from 0 to 1000",
         ),
         (
             "[generation]\nroom_another_object_one_in = 1\n",

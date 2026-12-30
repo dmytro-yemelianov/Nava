@@ -3,12 +3,22 @@
 
 use nethacked_data::ruleset::{
     DurationMechanics, Factor, GenerationMechanics, Lasting, MechanicsSection, PrayerMechanics,
-    PriceMechanics,
+    PriceMechanics, Ruleset,
 };
 
 use super::{Diagnostic, Report};
 
-/// The largest price factor, numerator or denominator.
+/// The largest `cost` of an item and `corpse_nutrition` of a monster.
+const PRICED_MAX: u32 = 100_000;
+/// The largest price factor, numerator or denominator, and the most added for a point of
+/// enchantment. With these, and an item's `cost` and a monster's `corpse_nutrition` of at most
+/// `PRICED_MAX`, one thing's list price is under 2*10^6 (a corpse with 3*10^5, times
+/// hunger; arms with 127 points), a shopkeeper asks under 4*10^10 (two factors and Charisma's 2)
+/// and an angry one under 5*10^12, which times `PRICE_FACTOR_MAX` still fits `i64`. A sum of
+/// prices overflows only past a million of the dearest things, which no game makes.
+const PRICE_FACTOR_MAX: i64 = 100;
+const PER_ENCHANTMENT_MAX: i64 = 1000;
+/// The largest number of the room box factor, numerator or denominator.
 const FACTOR_MAX: i64 = 1000;
 /// The largest number of points, turns or a chance.
 const BIG: i64 = 1_000_000;
@@ -25,8 +35,9 @@ fn within(report: &mut Report, key: &str, value: i64, min: i64, max: i64) {
 }
 
 fn factor(report: &mut Report, key: &str, f: Factor) {
-    within(report, &format!("{key}.num"), f.num.into(), 0, FACTOR_MAX);
-    within(report, &format!("{key}.den"), f.den.into(), 1, FACTOR_MAX);
+    let max = PRICE_FACTOR_MAX;
+    within(report, &format!("{key}.num"), f.num.into(), 0, max);
+    within(report, &format!("{key}.den"), f.den.into(), 1, max);
 }
 
 fn prices(report: &mut Report, p: &PriceMechanics) {
@@ -40,7 +51,8 @@ fn prices(report: &mut Report, p: &PriceMechanics) {
         factor(report, &format!("prices.{name}"), f);
     }
     let key = "prices.price_per_enchantment";
-    within(report, key, p.price_per_enchantment.into(), 0, BIG);
+    let points = p.price_per_enchantment.into();
+    within(report, key, points, 0, PER_ENCHANTMENT_MAX);
 }
 
 fn generation(report: &mut Report, g: &GenerationMechanics) {
@@ -160,6 +172,28 @@ fn prayer(report: &mut Report, p: &PrayerMechanics) {
     ] {
         let key = format!("prayer.{name}");
         within(report, &key, turns.into(), 0, BIG);
+    }
+}
+
+/// The items' and monsters' numbers that a price is made of.
+pub(super) fn priced(rs: &Ruleset, report: &mut Report) {
+    let items = rs
+        .items
+        .iter()
+        .map(|i| ("items.toml", &i.name, "cost", i.cost));
+    let monsters = rs.monsters.iter().map(|m| {
+        let corpse = m.corpse_nutrition;
+        ("monsters.toml", &m.name, "corpse_nutrition", corpse)
+    });
+    for (file, name, field, value) in items.chain(monsters) {
+        if value > PRICED_MAX {
+            report.errors.push(Diagnostic {
+                file: file.into(),
+                entry: name.clone(),
+                field: Some(field.into()),
+                message: format!("{field} out of range (0..={PRICED_MAX}): {value}"),
+            });
+        }
     }
 }
 

@@ -1269,3 +1269,15 @@ One reader (Opus) at `b808642b3`. The original game without a pack gave no findi
 | GR44-7 | crates/nethacked-sim/src/obj_classes.rs | `oc_magic` and `oc_magic_at` disagree on an item of C that a pack changes | low | fixed (gate, 819a5c2a1) |
 | GR44-8 | crates/nethacked-pack/src/validate.rs | An empty translation passes the validation | low | fixed (gate, 962cdcc78) |
 | GR44-9 | crates/nethacked-core/src/inventory_interaction.rs | Price functions that the game does not use look like the game's | low | kept for the Lean proofs' tests, with a comment (gate, f6c7029fd) |
+
+## Final review of M9b (GR45)
+
+One reader (Fable) at `6a7bb17c7`: the gate's repairs, prices at the limits, saves with a pack. By reading; the repairs were run.
+
+| id | where | text | severity | status |
+|---|---|---|---|---|
+| GR45-1 | crates/nethacked-wasm/src/save.rs; web/play/play.js | A pack's game saved in the browser cannot be continued | medium | fixed (f7e027e6e) |
+| GR45-2 | crates/nethacked-pack/src/validate/mechanics.rs; crates/nethacked-sim/src/shk/keeper.rs | A price overflows at values that the validation permits | low | fixed (bf11d95d5) |
+| GR45-3 | crates/nethacked-sim/src/shk/used_up.rs | The list of what is used up shows a price above 32 bits as 0 | low | fixed (bf11d95d5) |
+| GR45-4 | crates/nethacked-agent/src/save.rs | The refusal of a save of other rules does not name the version | low | fixed (f20372ed0) |
+| GR45-5 | scripts/check-page.sh | The local page check leaves out a test file that the Pages workflow runs | low | fixed (7b53ad922) |
