@@ -80,7 +80,7 @@ An argument that a tool does not have is an error that names it. Each tool has a
 * `ask`, only while a question is open: its `text` (the question alone), its `kind` (`item`, `direction`, `position`, `yes_no`, `text`, `menu`, `menu_any`) and the `choices`;
 * `used`, when answers were given: `{question, answer}` in the order taken; `unused`: the answers no question took;
 * `turns`, after a `command` or an `answer` that took time: how many turns passed;
-* `moved`, after a command that moves: `squares` (0 when she did not move), and for a journey that ended elsewhere than asked `short_of: "x,y"` with `why`, when the map tells it: the target is a wall or rock, it has not been seen, or no way is known;
+* `moved`, after a command that moves: `squares` (0 when she did not move), and for a journey that ended elsewhere than asked `short_of: "x,y"` with `why`: the target is a wall or rock, it has not been seen, no way is known, or else something interrupted it (both are absent when she left the level);
 * `state`: the `turn`, the `status` lines (`attrs` is `{St, Dx, Co, In, Wi, Ch}`), the `hero`'s square, `here`, `map` and `things`;
 * `end`, only once the game is over: how it ended, the points and the lines.
 
@@ -119,7 +119,7 @@ The reply of `command` `travel` with the answers `21,15` and `.`, a square of th
 
 An answer is a text, or `null` for Escape: a letter of the pack with an optional count (`b`, `5b`), a direction (`east`), a square `x,y` or a key by which C's cursor jumps (`<`, `>`, `_`, `m`, `d`, ...; a `.` or `,` after it confirms it), a key of a yes-or-no question, a line of text, or the rows of a menu (`a,c`, `2:5`). `answers` of `command` answers ahead; the answers are used in order. One that a question does not take is said so, with what it takes.
 
-While a question is open, `command` is refused with the question and runs nothing: answer it, or leave it with `answer [null]`. Leaving a question or saying no is `done`.
+While a question is open, `command` is refused with the question and runs nothing: answer it, or leave it with `answer [null]`. A window that only shows (the inventory of `inventory` or `seeall`, the list of known spells) is no such question: the next `command` leaves it and runs, and `used` has an entry for it with a `null` answer. Leaving a question or saying no is `done`.
 
 ### Games
 

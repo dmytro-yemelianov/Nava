@@ -1,21 +1,16 @@
-//! What lies under the hero: `:` and the check after a step (C `invent.c
-//! look_here`, `dfeature_at`; `pickup.c check_here`; `engrave.c
-//! read_engr_at`). They pass no time. An object they name is observed, as C's
-//! `doname` observes it; what the hero sees as she walks, the top of each pile
-//! near her, the engine observes (`u_on_newpos`, `see_nearby_objects`). The `:` of a
-//! blind hero, which may take a move, is the engine's.
+//! What lies under the hero, for `:` and for a client that shows it: the engine's look (C
+//! `invent.c look_here`) as lines. They pass no time. An object they name is observed, as
+//! C's `doname` observes it; what the hero sees as she walks, the top of each pile near her,
+//! the engine observes (`u_on_newpos`, `see_nearby_objects`). The `:` of a blind hero,
+//! which may take a move, is the engine's.
 
-use nethacked_arena::{ActorId, ItemId};
 use nethacked_core::ActionAst;
-use nethacked_data::get_patron_deity;
-use nethacked_data::mondata::digests;
-use nethacked_i18n::{an, Messages};
+use nethacked_i18n::Messages;
+use nethacked_sim::LookHere;
 use nethacked_sim::{GameEvent, SimulationWorld};
-use nethacked_types::{Alignment, Coord, DoorState, Tile};
 
 use crate::command::Plan;
 use crate::ending::game_over;
-use crate::look::floor_names;
 use crate::messages::step_messages;
 use crate::session::AgentSession;
 
@@ -34,15 +29,15 @@ impl AgentSession {
     // C: invent.c look_here
     pub fn here(&self) -> Vec<String> {
         let w = self.world();
-        let Some(at) = self.player_coord() else {
+        if self.player_coord().is_none() {
             return Vec::new();
-        };
+        }
         if w.blind() || w.engulfer().is_some() || game_over(w) {
             return Vec::new();
         }
         let mut copy = w.clone();
-        let mut lines = look_here(&mut copy, at, 0, &mut Vec::new());
-        let nothing = no_objects_here(false, copy.locale);
+        let mut lines = look(&mut copy, &mut Vec::new());
+        let nothing = Messages::no_objects_here(copy.locale);
         lines.retain(|line| line != nothing);
         lines
     }
@@ -62,251 +57,27 @@ impl AgentSession {
         let here = self.player_coord();
         let w = self.world_mut();
         let mut events = Vec::new();
-        let lines = match (w.engulfer(), here) {
-            (Some(mon), _) => look_inside(w, mon, &mut events),
-            (None, Some(here)) => look_here(w, here, 0, &mut events),
-            (None, None) => vec![Messages::no_objects_here(w.locale).into()],
+        let lines = match here {
+            Some(_) => look(w, &mut events),
+            None => vec![Messages::no_objects_here(w.locale).into()],
         };
         (lines, events)
     }
 }
 
-/// C `feel_cockatrice(otmp, FALSE)` from the look: its lines go after the
-/// look's, its events to the step. True when the game ended.
-fn feel(
-    w: &mut SimulationWorld,
-    obj: ItemId,
-    lines: &mut Vec<String>,
-    events: &mut Vec<GameEvent>,
-) -> bool {
-    let mut felt = Vec::new();
-    w.feel_cockatrice(obj, false, &mut felt);
-    lines.extend(step_messages(&felt, w.player_id, w.locale));
-    events.append(&mut felt);
-    game_over(w)
-}
-
-/// The first object of the pile at `here` that the hero feels to be a
-/// cockatrice corpse (C `otmp->otyp == CORPSE && will_feel_cockatrice`).
-fn felt_corpse(w: &SimulationWorld, here: Coord) -> Option<(usize, ItemId)> {
-    let pile = w.arena.items_at_floor(here);
-    pile.into_iter()
-        .enumerate()
-        .find(|&(_, id)| w.will_feel_cockatrice(id, false))
-}
-
-/// C `Blind`.
-fn hero_blind(w: &SimulationWorld) -> bool {
-    w.blind()
-}
-
-/// C `look_here(obj_cnt, 0)`; `obj_cnt` is 0 for `:`. With several objects C
-/// shows a window (feature line, blank line, title, objects); here its lines
-/// are messages and the blank line is left out.
-fn look_here(
-    w: &mut SimulationWorld,
-    here: Coord,
-    obj_cnt: usize,
-    events: &mut Vec<GameEvent>,
-) -> Vec<String> {
-    let loc = w.locale;
-    let blind = hero_blind(w);
-    let skip_objects = w.skips_pile(obj_cnt);
-    let trap = match skip_objects {
-        true => String::new(),
-        false => w.trap_lookat(here),
-    };
-    let mut lines = Vec::new();
-    if !trap.is_empty() {
-        lines.push(Messages::there_is_here(&trap, loc));
-    }
-    let mut feature = dfeature_at(w, here);
-    let had_feature = feature.is_some();
-    if blind && !feel_floor(w, here, &mut feature, &mut lines) {
-        return lines;
-    }
-    lines.extend(feature.as_deref().map(|f| Messages::there_is_here(f, loc)));
-    let engraving = read_engr_at(w, here);
-    // C lists nothing in lava or in water the hero is not under.
-    let tile = w.level.get_tile(here);
-    let sunk = tile.is_lava() || tile.is_pool();
-    let count = w.arena.items_at_floor(here).len();
-    if count == 0 || sunk {
-        lines.extend(engraving);
-        if !skip_objects && (blind || !had_feature) {
-            lines.push(no_objects_here(blind, loc).into());
-        }
-    } else if skip_objects {
-        lines.extend(engraving);
-        lines.push(Messages::objects_here(obj_cnt, false, false, loc).into());
-        if let Some((_, id)) = felt_corpse(w, here) {
-            lines.push(felt_in_pile(w, id, obj_cnt));
-            feel(w, id, &mut lines, events);
-        }
-    } else if count == 1 {
-        // naming observes the object: only a line that is printed names one
-        let name = floor_names(w, here).remove(0);
-        lines.extend(engraving);
-        lines.push(match blind {
-            true => Messages::you_feel_here(&name, loc),
-            false => Messages::you_see_here(&name, loc),
-        });
-        let id = w.arena.items_at_floor(here)[0];
-        feel(w, id, &mut lines, events);
-    } else {
-        lines.push(Messages::things_here(blind, false, loc).into());
-        if list_pile(w, here, &mut lines, events) {
-            return lines;
-        }
-        lines.extend(engraving);
-    }
-    lines
-}
-
-/// C `look_here`'s window of a pile: the names, up to the corpse the hero
-/// feels, which ends in "..." and is touched. True when the game ended.
-fn list_pile(
-    w: &mut SimulationWorld,
-    here: Coord,
-    lines: &mut Vec<String>,
-    events: &mut Vec<GameEvent>,
-) -> bool {
-    let felt = felt_corpse(w, here);
-    let ids = w.arena.items_at_floor(here);
-    let n = felt.map_or(ids.len(), |(at, _)| at + 1);
-    let chain = ids.first().map_or(Vec::new(), |top| w.nobj_chain(*top));
-    let mut names: Vec<String> = w.telling_sexes(&chain, |w| {
-        ids[..n].iter().map(|&id| w.doname_observe(id)).collect()
-    });
-    if let Some(last) = names.last_mut().filter(|_| felt.is_some()) {
-        last.push_str("...");
-    }
-    lines.extend(names);
-    felt.is_some_and(|(_, id)| feel(w, id, lines, events))
-}
-
-/// C `look_here` of a pile too big to list, the corpse the hero feels in it
-/// (invent.c:4267).
-fn felt_in_pile(w: &SimulationWorld, id: ItemId, obj_cnt: usize) -> String {
-    let article = nethacked_i18n::objnam::Cxn {
-        article: true,
-        ..Default::default()
-    };
-    let corpse = w.corpse_xname(id, "", article);
-    let stack = w.arena.items[id].quantity > 1;
-    let golem = w.u_poly_when_stoned();
-    Messages::felt_cockatrice_in_pile(obj_cnt, stack, &corpse, golem, w.locale)
-}
-
-/// C `look_here` of a hero inside an engulfer: what is lying in it, and the
-/// hero among its swallowed creatures (`display_minventory` with
-/// `INCLUDE_HERO`); its lines are messages.
+/// The engine's look at the hero's feet as the lines of `:`, those of its window where C
+/// opens it, and the events of a cockatrice corpse she feels. C's window of a pile has a
+/// blank line, which is left out here.
 // C: invent.c look_here
-fn look_inside(w: &mut SimulationWorld, mon: ActorId, events: &mut Vec<GameEvent>) -> Vec<String> {
-    let (loc, blind) = (w.locale, hero_blind(w));
-    let into = w.engulfer_stomach_name(mon);
-    let mut lines = vec![Messages::look_around_inside(blind, &into, loc)];
-    let minvent = w.minvent(mon);
-    if minvent.is_empty() {
-        lines.push(no_objects_here(blind, loc).into());
-        return lines;
-    }
-    for &id in &minvent {
-        if feel(w, id, &mut lines, events) {
-            return lines;
-        }
-    }
-    lines.push(Messages::engulfer_contents(&into, blind, loc));
-    lines.extend(w.minventory_lines(mon));
-    let ptr = w.ruleset.monster_for_actor(&w.arena.actors[mon]);
-    lines.push(Messages::swallowed_creatures(ptr.is_some_and(digests), loc).into());
-    lines.push(an(&w.self_lookat()));
+fn look(w: &mut SimulationWorld, events: &mut Vec<GameEvent>) -> Vec<String> {
+    let mut seen = Vec::new();
+    let (at, window) = w.look_with_window(0, LookHere::default(), &mut seen);
+    let after = seen.split_off(at);
+    let mut lines = step_messages(&seen, w.player_id, w.locale);
+    lines.extend(window.into_iter().filter(|line| !line.is_empty()));
+    lines.extend(step_messages(&after, w.player_id, w.locale));
+    // the step carries what happened, not the lines again
+    let happened = seen.into_iter().chain(after);
+    events.extend(happened.filter(|e| !matches!(e, GameEvent::LogMessage { .. })));
     lines
-}
-
-/// C `look_here`, blind: the hero feels for the floor. `feature` is cleared
-/// when the line already names it; false when the floor is out of reach.
-/// The core has no air or water level (C "floating here").
-fn feel_floor(
-    w: &SimulationWorld,
-    here: Coord,
-    feature: &mut Option<String>,
-    lines: &mut Vec<String>,
-) -> bool {
-    let loc = w.locale;
-    let reach = w.can_reach_floor_here();
-    match w.level.get_tile(here) {
-        // C: dfeature starts "altar "; a high altar's does not.
-        Tile::Altar { .. } => lines.push(Messages::try_to_feel_here(loc).into()),
-        // the ice is named first, as in C's force_decor.
-        Tile::Ice { .. } => {
-            lines.extend(feature.take().map(|f| Messages::there_is_here(&f, loc)));
-            lines.push(Messages::try_to_feel_on_it(loc).into());
-        }
-        tile => {
-            let on = reach.then(|| w.true_surface(here));
-            lines.push(Messages::try_to_feel(on, loc));
-            // C: a dfeature equal to `surface`, the doorway, is not repeated.
-            if matches!(
-                tile,
-                Tile::Door {
-                    state: DoorState::NoDoor,
-                    ..
-                }
-            ) {
-                *feature = None;
-            }
-        }
-    }
-    if !reach {
-        lines.push(Messages::cant_reach_it(loc).into());
-    }
-    reach
-}
-
-/// C `look_here` "You %s no objects here." with "see" or "feel".
-fn no_objects_here(blind: bool, loc: nethacked_types::Locale) -> &'static str {
-    match blind {
-        true => Messages::feel_no_objects_here(loc),
-        false => Messages::no_objects_here(loc),
-    }
-}
-
-/// C `invent.c dfeature_at`: the dungeon feature worth naming at `c`.
-fn dfeature_at(w: &SimulationWorld, c: Coord) -> Option<String> {
-    match w.level.get_tile(c) {
-        Tile::Altar {
-            align,
-            sanctum: false,
-            ..
-        } => Some(altar_to(w, c, *align, false)),
-        Tile::Altar {
-            align,
-            sanctum: true,
-            ..
-        } => Some(altar_to(w, c, *align, true)),
-        Tile::Stairs { .. } | Tile::BranchStairs { .. } | Tile::Ladder { .. } => {
-            w.stairway_at(c).map(|s| w.stairs_description(&s))
-        }
-        _ => w.feature_here(c),
-    }
-}
-
-/// C `dfeature_at` of an altar, with `a_gname`.
-fn altar_to(w: &SimulationWorld, c: Coord, align: Alignment, high: bool) -> String {
-    let god = match (align, w.pantheon_role()) {
-        (Alignment::Unaligned, _) => "Moloch".to_string(),
-        (_, Some(role)) => get_patron_deity(role, align).name,
-        // A save that lost its role: the farlook name.
-        (_, None) => return w.terrain_lookat(c),
-    };
-    Messages::altar_to(&god, align, high, w.locale)
-}
-
-/// What is written at `c`, which she then remembers as she read it.
-// C: engrave.c read_engr_at
-fn read_engr_at(w: &mut SimulationWorld, c: Coord) -> Vec<String> {
-    let mut read = Vec::new();
-    w.read_engr_at(c, &mut read);
-    step_messages(&read, w.player_id, w.locale)
 }

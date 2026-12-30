@@ -85,6 +85,8 @@ impl AgentSession {
             }
             let lines = self.step_lines(ActionAst::Wait);
             said.extend(self.with_places(lines));
+            // the window of a pile the engine's `check_here` looked at
+            said.lines.extend(self.world_mut().here_window());
             events.append(&mut self.last_events);
         }
         self.remember_lines(&said.lines);

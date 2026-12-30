@@ -3,8 +3,8 @@
 use std::collections::VecDeque;
 
 use nethacked_agent::{
-    command_for_name, unknown_command_text, AgentSession, Command, DiscoveryRow, EndSummary,
-    InventoryRow,
+    command_for_name, unknown_command_text, AgentSession, Answer, Command, DiscoveryRow,
+    EndSummary, InventoryRow,
 };
 use nethacked_sim::Unreached;
 use nethacked_types::Coord;
@@ -13,7 +13,7 @@ use crate::ask::ask_of;
 use crate::flow::{Open, Prefix, Told};
 use crate::play::complaint;
 use crate::reading::Read;
-use crate::turn::{End, Moved, Outcome, Placed, Square, State, Turn};
+use crate::turn::{End, Moved, Outcome, Placed, Square, State, Turn, Used};
 
 const OVER: &str = "The game is over.";
 const CLOSED: &str = "The game is saved and closed.";
@@ -32,8 +32,17 @@ pub struct Seat {
     pub(crate) saved: Option<Vec<u8>>,
     /// What the host does before the questions of the end.
     pub(crate) before_end: Option<BeforeEnd>,
-    /// Where the last journey was asked to go.
+    /// Where the journey in hand was asked to go.
     pub(crate) destination: Option<Coord>,
+}
+
+/// Why a journey ended short when a way to its square is known.
+const INTERRUPTED: &str = "something interrupted it";
+
+/// Where a call started.
+struct Start {
+    turn: u64,
+    level: String,
 }
 
 /// Whether the command is one that moves.
@@ -104,6 +113,31 @@ impl Seat {
         }
     }
 
+    /// Leaves an open window that only shows, for the command behind it, and tells that in
+    /// an entry of `used` with no answer; nothing is lost by it. Any other question stays.
+    fn leave_window(&mut self) -> Option<Used> {
+        let prompt = &self.open.as_ref()?.prompt;
+        let spells = self.session.view().shows_spells();
+        if !(spells || prompt.id.starts_with("display_inventory:")) {
+            return None;
+        }
+        let question = match prompt.text.is_empty() {
+            true => "(a window, left for this command)".to_string(),
+            false => format!("{} (left for this command)", prompt.text),
+        };
+        // the engine's own question is answered as Escape; the session's is dropped
+        if spells {
+            self.session.command(Command::Answer, &[Answer::Cancel]);
+            self.open = self.engine_question();
+        } else {
+            self.drop_open();
+        }
+        Some(Used {
+            question,
+            answer: None,
+        })
+    }
+
     /// Takes back a save that the host could not keep: the game stays open.
     pub fn reopen(&mut self) {
         self.saved = None;
@@ -144,6 +178,7 @@ impl Seat {
         if self.open.is_none() {
             self.open = self.engine_question();
         }
+        let left = self.leave_window();
         if self.open.is_some() {
             let why = format!(
                 "A question is open, so `{name}` was not run. Answer it with `answer`; \
@@ -158,18 +193,23 @@ impl Seat {
         // what the hero sees about her is not for `^P` to bury the game under
         let mark = (cmd == Command::Lookaround).then(|| self.session.recall_mark());
         let before = self.begin();
+        // a journey that asks for no square goes where the engine has it
+        let goal = self.session.view().journey_goal(&cmd);
         self.type_prefix(prefix);
         let given: VecDeque<_> = answers.iter().map(Option::as_deref).collect();
         let mut told = Told::default();
-        let moves = moves(&cmd);
-        if cmd == Command::Travel {
-            self.destination = None;
+        told.used.extend(left);
+        let journey = matches!(cmd, Command::Travel | Command::Retravel) || goal.is_some();
+        if journey {
+            self.destination = goal;
         }
-        let journey = matches!(cmd, Command::Travel | Command::Retravel);
+        let (moves, repeat) = (moves(&cmd) || journey, cmd == Command::Repeat);
         let outcome = self.run(cmd, Vec::new(), given, prefix, &mut told);
         if let Some(mark) = mark {
             self.session.forget_since(mark);
         }
+        // `^A` moves when what it repeats did
+        let moves = moves || (repeat && told.squares > 0);
         self.finish(outcome, told, before, moves.then_some(journey))
     }
 
@@ -179,22 +219,35 @@ impl Seat {
         self.turn(Outcome::Refused, told)
     }
 
-    /// The turn a call starts in; the places of what was said before it are let go.
-    fn begin(&mut self) -> u64 {
+    /// The turn and the level a call starts in; the places of what was said before it are
+    /// let go.
+    fn begin(&mut self) -> Start {
         self.session.take_placed();
-        self.session.view().turn()
+        let view = self.session.view();
+        Start {
+            turn: view.turn(),
+            level: view.level_key(),
+        }
     }
 
-    /// The reply of a call that began in turn `before` and ran: with the turns that passed,
+    /// The reply of a call that began at `before` and ran: with the turns that passed,
     /// what a command that moves came to (`journey`: whether it is one; none: it moves not)
     /// and the places of its lines.
-    fn finish(&mut self, outcome: Outcome, told: Told, before: u64, journey: Option<bool>) -> Turn {
+    fn finish(
+        &mut self,
+        outcome: Outcome,
+        told: Told,
+        before: Start,
+        journey: Option<bool>,
+    ) -> Turn {
         let ran = told.stepped || matches!(outcome, Outcome::Done);
         let moved = journey.filter(|_| ran).map(|journey| {
             let ended = outcome == Outcome::Done && told.stepped;
-            self.moved(told.squares, journey && ended)
+            // a square of the level she left says nothing of the one she is on
+            let there = self.session.view().level_key() == before.level;
+            self.moved(told.squares, journey && ended && there)
         });
-        let passed = self.session.view().turn().saturating_sub(before);
+        let passed = self.session.view().turn().saturating_sub(before.turn);
         let mut at: Vec<Placed> = Vec::new();
         for (square, message) in self.session.take_placed() {
             let placed = Placed {
@@ -221,7 +274,7 @@ impl Seat {
         Moved {
             squares,
             short_of: short.map(|to| format!("{},{}", to.x, to.y)),
-            why: short.and_then(|to| view.why_unreached(to)).map(why),
+            why: short.map(|to| view.why_unreached(to).map_or(INTERRUPTED, why)),
         }
     }
 
@@ -281,7 +334,10 @@ impl Seat {
         told.took(&prompt, first, Some(&answer));
         told.confirmed(&prompt, &mut given);
         kept.push(answer);
-        let moving = moves(&cmd).then_some(matches!(cmd, Command::Travel | Command::Retravel));
+        // the engine asks for the square of a journey that `^A` runs
+        let journey = matches!(cmd, Command::Travel | Command::Retravel);
+        let journey = journey || self.session.view().asks_travel_goal();
+        let moving = (moves(&cmd) || journey).then_some(journey);
         let outcome = self.run(cmd, kept, given, prefix, &mut told);
         self.finish(outcome, told, before, moving)
     }

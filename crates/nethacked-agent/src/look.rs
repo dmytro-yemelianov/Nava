@@ -7,7 +7,7 @@
 
 use nethacked_i18n::{GetposGoal, Messages};
 use nethacked_sim::question::{ItemsAsk, PendingQuestion};
-use nethacked_sim::{ActionAst, SimulationWorld};
+use nethacked_sim::ActionAst;
 use nethacked_types::Coord;
 
 use crate::command::{refuse, Answer, Plan, Prompt, PromptKind, Reply};
@@ -160,11 +160,4 @@ pub(crate) fn ask_position(cmd: &str, text: &str, answers: &mut Answers) -> Resu
             Err(refuse(""))
         }
     }
-}
-
-/// The objects under the hero at `c`, top first, as `look_here` names them:
-/// `doname`, which observes each (C `invent.c look_here`).
-pub(crate) fn floor_names(w: &mut SimulationWorld, c: Coord) -> Vec<String> {
-    let ids = w.arena.items_at_floor(c);
-    ids.iter().map(|&id| w.doname_observe(id)).collect()
 }

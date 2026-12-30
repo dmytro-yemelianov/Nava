@@ -226,7 +226,8 @@ impl Seat {
 
     /// Where a journey was asked to go, for the reply and for `retravel`.
     fn keep_destination(&mut self, cmd: &Command, answers: &[Answer]) {
-        if *cmd != Command::Travel {
+        // the engine asks for the square itself after `^A`
+        if !matches!(cmd, Command::Travel | Command::Answer) {
             return;
         }
         let square = answers.iter().rev().find_map(|answer| match answer {
