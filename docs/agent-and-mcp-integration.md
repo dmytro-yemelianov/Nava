@@ -93,7 +93,7 @@ A new `command` while a question of the command itself is open drops that questi
 * A game is kept in `NETHACKED_GAMES`, else in `mcp` in the data folder of the terminal game. A call with its id opens it again, after a restart too, and the open question is asked again.
 * A game is written after each command, as long as a write takes under 20 ms; a slower one (a very long game) every 10 turns, and whenever it asks, ends or is saved. The end of the input, the stop of the server and more than 16 open games write the rest. A server that died goes on from the last write: the calls its recording has after it are played once more on that save.
 * `save` keeps the game and closes it; the next call goes on. A game that is over keeps its last reply.
-* The record of scores, `xlogfile`, the dumplogs and the bones are the directory's, shared by its games.
+* The record of scores, `xlogfile`, the dumplogs and the bones are the directory's, shared by its games. A dumplog is `dumplog/<name>-<turn>.txt`; a later one of the same name and turn takes `-2`, `-3` and so on.
 * One server serves a directory: a second one refuses to start.
 * `--pack PATH` offers the rule pack at `PATH` beside the installed ones; `pack` of `new_game` is its id. A game played under a pack opens under the same pack only.
 * A game runs on the host's clock, for C's night, moon and Friday the 13th. `NETHACKED_TIME` (local seconds since 1970) fixes it.
@@ -113,7 +113,7 @@ plays it again and compares each reply and each mark. It prints the turn, the en
 
 A game cannot be repeated by another build of the program, without its pack, or when a line of its recording could not be written (the game goes on, and the reply says so). A call that stops the engine with a panic is not in the recording. The text of the greetings is not compared.
 
-`branch_game` plays the recording of a game up to `turn` into a new game: the calls that reached no later turn, without the one that ended the game. The old game stays as it is. The new one is a branch, and its reply, its recording and `list_games` say so: its score does not go into the record or `xlogfile`, and, as in C's explore mode, it takes and leaves no bones.
+`branch_game` plays the recording of a game up to `turn` into a new game: the calls that reached no later turn, without the one that ended the game. The old game stays as it is. The new one is a branch, and its reply, its recording and `list_games` say so: its score does not go into the record or `xlogfile`, and, as in C's explore mode, it takes and leaves no bones. A recording that stopped has branches up to its last turn only.
 
 ### Protocol
 
