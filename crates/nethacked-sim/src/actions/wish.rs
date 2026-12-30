@@ -77,7 +77,8 @@ impl SimulationWorld {
             return events;
         };
         let old = (self.conducts.wisharti, self.conducts.failed_wishes);
-        let mut wished = self.readobjnam(Some(line), wizard);
+        let text = self.wish_in_english(line);
+        let mut wished = self.readobjnam(Some(&text), wizard);
         if wished == Wished::NoMatch {
             say(&mut events, Messages::nothing_fits(locale));
             if tries + 1 < MAXWISHTRY {
