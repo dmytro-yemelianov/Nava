@@ -2,6 +2,7 @@
 
 mod reference;
 mod species;
+mod translations;
 
 use crate::fast_hash::FastMap;
 use std::sync::{Arc, OnceLock};
@@ -25,6 +26,7 @@ use crate::roles::{CharacterConfig, RaceId, RoleId, RACES, ROLES};
 
 pub use crate::monster_def::MonsterDef;
 pub use reference::RulesetRef;
+pub use translations::Translations;
 
 /// Owned definition of armor slot and base AC.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -304,6 +306,8 @@ pub struct Ruleset {
     pub races: Vec<RaceDef>,
     #[serde(default)]
     pub mechanics: MechanicsSection,
+    #[serde(default, skip_serializing_if = "Translations::is_empty")]
+    pub i18n: Translations,
     #[serde(skip)]
     index: RulesetIndex,
 }
@@ -317,6 +321,7 @@ impl PartialEq for Ruleset {
             && self.roles == other.roles
             && self.races == other.races
             && self.mechanics == other.mechanics
+            && self.i18n == other.i18n
     }
 }
 
@@ -345,6 +350,7 @@ impl Ruleset {
             roles,
             races,
             mechanics,
+            i18n: Translations::new(),
             index: RulesetIndex::default(),
         };
         rs.reindex();

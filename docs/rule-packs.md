@@ -174,6 +174,8 @@ Flat key-value mappings of English names to translations:
 "dire jackal" = "лютий шакал"
 ```
 
+The Ukrainian file (`uk`) names the items that the pack adds in play: the name is the whole name, as the player reads it (`"wand of rime" = "жезл паморозі"`). Translations are part of the bundle but not of the ruleset hash. C's own items keep the engine's names.
+
 ---
 
 ## Validation Rules

@@ -28,9 +28,13 @@ pub struct NhPack {
     pub hash: String,
 }
 
-/// Compute the deterministic SHA-256 hash ("sha256:`<hex>`") of a Ruleset's canonical JSON.
+/// Compute the deterministic SHA-256 hash ("sha256:`<hex>`") of a Ruleset's canonical JSON,
+/// its translations left out.
 pub fn ruleset_hash(rs: &Ruleset) -> String {
-    let val = serde_json::to_value(rs).expect("Ruleset must serialize to serde_json::Value");
+    let mut val = serde_json::to_value(rs).expect("Ruleset must serialize to serde_json::Value");
+    if let Some(table) = val.as_object_mut() {
+        table.remove("i18n");
+    }
     let canonical_bytes =
         serde_json::to_vec(&val).expect("serde_json::Value must serialize to vec");
     let mut hasher = Sha256::new();

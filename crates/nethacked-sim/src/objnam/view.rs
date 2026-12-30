@@ -231,6 +231,7 @@ impl SimulationWorld {
             uname: self.oc_uname_at(idx).map(str::to_string),
             japanese: kind.and_then(|k| japanese_item_name(k.obj_index())),
             name_known: self.oc_name_known_at(idx),
+            translated: def.and_then(|d| self.ruleset.pack_item_name("uk", d).map(str::to_string)),
             uses_known: c.is_some_and(|c| c.uses_known),
             unique: c.map_or(def.is_some_and(|d| d.unique), |c| c.unique),
             magic: self.oc_magic_at(idx),

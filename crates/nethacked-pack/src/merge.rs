@@ -272,22 +272,27 @@ pub fn resolve(pack: &PackDir, base: &Ruleset) -> Result<Ruleset, PackError> {
         patch_role(target, patch);
     }
 
-    let manifest = PackManifest {
-        id: pack.manifest.id.clone(),
-        name: pack.manifest.name.clone(),
-        version: pack.manifest.version.clone(),
-        base: pack.manifest.base.clone(),
-        description: pack.manifest.description.clone().unwrap_or_default(),
-    };
-
-    Ok(Ruleset::from_parts(
-        manifest,
+    let mut ruleset = Ruleset::from_parts(
+        manifest_of(pack),
         monsters,
         items,
         roles,
         base.races.clone(),
         base.mechanics.clone(),
-    ))
+    );
+    ruleset.i18n = pack.i18n.clone();
+    Ok(ruleset)
+}
+
+/// The manifest of the resolved ruleset.
+fn manifest_of(pack: &PackDir) -> PackManifest {
+    PackManifest {
+        id: pack.manifest.id.clone(),
+        name: pack.manifest.name.clone(),
+        version: pack.manifest.version.clone(),
+        base: pack.manifest.base.clone(),
+        description: pack.manifest.description.clone().unwrap_or_default(),
+    }
 }
 
 /// Apply the fields a pack names to an existing species; `flags` also sets C's words.
