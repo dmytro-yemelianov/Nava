@@ -185,3 +185,21 @@ fn an_altar_that_is_gone_is_remembered_with_no_god() {
     assert!(looks[0].ends_with("(lawful altar)"), "{looks:?}");
     assert!(looks[1].ends_with("(unaligned altar)"), "{looks:?}");
 }
+
+/// Remembered or in sight, a pool is of any liquid to her who hallucinates.
+// C: pager.c lookat, waterbody_name
+#[test]
+fn a_remembered_pool_is_imagined_too() {
+    let mut w = pack::hero();
+    let at = beside(&w, 4);
+    w.level.set_tile(at, Tile::Pool);
+    w.update_memory();
+    w.hero.afflictions.transient.blinded = 100;
+    w.vision_recalc();
+    w.update_memory();
+    assert!(glance(&mut w, at)[0].ends_with("(pool of water)"));
+    w.hero.afflictions.transient.hallucinating = 100;
+    let looks: Vec<_> = (0..8).map(|_| glance(&mut w, at).remove(0)).collect();
+    let imagined = |look: &String| look.contains("(pool of ") && !look.ends_with("of water)");
+    assert!(looks.iter().any(imagined), "{looks:?}");
+}
