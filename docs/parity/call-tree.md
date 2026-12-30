@@ -10,13 +10,13 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3241 | 2872 | 369 | 9,298 | 520 | 861 |
+| done | 3241 | 2872 | 369 | 9,298 | 520 | 860 |
 | M6b | 340 | 322 | 18 | 541 | 9 | 55 |
 | M6c | 72 | 70 | 2 | 30 | 4 | 29 |
-| M8 | 215 | 159 | 56 | 1,356 | 4 | 64 |
+| M8 | 215 | 160 | 55 | 1,306 | 6 | 64 |
 | ui | 1252 | 340 | 912 | 23,694 | 32 | 117 |
 | ? | 6 | 0 | 6 | 132 | 0 | 0 |
-| **all** | 5126 | 3763 | 1363 | 35,051 | 569 | 1126 |
+| **all** | 5126 | 3764 | 1362 | 35,001 | 571 | 1125 |
 
 ## The plan's tree (M9b)
 
@@ -559,7 +559,7 @@ Silent calls are in italics.
 | mplayer.c `mk_mplayer` | *`is_art`* |
 | mthrowu.c `blocking_terrain` | *`isok`* |
 | mthrowu.c `ohitmon` | `obj_extract_self` |
-| mthrowu.c `return_from_mtoss` | *`is_flammable`*, `weight` |
+| mthrowu.c `return_from_mtoss` | `weight` |
 | mthrowu.c `spitmm` | `obj_extract_self` |
 | mthrowu.c `thrwmm` | *`is_art`* |
 | mthrowu.c `thrwmu` | *`is_art`* |
@@ -617,6 +617,7 @@ Silent calls are in italics.
 | pager.c `lookat` | *`on_level`* |
 | pager.c `mhidden_description` | *`Mgender`*, *`dealloc_obj`*, *`visible_region_at`* |
 | pager.c `object_from_map` | *`costly_spot`*, *`obj_stop_timers`*, *`sobj_at`* |
+| pager.c `setopt_cmd` | `cmd_from_func`, `do_reqmenu` (callback) |
 | pager.c `waterbody_name` | *`isok`*, *`on_level`* |
 | pickup.c `able_to_loot` | *`t_at`* |
 | pickup.c `allow_category` | *`set_bknown`* |
