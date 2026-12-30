@@ -141,7 +141,7 @@ fn ukrainian_wear_lines_name_the_item_in_its_case() {
     let on = act_and_finish(&mut w, ActionAst::Wear, shirt);
     assert_eq!(on, ["Тепер ви носите футболку."]);
     let off = act_and_finish(&mut w, ActionAst::TakeOff, shirt);
-    assert_eq!(off, ["Ви носили футболку +0 (непроклята)."]);
+    assert_eq!(off, ["Ви носили футболку +0 (непрокляту)."]);
 }
 
 /// A helmet and leather armor worn, a newt beside the hero, `A` on both:

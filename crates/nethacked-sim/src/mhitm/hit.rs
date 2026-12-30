@@ -208,7 +208,7 @@ impl SimulationWorld {
         let verb = self.mswings_verb(otemp, bash);
         let one_of = self.arena.items[otemp].quantity > 1;
         let his = self.pronoun_sex(magr);
-        let name = self.xname_observe(otemp);
+        let name = self.swung_name(otemp);
         let who = self.caster_monnam(magr);
         let whom = mon_nam(&self.monster_view(mdef), self.locale);
         let line = Messages::mon_swings_at_mon(&who, verb, one_of, his, &name, &whom, self.locale);

@@ -443,7 +443,7 @@ fn hands_where_c_mimes() {
     w.set_locale(Locale::Uk);
     let mut s = session(w);
     let uk = refused(s.command(Command::Zap, &hands));
-    assert_eq!(uk, "Ви вдаєте, ніби хочете задіяти щось.");
+    assert_eq!(uk, "Ви вдаєте, ніби хочете спрямувати щось.");
 }
 
 /// C `ready_weapon(NULL)` with nothing wielded, and `doquiver_core` `-` with

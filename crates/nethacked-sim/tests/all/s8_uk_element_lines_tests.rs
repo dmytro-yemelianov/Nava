@@ -89,7 +89,7 @@ fn the_not_affected_line_is_ukrainian() {
         .find(|l| l.contains("не зазнає"))
         .expect("{said:?}");
     assert!(
-        line.starts_with("Ваш ") && line.ends_with(" від окиснення."),
+        line.starts_with("Ваша ") && line.ends_with(" від окиснення."),
         "{line}"
     );
     assert!(!has_latin(line.split(' ').next_back().unwrap()));

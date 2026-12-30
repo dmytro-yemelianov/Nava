@@ -58,10 +58,8 @@ fn a_look_at_herself_tells_her_race_her_steed_and_her_chain() {
     assert_eq!(chained, want);
     w.set_locale(Locale::Uk);
     let chained = w.self_lookat();
-    assert!(
-        chained.starts_with("валькірія (людина) на ім'я wizard, на ланцюзі: "),
-        "{chained}"
-    );
+    let want = "валькірія (людина) на ім'я wizard, на ланцюзі з важкою залізною кулею";
+    assert_eq!(chained, want);
 }
 
 // C: pager.c self_lookat, senseself; lookat's "[seen: ...]"

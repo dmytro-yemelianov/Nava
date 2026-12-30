@@ -204,5 +204,5 @@ fn what_slides_is_told_in_ukrainian() {
         events.iter().any(is)
     };
     assert!(said("Ваша каблучка зісковзує з пальця."), "{events:?}");
-    assert!(said("З руки також вислизає: "), "{events:?}");
+    assert!(said(" також вислизає з руки."), "{events:?}");
 }
