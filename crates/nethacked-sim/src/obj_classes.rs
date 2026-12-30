@@ -223,13 +223,10 @@ impl SimulationWorld {
         self.ruleset.item_by_id(kind).is_some_and(|d| d.oc_magic)
     }
 
-    /// C `objects[otyp].oc_magic` of the row `idx`: a pack item's definition
-    /// says it.
+    /// C `objects[otyp].oc_magic` of the row `idx`: the ruleset's definition
+    /// says it, of C's items and of a pack's.
     pub(crate) fn oc_magic_at(&self, idx: ObjIdx) -> bool {
-        match idx.kind() {
-            Some(kind) => objclass(kind.obj_index()).magic,
-            None => self.def_at(idx).is_some_and(|d| d.oc_magic),
-        }
+        self.def_at(idx).is_some_and(|d| d.oc_magic)
     }
 
     /// C `OBJ_DESCR(objects[..])` of the type of `kind`: the look it shows, after

@@ -264,6 +264,7 @@ mod p1_pay_tests;
 mod p2_sell_tests;
 mod pack_item_names_tests;
 mod pack_item_tests;
+mod pack_material_tests;
 mod pager_tests;
 mod passive_gaze_tests;
 mod peacefulness_tests;

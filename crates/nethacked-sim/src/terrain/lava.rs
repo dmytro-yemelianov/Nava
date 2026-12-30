@@ -112,9 +112,11 @@ impl SimulationWorld {
             && !self.obj_resists(obj, 0, 0) // for invocation items
     }
 
-    /// C `is_organic(otmp)` (objclass.h).
+    /// C `is_organic(otmp)` (objclass.h). A pack item without a material
+    /// is not: no object of C has `NoMaterial`.
     pub(crate) fn is_organic(&self, obj: ItemId) -> bool {
-        self.material_of(obj).is_some_and(|m| m <= Material::Wood)
+        let of = self.material_of(obj);
+        of.is_some_and(|m| m != Material::NoMaterial && m <= Material::Wood)
     }
 
     /// `lava_effects`: the boots are the first to come into contact with it,

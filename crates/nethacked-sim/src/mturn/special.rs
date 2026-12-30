@@ -6,7 +6,7 @@
 
 use nethacked_arena::{ActorId, ItemId, MApType};
 use nethacked_data::mondata::{mindless, telepathic};
-use nethacked_data::{ItemKindId as K, Material, MonsterSound, MonsterSpeciesId as M};
+use nethacked_data::{ItemKindId as K, MonsterSound, MonsterSpeciesId as M};
 use nethacked_i18n::{Gait, Locks, Messages, MovedWhere};
 use nethacked_types::{AttackType, Buc, Coord, DamageType, DoorState, Tile};
 
@@ -258,10 +258,7 @@ impl SimulationWorld {
             return -1;
         }
         let organic = |w: &Self, o: ItemId| {
-            let kind = w.otyp(o);
-            kind.is_some_and(|k| w.oc_material(k) <= Material::Wood)
-                && w.arena.items[o].artifact_id.is_none()
-                && !w.is_achievement_prize(o)
+            w.is_organic(o) && w.arena.items[o].artifact_id.is_none() && !w.is_achievement_prize(o)
         };
         let pack = self.minvent(mon);
         let Some(otmp) = pack.into_iter().find(|o| organic(self, *o)) else {
