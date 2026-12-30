@@ -1,4 +1,4 @@
-//! What a client may ask of a new game: the mode it is played in.
+//! What a client may ask of a new game: the mode it is played in and the hero's name.
 
 use serde_json::json;
 
@@ -54,4 +54,48 @@ fn a_client_may_play_in_the_explore_mode() {
     let begun = c.ok("new_game", new).to_string();
     assert!(!begun.contains("You cannot access"), "{begun}");
     assert!(begun.contains("non-scoring"), "{begun}");
+}
+
+/// Quits the game of a hero called `name`: her lines of `xlogfile` and the dumplogs.
+fn ended(name: &str) -> (String, usize) {
+    let dir = Dir::new();
+    let mut c = Client::direct(&dir, true);
+    let begun = c.ok(
+        "new_game",
+        json!({"seed": 1, "role": "valkyrie", "name": name}),
+    );
+    let game = &begun["game"];
+    let mut turn = c.ok("command", json!({"game": game, "command": "quit"}));
+    while let Some(ask) = turn.get("ask") {
+        let quit = ask["text"].as_str().unwrap().starts_with("Really quit");
+        let answer = if quit { "y" } else { "n" };
+        turn = c.ok("answer", json!({"game": game, "answers": [answer]}));
+    }
+    assert_eq!(turn["outcome"], "ended", "{turn}");
+    assert!(!turn.to_string().contains("not written"), "{turn}");
+    let logs = std::fs::read_dir(dir.0.join("dumplog")).map_or(0, |logs| logs.count());
+    let lines = std::fs::read_to_string(dir.0.join("xlogfile")).unwrap();
+    (lines, logs)
+}
+
+// C: topten.c writexlentry, whose fields a tab parts
+#[test]
+fn no_name_breaks_the_files_of_the_end() {
+    let fields = |lines: &str| lines.split('\t').count();
+    let (plain, _) = ended("Ann");
+    let long = "Ї".repeat(300);
+    for (name, kept) in [
+        ("Ann\nBo", "Ann"),
+        (
+            "Ann\tpoints=9\tdeath=ascended",
+            "Ann points=9 death=ascended",
+        ),
+        (&long, &long[..31 * 2]),
+        (" \t", "Hero"),
+    ] {
+        let (lines, logs) = ended(name);
+        assert_eq!((lines.lines().count(), logs), (1, 1), "{name:?}: {lines}");
+        assert_eq!(fields(&lines), fields(&plain), "{name:?}: {lines}");
+        assert!(lines.contains(&format!("\tname={kept}\t")), "{lines}");
+    }
 }

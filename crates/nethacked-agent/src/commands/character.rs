@@ -3,6 +3,7 @@
 use super::*;
 use nethacked_data::choice::{CharacterPicks, Pick};
 use nethacked_data::choice_ok::{str2align, str2gend, str2race, str2role, RACE_IDS};
+use nethacked_sim::askname::plname_line;
 use nethacked_sim::CharacterChoice;
 use nethacked_types::Locale;
 
@@ -39,8 +40,9 @@ pub(crate) fn choose_character(
     alignment: Option<&str>,
 ) -> Result<CharacterChoice, String> {
     let mut c = CharacterConfig::default();
-    if let Some(n) = name {
-        c.name = n.to_string();
+    // C asks again for a name that is empty; nobody is asked here, and the default stays
+    if let Some(n) = name.map(given_name).filter(|n| !n.is_empty()) {
+        c.name = n;
     }
     let mut picks = CharacterPicks {
         initrole: field("role", role, role_of)?,
@@ -60,6 +62,14 @@ pub(crate) fn choose_character(
     let mut choice = CharacterChoice::new(seed, c.name.clone(), c.pettype, picks);
     choice.genl_player_setup(Locale::En);
     Ok(choice)
+}
+
+/// The name a client gives. Commas would confuse the record file.
+// decided: C takes `-Wiz-elf` off the name's end; here the role and the rest have fields of
+// their own, and a dash stays in the name
+// C: role.c plnamesuffix
+fn given_name(name: &str) -> String {
+    plname_line(&name.replace(',', " "))
 }
 
 /// The role that `word` names: C's `str2role`, and the engine's own spelling "Archaeologist".

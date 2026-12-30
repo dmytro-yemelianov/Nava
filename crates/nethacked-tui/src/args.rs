@@ -1,4 +1,5 @@
 use nethacked_i18n::Locale;
+use nethacked_sim::askname::plname_line;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TuiArgs {
@@ -148,7 +149,7 @@ pub fn parse_args(args: &[String]) -> Result<TuiArgs, String> {
         dev: switches.dev,
         stage,
         pet,
-        name: name.unwrap_or_else(login_name),
+        name: plname_line(&name.unwrap_or_else(login_name)),
         explore: switches.explore,
         no_motion: switches.no_motion,
         scores,
@@ -241,5 +242,13 @@ mod tests {
         assert_eq!(of(&long), Some("-v Bo".into()));
         assert_eq!(parse(&long).name, "Ann");
         assert_eq!(of(&["nethacked", "--seed", "3"]), None);
+    }
+
+    // C: global.h PL_NSIZ, hacklib.c mungspaces
+    #[test]
+    fn a_name_is_one_short_line() {
+        let named = |name: &str| parse_args(&s(&["nethacked", "-u", name])).unwrap().name;
+        assert_eq!(named("Ann\tof Rivia-Wiz"), "Ann of Rivia-Wiz");
+        assert_eq!(named(&"A".repeat(300)), "A".repeat(31));
     }
 }
