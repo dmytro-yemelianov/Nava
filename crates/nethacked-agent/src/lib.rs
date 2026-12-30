@@ -76,13 +76,6 @@ mod valuables;
 mod view;
 
 #[cfg(not(target_arch = "wasm32"))]
-pub mod graphql;
-#[cfg(not(target_arch = "wasm32"))]
-mod graphql_actor;
-#[cfg(not(target_arch = "wasm32"))]
-mod graphql_types;
-
-#[cfg(not(target_arch = "wasm32"))]
 pub mod netconfig;
 
 #[cfg(feature = "staging")]

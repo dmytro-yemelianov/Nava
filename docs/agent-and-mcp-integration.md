@@ -93,7 +93,7 @@ With `NETHACKED_DEV=1` the server also accepts `stage`, which sets up a game sta
 * **Status line.** The level reads `Dlvl:n`, `Home n` (the Quest), the element or `Astral Plane`, or `Fort Ludios`, in the session's language.
 * **Overview.** `overview` (`^O`) puts its lines into `last_events` (`LogMessage`).
 * **Tools and doors** (`TOOL_STEP_ACTIONS`): `apply`, `read`, `rub` and `drop` take `index`; `zap_selected` takes `index` (the wand) and a `direction`; `engrave` takes `text` and writes it in the dust; `search` takes nothing; `open_door`, `close_door` and `untrap` take a `direction`.
-* **A level's name.** `annotate` (M-A) leaves a `Text` question ("What do you want to call this dungeon level?"); answer with `answer`. An empty line changes nothing, spaces alone take the name away. Over GraphQL the question is `questionJson` and the overview's lines are in `events`.
+* **A level's name.** `annotate` (M-A) leaves a `Text` question ("What do you want to call this dungeon level?"); answer with `answer`. An empty line changes nothing, spaces alone take the name away.
 
 ### Handbook resources
 
@@ -222,70 +222,7 @@ println!("New Turn: {}", next_obs.turn);
 
 ---
 
-## 5. Networked GraphQL API & GraphiQL Explorer (`nethacked-graphql`)
-
-For web dashboards, remote agent swarms, and visual browser inspection, `nethacked-graphql` provides an HTTP server with interactive GraphiQL playground on port `4000` (override with the `PORT` environment variable).
-
-### Launching the Server
-```bash
-cargo run --bin nethacked-graphql
-```
-* **Server URL**: `http://localhost:4000/graphql`
-* **GraphiQL Explorer**: Open `http://localhost:4000/graphql` in any web browser.
-
-### Network binding & authentication
-
-By default the GraphQL server binds to `127.0.0.1` only. To listen elsewhere, pass `--bind <addr>` or set `NETHACKED_BIND` (the command-line flag wins):
-```bash
-cargo run --bin nethacked-graphql -- --bind 0.0.0.0:4000
-NETHACKED_BIND=0.0.0.0:4000 cargo run --bin nethacked-graphql
-```
-If `NETHACKED_TOKEN` is set (non-empty), every GraphQL **mutation** requires the header `Authorization: Bearer <token>`; queries remain open. Set a token before binding to a non-loopback address.
-```bash
-NETHACKED_TOKEN=s3cret cargo run --bin nethacked-graphql
-curl -H 'Authorization: Bearer s3cret' -H 'Content-Type: application/json' \
-  -d '{"query":"mutation { resetGame(seed: 1) }"}' http://127.0.0.1:4000/graphql
-```
-
-### Example GraphQL Queries
-
-#### Query Player State & Bestiary
-```graphql
-query GetGameInfo {
-  playerState {
-    x
-    y
-    hp
-    maxHp
-    ac
-  }
-  bestiary {
-    name
-    glyph
-    baseHp
-    ac
-    speed
-    level
-  }
-}
-```
-
-#### Mutation: Step Player Action
-```graphql
-mutation TakeTurn {
-  stepAction(action: "move", direction: "east") {
-    success
-    hp
-    turn
-    events
-    asciiMap
-  }
-}
-```
-
----
-
-## 6. Networked Bones Server (`nethacked-bones-server`)
+## 5. Networked Bones Server (`nethacked-bones-server`)
 
 A standalone HTTP daemon that stores and serves bones files and gravestone records (`/api/v1/bones`, `/api/v1/graves`, `/api/v1/stats`, `/api/v1/reset`).
 ```bash
@@ -295,7 +232,7 @@ It binds to `127.0.0.1:7777` by default (`NETHACKED_BONES_HOST` / `NETHACKED_BON
 
 ---
 
-## 7. Runnable Agent Examples
+## 6. Runnable Agent Examples
 
 NetHackED provides turnkey example clients demonstrating how AI agents connect and explore:
 

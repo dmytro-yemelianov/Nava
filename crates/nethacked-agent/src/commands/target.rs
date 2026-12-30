@@ -27,8 +27,8 @@ pub(super) fn pair(
 }
 
 /// `(x, y)` if both are given; `call_floor` with only one is an error (the
-/// names are those the caller's front end spells). Shared by MCP and GraphQL.
-pub(crate) fn whole_square(
+/// names are those the caller spelled).
+fn whole_square(
     action: &str,
     x: Option<usize>,
     y: Option<usize>,

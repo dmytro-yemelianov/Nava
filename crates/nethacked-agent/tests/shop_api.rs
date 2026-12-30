@@ -340,21 +340,6 @@ fn mcp_and_json_rpc_know_the_same_names() {
     assert_eq!(run, ActionAst::Run(Direction::East, RunMode::Run));
 }
 
-#[tokio::test]
-async fn graphql_knows_the_same_names() {
-    use nethacked_agent::graphql::{create_schema, AppState, Authorized};
-    let schema = create_schema(AppState::new(5).unwrap());
-    for name in M5C_STEP_ACTIONS {
-        let q = format!(
-            "mutation {{ stepAction(action: \"{name}\", direction: \"east\", targetX: 3, targetY: 3) {{ success }} }}"
-        );
-        let r = schema
-            .execute(async_graphql::Request::new(q).data(Authorized(true)))
-            .await;
-        assert!(r.errors.is_empty(), "{name}: {:?}", r.errors);
-    }
-}
-
 // C: invent.c dotypeinv, shk.c doinvbill(1)
 #[test]
 fn the_used_up_goods_of_the_bill_are_shown_in_a_window() {

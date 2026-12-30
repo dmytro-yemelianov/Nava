@@ -1,4 +1,4 @@
-//! The text names of M3's equipment actions, for MCP, JSON-RPC, GraphQL and
+//! The text names of M3's equipment actions, for MCP, JSON-RPC and
 //! the wasm `step`: `parse_action`'s fallback.
 //!
 //! `takeoff` (C `T`) is here too: the core tells it from `remove` (`R`).

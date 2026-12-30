@@ -5,7 +5,7 @@
 | Wave | Cards | Lane | State |
 |---|---|---|---|
 | 1 | A1 the player's seat | `api` | running |
-| 1 | A2 GraphQL goes | `sim` | running |
+| 1 | A2 GraphQL goes | `sim` | merged |
 | 2 | A3 the server: games by id, both revisions of MCP | `api` | waits for A1 and A2 |
 | 3 | A4 the recording | `api` | waits for A3 |
 | 3 | A5 the programs in the release | `sim` | waits for A3 |

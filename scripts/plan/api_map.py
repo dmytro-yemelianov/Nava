@@ -12,8 +12,8 @@
 
 For each variant: its definition file:line, fields and the first line of its doc comment; then every
 place `crates/` and `web/` construct or match it (`Enum::Variant`, the keymap's `"name" => Variant`,
-and, for a Command, its lowercase name as a string in wasm, web and the agent's mcp/graphql/session),
-with the enclosing fn, grouped by: agent (keymap, command arms, session, graphql, mcp, other), sim,
+and, for a Command, its lowercase name as a string in wasm, web and the agent's mcp/session),
+with the enclosing fn, grouped by: agent (keymap, command arms, session, mcp, other), sim,
 tui, wasm, web, other crates.
 
 The chain of --flow follows names through the matches; a link that cannot be found prints "?"
@@ -37,7 +37,7 @@ ENUM_ORDER = ["Command", "PromptKind", "Answer", "ActionAst"]
 SKIP_DIRS = {"target", "node_modules", ".git", "__pycache__"}
 SRC_SUFFIXES = {".rs", ".js", ".mjs", ".html", ".inc"}
 FRONTEND_CRATES = ("nethacked-agent", "nethacked-tui", "nethacked-wasm")
-STRING_FILES = ("nethacked-wasm/src/", "nethacked-agent/src/mcp.rs", "nethacked-agent/src/graphql.rs",
+STRING_FILES = ("nethacked-wasm/src/", "nethacked-agent/src/mcp.rs",
                 "nethacked-agent/src/session.rs", "nethacked-agent/src/rpc.rs", "nethacked-agent/src/jsonrpc.rs")
 GROUP_CAP = 12
 FN_RE = re.compile(r"^(\s*)(?:(?:pub(?:\([^)]*\))?|const|async|unsafe|extern\s+\"[^\"]*\")\s+)*fn\s+(\w+)")
@@ -126,7 +126,7 @@ def group_of(rel):
         if base in ("arms.rs", "commands.rs", "command.rs", "prompt.rs", "getobj.rs", "filters.rs", "count.rs") or "/arms/" in rel \
                 or "/commands/" in rel:
             return "agent: command arms"
-        for g in ("session", "graphql", "mcp"):
+        for g in ("session", "mcp"):
             if base == g + ".rs":
                 return "agent: " + g
         return "agent: other"
@@ -139,7 +139,7 @@ def group_of(rel):
     return "other: " + crate
 
 
-GROUP_ORDER = ["agent: keymap", "agent: command arms", "agent: session", "agent: graphql", "agent: mcp",
+GROUP_ORDER = ["agent: keymap", "agent: command arms", "agent: session", "agent: mcp",
                "agent: other", "sim", "tui", "wasm", "web"]
 
 
@@ -322,7 +322,7 @@ def keys_text(v, keys, keymap_name):
 
 def agent_fn_defs(tree):
     """fn name -> [(rel, line)] for the agent crate's plan code."""
-    skip = ("keymap.rs", "session.rs", "graphql.rs", "mcp.rs", "rpc.rs", "jsonrpc.rs", "stdio.rs")
+    skip = ("keymap.rs", "session.rs", "mcp.rs", "rpc.rs", "jsonrpc.rs", "stdio.rs")
     out = {}
     for rel in sorted(tree.files):
         if not rel.startswith("crates/nethacked-agent/src/") or "/bin/" in rel or rel.endswith(skip):

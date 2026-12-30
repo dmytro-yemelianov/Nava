@@ -8,7 +8,6 @@
 //! `inventtype` cmd.c:1742).
 
 use nethacked_agent::commands::action_args_from_json;
-use nethacked_agent::graphql::{create_schema, AppState};
 use nethacked_agent::jsonrpc::handle_jsonrpc_request;
 use nethacked_agent::mcp::{handle_mcp_request, M4_STEP_ACTIONS};
 use nethacked_agent::{
@@ -280,20 +279,6 @@ fn rename_discovery_says_which_number_it_takes() {
         "{text}"
     );
     assert!(!text.contains("objects-index"), "{text}");
-}
-
-#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn graphql_accepts_every_m4_name() {
-    for (name, a, _) in cases() {
-        let schema = create_schema(AppState::new(42).unwrap());
-        let index = a.index.map_or(String::new(), |i| format!(", index: {i}"));
-        let text = serde_json::to_string(a.text.as_deref().unwrap()).unwrap();
-        let q = format!(
-            r#"mutation {{ stepAction(action: "{name}"{index}, text: {text}) {{ success }} }}"#
-        );
-        let res = schema.execute(q).await;
-        assert!(res.is_ok(), "graphql {name}: {:?}", res.errors);
-    }
 }
 
 #[test]

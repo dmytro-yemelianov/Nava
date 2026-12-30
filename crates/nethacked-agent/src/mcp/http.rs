@@ -17,10 +17,12 @@ use serde_json::{json, Value};
 use tokio::sync::oneshot;
 
 use super::{gate, handle_mcp_line, HTTP_PROTOCOL_VERSIONS};
-use crate::graphql::MAX_BODY_BYTES;
 use crate::netconfig::{bearer_ok, check_bind};
 use crate::rpc::parse_request;
 use crate::session::AgentSession;
+
+/// The largest request body that is read.
+pub const MAX_BODY_BYTES: usize = 64 * 1024;
 
 const VERSION_HEADER: &str = "mcp-protocol-version";
 
@@ -37,8 +39,8 @@ struct McpApp {
     bound_host: Arc<str>,
 }
 
-/// The thread that owns the game, as `SessionActor` of `graphql.rs` does.
-/// `dev` is the caller's, read before the thread starts.
+/// The thread that owns the game: an `AgentSession` is `!Send`, so it is made
+/// and stays there. `dev` is the caller's, read before the thread starts.
 fn spawn_session(seed: u64, dev: bool, live: bool) -> Result<mpsc::Sender<Job>, String> {
     let (tx, rx) = mpsc::channel::<Job>();
     let (ready_tx, ready_rx) = mpsc::channel::<Result<(), String>>();

@@ -5,7 +5,7 @@
 //! `pager.c look_at_object` (`distant_name` with `doname`).
 //!
 //! A3: the same walk over every row a client gets of a carried object: the
-//! inventory, the `i` menu, the rows GraphQL and wasm carry (their JSON).
+//! inventory, the `i` menu, the rows wasm carries (their JSON).
 
 use nethacked_agent::{AgentSession, Answer, Command, MenuMode, PromptKind, Reply};
 use nethacked_arena::{ActorId, ItemLocation};
@@ -119,7 +119,7 @@ fn unknown_types() -> Vec<(ObjIdx, String)> {
 }
 
 /// Every text a client gets of the pack of `s`: the carried rows, the rows
-/// of `inventory_rows` as JSON (GraphQL and wasm send that JSON) and the
+/// of `inventory_rows` as JSON (wasm sends that JSON) and the
 /// lines of the `i` menu.
 fn pack_texts(s: &mut AgentSession) -> Vec<String> {
     let mut texts: Vec<String> = s.inventory().into_iter().map(|i| i.name).collect();

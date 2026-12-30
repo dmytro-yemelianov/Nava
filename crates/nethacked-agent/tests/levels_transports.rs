@@ -1,7 +1,6 @@
 //! The overview and a level's name over each transport: the question comes
 //! with the observation, and the `answer` action gives the name.
 
-use nethacked_agent::graphql::{create_schema, AppState};
 use nethacked_agent::{handle_jsonrpc_request, handle_mcp_request, AgentSession};
 use serde_json::{json, Value};
 
@@ -59,22 +58,5 @@ fn over_mcp() {
         let reply = handle_mcp_request(&mut s, &request.to_string()).expect("a reply");
         assert_ne!(reply["result"]["isError"], true, "{reply}");
         reply.to_string()
-    });
-}
-
-#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn over_graphql() {
-    let schema = create_schema(AppState::new(1).unwrap());
-    let runtime = tokio::runtime::Handle::current();
-    name_and_read(|name, text| {
-        let text = text.map_or(String::new(), |t| format!(", text: \"{t}\""));
-        let query = format!(
-            "mutation {{ stepAction(action: \"{name}\"{text}) {{ events questionJson }} }}"
-        );
-        let reply = tokio::task::block_in_place(|| {
-            runtime.block_on(schema.execute(async_graphql::Request::new(query)))
-        });
-        assert!(reply.errors.is_empty(), "{:?}", reply.errors);
-        reply.data.to_string()
     });
 }

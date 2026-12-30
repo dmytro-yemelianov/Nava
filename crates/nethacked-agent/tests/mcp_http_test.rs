@@ -1,7 +1,7 @@
 //! MCP over HTTP (`mcp/http.rs`) and the `nethacked-mcp` binary.
 
-use nethacked_agent::graphql::MAX_BODY_BYTES;
 use nethacked_agent::mcp::http::create_router;
+use nethacked_agent::mcp::http::MAX_BODY_BYTES;
 use nethacked_agent::netconfig::{check_bind, resolve_bind_addr, resolve_seed, DEFAULT_MCP_BIND};
 use nethacked_agent::AgentSession;
 use serde_json::{json, Value};

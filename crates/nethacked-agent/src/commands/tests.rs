@@ -306,7 +306,7 @@ fn simple_and_unknown() {
 
 #[test]
 fn every_legacy_name_still_parses() {
-    // Names accepted by MCP STEP_ACTIONS, JSON-RPC nethacked.step, bin/jsonrpc.rs, GraphQL stepAction, WASM step
+    // Names accepted by MCP STEP_ACTIONS, JSON-RPC nethacked.step, bin/jsonrpc.rs, WASM step
     let p = at(10, 10);
     let legacy = [
         "move_north",

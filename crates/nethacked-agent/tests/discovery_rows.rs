@@ -66,20 +66,3 @@ fn a_class_list_takes_the_class_symbol() {
         .any(|r| r.kind == "row" && r.text.contains("healing")));
     assert!(s.discovery_rows(Some('/')).is_empty());
 }
-
-#[tokio::test]
-async fn graphql_carries_the_inventory_and_the_discoveries() {
-    use nethacked_agent::graphql::{create_schema, AppState};
-    let schema = create_schema(AppState::new(42).unwrap());
-    let res = schema.execute("{ inventory discoveries }").await;
-    assert!(res.errors.is_empty(), "{:?}", res.errors);
-    let data = res.data.into_json().unwrap();
-    let inv = data["inventory"].as_array().unwrap();
-    assert!(inv.iter().any(|r| r["heading"] == true));
-    assert!(inv
-        .iter()
-        .any(|r| r["index"].is_u64() && r["glyph"].is_string()));
-    for r in data["discoveries"].as_array().unwrap() {
-        assert_eq!(r["number"].is_u64(), r["kind"] == "row");
-    }
-}
