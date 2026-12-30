@@ -1,6 +1,7 @@
 // Pack manager: list, upload, inspect, diff, delete, play.
 import { loadWasm } from './wasm.js';
 import { listPacks, openPack, getSources, savePack, deletePack, ACTIVE_KEY } from './pack-store.js';
+import { openSelection, refusedHtml } from './pack-open.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -43,15 +44,24 @@ async function refreshList(selectKey) {
 async function select(key) {
   showError('');
   try {
-    state.key = key;
-    state.pack = await openPack(state.wasm, key);
-    const entry = state.entries.find((e) => e.key === key);
-    state.sources = entry?.hasSources ? await getSources(key) : null;
+    const { entry, error } = await openSelection(state, key, { openPack, getSources });
     for (const b of document.querySelectorAll('#pack-list button')) b.classList.toggle('active', b.dataset.key === key);
-    render();
+    if (error) renderRefused(entry, error);
+    else render();
   } catch (e) {
     showError(String(e.message || e));
   }
+}
+
+// A bundle the engine refuses: why, Delete for the record, Edit for its sources.
+function renderRefused(entry, error) {
+  showError(error);
+  for (const panel of document.querySelectorAll('.tab-panel')) panel.innerHTML = '';
+  $('tab-overview').innerHTML = refusedHtml(entry, !!state.sources, esc);
+  const del = $('act-delete');
+  if (del) del.onclick = async () => { await deletePack(entry.key); await refreshList('vanilla'); };
+  $('edit-tab-btn').hidden = !state.sources;
+  document.querySelector('.tabs button[data-tab="overview"]').click();
 }
 
 export function render() {
@@ -75,7 +85,7 @@ export function render() {
       <dt>validation</dt><dd>${report.errors.length} error(s), ${report.warnings.length} warning(s)</dd>
     </dl>
     <div class="actions">
-      ${state.key === 'new' ? '<em>Unsaved: use Edit → Save to store it, then play.</em>' : '<button id="act-play">Play with this pack</button>'}
+      ${state.key && state.key !== 'new' ? '<button id="act-play">Play with this pack</button>' : '<em>Unsaved: use Edit → Save to store it, then play.</em>'}
       <button id="act-download">Download .nhpack</button>
       ${entry?.origin === 'stored' ? '<button id="act-delete" class="danger">Delete</button>' : ''}
     </div>`;
