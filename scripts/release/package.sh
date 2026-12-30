@@ -20,6 +20,8 @@ mkdir -p "$work/$name" "$work/home" "$root/dist"
 cp "$build/nethacked$exe" "$build/nethacked-mcp$exe" "$work/$name/"
 cp "$root/LICENSE" "$work/$name/"
 cp "$root/scripts/release/README.txt" "$work/$name/"
+mkdir "$work/$name/packs"
+cp -R "$root/packs/examples/comfort" "$work/$name/packs/"
 # Git Bash on Windows has `python`, the others `python3`.
 python=python3
 case "$target" in *windows*) python=python ;; esac
@@ -29,6 +31,7 @@ case "$target" in *windows*) python=python ;; esac
 # server answers one request over stdio and ends with its input.
 export HOME="$work/home" XDG_DATA_HOME="$work/home"
 "$work/$name/nethacked$exe" -s
+(cd "$work/$name" && "./nethacked$exe" --pack packs/comfort -s)
 reply="$(printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"package","version":"1"}}}' |
     "$work/$name/nethacked-mcp$exe")"
 echo "$reply"
