@@ -116,14 +116,31 @@ fn rows_of(items: &[MenuItem], mode: &MenuMode, word: &str) -> Vec<usize> {
     number.into_iter().collect()
 }
 
-/// Words `row` or `row:count`, parted by commas; no word picks nothing.
+/// The words of `text`, parted by commas; a text of one key is that key, a comma too.
+fn words(text: &str) -> Vec<&str> {
+    let text = text.trim();
+    if single(text).is_some() {
+        return vec![text];
+    }
+    let words = text.split(',').map(str::trim);
+    words.filter(|w| !w.is_empty()).collect()
+}
+
+/// The row and the count of a word. A single character is a key, `:` too; a longer word
+/// ends in `:count` at its last colon, so that `::5` is five of row `:`.
+fn counted(word: &str) -> Option<(&str, u32)> {
+    let parted = word.rsplit_once(':').filter(|_| single(word).is_none());
+    match parted {
+        Some((row, count)) => Some((row.trim(), count.trim().parse().ok()?)),
+        None => Some((word, 0)),
+    }
+}
+
+/// Words `row` or `row:count`; no word picks nothing.
 fn menu(items: &[MenuItem], mode: &MenuMode, text: &str) -> Option<Answer> {
     let mut picks: Vec<(usize, u32)> = Vec::new();
-    for word in text.split(',').map(str::trim).filter(|w| !w.is_empty()) {
-        let (row, count) = match word.split_once(':') {
-            Some((row, count)) => (row.trim(), count.trim().parse().ok()?),
-            None => (word, 0),
-        };
+    for word in words(text) {
+        let (row, count) = counted(word)?;
         let rows = rows_of(items, mode, row);
         if rows.is_empty() {
             return None;
@@ -137,4 +154,20 @@ fn menu(items: &[MenuItem], mode: &MenuMode, text: &str) -> Option<Answer> {
         true => Answer::Menu(picks.into_iter().map(|(n, _)| n).collect()),
         false => Answer::MenuCounts(picks),
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{counted, words};
+
+    /// GR46-4: `:` is a key of menus as well as what parts a row from its count.
+    #[test]
+    fn a_colon_or_a_comma_alone_is_a_key() {
+        assert_eq!(words(","), [","]);
+        assert_eq!(words("a, :"), ["a", ":"]);
+        assert_eq!(counted(":"), Some((":", 0)));
+        assert_eq!(counted("::5"), Some((":", 5)));
+        assert_eq!(counted("2:5"), Some(("2", 5)));
+        assert_eq!(counted("a:"), None);
+    }
 }

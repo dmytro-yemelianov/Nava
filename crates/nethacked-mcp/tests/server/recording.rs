@@ -224,3 +224,79 @@ fn a_staged_game_records_its_scene() {
     assert!(text(&dir, &game).contains("\"stage\""));
     played(&dir, &game).unwrap();
 }
+
+/// Three potions quaffed by a count, with the server stopped before each answer or not.
+fn quaffed(stops: bool) -> (Dir, String, Vec<(Value, Value)>) {
+    let dir = Dir::new();
+    let mut c = Client::stdio(&dir, true);
+    let new = json!({"seed": 1, "role": "healer"});
+    let game = c.ok("new_game", new)["game"].as_str().unwrap().to_string();
+    c.ok(
+        "command",
+        json!({"game": game, "command": "quaff", "count": 3}),
+    );
+    let mut seen = Vec::new();
+    for letter in ["f", "e", "e"] {
+        if stops {
+            drop(c);
+            c = Client::stdio(&dir, true);
+        }
+        let reply = c.ok("answer", json!({"game": game, "answers": [letter]}));
+        seen.push((reply["outcome"].clone(), reply["state"]["turn"].clone()));
+    }
+    drop(c);
+    (dir, game, seen)
+}
+
+/// GR46-7: the rest of a count lives through a stop at the question of a later repeat.
+#[test]
+fn a_count_goes_on_after_a_game_is_closed_at_its_question() {
+    let (_, _, open) = quaffed(false);
+    let (dir, game, reopened) = quaffed(true);
+    assert_eq!(reopened, open);
+    assert_eq!(open[1].0, "ask", "{open:?}");
+    assert_eq!(
+        played(&dir, &game).unwrap().turn,
+        open[2].1.as_u64().unwrap()
+    );
+}
+
+/// GR46-9: a recording that stopped gives no branch past its end, and says it stopped.
+#[cfg(unix)]
+#[test]
+fn a_stopped_recording_is_not_branched_past_its_end() {
+    use std::os::unix::fs::PermissionsExt;
+    let dir = Dir::new();
+    let mut c = Client::direct(&dir, true);
+    let game = c.begin(5);
+    (0..5).for_each(|n| call(&mut c, &game, n));
+    let last = state(&mut c, &game)["turn"].as_u64().unwrap();
+    let mode = |bits| {
+        let permissions = std::fs::Permissions::from_mode(bits);
+        std::fs::set_permissions(recording(&dir, &game), permissions).unwrap();
+    };
+    let search = json!({"game": game, "command": "search"});
+    mode(0o444);
+    // a superuser writes all the same, and there is nothing to see
+    if std::fs::OpenOptions::new()
+        .append(true)
+        .open(recording(&dir, &game))
+        .is_ok()
+    {
+        return;
+    }
+    c.ok("command", search.clone());
+    mode(0o644);
+    for _ in 0..5 {
+        c.ok("command", search.clone());
+    }
+    let now = state(&mut c, &game)["turn"].as_u64().unwrap();
+    assert!(now > last, "{now} {last}");
+    let why = c
+        .call("branch_game", json!({"game": game, "turn": now}))
+        .unwrap_err();
+    assert!(why.contains(&format!("stops at turn {last}")), "{why}");
+    c.ok("branch_game", json!({"game": game, "turn": last}));
+    let why = played(&dir, &game).unwrap_err();
+    assert!(why.contains("cannot be repeated"), "{why}");
+}

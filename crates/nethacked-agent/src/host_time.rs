@@ -5,8 +5,8 @@
 use crate::session::AgentSession;
 
 /// Local time as seconds since 1970-01-01 00:00 of the host's zone (C
-/// `getlt`). The zone's offset is what `date +%z` says; where that cannot be
-/// asked, UTC. A harness fixes it with `NETHACKED_TIME`, the same seconds: a
+/// `getlt`). The zone's offset is the system's on Windows, else what `date +%z`
+/// says; where that cannot be asked, UTC. A harness fixes it with `NETHACKED_TIME`, the same seconds: a
 /// test of a whole program must not change with the moon.
 // C: calendar.c getlt
 #[cfg(not(target_arch = "wasm32"))]
@@ -35,13 +35,45 @@ fn zone_offset() -> i64 {
 
 #[cfg(not(target_arch = "wasm32"))]
 fn asked_offset() -> i64 {
-    let out = std::process::Command::new("date").arg("+%z").output().ok();
-    let text = out.map(|o| String::from_utf8_lossy(&o.stdout).into_owned());
-    text.and_then(|t| offset_of(t.trim())).unwrap_or(0)
+    system_offset().unwrap_or(0)
+}
+
+/// The seconds the host's zone is ahead of UTC now; `None` where that cannot be told. Both
+/// the clock and the date of an end ask here on Windows, which has no `date` program.
+#[cfg(windows)]
+pub(crate) fn system_offset() -> Option<i64> {
+    use windows_sys::Win32::System::Time::{GetTimeZoneInformation, TIME_ZONE_INFORMATION};
+    let mut zone = TIME_ZONE_INFORMATION::default();
+    // SAFETY: the call writes the one struct it is given, which lives through it
+    let id = unsafe { GetTimeZoneInformation(&mut zone) };
+    offset_of_bias(id, zone.Bias, zone.StandardBias, zone.DaylightBias)
+}
+
+#[cfg(not(any(windows, target_arch = "wasm32")))]
+pub(crate) fn system_offset() -> Option<i64> {
+    let out = std::process::Command::new("date")
+        .arg("+%z")
+        .output()
+        .ok()?;
+    offset_of(String::from_utf8_lossy(&out.stdout).trim())
+}
+
+/// The seconds east of UTC by what `GetTimeZoneInformation` returns and writes. Windows has
+/// UTC = local time + bias, in minutes; `id` 1 is standard time, 2 daylight time, each with
+/// a bias of its own more, 0 a zone without them; anything else is a failure.
+#[cfg(any(windows, test))]
+fn offset_of_bias(id: u32, bias: i32, standard: i32, daylight: i32) -> Option<i64> {
+    let more = match id {
+        0 => 0,
+        1 => standard,
+        2 => daylight,
+        _ => return None,
+    };
+    Some(-(i64::from(bias) + i64::from(more)) * 60)
 }
 
 /// The seconds of `+hhmm` or `-hhmm`.
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(any(test, not(any(windows, target_arch = "wasm32"))))]
 fn offset_of(text: &str) -> Option<i64> {
     let (sign, digits) = match text.split_at_checked(1)? {
         ("+", rest) => (1, rest),
@@ -103,6 +135,16 @@ mod tests {
         assert_eq!(offset_of("+0230"), Some(9000));
         assert_eq!(offset_of("-0500"), Some(-18000));
         assert_eq!(offset_of("UTC"), None);
+    }
+
+    #[test]
+    fn the_zone_is_read_as_windows_gives_it() {
+        // Los Angeles: 480 minutes behind, an hour of it back in summer
+        assert_eq!(offset_of_bias(1, 480, 0, -60), Some(-28800));
+        assert_eq!(offset_of_bias(2, 480, 0, -60), Some(-25200));
+        // Kiritimati has no summer time: the other biases do not count
+        assert_eq!(offset_of_bias(0, -840, 0, -60), Some(50400));
+        assert_eq!(offset_of_bias(u32::MAX, 480, 0, -60), None);
     }
 
     #[test]

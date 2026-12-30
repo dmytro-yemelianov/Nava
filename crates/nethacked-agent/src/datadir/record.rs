@@ -32,6 +32,7 @@ pub fn read_record(dir: &Path) -> Vec<TopTenEntry> {
 }
 
 /// `(year, yyyymmdd, hhmmss)` from the output of `date +%Y%m%d%H%M%S`.
+#[cfg(any(test, not(windows)))]
 fn parse_local_stamp(out: &str) -> Option<(i32, u32, u32)> {
     let text = out.trim();
     if text.len() != 14 || !text.bytes().all(|b| b.is_ascii_digit()) {
@@ -45,27 +46,39 @@ fn parse_local_stamp(out: &str) -> Option<(i32, u32, u32)> {
     Some(((date / 10_000) as i32, date, time))
 }
 
+/// `(year, yyyymmdd, hhmmss)` of `secs` since 1970.
+fn stamp_of(secs: i64) -> (i32, u32, u32) {
+    let secs = u64::try_from(secs).unwrap_or(0);
+    let (year, date) = civil_date(secs);
+    let day = secs % 86_400;
+    let time = day / 3_600 * 10_000 + day / 60 % 60 * 100 + day % 60;
+    (year, date, time as u32)
+}
+
+/// Now in UTC, seconds since 1970.
+fn utc_secs() -> i64 {
+    let since = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH);
+    since.map_or(0, |d| i64::try_from(d.as_secs()).unwrap_or(0))
+}
+
 /// Now in local time, date and time from one `date` call so they cannot
 /// disagree (C `calendar.c yyyymmdd`, `hhmmss` use `localtime`); UTC when the
 /// system `date` is not there.
+#[cfg(not(windows))]
 fn local_stamp() -> (i32, u32, u32) {
     let local = std::process::Command::new("date")
         .arg("+%Y%m%d%H%M%S")
         .output()
         .ok()
         .and_then(|o| parse_local_stamp(&String::from_utf8_lossy(&o.stdout)));
-    local.unwrap_or_else(|| {
-        let secs = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map_or(0, |d| d.as_secs());
-        let (year, date) = civil_date(secs);
-        let day = secs % 86_400;
-        (
-            year,
-            date,
-            (day / 3_600 * 10_000 + day / 60 % 60 * 100 + day % 60) as u32,
-        )
-    })
+    local.unwrap_or_else(|| stamp_of(utc_secs()))
+}
+
+/// Now in local time, by the system's zone; UTC when it cannot be told.
+// C: calendar.c yyyymmdd, hhmmss
+#[cfg(windows)]
+fn local_stamp() -> (i32, u32, u32) {
+    stamp_of(utc_secs() + crate::host_time::system_offset().unwrap_or(0))
 }
 
 /// Give the session the year, the date and the record it ends against. Called
@@ -79,12 +92,9 @@ pub fn set_end_context(session: &mut AgentSession, dir: &Path) {
 /// [`set_end_context`] with the host's time `now`, local seconds since 1970, and the record's
 /// text given: what a recording of a game says, so that its end is made again.
 pub fn set_end_context_at(session: &mut AgentSession, now: i64, record: &str) {
-    let secs = u64::try_from(now).unwrap_or(0);
-    let (year, date) = civil_date(secs);
+    let (year, date, time) = stamp_of(now);
     session.set_end_context(year, date, parse_record(record));
-    let day = secs % 86_400;
-    let time = day / 3_600 * 10_000 + day / 60 % 60 * 100 + day % 60;
-    session.set_end_time(time as u32);
+    session.set_end_time(time);
 }
 
 /// Add this game's line to the record file (C `topten`'s rewrite).
@@ -125,10 +135,29 @@ fn lock_record(dir: &Path) -> io::Result<std::fs::File> {
     Ok(lock)
 }
 
+/// Writes `dumplog/<name>-<turn>.txt`. Games of one name can end on one turn: the second
+/// takes `-2`, and so on, so that none is written over.
+// decided: C names the file for the game's start second (`%d`); the turn and a number need
+// no clock
 fn write_dumplog(dir: &Path, name: &str, turn: u64, text: &str) -> io::Result<()> {
+    use std::io::Write;
     let folder = dir.join("dumplog");
     std::fs::create_dir_all(&folder)?;
-    std::fs::write(folder.join(format!("{}-{turn}.txt", safe_name(name))), text)
+    let stem = format!("{}-{turn}", safe_name(name));
+    let mut file = std::fs::OpenOptions::new();
+    let file = file.write(true).create_new(true);
+    let mut path = folder.join(format!("{stem}.txt"));
+    let mut n = 1;
+    loop {
+        match file.open(&path) {
+            Ok(mut new) => return new.write_all(text.as_bytes()),
+            Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {
+                n += 1;
+                path = folder.join(format!("{stem}-{n}.txt"));
+            }
+            Err(e) => return Err(e),
+        }
+    }
 }
 
 /// Keeps what an end produced: the line of the record, that of `xlogfile` and the dumplog
@@ -167,6 +196,20 @@ mod tests {
         let (year, date, time) = local_stamp();
         assert_eq!(year as u32, date / 10_000);
         assert!(time / 10_000 < 24);
+    }
+
+    #[test]
+    fn a_dumplog_is_not_written_over() {
+        let dir = std::env::temp_dir().join(format!("nh-dump-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        for text in ["first", "second", "third"] {
+            write_dumplog(&dir, "Hero", 4, text).unwrap();
+        }
+        let read = |name: &str| std::fs::read_to_string(dir.join("dumplog").join(name)).unwrap();
+        assert_eq!(read("Hero-4.txt"), "first");
+        assert_eq!(read("Hero-4-2.txt"), "second");
+        assert_eq!(read("Hero-4-3.txt"), "third");
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

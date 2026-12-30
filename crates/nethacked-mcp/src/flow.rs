@@ -29,12 +29,6 @@ pub(crate) struct Prefix {
     pub(crate) count: Option<u32>,
 }
 
-impl Prefix {
-    pub(crate) fn any(self) -> bool {
-        self.menu || self.count.is_some()
-    }
-}
-
 /// What a call has said so far.
 #[derive(Default)]
 pub(crate) struct Told {

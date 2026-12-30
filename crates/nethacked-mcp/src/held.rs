@@ -12,6 +12,10 @@ pub struct Held {
     cmd: Command,
     answers: Vec<Answer>,
     prefix: Prefix,
+    /// The command is run for the rest of a count, which goes on after its answer; with
+    /// that, whether the `m` waits.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    again: Option<bool>,
 }
 
 impl Seat {
@@ -21,6 +25,7 @@ impl Seat {
             cmd: open.cmd.clone(),
             answers: open.answers.clone(),
             prefix: open.prefix,
+            again: self.session.waiting_again(&open.cmd),
         })
     }
 
@@ -31,8 +36,12 @@ impl Seat {
             cmd,
             answers,
             prefix,
+            again,
         } = held;
         self.type_prefix(prefix);
+        if let Some(menu) = again {
+            self.session.wait_again(&cmd, menu);
+        }
         if let Reply::Ask(prompt) = self.session.command(cmd.clone(), &answers) {
             self.open = Some(Open {
                 cmd,

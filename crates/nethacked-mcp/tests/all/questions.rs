@@ -1,4 +1,6 @@
-use nethacked_mcp::{AskKind, Outcome, Seat};
+use nethacked_agent::AgentSession;
+use nethacked_data::{CharacterConfig, RoleId};
+use nethacked_mcp::{AskKind, Outcome, Seat, Turn};
 
 use crate::support::{answer, asked, letter, row, run, said, seat, texts};
 
@@ -132,4 +134,97 @@ fn the_inventory_menu_is_closed_by_null() {
 fn an_answer_to_no_question_is_refused() {
     let mut s = seat("");
     assert_eq!(answer(&mut s, "y").outcome, Outcome::Refused);
+}
+
+fn wizard() -> Seat {
+    let config = CharacterConfig {
+        role: RoleId::Wizard,
+        ..CharacterConfig::default()
+    };
+    let mut session = AgentSession::new_with_character(7, config).unwrap();
+    session.set_dev(true);
+    session.stage(r#"{"items":[{"name":"mirror"}]}"#).unwrap();
+    Seat::new("g", session)
+}
+
+/// GR46-2: a directed spell and the mirror are asked as directions, answered by name.
+#[test]
+fn a_spell_and_the_mirror_take_a_direction_by_name() {
+    for way in ["north", "self", "down"] {
+        let mut s = wizard();
+        asked(&run(&mut s, "cast"));
+        let turn = answer(&mut s, "a");
+        assert_eq!(turn.ask.as_ref().unwrap().kind, AskKind::Direction);
+        let turn = answer(&mut s, way);
+        assert!(!said(&turn).contains("direction"), "{way}: {turn:?}");
+
+        let mut s = wizard();
+        let mirror = letter(&s, "mirror");
+        let turn = s.command("apply", None, false, &texts(&[&mirror]));
+        assert_eq!(turn.ask.as_ref().unwrap().kind, AskKind::Direction);
+        let turn = answer(&mut s, way);
+        assert!(!said(&turn).contains("direction"), "{way}: {turn:?}");
+    }
+}
+
+/// The commands that show a menu, each after its answers given ahead.
+const MENUS: [(&str, &[&str]); 7] = [
+    ("apply", &["SACK"]),
+    ("apply", &["SACK", ":"]),
+    ("loot", &["y"]),
+    ("?", &[]),
+    ("/", &[]),
+    ("#", &["?"]),
+    ("drop-type", &[]),
+];
+
+fn holder() -> Seat {
+    seat(r#"{"items":[{"name":"sack"},{"name":"dagger","qty":3},{"name":"food ration"}]}"#)
+}
+
+fn menu_of(name: &str, ahead: &[&str]) -> (Seat, Turn) {
+    let mut s = holder();
+    let sack = letter(&s, "sack");
+    let ahead: Vec<&str> = ahead
+        .iter()
+        .map(|&a| if a == "SACK" { &sack } else { a })
+        .collect();
+    let turn = s.command(name, None, false, &texts(&ahead));
+    (s, turn)
+}
+
+/// GR46-4: every key a menu offers is taken, `:` among them.
+#[test]
+fn every_key_a_menu_offers_is_taken() {
+    let mut colons = 0;
+    for (name, ahead) in MENUS {
+        let (_, turn) = menu_of(name, ahead);
+        let Some(ask) = turn.ask else {
+            continue;
+        };
+        if !matches!(ask.kind, AskKind::Menu | AskKind::MenuAny) {
+            continue;
+        }
+        for key in ask.choices.iter().filter_map(|c| c.key.as_deref()) {
+            colons += usize::from(key == ":");
+            let (mut s, _) = menu_of(name, ahead);
+            let turn = answer(&mut s, key);
+            assert_ne!(turn.outcome, Outcome::Refused, "{name} {key}: {turn:?}");
+        }
+    }
+    assert!(colons >= 2, "the bag and the search of commands");
+}
+
+/// GR46-6: the `m` and the count of `reqmenu` go with the question that is dropped.
+#[test]
+fn a_dropped_question_takes_the_reqmenu_and_the_count_with_it() {
+    let mut s = seat("");
+    s.command("reqmenu", Some(12), false, &[]);
+    asked(&run(&mut s, "run"));
+    assert_eq!(run(&mut s, "search").state.turn, 2);
+
+    s.command("reqmenu", None, false, &[]);
+    asked(&run(&mut s, "run"));
+    let turn = run(&mut s, "zap");
+    assert!(!said(&turn).contains("prefix"), "{turn:?}");
 }

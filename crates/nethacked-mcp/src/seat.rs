@@ -66,7 +66,19 @@ impl Seat {
 
     /// Asks what the engine waits on, after the host changed the game (a staged scene).
     pub fn ask_again(&mut self) {
-        self.open = self.engine_question();
+        let asked = self.engine_question();
+        if asked.is_none() {
+            self.drop_open();
+        }
+        self.open = asked;
+    }
+
+    /// Drops an open question that is not the engine's, and with it what waited for its
+    /// command: the `m`, a count and the rest of a count.
+    fn drop_open(&mut self) {
+        if self.open.take().is_some() {
+            self.session.escape_key();
+        }
     }
 
     /// Takes back a save that the host could not keep: the game stays open.
@@ -109,9 +121,7 @@ impl Seat {
         if let Some(question) = self.session.pending_question() {
             return self.turn(Outcome::Refused, Told::say(question.text));
         }
-        if self.open.take().is_some_and(|open| open.prefix.any()) {
-            self.session.escape_key();
-        }
+        self.drop_open();
         let prefix = Prefix {
             menu,
             count: count.filter(|&n| n > 0),
