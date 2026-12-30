@@ -354,6 +354,8 @@ The developer web client includes a pack manager at [`packs.html`](https://dmytr
 
 To play on a pack in the browser, use **Play with this pack** in the manager, or the clean terminal's URL option: `https://nethacked.yemelianov.dev/?pack=hard-mode`.
 
+A saved game of a pack is continued with that pack, whatever `?pack=` says: the page looks for it among the bundled and the stored packs. When it is not there, the page says which pack and version the save needs and keeps the save.
+
 ---
 
 ## Using Rule Packs in the TUI
