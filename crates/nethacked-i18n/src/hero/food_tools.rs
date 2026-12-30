@@ -80,11 +80,11 @@ impl FoodToolLine {
             ),
             Self::BlankNoPlot => (
                 "This spellbook doesn't have much of a plot.",
-                "Сюжет у цієї книги заклинань так собі.",
+                "Сюжет у цієї книги заклять так собі.",
             ),
             Self::BlankBook => (
                 "This spellbook has nothing written in it.",
-                "У цій книзі заклинань нічого не написано.",
+                "У цій книзі заклять нічого не написано.",
             ),
             Self::AnimatedInitials => (
                 "You enjoy the animated initials.",
@@ -194,7 +194,7 @@ impl Messages {
                 } else {
                     "Чорнило"
                 };
-                format!("{ink} в цій книзі заклинань {uk}.")
+                format!("{ink} в цій книзі заклять {uk}.")
             }
         }
     }

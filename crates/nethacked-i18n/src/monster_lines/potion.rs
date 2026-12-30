@@ -238,8 +238,9 @@ impl Messages {
         match locale {
             Locale::En => format!("{} {saddle}", capitalize_first(&owner(mon, locale))),
             Locale::Uk => format!(
-                "{}: {saddle} світиться",
-                capitalize_first(&owner(mon, locale))
+                "{} {} світиться",
+                capitalize_first(saddle),
+                crate::gnt(owner(mon, locale))
             ),
         }
     }
@@ -249,7 +250,10 @@ impl Messages {
         let whose = capitalize_first(&owner(mon, locale));
         match locale {
             Locale::En => format!("{whose} {saddle} wet."),
-            Locale::Uk => format!("{whose}: {saddle} намокає."),
+            Locale::Uk => {
+                let whose = crate::gnt(&whose);
+                format!("{} {whose} намокає.", capitalize_first(saddle))
+            }
         }
     }
 

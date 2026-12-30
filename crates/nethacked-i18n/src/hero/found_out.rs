@@ -87,7 +87,10 @@ impl Messages {
             (Locale::En, Some(form)) => format!("You appear to be {} again.", an(form)),
             (Locale::En, None) => "You appear to be yourself again.".into(),
             (Locale::Uk, Some(form)) => {
-                format!("Ви знову маєте свій вигляд: {}.", t_monster(form, locale))
+                format!(
+                    "Ви знову маєте вигляд {}.",
+                    crate::gnt(t_monster(form, locale))
+                )
             }
             (Locale::Uk, None) => "Ви знову схожі на себе.".into(),
         }
@@ -131,8 +134,13 @@ impl Messages {
         match (locale, hit) {
             (Locale::En, true) => format!("{who} is hit by a falling piercer (you)!"),
             (Locale::En, false) => format!("{who} is almost hit by a falling piercer (you)!"),
-            (Locale::Uk, true) => format!("На голову падає пронизувач (це ви): {who}!"),
-            (Locale::Uk, false) => format!("Пронизувач (це ви) падає зовсім поруч: {who}!"),
+            (Locale::Uk, true) => {
+                format!("Пронизувач (це ви) падає на голову {}!", crate::gnt(who))
+            }
+            (Locale::Uk, false) => format!(
+                "Пронизувач (це ви) падає зовсім поруч із {}!",
+                crate::ins(who)
+            ),
         }
     }
 

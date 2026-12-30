@@ -302,15 +302,21 @@ impl Messages {
             (Locale::En, GodRoar::Profane) => {
                 format!("{god} roars:  \"Thou dost profane my shrine!\"")
             }
-            (Locale::Uk, GodRoar::Suffer) => format!("{god} гнівно реве: «Ти страждатимеш!»"),
+            (Locale::Uk, GodRoar::Suffer) => format!(
+                "{} гнівно реве: «Ти страждатимеш!»",
+                crate::capitalize_first(god)
+            ),
             (Locale::Uk, GodRoar::Servant) => {
                 format!(
                     "Голос {} гримить: «Як смієш ти кривдити мого слугу!»",
-                    crate::gnt(drawn_god_uk(&god_name, Case::Genitive))
+                    drawn_god_uk(&god_name, Case::Genitive)
                 )
             }
             (Locale::Uk, GodRoar::Profane) => {
-                format!("{god} реве: «Ти оскверняєш мою святиню!»")
+                format!(
+                    "{} реве: «Ти оскверняєш мою святиню!»",
+                    crate::capitalize_first(god)
+                )
             }
         }
     }

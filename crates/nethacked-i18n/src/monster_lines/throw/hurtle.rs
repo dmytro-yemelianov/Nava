@@ -101,8 +101,13 @@ impl Messages {
                 format!("You find {mnam} by bumping into {him}.")
             }
             (Locale::En, None) => format!("You bump into {mnam}."),
-            (Locale::Uk, Some(_)) => format!(
-                "Ви знаходите {mnam}, врізавшись у нього.",
+            (Locale::Uk, Some(g)) => format!(
+                "Ви знаходите {mnam}, врізавшись у {}.",
+                if matches!(g, Sex::Female) {
+                    "неї"
+                } else {
+                    "нього"
+                },
                 mnam = crate::acc(mnam)
             ),
             (Locale::Uk, None) => format!("Ви врізаєтеся у {mnam}.", mnam = crate::acc(mnam)),
@@ -132,7 +137,10 @@ impl Messages {
     pub fn pass_right_over(trap: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You pass right over {}.", an(trap)),
-            Locale::Uk => format!("Ви пролітаєте прямо над пасткою: {trap}."),
+            Locale::Uk => format!(
+                "Ви пролітаєте прямо над {}.",
+                crate::ins(crate::t_explain(trap, locale))
+            ),
         }
     }
 

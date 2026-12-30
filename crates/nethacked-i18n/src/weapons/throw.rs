@@ -158,7 +158,8 @@ impl Messages {
                 crate::an(launcher)
             ),
             Locale::Uk => format!(
-                "У вас немає в руках зброї ({launcher}), тож ви кидаєте {} рукою.",
+                "У вас немає в руках зброї ({}), тож ви кидаєте {} рукою.",
+                tn(launcher, locale),
                 crate::acc(tn(descr, locale))
             ),
         }
@@ -307,8 +308,17 @@ impl Messages {
                 format!("{} {miss} you.", capitalize_first(onm))
             }
             (Locale::En, true) => format!("You are almost hit by {onm}."),
-            (Locale::Uk, false) => format!("{} пролітає повз вас.", capitalize_first(onm)),
-            (Locale::Uk, true) => format!("{} ледь не влучає у вас.", capitalize_first(onm)),
+            (Locale::Uk, false) => {
+                let onm = super::blow::shot_uk(onm);
+                let miss = crate::many(&onm, "влучає", "влучають");
+                format!("{} не {miss} у вас.", capitalize_first(&onm))
+            }
+            (Locale::Uk, true) => {
+                format!(
+                    "{} ледь не влучає у вас.",
+                    capitalize_first(&super::blow::shot_uk(onm))
+                )
+            }
         }
     }
 
@@ -323,7 +333,7 @@ impl Messages {
         };
         match locale {
             Locale::En => format!("You are hit by {onm}{force}"),
-            Locale::Uk => format!("У вас влучає {onm}{force}"),
+            Locale::Uk => format!("У вас влучає {}{force}", super::blow::shot_uk(onm)),
         }
     }
 

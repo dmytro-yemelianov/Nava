@@ -11,7 +11,7 @@ mod chronicle;
 mod commands;
 mod counts;
 pub mod declension;
-pub(crate) use declension::{acc, dat, gnt, ins, loc_, yours_gnt, yours_ins};
+pub(crate) use declension::{acc, dat, gendered, gnt, ins, loc_, many, yours_gnt, yours_ins};
 pub use item_names::t_item;
 mod deeds;
 mod discoveries;
@@ -422,7 +422,7 @@ pub fn t(key: &'static str, locale: Locale) -> &'static str {
             "tui.died" => "Ви загинули... Натисніть Esc для виходу.",
             "tui.quit_prompt" => "Справді вийти? [y/n]",
             "tui.lang_switched" => "Мову інтерфейсу перемкнено на українську (uk-UA).",
-            "tui.miss" => "Ви промахуєтесь повз чудовисько.",
+            "tui.miss" => "Ви не влучаєте в чудовисько.",
             "tui.none" => "пусто",
             "tui.cmd_bar" => {
                 "[hjklyubn: Рух | #: Розширені | ?: Довідка | L: Мова | Esc: Відміна | ^C: Вихід]"
@@ -456,7 +456,7 @@ pub fn t(key: &'static str, locale: Locale) -> &'static str {
             "help.kick" => "Вдарити ногою",
             "help.drop" => "Кинути предмет",
             "help.wield" => "Взяти зброю",
-            "help.cast" => "Заклинання",
+            "help.cast" => "Закляття",
             "help.enhance" => "підвищити або переглянути навички зброї й заклять",
             "help.conducts" => "показати добровільні обітниці, яких ви дотримуєтесь",
             "help.inventory" => "Інвентар",
@@ -577,7 +577,7 @@ impl Messages {
         match locale {
             Locale::En => format!("{attacker} misses {target}."),
             Locale::Uk => format!(
-                "{attacker} промахується повз {target}.",
+                "{attacker} не влучає в {target}.",
                 target = crate::acc(&target)
             ),
         }

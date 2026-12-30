@@ -167,7 +167,7 @@ fn uk(line: FormLine<'_>) -> String {
         BootsFallAway => "Ваші чоботи спадають!".into(),
         BootsOff { slide: true } => "Ваші чоботи зісковзують із ніг!".into(),
         BootsOff { slide: false } => "Ваші чоботи злітають із ніг!".into(),
-        EyewearFalls(what) => format!("З вас спадає: {what}!"),
+        EyewearFalls(what) => format!("З вас {} {what}!", crate::many(what, "спадає", "спадають")),
         MustDrop { drop: true, which } => {
             format!("Ви змушені впустити {}!", crate::acc(word(which)))
         }
@@ -230,7 +230,7 @@ impl Messages {
                 });
                 let kind = t_monster(kind, locale);
                 if new {
-                    format!("Ви мов народилися наново: {kind}{sex}!")
+                    format!("Ви мов народилися наново {}{sex}!", crate::ins(kind))
                 } else {
                     format!("Ви перетворюєтеся: тепер ви {kind}{sex}!")
                 }

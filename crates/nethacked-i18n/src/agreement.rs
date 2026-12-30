@@ -21,6 +21,22 @@ impl Messages {
         GODDESSES.contains(&god)
     }
 
+    /// The race, C's noun, as a man or a woman of it is called.
+    pub fn race_of(noun: &str, female: bool) -> String {
+        let of_women = match noun {
+            "human" => Some("людина"),
+            "elf" => Some("ельфійка"),
+            "dwarf" => Some("дворфиня"),
+            "gnome" => Some("гномка"),
+            "orc" => Some("орчиця"),
+            _ => None,
+        };
+        match of_women.filter(|_| female) {
+            Some(word) => word.into(),
+            None => crate::t_monster(noun, Locale::Uk),
+        }
+    }
+
     /// A Ukrainian adjective, given in the masculine, of a woman.
     pub fn of_a_woman(word: &str) -> String {
         crate::imagined::adjective(word, UkGender::Feminine, Case::Nominative)

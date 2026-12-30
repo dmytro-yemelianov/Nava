@@ -268,7 +268,7 @@ impl Messages {
     pub fn sense_presence_of_monsters(locale: Locale) -> &'static str {
         match locale {
             Locale::En => "You sense the presence of monsters.",
-            Locale::Uk => "Ви відчуваєте присутність монстрів.",
+            Locale::Uk => "Ви відчуваєте присутність чудовиськ.",
         }
     }
 

@@ -4,6 +4,7 @@
 use nethacked_types::Locale;
 
 use super::plur;
+use super::shops::{bare, shop_in, shop_of};
 use crate::Messages;
 
 impl Messages {
@@ -38,7 +39,7 @@ impl Messages {
             Locale::En => format!("\"So, {plname}, you dare return to {shks} {shtype}?!\""),
             Locale::Uk => format!(
                 "«Отже, {plname}, ви насмілились повернутися до {shtype}?!»",
-                shtype = crate::gnt(shtype)
+                shtype = shop_of(shtype)
             ),
         }
     }
@@ -55,7 +56,7 @@ impl Messages {
             Locale::En => format!("{shk} seems {angry} over your return to {his} {shtype}!"),
             Locale::Uk => format!(
                 "{shk}, схоже, {angry} через ваше повернення до {shtype}!",
-                shtype = crate::gnt(shtype)
+                shtype = shop_of(shtype)
             ),
         }
     }
@@ -74,7 +75,7 @@ impl Messages {
             Locale::En => format!("The atmosphere at {shks} {shtype} seems unwelcoming."),
             Locale::Uk => format!(
                 "Атмосфера в {shtype} здається неприязною.",
-                shtype = crate::loc_(shtype)
+                shtype = shop_in(shtype)
             ),
         }
     }
@@ -114,7 +115,8 @@ impl Messages {
                 let again = if again { " знову" } else { "" };
                 format!(
                     "«{hello}, {plname}! Ласкаво просимо{again} до {shtype} ({shks})!»",
-                    shtype = crate::gnt(shtype)
+                    shtype = shop_of(shtype),
+                    shks = bare(shks)
                 )
             }
         }
@@ -131,7 +133,8 @@ impl Messages {
                 let again = if again { " знову" } else { "" };
                 format!(
                     "Ви{again} заходите до {shtype} ({shks})!",
-                    shtype = crate::gnt(shtype)
+                    shtype = shop_of(shtype),
+                    shks = bare(shks)
                 )
             }
         }

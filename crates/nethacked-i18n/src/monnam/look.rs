@@ -3,7 +3,7 @@
 
 use nethacked_types::Locale;
 
-use crate::{an, makeplural, surface_uk, t_explain, t_monster, tn, Messages};
+use crate::{an, makeplural, surface_uk, t_explain, tn, Messages};
 
 /// "tame " or "peaceful " before the name (pager.c:440).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -78,6 +78,8 @@ pub struct SelfLook {
     pub invisible: bool,
     /// C `gu.urace.adj` and `gu.urace.noun`, unless she is polymorphed.
     pub race: Option<(&'static str, &'static str)>,
+    /// Her sex, which the Ukrainian race word agrees with.
+    pub female: bool,
     /// C `pmname` of her form.
     pub form: String,
     pub plname: String,
@@ -148,7 +150,7 @@ impl Messages {
         if let Some(trap) = &look.trapped_in {
             line.push_str(&match locale {
                 Locale::En => format!(", trapped in {}", an(trap)),
-                Locale::Uk => format!(", у пастці: {}", t_explain(trap, locale)),
+                Locale::Uk => format!(", у {}", crate::loc_(t_explain(trap, locale))),
             });
         }
         if let Some(hidden) = &look.hidden {
@@ -172,7 +174,9 @@ impl Messages {
                 format!("{invisible}{race}{form} called {plname}")
             }
             Locale::Uk => {
-                let race = look.race.map(|(_, noun)| t_monster(noun, locale));
+                let race = look
+                    .race
+                    .map(|(_, noun)| Messages::race_of(noun, look.female));
                 let invisible = look.invisible.then(|| "невидима істота".into());
                 let states: Vec<String> = race.into_iter().chain(invisible).collect();
                 let states = match states.is_empty() {
@@ -186,14 +190,22 @@ impl Messages {
             Some(what) => format!(", {} {what}", if locale == Locale::En { en } else { uk }),
             None => String::new(),
         };
-        line += &after("mounted on", "верхи:", &look.steed);
+        let steed = match locale {
+            Locale::En => look.steed.clone(),
+            Locale::Uk => look.steed.as_deref().map(crate::loc_),
+        };
+        line += &after("mounted on", "верхи на", &steed);
         if let Some(hidden) = &look.hidden {
             line += &hidden_text(hidden, locale);
         }
         if let Some(poison) = look.in_cloud {
             line += Messages::in_a_cloud(poison, locale);
         }
-        line += &after("chained to", "на ланцюзі:", &look.ball);
+        let ball = match locale {
+            Locale::En => look.ball.clone(),
+            Locale::Uk => look.ball.as_deref().map(crate::ins),
+        };
+        line += &after("chained to", "на ланцюзі з", &ball);
         if let Some(held) = &look.held {
             line += ", ";
             line += held;
@@ -211,7 +223,7 @@ impl Messages {
                 SeenBy::Infravision => ("infravision", "інфрачервоний зір"),
                 SeenBy::Telepathy => ("telepathy", "телепатія"),
                 SeenBy::Astral => ("astral vision", "астральний зір"),
-                SeenBy::Detection => ("monster detection", "виявлення монстрів"),
+                SeenBy::Detection => ("monster detection", "виявлення чудовиськ"),
                 SeenBy::Paranoid => ("paranoid delusion", "параноїдальне марення"),
                 SeenBy::WarnedOf(whom) => {
                     return match locale {

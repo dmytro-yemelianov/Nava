@@ -136,8 +136,9 @@ impl Messages {
                 format!("{who} {verb} {one_of}{} {obj}.", his.his(Locale::En))
             }
             Locale::Uk => {
-                let one_of = if one_of { "одним із: " } else { "" };
-                format!("{who} {verb} {one_of}{obj}.")
+                // of a stack the one in the swing is named alone
+                let _ = one_of;
+                format!("{who} {verb} {}.", crate::ins(obj))
             }
         }
     }
@@ -205,10 +206,10 @@ impl Messages {
             (Locale::En, HiddenUnder::Something) => format!("{who} was hidden under something!"),
             (Locale::En, HiddenUnder::Water) => format!("{who} was hidden under the water!"),
             (Locale::En, HiddenUnder::Obj(o)) => format!("{who} was hidden under {o}!"),
-            (Locale::Uk, HiddenUnder::Something) => format!("{who} ховалося під чимось!"),
-            (Locale::Uk, HiddenUnder::Water) => format!("{who} ховалося під водою!"),
+            (Locale::Uk, HiddenUnder::Something) => format!("{who} ховається під чимось!"),
+            (Locale::Uk, HiddenUnder::Water) => format!("{who} ховається під водою!"),
             (Locale::Uk, HiddenUnder::Obj(o)) => {
-                format!("{who} ховалося під {o}!", o = crate::ins(o))
+                format!("{who} ховається під {o}!", o = crate::ins(o))
             }
         }
     }

@@ -86,7 +86,7 @@ impl Messages {
     pub fn you_miss(who: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You miss {who}."),
-            Locale::Uk => format!("Ви промахуєтеся повз {who}.", who = crate::acc(who)),
+            Locale::Uk => format!("Ви не влучаєте в {who}.", who = crate::acc(who)),
         }
     }
 
@@ -96,5 +96,16 @@ impl Messages {
             Locale::En => format!("You pretend to be friendly to {who}."),
             Locale::Uk => format!("Ви вдаєте приязнь до {who}.", who = crate::gnt(who)),
         }
+    }
+}
+
+/// The name a trap gives its missile, "an arrow", in Ukrainian; a name already
+/// in her language stays.
+pub(super) fn shot_uk(onm: &str) -> String {
+    let bare = onm.strip_prefix("an ").or_else(|| onm.strip_prefix("a "));
+    match bare {
+        Some("little dart") => "маленький дротик".into(),
+        Some(en) => crate::t_item(en, Locale::Uk),
+        None => onm.into(),
     }
 }

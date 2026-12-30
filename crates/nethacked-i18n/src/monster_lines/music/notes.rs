@@ -140,7 +140,7 @@ impl Messages {
         pick(
             locale,
             format!("{feels} {yname} {verb}."),
-            format!("{feels} {uk}: {yname}."),
+            format!("{feels} {uk} {}.", crate::gnt(yname)),
         )
     }
 

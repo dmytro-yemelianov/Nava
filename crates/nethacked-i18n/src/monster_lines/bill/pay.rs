@@ -1,6 +1,7 @@
 //! The lines of `#pay` (card P1): C shk.c `dopay`, `pay_billed_items`, `credit_report`,
 //! `shopper_financial_report` and `money2u`.
 
+use crate::monster_lines::shk::shops::shop_in;
 use nethacked_types::Locale;
 
 use super::super::shk::plur;
@@ -296,10 +297,12 @@ impl Messages {
                 let how = if surcharge { "" } else { " appreciatively" };
                 format!("{shk} nods{how} at you for shopping in {his} {shop}{end}")
             }
-            (Locale::Uk, None) => format!("«{shk} дякує вам за покупку: {shop}{end}»"),
-            (Locale::Uk, Some(his)) => {
+            (Locale::Uk, None) => {
+                format!("«Дякуємо за покупку в {} ({shk}){end}»", shop_in(shop))
+            }
+            (Locale::Uk, Some(_)) => {
                 let how = if surcharge { "" } else { " вдячно" };
-                format!("{shk}{how} киває вам за покупку в {his} крамниці: {shop}{end}")
+                format!("{shk}{how} киває вам за покупку в {}{end}", shop_in(shop))
             }
         }
     }

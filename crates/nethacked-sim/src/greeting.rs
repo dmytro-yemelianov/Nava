@@ -2,7 +2,7 @@
 
 use nethacked_data::roles::{race_stats, role_stats};
 use nethacked_i18n::role_choice::role_title;
-use nethacked_i18n::{t_monster, DebugLine, Locale, Messages};
+use nethacked_i18n::{DebugLine, Locale, Messages};
 use nethacked_types::Alignment;
 
 use crate::events::GameEvent;
@@ -40,7 +40,7 @@ impl<'a> Greeting<'a> {
             name: player.map_or("", |p| p.name.as_str()),
             race: match loc {
                 Locale::En => race.adjective.into(),
-                Locale::Uk => t_monster(race.noun, loc),
+                Locale::Uk => Messages::race_of(race.noun, female),
             },
             role: role_title(role_name, loc),
             female: named.then_some(female),

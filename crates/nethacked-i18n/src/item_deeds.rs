@@ -356,10 +356,10 @@ impl ItemDeed {
         match self {
             Self::Unwield { quivered: true, .. } => "Q-: прибрати це з напоготові".into(),
             Self::Unwield { .. } => "w-: випустити це з рук".into(),
-            Self::Name { named, name, .. } => {
-                let verb = pick(*named, "Змінити чи забрати ім'я", "Дати ім'я");
-                format!("{verb}: {name}")
-            }
+            Self::Name { named, name, .. } => match *named {
+                true => format!("Змінити чи забрати ім'я {}", crate::gnt(name)),
+                false => format!("Дати ім'я {}", crate::dat(name)),
+            },
             Self::Call { called, name } => {
                 let verb = pick(*called, "Змінити чи забрати назву виду", "Назвати вид");
                 format!("{verb}: {name}")

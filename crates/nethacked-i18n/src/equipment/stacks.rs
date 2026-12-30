@@ -258,7 +258,7 @@ impl Messages {
     pub fn decipher_the_label(what: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You decipher the label on {what}."),
-            Locale::Uk => format!("Ви розбираєте напис на етикетці: {what}."),
+            Locale::Uk => format!("Ви розбираєте напис на етикетці {}.", crate::gnt(what)),
         }
     }
 }

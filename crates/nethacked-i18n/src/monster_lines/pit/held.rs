@@ -216,8 +216,7 @@ impl Messages {
         };
         match locale {
             Locale::En => format!("You {way} the edge of the {pit}."),
-            Locale::Uk if pit == "pit" => format!("Ви {way} ями."),
-            Locale::Uk => format!("Ви {way}: {}.", crate::t_explain(pit, locale)),
+            Locale::Uk => format!("Ви {way} {}.", crate::gnt(crate::t_explain(pit, locale))),
         }
     }
 

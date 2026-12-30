@@ -2,7 +2,7 @@
 
 /// Words, and lines that C writes whole.
 pub(in super::super) const WORDS: &[(&str, &str)] = &[
-    ("%s the %s's attributes:", "Характеристики %s, %s:"),
+    ("%s the %s's attributes:", "Характеристики: %s, %s"),
     // pager.c self_lookat: what holds her, after her name
     (
         "tethered to something buried%s",
@@ -103,10 +103,10 @@ pub(in super::super) const WORDS: &[(&str, &str)] = &[
     ("for", "для"),
     ("more", "зверху"),
     ("current; ", "поточна; "),
-    ("base:", "основа:"),
-    ("peak:", "пік:"),
-    ("limit:", "межа:"),
-    ("innate limit:", "вроджена межа:"),
+    ("base:", "основа: "),
+    ("peak:", "пік: "),
+    ("limit:", "межа: "),
+    ("innate limit:", "вроджена межа: "),
     ("a small", "невеликий"),
     ("a moderate", "помірний"),
     ("a large", "великий"),

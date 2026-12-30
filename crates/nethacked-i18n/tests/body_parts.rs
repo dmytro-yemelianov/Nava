@@ -8,10 +8,10 @@ const UK: Locale = Locale::Uk;
 #[test]
 fn a_fingertip_is_named_once() {
     for (part, name) in [
-        ("fingertip", "ваш кінчик пальця"),
-        ("claw tip", "ваш кінчик пазура"),
-        ("hoof tip", "ваш кінчик копита"),
-        ("setae", "ваші щетинки"),
+        ("fingertip", "кінчик пальця"),
+        ("claw tip", "кінчик пазура"),
+        ("hoof tip", "кінчик копита"),
+        ("setae", "щетинки"),
     ] {
         assert_eq!(Messages::your_fingertip(part, UK), name, "{part}");
     }

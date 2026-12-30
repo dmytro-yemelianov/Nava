@@ -6,16 +6,20 @@
 use nethacked_types::{ItemClass, Locale};
 
 use super::Erosion;
+use crate::declension::{decline, yours};
+use crate::grammar::s_suffix;
+use crate::imagined::Case;
+use crate::monnam::{mon_nam, monnam_cap, MonsterView};
 use crate::Messages;
 
 impl Erosion {
-    pub(super) fn uk(self) -> (&'static str, &'static str) {
+    pub(super) fn uk(self) -> (&'static str, &'static str, &'static str) {
         [
-            ("тліє", "спалене"),
-            ("іржавіє", "іржаве"),
-            ("гниє", "гниле"),
-            ("роз'їдається", "роз'їдене"),
-            ("тріскається", "потріскане"),
+            ("тліє", "спалений", "тліють"),
+            ("іржавіє", "іржавий", "іржавіють"),
+            ("гниє", "гнилий", "гниють"),
+            ("роз'їдається", "роз'їдений", "роз'їдаються"),
+            ("тріскається", "потрісканий", "тріскаються"),
         ][self as usize]
     }
 
@@ -87,5 +91,49 @@ impl Messages {
             ["розламується й вибухає", "розламуються й вибухають"],
         ];
         both[dindx][usize::from(plural)]
+    }
+}
+
+/// Who holds an object a line of erosion names: the hero ("Your"), nobody
+/// ("The") or a monster (its possessive name).
+#[derive(Debug, Clone, Copy)]
+pub enum Holder<'a> {
+    /// The hero.
+    You,
+    /// Nobody: the object lies where the hero sees it.
+    Nobody,
+    /// A monster the hero sees.
+    Mon(&'a MonsterView),
+}
+
+impl Holder<'_> {
+    /// "Your", "The", "The gnome's".
+    pub(super) fn cap(self, locale: Locale) -> String {
+        match self {
+            Holder::You => "Your".into(),
+            Holder::Nobody => "The".into(),
+            Holder::Mon(m) => s_suffix(&monnam_cap(m, locale)),
+        }
+    }
+
+    /// "your", "the", "the gnome's".
+    pub(super) fn low(self, locale: Locale) -> String {
+        match self {
+            Holder::You => "your".into(),
+            Holder::Nobody => "the".into(),
+            Holder::Mon(m) => s_suffix(&mon_nam(m, locale)),
+        }
+    }
+
+    /// `ostr` with its owner, "ваш кинджал", "кинджал гнома", in `case`.
+    pub(super) fn uk(self, ostr: &str, case: Case) -> String {
+        match self {
+            Holder::You => yours(ostr, case),
+            Holder::Nobody => decline(ostr, case),
+            Holder::Mon(m) => {
+                let owner = crate::gnt(&mon_nam(m, Locale::Uk));
+                format!("{} {owner}", decline(ostr, case))
+            }
+        }
     }
 }

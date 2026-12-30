@@ -34,7 +34,7 @@ impl Messages {
     pub fn no_monster_there(locale: Locale) -> &'static str {
         match locale {
             Locale::En => "I see no monster there.",
-            Locale::Uk => "Там не видно жодного монстра.",
+            Locale::Uk => "Там не видно жодного чудовиська.",
         }
     }
 
@@ -42,7 +42,7 @@ impl Messages {
     pub fn name_a_monster(locale: Locale) -> &'static str {
         match locale {
             Locale::En => "a monster",
-            Locale::Uk => "монстра",
+            Locale::Uk => "чудовисько",
         }
     }
 
@@ -51,7 +51,7 @@ impl Messages {
     pub fn move_cursor_to_monster(locale: Locale) -> &'static str {
         match locale {
             Locale::En => "Move cursor to the monster you want to name:",
-            Locale::Uk => "Наведіть курсор на монстра, якого хочете назвати:",
+            Locale::Uk => "Наведіть курсор на чудовисько, яке хочете назвати:",
         }
     }
 
@@ -59,7 +59,7 @@ impl Messages {
     pub fn name_monster(who: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("What do you want to call {who}?"),
-            Locale::Uk => format!("Яке ім'я дати: {who}?", who = crate::dat(who)),
+            Locale::Uk => format!("Яке ім'я дати {who}?", who = crate::dat(who)),
         }
     }
 
@@ -112,10 +112,7 @@ impl Messages {
             }
             (Locale::Uk, None) => format!("{}: це ім'я вже має.", capitalize_first(who)),
             (Locale::Uk, Some(it)) => {
-                format!(
-                    "{} вже має це ім'я: {who}.",
-                    capitalize_first(it.he(locale))
-                )
+                format!("{} вже зветься {who}.", capitalize_first(it.he(locale)))
             }
         }
     }

@@ -129,7 +129,7 @@ impl Messages {
         let line = line.trim_end_matches('!');
         match locale {
             Locale::En => format!("{line} by the {fltxt}!"),
-            Locale::Uk => format!("{line} від: {fltxt}!"),
+            Locale::Uk => format!("{line} від {}!", crate::gnt(fltxt)),
         }
     }
 
@@ -247,12 +247,15 @@ impl Messages {
                 format!("{who} {verb} {}.", an(&format!("{sex}{name}")))
             }
             Locale::Uk => {
-                let verb = match how {
-                    Growth::ChangesIntoMale | Growth::ChangesIntoFemale => "перетворюється на",
-                    Growth::Becomes => "стає",
-                    Growth::GrowsUpInto => "виростає в",
+                let name = &crate::t_monster(name, locale);
+                let said = match how {
+                    Growth::ChangesIntoMale | Growth::ChangesIntoFemale => {
+                        format!("перетворюється на {}", crate::acc(name))
+                    }
+                    Growth::Becomes => format!("стає {}", crate::ins(name)),
+                    Growth::GrowsUpInto => format!("виростає в {}", crate::acc(name)),
                 };
-                format!("{who} {verb}: {name}.")
+                format!("{who} {said}.")
             }
         }
     }
@@ -273,7 +276,10 @@ impl Messages {
                 let dies = if expires { "expires" } else { "dies" };
                 format!("As {who} grows up into {}, {he} {dies}!", an(name))
             }
-            Locale::Uk => format!("Виростаючи в {name}, {who} гине!"),
+            Locale::Uk => {
+                let name = crate::acc(&crate::t_monster(name, locale));
+                format!("Виростаючи в {name}, {who} гине!")
+            }
         }
     }
 
@@ -318,7 +324,7 @@ impl Messages {
         let new = noname_monnam(mon, Article::A, locale);
         match locale {
             Locale::En => format!("{oldname} turns into {new}!"),
-            Locale::Uk => format!("{oldname} перетворюється: {new}!"),
+            Locale::Uk => format!("{oldname} перетворюється на {}!", crate::acc(new)),
         }
     }
 

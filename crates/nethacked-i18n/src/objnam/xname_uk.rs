@@ -107,7 +107,7 @@ fn base_uk(o: &ObjView) -> String {
     let word = class_word_uk(t);
     if let Some(un) = t.uname.as_deref() {
         let word = word.map_or_else(|| look_name(t, dn, descr.is_some()), str::to_string);
-        return format!("{word} під назвою {un}");
+        return format!("{word} під назвою «{un}»");
     }
     match word {
         Some(word) if t.class == ItemClass::Scroll && t.magic => {
@@ -132,8 +132,8 @@ fn state_uk(o: &ObjView, name: String) -> String {
     let monster = o.monster.as_ref().map(|m| t_monster(&m.name, UK));
     match (o.typ.kind, monster) {
         (ObjKind::Tin, monster) if o.is_known() => tin_uk(o, &name, monster),
-        (ObjKind::Statue, Some(m)) if o.historic => format!("історична {name} ({m})"),
-        (ObjKind::Statue | ObjKind::Figurine, Some(m)) => format!("{name} ({m})"),
+        (ObjKind::Statue, Some(m)) if o.historic => format!("історична {}", of_whom(&name, &m)),
+        (ObjKind::Statue | ObjKind::Figurine, Some(m)) => of_whom(&name, &m),
         (ObjKind::Glob, _) => {
             let size = match o.owt {
                 0..=100 => "мала",
@@ -200,7 +200,7 @@ pub(super) fn obj_typename_uk(t: &TypeView, samurai: bool) -> String {
             .unwrap_or_else(|| look_name(t, descr.unwrap_or(actual), descr.is_some()))
     };
     let called = match t.uname.as_deref() {
-        Some(un) => format!("{name} під назвою {un}"),
+        Some(un) => format!("{name} під назвою «{un}»"),
         None => name,
     };
     match descr {
@@ -208,5 +208,13 @@ pub(super) fn obj_typename_uk(t: &TypeView, samurai: bool) -> String {
             format!("{called} ({})", look_text_uk(t.class, dn))
         }
         _ => called,
+    }
+}
+
+/// "статуя лисиці"; a name of no known forms stands in brackets.
+fn of_whom(name: &str, monster: &str) -> String {
+    match crate::declension::known(monster) {
+        true => format!("{name} {}", crate::gnt(monster)),
+        false => format!("{name} ({monster})"),
     }
 }

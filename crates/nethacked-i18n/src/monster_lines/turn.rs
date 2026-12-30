@@ -456,7 +456,7 @@ impl Messages {
             (Locale::Uk, Stop::NoDiagonal) => uk("не може рухатися навскіс."),
             (Locale::Uk, Stop::NoRoomByTheBoulder) => uk("не вміститься поруч із вами."),
             (Locale::Uk, Stop::WontFitThrough) => uk("не пролізе."),
-            (Locale::Uk, Stop::CantMoveOutOf(trap)) => uk(&format!("не може вибратися: {trap}.")),
+            (Locale::Uk, Stop::CantMoveOutOf(trap)) => uk(&super::overview::out_of(trap)),
             (Locale::Uk, Stop::WontSwap) => uk("не хоче мінятися місцями."),
         }
     }
@@ -495,6 +495,6 @@ pub(super) fn heat_reason(heat: Option<Option<&MonsterView>>, locale: Locale) ->
         (Locale::En, Some(None)) => " from your heat".to_string(),
         (Locale::En, Some(Some(m))) => format!(" from {} heat", s_suffix(&mon_nam(m, locale))),
         (Locale::Uk, Some(None)) => " від вашого тепла".to_string(),
-        (Locale::Uk, Some(Some(m))) => format!(" від тепла: {}", mon_nam(m, locale)),
+        (Locale::Uk, Some(Some(m))) => format!(" від тепла {}", crate::gnt(&mon_nam(m, locale))),
     }
 }

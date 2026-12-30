@@ -147,7 +147,7 @@ impl Messages {
         let name = Messages::disco_class(class, locale);
         match locale {
             Locale::En => format!("You haven't discovered any {name} yet."),
-            Locale::Uk => format!("Серед ваших відкриттів ще немає такого: {name}."),
+            Locale::Uk => format!("Серед ваших відкриттів ще немає {}.", crate::gnt(name)),
         }
     }
 

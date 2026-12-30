@@ -95,12 +95,12 @@ impl Messages {
             (Locale::En, true) => format!("You feel the power of {god} over {weapon}."),
             (Locale::En, false) => format!("You feel the blessing of {god} over {weapon}."),
             (Locale::Uk, true) => format!(
-                "Ви відчуваєте силу божества {god} над {weapon}.",
+                "Ви відчуваєте силу {god} над {weapon}.",
                 weapon = crate::ins(weapon)
             ),
             (Locale::Uk, false) => {
                 format!(
-                    "Ви відчуваєте благословення божества {god} над {weapon}.",
+                    "Ви відчуваєте благословення {god} над {weapon}.",
                     weapon = crate::ins(weapon)
                 )
             }
@@ -134,7 +134,7 @@ impl Messages {
         let god = &god_in(god, Case::Genitive, locale);
         match locale {
             Locale::En => format!("You feel the power of {god}."),
-            Locale::Uk => format!("Ви відчуваєте силу божества {god}."),
+            Locale::Uk => format!("Ви відчуваєте силу {god}."),
         }
     }
 

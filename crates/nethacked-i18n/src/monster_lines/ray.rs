@@ -144,7 +144,7 @@ impl Messages {
     pub fn ray_whizzes_by(zap: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{} whizzes by you!", cap_the(zap)),
-            Locale::Uk => format!("{} пролітає повз вас!", capitalize_first(&zap_uk(zap))),
+            Locale::Uk => format!("{} не влучає у вас!", capitalize_first(&zap_uk(zap))),
         }
     }
 

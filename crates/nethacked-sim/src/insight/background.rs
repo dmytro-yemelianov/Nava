@@ -107,13 +107,16 @@ impl SimulationWorld {
         let title = self.enl_an(&Messages::rank_title_by(rank, female, loc));
         if rank.eq_ignore_ascii_case(role_titl) {
             // omit role when rank title matches it
-            let noun = t_monster(race.noun, loc);
+            let noun = match loc {
+                Locale::Uk => Messages::race_of(race.noun, female),
+                Locale::En => race.noun.to_string(),
+            };
             let text = phrase!("%s%s, level %s %s%s", actually, title, level, gender, noun);
             return en.you_are(text, "");
         }
         let adj = match loc {
             Locale::En => race.adjective.to_string(),
-            Locale::Uk => t_monster(race.noun, loc),
+            Locale::Uk => Messages::race_of(race.noun, female),
         };
         let name = self.enl_role(female);
         let text = "%s%s, a level %s %s%s %s";
@@ -244,6 +247,9 @@ impl SimulationWorld {
     /// The name of the dungeon `dnum` within a sentence.
     // C: part of insight.c background_enlightenment
     fn enl_dungeon(&self, dnum: i32) -> String {
+        if self.locale == Locale::Uk {
+            return Messages::dungeon_name_in(dnum).into();
+        }
         let dname = Messages::dungeon_name(dnum, self.locale);
         match dname.strip_prefix("The ") {
             Some(rest) => format!("the {rest}"),

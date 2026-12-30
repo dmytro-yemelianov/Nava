@@ -180,7 +180,12 @@ impl Messages {
     pub fn merely_scratches(tool: &str, surface: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{tool} merely scratches the {surface}."),
-            Locale::Uk => format!("{tool}: {} лише подряпана.", surface_nom_uk(surface)),
+            Locale::Uk => format!(
+                "{} лише {} {}.",
+                crate::capitalize_first(tool),
+                crate::many(tool, "дряпає", "дряпають"),
+                crate::acc(surface_nom_uk(surface))
+            ),
         }
     }
 

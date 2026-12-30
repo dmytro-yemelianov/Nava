@@ -49,6 +49,7 @@ impl SimulationWorld {
         let look = SelfLook {
             invisible,
             race: race.map(|race| (race.adjective, race.noun)),
+            female: self.hero_female(),
             form,
             plname,
             steed,

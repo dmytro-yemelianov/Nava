@@ -391,7 +391,7 @@ impl Messages {
         };
         match locale {
             Locale::En => format!("{who} is {en}!"),
-            Locale::Uk => format!("{who}: {uk}!"),
+            Locale::Uk => format!("{} {uk}!", crate::capitalize_first(&crate::acc(&who))),
         }
     }
 }

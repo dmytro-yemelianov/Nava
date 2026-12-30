@@ -45,6 +45,18 @@ pub(super) fn entries() -> &'static Lexicon {
     &ENTRIES
 }
 
+/// By the lower-cased nominative plural: a stack is named in it.
+pub(super) fn plurals() -> &'static HashMap<String, &'static Entry> {
+    static PLURALS: LazyLock<HashMap<String, &'static Entry>> = LazyLock::new(|| {
+        let mut all = HashMap::new();
+        for entry in entries().values().filter(|e| !e.plural[0].is_empty()) {
+            all.insert(entry.plural[0].to_lowercase(), entry);
+        }
+        all
+    });
+    &PLURALS
+}
+
 fn rows(table: &'static str) -> impl Iterator<Item = Vec<&'static str>> {
     let rows = table.lines().filter(|l| !l.starts_with('#'));
     rows.map(|row| row.split('\t').collect())
@@ -77,6 +89,14 @@ fn nouns(all: &mut Lexicon) {
             animate: animate == "a",
             singular: six(singular),
             plural: [nom, genitive, "", acc, "", ""],
+        };
+        // a noun with no singular has its six forms in the other column
+        let entry = match gender {
+            UkGender::Plural => Entry {
+                plural: entry.singular,
+                ..entry
+            },
+            _ => entry,
         };
         all.entry(word.to_string()).or_insert(entry);
     }
@@ -130,7 +150,11 @@ fn imagined(all: &mut Lexicon) {
             singular: [f[0], f[1], "", f[2], "", ""],
             plural: [f[3], f[4], "", f[4], "", ""],
         };
-        add(all, entry);
+        // five forms only: a phrase on a known noun declines better by rule
+        let last = f[0].rsplit_once(' ').map(|(_, head)| head.to_lowercase());
+        if !last.is_some_and(|head| all.contains_key(&head)) {
+            add(all, entry);
+        }
     }
     for (table, animate) in [(GODS, true), (LIQUIDS, false), (TRAPS, false)] {
         for row in rows(table).filter(|r| r.len() == 3) {

@@ -12,7 +12,7 @@ Unknown %s parameter '%s'|Невідоме значення опції %s: '%s'
 Invalid value for "%s": "%s"|Неправильне значення "%s": "%s"
 Invalid value combination for "%s": 'none' with some|Неправильне поєднання значень "%s": 'none' разом з іншими
 boulder symbol cannot be a control character|символ валуна не може бути керівним
-Badoption - boulder symbol '%s' would conflict with a monster symbol|Хибна опція: символ валуна '%s' збігається із символом монстра
+Badoption - boulder symbol '%s' would conflict with a monster symbol|Хибна опція: символ валуна '%s' збігається із символом чудовиська
 Badoption - boulder symbol '%s' would conflict with a warning symbol|Хибна опція: символ валуна '%s' збігається із символом попередження
 Not an object class '%s'|'%s' не є класом предметів
 Object class '%s' not allowed|Клас предметів '%s' тут не можна

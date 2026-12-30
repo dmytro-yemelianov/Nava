@@ -105,6 +105,12 @@ fn listed(words: &[&str], and: &str) -> String {
 
 /// The localized role name; a role with no `role.<name>` key keeps its name.
 pub fn role_title(role: &str, locale: Locale) -> String {
+    // C has a name of their own for the women of two roles
+    match (role, locale) {
+        ("Priestess", Locale::Uk) => return "Жриця".to_string(),
+        ("Cavewoman", Locale::Uk) => return "Троглодитка".to_string(),
+        _ => {}
+    }
     // C spells it "Archeologist"
     let key = format!("role.{}", role.to_lowercase().replace("archeo", "archaeo"));
     ALL_KEYS
@@ -119,6 +125,7 @@ impl Messages {
     pub fn role_name(role: RoleId, gend: Pick<Gender>, locale: Locale) -> String {
         let stats = stats_of(role);
         match (locale, stats.name_female, gend) {
+            (Locale::Uk, Some(female), Pick::Is(Gender::Female)) => role_title(female, locale),
             (Locale::Uk, ..) => role_title(&format!("{role:?}"), locale),
             (_, Some(female), Pick::Is(Gender::Female)) => female.to_string(),
             (_, Some(female), Pick::None) => format!("{}/{female}", stats.name),

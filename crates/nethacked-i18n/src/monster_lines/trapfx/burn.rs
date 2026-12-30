@@ -82,7 +82,7 @@ impl Messages {
                     who = crate::acc(&who)
                 )
             }
-            (Locale::Uk, Gush::Body) => format!("{WATER_UK}: {who}!"),
+            (Locale::Uk, Gush::Body) => format!("{WATER_UK} обдає {}!", crate::acc(&who)),
         }
     }
 
@@ -141,7 +141,9 @@ impl Messages {
     pub fn steamy_bubbles(from: &str, boxed: bool, locale: Locale) -> String {
         match locale {
             Locale::En => format!("A cascade of steamy bubbles erupts from {}!", the(from)),
-            Locale::Uk if boxed => format!("Вируючі бульбашки пари виходять звідси: {from}!"),
+            Locale::Uk if boxed => {
+                format!("Вируючі бульбашки пари виходять із {}!", crate::gnt(from))
+            }
             Locale::Uk => format!("Бульбашки пари вирують у {}!", surface_uk(from)),
         }
     }
@@ -151,7 +153,7 @@ impl Messages {
         match (locale, boxed) {
             (Locale::En, true) => format!("A tower of flame bursts from {}!", the(from)),
             (Locale::En, false) => format!("A tower of flame erupts from {}!", the(from)),
-            (Locale::Uk, true) => format!("Вогняний стовп вибухає звідси: {from}!"),
+            (Locale::Uk, true) => format!("Вогняний стовп вибухає з {}!", crate::gnt(from)),
             (Locale::Uk, false) => {
                 format!("Вогняний стовп спалахує на {}!", surface_uk(from))
             }
@@ -304,7 +306,7 @@ impl Messages {
     pub fn lethargic_aura(shoes: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("A lethargic aura surrounds {shoes}."),
-            Locale::Uk => format!("Млява аура огортає: {shoes}."),
+            Locale::Uk => format!("Млява аура огортає {}.", crate::acc(shoes)),
         }
     }
 

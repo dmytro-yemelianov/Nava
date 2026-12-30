@@ -232,8 +232,16 @@ impl Messages {
                 };
                 format!("{first}{name} {}!", vtense(Some(name), "explode"))
             }
-            Locale::Uk if exploded => format!("Ще одне вибухає: {name}!"),
-            Locale::Uk => format!("Вибухає: {name}!"),
+            Locale::Uk if exploded => format!(
+                "{} теж {}!",
+                crate::capitalize_first(&name),
+                crate::many(&name, "вибухає", "вибухають")
+            ),
+            Locale::Uk => format!(
+                "{} {}!",
+                crate::capitalize_first(&name),
+                crate::many(&name, "вибухає", "вибухають")
+            ),
         }
     }
 
@@ -267,7 +275,13 @@ impl Messages {
         match (locale, plural) {
             (Locale::En, _) => format!("Your {item} {}.", vtense(Some(item), "fade")),
             (Locale::Uk, true) => format!("Ваші {item} вицвітають."),
-            (Locale::Uk, false) => format!("Ваш предмет вицвітає: {item}."),
+            (Locale::Uk, false) => format!(
+                "{} вицвітає.",
+                crate::capitalize_first(&crate::declension::yours(
+                    item,
+                    crate::imagined::Case::Nominative
+                ))
+            ),
         }
     }
 
@@ -278,8 +292,20 @@ impl Messages {
                 format!("Your {item} {} further.", vtense(Some(item), "dilute"))
             }
             (Locale::En, false) => format!("Your {item} {}.", vtense(Some(item), "dilute")),
-            (Locale::Uk, true) => format!("Розбавляється ще більше: {item}."),
-            (Locale::Uk, false) => format!("Розбавляється: {item}."),
+            (Locale::Uk, true) => format!(
+                "{} розбавляються ще більше.",
+                crate::capitalize_first(&crate::declension::yours(
+                    item,
+                    crate::imagined::Case::Nominative
+                ))
+            ),
+            (Locale::Uk, false) => format!(
+                "{} розбавляється.",
+                crate::capitalize_first(&crate::declension::yours(
+                    item,
+                    crate::imagined::Case::Nominative
+                ))
+            ),
         }
     }
 

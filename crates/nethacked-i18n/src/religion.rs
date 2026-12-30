@@ -85,7 +85,7 @@ impl Messages {
         let quoted = |open, close| words.map_or(String::new(), |w| format!("{open}{w}{close}"));
         match locale {
             Locale::En => format!("The voice of {god} {en}: {}", quoted('"', '"')),
-            Locale::Uk => format!("Голос божества {god} {uk}: {}", quoted('«', '»')),
+            Locale::Uk => format!("Голос {} {uk}: {}", crate::gnt(god), quoted('«', '»')),
         }
     }
 

@@ -203,10 +203,7 @@ impl Messages {
     pub fn break_wand(wand: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Are you really sure you want to break {wand}?"),
-            Locale::Uk => format!(
-                "Ви справді хочете зламати: {wand}?",
-                wand = crate::acc(wand)
-            ),
+            Locale::Uk => format!("Ви справді хочете зламати {}?", crate::acc(wand),),
         }
     }
 

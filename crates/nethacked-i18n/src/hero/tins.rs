@@ -180,7 +180,7 @@ impl Messages {
     pub fn using_tool_on_tin(tool: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Using {tool} you try to open the tin."),
-            Locale::Uk => format!("Ви намагаєтеся відкрити бляшанку. Знаряддя: {tool}."),
+            Locale::Uk => format!("Ви намагаєтеся відкрити бляшанку {}.", crate::ins(tool)),
         }
     }
 
@@ -210,7 +210,7 @@ impl Messages {
         };
         match locale {
             Locale::En => format!("It smells like {what}."),
-            Locale::Uk => format!("Пахне так: {what}."),
+            Locale::Uk => format!("Пахне, як {what}."),
         }
     }
 

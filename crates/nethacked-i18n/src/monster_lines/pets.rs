@@ -421,12 +421,12 @@ impl Messages {
                 format!("{who} {} reluctantly {onto} {what}.", vtense(None, verb))
             }
             Locale::Uk => {
-                let onto = if over { "над" } else { "на" };
                 let what = what.unwrap_or("щось");
-                format!(
-                    "{who} неохоче {verb} {onto} {what}.",
-                    what = crate::acc(what)
-                )
+                let onto = match over {
+                    true => format!("над {}", crate::ins(what)),
+                    false => format!("на {}", crate::acc(what)),
+                };
+                format!("{who} неохоче {verb} {onto}.")
             }
         }
     }

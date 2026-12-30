@@ -21,6 +21,9 @@ pub(super) fn doname_uk(o: &ObjView) -> String {
             s = s.replacen("труп", &format!("{whose}{sex}"), 1);
         }
     }
+    if o.quan != 1 {
+        s = crate::declension::counted_form(2, &s);
+    }
     if shows_spe(o) {
         s = format!("{s} {:+}", o.spe);
     }
@@ -60,7 +63,11 @@ fn marks(o: &ObjView, name: &str) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
     let mut mark = |on: bool, word: &str| {
         if on {
-            out.push(agreeing(word, name, o.quan != 1));
+            // "=" opens a mark with a gender of its own
+            out.push(match word.strip_prefix('=') {
+                Some(own) => own.to_owned(),
+                None => agreeing(word, name, o.quan != 1),
+            });
         }
     };
     mark(is_empty(o), "порожній");
@@ -71,7 +78,7 @@ fn marks(o: &ObjView, name: &str) -> Vec<String> {
     let is_box = o.typ.kind == ObjKind::Box;
     mark(is_box && o.trapped && o.tknown && o.dknown, "з пасткою");
     let lock = is_box && (o.lknown || o.override_id);
-    mark(lock && o.broken, "зламаний замок");
+    mark(lock && o.broken, "=зламаний замок");
     mark(lock && !o.broken && o.locked, "замкнений");
     mark(lock && !o.broken && !o.locked, "незамкнений");
     mark(o.greased, "змащений");
@@ -87,7 +94,7 @@ fn marks(o: &ObjView, name: &str) -> Vec<String> {
     if o.typ.kind == ObjKind::Egg {
         let known = |m: &&MonView| o.is_known() || m.knows_egg;
         if let Some(m) = o.monster.as_ref().filter(known) {
-            mark(true, &t_monster(&m.name, Locale::Uk));
+            mark(true, &format!("={}", t_monster(&m.name, Locale::Uk)));
             mark(o.spe == 1, "знесений вами");
         }
     }
