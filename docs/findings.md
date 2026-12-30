@@ -1281,3 +1281,26 @@ One reader (Fable) at `6a7bb17c7`: the gate's repairs, prices at the limits, sav
 | GR45-3 | crates/nethacked-sim/src/shk/used_up.rs | The list of what is used up shows a price above 32 bits as 0 | low | fixed (bf11d95d5) |
 | GR45-4 | crates/nethacked-agent/src/save.rs | The refusal of a save of other rules does not name the version | low | fixed (f20372ed0) |
 | GR45-5 | scripts/check-page.sh | The local page check leaves out a test file that the Pages workflow runs | low | fixed (7b53ad922) |
+
+## Gate review of M10 (GR46)
+
+Four finders and four who tried to refute them (Opus) at `5af5e3a7f`: the seat, the games on disk, the protocol, the delivery. 17 findings, one refuted (an unknown `pet` is read by its first letter, as C does).
+
+| id | where | text | severity | status |
+|---|---|---|---|---|
+| GR46-1 | crates/nethacked-sim/src/wear/delay.rs | A menu that takes no time, opened while armour comes off, hangs the game at its answer (`T`, `?`, Escape); there since M3, in every frontend | high | open (sim) |
+| GR46-2 | crates/nethacked-agent/src/question.rs | The direction of a spell and of a mirror is asked as a text, so `north` is an invalid key and the spell goes astray | high | open (api) |
+| GR46-3 | crates/nethacked-mcp/src/player.rs; crates/nethacked-sim/src/options/end.rs | A client starts a game in debug mode by `playmode:debug`, where C lets only an authorized user | medium | open (sim) |
+| GR46-4 | crates/nethacked-mcp/src/reading.rs | The menu key `:` that a reply offers is refused | medium | open (api) |
+| GR46-5 | crates/nethacked-agent/src/host_time.rs; datadir/record.rs | On Windows the clock of the game is UTC | medium | open (api) |
+| GR46-6 | crates/nethacked-mcp/src/seat.rs | The count and the `m` of `reqmenu` stay for the next command when a question is dropped | low | open (api) |
+| GR46-7 | crates/nethacked-mcp/src/held.rs | The rest of a counted command is lost when the game is closed at its question | low | open (api) |
+| GR46-8 | crates/nethacked-agent/src/datadir/record.rs | Two games of one name and last turn write one dumplog | low | open (api) |
+| GR46-9 | crates/nethacked-mcp/src/server/branch.rs | After a recording has stopped, a branch begins earlier than asked without a word | low | open (api) |
+| GR46-10 | crates/nethacked-agent/src/commands/character.rs | A hero's name with line breaks, tabs or of any length goes into the files as it is | low | open (sim) |
+| GR46-11 | .github/workflows/release.yml | The release is public before its archives are there | low | open (Z1) |
+| GR46-12 | README.md; scripts/release/README.txt | Nothing says that a second client needs a shared server or a directory of its own | low | open (Z1) |
+| GR46-13 | README.md | The lists of the tools leave out `branch_game`, and nothing tells of the recording | low | open (Z1) |
+| GR46-14 | README.md; docs/rule-packs.md | The place of the rule packs on Windows is not told | low | open (Z1) |
+| GR46-15 | docs/agent-and-mcp-integration.md | The Rust example does not compile | low | open (Z1) |
+| GR46-16 | docs/architecture.md | The graph of the crates has no `nethacked-mcp` | low | open (Z1) |
