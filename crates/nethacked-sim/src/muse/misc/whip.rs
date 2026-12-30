@@ -87,7 +87,7 @@ impl SimulationWorld {
             say(events, Messages::whip_slips_free(self.locale)); // not `The_whip'
             return 1;
         }
-        let silver = self.otyp(obj).map(|k| self.oc_material(k)) == Some(Material::Silver);
+        let silver = self.material_of(obj) == Some(Material::Silver);
         if where_to == 3 && self.mon_hates_silver(mon) && silver {
             // it won't catch a silver weapon: at the hero's feet instead
             where_to = 2;

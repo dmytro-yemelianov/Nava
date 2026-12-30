@@ -49,12 +49,17 @@ impl SimulationWorld {
         if oclass != Some(ItemClass::Food) {
             return false;
         }
+        // a pack item has no C id: its material is its row's
+        let material = match obj {
+            Some(o) => self.material_of(o),
+            None => otyp.map(|k| self.oc_material(k)),
+        };
+        if material == Some(Material::Veggy) || otyp == Some(K::EGG) {
+            return true;
+        }
         let Some(otyp) = otyp else {
             return false;
         };
-        if self.oc_material(otyp) == Material::Veggy || otyp == K::EGG {
-            return true;
-        }
         if otyp == K::TIN && corpsenm.is_none() {
             // implies obj is non-null; 0 = empty, 1 = spinach
             return obj.is_some_and(|o| self.arena.items[o].enchantment == 1);

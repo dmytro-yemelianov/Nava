@@ -174,7 +174,7 @@ impl SimulationWorld {
         // 2 for -1 to +0 armor; 1 for +1 to +2 armor; 0 for +3 to +4 armor
         let mut s = (4 - s.max(-100)) / 2;
         // Elven/artifact and nonmagical armor is easier to enchant
-        let magic = self.otyp(otmp).is_some_and(|k| self.oc_magic(k));
+        let magic = self.obj_idx(otmp).is_some_and(|i| self.oc_magic_at(i));
         s += i32::from(special) + i32::from(!magic) + i32::from(buc == Buc::Blessed);
         s = if s <= 0 {
             let spe = self.spe(otmp);

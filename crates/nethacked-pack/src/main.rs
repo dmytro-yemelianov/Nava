@@ -5,6 +5,8 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::sync::Arc;
 
+mod skeleton;
+
 use clap::{Parser, Subcommand};
 use nethacked_data::ruleset::{MechanicsSection, Ruleset, RulesetRef};
 use nethacked_pack::{
@@ -160,66 +162,15 @@ description = "A custom NetHackED rule pack"
 "#
             );
 
-            let monsters_toml = r#"# Monsters configuration for NetHackED
-# Example: Patch an existing monster
-# [[monster]]
-# name = "jackal"
-# level = 3
-
-# Example: Add a new monster
-# [[monster]]
-# name = "dire jackal"
-# new = true
-# glyph = "d"
-# base_hp = 10
-# max_hp = 10
-# ac = 5
-# level = 2
-# speed = 14
-# alignment = "Neutral"
-# intrinsics = {}
-# attacks = [{ at = "Bite", ad = "Phys", n = 2, d = 4 }]
-# size = "Medium"
-# peaceful_by_default = false
-# always_hostile = true
-# maligntyp = 0
-# msound = "Other"
-# is_human = false
-# is_unique = false
-# mindless = false
-# ai_behavior = "MeleeHunter"
-# abilities = []
-"#;
-
-            let items_toml = r#"# Items configuration for NetHackED
-# Example: Patch an existing item
-# [[item]]
-# name = "leather armor"
-# cost = 10
-"#;
-
-            let roles_toml = r#"# Roles configuration for NetHackED
-# Example: Patch an existing role
-# [[role]]
-# name = "Valkyrie"
-# base_hp = 20
-"#;
-
             if let Err(e) = fs::write(dir.join("pack.toml"), pack_toml) {
                 eprintln!("Error writing pack.toml: {e}");
                 return ExitCode::FAILURE;
             }
-            if let Err(e) = fs::write(dir.join("monsters.toml"), monsters_toml) {
-                eprintln!("Error writing monsters.toml: {e}");
-                return ExitCode::FAILURE;
-            }
-            if let Err(e) = fs::write(dir.join("items.toml"), items_toml) {
-                eprintln!("Error writing items.toml: {e}");
-                return ExitCode::FAILURE;
-            }
-            if let Err(e) = fs::write(dir.join("roles.toml"), roles_toml) {
-                eprintln!("Error writing roles.toml: {e}");
-                return ExitCode::FAILURE;
+            for (file, text) in skeleton::STUBS {
+                if let Err(e) = fs::write(dir.join(file), text) {
+                    eprintln!("Error writing {file}: {e}");
+                    return ExitCode::FAILURE;
+                }
             }
 
             println!("Created new rule pack skeleton at '{}'", dir.display());

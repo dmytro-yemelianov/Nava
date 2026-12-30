@@ -94,7 +94,7 @@ impl SimulationWorld {
         let rust_monster = data.is_some_and(|d| d.id == Some(Pm::RUST_MONSTER));
         // Eats topmost metal object if it is there
         for otmp in self.arena.items_at_floor(at) {
-            let Some(material) = self.otyp(otmp).map(|k| self.oc_material(k)) else {
+            let Some(material) = self.material_of(otmp) else {
                 continue;
             };
             // Don't eat indigestible/choking/inappropriate objects
@@ -177,7 +177,7 @@ impl SimulationWorld {
         {
             return Fate::Left;
         }
-        let organic = otyp.is_some_and(|k| self.oc_material(k) <= Material::Wood);
+        let organic = self.is_organic(otmp);
         let eater = self.ruleset.monster_for_actor(&self.arena.actors[mon]);
         let slimeproof = eater.is_some_and(slimeproof);
         if !organic

@@ -83,12 +83,18 @@ async function drawEditor() {
     <ul id="editor-errors" class="pack-error"></ul>
     <div id="editor-body"></div>`;
   panel.querySelectorAll('[data-mode]').forEach((b) => (b.onclick = () => { mode = b.dataset.mode; drawEditor(); }));
+  // a pack whose bundle was refused has sources only: build it from them
+  const built = () => {
+    if (!state.pack) rebuild();
+    return state.pack;
+  };
   panel.querySelector('#ed-save').onclick = async () => {
-    if (!state.pack) return;
+    if (!built()) return;
     const entry = await savePack(state.wasm, { bytes: state.pack.nhpackBytes(), sources: state.sources });
     location.search = `?pack=${encodeURIComponent(entry.key)}`;
   };
   panel.querySelector('#ed-dl-pack').onclick = () => {
+    if (!built()) return;
     const m = JSON.parse(state.pack.manifestJson());
     downloadBytes(`${m.id}-${m.version}.nhpack`, state.pack.nhpackBytes());
   };

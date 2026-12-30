@@ -44,6 +44,13 @@ fn test_cli_new_and_build() {
     assert!(pack_dir.join("monsters.toml").exists());
     assert!(pack_dir.join("items.toml").exists());
     assert!(pack_dir.join("roles.toml").exists());
+    let mechanics = fs::read_to_string(pack_dir.join("mechanics.toml")).unwrap();
+    assert!(mechanics.contains("# [prices]"), "{mechanics}");
+    let mut lines = mechanics.lines();
+    assert!(
+        lines.all(|l| l.is_empty() || l.starts_with('#')),
+        "{mechanics}"
+    );
 
     // 2. Refuses non-empty dir
     let output_err = Command::new(bin_path())

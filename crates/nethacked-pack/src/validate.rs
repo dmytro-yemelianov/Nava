@@ -62,9 +62,24 @@ fn check_materials(rs: &Ruleset, report: &mut Report) {
     }
 }
 
+/// A translation that says nothing would leave a thing without a name.
+fn check_translations(rs: &Ruleset, mut report: Report) -> Report {
+    for (lang, names) in &rs.i18n {
+        for (name, _) in names.iter().filter(|(_, said)| said.trim().is_empty()) {
+            report.errors.push(Diagnostic {
+                file: format!("i18n/{lang}.toml"),
+                entry: name.clone(),
+                field: None,
+                message: format!("empty translation: {name}"),
+            });
+        }
+    }
+    report
+}
+
 /// Validates a Ruleset against all game constraints and invariants.
 pub fn validate(rs: &Ruleset) -> Report {
-    let mut report = mechanics::check(&rs.mechanics);
+    let mut report = check_translations(rs, mechanics::check(&rs.mechanics));
     let mut artifact_ids = std::collections::BTreeSet::new();
     let mut artifact_items = std::collections::BTreeSet::new();
     for a in &rs.artifacts {

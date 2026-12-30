@@ -166,3 +166,21 @@ fn a_death_by_a_packs_item_names_it_in_ukrainian() {
         assert!(said(Locale::En).contains("a moon blade"));
     }
 }
+
+// C: topten.c formatkiller. Each name is put in once, the longest first
+#[test]
+fn a_name_put_into_a_death_is_not_looked_at_again() {
+    let death = |names: &[(&str, &str)], killer: &str| {
+        let mut w = world();
+        for (en, uk) in names {
+            add_item(&mut w, K::LONG_SWORD, en, uk);
+        }
+        w.formatkiller(&Killer::by(killer), EndHow::Died, 200, Locale::Uk)
+    };
+    let said = death(&[("rime", "паморозь (rime)")], "a rime");
+    assert_eq!(said.matches("паморозь").count(), 1, "{said}");
+    let both = [("moon blade", "клинок Moon (moon)"), ("moon", "місяць")];
+    let said = death(&both, "a moon blade");
+    assert!(said.contains("клинок Moon (moon)"), "{said}");
+    assert!(!said.contains("місяць"), "{said}");
+}

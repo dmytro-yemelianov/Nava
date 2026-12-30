@@ -94,25 +94,38 @@ impl SimulationWorld {
             .collect();
         // "moon blade" before "moon"
         own.sort_by_key(|(en, _)| std::cmp::Reverse(en.len()));
-        own.into_iter().fold(line, |line, (en, uk)| {
+        // What is put in is done with: no later name is looked for in it.
+        let mut parts = vec![(line, false)];
+        for (en, uk) in own {
             // the tables drop the article of some lines before they get here
-            let articles = ["a ", "an ", "the ", ""].iter();
-            articles.fold(line, |l, a| replace_words(&l, &format!("{a}{en}"), uk))
-        })
+            for article in ["a ", "an ", "the ", ""] {
+                let old = format!("{article}{en}");
+                parts = parts
+                    .into_iter()
+                    .flat_map(|(text, done)| match done {
+                        true => vec![(text, true)],
+                        false => replace_words(&text, &old, uk),
+                    })
+                    .collect();
+            }
+        }
+        parts.into_iter().map(|(text, _)| text).collect()
     }
 }
 
-/// `line` with `new` for each `old` that is not part of a longer word.
-fn replace_words(line: &str, old: &str, new: &str) -> String {
-    let (mut out, mut done) = (String::new(), 0);
+/// `line` cut at each `old` that is not part of a longer word, with `new` in
+/// its place, marked as put in.
+fn replace_words(line: &str, old: &str, new: &str) -> Vec<(String, bool)> {
+    let (mut parts, mut done) = (Vec::new(), 0);
     let apart = |c: Option<char>| !c.is_some_and(char::is_alphanumeric);
     for (at, _) in line.match_indices(old) {
         let after = at + old.len();
         if apart(line[..at].chars().next_back()) && apart(line[after..].chars().next()) {
-            out.push_str(&line[done..at]);
-            out.push_str(new);
+            parts.push((line[done..at].to_string(), false));
+            parts.push((new.to_string(), true));
             done = after;
         }
     }
-    out + &line[done..]
+    parts.push((line[done..].to_string(), false));
+    parts
 }

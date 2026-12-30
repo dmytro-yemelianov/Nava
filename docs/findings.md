@@ -1253,3 +1253,19 @@ Four readers (Fable) at `2e92188a6`, each finding tried by a refuter (Opus): wha
 | GR43-13 | crates/nethacked-sim/src/doagain.rs; crates/nethacked-agent/src/arms/weapons.rs | `^A` after an `f` that asked for its ammunition throws again; C reads the letter as the way | medium (in part) | fixed (V2, 709021f25) |
 | GR43-14 | crates/nethacked-agent/src/keymap.rs | The run and rush keys name no way at a direction question | low (in part) | fixed (V1, 7d2020a59) |
 | GR43-15 | crates/nethacked-agent/src/getpos_keys.rs | GR43-1 again, found by another reader | low (in part) | fixed (V1, 498f99f3e) |
+
+## Gate review of M9b (GR44)
+
+One reader (Opus) at `b808642b3`. The original game without a pack gave no finding.
+
+| id | where | text | severity | status |
+|---|---|---|---|---|
+| GR44-1 | crates/nethacked-sim/src/mgear/eat.rs; crates/nethacked-sim/src/mturn/special.rs | Monsters that eat from the floor do not read the material of a pack's item | medium | fixed (gate, 819a5c2a1) |
+| GR44-2 | web/js/packs.js | A pack whose bundle has an older format cannot be edited or built again from the page | medium | fixed (gate, f6b08c88f) |
+| GR44-3 | crates/nethacked-sim/src/poly_obj.rs; muse/misc/whip.rs; muse/misc/poly.rs; scroll/armor.rs | Five more places ask material or magic by C's id and miss a pack's item | low | fixed (gate, 819a5c2a1) |
+| GR44-4 | crates/nethacked-sim/src/terrain/lava.rs | A pack's item without a material counts as organic, against the document | low | fixed (gate, 819a5c2a1) |
+| GR44-5 | crates/nethacked-sim/src/end/helpless.rs | A translated name that contains an English item name is put into a death line twice | low | fixed (gate, 8f277b251) |
+| GR44-6 | web/js/packs.js | A new pack in the browser starts with a full dump of `mechanics.toml` | low | fixed (gate, 9f8a354c7) |
+| GR44-7 | crates/nethacked-sim/src/obj_classes.rs | `oc_magic` and `oc_magic_at` disagree on an item of C that a pack changes | low | fixed (gate, 819a5c2a1) |
+| GR44-8 | crates/nethacked-pack/src/validate.rs | An empty translation passes the validation | low | fixed (gate, 962cdcc78) |
+| GR44-9 | crates/nethacked-core/src/inventory_interaction.rs | Price functions that the game does not use look like the game's | low | kept for the Lean proofs' tests, with a comment (gate, f6c7029fd) |

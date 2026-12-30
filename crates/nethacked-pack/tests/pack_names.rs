@@ -5,7 +5,8 @@ use std::collections::BTreeMap;
 
 use nethacked_arena::ItemLocation;
 use nethacked_pack::{
-    build_from_files, load_nhpack_bytes, nhpack_to_bytes, ruleset_hash, PackFiles,
+    build_from_files, load_nhpack_bytes, nhpack_to_bytes, ruleset_hash, Diagnostic, PackError,
+    PackFiles,
 };
 use nethacked_sim::{Buc, SimulationWorld};
 use nethacked_types::Locale;
@@ -96,4 +97,18 @@ fn translations_travel_with_the_ruleset_outside_its_hash() {
     let (without, _) = build_from_files(&bare).unwrap();
     assert_eq!(built.hash, without.hash);
     assert_eq!(ruleset_hash(&built.ruleset), built.hash);
+}
+
+#[test]
+fn an_empty_translation_is_refused() {
+    for empty in ["", "  "] {
+        let mut files = files();
+        let uk = files.0.get_mut("i18n/uk.toml").unwrap();
+        *uk = uk.replace("місячний клинок", empty);
+        let Err(PackError::Invalid(report)) = build_from_files(&files) else {
+            panic!("{empty:?} is accepted");
+        };
+        let said = |d: &Diagnostic| d.message == "empty translation: moon blade";
+        assert!(report.errors.iter().any(said), "{:?}", report.errors);
+    }
 }
