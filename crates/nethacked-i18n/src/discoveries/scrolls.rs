@@ -91,7 +91,10 @@ impl Messages {
                     Coating::PurpleGlow => ("плямисте", "пурпурове", "сяйво"),
                 };
                 let hue = hue.uk(truth);
-                format!("{who}: поверхню вкриває {how} {hue} {coat}!")
+                format!(
+                    "Поверхню {who} вкриває {how} {hue} {coat}!",
+                    who = crate::gnt(who)
+                )
             }
         }
     }

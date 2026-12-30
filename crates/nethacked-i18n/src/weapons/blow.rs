@@ -22,7 +22,7 @@ impl Messages {
     pub fn strike_from_behind(mon: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You strike {mon} from behind!"),
-            Locale::Uk => format!("Ви б'єте {mon} у спину!"),
+            Locale::Uk => format!("Ви б'єте {mon} у спину!", mon = crate::acc(mon)),
         }
     }
 }
@@ -53,7 +53,7 @@ impl Messages {
                     BlowVerb::Smite => "разите",
                     BlowVerb::Hit => "влучаєте у",
                 };
-                format!("Ви {verb} {who}{end}")
+                format!("Ви {verb} {who}{end}", who = crate::acc(who))
             }
         }
     }
@@ -86,7 +86,7 @@ impl Messages {
     pub fn you_miss(who: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You miss {who}."),
-            Locale::Uk => format!("Ви промахуєтеся повз {who}."),
+            Locale::Uk => format!("Ви промахуєтеся повз {who}.", who = crate::acc(who)),
         }
     }
 
@@ -94,7 +94,7 @@ impl Messages {
     pub fn you_pretend_friendly(who: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You pretend to be friendly to {who}."),
-            Locale::Uk => format!("Ви вдаєте приязнь: {who}."),
+            Locale::Uk => format!("Ви вдаєте приязнь до {who}.", who = crate::gnt(who)),
         }
     }
 }

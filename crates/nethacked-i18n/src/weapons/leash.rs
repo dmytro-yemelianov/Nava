@@ -36,7 +36,7 @@ impl Messages {
     pub fn really_wield(obj: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Really wield {obj}?"),
-            Locale::Uk => format!("Справді взяти в руки: {obj}?"),
+            Locale::Uk => format!("Справді взяти в руки {obj}?", obj = crate::acc(obj)),
         }
     }
 }

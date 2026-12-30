@@ -192,7 +192,7 @@ impl Messages {
         let god = &god_in(god, Case::Nominative, locale);
         match locale {
             Locale::En => format!("You begin praying to {god}."),
-            Locale::Uk => format!("Ви починаєте молитися: {god}."),
+            Locale::Uk => format!("Ви починаєте молитися божеству {god}."),
         }
     }
 

@@ -231,8 +231,8 @@ impl Messages {
         match (locale, letter) {
             (Locale::En, None) => format!("You learn {spell}."),
             (Locale::En, Some(c)) => format!("You add {spell} to your repertoire, as '{c}'."),
-            (Locale::Uk, None) => format!("Ви вивчаєте {spell}."),
-            (Locale::Uk, Some(c)) => format!("Ви додаєте {spell} до свого репертуару, як '{c}'."),
+            (Locale::Uk, None) => format!("Ви вивчаєте «{spell}»."),
+            (Locale::Uk, Some(c)) => format!("Ви додаєте «{spell}» до свого репертуару, як '{c}'."),
         }
     }
 
@@ -247,8 +247,8 @@ impl Messages {
         match (locale, keener) {
             (Locale::En, true) => format!("Your knowledge of {spell} is keener."),
             (Locale::En, false) => format!("Your knowledge of {spell} is restored."),
-            (Locale::Uk, true) => format!("Ви тепер краще знаєте {spell}."),
-            (Locale::Uk, false) => format!("Ви знову знаєте {spell}."),
+            (Locale::Uk, true) => format!("Ви тепер краще знаєте «{spell}»."),
+            (Locale::Uk, false) => format!("Ви знову знаєте «{spell}»."),
         }
     }
 

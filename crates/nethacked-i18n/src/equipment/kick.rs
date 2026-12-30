@@ -325,7 +325,7 @@ impl Messages {
     pub fn you_kick(obj: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You kick {obj}."),
-            Locale::Uk => format!("Ви копаєте: {obj}."),
+            Locale::Uk => format!("Ви копаєте ногою {obj}.", obj = crate::acc(obj)),
         }
     }
 
@@ -345,7 +345,10 @@ impl Messages {
     pub fn kick_barefoot(corpse: &str, feet: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You kick {corpse} with your bare {feet}."),
-            Locale::Uk => format!("Ви копаєте босоніж: {corpse}."),
+            Locale::Uk => format!(
+                "Ви копаєте {corpse} босою ногою.",
+                corpse = crate::acc(corpse)
+            ),
         }
     }
 

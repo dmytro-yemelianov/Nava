@@ -18,7 +18,10 @@ impl Messages {
             }
             Locale::Uk => {
                 let most = if gold { "майже все" } else { "усе" };
-                format!("Ви зачаровуєте {whom}.  {he} радо віддає {most} своє добро.")
+                format!(
+                    "Ви зачаровуєте {whom}.  {he} радо віддає {most} своє добро.",
+                    whom = crate::acc(whom)
+                )
             }
         }
     }
@@ -28,7 +31,10 @@ impl Messages {
     pub fn you_seduce(whom: &str, he: &str, his: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You seduce {whom} and {he} starts to take off {his} clothes."),
-            Locale::Uk => format!("Ви зваблюєте {whom}, і {he} починає роздягатися."),
+            Locale::Uk => format!(
+                "Ви зваблюєте {whom}, і {he} починає роздягатися.",
+                whom = crate::acc(whom)
+            ),
         }
     }
 
@@ -46,7 +52,7 @@ impl Messages {
     pub fn snatched_but_dropped(what: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You snatched but dropped {what}."),
-            Locale::Uk => format!("Ви вихопили, але впустили: {what}."),
+            Locale::Uk => format!("Ви вихопили, але впустили {what}.", what = crate::acc(what)),
         }
     }
 

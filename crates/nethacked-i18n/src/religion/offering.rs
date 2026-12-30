@@ -266,7 +266,7 @@ impl Messages {
             (Locale::En, true) => "You have summoned something dreadful!".into(),
             (Locale::En, false) => format!("You have summoned {name}!"),
             (Locale::Uk, true) => "Ви викликаєте щось жахливе!".into(),
-            (Locale::Uk, false) => format!("Ви викликаєте: {name}!"),
+            (Locale::Uk, false) => format!("Ви викликаєте {name}!", name = crate::acc(name)),
         }
     }
 

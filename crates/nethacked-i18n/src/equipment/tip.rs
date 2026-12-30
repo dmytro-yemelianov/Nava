@@ -114,8 +114,8 @@ impl Messages {
             (Locale::En, Some(c), false) => format!("An object tumbles into {}.", the(c)),
             (Locale::En, None, true) => format!("Objects spill out{end}"),
             (Locale::En, None, false) => format!("An object spills out{end}"),
-            (Locale::Uk, Some(c), true) => format!("Речі пересипаються сюди: {c}."),
-            (Locale::Uk, Some(c), false) => format!("Річ падає сюди: {c}."),
+            (Locale::Uk, Some(c), true) => format!("Речі пересипаються у {c}.", c = crate::acc(c)),
+            (Locale::Uk, Some(c), false) => format!("Річ падає у {c}.", c = crate::acc(c)),
             (Locale::Uk, None, true) => format!("Речі висипаються{end}"),
             (Locale::Uk, None, false) => format!("Випадає одна річ{end}"),
         }

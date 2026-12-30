@@ -478,7 +478,7 @@ impl Messages {
     pub fn you_feel_here(object: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You feel here {object}."),
-            Locale::Uk => format!("Ви намацуєте тут: {object}."),
+            Locale::Uk => format!("Ви намацуєте тут {object}.", object = crate::acc(object)),
         }
     }
 

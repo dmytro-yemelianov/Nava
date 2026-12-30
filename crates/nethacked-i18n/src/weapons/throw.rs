@@ -156,7 +156,7 @@ impl Messages {
             ),
             Locale::Uk => format!(
                 "У вас немає в руках зброї ({launcher}), тож ви кидаєте {} рукою.",
-                tn(descr, locale)
+                crate::acc(tn(descr, locale))
             ),
         }
     }
@@ -248,7 +248,11 @@ impl Messages {
                 let hit = vtense(Some(&missile), "hit");
                 format!("{} {hit} {target}{force}", cap_the(&missile))
             }
-            Locale::Uk => format!("{} влучає в {target}{force}", capitalize_first(&missile)),
+            Locale::Uk => format!(
+                "{} влучає в {target}{force}",
+                capitalize_first(&missile),
+                target = crate::acc(target)
+            ),
         }
     }
 
@@ -261,7 +265,11 @@ impl Messages {
                 let miss = vtense(Some(&missile), "miss");
                 format!("{} {miss} {target}.", cap_the(&missile))
             }
-            Locale::Uk => format!("{} не влучає в {target}.", capitalize_first(&missile)),
+            Locale::Uk => format!(
+                "{} не влучає в {target}.",
+                capitalize_first(&missile),
+                target = crate::acc(target)
+            ),
         }
     }
 
@@ -281,7 +289,8 @@ impl Messages {
             ),
             Locale::Uk => format!(
                 "Коли ви влучаєте в {mon}, {} розлітається на скалки.",
-                xname(o, locale)
+                xname(o, locale),
+                mon = crate::acc(mon)
             ),
         }
     }
@@ -372,7 +381,11 @@ impl Messages {
     pub fn toss_up_breaks(o: &ObjView, ceiling: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{} hits the {ceiling}.", doname2(o, locale)),
-            Locale::Uk => format!("{} б'ється об {}.", doname2(o, locale), ceiling_uk(ceiling)),
+            Locale::Uk => format!(
+                "{} б'ється об {}.",
+                crate::acc(doname2(o, locale)),
+                ceiling_uk(ceiling)
+            ),
         }
     }
 

@@ -409,7 +409,7 @@ impl Messages {
             }
             Locale::Uk => format!(
                 "Ви не можете цього зробити, поки носите {}.",
-                xname(o, locale)
+                crate::acc(xname(o, locale))
             ),
         }
     }
@@ -436,7 +436,7 @@ impl Messages {
             }
             Locale::Uk => format!(
                 "Ваша зброя прикипіла до руки, тож ви не можете взяти {}.",
-                xname(o, locale)
+                crate::acc(xname(o, locale))
             ),
         }
     }
@@ -466,7 +466,7 @@ impl Messages {
         let name = doname(&o.worn_as(w), locale);
         match locale {
             Locale::En => format!("You now wield {name}."),
-            Locale::Uk => format!("Тепер ви тримаєте {name}."),
+            Locale::Uk => format!("Тепер ви тримаєте {name}.", name = crate::acc(&name)),
         }
     }
 }

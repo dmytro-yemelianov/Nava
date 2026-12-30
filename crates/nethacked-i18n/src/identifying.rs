@@ -126,8 +126,10 @@ impl Messages {
         match (locale, drops) {
             (Locale::En, true) => format!("{mon} catches and drops {what}."),
             (Locale::En, false) => format!("{mon} catches {what}."),
-            (Locale::Uk, true) => format!("{mon} ловить і впускає: {what}."),
-            (Locale::Uk, false) => format!("{mon} ловить: {what}."),
+            (Locale::Uk, true) => {
+                format!("{mon} ловить і впускає {what}.", what = crate::acc(what))
+            }
+            (Locale::Uk, false) => format!("{mon} ловить {what}.", what = crate::acc(what)),
         }
     }
 
@@ -151,7 +153,10 @@ impl Messages {
     pub fn cannot_teleport_here(mon: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("A mysterious force prevents {mon} from teleporting!"),
-            Locale::Uk => format!("Таємнича сила не дає телепортуватися: {mon}!"),
+            Locale::Uk => format!(
+                "Таємнича сила не дає {mon} телепортуватися!",
+                mon = crate::dat(mon)
+            ),
         }
     }
 

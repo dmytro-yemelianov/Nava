@@ -94,9 +94,15 @@ impl Messages {
         match (locale, power) {
             (Locale::En, true) => format!("You feel the power of {god} over {weapon}."),
             (Locale::En, false) => format!("You feel the blessing of {god} over {weapon}."),
-            (Locale::Uk, true) => format!("Ви відчуваєте силу божества {god} над: {weapon}."),
+            (Locale::Uk, true) => format!(
+                "Ви відчуваєте силу божества {god} над {weapon}.",
+                weapon = crate::ins(weapon)
+            ),
             (Locale::Uk, false) => {
-                format!("Ви відчуваєте благословення божества {god} над: {weapon}.")
+                format!(
+                    "Ви відчуваєте благословення божества {god} над {weapon}.",
+                    weapon = crate::ins(weapon)
+                )
             }
         }
     }
