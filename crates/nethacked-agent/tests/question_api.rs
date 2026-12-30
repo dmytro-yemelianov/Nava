@@ -1,10 +1,9 @@
 //! M4 A4: the pending question on every transport. A question is staged with
 //! the dev-only `stage` action; the engine gives every word of it. The command
-//! API (terminal and browser) asks it as a yes/no, text or menu prompt; MCP
-//! (and JSON-RPC) carry it in the observation and take `answer`.
+//! API (terminal and browser) asks it as a yes/no, text or menu prompt; the
+//! text actions carry it in the observation and take `answer`.
 
-use nethacked_agent::commands::action_args_from_json;
-use nethacked_agent::{AgentSession, Answer, Command, Prompt, PromptKind, Reply};
+use nethacked_agent::{ActionArgs, AgentSession, Answer, Command, Prompt, PromptKind, Reply};
 use nethacked_i18n::Messages;
 use nethacked_sim::question::QuestionKind;
 use serde_json::{json, Value};
@@ -149,7 +148,10 @@ fn a_wrong_kind_of_answer_is_refused() {
 
 /// One `step`: the observation's JSON.
 fn act(s: &mut AgentSession, args: Value) -> Value {
-    let parsed = action_args_from_json(&args, None).unwrap();
+    let parsed = ActionArgs {
+        text: args["text"].as_str().map(Into::into),
+        ..Default::default()
+    };
     let action = args["action"].as_str().unwrap();
     json!(s.step_named(action, &parsed).unwrap())
 }

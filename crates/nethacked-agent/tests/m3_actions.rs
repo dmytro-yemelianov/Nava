@@ -1,11 +1,9 @@
 //! M3's new action names reach the engine's "not yet" line through
-//! `parse_action` and JSON-RPC `nethacked.step`, and take no time.
-use nethacked_agent::jsonrpc::handle_jsonrpc_request;
+//! `parse_action` and `step_named`, and take no time.
 use nethacked_agent::{parse_action, ActionArgs, AgentSession};
 use nethacked_i18n::{Locale, Messages};
 use nethacked_sim::{ActionAst, Direction, GameEvent};
 use nethacked_types::{RingHand, Skill, SlotId};
-use serde_json::{json, Value};
 
 fn args(index: Option<usize>, direction: Option<&str>, text: Option<&str>) -> ActionArgs {
     ActionArgs {
@@ -21,13 +19,16 @@ fn first_item(s: &AgentSession) -> SlotId {
     w.arena.items_carried_by(w.player_id)[0]
 }
 
-/// Each new name with its JSON-RPC params and the action it parses to.
-fn cases(item: SlotId) -> Vec<(&'static str, Value, ActionAst)> {
-    let token = serde_json::to_value(item).unwrap();
+/// Each new name with its arguments and the action it parses to.
+fn cases(item: SlotId) -> Vec<(&'static str, ActionArgs, ActionAst)> {
+    let token = ActionArgs {
+        expected_item: Some(item),
+        ..args(None, None, Some("3"))
+    };
     vec![
         (
             "puton",
-            json!({"index": 1, "text": "left"}),
+            args(Some(1), None, Some("left")),
             ActionAst::PutOn {
                 item: 1,
                 hand: Some(RingHand::Left),
@@ -35,26 +36,30 @@ fn cases(item: SlotId) -> Vec<(&'static str, Value, ActionAst)> {
         ),
         (
             "takeoffall",
-            json!({"text": "0 2"}),
+            args(None, None, Some("0 2")),
             ActionAst::TakeOffAll(vec![0, 2]),
         ),
-        ("wieldhands", json!({}), ActionAst::WieldHands),
+        ("wieldhands", args(None, None, None), ActionAst::WieldHands),
         (
             "wieldcount",
-            json!({"index": 1, "text": "2"}),
+            args(Some(1), None, Some("2")),
             ActionAst::WieldCount { item: 1, count: 2 },
         ),
-        ("quiverempty", json!({}), ActionAst::QuiverEmpty),
+        (
+            "quiverempty",
+            args(None, None, None),
+            ActionAst::QuiverEmpty,
+        ),
         (
             "quivercount",
-            json!({"expected_item": token, "text": "3"}),
+            token,
             ActionAst::QuiverCount { item, count: 3 },
         ),
-        ("swap", json!({}), ActionAst::Swap),
-        ("twoweapon", json!({}), ActionAst::TwoWeapon),
+        ("swap", args(None, None, None), ActionAst::Swap),
+        ("twoweapon", args(None, None, None), ActionAst::TwoWeapon),
         (
             "throw",
-            json!({"index": 0, "direction": "east", "text": "2"}),
+            args(Some(0), Some("east"), Some("2")),
             ActionAst::Throw {
                 item: 0,
                 count: None,
@@ -64,7 +69,7 @@ fn cases(item: SlotId) -> Vec<(&'static str, Value, ActionAst)> {
         ),
         (
             "enhance",
-            json!({"text": "long sword"}),
+            args(None, None, Some("long sword")),
             ActionAst::Enhance(Skill::LongSword),
         ),
     ]
@@ -73,10 +78,7 @@ fn cases(item: SlotId) -> Vec<(&'static str, Value, ActionAst)> {
 #[test]
 fn new_names_parse() {
     let s = AgentSession::new(42).unwrap();
-    for (name, params, want) in cases(first_item(&s)) {
-        let mut params = params;
-        params["action"] = json!(name);
-        let a = nethacked_agent::commands::action_args_from_json(&params, None).unwrap();
+    for (name, a, want) in cases(first_item(&s)) {
         assert_eq!(parse_action(name, &a).unwrap(), want, "{name}");
     }
     // The wasm `step` form: the item and the rest in one string.
@@ -119,17 +121,13 @@ fn new_names_parse() {
 }
 
 #[test]
-fn new_names_step_through_jsonrpc_and_take_no_time() {
+fn new_names_step_and_take_no_time() {
     let not_yet = Messages::not_yet(Locale::En);
     let mut s = AgentSession::new(42).unwrap();
-    for (id, (name, params, _)) in cases(first_item(&s)).into_iter().enumerate() {
-        let mut params = params;
-        params["action"] = json!(name);
+    for (name, a, _) in cases(first_item(&s)) {
         let turn = s.world().scheduler.turn;
         let logged = s.world().event_log.len();
-        let req = json!({"jsonrpc": "2.0", "id": id, "method": "nethacked.step", "params": params});
-        let r = handle_jsonrpc_request(&mut s, &req.to_string()).unwrap();
-        assert!(r.get("error").is_none(), "{name}: {r}");
+        s.step_named(name, &a).expect(name);
         // K2 ported the wielding names, K3 `throw`: they run C's code,
         // with its time.
         let ported = [

@@ -1,8 +1,8 @@
-//! A3: a row of the discoveries list reaches every transport with the
+//! A3: a row of the discoveries list is serialized with the
 //! number that `rename_discovery` takes (C `o_init.c dodiscovered`,
 //! `rename_disco`: the place in `disco[]`, which tells no type).
 
-use nethacked_agent::{handle_jsonrpc_request, AgentSession};
+use nethacked_agent::AgentSession;
 use nethacked_data::ItemKindId as K;
 use serde_json::{json, Value};
 
@@ -27,7 +27,7 @@ fn rows_of(rows: &Value) -> Vec<(String, Option<u64>)> {
 }
 
 #[test]
-fn a_discovered_type_is_listed_with_its_number_by_json_rpc() {
+fn a_discovered_type_is_listed_with_its_number() {
     let mut s = session();
     let direct = s.discovery_rows(None);
     let row = direct.iter().find(|r| r.text.contains("healing")).unwrap();
@@ -38,9 +38,7 @@ fn a_discovered_type_is_listed_with_its_number_by_json_rpc() {
         .filter(|r| r.kind != "row")
         .all(|r| r.number.is_none()));
 
-    let call = json!({"jsonrpc":"2.0","id":2,"method":"nethacked.getDiscoveries"});
-    let reply = handle_jsonrpc_request(&mut s, &call.to_string()).unwrap();
-    assert!(rows_of(&reply["result"]).contains(&(row.text.clone(), Some(idx))));
+    assert!(rows_of(&json!(direct)).contains(&(row.text.clone(), Some(idx))));
 
     // the number is the one rename_discovery takes
     let args = nethacked_agent::ActionArgs {

@@ -16,13 +16,13 @@ NetHackED decouples the game engine into pure state transitions and presentation
                                         │
                          ActionAst In   │   GameEvent Out
                                         │
-           ┌────────────────────────────┼───────────────────────────┐
-           │                            │                           │
-           ▼                            ▼                           ▼
-  [crates/nethacked-mcp]         [crates/nethacked-agent]     [crates/nethacked-tui]
-     (MCP Server)                (JSON line stream)        (Terminal UI)
-   stdio JSON-RPC 2.0             stdin/stdout lines        crossterm/curses
-   LLMs, Subagents, IDEs        RL agents, bash pipes       Human players
+                        ┌───────────────┴───────────────┐
+                        │                               │
+                        ▼                               ▼
+             [crates/nethacked-mcp]          [crates/nethacked-tui]
+                  (MCP Server)                   (Terminal UI)
+               stdio or HTTP, JSON-RPC 2.0       crossterm/curses
+               LLMs, Subagents, IDEs              Human players
 ```
 
 ---
@@ -148,56 +148,7 @@ claude mcp add --transport http nethacked http://127.0.0.1:4001/mcp --header "Au
 
 ---
 
-## 3. Streaming JSON Line-Protocol (`nethacked-jsonrpc`)
-
-For high-throughput RL environments, automated benchmarks (e.g. NetHack Learning Environment / NLE), or lightweight agent subprocesses:
-
-### Launching the Stream
-```bash
-cargo run --bin nethacked-jsonrpc
-```
-
-### Protocol Format
-This binary speaks a simple line-delimited JSON protocol (it is not JSON-RPC 2.0); invalid input yields a line of the form `{"error": "..."}`. Supported actions: `move_<dir>` (8 directions), `wait`, `pickup`, `pay`, `pray`, `sacrifice` (optional `index`), and `get_state`.
-
-Upon launch, `nethacked-jsonrpc` immediately writes the initial `GameObservation` JSON object to `stdout`. It then processes JSON lines from `stdin`:
-
-#### Input Action Examples:
-```json
-{"action": "move_east"}
-{"action": "move_north"}
-{"action": "wait"}
-{"action": "get_state"}
-```
-
-#### Output Structured Observation:
-```json
-{
-  "turn": 2,
-  "player_coord": {"x": 70, "y": 14},
-  "player_hp": 20,
-  "player_max_hp": 20,
-  "player_ac": 8,
-  "visible_actors": [
-    {
-      "name": "Hero",
-      "coord": {"x": 70, "y": 14},
-      "hp": 20,
-      "max_hp": 20,
-      "is_player": true
-    }
-  ],
-  "ascii_map": "...",
-  "last_events": [
-    {"TurnAdvanced": {"turn": 2}}
-  ],
-  "is_game_over": false
-}
-```
-
----
-
-## 4. Programmatic Rust API ([crates/nethacked-agent](../crates/nethacked-agent))
+## 3. Programmatic Rust API ([crates/nethacked-agent](../crates/nethacked-agent))
 
 You can also embed the agent session directly in Rust binaries:
 
@@ -219,7 +170,7 @@ fn main() -> Result<(), String> {
 
 ---
 
-## 5. Networked Bones Server (`nethacked-bones-server`)
+## 4. Networked Bones Server (`nethacked-bones-server`)
 
 A standalone HTTP daemon that stores and serves bones files and gravestone records (`/api/v1/bones`, `/api/v1/graves`, `/api/v1/stats`, `/api/v1/reset`).
 ```bash
@@ -229,7 +180,7 @@ It binds to `127.0.0.1:7777` by default (`NETHACKED_BONES_HOST` / `NETHACKED_BON
 
 ---
 
-## 6. Runnable Agent Examples
+## 5. Runnable Agent Examples
 
 NetHackED provides turnkey example clients demonstrating how AI agents connect and explore:
 

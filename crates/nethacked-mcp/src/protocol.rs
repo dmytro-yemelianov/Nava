@@ -2,7 +2,7 @@
 //! request is served by its own words: with a protocol version in its `_meta` it is of the
 //! new revision, without it of the older ones. No state between requests but the games'.
 
-use nethacked_agent::rpc::{
+use crate::rpc::{
     self, error_response, result_response, RpcRequest, INVALID_PARAMS, METHOD_NOT_FOUND,
 };
 use serde_json::{json, Value};

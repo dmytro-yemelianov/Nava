@@ -1,6 +1,6 @@
 //! The names `step` takes, by the milestone that added them.
 
-/// Every action string the JSON-RPC `step` accepts; also used as the schema enum.
+/// The first action strings `step` took.
 pub const STEP_ACTIONS: &[&str] = &[
     "move_north",
     "move_east",
@@ -25,8 +25,7 @@ pub const STEP_ACTIONS: &[&str] = &[
     "kick_west",
 ];
 
-/// The equipment actions the JSON-RPC `step` accepts besides [`STEP_ACTIONS`]
-/// (M3), also in the schema enum. The item is `index`; `text` carries what
+/// The equipment actions `step` takes besides [`STEP_ACTIONS`] (M3). The item is `index`; `text` carries what
 /// `index` and `direction` cannot (`commands/m3.rs`): the ring hand of
 /// `puton`, the indices of `takeoffall`, the count of `wieldcount` and
 /// `quivercount`, `throw`'s shot limit, `enhance`'s skill; `quiver` and
@@ -50,8 +49,8 @@ pub const M3_STEP_ACTIONS: &[&str] = &[
     "enhance",
 ];
 
-/// The talk, rush, travel and bill actions the JSON-RPC `step` accepts besides `pay`, also in
-/// the schema enum: `chat`, `run` and `rush` take `direction`, `travel` takes `x` and `y`;
+/// The talk, rush, travel and bill actions `step` takes besides `pay`:
+/// `chat`, `run` and `rush` take `direction`, `travel` takes `target`;
 /// `run<dir>` is the shifted walk key.
 #[rustfmt::skip]
 pub const M5C_STEP_ACTIONS: &[&str] = &[
@@ -60,8 +59,8 @@ pub const M5C_STEP_ACTIONS: &[&str] = &[
     "runeast", "runsoutheast", "runsouth", "runsouthwest",
 ];
 
-/// The naming, dropping and picking actions the JSON-RPC `step` accepts besides
-/// [`STEP_ACTIONS`] and [`M3_STEP_ACTIONS`], also in the schema enum.
+/// The naming, dropping and picking actions `step` takes besides
+/// [`STEP_ACTIONS`] and [`M3_STEP_ACTIONS`].
 /// `text` carries what `index` cannot (`commands/m4.rs`): the count, the
 /// picks, the name, the letters.
 pub const M4_STEP_ACTIONS: &[&str] = &[
@@ -74,7 +73,7 @@ pub const M4_STEP_ACTIONS: &[&str] = &[
     "adjust",
 ];
 
-/// M6A: the actions at the square underfoot, also in the schema enum.
+/// M6A: the actions at the square underfoot.
 /// `quaff` without `index` drinks from the fountain or the sink; `dip` takes
 /// `text` "index:here" for the feature underfoot.
 pub const M6A_STEP_ACTIONS: &[&str] = &[
@@ -90,7 +89,7 @@ pub const M6A_STEP_ACTIONS: &[&str] = &[
     "exploremode",
 ];
 
-/// M7a and M7b: the commands of magic and of items, also in the schema enum. The item is `index`,
+/// M7a and M7b: the commands of magic and of items. The item is `index`,
 /// the square `target`.
 pub const M7_STEP_ACTIONS: &[&str] = &[
     "cast_at",
@@ -114,9 +113,8 @@ pub const M7_STEP_ACTIONS: &[&str] = &[
     "chronicle",
 ];
 
-/// The tools, scrolls, wands and doors, also in the schema enum: without
-/// `apply` and `read` a client that keeps to the schema cannot do the
-/// invocation. The item is `index`; the doors, `untrap` and `showtrap` take a
+/// The tools, scrolls, wands and doors, `apply` and `read` for the
+/// invocation among them. The item is `index`; the doors, `untrap` and `showtrap` take a
 /// `direction`.
 #[rustfmt::skip]
 pub const TOOL_STEP_ACTIONS: &[&str] = &[

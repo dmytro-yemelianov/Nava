@@ -1,6 +1,6 @@
 //! Agent and LLM Interfaces for NetHackED.
 //!
-//! Provides structured observations, ASCII viewport rendering, JSON-RPC streaming,
+//! Provides structured observations, ASCII viewport rendering
 //! and automated evaluation arena. The MCP server is the crate `nethacked-mcp`.
 
 mod actions;
@@ -31,7 +31,6 @@ pub mod host_store;
 mod host_time;
 #[cfg(not(target_arch = "wasm32"))]
 pub use host_time::{host_zone, local_now};
-pub mod jsonrpc;
 pub mod kept;
 pub mod keymap;
 mod look;
@@ -45,7 +44,6 @@ mod pettype;
 mod question;
 mod queue;
 mod rip;
-pub mod rpc;
 pub mod save;
 pub mod scene;
 mod scene_detect;
@@ -73,7 +71,6 @@ pub use things::Thing;
 pub use yn::{yn_key, yn_line};
 pub mod chooser;
 pub mod status;
-pub mod stdio;
 pub mod step_names;
 mod topten;
 mod valuables;
@@ -99,7 +96,6 @@ pub use command::{
 pub use commands::{parse_action, parse_character, role_of, ActionArgs, ZAP_ENERGY};
 pub use getobj::{Answers, Fit, ItemPick};
 pub use host_store::{score_list, scores_asked, BonesChange, HostFiles};
-pub use jsonrpc::{handle_jsonrpc_request, run_jsonrpc_server};
 pub use kept::KeptOptions;
 pub use keymap::{
     command_for_key, command_for_name, command_help, default_keymap, direction_for_key,

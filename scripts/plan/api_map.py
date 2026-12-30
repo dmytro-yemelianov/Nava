@@ -38,7 +38,7 @@ SKIP_DIRS = {"target", "node_modules", ".git", "__pycache__"}
 SRC_SUFFIXES = {".rs", ".js", ".mjs", ".html", ".inc"}
 FRONTEND_CRATES = ("nethacked-agent", "nethacked-mcp", "nethacked-tui", "nethacked-wasm")
 STRING_FILES = ("nethacked-wasm/src/", "nethacked-agent/src/step_names.rs",
-                "nethacked-agent/src/session.rs", "nethacked-agent/src/rpc.rs", "nethacked-agent/src/jsonrpc.rs")
+                "nethacked-agent/src/session.rs")
 GROUP_CAP = 12
 FN_RE = re.compile(r"^(\s*)(?:(?:pub(?:\([^)]*\))?|const|async|unsafe|extern\s+\"[^\"]*\")\s+)*fn\s+(\w+)")
 JS_FN_RE = re.compile(r"^(\s*)(?:(?:async\s+)?function\s+(\w+)|(?:const|let|var)\s+(\w+)\s*=\s*(?:async\s*)?(?:function|\([^)]*\)\s*=>)"
@@ -322,7 +322,7 @@ def keys_text(v, keys, keymap_name):
 
 def agent_fn_defs(tree):
     """fn name -> [(rel, line)] for the agent crate's plan code."""
-    skip = ("keymap.rs", "session.rs", "mcp.rs", "rpc.rs", "jsonrpc.rs", "stdio.rs")
+    skip = ("keymap.rs", "session.rs", "mcp.rs")
     out = {}
     for rel in sorted(tree.files):
         if not rel.startswith("crates/nethacked-agent/src/") or "/bin/" in rel or rel.endswith(skip):

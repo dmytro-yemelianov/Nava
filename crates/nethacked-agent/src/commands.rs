@@ -8,10 +8,8 @@ mod character;
 pub(crate) mod m3;
 pub(crate) mod m4;
 mod m5c;
-mod target;
-use character::json_number;
-pub use character::{action_args_from_json, parse_character, role_of};
 pub(crate) use character::{choose_character, config_of};
+pub use character::{parse_character, role_of};
 
 /// Energy used by the `zap` action.
 pub const ZAP_ENERGY: u32 = 6;

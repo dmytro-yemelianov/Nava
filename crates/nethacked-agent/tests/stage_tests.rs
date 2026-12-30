@@ -236,15 +236,3 @@ fn two_sessions_staged_alike_show_the_same_screen() {
     assert_eq!(a.screen(), b.screen());
     assert_eq!(a.status(), b.status());
 }
-
-#[test]
-fn jsonrpc_style_text_action_accepts_an_object() {
-    let a = nethacked_agent::commands::action_args_from_json(
-        &json!({"action":"stage","stage":{"hp":4}}),
-        None,
-    )
-    .unwrap();
-    let mut s = dev();
-    s.step_named("stage", &a).unwrap();
-    assert_eq!(s.status().hp, 4);
-}
