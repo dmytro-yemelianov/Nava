@@ -132,7 +132,11 @@ impl Messages {
         tr(
             locale,
             format!("{en} forms a coating on {obj}."),
-            format!("{} вкриває {obj} плівкою.", crate::capitalize_first(potion)),
+            format!(
+                "{} вкриває {obj} плівкою.",
+                crate::capitalize_first(potion),
+                obj = crate::acc(obj)
+            ),
         )
     }
 
@@ -140,7 +144,7 @@ impl Messages {
         tr(
             locale,
             format!("A coating wears off {obj}."),
-            format!("Плівка сходить: {obj}."),
+            format!("З {obj} сходить плівка.", obj = crate::gnt(obj)),
         )
     }
 
@@ -199,7 +203,7 @@ impl Messages {
         tr(
             locale,
             format!("You fill {what} with oil."),
-            format!("Ви наливаєте олію: {what}."),
+            format!("Ви наливаєте олію в {what}.", what = crate::acc(what)),
         )
     }
 
@@ -245,7 +249,10 @@ impl Messages {
             (Locale::En, false) => format!("You drop {doname}!"),
             (Locale::En, true) => format!("You juggle and drop {doname}!"),
             (Locale::Uk, false) => format!("У вас випадає {doname}!"),
-            (Locale::Uk, true) => format!("Жонглюючи, ви впускаєте: {doname}!"),
+            (Locale::Uk, true) => format!(
+                "Жонглюючи, ви впускаєте {doname}!",
+                doname = crate::acc(doname)
+            ),
         }
     }
 
@@ -258,7 +265,11 @@ impl Messages {
         tr(
             locale,
             format!("You need to take off {outer} to {verb} {obj}."),
-            format!("Щоб {uk} {obj}, треба зняти: {outer}."),
+            format!(
+                "Щоб {uk} {obj}, треба зняти: {outer}.",
+                obj = crate::acc(obj),
+                outer = crate::acc(outer)
+            ),
         )
     }
 

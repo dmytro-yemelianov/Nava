@@ -150,8 +150,14 @@ impl Messages {
         match (locale, revives) {
             (Locale::En, true) => format!("Startled, {who} drops {} as it revives!", an(cname)),
             (Locale::En, false) => format!("Startled, {who} drops {} as it disappears!", an(cname)),
-            (Locale::Uk, true) => format!("Наляканий, {who} впускає {cname}, і той оживає!"),
-            (Locale::Uk, false) => format!("Наляканий, {who} впускає {cname}, і той зникає!"),
+            (Locale::Uk, true) => format!(
+                "Наляканий, {who} впускає {cname}, і той оживає!",
+                cname = crate::acc(cname)
+            ),
+            (Locale::Uk, false) => format!(
+                "Наляканий, {who} впускає {cname}, і той зникає!",
+                cname = crate::acc(cname)
+            ),
         }
     }
 
@@ -169,7 +175,7 @@ impl Messages {
     pub fn writhes_out_of(who: &str, sack: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{who} writhes out of {sack}!"),
-            Locale::Uk => format!("{who} вислизає з {sack}!"),
+            Locale::Uk => format!("{who} вислизає з {sack}!", sack = crate::gnt(sack)),
         }
     }
 
@@ -178,7 +184,10 @@ impl Messages {
     pub fn out_of_sack_in_pack(who: &str, verb: &str, sack: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{who} {verb} out of {} in your pack!", an(sack)),
-            Locale::Uk => format!("{who} {verb} з {sack} у вашому наплічнику!"),
+            Locale::Uk => format!(
+                "{who} {verb} з {sack} у вашому наплічнику!",
+                sack = crate::gnt(sack)
+            ),
         }
     }
 
@@ -195,7 +204,7 @@ impl Messages {
     pub fn escapes_from(who: &str, sack: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{who} escapes from {}!", an(sack)),
-            Locale::Uk => format!("{who} вибирається з {sack}!"),
+            Locale::Uk => format!("{who} вибирається з {sack}!", sack = crate::gnt(sack)),
         }
     }
 
@@ -256,7 +265,10 @@ impl Messages {
     pub fn blow_glances_off(helm: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Its blow glances off your {helm}."),
-            Locale::Uk => format!("Його удар ковзає по вашому {helm}."),
+            Locale::Uk => format!(
+                "Його удар ковзає по вашому {helm}.",
+                helm = crate::loc_(helm)
+            ),
         }
     }
 
@@ -298,7 +310,7 @@ impl Messages {
     pub fn you_surprise(whom: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You surprise {whom}!"),
-            Locale::Uk => format!("Ви заскочуєте {whom}!"),
+            Locale::Uk => format!("Ви заскочуєте {whom}!", whom = crate::acc(whom)),
         }
     }
 

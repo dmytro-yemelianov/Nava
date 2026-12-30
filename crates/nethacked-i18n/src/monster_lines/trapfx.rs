@@ -9,6 +9,7 @@ use crate::monnam::{
     a_monnam_cap, mon_nam, monnam_cap, x_monnam, Article, MonsterView, SUPPRESS_SADDLE,
 };
 use crate::{t_explain, Messages};
+mod dug;
 
 pub(crate) mod burn;
 
@@ -88,7 +89,7 @@ impl Messages {
     pub fn go_over_trap(verb: &str, owner: (bool, bool), trap: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You {verb} over {} {trap}.", owner_of(owner)),
-            Locale::Uk => format!("Ви минаєте згори: {}.", t_explain(trap, locale)),
+            Locale::Uk => format!("Ви пролітаєте над {}.", crate::ins(t_explain(trap, locale))),
         }
     }
 
@@ -198,7 +199,10 @@ impl Messages {
         let who = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("A trap door above {who} opens, but nothing falls out!"),
-            Locale::Uk => format!("Над {who} відчиняється люк, але нічого не випадає!"),
+            Locale::Uk => format!(
+                "Над {who} відчиняється люк, але нічого не випадає!",
+                who = crate::ins(&who)
+            ),
         }
     }
 
@@ -229,7 +233,10 @@ impl Messages {
         let who = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("A board beneath {who} squeaks {note} loudly."),
-            Locale::Uk => format!("Дошка під {who} гучно рипить ({note})."),
+            Locale::Uk => format!(
+                "Дошка під {who} гучно рипить ({note}).",
+                who = crate::ins(&who)
+            ),
         }
     }
 
@@ -283,9 +290,16 @@ impl Messages {
             }
             (Locale::En, None) => format!("{trap} bear trap closes on your {foot}!"),
             (Locale::Uk, Some(who)) => {
-                format!("Капкан змикається, вхопивши {}: {who}!", part_uk(foot))
+                format!(
+                    "Капкан змикається, вхопивши {} {who}!",
+                    crate::acc(part_uk(foot)),
+                    who = crate::gnt(&who)
+                )
             }
-            (Locale::Uk, None) => format!("Капкан змикається, вхопивши вашу {}!", part_uk(foot)),
+            (Locale::Uk, None) => format!(
+                "Капкан змикається, вхопивши вашу {}!",
+                crate::acc(part_uk(foot))
+            ),
         }
     }
 
@@ -362,7 +376,10 @@ impl Messages {
             (Locale::En, _, Some(who)) => format!("You lead {who} onto a polymorph trap!"),
             (Locale::En, _, None) => format!("You {verb} onto a polymorph trap!"),
             (Locale::Uk, true, _) => "Ви активуєте пастку поліморфізму!".into(),
-            (Locale::Uk, _, Some(who)) => format!("Ви заводите у пастку поліморфізму: {who}!"),
+            (Locale::Uk, _, Some(who)) => format!(
+                "Ви заводите {who} у пастку поліморфізму!",
+                who = crate::acc(&who)
+            ),
             (Locale::Uk, _, None) => "Ви ступаєте в пастку поліморфізму!".into(),
         }
     }
@@ -440,36 +457,6 @@ impl Messages {
         match locale {
             Locale::En => format!("{who} appears."),
             Locale::Uk => format!("{who} з'являється."),
-        }
-    }
-
-    /// C `use_defensive` (muse.c:944, 956): `hole`, or else a pit.
-    pub fn mon_has_dug(mon: &MonsterView, hole: bool, surface: &str, locale: Locale) -> String {
-        let who = monnam_cap(mon, locale);
-        match (locale, hole) {
-            (Locale::En, false) => format!("{who} has made a pit in the {surface}."),
-            (Locale::En, true) => format!("{who} has made a hole in the {surface}."),
-            (Locale::Uk, false) => format!("{who} викопує тут яму."),
-            (Locale::Uk, true) => format!("{who} пробиває тут діру."),
-        }
-    }
-
-    /// C `use_defensive` (muse.c:958).
-    pub fn mon_goes_through(mon: &MonsterView, dives: bool, locale: Locale) -> String {
-        let who = monnam_cap(mon, locale);
-        match (locale, dives) {
-            (Locale::En, true) => format!("{who} dives through..."),
-            (Locale::En, false) => format!("{who} falls through..."),
-            (Locale::Uk, true) => format!("{who} пірнає крізь неї..."),
-            (Locale::Uk, false) => format!("{who} провалюється..."),
-        }
-    }
-
-    /// C `use_defensive` (muse.c:962): the rest of `You_hear`.
-    pub fn hear_crash_through(you: &str, surface: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("{you} something crash through the {surface}."),
-            Locale::Uk => format!("{you}, як щось провалюється вниз."),
         }
     }
 }

@@ -41,7 +41,7 @@ impl Messages {
             }
             Locale::Uk => format!(
                 "Ви простягаєте {}, але {who} недовірливо відступає.",
-                parts_uk(arms)
+                crate::acc(parts_uk(arms))
             ),
         }
     }
@@ -61,7 +61,10 @@ impl Messages {
     pub fn no_firm_grasp(who: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You try to grab {who}, but cannot get a firm grasp."),
-            Locale::Uk => format!("Ви намагаєтеся вхопити, але не втримуєте: {who}."),
+            Locale::Uk => format!(
+                "Ви намагаєтеся вхопити, але не втримуєте {who}.",
+                who = crate::acc(who)
+            ),
         }
     }
 
@@ -79,7 +82,11 @@ impl Messages {
     pub fn reach_out_and_grab(arms: &str, who: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You reach out your {arms} and grab {who}."),
-            Locale::Uk => format!("Ви простягаєте {} і хапаєте: {who}.", parts_uk(arms)),
+            Locale::Uk => format!(
+                "Ви простягаєте {} і хапаєте {who}.",
+                crate::acc(parts_uk(arms)),
+                who = crate::acc(who)
+            ),
         }
     }
 
@@ -105,7 +112,7 @@ impl Messages {
     pub fn pull_out_of_the_pit(who: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You pull {who} out of the pit."),
-            Locale::Uk => format!("Ви витягуєте з ями: {who}."),
+            Locale::Uk => format!("Ви витягуєте {who} з ями.", who = crate::acc(who)),
         }
     }
 

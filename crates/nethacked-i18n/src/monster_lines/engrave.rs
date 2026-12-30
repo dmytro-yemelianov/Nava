@@ -127,7 +127,7 @@ impl Messages {
             format!("{en} {what}."),
             format!(
                 "Паличка більше нічого не робить, а її кінчик не дістає до {}.",
-                super::dig::reach_uk(what)
+                crate::gnt(super::dig::reach_uk(what))
             ),
         )
     }

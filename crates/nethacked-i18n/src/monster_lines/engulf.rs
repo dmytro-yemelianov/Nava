@@ -255,7 +255,7 @@ impl Messages {
         };
         match locale {
             Locale::En => format!("You get expelled from {whom}{en}!"),
-            Locale::Uk => format!("Вас викидає з {whom}{uk}!"),
+            Locale::Uk => format!("Вас викидає з {whom}{uk}!", whom = crate::gnt(&whom)),
         }
     }
 
@@ -309,7 +309,7 @@ impl Messages {
         let whom = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("Obviously {whom} doesn't like your taste."),
-            Locale::Uk => format!("Вочевидь, ви не до смаку для {whom}."),
+            Locale::Uk => format!("Вочевидь, ви не до смаку {whom}.", whom = crate::dat(&whom)),
         }
     }
 
@@ -327,8 +327,14 @@ impl Messages {
         match (locale, emerge) {
             (Locale::En, true) => format!("You emerge from {oldname}{trail}!"),
             (Locale::En, false) => format!("You break out of {oldname}{trail}!"),
-            (Locale::Uk, true) => format!("Ви виринаєте з {oldname}{trail}!"),
-            (Locale::Uk, false) => format!("Ви прориваєтеся з {oldname}{trail}!"),
+            (Locale::Uk, true) => format!(
+                "Ви виринаєте з {oldname}{trail}!",
+                oldname = crate::gnt(oldname)
+            ),
+            (Locale::Uk, false) => format!(
+                "Ви прориваєтеся з {oldname}{trail}!",
+                oldname = crate::gnt(oldname)
+            ),
         }
     }
 
@@ -368,7 +374,10 @@ impl Messages {
     pub fn it_turns_into(a_name: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("It turns into {a_name}."),
-            Locale::Uk => format!("Воно перетворюється на: {a_name}."),
+            Locale::Uk => format!(
+                "Воно перетворюється на {a_name}.",
+                a_name = crate::acc(a_name)
+            ),
         }
     }
 

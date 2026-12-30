@@ -77,8 +77,9 @@ impl Messages {
                 format!("{monnam} tries to {} {your}{what} but gives up.", HOW[how])
             }
             Locale::Uk => format!(
-                "{monnam} намагається {}: {what}, але відступає.",
-                HOW_UK[how]
+                "{monnam} намагається {} {what}, але відступає.",
+                HOW_UK[how],
+                what = crate::acc(what)
             ),
         }
     }
@@ -107,7 +108,10 @@ impl Messages {
                     How::Start => "починаєте знімати",
                 };
                 let who = who.unwrap_or("Вона");
-                format!("{who} вас чарує.  Ви охоче {verb}: {armor}.")
+                format!(
+                    "{who} вас чарує.  Ви охоче {verb} {armor}.",
+                    armor = crate::acc(armor)
+                )
             }
         }
     }
@@ -136,7 +140,10 @@ impl Messages {
                     How::Start => "ви починаєте знімати",
                 };
                 let who = who.unwrap_or("Вона");
-                format!("{who} вас спокушає, і {verb}: {armor}.")
+                format!(
+                    "{who} вас спокушає, і {verb} {armor}.",
+                    armor = crate::acc(armor)
+                )
             }
         }
     }
@@ -146,7 +153,7 @@ impl Messages {
     pub fn steals_obj(monnam: &str, doname: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{monnam} steals {doname}!"),
-            Locale::Uk => format!("{monnam} краде: {doname}!"),
+            Locale::Uk => format!("{monnam} краде {doname}!", doname = crate::acc(doname)),
         }
     }
 
@@ -157,8 +164,11 @@ impl Messages {
         match (locale, seen) {
             (Locale::En, true) => format!("{whose} gold vanishes."),
             (Locale::En, false) => format!("{whose} gold seems to vanish."),
-            (Locale::Uk, true) => format!("Золото {monnam} зникає."),
-            (Locale::Uk, false) => format!("Золото {monnam}, здається, зникає."),
+            (Locale::Uk, true) => format!("Золото {monnam} зникає.", monnam = crate::gnt(monnam)),
+            (Locale::Uk, false) => format!(
+                "Золото {monnam}, здається, зникає.",
+                monnam = crate::gnt(monnam)
+            ),
         }
     }
 
@@ -213,7 +223,10 @@ impl Messages {
     pub fn no_room_for_gold(mon_nam: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You grab {mon_nam}'s gold, but find no room in your knapsack."),
-            Locale::Uk => format!("Ви хапаєте золото ({mon_nam}), але в наплічнику немає місця."),
+            Locale::Uk => format!(
+                "Ви хапаєте золото {mon_nam}, але в наплічнику немає місця.",
+                mon_nam = crate::gnt(mon_nam)
+            ),
         }
     }
 
@@ -221,7 +234,10 @@ impl Messages {
     pub fn steals_some_gold(monnam: &str, mon_nam: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{monnam} steals some gold from {mon_nam}."),
-            Locale::Uk => format!("{monnam} краде трохи золота в {mon_nam}."),
+            Locale::Uk => format!(
+                "{monnam} краде трохи золота в {mon_nam}.",
+                mon_nam = crate::gnt(mon_nam)
+            ),
         }
     }
 
@@ -278,7 +294,10 @@ impl Messages {
     pub fn runs_away_with(monnam: &str, verb: &str, what: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{monnam} tries to {verb} away with {what}."),
-            Locale::Uk => format!("{monnam} намагається втекти з: {what}."),
+            Locale::Uk => format!(
+                "{monnam} намагається втекти з {what}.",
+                what = crate::ins(what)
+            ),
         }
     }
 
@@ -286,7 +305,11 @@ impl Messages {
     pub fn steals_from(monnam: &str, doname: &str, mdef: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{monnam} steals {doname} from {mdef}!"),
-            Locale::Uk => format!("{monnam} краде в {mdef}: {doname}!"),
+            Locale::Uk => format!(
+                "{monnam} краде в {mdef} {doname}!",
+                mdef = crate::gnt(mdef),
+                doname = crate::acc(doname)
+            ),
         }
     }
 
@@ -303,7 +326,10 @@ impl Messages {
                 let it = if plural { "them" } else { "it" };
                 format!("{some_monnam} pulls {yname} away from you and absorbs {it}!")
             }
-            Locale::Uk => format!("{some_monnam} вириває у вас {yname} і поглинає!"),
+            Locale::Uk => format!(
+                "{some_monnam} вириває у вас {yname} і поглинає!",
+                yname = crate::acc(yname)
+            ),
         }
     }
 
@@ -325,7 +351,7 @@ impl Messages {
                 } else {
                     "вашої руки"
                 };
-                let line = format!("{} вириває з {from}!", capitalize_first(yname));
+                let line = format!("{} вириває з {from}!", crate::acc(capitalize_first(yname)));
                 crate::imagined::body_line(line, locale, "hand", hand)
             }
         }
@@ -335,7 +361,7 @@ impl Messages {
     pub fn absorbs(monnam: &str, yname: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{monnam} absorbs {yname}!"),
-            Locale::Uk => format!("{monnam} поглинає {yname}!"),
+            Locale::Uk => format!("{monnam} поглинає {yname}!", yname = crate::acc(yname)),
         }
     }
 }

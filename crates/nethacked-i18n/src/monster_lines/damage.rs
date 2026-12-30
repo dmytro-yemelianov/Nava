@@ -231,7 +231,10 @@ impl Messages {
                     _ => format!("Your {ostr} {are} {txt}"),
                 }
             }
-            Locale::Uk => capitalize_first(&format!("{}{ostr} захищає шар мастила!", h.uk())),
+            Locale::Uk => capitalize_first(&format!(
+                "{}{ostr} захищає шар мастила!",
+                crate::acc(h.uk())
+            )),
         }
     }
 
@@ -413,9 +416,15 @@ impl Messages {
             (Locale::En, Element::Cold, false) => format!("The frost doesn't chill {who}!"),
             (Locale::En, Element::Cold, true) => format!("The frost doesn't seem to chill {who}!"),
             (Locale::En, Element::Elec, _) => format!("The zap doesn't shock {who}!"),
-            (Locale::Uk, Element::Fire, _) => format!("Вогонь не обпікає {who}!"),
-            (Locale::Uk, Element::Cold, _) => format!("Мороз не холодить {who}!"),
-            (Locale::Uk, Element::Elec, _) => format!("Розряд не б'є {who}!"),
+            (Locale::Uk, Element::Fire, _) => {
+                format!("Вогонь не обпікає {who}!", who = crate::acc(&who))
+            }
+            (Locale::Uk, Element::Cold, _) => {
+                format!("Мороз не холодить {who}!", who = crate::acc(&who))
+            }
+            (Locale::Uk, Element::Elec, _) => {
+                format!("Розряд не б'є {who}!", who = crate::acc(&who))
+            }
         }
     }
 
@@ -448,7 +457,7 @@ impl Messages {
         let who = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("It burns {who}!"),
-            Locale::Uk => format!("Кислота пече {who}!"),
+            Locale::Uk => format!("Кислота пече {who}!", who = crate::acc(&who)),
         }
     }
 

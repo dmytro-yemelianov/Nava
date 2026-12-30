@@ -10,6 +10,7 @@ use crate::monnam::{mon_nam, monnam_cap, MonsterView, Sex};
 use crate::{capitalize_first, Hearing, Imagined, Messages, MonHand};
 
 mod hurtle;
+mod spit;
 
 /// C's `exclam(force)` (zap.c): "?" below zero, "." up to 4, else "!".
 fn exclam(force: i32) -> &'static str {
@@ -151,7 +152,7 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("Splat!  {who} is hit with {egg} egg!"),
-            Locale::Uk => format!("Хлюп!  У {who} влучає яйце!"),
+            Locale::Uk => format!("Хлюп!  У {who} влучає яйце!", who = crate::acc(&who)),
         }
     }
 
@@ -162,7 +163,11 @@ impl Messages {
         let force = exclam(dam);
         match locale {
             Locale::En => format!("{}{who} is hit{force}", if egg { "Splat!  " } else { "" }),
-            Locale::Uk => format!("{}У {who} влучили{force}", if egg { "Хлюп!  " } else { "" }),
+            Locale::Uk => format!(
+                "{}У {who} влучили{force}",
+                if egg { "Хлюп!  " } else { "" },
+                who = crate::acc(&who)
+            ),
         }
     }
 
@@ -186,7 +191,7 @@ impl Messages {
         let who = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("The poison doesn't seem to affect {who}."),
-            Locale::Uk => format!("Отрута, здається, не діє на {who}."),
+            Locale::Uk => format!("Отрута, здається, не діє на {who}.", who = crate::acc(&who)),
         }
     }
 
@@ -205,8 +210,8 @@ impl Messages {
         match (locale, flesh) {
             (Locale::En, true) => format!("The silver sears {} flesh!", s_suffix(&who)),
             (Locale::En, false) => format!("The silver sears {who}!"),
-            (Locale::Uk, true) => format!("Срібло обпікає плоть {who}!"),
-            (Locale::Uk, false) => format!("Срібло обпікає {who}!"),
+            (Locale::Uk, true) => format!("Срібло обпікає плоть {who}!", who = crate::gnt(&who)),
+            (Locale::Uk, false) => format!("Срібло обпікає {who}!", who = crate::acc(&who)),
         }
     }
 
@@ -234,7 +239,7 @@ impl Messages {
         let who = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("The {} burns {who}!", acid.en()),
-            Locale::Uk => acid.line_uk(format!("Кислота обпікає {who}!")),
+            Locale::Uk => acid.line_uk(format!("Кислота обпікає {who}!", who = crate::acc(&who))),
         }
     }
 
@@ -260,7 +265,7 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} is blinded by {}.", crate::grammar::the(what)),
-            Locale::Uk => format!("{who} осліплює {what}."),
+            Locale::Uk => format!("{who} осліплює {what}.", who = crate::acc(&who)),
         }
     }
 
@@ -277,7 +282,7 @@ impl Messages {
         let who = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("You are not interested in {} junk.", s_suffix(&who)),
-            Locale::Uk => format!("Вас не цікавить мотлох {who}."),
+            Locale::Uk => format!("Вас не цікавить мотлох {who}.", who = crate::gnt(&who)),
         }
     }
 
@@ -289,7 +294,10 @@ impl Messages {
                 "You accept {} gift in the spirit in which it was intended.",
                 s_suffix(&who)
             ),
-            Locale::Uk => format!("Ви приймаєте дарунок {who} в тому дусі, в якому його зроблено."),
+            Locale::Uk => format!(
+                "Ви приймаєте дарунок {who} в тому дусі, в якому його зроблено.",
+                who = crate::gnt(&who)
+            ),
         }
     }
 
@@ -401,7 +409,7 @@ impl Messages {
         let who = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("{returns} to {} {}!", s_suffix(&who), hand.en()),
-            Locale::Uk => format!("{returns} назад до {who}!"),
+            Locale::Uk => format!("{returns} назад до {who}!", who = crate::gnt(&who)),
         }
     }
 
@@ -416,7 +424,10 @@ impl Messages {
         let his = his(g, locale);
         match locale {
             Locale::En => format!("{returns} back to {who}, landing at {his} {feet}."),
-            Locale::Uk => format!("{returns} назад до {who} і падає {his} до ніг."),
+            Locale::Uk => format!(
+                "{returns} назад до {who} і падає {his} до ніг.",
+                who = crate::gnt(&who)
+            ),
         }
     }
 
@@ -428,7 +439,7 @@ impl Messages {
         let who = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("{you} Something land near {who}."),
-            Locale::Uk => format!("{you}, як щось падає біля {who}."),
+            Locale::Uk => format!("{you}, як щось падає біля {who}.", who = crate::gnt(&who)),
         }
     }
 
@@ -443,7 +454,10 @@ impl Messages {
         let his = his(g, locale);
         match locale {
             Locale::En => format!("{flies} back toward {who}, hitting {his} {arm}!"),
-            Locale::Uk => format!("{flies} назад до {who} і влучає {his} в руку!"),
+            Locale::Uk => format!(
+                "{flies} назад до {who} і влучає {his} в руку!",
+                who = crate::gnt(&who)
+            ),
         }
     }
 
@@ -454,7 +468,7 @@ impl Messages {
         let who = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("{you} something hit {who} with a thud!"),
-            Locale::Uk => format!("{you}, як щось глухо б'є {who}!"),
+            Locale::Uk => format!("{you}, як щось глухо б'є {who}!", who = crate::acc(&who)),
         }
     }
 
@@ -463,38 +477,5 @@ impl Messages {
     pub fn hear_loud_snap(how: Hearing, locale: Locale) -> String {
         let you = Messages::you_hear(how, locale);
         format!("{you} {}!", pick(locale, "a loud snap", "гучний тріск"))
-    }
-
-    /// C `spitmm` (mthrowu.c:1023).
-    pub fn dry_rattle(mon: &MonsterView, locale: Locale) -> String {
-        let who = mon_nam(mon, locale);
-        match locale {
-            Locale::En => format!("A dry rattle comes from {} throat.", s_suffix(&who)),
-            Locale::Uk => format!("З горла {who} чути сухе хрипіння."),
-        }
-    }
-
-    /// C `spitmm` (mthrowu.c:1027).
-    /// `how` is the form of C `You_hear`.
-    pub fn hear_dry_rattle(how: Hearing, locale: Locale) -> String {
-        let you = Messages::you_hear(how, locale);
-        let what = pick(locale, "a dry rattle nearby", "поблизу сухе хрипіння");
-        format!("{you} {what}.")
-    }
-
-    /// C `spitmm` (mthrowu.c:1052).
-    pub fn spits_venom(mon: &MonsterView, locale: Locale) -> String {
-        let who = monnam_cap(mon, locale);
-        match locale {
-            Locale::En => format!("{who} spits venom!"),
-            Locale::Uk => format!("{who} плює отрутою!"),
-        }
-    }
-
-    /// C `thrwmu` (mthrowu.c:1222): "The orc thrusts a spear." `verb` is
-    /// `mswings_verb`'s, `onm` the polearm with its article.
-    pub fn pole_strike(mon: &MonsterView, verb: &str, onm: &str, locale: Locale) -> String {
-        let who = monnam_cap(mon, locale);
-        format!("{who} {verb} {onm}.")
     }
 }

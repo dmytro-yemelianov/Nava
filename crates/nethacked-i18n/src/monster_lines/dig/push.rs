@@ -50,10 +50,20 @@ impl Messages {
             (Locale::En, Some(steed)) => {
                 format!("{} moves {the_boulder}.", capitalize_first(steed))
             }
-            (Locale::Uk, None) if easy => format!("Ви легко зрушуєте {the_boulder}."),
-            (Locale::Uk, None) => format!("З великим зусиллям ви зрушуєте {the_boulder}."),
+            (Locale::Uk, None) if easy => format!(
+                "Ви легко зрушуєте {the_boulder}.",
+                the_boulder = crate::acc(the_boulder)
+            ),
+            (Locale::Uk, None) => format!(
+                "З великим зусиллям ви зрушуєте {the_boulder}.",
+                the_boulder = crate::acc(the_boulder)
+            ),
             (Locale::Uk, Some(steed)) => {
-                format!("{} зрушує {the_boulder}.", capitalize_first(steed))
+                format!(
+                    "{} зрушує {the_boulder}.",
+                    capitalize_first(steed),
+                    the_boulder = crate::acc(the_boulder)
+                )
             }
         }
     }
@@ -67,11 +77,15 @@ impl Messages {
                 capitalize_first(steed)
             ),
             (Locale::Uk, None) => {
-                format!("Ви намагаєтеся зрушити {the_boulder}, але марно.")
+                format!(
+                    "Ви намагаєтеся зрушити {the_boulder}, але марно.",
+                    the_boulder = crate::acc(the_boulder)
+                )
             }
             (Locale::Uk, Some(steed)) => format!(
                 "{} намагається зрушити {the_boulder}, але не може.",
-                capitalize_first(steed)
+                capitalize_first(steed),
+                the_boulder = crate::acc(the_boulder)
             ),
         }
     }
@@ -89,10 +103,16 @@ impl Messages {
                 format!("You aren't skilled enough to {what} {the_boulder} from {steed}.")
             }
             (Locale::Uk, true) => {
-                format!("Вам бракує вправності, щоб підняти {the_boulder} верхи ({steed}).")
+                format!(
+                    "Вам бракує вправності, щоб підняти {the_boulder} верхи ({steed}).",
+                    the_boulder = crate::acc(the_boulder)
+                )
             }
             (Locale::Uk, false) => {
-                format!("Вам бракує вправності, щоб відсунути {the_boulder} верхи ({steed}).")
+                format!(
+                    "Вам бракує вправності, щоб відсунути {the_boulder} верхи ({steed}).",
+                    the_boulder = crate::acc(the_boulder)
+                )
             }
         }
     }
@@ -128,11 +148,15 @@ impl Messages {
                 capitalize_first(steed)
             ),
             (Locale::Uk, None) => {
-                format!("Ви штовхаєте {the_boulder}, і раптом він зникає!")
+                format!(
+                    "Ви штовхаєте {the_boulder}, і раптом він зникає!",
+                    the_boulder = crate::acc(the_boulder)
+                )
             }
             (Locale::Uk, Some(steed)) => format!(
                 "{} штовхає {the_boulder}, і раптом він зникає!",
-                capitalize_first(steed)
+                capitalize_first(steed),
+                the_boulder = crate::acc(the_boulder)
             ),
         }
     }
@@ -175,7 +199,10 @@ impl Messages {
     pub fn no_leverage(the_boulder: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You don't have enough leverage to push {the_boulder}."),
-            Locale::Uk => format!("Вам нема на що обпертися, щоб штовхати {the_boulder}."),
+            Locale::Uk => format!(
+                "Вам нема на що обпертися, щоб штовхати {the_boulder}.",
+                the_boulder = crate::acc(the_boulder)
+            ),
         }
     }
 
@@ -183,7 +210,10 @@ impl Messages {
     pub fn too_small_to_push(boulder: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You're too small to push that {boulder}."),
-            Locale::Uk => format!("Ви замалі, щоб штовхати {boulder}."),
+            Locale::Uk => format!(
+                "Ви замалі, щоб штовхати {boulder}.",
+                boulder = crate::acc(boulder)
+            ),
         }
     }
 
@@ -241,9 +271,16 @@ impl Messages {
                 Some(steed) => format!("Мабуть, тому {steed} і не може його зрушити."),
             },
             (Locale::Uk, false) => match steed {
-                None => format!("Ви не можете зрушити {the_boulder}."),
+                None => format!(
+                    "Ви не можете зрушити {the_boulder}.",
+                    the_boulder = crate::acc(the_boulder)
+                ),
                 Some(steed) => {
-                    format!("{} не може зрушити {the_boulder}.", capitalize_first(steed))
+                    format!(
+                        "{} не може зрушити {the_boulder}.",
+                        capitalize_first(steed),
+                        the_boulder = crate::acc(the_boulder)
+                    )
                 }
             },
         }
@@ -274,7 +311,10 @@ impl Messages {
     pub fn kerplunk(the_boulder: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Kerplunk!  You no longer feel {the_boulder}."),
-            Locale::Uk => format!("Гуп!  Ви більше не відчуваєте {the_boulder}."),
+            Locale::Uk => format!(
+                "Гуп!  Ви більше не відчуваєте {the_boulder}.",
+                the_boulder = crate::gnt(the_boulder)
+            ),
         }
     }
 

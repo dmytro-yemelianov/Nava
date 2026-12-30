@@ -179,7 +179,11 @@ impl Messages {
             }
             Locale::Uk => {
                 let name = capitalize_first(name);
-                format!("{name} {} істоти ({who}) перестає сяяти.", hand.in_uk())
+                format!(
+                    "{name} {} {who} перестає сяяти.",
+                    hand.in_uk(),
+                    who = crate::gnt(&who)
+                )
             }
         }
     }
@@ -199,9 +203,16 @@ impl Messages {
                 }
             }
             Locale::Uk => match old {
-                None => format!("{who} вдягає {new}."),
-                Some(old) if same => format!("{who} знімає {old} і вдягає ще один такий предмет."),
-                Some(old) => format!("{who} знімає {old} і вдягає {new}."),
+                None => format!("{who} вдягає {new}.", new = crate::acc(new)),
+                Some(old) if same => format!(
+                    "{who} знімає {old} і вдягає ще один такий предмет.",
+                    old = crate::acc(old)
+                ),
+                Some(old) => format!(
+                    "{who} знімає {old} і вдягає {new}.",
+                    old = crate::acc(old),
+                    new = crate::acc(new)
+                ),
             },
         }
     }
@@ -223,7 +234,10 @@ impl Messages {
             }
             Locale::Uk => {
                 let glow = black.glow_uk();
-                format!("{who} вдягає {item}, що на мить світиться {glow}.")
+                format!(
+                    "{who} вдягає {item}, що на мить світиться {glow}.",
+                    item = crate::acc(item)
+                )
             }
         }
     }
@@ -269,7 +283,7 @@ impl Messages {
     pub fn suddenly_cannot_see(who: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Suddenly you cannot see {who}."),
-            Locale::Uk => format!("Раптом ви не бачите істоти: {who}."),
+            Locale::Uk => format!("Раптом ви не бачите {who}.", who = crate::gnt(who)),
         }
     }
 
@@ -313,7 +327,7 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} drops {item}."),
-            Locale::Uk => format!("{who} впускає {item}."),
+            Locale::Uk => format!("{who} впускає {item}.", item = crate::acc(item)),
         }
     }
 
@@ -324,7 +338,7 @@ impl Messages {
         let end = if exclaim { '!' } else { '.' };
         match locale {
             Locale::En => format!("{who} wields {item}{end}"),
-            Locale::Uk => format!("{who} бере до рук {item}{end}"),
+            Locale::Uk => format!("{who} бере до рук {item}{end}", item = crate::acc(item)),
         }
     }
 
@@ -359,7 +373,7 @@ impl Messages {
             }
             Locale::Uk => {
                 let hand = welded.hand_uk();
-                format!("{item} прикипає до {hand} істоти ({who})!")
+                format!("{item} прикипає до {hand} {who}!", who = crate::gnt(&who))
             }
         }
     }
@@ -385,8 +399,15 @@ impl Messages {
                 ]
             }
             Locale::Uk => [
-                format!("Зброя істоти ({who}) прикипіла до {},", welded.hand_uk()),
-                format!("тож {who} не може взяти до рук {pick}."),
+                format!(
+                    "Зброя {who} прикипіла до {},",
+                    welded.hand_uk(),
+                    who = crate::gnt(&who)
+                ),
+                format!(
+                    "тож {who} не може взяти до рук {pick}.",
+                    pick = crate::acc(pick)
+                ),
             ],
         }
     }
@@ -408,7 +429,10 @@ impl Messages {
                 format!("{held} {}!", welded.phrase_en()),
             ],
             Locale::Uk => [
-                format!("{who} намагається взяти до рук {item}."),
+                format!(
+                    "{who} намагається взяти до рук {item}.",
+                    item = crate::acc(item)
+                ),
                 format!("{held}: зброя прикипіла до {}!", welded.hand_uk()),
             ],
         }
@@ -430,7 +454,11 @@ impl Messages {
                 let shine = otense(plural, "shine");
                 format!("{item} {shine} {how} in {} {}!", s_suffix(&who), hand.en())
             }
-            Locale::Uk => format!("{item} {how} сяє {} істоти ({who})!", hand.in_uk()),
+            Locale::Uk => format!(
+                "{item} {how} сяє {} {who}!",
+                hand.in_uk(),
+                who = crate::gnt(&who)
+            ),
         }
     }
 

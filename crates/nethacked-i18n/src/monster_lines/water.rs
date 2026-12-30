@@ -251,10 +251,14 @@ impl Messages {
         match (locale, gets) {
             (Locale::En, true) => format!("Some {} gets into your {box_}!", water.en()),
             (Locale::En, false) => format!("The {} cannot get into your {box_}.", water.en()),
-            (Locale::Uk, true) => water.line_uk(format!("Всередину ({box_}) затікає вода!")),
-            (Locale::Uk, false) => {
-                water.line_uk(format!("Вода не може потрапити всередину ({box_})."))
-            }
+            (Locale::Uk, true) => water.line_uk(format!(
+                "Всередину {box_} затікає вода!",
+                box_ = crate::gnt(box_)
+            )),
+            (Locale::Uk, false) => water.line_uk(format!(
+                "Вода не може потрапити всередину {box_}.",
+                box_ = crate::gnt(box_)
+            )),
         }
     }
 

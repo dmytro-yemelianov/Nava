@@ -30,11 +30,17 @@ impl Messages {
                 an(cat)
             ),
             Locale::Uk if cat == "cat" => {
-                format!("Ви не певні, що всередині ({the_box}): кішка чи її труп.")
+                format!(
+                    "Ви не певні, що всередині {the_box}: кішка чи її труп.",
+                    the_box = crate::gnt(the_box)
+                )
             }
             Locale::Uk => {
                 let cat = crate::t_monster(cat, locale);
-                format!("Ви не певні, що всередині ({the_box}): {cat} чи труп.")
+                format!(
+                    "Ви не певні, що всередині {the_box}: {cat} чи труп.",
+                    the_box = crate::gnt(the_box)
+                )
             }
         }
     }

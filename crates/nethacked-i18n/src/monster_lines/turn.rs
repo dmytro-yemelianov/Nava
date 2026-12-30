@@ -256,7 +256,7 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} eats {item}."),
-            Locale::Uk => format!("{who} з'їдає {item}."),
+            Locale::Uk => format!("{who} з'їдає {item}.", item = crate::acc(item)),
         }
     }
 
@@ -322,7 +322,7 @@ impl Messages {
         let whom = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("It locks on to {whom}."),
-            Locale::Uk => format!("Вона чіпляється за {whom}."),
+            Locale::Uk => format!("Вона чіпляється за {whom}.", whom = crate::acc(&whom)),
         }
     }
 
@@ -369,7 +369,7 @@ impl Messages {
             (Locale::En, false) => format!("{} drowns.", monnam_cap(mon, locale)),
             (Locale::En, true) => format!("You drown {}.", mon_nam(mon, locale)),
             (Locale::Uk, false) => format!("{} тоне.", monnam_cap(mon, locale)),
-            (Locale::Uk, true) => format!("Ви топите: {}.", mon_nam(mon, locale)),
+            (Locale::Uk, true) => format!("Ви топите {}.", crate::acc(mon_nam(mon, locale))),
         }
     }
 
@@ -475,7 +475,7 @@ impl Messages {
     pub fn you_frighten(who: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You frighten {who}."),
-            Locale::Uk => format!("Ви лякаєте: {who}."),
+            Locale::Uk => format!("Ви лякаєте {who}.", who = crate::acc(who)),
         }
     }
 

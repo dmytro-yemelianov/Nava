@@ -11,7 +11,10 @@ impl Messages {
     pub fn break_without_hands(yname: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You can't break {yname} without hands!"),
-            Locale::Uk => format!("Без рук ви не можете зламати {yname}!"),
+            Locale::Uk => format!(
+                "Без рук ви не можете зламати {yname}!",
+                yname = crate::acc(yname)
+            ),
         }
     }
 
@@ -29,7 +32,10 @@ impl Messages {
     pub fn no_strength_to_break(yname: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You don't have the strength to break {yname}!"),
-            Locale::Uk => format!("Вам бракує сили зламати {yname}!"),
+            Locale::Uk => format!(
+                "Вам бракує сили зламати {yname}!",
+                yname = crate::acc(yname)
+            ),
         }
     }
 
@@ -49,7 +55,10 @@ impl Messages {
                 let verb = if fragile { "snap" } else { "break" };
                 format!("Raising {yname} high above your {head}, you {verb} it in two!")
             }
-            Locale::Uk => format!("Піднявши {yname} високо над собою, ви ламаєте навпіл!"),
+            Locale::Uk => format!(
+                "Піднявши {yname} високо над собою, ви ламаєте навпіл!",
+                yname = crate::acc(yname)
+            ),
         }
     }
 

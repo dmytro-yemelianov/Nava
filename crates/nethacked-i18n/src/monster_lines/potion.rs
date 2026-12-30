@@ -197,10 +197,10 @@ impl Messages {
         if locale == Locale::Uk {
             let bottle = capitalize_first(Self::bottle_uk(bottle));
             let where_ = match on {
-                CrashOn::Saddle => format!("сідло ({})", owner(mon, locale)),
-                CrashOn::Head => format!("голову ({name})"),
-                CrashOn::Body => format!("тіло ({name})"),
-                CrashOn::Whole => format!("ціль ({name})"),
+                CrashOn::Saddle => format!("сідло {}", crate::gnt(owner(mon, locale))),
+                CrashOn::Head => format!("голову {name}", name = crate::gnt(&name)),
+                CrashOn::Body => format!("тіло {name}", name = crate::gnt(&name)),
+                CrashOn::Whole => format!("ціль {name}", name = crate::gnt(&name)),
             };
             return format!("{bottle} влучає в {where_} і розлітається на друзки.");
         }

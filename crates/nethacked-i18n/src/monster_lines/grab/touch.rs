@@ -78,7 +78,9 @@ impl Messages {
             (Locale::En, None) => "Some writing vanishes from your head!".into(),
             (Locale::En, Some(w)) => format!("Some writing vanishes from {w} head!"),
             (Locale::Uk, None) => "З вашої голови зникає якийсь напис!".into(),
-            (Locale::Uk, Some(w)) => format!("З голови {w} зникає якийсь напис!"),
+            (Locale::Uk, Some(w)) => {
+                format!("З голови {w} зникає якийсь напис!", w = crate::gnt(w))
+            }
         }
     }
 
@@ -200,7 +202,7 @@ impl Messages {
     pub fn you_eat_brain(whose: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You eat {whose} brain!"),
-            Locale::Uk => format!("Ви з'їдаєте мозок ({whose})!"),
+            Locale::Uk => format!("Ви з'їдаєте мозок {whose}!", whose = crate::gnt(whose)),
         }
     }
 
@@ -292,7 +294,7 @@ impl Messages {
                 let gone = if was_seen { " and disappears" } else { "" };
                 format!("{before}{freaky}{gone}.")
             }
-            (Locale::Uk, Some(n)) => format!("{before} обертається на: {n}."),
+            (Locale::Uk, Some(n)) => format!("{before} обертається на {n}.", n = crate::acc(n)),
             (Locale::Uk, None) if was_seen => format!("{before} химерно змінюється і зникає."),
             (Locale::Uk, None) => format!("{before} химерно змінюється."),
         }
@@ -382,9 +384,12 @@ impl Messages {
             (Locale::En, 0) => format!("A mysterious force prevents you teleporting {who}!"),
             (Locale::En, 1) => format!("{who} resists your magic!"),
             (Locale::En, _) => format!("You are no longer inside {who}!"),
-            (Locale::Uk, 0) => format!("Таємнича сила не дає вам телепортувати: {who}!"),
+            (Locale::Uk, 0) => format!(
+                "Таємнича сила не дає вам телепортувати {who}!",
+                who = crate::acc(who)
+            ),
             (Locale::Uk, 1) => format!("{who} опирається вашій магії!"),
-            (Locale::Uk, _) => format!("Ви вже не всередині: {who}!"),
+            (Locale::Uk, _) => format!("Ви вже не всередині {who}!", who = crate::gnt(who)),
         }
     }
 }

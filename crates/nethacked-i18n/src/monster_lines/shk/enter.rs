@@ -36,7 +36,10 @@ impl Messages {
     pub fn shk_dare_return(plname: &str, shks: &str, shtype: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("\"So, {plname}, you dare return to {shks} {shtype}?!\""),
-            Locale::Uk => format!("«Отже, {plname}, ви насмілились повернутися до {shtype}?!»"),
+            Locale::Uk => format!(
+                "«Отже, {plname}, ви насмілились повернутися до {shtype}?!»",
+                shtype = crate::gnt(shtype)
+            ),
         }
     }
 
@@ -50,7 +53,10 @@ impl Messages {
     ) -> String {
         match locale {
             Locale::En => format!("{shk} seems {angry} over your return to {his} {shtype}!"),
-            Locale::Uk => format!("{shk}, схоже, {angry} через ваше повернення до {shtype}!"),
+            Locale::Uk => format!(
+                "{shk}, схоже, {angry} через ваше повернення до {shtype}!",
+                shtype = crate::gnt(shtype)
+            ),
         }
     }
 
@@ -66,7 +72,10 @@ impl Messages {
     pub fn shk_atmosphere_unwelcoming(shks: &str, shtype: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("The atmosphere at {shks} {shtype} seems unwelcoming."),
-            Locale::Uk => format!("Атмосфера в {shtype} здається неприязною."),
+            Locale::Uk => format!(
+                "Атмосфера в {shtype} здається неприязною.",
+                shtype = crate::loc_(shtype)
+            ),
         }
     }
 
@@ -103,7 +112,10 @@ impl Messages {
             }
             Locale::Uk => {
                 let again = if again { " знову" } else { "" };
-                format!("«{hello}, {plname}! Ласкаво просимо{again} до {shtype} ({shks})!»")
+                format!(
+                    "«{hello}, {plname}! Ласкаво просимо{again} до {shtype} ({shks})!»",
+                    shtype = crate::gnt(shtype)
+                )
             }
         }
     }
@@ -117,7 +129,10 @@ impl Messages {
             }
             Locale::Uk => {
                 let again = if again { " знову" } else { "" };
-                format!("Ви{again} заходите до {shtype} ({shks})!")
+                format!(
+                    "Ви{again} заходите до {shtype} ({shks})!",
+                    shtype = crate::gnt(shtype)
+                )
             }
         }
     }
@@ -142,8 +157,11 @@ impl Messages {
         match (locale, not_upset) {
             (Locale::En, true) => format!("\"Will you please leave your {tool}{s} outside?\""),
             (Locale::En, false) => format!("\"Leave the {tool}{s} outside.\""),
-            (Locale::Uk, true) => format!("«Залиште, будь ласка, {tool}{s} надворі.»"),
-            (Locale::Uk, false) => format!("«Залиште {tool}{s} надворі.»"),
+            (Locale::Uk, true) => format!(
+                "«Залиште, будь ласка, {tool} надворі.»",
+                tool = crate::acc(tool)
+            ),
+            (Locale::Uk, false) => format!("«Залиште {tool} надворі.»", tool = crate::acc(tool)),
         }
     }
 
@@ -160,8 +178,13 @@ impl Messages {
         match (locale, not_upset) {
             (Locale::En, true) => format!("{shk} is hesitant to let you in with your {tool}{s}."),
             (Locale::En, false) => format!("{shk} refuses to let you in with your {tool}{s}."),
-            (Locale::Uk, true) => format!("{shk} вагається, чи впустити вас із {tool}{s}."),
-            (Locale::Uk, false) => format!("{shk} не впускає вас із {tool}{s}."),
+            (Locale::Uk, true) => format!(
+                "{shk} вагається, чи впустити вас із {tool}.",
+                tool = crate::ins(tool)
+            ),
+            (Locale::Uk, false) => {
+                format!("{shk} не впускає вас із {tool}.", tool = crate::ins(tool))
+            }
         }
     }
 
@@ -171,8 +194,13 @@ impl Messages {
         match (locale, not_upset) {
             (Locale::En, true) => format!("\"Will you please leave {steed} outside?\""),
             (Locale::En, false) => format!("\"Leave {steed} outside.\""),
-            (Locale::Uk, true) => format!("«Залиште, будь ласка, {steed} надворі.»"),
-            (Locale::Uk, false) => format!("«Залиште {steed} надворі.»"),
+            (Locale::Uk, true) => format!(
+                "«Залиште, будь ласка, {steed} надворі.»",
+                steed = crate::acc(steed)
+            ),
+            (Locale::Uk, false) => {
+                format!("«Залиште {steed} надворі.»", steed = crate::acc(steed))
+            }
         }
     }
 
@@ -186,8 +214,14 @@ impl Messages {
             (Locale::En, false) => {
                 format!("{shk} refuses to let you in while you're riding {steed}.")
             }
-            (Locale::Uk, true) => format!("{shk} не хоче впускати вас верхи на {steed}."),
-            (Locale::Uk, false) => format!("{shk} не впускає вас верхи на {steed}."),
+            (Locale::Uk, true) => format!(
+                "{shk} не хоче впускати вас верхи на {steed}.",
+                steed = crate::loc_(steed)
+            ),
+            (Locale::Uk, false) => format!(
+                "{shk} не впускає вас верхи на {steed}.",
+                steed = crate::loc_(steed)
+            ),
         }
     }
 

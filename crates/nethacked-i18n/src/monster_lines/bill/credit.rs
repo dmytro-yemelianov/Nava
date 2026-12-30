@@ -103,7 +103,10 @@ impl Messages {
         };
         match locale {
             Locale::En => format!("You {still}owe {shk} {value} {unit}{what}!"),
-            Locale::Uk => format!("Ви {still}винні {shk} {value} {unit}{what}!"),
+            Locale::Uk => format!(
+                "Ви {still}винні {shk} {value} {unit}{what}!",
+                shk = crate::dat(shk)
+            ),
         }
     }
 
@@ -154,7 +157,7 @@ impl Messages {
     pub fn you_owe(shk: &str, delta: i64, unit: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You owe {shk} {delta} {unit}."),
-            Locale::Uk => format!("Ви винні {shk} {delta} {unit}."),
+            Locale::Uk => format!("Ви винні {shk} {delta} {unit}.", shk = crate::dat(shk)),
         }
     }
 }

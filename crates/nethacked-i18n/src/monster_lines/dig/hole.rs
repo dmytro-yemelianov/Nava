@@ -200,7 +200,7 @@ impl Messages {
             (Locale::Uk, true) => {
                 let into = if hole { "діру" } else { "яму" };
                 let what = crate::capitalize_first(surface_nom_uk(surface));
-                format!("{what} осипається в {into}.")
+                format!("{what} осипається в {into}.", into = crate::acc(into))
             }
             (Locale::Uk, false) => {
                 let what = if hole { "діра" } else { "яма" };
@@ -228,7 +228,7 @@ impl Messages {
             Locale::Uk => {
                 let what = crate::capitalize_first(surface_nom_uk(what));
                 let into = if hole { "діру" } else { "яму" };
-                format!("{what} падає в {into}!")
+                format!("{what} падає в {into}!", into = crate::acc(into))
             }
         }
     }

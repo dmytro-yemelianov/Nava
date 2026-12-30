@@ -209,8 +209,11 @@ impl Messages {
                 };
                 let it = if offer.one { "це" } else { "їх" };
                 (
-                    format!("{shk} пропонує{only} {gold} {zm} за {items}"),
-                    format!("{inside}.  Продати {it}?"),
+                    format!(
+                        "{shk} пропонує{only} {gold} {zm} за {items}",
+                        items = crate::acc(items)
+                    ),
+                    format!("{inside}.  Продати {it}?", it = crate::acc(it)),
                 )
             }
         }
@@ -310,7 +313,10 @@ impl Messages {
                 } else {
                     ""
                 };
-                format!("{shk} спритно {over}ловить {the_obj}.")
+                format!(
+                    "{shk} спритно {over}ловить {the_obj}.",
+                    the_obj = crate::acc(the_obj)
+                )
             }
         }
     }

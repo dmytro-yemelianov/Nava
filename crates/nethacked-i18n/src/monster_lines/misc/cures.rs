@@ -156,7 +156,7 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{}.", monverbself(&who, "breath", Some("fire on"), sex)),
-            Locale::Uk => format!("{who} дихає вогнем на {}.", sex.himself(locale)),
+            Locale::Uk => format!("{who} дихає вогнем на {}.", crate::acc(sex.himself(locale))),
         }
     }
 
@@ -173,7 +173,7 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} ignites {obj}."),
-            Locale::Uk => format!("{who} підпалює {obj}."),
+            Locale::Uk => format!("{who} підпалює {obj}.", obj = crate::acc(obj)),
         }
     }
 
@@ -183,7 +183,7 @@ impl Messages {
         let who = capitalize_first(who);
         match locale {
             Locale::En => format!("{who} quaffs a burning {obj}"),
-            Locale::Uk => format!("{who} випиває палаюче: {obj}"),
+            Locale::Uk => format!("{who} випиває {obj}, що палає.", obj = crate::acc(obj)),
         }
     }
 
@@ -215,7 +215,7 @@ impl Messages {
                 "{} slime is burned away!",
                 s_suffix(&monnam_cap(mon, locale))
             ),
-            Locale::Uk => format!("Слиз на {} вигоряє!", mon_nam(mon, locale)),
+            Locale::Uk => format!("Слиз на {} вигоряє!", crate::loc_(mon_nam(mon, locale))),
         }
     }
 }

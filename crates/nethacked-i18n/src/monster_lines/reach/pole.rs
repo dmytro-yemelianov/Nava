@@ -98,7 +98,10 @@ impl Messages {
             (Locale::En, Some(what)) => format!("You uselessly attack {}.", the(what)),
             (Locale::En, None) => "You uselessly attack an unknown obstacle.".into(),
             (Locale::Uk, Some(what)) => {
-                format!("Ви марно атакуєте: {}.", crate::t_explain(what, locale))
+                format!(
+                    "Ви марно атакуєте {}.",
+                    crate::acc(crate::t_explain(what, locale))
+                )
             }
             (Locale::Uk, None) => "Ви марно атакуєте невідому перешкоду.".into(),
         }
@@ -122,7 +125,10 @@ impl Messages {
             (Locale::En, HookEnd::Slices) => format!("The hook slices through the {surface}."),
             (Locale::En, HookEnd::Yanked) => format!("You are yanked toward the {surface}!"),
             (Locale::Uk, HookEnd::Snag) => {
-                format!("Ви підчіплюєте предмет із {}!", surface_to_uk(surface))
+                format!(
+                    "Ви підчіплюєте предмет із {}!",
+                    crate::gnt(surface_to_uk(surface))
+                )
             }
             (Locale::Uk, HookEnd::Slices) => {
                 let through = match surface {
@@ -131,10 +137,16 @@ impl Messages {
                     "air bubble" => "бульбашку повітря",
                     _ => surface_onto_uk(surface),
                 };
-                format!("Гак проходить крізь {through}.")
+                format!(
+                    "Гак проходить крізь {through}.",
+                    through = crate::acc(through)
+                )
             }
             (Locale::Uk, HookEnd::Yanked) => {
-                format!("Вас ривком тягне до {}!", surface_to_uk(surface))
+                format!(
+                    "Вас ривком тягне до {}!",
+                    crate::gnt(surface_to_uk(surface))
+                )
             }
         }
     }
@@ -144,7 +156,7 @@ impl Messages {
         let who = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("You pull in {who}!"),
-            Locale::Uk => format!("Ви підтягуєте до себе: {who}!"),
+            Locale::Uk => format!("Ви підтягуєте до себе {who}!", who = crate::acc(&who)),
         }
     }
 }

@@ -102,7 +102,7 @@ impl Messages {
             (Locale::Uk, CantUntrap::Strained) => "Ви надто навантажені для цього.".into(),
             (Locale::Uk, CantUntrap::NoHands) => "І як саме ви збираєтеся це зробити?".into(),
             (Locale::Uk, CantUntrap::LetGo(who)) => {
-                format!("Спершу доведеться відпустити: {who}.")
+                format!("Спершу доведеться відпустити {who}.", who = crate::acc(who))
             }
             (Locale::Uk, CantUntrap::Busy(hands)) => {
                 format!("Ваші {}, здається, зайняті.", parts_uk(hands))
@@ -183,7 +183,10 @@ impl Messages {
     pub fn unable_to_reach_trap(trap: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You are unable to reach the {trap}!"),
-            Locale::Uk => format!("Ви не можете дістатися: {}!", t_explain(trap, locale)),
+            Locale::Uk => format!(
+                "Ви не можете дістатися {}!",
+                crate::gnt(t_explain(trap, locale))
+            ),
         }
     }
 
@@ -215,8 +218,8 @@ impl Messages {
             Locale::Uk => {
                 let trap = capitalize_first(&t_explain(trap, locale));
                 match web {
-                    true => format!("{trap}: важко прибрати."),
-                    false => format!("{trap}: важко знешкодити."),
+                    true => format!("{trap} важко прибрати.", trap = crate::acc(&trap)),
+                    false => format!("{trap} важко знешкодити.", trap = crate::acc(&trap)),
                 }
             }
         }
@@ -253,7 +256,11 @@ impl Messages {
                 } else {
                     "з капкана"
                 };
-                format!("Ви визволяєте {trap}: {who}.")
+                format!(
+                    "Ви визволяєте {who} з {trap}.",
+                    who = crate::acc(who),
+                    trap = crate::gnt(trap)
+                )
             }
         }
     }

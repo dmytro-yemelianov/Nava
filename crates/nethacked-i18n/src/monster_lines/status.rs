@@ -214,7 +214,7 @@ fn note(note: &StatusNote, locale: Locale) -> String {
         DigestedBy(who) => format!(", вас перетравлює {who}"),
         EngulfedBy(who) => format!(", вас поглинає {who}"),
         HeldBy(who) => format!(", вас тримає {who}"),
-        Holding(who) => format!(", ви тримаєте: {who}"),
+        Holding(who) => format!(", ви тримаєте {who}", who = crate::acc(who)),
         Cloud(poison) => Messages::in_a_cloud(*poison, locale).into(),
         plain => plain_note(plain, locale).into(),
     }

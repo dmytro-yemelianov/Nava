@@ -166,7 +166,10 @@ impl Messages {
     pub fn box_destroyed(the_box: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("In fact, you've totally destroyed {the_box}."),
-            Locale::Uk => format!("Насправді ви вщент розтрощили: {the_box}."),
+            Locale::Uk => format!(
+                "Насправді ви вщент розтрощили: {the_box}.",
+                the_box = crate::acc(the_box)
+            ),
         }
     }
 
@@ -254,7 +257,10 @@ impl Messages {
     pub fn no_hands_to_hold(tool: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You can't hold {tool} -- you have no hands!"),
-            Locale::Uk => format!("Ви не можете тримати {tool}: у вас немає рук!"),
+            Locale::Uk => format!(
+                "Ви не можете тримати {tool}: у вас немає рук!",
+                tool = crate::acc(tool)
+            ),
         }
     }
 
@@ -263,8 +269,11 @@ impl Messages {
         match (locale, card) {
             (Locale::En, true) => format!("You can't unlock {mon}."),
             (Locale::En, false) => format!("You can't lock or unlock {mon}."),
-            (Locale::Uk, true) => format!("Ви не можете відімкнути: {mon}."),
-            (Locale::Uk, false) => format!("Ви не можете ні замкнути, ні відімкнути: {mon}."),
+            (Locale::Uk, true) => format!("Ви не можете відімкнути {mon}.", mon = crate::acc(mon)),
+            (Locale::Uk, false) => format!(
+                "Ви не можете ні замкнути, ні відімкнути {mon}.",
+                mon = crate::acc(mon)
+            ),
         }
     }
 
@@ -308,7 +317,7 @@ impl Messages {
     pub fn would_melt(tool: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Doing that would probably melt {tool}."),
-            Locale::Uk => format!("Це, певно, розплавило б: {tool}."),
+            Locale::Uk => format!("Це, певно, розплавило б {tool}.", tool = crate::acc(tool)),
         }
     }
 
@@ -316,7 +325,10 @@ impl Messages {
     pub fn cannot_reach_from_up_here(the_box: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You can't reach {the_box} from up here."),
-            Locale::Uk => format!("Згори вам не дістати: {the_box}."),
+            Locale::Uk => format!(
+                "Згори вам не дістати {the_box}.",
+                the_box = crate::gnt(the_box)
+            ),
         }
     }
 
@@ -380,7 +392,10 @@ impl Messages {
     pub fn cannot_fix_lock(tool: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You can't fix its broken lock with {tool}."),
-            Locale::Uk => format!("Цим зламаного замка не полагодити: {tool}."),
+            Locale::Uk => format!(
+                "{tool} зламаного замка не полагодити.",
+                tool = crate::ins(tool)
+            ),
         }
     }
 
@@ -389,7 +404,7 @@ impl Messages {
     pub fn cannot_do_that_with(tool: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You can't do that with {}.", an(tool)),
-            Locale::Uk => format!("Цим так не зробити: {tool}."),
+            Locale::Uk => format!("{tool} так не зробити.", tool = crate::ins(tool)),
         }
     }
 
@@ -413,7 +428,7 @@ impl Messages {
     pub fn would_not_appreciate_that(mon: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("I don't think {mon} would appreciate that."),
-            Locale::Uk => format!("Навряд чи це сподобається: {mon}."),
+            Locale::Uk => format!("Навряд чи це сподобається {mon}.", mon = crate::dat(mon)),
         }
     }
 
@@ -464,8 +479,14 @@ impl Messages {
         match (locale, blade) {
             (Locale::En, true) => format!("You force {weapon} into a crack and pry."),
             (Locale::En, false) => format!("You start bashing it with {weapon}."),
-            (Locale::Uk, true) => format!("Ви вганяєте в щілину {weapon} й підважуєте."),
-            (Locale::Uk, false) => format!("Ви починаєте гатити по ньому ({weapon})."),
+            (Locale::Uk, true) => format!(
+                "Ви вганяєте в щілину {weapon} й підважуєте.",
+                weapon = crate::acc(weapon)
+            ),
+            (Locale::Uk, false) => format!(
+                "Ви починаєте гатити по ньому {weapon}.",
+                weapon = crate::ins(weapon)
+            ),
         }
     }
 }

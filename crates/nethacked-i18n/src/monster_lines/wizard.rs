@@ -165,7 +165,10 @@ impl Messages {
         let who = mon_nam(worm, locale);
         match locale {
             Locale::En => format!("You cut part of the tail off of {who}."),
-            Locale::Uk => format!("Ви відтинаєте частину хвоста: {who}."),
+            Locale::Uk => format!(
+                "Ви відтинаєте частину хвоста {who}.",
+                who = crate::gnt(&who)
+            ),
         }
     }
 
@@ -174,7 +177,7 @@ impl Messages {
         let who = monnam_cap(worm, locale);
         match locale {
             Locale::En => format!("{who} is cut in half."),
-            Locale::Uk => format!("{who}: розрубано навпіл."),
+            Locale::Uk => format!("{who} розрубано навпіл.", who = crate::acc(&who)),
         }
     }
 
@@ -183,7 +186,7 @@ impl Messages {
         let who = mon_nam(worm, locale);
         match locale {
             Locale::En => format!("You cut {who} in half."),
-            Locale::Uk => format!("Ви розрубуєте навпіл: {who}."),
+            Locale::Uk => format!("Ви розрубуєте навпіл {who}.", who = crate::acc(&who)),
         }
     }
 

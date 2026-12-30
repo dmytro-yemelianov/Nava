@@ -267,8 +267,10 @@ impl Messages {
         match (locale, big) {
             (Locale::En, false) => format!("{who} catches {obj}."),
             (Locale::En, true) => format!("{who} catches {obj}, or vice versa!"),
-            (Locale::Uk, false) => format!("{who} ловить {obj}."),
-            (Locale::Uk, true) => format!("{who} ловить {obj}, чи навпаки!"),
+            (Locale::Uk, false) => format!("{who} ловить {obj}.", obj = crate::acc(obj)),
+            (Locale::Uk, true) => {
+                format!("{who} ловить {obj}, чи навпаки!", obj = crate::acc(obj))
+            }
         }
     }
 
@@ -397,7 +399,7 @@ impl Messages {
     pub fn you_feel_worried_about(pet: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You feel worried about {pet}."),
-            Locale::Uk => format!("Ви непокоїтеся за {pet}."),
+            Locale::Uk => format!("Ви непокоїтеся за {pet}.", pet = crate::acc(pet)),
         }
     }
 
@@ -421,7 +423,10 @@ impl Messages {
             Locale::Uk => {
                 let onto = if over { "над" } else { "на" };
                 let what = what.unwrap_or("щось");
-                format!("{who} неохоче {verb} {onto} {what}.")
+                format!(
+                    "{who} неохоче {verb} {onto} {what}.",
+                    what = crate::acc(what)
+                )
             }
         }
     }

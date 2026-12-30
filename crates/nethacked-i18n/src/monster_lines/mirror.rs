@@ -111,7 +111,7 @@ impl Messages {
     pub fn reflect_insides(whose: &str, stomach: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You reflect {} {stomach}.", s_suffix(whose)),
-            Locale::Uk => format!("Ви відбиваєте нутрощі: {whose}."),
+            Locale::Uk => format!("Ви відбиваєте нутрощі: {whose}.", whose = crate::gnt(whose)),
         }
     }
 
@@ -136,7 +136,7 @@ impl Messages {
             Locale::En => format!("You reflect the {what}."),
             Locale::Uk => format!(
                 "Дзеркало дістає лише до {}.",
-                crate::monster_lines::dig::reach_uk(what)
+                crate::gnt(crate::monster_lines::dig::reach_uk(what))
             ),
         }
     }
@@ -144,7 +144,10 @@ impl Messages {
     pub fn too_tired_to_look(who: &str, mirror: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{who} is too tired to look at your {mirror}."),
-            Locale::Uk => format!("{who} надто втомлено, щоб дивитися на ваше: {mirror}."),
+            Locale::Uk => format!(
+                "{who} надто втомлено, щоб дивитися на ваше: {mirror}.",
+                mirror = crate::acc(mirror)
+            ),
         }
     }
 
@@ -158,7 +161,10 @@ impl Messages {
     pub fn fails_to_notice(who: &str, mirror: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{who} fails to notice your {mirror}."),
-            Locale::Uk => format!("{who} не помічає ваше: {mirror}."),
+            Locale::Uk => format!(
+                "{who} не помічає ваше: {mirror}.",
+                mirror = crate::gnt(mirror)
+            ),
         }
     }
 
@@ -207,7 +213,10 @@ impl Messages {
                 let line = monverbself(who, "admire", None, sex);
                 format!("{line} in your {mirror}.")
             }
-            Locale::Uk => format!("{who} милується собою, а ви тримаєте {mirror}."),
+            Locale::Uk => format!(
+                "{who} милується собою, а ви тримаєте {mirror}.",
+                mirror = crate::acc(mirror)
+            ),
         }
     }
 
@@ -222,14 +231,17 @@ impl Messages {
     pub fn steals_your_mirror(mirror: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("It steals your {mirror}!"),
-            Locale::Uk => format!("Воно краде у вас {mirror}!"),
+            Locale::Uk => format!("Воно краде у вас {mirror}!", mirror = crate::acc(mirror)),
         }
     }
 
     pub fn no_obvious_reaction(whom: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You discern no obvious reaction from {whom}."),
-            Locale::Uk => format!("Ви не помічаєте, щоб реагувало: {whom}."),
+            Locale::Uk => format!(
+                "Ви не помічаєте жодної реакції від {whom}.",
+                whom = crate::gnt(whom)
+            ),
         }
     }
 

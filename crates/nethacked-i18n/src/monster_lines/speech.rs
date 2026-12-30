@@ -58,7 +58,10 @@ impl Messages {
     pub fn you_fracture(shk: &str, what: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You fracture {} {what}.", s_suffix(shk)),
-            Locale::Uk => format!("Ви розколюєте {what} (власність: {shk})."),
+            Locale::Uk => format!(
+                "Ви розколюєте {what} (власність: {shk}).",
+                what = crate::acc(what)
+            ),
         }
     }
 

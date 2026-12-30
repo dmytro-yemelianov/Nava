@@ -179,7 +179,7 @@ impl Messages {
             (Locale::En, false) => format!("You find {}.", an(trap)),
             (Locale::Uk, _) => {
                 let end = if sure { '!' } else { '.' };
-                format!("Ви знаходите {}{end}", t_explain(trap, locale))
+                format!("Ви знаходите {}{end}", crate::acc(t_explain(trap, locale)))
             }
         }
     }

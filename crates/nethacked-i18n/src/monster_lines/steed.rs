@@ -125,11 +125,13 @@ impl Messages {
             (Locale::En, TakenOff(saddle, who)) => format!("You take {saddle} off of {who}."),
             (Locale::Uk, Yourself) => "Осідлати себе?  Дуже смішно...".into(),
             (Locale::Uk, NeedsNoOther(who)) => format!("{who} вже має сідло."),
-            (Locale::Uk, Touch(who)) => format!("Ви торкаєтеся: {who}."),
+            (Locale::Uk, Touch(who)) => format!("Ви торкаєтеся {who}.", who = crate::gnt(who)),
             (Locale::Uk, Shame) => "Як вам не соромно!".into(),
             (Locale::Uk, WouldMind(who)) => format!("Гадаю, {who} буде проти."),
             (Locale::Uk, NoSuchCreature) => "Таку істоту не осідлати.".into(),
-            (Locale::Uk, PutOn(who)) => format!("Ви кладете сідло на спину: {who}."),
+            (Locale::Uk, PutOn(who)) => {
+                format!("Ви кладете сідло на спину {who}.", who = crate::gnt(who))
+            }
             (Locale::Uk, Resists { who, leash: false }) => format!("{who} опирається!"),
             (Locale::Uk, Resists { who, leash: true }) => {
                 format!("{who} опирається, і повідець спадає!")
@@ -141,7 +143,10 @@ impl Messages {
                 format!("Не виходить.  Сідло наче прилипло; його носить {who}.")
             }
             (Locale::Uk, TakenOff(saddle, who)) => {
-                format!("Ви знімаєте {saddle}; його носив скакун: {who}.")
+                format!(
+                    "Ви знімаєте {saddle}; його носив скакун: {who}.",
+                    saddle = crate::acc(saddle)
+                )
             }
         }
     }
@@ -182,7 +187,7 @@ impl Messages {
             (Locale::Uk, Stirs(he)) => format!("{} ворушиться.", capitalize_first(he)),
             (Locale::Uk, NoResponse(he)) => format!("{} не реагує.", capitalize_first(he)),
             (Locale::Uk, Rouses(he, _)) => format!("{} прокидається!", capitalize_first(he)),
-            (Locale::Uk, Kicked(who)) => format!("Ви копаєте: {who}."),
+            (Locale::Uk, Kicked(who)) => format!("Ви копаєте ногою {who}.", who = crate::acc(who)),
             (Locale::Uk, Gallops(who)) => format!("{who} переходить у галоп!"),
         }
     }
@@ -232,7 +237,7 @@ fn mount_en(line: MountLine) -> String {
 fn mount_uk(line: MountLine) -> String {
     use MountLine::*;
     match line {
-        Already(who) => format!("Ви вже верхи; ваш скакун: {who}."),
+        Already(who) => format!("Ви вже верхи; ваш скакун — {who}."),
         DesignatedDriver => "Може, вам краще знайти тверезого водія.".into(),
         WontFit => "Ви не вміститеся в сідлі.".into(),
         Burdened => "З такою ношею цього не зробити.".into(),
@@ -243,7 +248,7 @@ fn mount_uk(line: MountLine) -> String {
         Trapped(who, _, trap) => format!("Не сісти верхи: {who} у пастці ({trap})."),
         UnderWater(water) => water.line_uk("Під водою на такій істоті не поїдеш."),
         NoSuchCreature => "На такій істоті не поїдеш.".into(),
-        CannotReach(who) => format!("Вам не дотягтися: {who}."),
+        CannotReach(who) => format!("Вам не дотягтися до {who}.", who = crate::gnt(who)),
         StiffArmor { rusty, .. } => {
             let how = if rusty {
                 "іржавий"
@@ -253,9 +258,12 @@ fn mount_uk(line: MountLine) -> String {
             format!("Ваш {how} обладунок не гнеться, верхи не сісти.")
         }
         SlipsAway(who) => format!("{who} вислизає від вас."),
-        Slip(who) => format!("Ви зісковзуєте, намагаючись сісти верхи: {who}."),
+        Slip(who) => format!(
+            "Ви зісковзуєте, намагаючись сісти верхи на {who}.",
+            who = crate::acc(who)
+        ),
         FloatsUp(who) => format!("{who} чарівним чином здіймається вгору!"),
-        Mounted(who) => format!("Ви сідаєте верхи: {who}."),
+        Mounted(who) => format!("Ви сідаєте верхи на {who}.", who = crate::acc(who)),
         TakeFlight(who) => format!("Ви та {who} разом злітаєте."),
         NotStealthy => "Ви вже не рухаєтеся нечутно.".into(),
     }
@@ -297,7 +305,10 @@ fn dismount_uk(line: DismountLine) -> String {
     match line {
         Thrown(who) => format!("{who} скидає вас!"),
         OffOf(_, who) => format!("Ви падаєте зі скакуна: {who}!"),
-        NoLongerRide(who) => format!("Ви більше не можете їздити верхи: {who}."),
+        NoLongerRide(who) => format!(
+            "Ви більше не можете їздити верхи на {who}.",
+            who = crate::loc_(who)
+        ),
         Cursed { known: true } => "Не виходить.  Сідло прокляте.".into(),
         Cursed { known: false } => "Не виходить.  Сідло, здається, прокляте.".into(),
         NowhereToStand => "Не виходить.  Вам нема де стати.".into(),
@@ -306,10 +317,10 @@ fn dismount_uk(line: DismountLine) -> String {
             format!("Ви мандрували підземеллям на безіменному скакуні: {what}.")
         }
         OutOfRain => "Приємно було сховатися від дощу.".into(),
-        Dismounted(who) => format!("Ви злазите зі скакуна: {who}."),
+        Dismounted(who) => format!("Ви злазите з {who}.", who = crate::gnt(who)),
         LessNoisy => "Тепер від вас наче менше шуму.".into(),
         FallsInto(who, _) => format!("{who} падає у воду!"),
         PulledIntoLava(who, lava) => lava.line_uk(format!("{who} тоне в лаві!")),
-        Adjust { who, .. } => format!("Ви вмощуєтеся в сідлі: {who}."),
+        Adjust { who, .. } => format!("Ви вмощуєтеся в сідлі на {who}.", who = crate::loc_(who)),
     }
 }
