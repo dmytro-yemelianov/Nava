@@ -109,3 +109,15 @@ fn the_documented_table_is_the_originals_values() {
     let exported: toml::Table = toml::from_str(&vanilla_pack_files().0["mechanics.toml"]).unwrap();
     assert_eq!(documented, exported);
 }
+
+#[test]
+fn a_diff_names_the_numbers_that_a_pack_changes() {
+    let (built, _) = build_from_files(&pack("[prayer]\ntimeout_at_start = 600\n")).unwrap();
+    let diffs = nethacked_pack::diff(&Ruleset::vanilla(), &built.ruleset);
+    let changed: Vec<_> = diffs
+        .iter()
+        .filter(|d| d.table == "mechanics")
+        .map(|d| (d.entry.as_str(), d.field.as_str()))
+        .collect();
+    assert_eq!(changed, [("prayer", "timeout_at_start")]);
+}

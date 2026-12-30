@@ -214,7 +214,7 @@ fn is_default<T: Default + PartialEq>(group: &T) -> bool {
 }
 
 /// The numbers of `mechanics.toml`, in groups. A group with the original's values is not written.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(default, deny_unknown_fields)]
 pub struct MechanicsSection {

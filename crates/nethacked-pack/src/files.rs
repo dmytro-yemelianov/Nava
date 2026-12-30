@@ -297,7 +297,7 @@ pub fn vanilla_pack_files() -> PackFiles {
         "roles.toml".into(),
         toml::to_string_pretty(&roles).expect("roles toml"),
     );
-    let mechanics = MechanicsToml::from(vanilla.mechanics);
+    let mechanics = MechanicsToml::from(vanilla.mechanics.clone());
     m.insert(
         "mechanics.toml".into(),
         toml::to_string_pretty(&mechanics).expect("mechanics toml"),
