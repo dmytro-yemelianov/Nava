@@ -1,5 +1,6 @@
 //! Owned game definition types, vanilla ruleset generator, and indexed accessors.
 
+mod reference;
 mod species;
 
 use crate::fast_hash::FastMap;
@@ -23,6 +24,7 @@ pub use crate::roles::{quest_enemies, role_monster};
 use crate::roles::{CharacterConfig, RaceId, RoleId, RACES, ROLES};
 
 pub use crate::monster_def::MonsterDef;
+pub use reference::RulesetRef;
 
 /// Owned definition of armor slot and base AC.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -277,32 +279,6 @@ pub struct PackManifest {
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(deny_unknown_fields)]
 pub struct MechanicsSection {}
-
-/// Reference and integrity hash for a ruleset.
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-#[serde(deny_unknown_fields)]
-pub struct RulesetRef {
-    pub id: String,
-    pub version: String,
-    pub hash: String,
-}
-
-impl RulesetRef {
-    pub fn vanilla() -> Self {
-        Self {
-            id: "vanilla".to_string(),
-            version: env!("CARGO_PKG_VERSION").to_string(),
-            hash: "vanilla".to_string(),
-        }
-    }
-}
-
-impl Default for RulesetRef {
-    fn default() -> Self {
-        Self::vanilla()
-    }
-}
 
 #[derive(Debug, Clone, Default)]
 struct RulesetIndex {
