@@ -188,6 +188,7 @@ async function main() {
     files['monsters.toml'] = '# [[monster]]\n# name = "jackal"\n# level = 3\n';
     files['items.toml'] = '# [[item]]\n# name = "leather armor"\n# cost = 10\n';
     files['roles.toml'] = '# [[role]]\n# name = "Valkyrie"\n# base_hp = 20\n';
+    files['mechanics.toml'] = '# [prices]\n# offered = { num = 1, den = 3 }\n\n# [prayer]\n# timeout_at_start = 600\n';
     state.key = 'new';
     state.sources = files;
     state.pack = state.wasm.WasmPack.fromFiles(JSON.stringify(files));
