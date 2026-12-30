@@ -15,6 +15,10 @@ on:
 permissions:
   contents: read
 
+env:
+  # No symbol tables in the released programs; a panic still says its message and place.
+  CARGO_PROFILE_RELEASE_STRIP: symbols
+
 concurrency:
   group: release-${{ github.ref }}
 
