@@ -134,14 +134,14 @@ fn low_boots_come_off_as_shoes() {
 }
 
 #[test]
-fn ukrainian_wear_lines_name_the_item_after_a_colon() {
+fn ukrainian_wear_lines_name_the_item_in_its_case() {
     let mut w = naked();
     w.set_locale(Locale::Uk);
     let shirt = carry(&mut w, K::T_SHIRT);
     let on = act_and_finish(&mut w, ActionAst::Wear, shirt);
-    assert_eq!(on, ["Тепер ви носите: футболка."]);
+    assert_eq!(on, ["Тепер ви носите футболку."]);
     let off = act_and_finish(&mut w, ActionAst::TakeOff, shirt);
-    assert_eq!(off, ["Ви носили: футболка +0 (непрокляте)."]);
+    assert_eq!(off, ["Ви носили футболку +0 (непроклята)."]);
 }
 
 /// A helmet and leather armor worn, a newt beside the hero, `A` on both:

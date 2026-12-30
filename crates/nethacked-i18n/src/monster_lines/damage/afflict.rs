@@ -74,7 +74,10 @@ impl Messages {
                 "The poison doesn't seem to affect {}.",
                 mon_nam(mdef, locale)
             ),
-            Locale::Uk => format!("Отрута, здається, не діє на {}.", mon_nam(mdef, locale)),
+            Locale::Uk => format!(
+                "Отрута, здається, не діє на {}.",
+                crate::acc(mon_nam(mdef, locale))
+            ),
         }
     }
 
@@ -121,7 +124,7 @@ impl Messages {
             (Locale::En, None) => format!("{who} is blinded."),
             (Locale::En, Some(by)) => format!("{who} is blinded by {} radiance.", s_suffix(&by)),
             (Locale::Uk, None) => format!("{who} осліплює."),
-            (Locale::Uk, Some(by)) => format!("{who} осліплює сяйво {by}."),
+            (Locale::Uk, Some(by)) => format!("{who} осліплює сяйво {by}.", who = crate::acc(&who)),
         }
     }
 
@@ -138,7 +141,7 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} is frozen by you!"),
-            Locale::Uk => format!("Ви заморожуєте: {who}!"),
+            Locale::Uk => format!("Ви заморожуєте {who}!", who = crate::acc(&who)),
         }
     }
 
@@ -156,7 +159,7 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} is put to sleep by you!"),
-            Locale::Uk => format!("Ви присипляєте: {who}!"),
+            Locale::Uk => format!("Ви присипляєте {who}!", who = crate::acc(&who)),
         }
     }
 
@@ -182,7 +185,7 @@ impl Messages {
         let who = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("You turn {who} into slime."),
-            Locale::Uk => format!("Ви перетворюєте {who} на слиз."),
+            Locale::Uk => format!("Ви перетворюєте {who} на слиз.", who = crate::acc(&who)),
         }
     }
 
@@ -238,7 +241,7 @@ impl Messages {
         let who = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("{hear} a cough from {who}!"),
-            Locale::Uk => format!("{hear} кашель ({who})!"),
+            Locale::Uk => format!("{hear} кашель {who}!", who = crate::gnt(&who)),
         }
     }
 
@@ -255,7 +258,7 @@ impl Messages {
         let who = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("{hear} {} hissing!", s_suffix(&who)),
-            Locale::Uk => format!("{hear} шипіння ({who})!"),
+            Locale::Uk => format!("{hear} шипіння {who}!", who = crate::gnt(&who)),
         }
     }
 
@@ -332,8 +335,8 @@ impl Messages {
             (Locale::Uk, 4) => format!("Ви трохи {what}."),
             (Locale::Uk, 3) => "Ваші кінцівки стають слизькими.".to_string(),
             (Locale::Uk, 2) => "Ваша шкіра починає злазити.".to_string(),
-            (Locale::Uk, 1) => format!("Ви перетворюєтеся на {what}."),
-            (Locale::Uk, _) => format!("Ви стали: {what}."),
+            (Locale::Uk, 1) => format!("Ви перетворюєтеся на {what}.", what = crate::acc(what)),
+            (Locale::Uk, _) => format!("Тепер ви — {what}."),
         };
         match (locale, extremities) {
             (Locale::En, true) => t.replacen("limbs", "extremities", 1),

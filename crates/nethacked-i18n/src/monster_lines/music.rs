@@ -63,7 +63,7 @@ impl Messages {
         pick(
             locale,
             format!("You are incapable of playing {instr}."),
-            format!("Ви не здатні грати на цьому: {instr}."),
+            format!("Ви не здатні грати на {instr}.", instr = crate::loc_(instr)),
         )
     }
 
@@ -74,12 +74,15 @@ impl Messages {
             false => pick(
                 locale,
                 format!("You extract a strange sound from {instr}!"),
-                format!("Ви видобуваєте дивний звук: {instr}!"),
+                format!(
+                    "Ви видобуваєте дивний звук із {instr}!",
+                    instr = crate::gnt(instr)
+                ),
             ),
             true => pick(
                 locale,
                 format!("You can feel {instr} emitting vibrations."),
-                format!("Ви відчуваєте вібрації: {instr}."),
+                format!("Ви відчуваєте, як вібрує {instr}."),
             ),
         }
     }

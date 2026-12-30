@@ -104,7 +104,9 @@ impl Hides<'_> {
             (_, Self::No) => String::new(),
             (Locale::En, Self::Under(verb, what)) => format!(" and {verb} under {what}"),
             (Locale::En, Self::Vanishes) => " and vanish".into(),
-            (Locale::Uk, Self::Under(verb, what)) => format!(" і {verb} під: {what}"),
+            (Locale::Uk, Self::Under(verb, what)) => {
+                format!(" і {verb} під {what}", what = crate::acc(what))
+            }
             (Locale::Uk, Self::Vanishes) => " і зникає".into(),
         }
     }
@@ -260,9 +262,11 @@ impl Messages {
             (Locale::En, TrapWork::Resume) => format!("You resume setting {whose}{trap}."),
             (Locale::En, TrapWork::Begin) => format!("You begin setting {whose}{trap}."),
             (Locale::Uk, TrapWork::Resume) => {
-                format!("Ви далі ставите {}.", trap_uk(trap))
+                format!("Ви далі ставите {}.", crate::acc(trap_uk(trap)))
             }
-            (Locale::Uk, TrapWork::Begin) => format!("Ви починаєте ставити {}.", trap_uk(trap)),
+            (Locale::Uk, TrapWork::Begin) => {
+                format!("Ви починаєте ставити {}.", crate::acc(trap_uk(trap)))
+            }
         }
     }
 
@@ -279,7 +283,7 @@ impl Messages {
     pub fn continue_attempt(trap: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Continue your attempt to set the {trap}?"),
-            Locale::Uk => format!("Далі намагатися поставити {}?", trap_uk(trap)),
+            Locale::Uk => format!("Далі намагатися поставити {}?", crate::acc(trap_uk(trap))),
         }
     }
 
@@ -287,7 +291,7 @@ impl Messages {
     pub fn you_drop_the_trap(trap: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You drop the {trap}!"),
-            Locale::Uk => format!("Ви впускаєте {}!", trap_uk(trap)),
+            Locale::Uk => format!("Ви впускаєте {}!", crate::acc(trap_uk(trap))),
         }
     }
 
@@ -295,7 +299,7 @@ impl Messages {
     pub fn you_finish_arming(trap: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You finish arming the {trap}."),
-            Locale::Uk => format!("Ви споряджаєте {}.", trap_uk(trap)),
+            Locale::Uk => format!("Ви споряджаєте {}.", crate::acc(trap_uk(trap))),
         }
     }
 

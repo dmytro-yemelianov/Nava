@@ -429,11 +429,11 @@ fn what_stands_by_the_part_agrees_with_it() {
     );
     assert_eq!(
         Messages::pulled_from_your("Книга", "is", ("hand", false), UK),
-        "Книга вириває з вашої руки!"
+        "Книга виривається з вашої руки!"
     );
     assert_eq!(
         Messages::pulled_from_your("Книга", "is", ("grasp", false), UK),
-        "Книга вириває з вашої хватки!"
+        "Книга виривається з вашої хватки!"
     );
     assert_eq!(
         Messages::face_feels_clean("front", UK),

@@ -231,9 +231,9 @@ fn a_blind_hero_does_not_see_the_saddle_she_kills() {
 #[test]
 fn the_line_of_a_kill_in_ukrainian() {
     for (name, sight, want) in [
-        ("jackal", seen as Sight, "Ви вбиваєте: шакал!"),
-        ("jackal", blind, "Ви вбиваєте: щось!"),
-        ("skeleton", seen, "Ви знищуєте: скелет!"),
+        ("jackal", seen as Sight, "Ви вбиваєте шакала!"),
+        ("jackal", blind, "Ви вбиваєте щось!"),
+        ("skeleton", seen, "Ви знищуєте скелета!"),
     ] {
         let (mut w, mon) = prey(name, 2);
         w.set_locale(Locale::Uk);

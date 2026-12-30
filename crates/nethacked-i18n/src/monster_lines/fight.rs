@@ -38,8 +38,13 @@ impl Messages {
         let (who, whom) = (monnam_cap(magr, locale), mon_nam(mdef, locale));
         match (locale, rider) {
             (Locale::En, _) => format!("{who} moves {whom} out of {} way!", whose_way(sex, rider)),
-            (Locale::Uk, false) => format!("{who} відсуває {whom} зі свого шляху!"),
-            (Locale::Uk, true) => format!("{who} відсуває {whom} з дороги!"),
+            (Locale::Uk, false) => format!(
+                "{who} відсуває {whom} зі свого шляху!",
+                whom = crate::acc(&whom)
+            ),
+            (Locale::Uk, true) => {
+                format!("{who} відсуває {whom} з дороги!", whom = crate::acc(&whom))
+            }
         }
     }
 
@@ -60,8 +65,14 @@ impl Messages {
                     whose_way(sex, rider)
                 )
             }
-            (Locale::Uk, false) => format!("{who} намагається відсунути {whom} зі свого шляху."),
-            (Locale::Uk, true) => format!("{who} намагається відсунути {whom} з дороги."),
+            (Locale::Uk, false) => format!(
+                "{who} намагається відсунути {whom} зі свого шляху.",
+                whom = crate::acc(&whom)
+            ),
+            (Locale::Uk, true) => format!(
+                "{who} намагається відсунути {whom} з дороги.",
+                whom = crate::acc(&whom)
+            ),
         }
     }
 
@@ -162,7 +173,7 @@ impl Messages {
     pub fn really_attack(name: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Really attack {name}?"),
-            Locale::Uk => format!("Справді атакувати: {name}?"),
+            Locale::Uk => format!("Справді атакувати {name}?", name = crate::acc(name)),
         }
     }
 
@@ -240,7 +251,7 @@ impl Messages {
     pub fn find_monster(name: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You find {name}."),
-            Locale::Uk => format!("Ви знаходите: {name}."),
+            Locale::Uk => format!("Ви знаходите {name}.", name = crate::acc(name)),
         }
     }
 
@@ -263,9 +274,14 @@ impl Messages {
             (Locale::Uk, Futile::Nothing { solid: false }) => "Ви атакуєте порожнечу.".into(),
             (Locale::Uk, Futile::Nothing { solid: true }) => "Ви марно атакуєте порожнечу.".into(),
             (Locale::Uk, Futile::AirBubble) => "Ви атакуєте бульбашку повітря.".into(),
-            (Locale::Uk, Futile::Object(name)) => format!("Ви марно атакуєте: {name}."),
+            (Locale::Uk, Futile::Object(name)) => {
+                format!("Ви марно атакуєте {name}.", name = crate::acc(name))
+            }
             (Locale::Uk, Futile::Terrain(expl)) => {
-                format!("Ви марно атакуєте: {}.", crate::t_explain(expl, locale))
+                format!(
+                    "Ви марно атакуєте {}.",
+                    crate::acc(crate::t_explain(expl, locale))
+                )
             }
             (Locale::Uk, Futile::Unknown) => "Ви марно атакуєте невідому перешкоду.".into(),
         }

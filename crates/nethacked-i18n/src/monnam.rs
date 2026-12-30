@@ -212,7 +212,9 @@ impl Parts<'_> {
                 format!("{name} the {invisible}{}", self.pm_name)
             }
             Locale::Uk if self.invisible => {
-                format!("{name} ({}, невидиме)", tn(self.pm_name, locale))
+                let kind = tn(self.pm_name, locale);
+                let unseen = crate::declension::agreeing("невидимий", &kind, false);
+                format!("{name} ({kind}, {unseen})")
             }
             Locale::Uk => format!("{name} ({})", tn(self.pm_name, locale)),
         }
@@ -280,8 +282,7 @@ impl Parts<'_> {
         }
     }
 
-    /// Without articles; the gender of a name is not known here, so what
-    /// state a monster is in stands behind the name in the neuter.
+    /// Without articles; a monster's state stands behind the name and agrees.
     fn ukrainian(&self) -> String {
         let (view, loc) = (self.view, Locale::Uk);
         let pm_name = tn(self.pm_name, loc);
@@ -289,7 +290,10 @@ impl Parts<'_> {
             _ if self.imagined.is_some() => {
                 (self.imagined.as_ref()).map_or_else(String::new, |word| tn(&word.text, loc))
             }
-            (Some(name), _) if view.ghost || self.called => format!("{pm_name} на ім'я {name}"),
+            // a typed name that reads as a word of the lexicon would be declined
+            (Some(name), _) if view.ghost || self.called || crate::declension::known(name) => {
+                format!("{pm_name} на ім'я {name}")
+            }
             (Some(name), _) => name.into(),
             (None, Some(rank)) => {
                 let female = view.sex == Sex::Female;

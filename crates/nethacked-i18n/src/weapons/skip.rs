@@ -45,7 +45,7 @@ impl Messages {
                 let pass = otense(is_plural(o, whose), "pass");
                 format!("{name} {pass} over {mon}.")
             }
-            Locale::Uk => format!("{name} пролітає над {mon}."),
+            Locale::Uk => format!("{name} пролітає над {mon}.", mon = crate::ins(mon)),
         }
     }
 }

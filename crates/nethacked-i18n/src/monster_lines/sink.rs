@@ -207,7 +207,11 @@ impl Messages {
                     DipInto::Sink => "раковину".into(),
                     DipInto::Pool(place) => place.acc(),
                 };
-                format!("Занурити у {what}: {obuf}?")
+                format!(
+                    "Занурити {obuf} у {what}?",
+                    obuf = crate::acc(obuf),
+                    what = crate::acc(&what)
+                )
             }
         }
     }
@@ -218,8 +222,10 @@ impl Messages {
         match (locale, more) {
             (Locale::En, true) => format!("You don't have anything else to dip {obuf} into."),
             (Locale::En, false) => format!("You don't have anything to dip {obuf} into."),
-            (Locale::Uk, true) => format!("Більше нема у що занурити: {obuf}."),
-            (Locale::Uk, false) => format!("Нема у що занурити: {obuf}."),
+            (Locale::Uk, true) => {
+                format!("Більше нема у що занурити {obuf}.", obuf = crate::acc(obuf))
+            }
+            (Locale::Uk, false) => format!("Нема у що занурити {obuf}.", obuf = crate::acc(obuf)),
         }
     }
 
@@ -318,8 +324,14 @@ impl Messages {
         match (locale, one_of) {
             (Locale::En, true) => format!("You pour one of {the_obj} down the drain."),
             (Locale::En, false) => format!("You pour {the_obj} down the drain."),
-            (Locale::Uk, true) => format!("Ви виливаєте в стік одне з: {the_obj}."),
-            (Locale::Uk, false) => format!("Ви виливаєте в стік: {the_obj}."),
+            (Locale::Uk, true) => format!(
+                "Ви виливаєте в стік одне з {the_obj}.",
+                the_obj = crate::gnt(the_obj)
+            ),
+            (Locale::Uk, false) => format!(
+                "Ви виливаєте {the_obj} в стік.",
+                the_obj = crate::acc(the_obj)
+            ),
         }
     }
 
@@ -363,7 +375,7 @@ impl Messages {
     pub fn you_fell_on(doname: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You fell on {doname}."),
-            Locale::Uk => format!("Ви впали на: {doname}."),
+            Locale::Uk => format!("Ви впали на {doname}.", doname = crate::acc(doname)),
         }
     }
 }

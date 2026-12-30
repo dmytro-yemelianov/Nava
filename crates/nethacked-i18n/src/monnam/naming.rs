@@ -59,7 +59,7 @@ impl Messages {
     pub fn name_monster(who: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("What do you want to call {who}?"),
-            Locale::Uk => format!("Яке ім'я дати: {who}?"),
+            Locale::Uk => format!("Яке ім'я дати: {who}?", who = crate::dat(who)),
         }
     }
 

@@ -786,7 +786,7 @@ fn a_wish_that_falls_keeps_its_verb_in_ukrainian() {
         (
             Tile::Room,
             "cockatrice corpse",
-            "Обережно! Труп (кокатрис) з'являється на підлозі!",
+            "Обережно! Труп кокатриса з'являється на підлозі!",
         ),
         (
             Tile::Ice { was_moat: false },

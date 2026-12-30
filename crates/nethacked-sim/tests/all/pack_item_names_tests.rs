@@ -90,7 +90,7 @@ fn a_packs_food_is_eaten_and_interrupted_in_ukrainian() {
     let (_, index) = carry(&mut w, "moon cake");
     let said = lines(&w.step_player_action(ActionAst::Eat(index)));
     says(&said, "Місячний коржик: смачно!", "moon cake");
-    says(&said, "Ви доїдаєте: місячний коржик.", "moon cake");
+    says(&said, "Ви доїдаєте місячний коржик.", "moon cake");
 
     let (_, index) = carry(&mut w, "moon cake");
     w.player_nutrition = 500;
@@ -100,7 +100,7 @@ fn a_packs_food_is_eaten_and_interrupted_in_ukrainian() {
     let m = w.arena.actors.get_mut(id).unwrap();
     (m.coord, m.is_peaceful, m.is_tame, m.movement) = (EAST, false, false, 12);
     let said = lines(&w.step_player_action(ActionAst::Eat(index)));
-    says(&said, "Ви перестаєте їсти: місячний коржик.", "moon cake");
+    says(&said, "Ви перестаєте їсти місячний коржик.", "moon cake");
 }
 
 // C: eat.c eatspecial: a metallivore eats a ring

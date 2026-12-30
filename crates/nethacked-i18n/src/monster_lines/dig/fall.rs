@@ -65,7 +65,10 @@ impl Messages {
     pub fn you_owe_for_burying(shk: &str, loss: i64, unit: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You owe {shk} {loss} {unit} for burying merchandise."),
-            Locale::Uk => format!("Ви винні {shk} {loss} {unit} за закопаний товар."),
+            Locale::Uk => format!(
+                "Ви винні {shk} {loss} {unit} за закопаний товар.",
+                shk = crate::dat(shk)
+            ),
         }
     }
 
@@ -171,7 +174,11 @@ impl Messages {
                 };
                 let hits = uk_verb(plural, "влучає", "влучають");
                 let falls = gate.map(|gate| format!(" і {uk_falls} {gate}"));
-                format!("{obj} {hits} в {what}{}.", falls.unwrap_or_default())
+                format!(
+                    "{obj} {hits} в {what}{}.",
+                    falls.unwrap_or_default(),
+                    what = crate::acc(what)
+                )
             }
         };
         Some(line)
@@ -205,7 +212,10 @@ impl Messages {
     pub fn you_owe_for_destroyed(shk: &str, loss: i64, unit: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You owe {shk} {loss} {unit} for objects destroyed."),
-            Locale::Uk => format!("Ви винні {shk} {loss} {unit} за знищені речі."),
+            Locale::Uk => format!(
+                "Ви винні {shk} {loss} {unit} за знищені речі.",
+                shk = crate::dat(shk)
+            ),
         }
     }
 

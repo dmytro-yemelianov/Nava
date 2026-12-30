@@ -63,7 +63,7 @@ impl Messages {
     pub fn monster_hit_by_boulder(who: &str, what: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{who} is hit by {what}!"),
-            Locale::Uk => format!("{what} влучає: {who}!"),
+            Locale::Uk => format!("{what} влучає в {who}!", who = crate::acc(who)),
         }
     }
 
@@ -231,7 +231,7 @@ impl Messages {
     pub fn move_cursor_to(goal: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Move cursor to {goal}:"),
-            Locale::Uk => format!("Наведіть курсор на {goal}:"),
+            Locale::Uk => format!("Наведіть курсор на {goal}:", goal = crate::acc(goal)),
         }
     }
 

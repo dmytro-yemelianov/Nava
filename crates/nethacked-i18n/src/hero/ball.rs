@@ -124,7 +124,7 @@ impl Messages {
     pub fn ball_hits_boulder(ball: &str, boulder: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{ball} hits {boulder}."),
-            Locale::Uk => format!("{ball} влучає в {boulder}."),
+            Locale::Uk => format!("{ball} влучає в {boulder}.", boulder = crate::acc(boulder)),
         }
     }
 
@@ -153,7 +153,10 @@ impl Messages {
             }
             Locale::Uk => {
                 let falls = if one { "падає" } else { "падають" };
-                format!("Ви впускаєте {what}, і це {falls} сходами разом з вами.")
+                format!(
+                    "Ви впускаєте {what}, і це {falls} сходами разом з вами.",
+                    what = crate::acc(what)
+                )
             }
         }
     }

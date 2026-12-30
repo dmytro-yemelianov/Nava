@@ -53,7 +53,7 @@ impl LegWork {
     fn uk(self) -> &'static str {
         match self {
             LegWork::Jumping => "стрибати",
-            LegWork::Kicking => "копати",
+            LegWork::Kicking => "бити ногою",
             LegWork::Riding => "їхати верхи",
         }
     }
@@ -151,7 +151,10 @@ impl Messages {
     pub fn writhe_in_grasp(who: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You writhe a little in the grasp of {who}!"),
-            Locale::Uk => format!("Ви трохи звиваєтеся в лещатах: {who}!"),
+            Locale::Uk => format!(
+                "Ви трохи звиваєтеся в лещатах {who}!",
+                who = crate::gnt(who)
+            ),
         }
     }
 

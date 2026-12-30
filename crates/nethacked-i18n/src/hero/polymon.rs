@@ -121,8 +121,8 @@ fn uk(line: FormLine<'_>) -> String {
     let word = |en| wear_word_uk(en);
     match line {
         Ish(kind) => format!(
-            "Ви почуваєтеся трохи схожими на: {}.",
-            t_monster(kind, Locale::Uk)
+            "Ви почуваєтеся трохи схожими на {}.",
+            crate::acc(t_monster(kind, Locale::Uk))
         ),
         TurnToStone => "Ви перетворюєтеся на камінь!".into(),
         NoLongerPetrifying => "Здається, ви більше не кам'янієте.".into(),
@@ -151,8 +151,13 @@ fn uk(line: FormLine<'_>) -> String {
         ShrinkOutOf(cloak) => format!("Ви стаєте замалі, і {} спадає з вас!", word(cloak)),
         SeepThroughShirt => "Ви просочуєтеся крізь свою сорочку!".into(),
         TooSmallForShirt => "Ви стаєте замалі для своєї сорочки!".into(),
-        HornsPierce(true, helmet) => format!("Ваш ріг протикає {helmet}."),
-        HornsPierce(false, helmet) => format!("Ваші роги протикають {helmet}."),
+        HornsPierce(true, helmet) => {
+            format!("Ваш ріг протикає {helmet}.", helmet = crate::acc(helmet))
+        }
+        HornsPierce(false, helmet) => format!(
+            "Ваші роги протикають {helmet}.",
+            helmet = crate::acc(helmet)
+        ),
         HelmetFalls(helmet, surface) => {
             format!("Ваш {} падає до {}!", word(helmet), surface_to_uk(surface))
         }
@@ -163,9 +168,11 @@ fn uk(line: FormLine<'_>) -> String {
         BootsOff { slide: true } => "Ваші чоботи зісковзують із ніг!".into(),
         BootsOff { slide: false } => "Ваші чоботи злітають із ніг!".into(),
         EyewearFalls(what) => format!("З вас спадає: {what}!"),
-        MustDrop { drop: true, which } => format!("Ви змушені впустити: {}!", word(which)),
+        MustDrop { drop: true, which } => {
+            format!("Ви змушені впустити {}!", crate::acc(word(which)))
+        }
         MustDrop { drop: false, which } => {
-            format!("Ви змушені випустити з рук: {}!", word(which))
+            format!("Ви змушені випустити з рук {}!", crate::acc(word(which)))
         }
     }
 }

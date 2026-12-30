@@ -135,10 +135,13 @@ impl Messages {
             }
             (Locale::En, S::Dust) => format!("{cap} disintegrates into a pile of dust!"),
             (Locale::En, S::Unaffected) => format!("{cap} seems unaffected."),
-            (Locale::Uk, S::Lightning) => format!("Вона влучає в ціль: {nam}!"),
+            (Locale::Uk, S::Lightning) => format!("Вона влучає в {nam}!", nam = crate::acc(&nam)),
             (Locale::Uk, S::Fried) => format!("{cap} згорає на вугіль!"),
             (Locale::Uk, S::Beam) => {
-                format!("Широкий промінь розпаду, націлений у вас, влучає в ціль: {nam}!")
+                format!(
+                    "Широкий промінь розпаду, націлений у вас, влучає в {nam}!",
+                    nam = crate::acc(&nam)
+                )
             }
             (Locale::Uk, S::Dust) => format!("{cap} розсипається на купу пороху!"),
             (Locale::Uk, S::Unaffected) => format!("{cap} не зазнає шкоди."),

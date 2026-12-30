@@ -1,13 +1,14 @@
-//! The Ukrainian `doname`: the same facts as C's, after the name. The name's
-//! gender is not known here, so a state is a neuter word in parentheses.
+//! The Ukrainian `doname`: the same facts as C's, after the name. A state is a
+//! word in parentheses that agrees with the name.
 
 use nethacked_types::{Buc, ItemClass, Locale};
 
-use super::corpse::sex_uk;
+use super::corpse::{corpse_of_uk, sex_uk};
 use super::doname::{charges, is_empty, shown_buc, slot_words, unpaid_suffix};
 use super::view::{MonView, ObjKind, ObjView};
 use super::worn::{bound_words, WornPhrase};
 use super::xname::xname;
+use crate::declension::agreeing;
 use crate::t_monster;
 
 pub(super) fn doname_uk(o: &ObjView) -> String {
@@ -15,8 +16,9 @@ pub(super) fn doname_uk(o: &ObjView) -> String {
     if matches!(o.typ.kind, ObjKind::Corpse) {
         if let Some(m) = &o.monster {
             let sex = o.corpse_female().filter(|_| o.corpse_gender);
-            let sex = sex.map_or(String::new(), |f| format!(", {}", sex_uk(f)));
-            s = format!("{s} ({}{sex})", t_monster(&m.name, Locale::Uk));
+            let sex = sex.map_or(String::new(), |f| format!(" ({})", sex_uk(f)));
+            let whose = corpse_of_uk(&t_monster(&m.name, Locale::Uk));
+            s = s.replacen("труп", &format!("{whose}{sex}"), 1);
         }
     }
     if shows_spe(o) {
@@ -25,7 +27,7 @@ pub(super) fn doname_uk(o: &ObjView) -> String {
     if o.quan != 1 {
         s = format!("{s} ({} шт.)", o.quan);
     }
-    let marks = marks(o);
+    let marks = marks(o, &s);
     if !marks.is_empty() {
         s = format!("{s} ({})", marks.join(", "));
     }
@@ -54,29 +56,29 @@ fn shows_charges(o: &ObjView) -> bool {
     o.typ.class == ItemClass::Wand || (tool && !special && o.worn != WornPhrase::BeingWorn)
 }
 
-fn marks(o: &ObjView) -> Vec<String> {
+fn marks(o: &ObjView, name: &str) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
     let mut mark = |on: bool, word: &str| {
         if on {
-            out.push(word.to_string());
+            out.push(agreeing(word, name, o.quan != 1));
         }
     };
-    mark(is_empty(o), "порожнє");
+    mark(is_empty(o), "порожній");
     let buc = shown_buc(o);
-    mark(buc == Some(Buc::Blessed), "благословенне");
-    mark(buc == Some(Buc::Cursed), "прокляте");
-    mark(buc == Some(Buc::Uncursed), "непрокляте");
+    mark(buc == Some(Buc::Blessed), "благословенний");
+    mark(buc == Some(Buc::Cursed), "проклятий");
+    mark(buc == Some(Buc::Uncursed), "непроклятий");
     let is_box = o.typ.kind == ObjKind::Box;
     mark(is_box && o.trapped && o.tknown && o.dknown, "з пасткою");
     let lock = is_box && (o.lknown || o.override_id);
     mark(lock && o.broken, "зламаний замок");
-    mark(lock && !o.broken && o.locked, "замкнене");
-    mark(lock && !o.broken && !o.locked, "незамкнене");
-    mark(o.greased, "змащене");
+    mark(lock && !o.broken && o.locked, "замкнений");
+    mark(lock && !o.broken && !o.locked, "незамкнений");
+    mark(o.greased, "змащений");
     let food = o.typ.class == ItemClass::Food;
-    mark(food && o.eaten, "надкушене");
+    mark(food && o.eaten, "надкушений");
     let light = matches!(o.typ.kind, ObjKind::Lamp | ObjKind::Candle);
-    mark(light && o.partly_used, "почате");
+    mark(light && o.partly_used, "початий");
     mark((light || o.typ.kind == ObjKind::Oil) && o.lit, "горить");
     if o.typ.kind == ObjKind::Candelabrum {
         mark(true, &format!("свічок: {} із 7", o.spe));
@@ -86,52 +88,53 @@ fn marks(o: &ObjView) -> Vec<String> {
         let known = |m: &&MonView| o.is_known() || m.knows_egg;
         if let Some(m) = o.monster.as_ref().filter(known) {
             mark(true, &t_monster(&m.name, Locale::Uk));
-            mark(o.spe == 1, "знесене вами");
+            mark(o.spe == 1, "знесений вами");
         }
     }
     let contents = (o.cknown || o.override_id) && o.contents > 0;
     mark(contents, &format!("речей усередині: {}", o.contents));
-    out.extend(erosion_uk(o));
+    out.extend(erosion_uk(o, name));
     out
 }
 
 /// C `add_erosion_words` in Ukrainian.
-fn erosion_uk(o: &ObjView) -> Vec<String> {
+fn erosion_uk(o: &ObjView, name: &str) -> Vec<String> {
     let d = o.damageable;
     let crysknife = o.typ.kind == ObjKind::Crysknife;
     let erodes = super::doname::erosion_matters(o) && d.any();
     let mut out = Vec::new();
+    let agreed = |word: &str| agreeing(word, name, o.quan != 1);
     let level = |n: u8, word: &str| match n {
-        2 => format!("дуже {word}"),
-        3 => format!("геть {word}"),
-        _ => word.to_string(),
+        2 => format!("дуже {}", agreed(word)),
+        3 => format!("геть {}", agreed(word)),
+        _ => agreed(word),
     };
     if erodes && !crysknife && o.oeroded > 0 {
         let word = match () {
-            _ if d.rustprone => "іржаве",
-            _ if d.crackable => "тріснуте",
-            _ => "обгоріле",
+            _ if d.rustprone => "іржавий",
+            _ if d.crackable => "тріснутий",
+            _ => "обгорілий",
         };
         out.push(level(o.oeroded, word));
     }
     if erodes && !crysknife && o.oeroded2 > 0 {
         let word = if d.corrodeable {
-            "роз'їдене"
+            "роз'їдений"
         } else {
-            "гниле"
+            "гнилий"
         };
         out.push(level(o.oeroded2, word));
     }
     if (erodes || crysknife) && (o.rknown || o.override_id) && o.erodeproof {
         let word = match () {
-            _ if crysknife => "закріплене",
-            _ if d.rustprone => "захищене від іржі",
-            _ if d.corrodeable => "захищене від корозії",
-            _ if d.flammable => "захищене від вогню",
-            _ if d.crackable => "загартоване",
-            _ => "захищене від гниття",
+            _ if crysknife => "закріплений",
+            _ if d.rustprone => "захищений від іржі",
+            _ if d.corrodeable => "захищений від корозії",
+            _ if d.flammable => "захищений від вогню",
+            _ if d.crackable => "загартований",
+            _ => "захищений від гниття",
         };
-        out.push(word.to_string());
+        out.push(agreed(word));
     }
     out
 }

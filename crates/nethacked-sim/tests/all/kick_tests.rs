@@ -529,5 +529,5 @@ fn the_kick_speaks_ukrainian() {
     w.set_locale(Locale::Uk);
     drop_at(&mut w, EAST, K::DAGGER);
     let said = kick(&mut w, EAST);
-    assert!(has(&said, "Ви копаєте: "), "{said:?}");
+    assert!(has(&said, "Ви б'єте ногою в кинджал"), "{said:?}");
 }

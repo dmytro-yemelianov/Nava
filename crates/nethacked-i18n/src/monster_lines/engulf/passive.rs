@@ -39,7 +39,10 @@ impl Messages {
             Locale::En => {
                 format!("You are splashed by {} {}!", s_suffix(whose), acid.en())
             }
-            Locale::Uk => acid.line_uk(format!("Вас забризкує кислота: {whose}!")),
+            Locale::Uk => acid.line_uk(format!(
+                "Вас забризкує кислота {whose}!",
+                whose = crate::gnt(whose)
+            )),
         }
     }
 
@@ -49,8 +52,13 @@ impl Messages {
         match (locale, yours) {
             (Locale::En, true) => format!("{who} is splashed by your {}!", acid.en()),
             (Locale::En, false) => format!("{who} is splashed by {}!", acid.en()),
-            (Locale::Uk, true) => acid.line_uk(format!("{who}: забризкано вашою кислотою!")),
-            (Locale::Uk, false) => acid.line_uk(format!("{who}: забризкано кислотою!")),
+            (Locale::Uk, true) => acid.line_uk(format!(
+                "{who} забризкано вашою кислотою!",
+                who = crate::acc(who)
+            )),
+            (Locale::Uk, false) => {
+                acid.line_uk(format!("{who} забризкано кислотою!", who = crate::acc(who)))
+            }
         }
     }
 
@@ -61,7 +69,10 @@ impl Messages {
             Locale::En => {
                 format!("{who} is splashed by {} {}!", s_suffix(whose), acid.en())
             }
-            Locale::Uk => acid.line_uk(format!("{who}: забризкано кислотою ({whose})!")),
+            Locale::Uk => acid.line_uk(format!(
+                "{who} забризкано кислотою ({whose})!",
+                who = crate::acc(who)
+            )),
         }
     }
 
@@ -91,8 +102,13 @@ impl Messages {
                 format!("You momentarily stiffen under {} gaze!", s_suffix(&whom))
             }
             (Locale::En, false) => format!("You are frozen by {} gaze!", s_suffix(&whom)),
-            (Locale::Uk, true) => format!("Ви на мить ціпенієте під поглядом: {whom}!"),
-            (Locale::Uk, false) => format!("Вас знерухомлює погляд: {whom}!"),
+            (Locale::Uk, true) => format!(
+                "Ви на мить ціпенієте під поглядом {whom}!",
+                whom = crate::gnt(&whom)
+            ),
+            (Locale::Uk, false) => {
+                format!("Вас знерухомлює погляд {whom}!", whom = crate::gnt(&whom))
+            }
         }
     }
 
@@ -159,8 +175,8 @@ impl Messages {
         match (locale, gaze) {
             (Locale::En, true) => format!("{who} is frozen by your gaze!"),
             (Locale::En, false) => format!("{who} is frozen by you."),
-            (Locale::Uk, true) => format!("Ваш погляд знерухомлює: {who}!"),
-            (Locale::Uk, false) => format!("Ви знерухомлюєте: {who}."),
+            (Locale::Uk, true) => format!("Ваш погляд знерухомлює: {who}!", who = crate::acc(&who)),
+            (Locale::Uk, false) => format!("Ви знерухомлюєте {who}.", who = crate::acc(&who)),
         }
     }
 
@@ -170,7 +186,10 @@ impl Messages {
         let whose = mon_nam(mdef, locale);
         match locale {
             Locale::En => format!("{who} is frozen by {} gaze!", s_suffix(&whose)),
-            Locale::Uk => format!("{who}: знерухомлено поглядом ({whose})!"),
+            Locale::Uk => format!(
+                "{who} знерухомлено поглядом ({whose})!",
+                who = crate::acc(who)
+            ),
         }
     }
 

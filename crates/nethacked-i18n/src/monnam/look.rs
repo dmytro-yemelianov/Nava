@@ -284,14 +284,20 @@ fn still_text(still: Still, locale: Locale) -> &'static str {
 pub(crate) fn hidden_text(hidden: &Hidden, locale: Locale) -> String {
     match (locale, hidden) {
         (Locale::En, Hidden::Mimicking(what)) => format!(", mimicking {what}"),
-        (Locale::Uk, Hidden::Mimicking(what)) => format!(", прикидається: {what}"),
+        (Locale::Uk, Hidden::Mimicking(what)) => {
+            format!(", прикидається {what}", what = crate::ins(what))
+        }
         (Locale::En, Hidden::Masquerading(what)) => format!(", masquerading as {what}"),
-        (Locale::Uk, Hidden::Masquerading(what)) => format!(", удає: {what}"),
+        (Locale::Uk, Hidden::Masquerading(what)) => {
+            format!(", удає з себе {what}", what = crate::acc(what))
+        }
         (_, Hidden::Hiding) => pick(locale, ", hiding", ", ховається").into(),
         (Locale::En, Hidden::Under(what)) => {
             format!(", hiding under {}", what.as_deref().unwrap_or("something"))
         }
-        (Locale::Uk, Hidden::Under(Some(what))) => format!(", ховається під: {what}"),
+        (Locale::Uk, Hidden::Under(Some(what))) => {
+            format!(", ховається під {what}", what = crate::ins(what))
+        }
         (Locale::Uk, Hidden::Under(None)) => ", ховається під чимось".into(),
         (Locale::En, Hidden::On(on)) => format!(", hiding on the {}", on.unwrap_or("ceiling")),
         (Locale::Uk, Hidden::On(on)) => {

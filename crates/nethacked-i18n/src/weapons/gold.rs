@@ -160,7 +160,7 @@ impl Messages {
         let coin = xname(&coin.singular(), locale);
         match locale {
             Locale::En => format!("You flip {}.", an(&coin)),
-            Locale::Uk => format!("Ви підкидаєте: {coin}."),
+            Locale::Uk => format!("Ви підкидаєте {coin}.", coin = crate::acc(&coin)),
         }
     }
 

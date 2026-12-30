@@ -76,7 +76,11 @@ impl Messages {
             (Locale::En, Gush::Right(arm)) => format!("{en} {who}'s right {arm}!"),
             (Locale::En, Gush::Body) => format!("{en} {who}!"),
             (Locale::Uk, Gush::Head(part) | Gush::Left(part) | Gush::Right(part)) => {
-                format!("{WATER_UK} у {}: {who}!", part_uk(part))
+                format!(
+                    "{WATER_UK} {who} у {}!",
+                    part_uk(part),
+                    who = crate::acc(&who)
+                )
             }
             (Locale::Uk, Gush::Body) => format!("{WATER_UK}: {who}!"),
         }
@@ -103,7 +107,10 @@ impl Messages {
         let who = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("A tower of flame erupts from the {surface} under {who}!"),
-            Locale::Uk => format!("Вогняний стовп виривається під {who}!"),
+            Locale::Uk => format!(
+                "Вогняний стовп виривається під {who}!",
+                who = crate::ins(&who)
+            ),
         }
     }
 

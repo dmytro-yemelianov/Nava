@@ -28,7 +28,7 @@ impl Messages {
                 "A huge hole opens up...".to_string(),
             ],
             Locale::Uk => [
-                format!("Ви розриваєте {who}!"),
+                format!("Ви розриваєте {who}!", who = crate::acc(&who)),
                 "Відкривається величезна діра...".to_string(),
             ],
         }

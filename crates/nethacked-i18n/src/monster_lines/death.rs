@@ -426,12 +426,14 @@ impl Messages {
             Locale::Uk => match what {
                 Burst::BreaksArmor => format!("{who} розриває свій обладунок!"),
                 Burst::CloakFallsOff(c) | Burst::CloakFallsUnsupported(c) => {
-                    format!("{who} втрачає: {c}!")
+                    format!("{who} втрачає {c}!", c = crate::acc(c))
                 }
-                Burst::CloakTears(c) => format!("{who} розриває: {c}!"),
+                Burst::CloakTears(c) => format!("{who} розриває {c}!", c = crate::acc(c)),
                 Burst::ShirtRips => format!("Сорочка, яку носить {who}, рветься на клапті!"),
-                Burst::ArmorFallsAround => format!("Обладунок спадає з істоти: {who}!"),
-                Burst::ShrinksOutOf(c) => format!("{who} вислизає з: {c}!"),
+                Burst::ArmorFallsAround => {
+                    format!("З {who} спадає обладунок!", who = crate::gnt(&who))
+                }
+                Burst::ShrinksOutOf(c) => format!("{who} вислизає з {c}!", c = crate::gnt(c)),
                 Burst::SeepsThroughShirt => format!("{who} просочується крізь свою сорочку!"),
                 Burst::TooSmallForShirt => format!("{who} стає замалим для своєї сорочки!"),
                 Burst::DropsGloves(w) => {

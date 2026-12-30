@@ -3,11 +3,16 @@
 //! Provides first-class English (canonical NetHack) and Ukrainian (uk-UA)
 //! localized ontologies, UI strings, message formatters, and status descriptions.
 
+mod agreement;
 pub mod body_parts;
 mod bones_lines;
 mod chooser_lines;
+mod chronicle;
 mod commands;
 mod counts;
+pub mod declension;
+pub(crate) use declension::{acc, dat, gnt, ins, loc_, yours_gnt, yours_ins};
+pub use item_names::t_item;
 mod deeds;
 mod discoveries;
 mod ending;
@@ -23,6 +28,7 @@ mod identifying;
 pub mod imagined;
 mod invent;
 mod item_deeds; // the menu of what to do with an object (M8b I2)
+mod item_names;
 mod monmove;
 pub mod monnam;
 mod monster_lines;
@@ -570,7 +576,10 @@ impl Messages {
         let target = tn(target, locale);
         match locale {
             Locale::En => format!("{attacker} misses {target}."),
-            Locale::Uk => format!("{attacker} промахується повз {target}."),
+            Locale::Uk => format!(
+                "{attacker} промахується повз {target}.",
+                target = crate::acc(&target)
+            ),
         }
     }
 
@@ -651,7 +660,7 @@ impl Messages {
     pub fn swap_places_with(who: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You swap places with {who}."),
-            Locale::Uk => format!("Ви міняєтеся місцями: {who}."),
+            Locale::Uk => format!("Ви міняєтеся місцями з {who}.", who = crate::ins(who)),
         }
     }
 
@@ -684,7 +693,10 @@ impl Messages {
                 format!("{whose} terrifying gaze is reflected back into its own eyes!")
             }
             Locale::Uk => {
-                format!("{monster}: жахливий погляд відбивається просто у власні очі!")
+                format!(
+                    "Жахливий погляд {monster} відбивається просто у власні очі!",
+                    monster = crate::gnt(&monster)
+                )
             }
         }
     }
@@ -907,7 +919,7 @@ impl Messages {
     pub fn you_see_here(object: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You see here {object}."),
-            Locale::Uk => format!("Ви бачите тут: {object}."),
+            Locale::Uk => format!("Ви бачите тут {object}.", object = crate::acc(object)),
         }
     }
 
@@ -1087,107 +1099,6 @@ pub fn t_explain(en: &str, locale: Locale) -> String {
     }
 }
 
-/// Translates item names to the specified locale.
-pub fn t_item(name: &str, locale: Locale) -> String {
-    if locale == Locale::En {
-        return name.to_string();
-    }
-    match name.to_lowercase().as_str() {
-        "long sword" => "довгий меч".into(),
-        "short sword" => "короткий меч".into(),
-        "dagger" => "кинджал".into(),
-        "bow" => "лук".into(),
-        "arrow" => "стріла".into(),
-        "crossbow" => "арбалет".into(),
-        "crossbow bolt" => "арбалетний болт".into(),
-        "club" => "кийок".into(),
-        "shield" => "щит".into(),
-        "small shield" => "малий щит".into(),
-        "plate mail" => "латний обладунок".into(),
-        "leather armor" => "шкіряна броня".into(),
-        "potion of healing" => "зілля зцілення".into(),
-        "potion of extra healing" => "зілля сильного зцілення".into(),
-        "potion of water" => "зілля води".into(),
-        "potion of holy water" => "зілля святої води".into(),
-        "potion of unholy water" => "зілля нечестивої води".into(),
-        "potion of polymorph" => "зілля поліморфізму".into(),
-        "potion of acid" => "зілля кислоти".into(),
-        "scroll of teleportation" => "сувій телепортації".into(),
-        "scroll of identify" => "сувій розпізнання".into(),
-        "scroll of remove curse" => "сувій зняття прокляття".into(),
-        "scroll of enchant weapon" => "сувій чарування зброї".into(),
-        "scroll of enchant armor" => "сувій чарування броні".into(),
-        "scroll of genocide" => "сувій геноциду".into(),
-        "wand of striking" => "жезл удару".into(),
-        "wand of cold" => "жезл холоду".into(),
-        "wand of fire" => "жезл вогню".into(),
-        "wand of sleep" => "жезл сну".into(),
-        "wand of death" => "жезл смерті".into(),
-        "wand of digging" => "жезл копання".into(),
-        "wand of wishing" => "жезл бажань".into(),
-        "wand of polymorph" => "жезл поліморфізму".into(),
-        "magic marker" => "чарівний маркер".into(),
-        "food ration" => "пайок".into(),
-        "corpse" => "труп".into(),
-        "lizard corpse" => "труп ящірки".into(),
-        "amulet of yendor" => "Амулет Єндора".into(),
-        "bell of opening" => "Дзвін Відкриття".into(),
-        "candelabrum of invocation" => "Свічник Поклику".into(),
-        "book of the dead" => "Книга Мертвих".into(),
-        "silver saber" => "срібна шабля".into(),
-        "mace" => "булава".into(),
-        "chain mail" => "кольчуга".into(),
-        "silver dragon scale mail" => "обладунок зі срібної драконячої луски".into(),
-        "cloak of magic resistance" => "плащ опору магії".into(),
-        "wand of teleportation" => "жезл телепортації".into(),
-        "wand of secret door detection" => "жезл виявлення потайних дверей".into(),
-        "potion of speed" => "зілля швидкості".into(),
-        "scroll of charging" => "сувій заряджання".into(),
-        "sack" => "мішок".into(),
-        "bag of holding" => "чарівна торба".into(),
-        "chest" => "скриня".into(),
-        "magic lamp" => "чарівна лампа".into(),
-        "oil lamp" => "олійна лампа".into(),
-        "boulder" => "валун".into(),
-        "apple" => "яблуко".into(),
-        "spellbook of force bolt" => "книга заклять: силовий удар".into(),
-        "spellbook of healing" => "книга заклять: зцілення".into(),
-        "amulet of reflection" => "амулет відбиття".into(),
-        "cheap plastic imitation of the amulet of yendor" => {
-            "дешева пластикова імітація Амулета Єндора".into()
-        }
-        "excalibur" => "Екскалібур".into(),
-        "vorpal blade" => "Гостросічний меч".into(),
-        "mjollnir" => "Мйольнір".into(),
-        "magicbane" => "Чарозгуба".into(),
-        "the eye of the aethiopica" => "Око Етіопіки".into(),
-        "gold piece" => "золоті монети".into(),
-        "luckstone" => "камінь удачі".into(),
-        "wax candle" => "воскова свічка".into(),
-        "the orb of fate" => "Сфера Долі".into(),
-        "the heart of ahriman" => "Серце Аримана".into(),
-        "the magic mirror of merlin" => "Чарівне дзеркало Мерліна".into(),
-        "the eyes of the overworld" => "Очі Верхнього Світу".into(),
-        "the master key of thievery" => "Відмичка Злодійства".into(),
-        "the tsurugi of muramasa" => "Цуруґі Мурамаси".into(),
-        "the platinum yendorian express card" => "Платинова картка «Єндор Експрес»".into(),
-        "the staff of aesculapius" => "Посох Асклепія".into(),
-        "the orb of detection" => "Сфера Виявлення".into(),
-        "sprig of wolfsbane" => "гілочка аконіту".into(),
-        _ => {
-            let lower = name.to_lowercase();
-            if let Some(stripped) = lower.strip_suffix("corpse") {
-                let inner = stripped.trim();
-                format!("труп ({})", t_monster(inner, locale))
-            } else if let Some(uk) = uk_from_table(OBJECTS_UK_TSV, name) {
-                uk.to_string()
-            } else {
-                name.to_string()
-            }
-        }
-    }
-}
-
 /// Translates monster names to the specified locale.
 pub fn t_monster(name: &str, locale: Locale) -> String {
     if locale == Locale::En {
@@ -1355,7 +1266,7 @@ mod tests {
         );
         assert_eq!(t_item("scroll of genocide", Locale::Uk), "сувій геноциду");
         assert_eq!(t_item("wand of wishing", Locale::Uk), "жезл бажань");
-        assert_eq!(t_item("orc corpse", Locale::Uk), "труп (орк)");
+        assert_eq!(t_item("orc corpse", Locale::Uk), "труп орка");
 
         assert_eq!(t_monster("orc", Locale::Uk), "орк");
         assert_eq!(t_monster("orc", Locale::En), "orc");

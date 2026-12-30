@@ -112,7 +112,7 @@ impl Messages {
     pub fn cant_reach(what: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You can't reach the {what}."),
-            Locale::Uk => format!("Ви не дістаєте до {}.", reach_uk(what)),
+            Locale::Uk => format!("Ви не дістаєте до {}.", crate::gnt(reach_uk(what))),
         }
     }
 

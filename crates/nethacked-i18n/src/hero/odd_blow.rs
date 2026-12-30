@@ -44,7 +44,10 @@ impl Messages {
     pub fn mirror_breaks(mirror: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You break {mirror}.  That's bad luck!"),
-            Locale::Uk => format!("Ви розбиваєте {mirror}.  Це погана прикмета!"),
+            Locale::Uk => format!(
+                "Ви розбиваєте {mirror}.  Це погана прикмета!",
+                mirror = crate::acc(mirror)
+            ),
         }
     }
 
@@ -54,7 +57,10 @@ impl Messages {
         let who = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("You hit {who} with {corpse}."),
-            Locale::Uk => format!("Ви б'єте {who}, у руках у вас {corpse}."),
+            Locale::Uk => format!(
+                "Ви б'єте {who}, а в руках у вас {corpse}.",
+                who = crate::acc(&who)
+            ),
         }
     }
 
@@ -68,7 +74,11 @@ impl Messages {
                 (None, 1) => "скам'янливим ",
                 (None, _) => "скам'янливими ",
             };
-            return format!("Шльоп!  Ви влучаєте в {who} {stone}{}!", eggs.uk());
+            return format!(
+                "Шльоп!  Ви влучаєте в {who} {stone}{}!",
+                eggs.uk(),
+                who = crate::acc(&who)
+            );
         }
         let (article, kind) = match (eggs.known, eggs.cnt) {
             (Some(name), _) => ("the", name),
@@ -84,7 +94,7 @@ impl Messages {
     pub fn hit_with_eggs(mon: &MonsterView, eggs: EggBlow, locale: Locale) -> String {
         let who = mon_nam(mon, locale);
         if locale == Locale::Uk {
-            return format!("Ви влучаєте в {who} {}.", eggs.uk());
+            return format!("Ви влучаєте в {who} {}.", eggs.uk(), who = crate::acc(&who));
         }
         let eggp = match (eggs.known, eggs.cnt) {
             (Some(name), _) => the(name),

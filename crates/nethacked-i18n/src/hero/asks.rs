@@ -158,7 +158,7 @@ impl Messages {
     pub fn become_kind(kind: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Become {kind}?"),
-            Locale::Uk => format!("Перетворитися: {kind}?"),
+            Locale::Uk => format!("Перетворитися на {kind}?", kind = crate::acc(kind)),
         }
     }
 
@@ -166,7 +166,10 @@ impl Messages {
     pub fn change_into(beast: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Do you want to change into {beast}?"),
-            Locale::Uk => format!("Хочете перетворитися: {beast}?"),
+            Locale::Uk => format!(
+                "Хочете перетворитися на {beast}?",
+                beast = crate::acc(beast)
+            ),
         }
     }
 
@@ -200,7 +203,10 @@ impl Messages {
     pub fn break_wand(wand: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Are you really sure you want to break {wand}?"),
-            Locale::Uk => format!("Ви справді хочете зламати: {wand}?"),
+            Locale::Uk => format!(
+                "Ви справді хочете зламати: {wand}?",
+                wand = crate::acc(wand)
+            ),
         }
     }
 

@@ -926,13 +926,13 @@ fn class_tails_and_slots() {
 #[test]
 fn ukrainian_doname_tells_the_same_facts() {
     let mut o = ObjView::plain("long sword", 1);
-    assert_eq!(doname(&o, Locale::Uk), "довгий меч +0 (непрокляте)");
+    assert_eq!(doname(&o, Locale::Uk), "довгий меч +0 (непроклятий)");
     o.typ.charged = true;
     (o.damageable, o.oeroded, o.oeroded2) = (IRON, 1, 2);
     (o.buc, o.worn) = (Buc::Cursed, WornPhrase::Wielded);
     assert_eq!(
         doname(&o, Locale::Uk),
-        "довгий меч +0 (прокляте, іржаве, дуже роз'їдене) (у руці)"
+        "довгий меч +0 (проклятий, іржавий, дуже роз'їдений) (у руці)"
     );
     (o.known, o.bknown, o.oeroded, o.oeroded2) = (false, false, 0, 0);
     (o.quan, o.worn) = (3, WornPhrase::None);

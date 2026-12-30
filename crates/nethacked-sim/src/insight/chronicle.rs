@@ -56,7 +56,14 @@ impl SimulationWorld {
             false => self.wizard() || l.flags & LL_SPOILER == 0,
         };
         let told = self.progress.history.chronicle.iter().filter(shown);
-        let mut lines: Vec<String> = told.map(|l| format!("{:5}: {}", l.turn, l.text)).collect();
+        let row = |l: &ChronicleLine| {
+            format!(
+                "{:5}: {}",
+                l.turn,
+                Messages::chronicle_line(&l.text, self.hero_female(), loc)
+            )
+        };
+        let mut lines: Vec<String> = told.map(row).collect();
         // an empty page has " none" in the place of the heading of the turns
         let heading = Messages::chronicle_heading(!lines.is_empty(), loc);
         lines.insert(0, heading.to_string());

@@ -40,7 +40,7 @@ fn a_shopkeeper_goes_by_his_name() {
     view.invisible = true;
     let invisible = "Asidonhopo the invisible shopkeeper";
     assert_eq!(mon_nam(&view, En), invisible);
-    assert_eq!(mon_nam(&view, Uk), "Asidonhopo (крамар, невидиме)");
+    assert_eq!(mon_nam(&view, Uk), "Asidonhopo (крамар, невидимий)");
     assert_eq!(ask(&view, None, SUPPRESS_INVISIBLE, En), "Asidonhopo");
     view.invisible = false;
     view.name = "blue dragon".into();
@@ -146,15 +146,18 @@ fn the_states_of_a_monster_in_ukrainian() {
     let mut view = seen("pony");
     view.saddled = true;
     view.invisible = true;
-    assert_eq!(mon_nam(&view, Uk), "поні (невидиме) (осідлане)");
+    assert_eq!(mon_nam(&view, Uk), "поні (невидимий) (осідланий)");
     view.given_name = Some("Зірка".into());
     assert_eq!(mon_nam(&view, Uk), "Зірка (невидиме)");
     let poor = x_monnam(&view, Article::The, Some("poor"), 0, false, Uk);
     assert_eq!(poor, "бідолаха Зірка (невидиме) (осідлане)");
     let nameless = x_monnam(&view, Article::A, None, SUPPRESS_NAME, true, Uk);
-    assert_eq!(nameless, "поні (невидиме) (осідлане)");
+    assert_eq!(nameless, "поні (невидимий) (осідланий)");
     view.saddled = false;
-    assert_eq!(monnam::l_monnam(&view, Uk), "поні на ім'я Зірка (невидиме)");
+    assert_eq!(
+        monnam::l_monnam(&view, Uk),
+        "поні на ім'я Зірка (невидимий)"
+    );
     view.ghost = true;
     view.name = "ghost".into();
     view.invisible = false;

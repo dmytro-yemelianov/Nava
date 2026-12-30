@@ -38,8 +38,14 @@ impl Messages {
         match (locale, both) {
             (Locale::En, true) => format!("Your rings slip off your {fingers}."),
             (Locale::En, false) => format!("Your ring slips off your {fingers}."),
-            (Locale::Uk, true) => format!("Ваші каблучки зісковзують з {}.", from_uk(fingers)),
-            (Locale::Uk, false) => format!("Ваша каблучка зісковзує з {}.", from_uk(fingers)),
+            (Locale::Uk, true) => format!(
+                "Ваші каблучки зісковзують з {}.",
+                crate::gnt(from_uk(fingers))
+            ),
+            (Locale::Uk, false) => format!(
+                "Ваша каблучка зісковзує з {}.",
+                crate::gnt(from_uk(fingers))
+            ),
         }
     }
 

@@ -341,7 +341,11 @@ impl Messages {
                 if dragged { "is dragged" } else { "falls" },
                 a_your(yours)
             ),
-            Locale::Uk if dragged => format!("{who}: щось затягує в {}яму!", your_uk(yours)),
+            Locale::Uk if dragged => format!(
+                "Щось затягує {who} в {}яму!",
+                your_uk(yours),
+                who = crate::acc(&who)
+            ),
             Locale::Uk => format!("{who} падає в {}яму!", your_uk(yours)),
         }
     }
@@ -371,7 +375,7 @@ impl Messages {
         let who = monnam_cap(who, locale);
         match locale {
             Locale::En => format!("{who} seems to be yanked down!"),
-            Locale::Uk => format!("{who}: здається, щось тягне вниз!"),
+            Locale::Uk => format!("Здається, щось тягне {who} вниз!", who = crate::acc(&who)),
         }
     }
 }

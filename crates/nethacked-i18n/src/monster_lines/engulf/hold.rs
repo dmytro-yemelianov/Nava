@@ -13,7 +13,10 @@ impl Messages {
         let whom = y_monnam(mon, locale);
         match locale {
             Locale::En => format!("Your barbs stick to {whom}!"),
-            Locale::Uk => format!("Ваші колючки впиваються в {whom}!"),
+            Locale::Uk => format!(
+                "Ваші колючки впиваються в {whom}!",
+                whom = crate::acc(&whom)
+            ),
         }
     }
 
@@ -24,8 +27,13 @@ impl Messages {
         match (locale, coil) {
             (Locale::En, true) => format!("You coil yourself around {whom}!"),
             (Locale::En, false) => format!("You swing yourself around {whom}!"),
-            (Locale::Uk, true) => format!("Ви обвиваєтеся кільцями навколо {whom}!"),
-            (Locale::Uk, false) => format!("Ви обкручуєтеся навколо {whom}!"),
+            (Locale::Uk, true) => format!(
+                "Ви обвиваєтеся кільцями навколо {whom}!",
+                whom = crate::gnt(&whom)
+            ),
+            (Locale::Uk, false) => {
+                format!("Ви обкручуєтеся навколо {whom}!", whom = crate::gnt(&whom))
+            }
         }
     }
 
@@ -34,7 +42,7 @@ impl Messages {
         let whom = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("You drown {whom}..."),
-            Locale::Uk => format!("Ви топите {whom}..."),
+            Locale::Uk => format!("Ви топите {whom}...", whom = crate::acc(&whom)),
         }
     }
 
@@ -65,10 +73,10 @@ impl Messages {
                     let part = if tail { "tail" } else { leg };
                     format!("You brush against {} {part}.", s_suffix(&whom))
                 }
-                (Locale::Uk, None) => format!("Ви зачіпаєте {whom}."),
+                (Locale::Uk, None) => format!("Ви зачіпаєте {whom}.", whom = crate::acc(&whom)),
                 (Locale::Uk, Some(tail)) => {
                     let part = if tail { "хвіст" } else { "ногу" };
-                    format!("Ви зачіпаєте {part} ({whom}).")
+                    format!("Ви зачіпаєте {part} {whom}.", whom = crate::gnt(&whom))
                 }
             }
         };
@@ -113,7 +121,7 @@ impl Messages {
         let (who, whom) = (some_monnam_cap(magr, locale), some_mon_nam(mdef, locale));
         match locale {
             Locale::En => format!("{who} brushes against {whom}."),
-            Locale::Uk => format!("{who} зачіпає {whom}."),
+            Locale::Uk => format!("{who} зачіпає {whom}.", whom = crate::acc(&whom)),
         }
     }
 

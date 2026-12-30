@@ -132,7 +132,10 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} zaps {}, which suddenly explodes!", an(wand)),
-            Locale::Uk => format!("{who} застосовує {wand}, і та раптом вибухає!"),
+            Locale::Uk => format!(
+                "{who} застосовує {wand}, і та раптом вибухає!",
+                wand = crate::acc(wand)
+            ),
         }
     }
 
@@ -165,7 +168,11 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{} with {wand}!", monverbself(&who, "zap", None, sex)),
-            Locale::Uk => format!("{who} застосовує {wand} на {}!", sex.himself(locale)),
+            Locale::Uk => format!(
+                "{who} застосовує {wand} на {}!",
+                sex.himself(locale),
+                wand = crate::acc(wand)
+            ),
         }
     }
 
@@ -174,7 +181,7 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} zaps {}!", an(wand)),
-            Locale::Uk => format!("{who} застосовує {wand}!"),
+            Locale::Uk => format!("{who} застосовує {wand}!", wand = crate::acc(wand)),
         }
     }
 
@@ -196,9 +203,13 @@ impl Messages {
             (Locale::En, false) => format!("{who} plays {} directed at you!", an(horn)),
             (Locale::Uk, true) => format!(
                 "{who} грає на {horn}, спрямувавши його на {}!",
-                sex.himself(locale)
+                crate::acc(sex.himself(locale)),
+                horn = crate::loc_(horn)
             ),
-            (Locale::Uk, false) => format!("{who} грає на {horn}, спрямувавши його на вас!"),
+            (Locale::Uk, false) => format!(
+                "{who} грає на {horn}, спрямувавши його на вас!",
+                horn = crate::loc_(horn)
+            ),
         }
     }
 
@@ -207,7 +218,7 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} reads {scroll}!"),
-            Locale::Uk => format!("{who} читає {scroll}!"),
+            Locale::Uk => format!("{who} читає {scroll}!", scroll = crate::acc(scroll)),
         }
     }
 
@@ -233,7 +244,10 @@ impl Messages {
                 let blindbuf = blindbuf.replacen("reading a scroll labeled", incant, 1);
                 format!("{you} {who} {blindbuf}.")
             }
-            Locale::Uk => format!("{you}, як {who} читає {scroll}."),
+            Locale::Uk => format!(
+                "{you}, як {who} читає {scroll}.",
+                scroll = crate::acc(scroll)
+            ),
         }
     }
 
@@ -251,7 +265,7 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} drinks {potion}!"),
-            Locale::Uk => format!("{who} випиває {potion}!"),
+            Locale::Uk => format!("{who} випиває {potion}!", potion = crate::acc(potion)),
         }
     }
 
@@ -322,7 +336,10 @@ impl Messages {
             (Locale::Uk, true) => {
                 format!("{} використовує ріг єдинорога!", monnam_cap(mon, locale))
             }
-            (Locale::Uk, false) => format!("Кінчик рогу {} світиться!", mon_nam(mon, locale)),
+            (Locale::Uk, false) => format!(
+                "Кінчик рогу {} світиться!",
+                crate::gnt(mon_nam(mon, locale))
+            ),
         }
     }
 
@@ -340,7 +357,7 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} plays {bugle}!"),
-            Locale::Uk => format!("{who} грає на {bugle}!"),
+            Locale::Uk => format!("{who} грає на {bugle}!", bugle = crate::loc_(bugle)),
         }
     }
 
@@ -399,7 +416,7 @@ impl Messages {
                     "teleportation trap" => "пастку телепортації",
                     other => other,
                 };
-                format!("{who} {verb} на {trap}!")
+                format!("{who} {verb} на {trap}!", trap = crate::acc(trap))
             }
         }
     }

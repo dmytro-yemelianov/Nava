@@ -131,15 +131,24 @@ impl Messages {
             }
             (Locale::Uk, LiftFrom::Bag(bag)) => {
                 let some = if one { "одне" } else { "частину" };
-                format!("Всередині ({bag}) є {what}, але ви можете понести лише {some}.")
+                format!(
+                    "Всередині ({bag}) є {what}, але ви можете понести лише {some}.",
+                    some = crate::acc(some)
+                )
             }
             (Locale::Uk, LiftFrom::Afar) => {
                 let some = if one { "одне" } else { "частину" };
-                format!("Тут є {what}, але ви можете здобути лише {some}.")
+                format!(
+                    "Тут є {what}, але ви можете здобути лише {some}.",
+                    some = crate::acc(some)
+                )
             }
             (Locale::Uk, LiftFrom::Here) => {
                 let some = if one { "одне" } else { "частину" };
-                format!("Тут є {what}, але ви можете підняти лише {some}.")
+                format!(
+                    "Тут є {what}, але ви можете підняти лише {some}.",
+                    some = crate::acc(some)
+                )
             }
         }
     }
@@ -198,7 +207,10 @@ impl Messages {
                 let another = if one { "another" } else { "more" };
                 format!("You are carrying too much stuff to pick up {another} {what}.")
             }
-            Locale::Uk => format!("Ви несете забагато речей, щоб підняти ще й {what}."),
+            Locale::Uk => format!(
+                "Ви несете забагато речей, щоб підняти ще й {what}.",
+                what = crate::acc(what)
+            ),
         }
     }
 
@@ -207,7 +219,10 @@ impl Messages {
         let line = {
             match locale {
                 Locale::En => format!("You cannot get your {hand} around this {what}."),
-                Locale::Uk => format!("Ви не можете обхопити це рукою: {what}."),
+                Locale::Uk => format!(
+                    "Ви не можете обхопити рукою {what}.",
+                    what = crate::acc(what)
+                ),
             }
         };
         crate::imagined::body_line(line, locale, "hand", hand)
@@ -231,7 +246,10 @@ impl Messages {
     pub fn touching_is_fatal(what: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Touching {what} is a fatal mistake."),
-            Locale::Uk => format!("Торкнутися голіруч ({what}) — фатальна помилка."),
+            Locale::Uk => format!(
+                "Торкнутися {what} голіруч — фатальна помилка.",
+                what = crate::gnt(what)
+            ),
         }
     }
 

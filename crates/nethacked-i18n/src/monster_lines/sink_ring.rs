@@ -148,7 +148,7 @@ impl Messages {
     pub fn drop_down_drain(ring: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You drop {ring} down the drain."),
-            Locale::Uk => format!("Ви кидаєте у стік: {ring}."),
+            Locale::Uk => format!("Ви кидаєте {ring} у стік.", ring = crate::acc(ring)),
         }
     }
 
@@ -232,7 +232,7 @@ impl Messages {
     pub fn sink_leaves_ring(ring: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("The sink backs up, leaving {ring}."),
-            Locale::Uk => format!("Раковина виштовхує назад {ring}."),
+            Locale::Uk => format!("Раковина виштовхує назад {ring}.", ring = crate::acc(ring)),
         }
     }
 }

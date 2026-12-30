@@ -24,8 +24,10 @@ impl Messages {
         match locale {
             Locale::En => format!("Drop the {pmname} corpse without {hand} protection on?"),
             Locale::Uk => format!(
-                "Викинути труп ({}) голими руками?",
-                crate::t_monster(pmname, locale)
+                "Викинути {} голими руками?",
+                crate::acc(crate::objnam::corpse_of_uk(&crate::t_monster(
+                    pmname, locale
+                )))
             ),
         }
     }

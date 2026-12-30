@@ -146,7 +146,10 @@ impl Messages {
         match (locale, fails) {
             (Locale::En, true) => format!("{whip} fails to wrap around {weapon}."),
             (Locale::En, false) => format!("{whip} wraps around {weapon} you're wielding!"),
-            (Locale::Uk, true) => format!("{whip} не може обвитися навколо: {weapon}."),
+            (Locale::Uk, true) => format!(
+                "{whip} не може обвитися навколо {weapon}.",
+                weapon = crate::gnt(weapon)
+            ),
             (Locale::Uk, false) => format!("{whip} обвивається навколо вашої зброї: {weapon}!"),
         }
     }
@@ -188,7 +191,11 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} yanks {weapon} from your {hand}!"),
-            Locale::Uk => format!("{who} висмикує з вашої {}: {weapon}!", hand_uk(hands)),
+            Locale::Uk => format!(
+                "{who} висмикує {weapon} з вашої {}!",
+                hand_uk(hands),
+                weapon = crate::acc(weapon)
+            ),
         }
     }
 
@@ -198,7 +205,10 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} yanks {weapon} to the {surface}!"),
-            Locale::Uk => format!("{who} збиває на {surface}: {weapon}!"),
+            Locale::Uk => format!(
+                "{who} збиває {weapon} на {surface}!",
+                weapon = crate::acc(weapon)
+            ),
         }
     }
 
@@ -207,7 +217,7 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} snatches {weapon}!"),
-            Locale::Uk => format!("{who} вихоплює: {weapon}!"),
+            Locale::Uk => format!("{who} вихоплює {weapon}!", weapon = crate::acc(weapon)),
         }
     }
 
@@ -246,7 +256,10 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} rummages through {}.", an(container)),
-            Locale::Uk => format!("{who} нишпорить у: {container}."),
+            Locale::Uk => format!(
+                "{who} нишпорить у: {container}.",
+                container = crate::loc_(container)
+            ),
         }
     }
 
@@ -256,7 +269,11 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} removes {obj} from {}.", an(container)),
-            Locale::Uk => format!("{who} дістає {obj} з: {container}."),
+            Locale::Uk => format!(
+                "{who} дістає {obj} з {container}.",
+                obj = crate::acc(obj),
+                container = crate::gnt(container)
+            ),
         }
     }
 
@@ -265,7 +282,11 @@ impl Messages {
     pub fn pronoun_removes(pronoun: &str, obj: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{} removes {obj}.", capitalize_first(pronoun)),
-            Locale::Uk => format!("{} дістає {obj}.", capitalize_first(pronoun)),
+            Locale::Uk => format!(
+                "{} дістає {obj}.",
+                capitalize_first(pronoun),
+                obj = crate::acc(obj)
+            ),
         }
     }
 }

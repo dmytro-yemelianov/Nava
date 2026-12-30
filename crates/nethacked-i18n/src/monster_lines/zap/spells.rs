@@ -210,7 +210,7 @@ impl Messages {
     pub fn you_shock(mon: &str, exclam: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You shock {mon}{exclam}"),
-            Locale::Uk => format!("Ваша блискавка вражає ціль: {mon}{exclam}"),
+            Locale::Uk => format!("Ваша блискавка вражає {mon}{exclam}", mon = crate::acc(mon)),
         }
     }
 

@@ -10,6 +10,7 @@ use crate::grammar::{cap_an, cap_the, s_suffix, vtense};
 use crate::{capitalize_first, Messages};
 
 pub mod door;
+mod explosion;
 
 /// The Ukrainian name of a text of C's `flash_types[]` or `breathwep[]`;
 /// a hallucinatory "blast of <thing>" keeps its thing in English.
@@ -80,7 +81,8 @@ impl Messages {
             ),
             Locale::Uk => format!(
                 "{} влучає в {target}{force}",
-                capitalize_first(&zap_uk(zap))
+                capitalize_first(&zap_uk(zap)),
+                target = crate::acc(target)
             ),
         }
     }
@@ -89,7 +91,11 @@ impl Messages {
     pub fn ray_misses(zap: &str, target: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{} {} {target}.", cap_the(zap), vtense(Some(zap), "miss")),
-            Locale::Uk => format!("{} не влучає в {target}.", capitalize_first(&zap_uk(zap))),
+            Locale::Uk => format!(
+                "{} не влучає в {target}.",
+                capitalize_first(&zap_uk(zap)),
+                target = crate::acc(target)
+            ),
         }
     }
 
@@ -182,7 +188,11 @@ impl Messages {
     pub fn ray_rips_into(zap: &str, mon: &str, force: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{} rips into {mon}{force}", cap_the(zap)),
-            Locale::Uk => format!("{} роздирає {mon}{force}", capitalize_first(&zap_uk(zap))),
+            Locale::Uk => format!(
+                "{} роздирає {mon}{force}",
+                capitalize_first(&zap_uk(zap)),
+                mon = crate::acc(mon)
+            ),
         }
     }
 
@@ -198,7 +208,8 @@ impl Messages {
                 format!("{mon} розпадається."),
                 format!(
                     "Тіло {mon} збирається знову на {} очах!",
-                    if one { "вашому" } else { "ваших" }
+                    if one { "вашому" } else { "ваших" },
+                    mon = crate::gnt(mon)
                 ),
                 format!("{mon} воскресає!"),
             ],
@@ -233,7 +244,11 @@ impl Messages {
     pub fn mon_item_disintegrated(mon: &str, item: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{} {item} is disintegrated!", s_suffix(mon)),
-            Locale::Uk => format!("{} у {mon} розпадається на порох!", capitalize_first(item)),
+            Locale::Uk => format!(
+                "{} у {mon} розпадається на порох!",
+                capitalize_first(item),
+                mon = crate::gnt(mon)
+            ),
         }
     }
 
@@ -250,7 +265,10 @@ impl Messages {
     pub fn ray_reflects_from_mon(mon: &str, what: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("But it reflects from {} {what}!", s_suffix(mon)),
-            Locale::Uk => format!("Але воно відбивається від: {what} ({mon})!"),
+            Locale::Uk => format!(
+                "Але воно відбивається від {what} ({mon})!",
+                what = crate::gnt(what)
+            ),
         }
     }
 
@@ -260,11 +278,20 @@ impl Messages {
             Locale::En => c_format2(fmt, s, what),
             Locale::Uk => match fmt {
                 "But %s reflects from your %s!" => {
-                    format!("Але воно відбивається від вашого: {what}!")
+                    format!(
+                        "Але воно відбивається від {what}!",
+                        what = crate::yours_gnt(what)
+                    )
                 }
-                "%s reflects from your %s." => format!("Воно відбивається від вашого: {what}."),
-                "It bounces off your %s%s." => format!("Воно відскакує від вашого: {what}{s}."),
-                _ => format!("{s}: відбито вашим ({what})."),
+                "%s reflects from your %s." => format!(
+                    "Воно відбивається від {what}.",
+                    what = crate::yours_gnt(what)
+                ),
+                "It bounces off your %s%s." => format!(
+                    "Воно відскакує від {what}{s}.",
+                    what = crate::yours_gnt(what)
+                ),
+                _ => format!("{s}: відбито {what}.", what = crate::yours_ins(what)),
             },
         }
     }
@@ -418,65 +445,6 @@ impl Messages {
         match locale {
             Locale::En => "Boom!",
             Locale::Uk => "Бабах!",
-        }
-    }
-
-    /// C `explode` (explode.c:508): "%s is caught in the %s!".
-    pub fn caught_in_explosion(mon: &str, what: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("{mon} is caught in the {what}!"),
-            Locale::Uk => format!("{mon} потрапляє у {}!", zap_uk(what)),
-        }
-    }
-
-    /// C `explode` (explode.c:537): "%s resists the %s!".
-    pub fn resists_explosion(mon: &str, what: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("{mon} resists the {what}!"),
-            Locale::Uk => format!("{mon} опирається: {}!", zap_uk(what)),
-        }
-    }
-
-    /// C `explode` (explode.c:572): "%s is %s!", `how` "burned completely",
-    /// "destroyed" or "killed".
-    pub fn explosion_kills(mon: &str, how: &str, locale: Locale) -> String {
-        let uk = match how {
-            "burned completely" => "згорає вщент",
-            "destroyed" => "знищено",
-            _ => "гине",
-        };
-        match locale {
-            Locale::En => format!("{mon} is {how}!"),
-            Locale::Uk => format!("{mon}: {uk}!"),
-        }
-    }
-
-    /// C `explode` (explode.c:602): `You("are caught in the %s!")`.
-    pub fn you_caught_in_explosion(what: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("You are caught in the {what}!"),
-            Locale::Uk => format!("Ви потрапляєте у {}!", zap_uk(what)),
-        }
-    }
-
-    /// C `explode` (explode.c:670-672): "It is fatal." after "You are
-    /// caught", else `pline_The("%s is fatal.")`.
-    pub fn explosion_is_fatal(it: bool, what: &str, locale: Locale) -> String {
-        match (locale, it) {
-            (Locale::En, true) => "It is fatal.".into(),
-            (Locale::En, false) => format!("The {what} is fatal."),
-            (Locale::Uk, true) => "Це смертельно.".into(),
-            (Locale::Uk, false) => format!("{} смертельний.", capitalize_first(&zap_uk(what))),
-        }
-    }
-
-    /// C `engulfer_explosion_msg` (explode.c:149, 177): "%s gets %s!" of a
-    /// digesting engulfer, else "%s gets slightly %s!"; `adj` is C's.
-    pub fn engulfer_gets(mon: &str, digests: bool, adj: &str, locale: Locale) -> String {
-        match (locale, digests) {
-            (Locale::En, true) => format!("{mon} gets {adj}!"),
-            (Locale::En, false) => format!("{mon} gets slightly {adj}!"),
-            (Locale::Uk, _) => format!("{mon} дістає: {adj}!"),
         }
     }
 }

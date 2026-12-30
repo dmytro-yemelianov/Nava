@@ -92,8 +92,14 @@ impl Messages {
             Locale::Uk => {
                 let what = known.map_or("її".into(), |yours| format!("{}міну", your_uk(yours)));
                 match bungled {
-                    true => format!("БАБАХ!!!  Ваша невміла спроба підриває {what}!"),
-                    false => format!("БАБАХ!!!  Рух повітря підриває {what}!"),
+                    true => format!(
+                        "БАБАХ!!!  Ваша невміла спроба підриває {what}!",
+                        what = crate::acc(&what)
+                    ),
+                    false => format!(
+                        "БАБАХ!!!  Рух повітря підриває {what}!",
+                        what = crate::acc(&what)
+                    ),
                 }
             }
         }

@@ -148,7 +148,9 @@ impl Messages {
         match (locale, second) {
             (Locale::En, None) => format!("You can't cut a web with {what}!"),
             (Locale::En, Some(second)) => format!("You can't cut a web with {what} or {second}!"),
-            (Locale::Uk, None) => format!("Цим ({what}) павутину не розрізати!"),
+            (Locale::Uk, None) => {
+                format!("{what} павутину не розрізати!", what = crate::ins(what))
+            }
             (Locale::Uk, Some(second)) => {
                 format!("Цим ({what}, {second}) павутину не розрізати!")
             }

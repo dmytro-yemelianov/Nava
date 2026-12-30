@@ -134,7 +134,10 @@ impl Messages {
     pub fn noxious_gas_from(the_box: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("A cloud of noxious gas billows from {the_box}."),
-            Locale::Uk => format!("Звідси валить хмара отруйного газу: {the_box}."),
+            Locale::Uk => format!(
+                "З {the_box} валить хмара отруйного газу!",
+                the_box = crate::gnt(the_box)
+            ),
         }
     }
 
@@ -143,7 +146,10 @@ impl Messages {
         let (en, uk) = look.text();
         match locale {
             Locale::En => format!("A cloud of {en} gas billows from {the_box}."),
-            Locale::Uk => format!("Звідси валить хмара {uk} газу: {the_box}."),
+            Locale::Uk => format!(
+                "З {the_box} валить хмара {uk} газу!",
+                the_box = crate::gnt(the_box)
+            ),
         }
     }
 
@@ -180,8 +186,11 @@ impl Messages {
         match (locale, known) {
             (Locale::En, false) => format!("You find a trap on {the_box}!"),
             (Locale::En, true) => format!("There's a trap on {the_box}."),
-            (Locale::Uk, false) => format!("Ви знаходите пастку: {the_box}!"),
-            (Locale::Uk, true) => format!("Тут пастка: {the_box}."),
+            (Locale::Uk, false) => format!(
+                "Ви знаходите пастку на {the_box}!",
+                the_box = crate::loc_(the_box)
+            ),
+            (Locale::Uk, true) => format!("На {the_box} пастка.", the_box = crate::loc_(the_box)),
         }
     }
 
@@ -189,7 +198,10 @@ impl Messages {
     pub fn know_box_not_trapped(the_box: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You know {the_box} is not trapped."),
-            Locale::Uk => format!("Ви знаєте, що пастки тут немає: {the_box}."),
+            Locale::Uk => format!(
+                "Ви знаєте, що на {the_box} пастки немає.",
+                the_box = crate::loc_(the_box)
+            ),
         }
     }
 
@@ -197,7 +209,10 @@ impl Messages {
     pub fn no_traps_on_box(the_box: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You find no traps on {the_box}."),
-            Locale::Uk => format!("Ви не знаходите пасток: {the_box}."),
+            Locale::Uk => format!(
+                "Ви не знаходите пасток на {the_box}.",
+                the_box = crate::loc_(the_box)
+            ),
         }
     }
 
@@ -205,7 +220,7 @@ impl Messages {
     pub fn box_was_not_trapped(a_box: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("That {a_box} was not trapped."),
-            Locale::Uk => format!("Пастки не було: {a_box}."),
+            Locale::Uk => format!("На {a_box} пастки не було.", a_box = crate::loc_(a_box)),
         }
     }
 

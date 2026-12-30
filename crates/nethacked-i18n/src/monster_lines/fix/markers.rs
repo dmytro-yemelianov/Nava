@@ -30,8 +30,14 @@ impl Messages {
         match (locale, golem) {
             (Locale::En, Some(hands)) => format!("You touched {corpse} with your bare {hands}."),
             (Locale::En, None) => format!("Touching {corpse} is a fatal mistake..."),
-            (Locale::Uk, Some(_)) => format!("Ви торкнулися голіруч ({corpse})."),
-            (Locale::Uk, None) => format!("Торкнутися голіруч ({corpse}) — фатальна помилка..."),
+            (Locale::Uk, Some(_)) => format!(
+                "Ви торкнулися {corpse} голіруч.",
+                corpse = crate::gnt(corpse)
+            ),
+            (Locale::Uk, None) => format!(
+                "Торкнутися {corpse} голіруч — фатальна помилка...",
+                corpse = crate::gnt(corpse)
+            ),
         }
     }
 

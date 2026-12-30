@@ -55,7 +55,10 @@ impl Messages {
     pub fn picture_of_insides(whose: &str, stomach: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You take a picture of {} {stomach}.", s_suffix(whose)),
-            Locale::Uk => format!("Ви фотографуєте нутрощі: {whose}."),
+            Locale::Uk => format!(
+                "Ви фотографуєте нутрощі {whose}.",
+                whose = crate::gnt(whose)
+            ),
         }
     }
 
@@ -63,7 +66,10 @@ impl Messages {
     pub fn picture_of_the(what: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You take a picture of the {what}."),
-            Locale::Uk => format!("Ви робите знімок: {}.", crate::t_explain(what, locale)),
+            Locale::Uk => format!(
+                "Ви робите знімок {}.",
+                crate::gnt(crate::t_explain(what, locale))
+            ),
         }
     }
 
@@ -110,7 +116,7 @@ impl Messages {
     pub fn flash_blinds_it(who: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{who} is blinded by the flash!"),
-            Locale::Uk => format!("Спалах засліплює: {who}!"),
+            Locale::Uk => format!("Спалах засліплює {who}!", who = crate::acc(who)),
         }
     }
 
@@ -121,7 +127,9 @@ impl Messages {
                 format!("The flash of light shines on {}.", mon_nam(who, locale))
             }
             (Locale::En, false) => format!("{} is illuminated.", monnam_cap(who, locale)),
-            (Locale::Uk, true) => format!("Спалах світла осяває: {}.", mon_nam(who, locale)),
+            (Locale::Uk, true) => {
+                format!("Спалах світла осяває {}.", crate::acc(mon_nam(who, locale)))
+            }
             (Locale::Uk, false) => format!("{} осяяно світлом.", monnam_cap(who, locale)),
         }
     }

@@ -58,7 +58,11 @@ impl Messages {
                 monnam_cap(mon, locale),
                 the(&xname(o, locale))
             ),
-            Locale::Uk => format!("{} хапає {}.", monnam_cap(mon, locale), xname(o, locale)),
+            Locale::Uk => format!(
+                "{} хапає {}.",
+                monnam_cap(mon, locale),
+                crate::acc(xname(o, locale))
+            ),
         }
     }
 

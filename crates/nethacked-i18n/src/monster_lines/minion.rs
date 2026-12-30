@@ -213,7 +213,10 @@ impl Messages {
         tr(
             locale,
             format!("You try to shortchange {who}, but fumble."),
-            format!("Ви намагаєтеся обдурити {who}, але схибили."),
+            format!(
+                "Ви намагаєтеся обдурити {who}, але схибили.",
+                who = crate::acc(who)
+            ),
         )
     }
 
@@ -232,12 +235,12 @@ impl Messages {
             None => tr(
                 locale,
                 format!("You give {who} all your gold."),
-                format!("Ви віддаєте {who} усе своє золото."),
+                format!("Ви віддаєте {who} усе своє золото.", who = crate::dat(who)),
             ),
             Some((n, cur)) => tr(
                 locale,
                 format!("You give {who} {n} {cur}."),
-                format!("Ви даєте {who} {n} {cur}."),
+                format!("Ви даєте {who} {n} {cur}.", who = crate::dat(who)),
             ),
         }
     }

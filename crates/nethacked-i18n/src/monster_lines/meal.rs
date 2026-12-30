@@ -61,7 +61,7 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} picks up {item}."),
-            Locale::Uk => format!("{who} підбирає {item}."),
+            Locale::Uk => format!("{who} підбирає {item}.", item = crate::acc(item)),
         }
     }
 
@@ -70,7 +70,7 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} eats {item}!"),
-            Locale::Uk => format!("{who} поїдає {item}!"),
+            Locale::Uk => format!("{who} поїдає {item}!", item = crate::acc(item)),
         }
     }
 
@@ -79,7 +79,7 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} spits {item} out in disgust!"),
-            Locale::Uk => format!("{who} з огидою випльовує {item}!"),
+            Locale::Uk => format!("{who} з огидою випльовує {item}!", item = crate::acc(item)),
         }
     }
 
@@ -90,7 +90,7 @@ impl Messages {
         match (locale, item) {
             (Locale::En, Some(item)) => format!("{who} engulfs {item}."),
             (Locale::En, None) => format!("{who} engulfs several objects."),
-            (Locale::Uk, Some(item)) => format!("{who} поглинає {item}."),
+            (Locale::Uk, Some(item)) => format!("{who} поглинає {item}.", item = crate::acc(item)),
             (Locale::Uk, None) => format!("{who} поглинає кілька предметів."),
         }
     }
@@ -197,7 +197,10 @@ impl Messages {
     pub fn mimic_appears(what: &str, pet: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You see {} appear where {pet} was!", an(what)),
-            Locale::Uk => format!("Ви бачите, як на місці істоти ({pet}) з'являється {what}!"),
+            Locale::Uk => format!(
+                "Ви бачите, як на місці {pet} з'являється {what}!",
+                pet = crate::gnt(pet)
+            ),
         }
     }
 
@@ -205,7 +208,10 @@ impl Messages {
     pub fn mimic_feels_like(what: &str, pet: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You sense that {pet} feels rather {what}-ish."),
-            Locale::Uk => format!("Ви відчуваєте, що {pet} чимось нагадує {what}."),
+            Locale::Uk => format!(
+                "Ви відчуваєте, що {pet} чимось нагадує {what}.",
+                what = crate::acc(what)
+            ),
         }
     }
 }

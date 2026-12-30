@@ -97,7 +97,10 @@ impl Messages {
     pub fn you_fall_from_the(ceiling: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You fall from the {ceiling}!"),
-            Locale::Uk => format!("Ви падаєте згори, покинувши {}!", ceiling_uk(ceiling)),
+            Locale::Uk => format!(
+                "Ви падаєте згори, покинувши {}!",
+                crate::acc(ceiling_uk(ceiling))
+            ),
         }
     }
 
@@ -115,7 +118,10 @@ impl Messages {
         let whom = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("Your blow glances off {} {helm}.", s_suffix(&whom)),
-            Locale::Uk => format!("Ваш удар ковзає по шолому: {whom}."),
+            Locale::Uk => format!(
+                "Ваш удар ковзає по шолому {whom}.",
+                whom = crate::gnt(&whom)
+            ),
         }
     }
 
