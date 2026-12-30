@@ -20,6 +20,10 @@ mkdir -p "$work/$name" "$work/home" "$root/dist"
 cp "$build/nethacked$exe" "$build/nethacked-mcp$exe" "$work/$name/"
 cp "$root/LICENSE" "$work/$name/"
 cp "$root/scripts/release/README.txt" "$work/$name/"
+# Git Bash on Windows has `python`, the others `python3`.
+python=python3
+case "$target" in *windows*) python=python ;; esac
+(cd "$root" && "$python" scripts/release/notices.py "$target" "$work/$name/THIRD-PARTY-LICENSES.txt")
 
 # The packed copies, in an empty home: -s lists the scores without a terminal, and the
 # server answers one request over stdio and ends with its input.
