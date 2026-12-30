@@ -11,13 +11,13 @@ NetHackED is a Rust reimplementation of **NetHack** 5.0.1 (derived from its sour
 ![NetHackED in the browser](docs/images/play-pixel.png)
 
 
-**Version 1.3.0.** Of 544 player-visible NetHack 5.0 features audited against the C source, 540 work as in C and 4 are left out by decision. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md). This is an independent port: a difference that no test or trace has met can still be in it.
+**Version 1.4.0.** Of 544 player-visible NetHack 5.0 features audited against the C source, 540 work as in C and 4 are left out by decision. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md). This is an independent port: a difference that no test or trace has met can still be in it.
 
-**Version 1.3.0 (M10, the agent API).** An AI agent can play the whole game over [MCP](docs/agent-and-mcp-integration.md) from the player's seat: it types the player's commands, answers the game's questions and knows only what the hero knows. Games have ids and are kept on disk, so they go on after the server stops; each is recorded, can be replayed and checked, and can be branched from an earlier turn. The release has [programs to download](#download-the-programs) for macOS, Linux and Windows. The rules of the game did not change. The MCP tool `nethacked_step` and the GraphQL server are gone.
+**Version 1.4.0 (M11, what agents met in play).** AI agents played whole games through [the MCP server](docs/agent-and-mcp-integration.md), and what they stumbled over is repaired: a run no longer stops at full health, the hero remembers doors and engravings, and the server says why a journey ended short. The Ukrainian game puts names in the right case and reads them when the player types them. A rule pack can again change what a role starts with. The JSON-RPC server `nethacked-jsonrpc` is gone; the MCP server takes its place.
 
 [All releases](https://github.com/dmytro-yemelianov/NetHackED/releases)
 
-**What of NetHack 1.3 leaves out:**
+**What of NetHack 1.4 leaves out:**
 
 - The encyclopedia and the rumors are English in the Ukrainian game.
 - Shell escape, suspending the game, the bug report, mail and its scroll.
