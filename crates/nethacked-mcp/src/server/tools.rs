@@ -85,7 +85,9 @@ fn command() -> Value {
          last reply, `state.gone` the squares where something is no longer shown: `observe` \
          gives all; after a change of level `things` is the whole of it and there is no `gone`. \
          `turns` says how many turns passed, when any did. After a movement `moved` tells \
-         how far, and of a journey that ended short `short_of` and, when known, `why`. The resource commands.json says \
+         how far, and of a journey that ended short `short_of` and, when known, `why`. `explore` needs rules \
+         that have it (the comfort pack): the hero walks by herself to what she has not seen, \
+         and stops at a danger, a thing, a place or any message. The resource commands.json says \
          what each command does.",
         input(properties, &["game", "command"]),
         schema::turn(),

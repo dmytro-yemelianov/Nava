@@ -1,0 +1,49 @@
+// node --test web/play/rules.test.mjs
+// The rules of the game to come, chosen on the start screen, over a stubbed wasm module.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nh-rules-'));
+fs.mkdirSync(path.join(dir, 'pkg'));
+fs.writeFileSync(
+  path.join(dir, 'pkg', 'nethacked_wasm.js'),
+  "export default async () => {}; export const uiStringsJson = () => JSON.stringify({ role: {}, race: {} });",
+);
+const base = pathToFileURL(dir).href + '/';
+globalThis.document = {
+  querySelector: (sel) => (sel.includes('base') ? { content: base } : null),
+  getElementById: () => null,
+  documentElement: {},
+};
+globalThis.window = { addEventListener() {}, innerWidth: 800, innerHeight: 600 };
+globalThis.location = { search: '' };
+const index = [{ id: 'comfort', title: 'Comfort', file: 'comfort.nhpack' }, { id: 'other', title: 'Other', file: 'other.nhpack' }];
+globalThis.fetch = async (url) => ({
+  json: async () => index,
+  arrayBuffer: async () => new TextEncoder().encode(url.split('/').pop()).buffer,
+});
+
+const { listPacksBuilt, nextRules, packBytes, rulesChosen, rulesWords } = await import('./start.js');
+const { STR } = await import('./strings.js');
+
+test('the original is chosen first, and the packs follow in turn with their names', async () => {
+  assert.equal(rulesWords(STR), null); // nothing to choose before the list is there
+  await listPacksBuilt();
+  assert.equal(rulesChosen(), '');
+  assert.equal(rulesWords(STR).name, 'the original');
+  assert.equal(await packBytes(), null);
+  nextRules();
+  assert.equal(rulesChosen(), 'comfort');
+  assert.equal(rulesWords(STR).name, 'Comfort');
+  assert.match(rulesWords(STR).note, /explore/);
+  assert.equal(new TextDecoder().decode(await packBytes()), 'comfort.nhpack');
+  nextRules();
+  assert.deepEqual(rulesWords(STR), { name: 'Other', note: '' });
+  assert.equal(new TextDecoder().decode(await packBytes()), 'other.nhpack');
+  nextRules();
+  assert.equal(rulesChosen(), '');
+});

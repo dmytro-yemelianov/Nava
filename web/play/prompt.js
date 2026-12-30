@@ -20,7 +20,7 @@ import { openPages, pagesOf, queueWindows, nextPage } from './windows.js';
 export { openPages, pagesOf, nextPage, arrowKey, keyLabel };
 
 // A key's command from the engine's table (C `parse`: count digits too).
-export const commandOf = (key) => JSON.parse(wasm.commandForKey(key));
+export const commandOf = (key) => JSON.parse(state.session.keyCommand(key));
 // C getlin adds a character only if ' ' <= c and c != DEL.
 const lineChar = (key) => key.length === 1 && key >= ' ' && key !== '\x7f';
 
@@ -439,7 +439,7 @@ function runTyped(cmd) {
 
 // A command by its C name, from a button.
 export function runNamed(name) {
-  runCommand(JSON.parse(wasm.command_for_name_json(name, LANG)));
+  runCommand(JSON.parse(state.session.namedCommand(name, LANG)));
 }
 
 // A tap on a map square answers a position question; in play it does what C's
@@ -483,7 +483,7 @@ export function extKey(key) {
   textKey(key, (name) => {
     state.mode = 'play';
     state.pending = null;
-    const cmd = JSON.parse(wasm.command_for_name_json(name, LANG));
+    const cmd = JSON.parse(state.session.namedCommand(name, LANG));
     if (cmd.Unknown) state.message = cmd.Unknown;
     else if (name) runTyped(cmd);
     else state.message = '';

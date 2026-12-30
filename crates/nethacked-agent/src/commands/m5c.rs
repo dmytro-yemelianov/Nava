@@ -14,6 +14,7 @@ pub(super) fn parse(n: &str, args: &ActionArgs) -> Result<ActionAst, String> {
         "travel" => ActionAst::Travel(target_coord(args)?),
         "retravel" => ActionAst::Retravel,
         "inventorybill" => ActionAst::InventoryBill,
+        "explore" => ActionAst::Explore,
         // The rest of the list is C's `run<dir>` names.
         _ => match command_for_name(n) {
             Some(Command::ShiftMove(dir)) => ActionAst::Run(dir, RunMode::Shift),

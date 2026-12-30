@@ -3,6 +3,7 @@ import { withEffects, withMarks } from './effects.js';
 // Mutable game state shared by the modules: read and write state.x.
 export const state = {
   session: null,
+  packLabel: '', // the rule pack of the game, on its status line
   mode: 'pick', // pick | play | prompt | prev | overlay | over
   pending: null, // prompt state
   messages: [], // queued messages (shown with --More--)
@@ -15,7 +16,6 @@ export const state = {
   cursor: null, // getpos cursor {x, y}
   marks: null, // the squares the cursor's question takes
   prev: null, // ^P position in the message ring
-  packLabel: '',
   rows: 24, // of the screen as last drawn: 25 with statuslines:3
   over: null, // the finished game: { dumplog, name }
   showExp: false, // C `showexp` option: Xp:level/points on the status line

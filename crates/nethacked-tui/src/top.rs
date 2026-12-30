@@ -7,7 +7,7 @@ use crate::modals::show_help_modal;
 use crate::more::show_step;
 use crate::prompts::key_char;
 use crossterm::event::{KeyCode, KeyEvent};
-use nethacked_agent::{command_for_key, Command, PadKey, Reply};
+use nethacked_agent::{Command, PadKey, Reply};
 use nethacked_i18n::{t, Locale};
 use std::io::{self, Stdout};
 
@@ -63,7 +63,7 @@ pub(crate) fn top_key(app: &mut App, key: KeyEvent) -> TopKey {
         PadKey::Unbound => unknown(app),
         PadKey::Key('\x03') => TopKey::Run(Command::Quit),
         PadKey::Key(' ') => TopKey::Said(Box::new(app.session.space_key())),
-        PadKey::Key(to) => match (local_key(to), command_for_key(to)) {
+        PadKey::Key(to) => match (local_key(to), app.session.command_for_key(to)) {
             (Some(local), _) => TopKey::Local(local),
             (None, Some(cmd)) => TopKey::Run(cmd),
             (None, None) => unknown(app),
@@ -74,7 +74,7 @@ pub(crate) fn top_key(app: &mut App, key: KeyEvent) -> TopKey {
 pub(crate) fn handle_key(stdout: &mut Stdout, app: &mut App, key: KeyEvent) -> io::Result<()> {
     match top_key(app, key) {
         TopKey::Nothing => Ok(()),
-        TopKey::Help => show_help_modal(stdout, app.session.view().locale(), app.seed),
+        TopKey::Help => show_help_modal(stdout, app),
         TopKey::Local(local) => run_local(stdout, app, local),
         TopKey::Run(cmd) => run_command(stdout, app, cmd),
         TopKey::Said(reply) => match *reply {

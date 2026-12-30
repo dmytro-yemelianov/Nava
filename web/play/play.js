@@ -15,8 +15,9 @@ import { setEndContext, downloadDumplog, scoreLines } from './records.js';
 import { giveBones } from './bones.js';
 import { savedPack } from './saved-pack.js';
 import { latinKey } from './layout.js';
-import { forgetSeed, startClock, packBytes } from './start.js';
+import { forgetSeed, startClock, packBytes, listPacksBuilt, nextRules, rulesChosen } from './start.js';
 import { askFruit, toggleExplore, choiceBegun, choiceDrop, choiceKey, choicePet, choiceRole, choiceSession, exploreOn, lineTyping, savesOpen } from './choice.js';
+import { hallReady } from './hall.js';
 import { fpCommand, fpDying, fpHallKey, fpHallShown, fpHurry, fpKey, fpSmall, fpStart, fpToggle } from './fp.js';
 import { soundKey } from './sound.js';
 import { splashKey, splashStart } from './splash.js';
@@ -30,7 +31,6 @@ function takeHero(i) {
   draw();
 }
 
-const packParam = params.get('pack');
 let starting = false; // a choice or a saved game is taken and its ruleset is on its way
 
 async function startGame() {
@@ -39,6 +39,7 @@ async function startGame() {
     try {
       state.session = choiceSession(await packBytes());
       state.message = '';
+      state.packLabel = rulesChosen();
     } catch (e) {
       state.session = choiceSession(null);
       state.message = STR.packFail(e.message || e);
@@ -185,6 +186,12 @@ function openScores() {
   state.mode = 'scores';
 }
 
+// `+`: the next ruleset for the game to come; the hall's portraits are of its heroes.
+function chooseRules() {
+  nextRules();
+  hallReady().then(draw);
+}
+
 // A key of the start screen: a saved game, the pet, else the choice of a character. `p` changes
 // the pet before the questions, as the hall's line says. A question the hall hides takes no key.
 function pickKey(key) {
@@ -196,6 +203,7 @@ function pickKey(key) {
   if (key === '%') return askFruit();
   if (key === '!') return toggleExplore();
   if (key === '^') return toggleTutorial();
+  if (key === '+') return chooseRules();
   if (key === '#') return openScores();
   if (key === '=' || (key === 'p' && !choiceBegun())) {
     state.pet = (state.pet + 1) % PETS.length;
@@ -253,7 +261,6 @@ function modalKey(key) {
 }
 
 function endGame() {
-  state.packLabel = packParam ?? ''; // of the game to come
   state.mode = 'pick';
   state.session = null;
 }
@@ -343,7 +350,7 @@ if (pixel) {
   requestAnimationFrame(loop);
 }
 
-if (packParam) state.packLabel = packParam;
+listPacksBuilt().then(draw);
 splashStart(draw);
 draw();
 fpStart(draw, takeHero);

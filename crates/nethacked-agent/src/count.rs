@@ -93,5 +93,9 @@ impl AgentSession {
 /// the count is the shot limit) set `multi = 0`.
 pub(crate) fn repeats(cmd: &Command) -> bool {
     use Command::*;
-    !matches!(cmd, Pickup | Pay | Swap | Wield | Quiver | Throw | Fire)
+    // the comfort rules' `explore` sets the count of its own steps
+    !matches!(
+        cmd,
+        Pickup | Pay | Swap | Wield | Quiver | Throw | Fire | Explore
+    )
 }

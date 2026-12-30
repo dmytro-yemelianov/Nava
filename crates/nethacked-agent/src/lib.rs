@@ -99,7 +99,7 @@ pub use host_store::{score_list, scores_asked, BonesChange, HostFiles};
 pub use kept::KeptOptions;
 pub use keymap::{
     command_for_key, command_for_name, command_help, default_keymap, direction_for_key,
-    unknown_command_text,
+    unknown_command_text, EXPLORE_KEY, EXPLORE_NAME,
 };
 pub use look::CursorTip;
 pub use menus::window::{MenuStep, MenuWindow};

@@ -14,6 +14,13 @@ impl Messages {
     }
 
     /// The command `explore` in a game whose rules have it not.
+    pub fn explore_help(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "walk to what you have not seen (explore)",
+            Locale::Uk => "іти туди, чого ще не бачили (досліджувати)",
+        }
+    }
+
     pub fn no_explore_in_these_rules(locale: Locale) -> &'static str {
         match locale {
             Locale::En => "These rules have no command to explore.",

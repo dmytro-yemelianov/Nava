@@ -193,8 +193,10 @@ fn the_commands_are_named_in_the_schema() {
         assert!(names.contains(&json!(name)), "{name}");
     }
     // each name is one the seat takes: none is answered as unknown
+    assert!(names.contains(&json!("explore")), "explore");
     let game = c.begin(3);
-    for name in names {
+    // `explore` is of the comfort rules alone: games.rs runs it under them
+    for name in names.iter().filter(|name| **name != "explore") {
         let turn = c.ok("command", json!({"game": game, "command": name}));
         let said = turn.to_string();
         assert!(!said.contains("unknown extended command"), "{name}: {said}");

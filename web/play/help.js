@@ -4,6 +4,7 @@
 // `?` in a game keeps C's pages.
 import { wasm, LANG } from './env.js';
 import { STR } from './strings.js';
+import { state } from './state.js';
 import { keyLabel } from './prompt.js';
 import { keyRows, helpPage, scrolled } from './help-text.js';
 
@@ -11,7 +12,8 @@ let open = false, top = 0, all = null, page = 1;
 
 function rows() {
   const h = STR.help;
-  const commands = JSON.parse(wasm.help_json(LANG)).map(([k, t]) => [keyLabel(k), t]);
+  // a game's rules may add a key
+  const commands = JSON.parse(state.session?.keysHelpJson(LANG) ?? wasm.help_json(LANG)).map(([k, t]) => [keyLabel(k), t]);
   return keyRows([[h.windows, h.windowKeys], [h.fp, h.fpKeys], [h.map, h.mapKeys], [h.ask, h.askKeys], [h.commands, commands]]);
 }
 
@@ -28,6 +30,7 @@ export function helpWindow(room) {
 
 export function helpToggle(redraw) {
   open = !open;
+  all = null; // another game may have other keys
   top = 0;
   redraw();
 }

@@ -47,10 +47,10 @@ struct Start {
 
 /// Whether the command is one that moves.
 fn moves(cmd: &Command) -> bool {
-    use Command::{Move, Retravel, Run, Rush, RushMove, ShiftMove, Travel};
+    use Command::{Explore, Move, Retravel, Run, Rush, RushMove, ShiftMove, Travel};
     matches!(
         cmd,
-        Move(_) | ShiftMove(_) | RushMove(_) | Run | Rush | Travel | Retravel
+        Move(_) | ShiftMove(_) | RushMove(_) | Run | Rush | Travel | Retravel | Explore
     )
 }
 
@@ -63,9 +63,10 @@ fn why(unreached: Unreached) -> &'static str {
     }
 }
 
-/// The command of a name of C, or of one of the eight directions.
-fn command_of(name: &str) -> Option<Command> {
-    command_for_name(name).or_else(|| command_for_name(&format!("move{name}")))
+/// The command of a name of C or of the game's rules, or of one of the eight directions.
+fn command_of(session: &AgentSession, name: &str) -> Option<Command> {
+    let named = session.command_for_name(name);
+    named.or_else(|| command_for_name(&format!("move{name}")))
 }
 
 impl Seat {
@@ -171,7 +172,7 @@ impl Seat {
         if let Some(why) = self.no_command() {
             return self.not_run(why.to_string(), answers);
         }
-        let Some(cmd) = command_of(name) else {
+        let Some(cmd) = command_of(&self.session, name) else {
             let line = unknown_command_text(name, self.session.view().locale());
             return self.not_run(line, answers);
         };

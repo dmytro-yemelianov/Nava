@@ -12,6 +12,7 @@ use nethacked_types::ItemClass;
 
 use crate::filters;
 use crate::getobj::{carried, carried_ids, Fit, ItemQuery};
+use crate::keymap::EXPLORE_NAME;
 use crate::scene::SceneTracker;
 use crate::session::AgentSession;
 
@@ -29,6 +30,9 @@ impl AgentSession {
         offer_here(self.world(), &scene, &mut out);
         offer_beside(self.world(), &scene, &mut out);
         offer_pack(self.world(), &scene, &mut out);
+        if self.has_explore() {
+            out.push(EXPLORE_NAME);
+        }
         out
     }
 }

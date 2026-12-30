@@ -52,6 +52,8 @@ impl AgentSession {
                 act(ActionAst::Travel(at))
             }
             Command::Retravel => act(ActionAst::Retravel),
+            // under other rules the engine says it has no such command
+            Command::Explore => act(ActionAst::Explore),
             _ => act(ActionAst::InventoryBill),
         }
     }

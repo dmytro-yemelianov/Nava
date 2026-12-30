@@ -271,3 +271,24 @@ fn a_page_opened_while_the_armor_comes_off_can_be_left() {
         c.ok("command", json!({"game": game, "command": "search"}));
     }
 }
+
+#[test]
+fn explore_is_a_move_of_a_comfort_game_alone() {
+    let dir = Dir::new();
+    let example = concat!(env!("CARGO_MANIFEST_DIR"), "/../../packs/examples/comfort");
+    let mut config = config(&dir, false);
+    config.packs = Packs::new(None, &[example.into()]).unwrap();
+    let games = Games::new(config).unwrap();
+    let mut c = Client::new(crate::client::Transport::Direct(Box::new(games)), true);
+    let new = |c: &mut Client, args| c.ok("new_game", args)["game"].clone();
+    let comfort = new(&mut c, json!({"seed": 1, "pack": "comfort"}));
+    let turn = c.ok("command", json!({"game": comfort, "command": "explore"}));
+    assert_eq!(turn["outcome"], "done", "{turn}");
+    assert!(turn["moved"]["squares"].is_u64(), "{turn}");
+    assert!(turn["moved"].get("short_of").is_none(), "{turn}");
+
+    let vanilla = new(&mut c, json!({"seed": 1}));
+    let turn = c.ok("command", json!({"game": vanilla, "command": "explore"}));
+    assert_eq!(turn["outcome"], "refused", "{turn}");
+    assert_eq!(turn["messages"][0], "#explore: unknown extended command.");
+}

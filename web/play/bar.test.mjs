@@ -30,6 +30,21 @@ test('the hall has its heroes, the pet, any hero and the saved games', () => {
   assert.deepEqual(b.pad.map((x) => [x.key, x.label]), [['p', 'pet: cat'], ['%', 'fruit: fig'], ['!', 'explore: off'], ['^', 'tutorial: on'], ['#', 'scores'], ['*', 'any'], ['1', 'Ann'], ['2', 'Bob']]);
 });
 
+test('the start of a game has a button for the rules when there are rules to choose', () => {
+  const hall = { pet: 'pet: cat', fruit: 'fruit: fig', explore: 'explore: off', tutorial: 'tutorial: on', scores: 'scores', saved: [] };
+  const plus = (b) => [...b.keys, ...b.pad].filter((k) => k.key === '+');
+  assert.deepEqual(plus(barFor(state({ mode: 'pick' }), words, { hall })), []);
+  assert.deepEqual(plus(barFor(state({ mode: 'pick' }), words, { hall: { ...hall, rules: 'Rules: Comfort' } })), [{ key: '+', label: 'Rules: Comfort' }]);
+  const choice = { yesno: true, rows: [], ...hall, rules: 'Rules: Comfort' };
+  assert.equal(plus(barFor(state({ mode: 'pick' }), words, { choice })).length, 1);
+});
+
+test('in play `explore` is a button only where the game offers it', () => {
+  const has = (actions) => barFor(state({ actions }), words).pad.some((k) => k.cmd === 'explore');
+  assert.equal(has([]), false);
+  assert.equal(has(['explore']), true);
+});
+
 test('the window of the keys turns its pages, whatever is under it', () => {
   assert.equal(barFor(state({}), words, { help: true }).kind, 'page');
 });

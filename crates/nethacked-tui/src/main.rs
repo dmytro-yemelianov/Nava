@@ -28,6 +28,8 @@ mod chargen;
 mod clip;
 #[cfg(test)]
 mod clip_tests;
+#[cfg(test)]
+mod comfort_tests;
 mod cursor;
 #[cfg(test)]
 mod end_flow_tests;
