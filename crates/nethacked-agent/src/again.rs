@@ -121,6 +121,18 @@ impl AgentSession {
         Some(cmd)
     }
 
+    /// Whether `cmd`, whose question waits, is run for the rest of a count, and if so whether
+    /// the `m` waits with it. A host that keeps the question for another session keeps this.
+    pub fn waiting_again(&self, cmd: &Command) -> Option<bool> {
+        (self.rerun.as_ref() == Some(cmd)).then_some(self.menu_prefix)
+    }
+
+    /// `cmd` is asked again in a new session, as [`Self::waiting_again`] said of it.
+    pub fn wait_again(&mut self, cmd: &Command, menu: bool) {
+        self.rerun = Some(cmd.clone());
+        self.menu_prefix |= menu;
+    }
+
     /// The rerun of a counted command came to nothing: its count is over.
     // C: allmain.c moveloop_core (a command that takes no time is not repeated)
     pub(crate) fn end_rerun(&mut self, reply: &Reply) {
