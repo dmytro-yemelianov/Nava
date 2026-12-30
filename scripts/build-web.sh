@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 profile=(--dev)
 if [[ "${1:-}" == "--release" ]]; then
   profile=(--release)
-  # A third less to download; a turn takes up to twice the time, still about a millisecond.
+  # 11.5 MB for 16.6, 4.3 for 5.9 as gzip; a turn takes up to twice the time, still about a millisecond.
   export CARGO_PROFILE_RELEASE_OPT_LEVEL=s CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
 fi
 
