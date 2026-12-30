@@ -177,7 +177,7 @@ impl KickLine {
             L::Ouch => "Ой! Боляче!",
             L::DrawbridgeUnaffected => "Звідному мосту байдуже.",
             L::Feeble => "Ваш кволий копняк нічого не дає.",
-            L::SideOfPit => "Ви копаєте ногою стінку ями.",
+            L::SideOfPit => "Ви б'єте ногою в стінку ями.",
             L::Clumsy => "Незграбний копняк не влучає.",
             L::NoDamage => "Ваш незграбний копняк не завдає шкоди.",
             L::FloatingMiss => "Ширяючи в повітрі, ви б'єте геть повз!",
@@ -194,7 +194,7 @@ impl KickLine {
             L::Coins(0) => "Ви розкидаєте монети!",
             L::Coins(1) => "Монети розлітаються по всій підлозі!",
             L::Coins(_) => "Монети летять на всі боки!",
-            L::DoorKicked => "Ви копаєте ногою двері.",
+            L::DoorKicked => "Ви б'єте ногою у двері.",
             L::DoorShatters => "Від вашого копняка двері розлітаються на друзки!",
             L::DoorCrashesOpen => "Від вашого копняка двері з тріском вилітають!",
             L::Whammm => "Бабаммм!!",
@@ -209,9 +209,9 @@ impl KickLine {
             L::ThroneDestroyed { blind: false } => "ТРІСЬ! Ви зламали трон.",
             L::ThroneLoot { blind: true } => "Від вашого копняка щось відпадає!",
             L::ThroneLoot { blind: false } => "Ви відбиваєте з трону монети й самоцвіти!",
-            L::Fountain { blind: true } | L::Altar { blind: true } => "Ви щось копнули.",
-            L::Altar { blind: false } => "Ви копаєте ногою вівтар.",
-            L::Fountain { blind: false } => "Ви копаєте ногою фонтан.",
+            L::Fountain { blind: true } | L::Altar { blind: true } => "Ви по чомусь вдарили ногою.",
+            L::Altar { blind: false } => "Ви б'єте ногою у вівтар.",
+            L::Fountain { blind: false } => "Ви б'єте ногою у фонтан.",
             L::BootsGetWet => "Ваше взуття намокає.",
             L::DisturbsUndead => "Ви потривожили нежить!",
             L::HeadstoneBreaks { blind: true } => "Хрусь! Щось зламалося!",
@@ -243,13 +243,13 @@ impl Messages {
             use CannotKick as C;
             let text = match (why, locale) {
                 (C::NoLegs, Locale::En) => "You have no legs to kick with.",
-                (C::NoLegs, Locale::Uk) => "Вам нема чим копати: ніг немає.",
+                (C::NoLegs, Locale::Uk) => "Вам нема чим бити ногою: ніг немає.",
                 (C::TooSmall, Locale::En) => "You are too small to do any kicking.",
-                (C::TooSmall, Locale::Uk) => "Ви замалі, щоб копати ногами.",
+                (C::TooSmall, Locale::Uk) => "Ви замалі, щоб бити ногами.",
                 (C::Loaded, Locale::En) => "Your load is too heavy to balance yourself for a kick.",
                 (C::Loaded, Locale::Uk) => "Із такою ношею на одній нозі не встояти.",
                 (C::Lizard, Locale::En) => "Your legs cannot kick effectively.",
-                (C::Lizard, Locale::Uk) => "Вашими лапами до пуття не копнеш.",
+                (C::Lizard, Locale::Uk) => "Вашими лапами до пуття не вдариш.",
                 (C::Swimming, Locale::En) => "Your slow motion kick doesn't hit anything.",
                 (C::Swimming, Locale::Uk) => "У воді копняк виходить повільний і нікуди не влучає.",
                 (C::InPit, Locale::En) => "There's not enough room to kick down here.",
@@ -325,7 +325,7 @@ impl Messages {
     pub fn you_kick(obj: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You kick {obj}."),
-            Locale::Uk => format!("Ви копаєте ногою {obj}.", obj = crate::acc(obj)),
+            Locale::Uk => format!("Ви б'єте ногою в {obj}.", obj = crate::acc(obj)),
         }
     }
 
@@ -335,9 +335,9 @@ impl Messages {
             (Locale::En, true, _) => "You can't kick something that's in a tizzy!",
             (Locale::En, _, true) => "You can't kick something that's in a web!",
             (Locale::En, _, false) => "You can't kick something that's in a pit!",
-            (Locale::Uk, true, _) => "Не можна копнути те, що в істериці!",
-            (Locale::Uk, _, true) => "Не можна копнути те, що в павутині!",
-            (Locale::Uk, _, false) => "Не можна копнути те, що в ямі!",
+            (Locale::Uk, true, _) => "Не можна вдарити ногою те, що в істериці!",
+            (Locale::Uk, _, true) => "Не можна вдарити ногою те, що в павутині!",
+            (Locale::Uk, _, false) => "Не можна вдарити ногою те, що в ямі!",
         }
     }
 
@@ -346,7 +346,7 @@ impl Messages {
         match locale {
             Locale::En => format!("You kick {corpse} with your bare {feet}."),
             Locale::Uk => format!(
-                "Ви копаєте {corpse} босою ногою.",
+                "Ви б'єте босою ногою в {corpse}.",
                 corpse = crate::acc(corpse)
             ),
         }

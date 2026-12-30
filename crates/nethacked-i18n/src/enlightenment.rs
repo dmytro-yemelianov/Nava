@@ -9,7 +9,7 @@ use nethacked_types::Locale;
 use crate::counts::uk_n;
 use crate::ending::plur;
 use crate::equipment::wear_word_uk;
-use uk::{PREDICATES, SENTENCES, WORDS};
+use uk::{MORE_SENTENCES, PREDICATES, SENTENCES, WORDS};
 
 /// A piece of a line: C's format and what goes in for each `%s`, already in
 /// the hero's language.
@@ -115,7 +115,7 @@ pub fn enlightenment_uk(
 ) -> Option<String> {
     let args = [prefix.args.as_slice(), suffix.args.as_slice()].concat();
     let key = format!("{}{present}{}", prefix.fmt, suffix.fmt);
-    if let Some(line) = row(SENTENCES, &key, past) {
+    if let Some(line) = row(SENTENCES, &key, past).or_else(|| row(MORE_SENTENCES, &key, past)) {
         return Some(fill(line, &args));
     }
     let who = match prefix.fmt.as_str() {
@@ -235,7 +235,7 @@ mod tests {
     fn no_row_is_there_twice_and_each_has_as_many_holes_as_its_english() {
         let holes = |s: &str| s.matches("%s").count() + s.matches("$s").count();
         let mut keys: Vec<&str> = Vec::new();
-        for (key, now, then) in SENTENCES.iter().chain(PREDICATES) {
+        for (key, now, then) in SENTENCES.iter().chain(MORE_SENTENCES).chain(PREDICATES) {
             keys.push(key);
             assert_eq!(holes(key), holes(now), "{key}");
             assert!(then.is_empty() || holes(key) == holes(then), "{key}");

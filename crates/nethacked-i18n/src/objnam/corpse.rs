@@ -101,14 +101,23 @@ pub(super) fn sex_uk(female: bool) -> &'static str {
     }
 }
 
-/// "труп (тритон)": neither an article nor a plural, as `xname` in Ukrainian.
+/// "труп шакала": the corpse of the monster whose Ukrainian name is `whose`, in
+/// the genitive; a name of no known forms stands in brackets.
+pub(crate) fn corpse_of_uk(whose: &str) -> String {
+    match crate::declension::known(whose) {
+        true => format!("труп {}", crate::gnt(whose)),
+        false => format!("труп ({whose})"),
+    }
+}
+
+/// "труп тритона": neither an article nor a plural, as `xname` in Ukrainian.
 fn corpse_xname_uk(o: &ObjView, adjective: &str, cxn: Cxn) -> String {
     let name = match &o.monster {
         _ if o.typ.kind == ObjKind::Glob => {
             t_item(o.typ.actual.as_deref().unwrap_or_default(), Locale::Uk)
         }
         Some(m) if cxn.nocorpse => crate::t_monster(&m.name, Locale::Uk),
-        Some(m) => t_item(&format!("{} corpse", m.name), Locale::Uk),
+        Some(m) => corpse_of_uk(&crate::t_monster(&m.name, Locale::Uk)),
         None => t_item("corpse", Locale::Uk),
     };
     let name = match o.corpse_female().filter(|_| cxn.gender) {

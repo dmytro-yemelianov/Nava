@@ -351,7 +351,7 @@ impl Messages {
                 } else {
                     "вашої руки"
                 };
-                let line = format!("{} вириває з {from}!", crate::acc(capitalize_first(yname)));
+                let line = format!("{} виривається з {from}!", capitalize_first(yname));
                 crate::imagined::body_line(line, locale, "hand", hand)
             }
         }

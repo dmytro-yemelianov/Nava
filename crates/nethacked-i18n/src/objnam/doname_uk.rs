@@ -3,7 +3,7 @@
 
 use nethacked_types::{Buc, ItemClass, Locale};
 
-use super::corpse::sex_uk;
+use super::corpse::{corpse_of_uk, sex_uk};
 use super::doname::{charges, is_empty, shown_buc, slot_words, unpaid_suffix};
 use super::view::{MonView, ObjKind, ObjView};
 use super::worn::{bound_words, WornPhrase};
@@ -16,8 +16,9 @@ pub(super) fn doname_uk(o: &ObjView) -> String {
     if matches!(o.typ.kind, ObjKind::Corpse) {
         if let Some(m) = &o.monster {
             let sex = o.corpse_female().filter(|_| o.corpse_gender);
-            let sex = sex.map_or(String::new(), |f| format!(", {}", sex_uk(f)));
-            s = format!("{s} ({}{sex})", t_monster(&m.name, Locale::Uk));
+            let sex = sex.map_or(String::new(), |f| format!(" ({})", sex_uk(f)));
+            let whose = corpse_of_uk(&t_monster(&m.name, Locale::Uk));
+            s = s.replacen("труп", &format!("{whose}{sex}"), 1);
         }
     }
     if shows_spe(o) {

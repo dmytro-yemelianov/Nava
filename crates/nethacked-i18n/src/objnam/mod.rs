@@ -12,6 +12,7 @@ pub use forms::{
 };
 
 mod corpse;
+pub(crate) use corpse::corpse_of_uk;
 mod doname;
 mod doname_uk;
 mod forms;

@@ -53,7 +53,7 @@ impl LegWork {
     fn uk(self) -> &'static str {
         match self {
             LegWork::Jumping => "стрибати",
-            LegWork::Kicking => "копати",
+            LegWork::Kicking => "бити ногою",
             LegWork::Riding => "їхати верхи",
         }
     }

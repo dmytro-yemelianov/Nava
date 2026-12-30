@@ -341,7 +341,10 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} hits you with the {species} corpse."),
-            Locale::Uk => format!("{who} б'є вас трупом ({}).", tn(species, locale)),
+            Locale::Uk => {
+                let corpse = crate::objnam::corpse_of_uk(&tn(species, locale));
+                format!("{who} б'є вас {}.", crate::ins(corpse))
+            }
         }
     }
 

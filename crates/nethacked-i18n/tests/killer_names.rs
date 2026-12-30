@@ -30,15 +30,15 @@ fn fixed_killers_of_m4_have_a_ukrainian_row() {
 fn killers_with_a_name_inside_are_said_in_ukrainian() {
     assert_eq!(
         uk("throwing a cockatrice corpse bare-handed"),
-        "кидання голими руками: труп (кокатрис)"
+        "кидання голими руками: труп кокатриса"
     );
     assert_eq!(
         uk("wielding a cockatrice corpse bare-handed"),
-        "тримання голими руками: труп (кокатрис)"
+        "тримання голими руками: труп кокатриса"
     );
     assert_eq!(
         uk("touching a cockatrice corpse bare-handed"),
-        "дотик голими руками: труп (кокатрис)"
+        "дотик голими руками: труп кокатриса"
     );
     // F160: eat.c:670 eat_brains, NO_KILLER_PREFIX
     assert_eq!(
@@ -47,11 +47,11 @@ fn killers_with_a_name_inside_are_said_in_ukrainian() {
     );
     assert_eq!(
         uk("tripping over a cockatrice corpse"),
-        "спіткнення об труп (кокатрис)"
+        "спіткнення об труп кокатриса"
     );
     assert_eq!(
         uk("removing gloves while wielding a cockatrice corpse"),
-        "зняття: gloves; під час тримання: труп (кокатрис)"
+        "зняття: gloves; під час тримання: труп кокатриса"
     );
     assert!(
         uk("resistance timing out while wielding a cockatrice corpse")

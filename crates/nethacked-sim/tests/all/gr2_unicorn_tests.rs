@@ -164,7 +164,7 @@ fn an_unseen_unicorn_is_it() {
     assert_eq!(said(dark, Locale::En), [caught, thanks]);
     let named = "The gray unicorn catches the ruby.";
     assert_eq!(said(blind_telepath, Locale::En), [named]);
-    assert!(said(blind, Locale::Uk)[0].starts_with("Щось ловить: "));
+    assert!(said(blind, Locale::Uk)[0].starts_with("Щось ловить "));
 }
 
 // C: dothrow.c tmiss, zap.c hit and miss

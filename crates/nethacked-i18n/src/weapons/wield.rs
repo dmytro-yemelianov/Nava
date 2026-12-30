@@ -200,8 +200,10 @@ impl Messages {
         match locale {
             Locale::En => format!("You wield the {species} corpse in your bare hands."),
             Locale::Uk => format!(
-                "Ви берете труп ({}) голими руками.",
-                crate::t_monster(species, locale)
+                "Ви берете {} голими руками.",
+                crate::acc(crate::objnam::corpse_of_uk(&crate::t_monster(
+                    species, locale
+                )))
             ),
         }
     }

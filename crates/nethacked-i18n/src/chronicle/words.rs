@@ -3,58 +3,137 @@
 
 use nethacked_types::Locale;
 
-use super::item_in;
 use crate::imagined::{drawn_god_uk, Case};
+use crate::quest::{name_forms, Gender, NameKind};
 use crate::{declension, t_item, t_monster, Messages};
 
-/// The lines with no name in them (insight.c `achieve_msg[]` and the rest).
-pub(super) const EXACT: &[(&str, &str)] = &[
-    ("acquired the Bell of Opening", "здобуто Дзвін Відкриття"),
-    ("entered Gehennom", "вхід у Геєнну"),
+/// The lines with no name in them (insight.c `achieve_msg[]` and the rest):
+/// the line, then what a man and what a woman did.
+pub(super) const EXACT: &[(&str, &str, &str)] = &[
+    (
+        "acquired the Bell of Opening",
+        "здобув Дзвін Відкриття",
+        "здобула Дзвін Відкриття",
+    ),
+    ("entered Gehennom", "увійшов до Геєнни", "увійшла до Геєнни"),
     (
         "acquired the Candelabrum of Invocation",
-        "здобуто Канделябр Заклику",
+        "здобув Канделябр Заклику",
+        "здобула Канделябр Заклику",
     ),
-    ("acquired the Book of the Dead", "здобуто Книгу Мертвих"),
-    ("performed the invocation", "виконано ритуал заклику"),
-    ("acquired The Amulet of Yendor", "здобуто Амулет Єндора"),
-    ("entered the Elemental Planes", "вхід до Стихійних Планів"),
-    ("entered the Astral Plane", "вхід на Астральний План"),
-    ("ascended", "вознесіння"),
-    ("killed Medusa", "убито Медузу"),
-    ("entered the Gnomish Mines", "вхід у Гном'ячі Копальні"),
-    ("reached Mine Town", "досягнуто Копального Міста"),
-    ("entered a shop", "вхід до крамниці"),
-    ("entered a temple", "вхід до храму"),
-    ("consulted the Oracle", "отримано пораду Оракула"),
-    ("read a Discworld novel", "прочитано роман про Дискосвіт"),
-    ("entered Sokoban", "вхід у Сокобан"),
-    ("entered the Bigroom", "вхід до Великої кімнати"),
+    (
+        "acquired the Book of the Dead",
+        "здобув Книгу Мертвих",
+        "здобула Книгу Мертвих",
+    ),
+    (
+        "performed the invocation",
+        "виконав ритуал заклику",
+        "виконала ритуал заклику",
+    ),
+    (
+        "acquired The Amulet of Yendor",
+        "здобув Амулет Єндора",
+        "здобула Амулет Єндора",
+    ),
+    (
+        "entered the Elemental Planes",
+        "увійшов до Стихійних Планів",
+        "увійшла до Стихійних Планів",
+    ),
+    (
+        "entered the Astral Plane",
+        "увійшов на Астральний План",
+        "увійшла на Астральний План",
+    ),
+    ("ascended", "вознісся", "вознеслася"),
+    ("killed Medusa", "убив Медузу", "убила Медузу"),
+    (
+        "entered the Gnomish Mines",
+        "увійшов до Гном'ячих Копалень",
+        "увійшла до Гном'ячих Копалень",
+    ),
+    (
+        "reached Mine Town",
+        "дістався Копального Міста",
+        "дісталася Копального Міста",
+    ),
+    (
+        "entered a shop",
+        "увійшов до крамниці",
+        "увійшла до крамниці",
+    ),
+    ("entered a temple", "увійшов до храму", "увійшла до храму"),
+    (
+        "consulted the Oracle",
+        "отримав пораду Оракула",
+        "отримала пораду Оракула",
+    ),
+    (
+        "read a Discworld novel",
+        "прочитав роман про Дискосвіт",
+        "прочитала роман про Дискосвіт",
+    ),
+    (
+        "entered Sokoban",
+        "увійшов до Сокобана",
+        "увійшла до Сокобана",
+    ),
+    (
+        "entered the Bigroom",
+        "увійшов до Великої кімнати",
+        "увійшла до Великої кімнати",
+    ),
     (
         "learned castle drawbridge's tune",
-        "вивчено мелодію замкового мосту",
+        "вивчив мелодію замкового мосту",
+        "вивчила мелодію замкового мосту",
     ),
-    ("killed for the first time", "уперше когось убито"),
-    ("declined to perform genocide", "відмова від винищення"),
+    (
+        "killed for the first time",
+        "уперше когось убив",
+        "уперше когось убила",
+    ),
+    (
+        "declined to perform genocide",
+        "відмовився від винищення",
+        "відмовилася від винищення",
+    ),
     (
         "declined to perform class genocide",
-        "відмова від винищення цілого класу",
+        "відмовився винищувати цілий клас",
+        "відмовилася винищувати цілий клас",
     ),
-    ("declined to make a wish", "відмова загадати бажання"),
-    ("lost all experience", "втрачено весь досвід"),
+    (
+        "declined to make a wish",
+        "відмовився загадати бажання",
+        "відмовилася загадати бажання",
+    ),
+    (
+        "lost all experience",
+        "втратив весь досвід",
+        "втратила весь досвід",
+    ),
     (
         "was given Excalibur by the Lady of the Lake",
+        "Володарка Озера вручила Екскалібур",
         "Володарка Озера вручила Екскалібур",
     ),
     (
         "was denied Excalibur!  The Lady of the Lake has deemed him unworthy",
         "Екскалібур не віддано!  Володарка Озера визнала героя негідним",
+        "Екскалібур не віддано!  Володарка Озера визнала героя негідним",
     ),
     (
         "was denied Excalibur!  The Lady of the Lake has deemed her unworthy",
         "Екскалібур не віддано!  Володарка Озера визнала героїню негідною",
+        "Екскалібур не віддано!  Володарка Озера визнала героїню негідною",
     ),
-    ("ate for the first time (spinach)", "перша їжа (шпинат)"),
+    (
+        "ate for the first time (spinach)",
+        "уперше поїв: шпинат",
+        "уперше поїла: шпинат",
+    ),
 ];
 
 /// A name of a thing, without its article: known items and species are
@@ -88,6 +167,33 @@ pub(super) fn beast(en: &str) -> String {
 
 pub(super) fn cased(name: &str, case: Case) -> String {
     declension::decline(name, case)
+}
+
+/// What the genocide of `en` took, "newts" or "class L", as the object of
+/// "винищив"; a plural of no species stays.
+pub(super) fn kinds(en: &str) -> String {
+    if let Some(class) = en.strip_prefix("class ") {
+        return format!("клас {class}");
+    }
+    let neutral = nethacked_data::PMNAMES.iter().flatten().flatten().copied();
+    let mut names = nethacked_data::BESTIARY
+        .iter()
+        .map(|m| m.name)
+        .chain(neutral);
+    match names.find(|name| crate::grammar::makeplural(name) == en) {
+        // the genitive plural, which the accusative of the living is
+        Some(name) => declension::counted_form(5, &t_monster(name, Locale::Uk)),
+        None => en.to_string(),
+    }
+}
+
+/// A person of the quest by the name English calls him, without "the": the
+/// Ukrainian name and whether it is a woman's.
+pub(super) fn person(en: &str) -> Option<(String, bool)> {
+    let en = en.strip_prefix("the ").unwrap_or(en);
+    let forms = name_forms(NameKind::Person, en, None)?;
+    let name = crate::capitalize_first(forms.singular[0]);
+    Some((name, forms.gender == Gender::Feminine))
 }
 
 /// The words of a hero in the chronicle's first line.
@@ -180,8 +286,8 @@ pub(super) fn turned(how: &str) -> String {
 /// " by mimicking an orange", ", becoming a newt".
 pub(super) fn reshaped(how: &str) -> String {
     match how {
-        " by mimicking an orange" => ": вдавано апельсин".into(),
-        " by mimicking a pile of gold" => ": вдавано купу золота".into(),
+        " by mimicking an orange" => ": тепер це апельсин".into(),
+        " by mimicking a pile of gold" => ": тепер це купа золота".into(),
         _ => match how.strip_prefix(", becoming ") {
             Some(into) => format!(": тепер це {}", form(into)),
             None => how.to_string(),
@@ -220,126 +326,4 @@ pub(super) fn form(en: &str) -> String {
 /// `"rock", got "rock"`.
 pub(super) fn got(wish: &str) -> String {
     wish.replace("\", got \"", "\", отримано \"")
-}
-
-/// The first of a kind, the genocides, the finds and the thefts.
-pub(super) fn other(text: &str) -> Option<String> {
-    let rest = |prefix: &str| text.strip_prefix(prefix);
-    if let Some(title) = rest("attained the rank of ") {
-        let (title, level) = title.strip_suffix(')')?.split_once(" (level ")?;
-        let female = Messages::rank_title_by(title, false, Locale::Uk) == title;
-        let title = Messages::rank_title_by(title, female, Locale::Uk);
-        return Some(format!("здобуто звання «{title}» (рівень {level})"));
-    }
-    if let Some(prize) = rest("acquired the Mines' End ") {
-        return Some(format!("здобуто скарб дна Копалень: {}", thing(prize)));
-    }
-    if let Some(prize) = rest("acquired the Sokoban ") {
-        return Some(format!("здобуто нагороду Сокобана: {}", thing(prize)));
-    }
-    if let Some(n) = text.strip_suffix(" Sokoban level") {
-        let n = n
-            .strip_prefix("completed ")?
-            .trim_end_matches(char::is_alphabetic);
-        return Some(format!("пройдено {n}-й рівень Сокобана"));
-    }
-    if let Some(bag) = rest("just blew up ") {
-        let how = match bag.ends_with(" via tipping") {
-            true => " під час висипання",
-            false => "",
-        };
-        return Some(format!("щойно підірвано бездонну торбу{how}"));
-    }
-    if let Some((_, first)) = rest("performed ").and_then(|r| r.split_once(" first genocide ")) {
-        return Some(format!("перше винищення: {first}"));
-    }
-    if let Some(gone) = rest("genocided ") {
-        return Some(format!("винищено: {gone}"));
-    }
-    if let Some((who, _)) = text.split_once(" has granted access to proceed deeper into the ") {
-        return Some(format!("{who} дозволяє пройти далі в завданні"));
-    }
-    if let Some(who) = text.strip_suffix(" has expelled you from the quest") {
-        return Some(format!("{who} виганяє вас із завдання"));
-    }
-    holdings(text)
-}
-
-/// What she came by, spent, spoiled or ate for the first time.
-fn holdings(text: &str) -> Option<String> {
-    let rest = |prefix: &str| text.strip_prefix(prefix);
-    if let Some(found) = rest("found ") {
-        let places = [
-            (" in a shop", " (у крамниці)"),
-            (" on the floor", " (на підлозі)"),
-            (" in a container", " (у вмістищі)"),
-            (" carried by a monster", " (у чудовиська)"),
-        ];
-        let split = places
-            .iter()
-            .find_map(|(en, uk)| Some((found.strip_suffix(en)?, *uk)));
-        let (what, place) = split.unwrap_or((found, ""));
-        return Some(format!("знайдено: {}{place}", thing(what)));
-    }
-    if let Some((what, own)) = rest("chose ").and_then(|r| r.split_once(" to be named ")) {
-        return Some(format!("{} дістає ім'я {own}", thing(what)));
-    }
-    if let Some((_, sword)) = rest("had ").and_then(|r| r.split_once(" wielded ")) {
-        let sword = sword.strip_suffix(" transformed into Excalibur")?;
-        let sword = item_in(sword, Case::Nominative);
-        return Some(format!("{sword} в руках стає Екскалібуром"));
-    }
-    if let Some(weapon) = rest("hit with a wielded weapon (") {
-        let weapon = weapon.strip_suffix(") for the first time")?;
-        return Some(format!("перший удар зброєю в руках ({})", thing(weapon)));
-    }
-    if let Some((demon, sum)) = rest("bribed ").and_then(|r| r.split_once(" with ")) {
-        let n: i64 = sum.split(' ').next()?.parse().ok()?;
-        let coins = crate::counts::uk_n(n, "зоркмід", "зоркміди", "зоркмідів");
-        return Some(format!("хабар за безпечний прохід ({demon}): {coins}"));
-    }
-    if let Some((sum, from)) =
-        rest("stole ").and_then(|r| r.split_once(" worth of merchandise from "))
-    {
-        let n: i64 = sum.split(' ').next()?.parse().ok()?;
-        let coins = crate::counts::uk_n(n, "зоркмід", "зоркміди", "зоркмідів");
-        let shk = from.split_once("' ").or_else(|| from.split_once("'s "))?.0;
-        return Some(format!("крадіжка товару на {coins} (крамар {shk})"));
-    }
-    meals(text)
-}
-
-fn meals(text: &str) -> Option<String> {
-    let rest = |prefix: &str| text.strip_prefix(prefix);
-    if let Some(pet) = rest("obtained ").and_then(|r| r.split_once(" first pet (")) {
-        return Some(format!(
-            "перший улюбленець: {}",
-            beast(pet.1.strip_suffix(')')?)
-        ));
-    }
-    if text.starts_with("polymorphed ") && text.contains(" first ") {
-        return Some("перше перетворення речі".into());
-    }
-    if let Some(food) = rest("ate for the first time - ") {
-        return Some(format!("перша їжа: {}", thing(food)));
-    }
-    if let Some(food) = rest("ate for the first time (") {
-        return Some(format!("перша їжа: {}", thing(food.strip_suffix(')')?)));
-    }
-    let kinds = [
-        (
-            "consumed animal products",
-            "перший продукт тваринного походження",
-        ),
-        ("tasted meat by-products", "перші м'ясні субпродукти"),
-        ("tasted meat", "перше м'ясо"),
-    ];
-    let (uk, how) = kinds.iter().find_map(|(en, uk)| Some((*uk, rest(en)?)))?;
-    let food = match how.strip_prefix(" for the first time, by eating ") {
-        Some(food) => food,
-        None => how
-            .strip_suffix(") for the first time")?
-            .strip_prefix(" (")?,
-    };
-    Some(format!("{uk}: {}", thing(food)))
 }

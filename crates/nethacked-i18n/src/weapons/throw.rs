@@ -50,7 +50,10 @@ impl Messages {
     pub fn throw_corpse_bare_handed(species: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You throw the {species} corpse with your bare hands."),
-            Locale::Uk => format!("Ви кидаєте труп ({species}) голими руками."),
+            Locale::Uk => {
+                let corpse = crate::objnam::corpse_of_uk(&crate::t_monster(species, locale));
+                format!("Ви кидаєте {} голими руками.", crate::acc(corpse))
+            }
         }
     }
 

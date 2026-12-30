@@ -86,7 +86,7 @@ fn corpse_names_its_monster() {
     let dagger = known(&mut sim, K::DAGGER);
     assert_eq!(sim.cxname_observe(dagger), "dagger");
     sim.set_locale(Locale::Uk);
-    assert_eq!(sim.cxname_observe(newts), "труп (тритон)");
+    assert_eq!(sim.cxname_observe(newts), "труп тритона");
 }
 
 #[test]

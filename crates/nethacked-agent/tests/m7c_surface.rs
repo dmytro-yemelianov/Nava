@@ -138,7 +138,7 @@ fn loot_asks_the_direction_and_whether_to_take_the_saddle_off() {
 fn a_rider_is_told_so_and_asked_about_her_steed() {
     for (locale, ride, kick) in [
         (Locale::En, "Ride", "Kick your steed?"),
-        (Locale::Uk, "Верхи", "Копнути свого скакуна?"),
+        (Locale::Uk, "Верхи", "Вдарити ногою свого скакуна?"),
     ] {
         let mut s = saddled(locale);
         for _ in 0..40 {

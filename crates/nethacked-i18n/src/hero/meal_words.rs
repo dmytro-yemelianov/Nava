@@ -34,18 +34,6 @@ pub enum Taste {
     Terrible,
 }
 
-/// "труп (лишайник)" as a person says it: "труп лишайника".
-fn of_whom_uk(corpse: &str) -> String {
-    let parts = corpse.split_once("труп (").and_then(|(before, rest)| {
-        let (whose, after) = rest.split_once(')')?;
-        crate::declension::known(whose).then_some((before, whose, after))
-    });
-    match parts {
-        Some((before, whose, after)) => format!("{before}труп {}{after}", crate::gnt(whose)),
-        None => corpse.to_string(),
-    }
-}
-
 impl Messages {
     /// C `givit`.
     pub fn conveyed(what: Conveyed, hallu: bool, locale: Locale) -> &'static str {
@@ -170,7 +158,7 @@ impl Messages {
             ("tastes", "okay", "на смак нічого"),
             ("is", "stringy", "— самі жили"),
             ("is", "gamey", "відгонить дичиною"),
-            ("is", "fatty", "— суцільний жир"),
+            ("is", "fatty", "на смак жирний"),
             ("is", "tough", "важко жувати"),
         ];
         let (verb, en, uk) = match (taste, hallu) {
@@ -178,7 +166,7 @@ impl Messages {
             (Taste::Yummy(false), true) => ("is", "gnarly", "на смак відпадно"),
             (Taste::Palatable(_), true) => ("is", "copacetic", "— усе пучком"),
             (Taste::Terrible, true) => ("is", "grody", "— гидота"),
-            (Taste::Yummy(_), false) => ("tastes", "delicious", "— смакота"),
+            (Taste::Yummy(_), false) => ("tastes", "delicious", "на смак чудовий"),
             (Taste::Palatable(i), false) => TASTES[i],
             (Taste::Terrible, false) => ("tastes", "terrible", "— жах на смак"),
         };
@@ -189,7 +177,7 @@ impl Messages {
         };
         match locale {
             Locale::En => format!("{article}{corpse} {verb} {en}{end}"),
-            Locale::Uk => format!("{} {uk}{end}", capitalize_first(&of_whom_uk(corpse))),
+            Locale::Uk => format!("{} {uk}{end}", capitalize_first(corpse)),
         }
     }
 

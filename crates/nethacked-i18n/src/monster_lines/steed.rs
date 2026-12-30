@@ -164,7 +164,7 @@ impl Messages {
     pub fn kick_your_steed(locale: Locale) -> &'static str {
         match locale {
             Locale::En => "Kick your steed?",
-            Locale::Uk => "Копнути свого скакуна?",
+            Locale::Uk => "Вдарити ногою свого скакуна?",
         }
     }
 
@@ -187,7 +187,7 @@ impl Messages {
             (Locale::Uk, Stirs(he)) => format!("{} ворушиться.", capitalize_first(he)),
             (Locale::Uk, NoResponse(he)) => format!("{} не реагує.", capitalize_first(he)),
             (Locale::Uk, Rouses(he, _)) => format!("{} прокидається!", capitalize_first(he)),
-            (Locale::Uk, Kicked(who)) => format!("Ви копаєте ногою {who}.", who = crate::acc(who)),
+            (Locale::Uk, Kicked(who)) => format!("Ви б'єте ногою {who}.", who = crate::acc(who)),
             (Locale::Uk, Gallops(who)) => format!("{who} переходить у галоп!"),
         }
     }

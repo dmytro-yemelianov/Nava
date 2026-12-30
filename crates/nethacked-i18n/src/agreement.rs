@@ -32,7 +32,7 @@ impl Messages {
         let skill = match descr {
             "saber" => Some("шабля"),
             "hammer" => Some("молот"),
-            "polearm" => Some("держакова зброя"),
+            "polearm" => Some("древкова зброя"),
             "whip" => Some("батіг"),
             "wand" => Some("паличка"),
             _ => None,
