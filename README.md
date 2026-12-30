@@ -11,13 +11,13 @@ NetHackED is a Rust reimplementation of **NetHack** 5.0.1 (derived from its sour
 ![NetHackED in the browser](docs/images/play-pixel.png)
 
 
-**Version 1.2.0.** Of 544 player-visible NetHack 5.0 features audited against the C source, 540 work as in C and 4 are left out by decision. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md). This is an independent port: a difference that no test or trace has met can still be in it.
+**Version 1.3.0.** Of 544 player-visible NetHack 5.0 features audited against the C source, 540 work as in C and 4 are left out by decision. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md). This is an independent port: a difference that no test or trace has met can still be in it.
 
-**Version 1.2.0 (M9b, data).** Nothing changes in play. A [rule pack](docs/rule-packs.md), data only, can now change 34 numbers of play in `mechanics.toml`: what shops ask and offer, how often monsters and objects appear, how long potions and some spells last, and the prayer timeouts. An item that a pack adds has its own price, material and translated name in the game. What a ring does is still code. A table of ring effects was tried and dropped: C's rings were already short, one arm each, so the table added 222 lines and removed 197, 25 more than before. Amulets, potions, wands and worn armor stay in code too.
+**Version 1.3.0 (M10, the agent API).** An AI agent can play the whole game over [MCP](docs/agent-and-mcp-integration.md) from the player's seat: it types the player's commands, answers the game's questions and knows only what the hero knows. Games have ids and are kept on disk, so they go on after the server stops; each is recorded, can be replayed and checked, and can be branched from an earlier turn. The release has [programs to download](#download-the-programs) for macOS, Linux and Windows. The rules of the game did not change. The MCP tool `nethacked_step` and the GraphQL server are gone.
 
-**Latest release: [v1.1.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.1.0) (M9a, the API and the replay).** Nothing changes in play. A save is about half as big and loads about twice as fast. For programmers: the frontends read a view of the game and can no longer reach the engine's world, the replay of C's traces is the crate `nethacked-replay`, monster species are numbers, the maps of a level are arrays, and `nethacked-py` with the Gym environment is gone.
+[All releases](https://github.com/dmytro-yemelianov/NetHackED/releases)
 
-**What of NetHack 1.1 leaves out:**
+**What of NetHack 1.3 leaves out:**
 
 - The encyclopedia and the rumors are English in the Ukrainian game.
 - Shell escape, suspending the game, the bug report, mail and its scroll.
@@ -75,7 +75,7 @@ The repository includes a comprehensive, formal architectural reference suite in
 
 3. **[docs/c-to-rust-migration-architecture.md](docs/c-to-rust-migration-architecture.md)**:
    * **Architectural Blueprint**: Eliminating global ambient state (`ga`..`gz`, `sv*`, `u`), transitioning from intrusive pointers (`union vptrs`) to generational handle arenas (`slotmap`), event-driven presentation decoupling, and a single seeded ChaCha8 RNG (cross-platform replay not yet tested).
-   * **Crate Graph**: Multi-crate workspace organization (`nethacked-types`, `nethacked-core`, `nethacked-arena`, `nethacked-data`, `nethacked-dungeon`, `nethacked-lua`, `nethacked-sim`, `nethacked-agent`, `nethacked-tui`, `nethacked-wasm`, plus `nethacked-i18n`, `nethacked-pack`, `nethacked-handbook` and the tests' `nethacked-replay`).
+   * **Crate Graph**: Multi-crate workspace organization (`nethacked-types`, `nethacked-core`, `nethacked-arena`, `nethacked-data`, `nethacked-dungeon`, `nethacked-lua`, `nethacked-sim`, `nethacked-agent`, `nethacked-mcp`, `nethacked-tui`, `nethacked-wasm`, plus `nethacked-i18n`, `nethacked-pack`, `nethacked-handbook` and the tests' `nethacked-replay`).
 
 4. **[docs/lean4-verification-guide.md](docs/lean4-verification-guide.md)**:
    * **Verification Reference**: Formal catalog of machine-checked theorems in Lean 4.
@@ -192,7 +192,7 @@ bash scripts/check-doc-links.sh
 ## Frontends & Interaction Options
 
 ### Download the Programs
-Releases made after 1.2.0 carry `nethacked` (the game, in a terminal) and `nethacked-mcp` (the MCP server) on [the releases page](https://github.com/dmytro-yemelianov/NetHackED/releases): an archive for macOS (`aarch64-apple-darwin` for Apple silicon, `x86_64-apple-darwin` for Intel), Linux (`x86_64` and `aarch64`, static: any distribution) and Windows (`x86_64-pc-windows-msvc`, a `.zip`), with their SHA-256 sums in `SHA256SUMS`. No Rust and no data files are needed: unpack and run.
+Releases from 1.3.0 on carry `nethacked` (the game, in a terminal) and `nethacked-mcp` (the MCP server) on [the releases page](https://github.com/dmytro-yemelianov/NetHackED/releases): an archive for macOS (`aarch64-apple-darwin` for Apple silicon, `x86_64-apple-darwin` for Intel), Linux (`x86_64` and `aarch64`, static: any distribution) and Windows (`x86_64-pc-windows-msvc`, a `.zip`), with their SHA-256 sums in `SHA256SUMS`. No Rust and no data files are needed: unpack and run.
 
 **macOS** does not know who made these programs: they are not signed by an Apple developer and not notarized. If it says that it cannot check them for malicious software, or that the developer cannot be verified, and you trust the archive (compare its sum), run `xattr -d com.apple.quarantine nethacked nethacked-mcp` in its folder, or choose "Open Anyway" in System Settings, Privacy & Security, after the first try.
 
