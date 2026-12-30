@@ -369,6 +369,6 @@ impl SimulationWorld {
     // C: mkobj.c is_rottable
     pub(super) fn is_rottable(&self, otmp: ItemId) -> bool {
         let class = self.arena.items[otmp].class;
-        self.damageable(class, self.otyp(otmp)).rottable
+        self.damageable(class, self.obj_idx(otmp)).rottable
     }
 }

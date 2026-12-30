@@ -42,8 +42,11 @@ impl SimulationWorld {
         // especially when gem prices are concerned
         if let Some(otyp) = self.unknown_type(obj) {
             let item = &self.arena.items[obj];
-            if item.class == ItemClass::Gem && self.oc_material(otyp) == Material::Glass {
-                tmp = self.glass_price(otyp);
+            let glass = otyp.kind().filter(|_| {
+                item.class == ItemClass::Gem && self.oc_material_at(otyp) == Material::Glass
+            });
+            if let Some(glass) = glass {
+                tmp = self.glass_price(glass);
             } else if self.oid_price_adjustment(item, item.obj.o_id) {
                 // unid'd, arbitrarily impose surcharge: tmp *= 4/3
                 multiplier *= 4;

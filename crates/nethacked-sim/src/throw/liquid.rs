@@ -92,7 +92,7 @@ impl SimulationWorld {
         }
         let tile = self.level.get_tile(at);
         let item = &self.arena.items[obj];
-        let burns = || self.damageable(item.class, self.otyp(obj)).flammable;
+        let burns = || self.damageable(item.class, self.obj_idx(obj)).flammable;
         if tile.is_pool() || (tile.is_lava() && !burns()) {
             let line = Messages::splash_or_plop(item.weight > 9, self.locale);
             say(events, line);

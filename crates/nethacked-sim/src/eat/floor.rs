@@ -51,7 +51,7 @@ impl SimulationWorld {
         let class = self.arena.items[obj].class;
         let form = self.youmonst_data();
         let id = form.and_then(|d| d.id);
-        let burns = || self.damageable(class, otyp);
+        let burns = || self.damageable(class, self.obj_idx(obj));
         if id == Some(M::FIRE_ELEMENTAL) && burns().flammable {
             return true;
         }

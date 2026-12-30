@@ -2,7 +2,7 @@
 
 use nethacked_data::ruleset::{ItemDef, MonsterDef, PackManifest, RoleDef, Ruleset};
 
-use crate::format::{PackDir, RolePatch};
+use crate::format::{ItemPatch, PackDir, RolePatch};
 use crate::{Diagnostic, PackError};
 
 /// Resolves a parsed PackDir against a base Ruleset to produce a new Ruleset.
@@ -183,6 +183,7 @@ pub fn resolve(pack: &PackDir, base: &Ruleset) -> Result<Ruleset, PackError> {
                     .then_some(patch.oprop)
                     .flatten(),
                 armor: patch.armor.clone().unwrap_or(None),
+                material: patch.material,
                 generation_weight: patch.generation_weight.unwrap_or_default(),
                 generation_weight_missing: false,
             };
@@ -201,56 +202,7 @@ pub fn resolve(pack: &PackDir, base: &Ruleset) -> Result<Ruleset, PackError> {
                     })
                 })?;
 
-            if let Some(v) = patch.class {
-                target.class = v;
-            }
-            if let Some(v) = patch.weight {
-                target.weight = v;
-            }
-            if let Some(v) = patch.cost {
-                target.cost = v;
-            }
-            if let Some(v) = patch.damage_small {
-                target.damage_small = v;
-            }
-            if let Some(v) = patch.damage_large {
-                target.damage_large = v;
-            }
-            if let Some(v) = patch.ac_bonus {
-                target.ac_bonus = v;
-            }
-            if let Some(v) = patch.is_container {
-                target.is_container = v;
-            }
-            if let Some(v) = patch.is_bag_of_holding {
-                target.is_bag_of_holding = v;
-            }
-            if let Some(v) = patch.oc_magic {
-                target.oc_magic = v;
-            }
-            if let Some(v) = patch.wand_dir {
-                target.wand_dir = v;
-            }
-            if let Some(v) = patch.unique {
-                target.unique = v;
-            }
-            if let Some(v) = patch.generation_weight {
-                target.set_generation_weight(v);
-            }
-            if patch.clear_worn_property {
-                target.oprop = None;
-            } else if let Some(v) = patch.oprop {
-                target.oprop = Some(v);
-            }
-            if let Some(v) = patch.oc_delay {
-                target.oc_delay = v;
-            }
-            if let Some(v) = patch.nutrition {
-                target.nutrition = v;
-            }
-            if let Some(v) = &patch.armor {
-                target.armor = v.clone();
-            }
+            patch_item(target, patch);
         }
     }
 
@@ -272,22 +224,84 @@ pub fn resolve(pack: &PackDir, base: &Ruleset) -> Result<Ruleset, PackError> {
         patch_role(target, patch);
     }
 
-    let manifest = PackManifest {
-        id: pack.manifest.id.clone(),
-        name: pack.manifest.name.clone(),
-        version: pack.manifest.version.clone(),
-        base: pack.manifest.base.clone(),
-        description: pack.manifest.description.clone().unwrap_or_default(),
-    };
-
-    Ok(Ruleset::from_parts(
-        manifest,
+    let mut ruleset = Ruleset::from_parts(
+        manifest_of(pack),
         monsters,
         items,
         roles,
         base.races.clone(),
         base.mechanics.clone(),
-    ))
+    );
+    ruleset.i18n = pack.i18n.clone();
+    Ok(ruleset)
+}
+
+/// Puts the fields that `patch` names onto `target`.
+fn patch_item(target: &mut ItemDef, patch: &ItemPatch) {
+    if let Some(v) = patch.class {
+        target.class = v;
+    }
+    if let Some(v) = patch.weight {
+        target.weight = v;
+    }
+    if let Some(v) = patch.cost {
+        target.cost = v;
+    }
+    if let Some(v) = patch.damage_small {
+        target.damage_small = v;
+    }
+    if let Some(v) = patch.damage_large {
+        target.damage_large = v;
+    }
+    if let Some(v) = patch.ac_bonus {
+        target.ac_bonus = v;
+    }
+    if let Some(v) = patch.is_container {
+        target.is_container = v;
+    }
+    if let Some(v) = patch.is_bag_of_holding {
+        target.is_bag_of_holding = v;
+    }
+    if let Some(v) = patch.oc_magic {
+        target.oc_magic = v;
+    }
+    if let Some(v) = patch.wand_dir {
+        target.wand_dir = v;
+    }
+    if let Some(v) = patch.unique {
+        target.unique = v;
+    }
+    if let Some(v) = patch.generation_weight {
+        target.set_generation_weight(v);
+    }
+    if patch.clear_worn_property {
+        target.oprop = None;
+    } else if let Some(v) = patch.oprop {
+        target.oprop = Some(v);
+    }
+    if let Some(v) = patch.oc_delay {
+        target.oc_delay = v;
+    }
+    if let Some(v) = patch.nutrition {
+        target.nutrition = v;
+    }
+    if let Some(v) = &patch.armor {
+        target.armor = v.clone();
+    }
+    if patch.material.is_some() {
+        target.material = patch.material;
+    }
+}
+
+/// The manifest of the resolved ruleset.
+fn manifest_of(pack: &PackDir) -> PackManifest {
+    PackManifest {
+        id: pack.manifest.id.clone(),
+        name: pack.manifest.name.clone(),
+        version: pack.manifest.version.clone(),
+        base: pack.manifest.base.clone(),
+        description: pack.manifest.description.clone().unwrap_or_default(),
+    }
 }
 
 /// Apply the fields a pack names to an existing species; `flags` also sets C's words.

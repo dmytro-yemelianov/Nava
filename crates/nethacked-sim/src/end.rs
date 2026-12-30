@@ -334,7 +334,8 @@ impl SimulationWorld {
     /// The end as C's `formatkiller` tells it: "killed by a jackal".
     pub fn killer_text(&self) -> Option<String> {
         let end = self.ending.game.as_ref()?;
-        Some(end.killer.text(end.how, self.locale))
+        let text = end.killer.text(end.how, self.locale);
+        Some(self.pack_named(text, self.locale))
     }
 
     /// C `u.urexp`: the score so far; once the game has ended, the points.

@@ -146,7 +146,7 @@ impl SimulationWorld {
         }
         let new_otyp = self.otyp(otmp);
         let class = self.arena.items[otmp].class;
-        let prone = self.damageable(class, new_otyp);
+        let prone = self.damageable(class, self.obj_idx(otmp));
         let matters = self.erosion_matters(class, new_otyp);
         let skill = new_otyp.and_then(nethacked_data::item_skill_id);
         let poisonable = self.is_poisonable(&self.arena.items[otmp], skill);

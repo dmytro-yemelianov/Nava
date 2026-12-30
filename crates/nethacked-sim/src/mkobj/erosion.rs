@@ -17,7 +17,7 @@ impl SimulationWorld {
         }
         let otyp = self.otyp(id);
         let item = &self.arena.items[id];
-        let damage = self.damageable(item.class, otyp);
+        let damage = self.damageable(item.class, self.obj_idx(id));
         !item.proofed
             && self.erosion_matters(item.class, otyp)
             && damage.any()
@@ -35,7 +35,7 @@ impl SimulationWorld {
         if self.rn2(100) == 0 {
             self.arena.items[id].proofed = true;
         } else {
-            let damage = self.damageable(self.arena.items[id].class, self.otyp(id));
+            let damage = self.damageable(self.arena.items[id].class, self.obj_idx(id));
             if self.rn2(80) == 0 && damage.first() {
                 self.arena.items[id].erosion = self.erosion_roll();
             }

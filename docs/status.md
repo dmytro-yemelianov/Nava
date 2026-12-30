@@ -4,7 +4,7 @@
 
 | Wave | Cards | Lane | State |
 |---|---|---|---|
-| 1 | R0 a pack's item is whole, R1 the rings' table, R2 a ring of a pack | `sim` | R0 in work |
+| 1 | R0 a pack's item is whole, R1 the rings' table, R2 a ring of a pack | `sim` | R0 merged, R1 in work |
 | 2 | B1 numbers with names | `sim` | waits for the judgement of the rings |
 | 3 | Z1 version 1.2.0 | `sim` | waits for the gate |
 

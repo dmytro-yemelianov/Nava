@@ -131,7 +131,11 @@ impl SimulationWorld {
             item.class,
             ItemClass::Armor | ItemClass::Weapon | ItemClass::Ball
         ) || is_weptool(item.class, skill);
-        !obj.rknown && erodes && self.damageable(item.class, otyp).any()
+        !obj.rknown
+            && erodes
+            && self
+                .damageable(item.class, self.obj_index_of_item(item))
+                .any()
     }
 
     /// The hero's objects that are not fully identified, in pack order.

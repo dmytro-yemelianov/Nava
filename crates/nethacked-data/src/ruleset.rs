@@ -1,6 +1,9 @@
 //! Owned game definition types, vanilla ruleset generator, and indexed accessors.
 
+mod item;
+mod reference;
 mod species;
+mod translations;
 
 use crate::fast_hash::FastMap;
 use std::sync::{Arc, OnceLock};
@@ -23,6 +26,9 @@ pub use crate::roles::{quest_enemies, role_monster};
 use crate::roles::{CharacterConfig, RaceId, RoleId, RACES, ROLES};
 
 pub use crate::monster_def::MonsterDef;
+pub use item::ItemDef;
+pub use reference::RulesetRef;
+pub use translations::Translations;
 
 /// Owned definition of armor slot and base AC.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -34,136 +40,6 @@ pub struct ArmorDef {
     /// C `a_can` (objects.h `oc2` for armor): magic cancellation level 0..=3.
     #[serde(default)]
     pub magic_cancellation: u32,
-}
-
-/// Owned definition of an item archetype.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-#[serde(from = "ItemDefWire", into = "ItemDefWire")]
-pub struct ItemDef {
-    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-    pub unique: bool,
-    #[serde(default)]
-    pub id: Option<ItemKindId>,
-    pub name: String,
-    pub class: ItemClass,
-    pub weight: u32,
-    pub cost: u32,
-    pub damage_small: (u32, u32),
-    pub damage_large: (u32, u32),
-    pub ac_bonus: i32,
-    pub is_container: bool,
-    pub is_bag_of_holding: bool,
-    pub oc_magic: bool,
-    pub wand_dir: Option<WandDir>,
-    pub nutrition: u32,
-    /// Owned C `oc_delay`; absent legacy metadata means zero, without static fallback.
-    /// Zero is omitted to preserve legacy canonical JSON and hashes.
-    #[serde(default, skip_serializing_if = "is_zero_weight")]
-    pub oc_delay: u32,
-    /// C `oc_oprop`, owned; absent never falls back to the catalog. Wire key `worn_property`.
-    #[serde(rename = "worn_property", skip_serializing_if = "Option::is_none")]
-    pub oprop: Option<crate::props::Prop>,
-    /// Armor slot and C base AC (from `nethacked_core::ac` table); `None` for non-armor.
-    pub armor: Option<ArmorDef>,
-    /// Owned C oc_prob; custom definitions opt into content selection explicitly.
-    #[serde(default)]
-    pub generation_weight: u32,
-    /// Serialization provenance: only omitted legacy weights use C-ID room fallback.
-    /// Direct definitions and newly authored packs keep explicit zero authoritative.
-    #[serde(skip)]
-    #[cfg_attr(feature = "schema", schemars(skip))]
-    pub generation_weight_missing: bool,
-}
-
-fn is_zero_weight(value: &u32) -> bool {
-    *value == 0
-}
-
-// Wire representation retains omitted-versus-explicit-zero weights.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-#[serde(deny_unknown_fields)]
-struct ItemDefWire {
-    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-    pub unique: bool,
-    #[serde(default)]
-    pub id: Option<ItemKindId>,
-    pub name: String,
-    pub class: ItemClass,
-    pub weight: u32,
-    pub cost: u32,
-    pub damage_small: (u32, u32),
-    pub damage_large: (u32, u32),
-    pub ac_bonus: i32,
-    pub is_container: bool,
-    pub is_bag_of_holding: bool,
-    pub oc_magic: bool,
-    pub wand_dir: Option<WandDir>,
-    pub nutrition: u32,
-    /// Owned C `oc_delay`; absent legacy metadata means zero, without static fallback.
-    /// Zero is omitted to preserve legacy canonical JSON and hashes.
-    #[serde(default, skip_serializing_if = "is_zero_weight")]
-    pub oc_delay: u32,
-    /// C `oc_oprop`, owned; absent never falls back to the catalog. Wire key `worn_property`.
-    #[serde(rename = "worn_property", skip_serializing_if = "Option::is_none")]
-    pub oprop: Option<crate::props::Prop>,
-    /// Armor slot and C base AC (from `nethacked_core::ac` table); `None` for non-armor.
-    pub armor: Option<ArmorDef>,
-    /// Owned C oc_prob; custom definitions opt into content selection explicitly.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub generation_weight: Option<u32>,
-}
-
-impl From<ItemDefWire> for ItemDef {
-    fn from(w: ItemDefWire) -> Self {
-        Self {
-            unique: w.unique,
-            id: w.id,
-            name: w.name,
-            class: w.class,
-            weight: w.weight,
-            cost: w.cost,
-            damage_small: w.damage_small,
-            damage_large: w.damage_large,
-            ac_bonus: w.ac_bonus,
-            is_container: w.is_container,
-            is_bag_of_holding: w.is_bag_of_holding,
-            oc_magic: w.oc_magic,
-            wand_dir: w.wand_dir,
-            nutrition: w.nutrition,
-            oc_delay: w.oc_delay,
-            oprop: w.oprop,
-            armor: w.armor,
-            generation_weight: w.generation_weight.unwrap_or_default(),
-            generation_weight_missing: w.generation_weight.is_none(),
-        }
-    }
-}
-impl From<ItemDef> for ItemDefWire {
-    fn from(d: ItemDef) -> Self {
-        Self {
-            unique: d.unique,
-            id: d.id,
-            name: d.name,
-            class: d.class,
-            weight: d.weight,
-            cost: d.cost,
-            damage_small: d.damage_small,
-            damage_large: d.damage_large,
-            ac_bonus: d.ac_bonus,
-            is_container: d.is_container,
-            is_bag_of_holding: d.is_bag_of_holding,
-            oc_magic: d.oc_magic,
-            wand_dir: d.wand_dir,
-            nutrition: d.nutrition,
-            oc_delay: d.oc_delay,
-            oprop: d.oprop,
-            armor: d.armor,
-            generation_weight: (!d.generation_weight_missing || d.generation_weight != 0)
-                .then_some(d.generation_weight),
-        }
-    }
 }
 
 impl ItemDef {
@@ -278,32 +154,6 @@ pub struct PackManifest {
 #[serde(deny_unknown_fields)]
 pub struct MechanicsSection {}
 
-/// Reference and integrity hash for a ruleset.
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
-#[serde(deny_unknown_fields)]
-pub struct RulesetRef {
-    pub id: String,
-    pub version: String,
-    pub hash: String,
-}
-
-impl RulesetRef {
-    pub fn vanilla() -> Self {
-        Self {
-            id: "vanilla".to_string(),
-            version: env!("CARGO_PKG_VERSION").to_string(),
-            hash: "vanilla".to_string(),
-        }
-    }
-}
-
-impl Default for RulesetRef {
-    fn default() -> Self {
-        Self::vanilla()
-    }
-}
-
 #[derive(Debug, Clone, Default)]
 struct RulesetIndex {
     monsters_by_name: FastMap<String, usize>,
@@ -328,6 +178,8 @@ pub struct Ruleset {
     pub races: Vec<RaceDef>,
     #[serde(default)]
     pub mechanics: MechanicsSection,
+    #[serde(default, skip_serializing_if = "Translations::is_empty")]
+    pub i18n: Translations,
     #[serde(skip)]
     index: RulesetIndex,
 }
@@ -341,6 +193,7 @@ impl PartialEq for Ruleset {
             && self.roles == other.roles
             && self.races == other.races
             && self.mechanics == other.mechanics
+            && self.i18n == other.i18n
     }
 }
 
@@ -369,6 +222,7 @@ impl Ruleset {
             roles,
             races,
             mechanics,
+            i18n: Translations::new(),
             index: RulesetIndex::default(),
         };
         rs.reindex();
@@ -715,18 +569,9 @@ pub(crate) fn vanilla_starting_items(role: RoleId) -> Vec<StartingItem> {
         .collect()
 }
 
-fn build_vanilla_ruleset() -> Ruleset {
-    let manifest = PackManifest {
-        id: "vanilla".to_string(),
-        name: "Vanilla NetHack 3.6.1".to_string(),
-        version: env!("CARGO_PKG_VERSION").to_string(),
-        base: "".to_string(),
-        description: "Vanilla NetHack 3.6.1 ruleset".to_string(),
-    };
-
-    let monsters: Vec<MonsterDef> = BESTIARY.iter().map(MonsterDef::from).collect();
-
-    let items: Vec<ItemDef> = ITEM_CATALOG
+/// The items of C's catalog.
+fn vanilla_items() -> Vec<ItemDef> {
+    ITEM_CATALOG
         .iter()
         .map(|arch| {
             let armor = arch.armor_slot.map(|slot| ArmorDef {
@@ -752,11 +597,26 @@ fn build_vanilla_ruleset() -> Ruleset {
                 oc_delay: arch.oc_delay,
                 oprop: arch.oprop,
                 armor,
+                material: None,
                 generation_weight: arch.prob,
                 generation_weight_missing: false,
             }
         })
-        .collect();
+        .collect()
+}
+
+fn build_vanilla_ruleset() -> Ruleset {
+    let manifest = PackManifest {
+        id: "vanilla".to_string(),
+        name: "Vanilla NetHack 3.6.1".to_string(),
+        version: env!("CARGO_PKG_VERSION").to_string(),
+        base: "".to_string(),
+        description: "Vanilla NetHack 3.6.1 ruleset".to_string(),
+    };
+
+    let monsters: Vec<MonsterDef> = BESTIARY.iter().map(MonsterDef::from).collect();
+
+    let items = vanilla_items();
 
     let roles: Vec<RoleDef> = ROLES.iter().map(vanilla_role).collect();
 

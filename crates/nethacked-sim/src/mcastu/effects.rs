@@ -57,7 +57,7 @@ impl SimulationWorld {
     /// C `obj_erode_type(otmp)` (do_wear.c:3260): the erosion that can apply.
     // C: do_wear.c obj_erode_type
     fn obj_erode_type(&self, otmp: ItemId) -> Option<ErodeType> {
-        let d = self.damageable(self.arena.items[otmp].class, self.otyp(otmp));
+        let d = self.damageable(self.arena.items[otmp].class, self.obj_idx(otmp));
         if d.flammable {
             Some(ErodeType::Burn)
         } else if d.rustprone {
@@ -96,7 +96,9 @@ impl SimulationWorld {
         for _ in 0..hits {
             let otmp = armors[self.rn2(armors.len() as u32) as usize];
             let (item, otyp) = (&self.arena.items[otmp], self.otyp(otmp));
-            let damageable = self.damageable(item.class, otyp).any();
+            let damageable = self
+                .damageable(item.class, self.obj_index_of_item(item))
+                .any();
             if !(self.erosion_matters(item.class, otyp) && damageable && !item.proofed) {
                 continue;
             }

@@ -59,7 +59,7 @@ impl SimulationWorld {
     // C: potion.c potion_dip
     fn oil_mends(&mut self, obj: ItemId, ammo: bool, events: &mut Vec<GameEvent>) -> bool {
         let item = &self.arena.items[obj];
-        let prone = self.damageable(item.class, self.otyp(obj));
+        let prone = self.damageable(item.class, self.obj_idx(obj));
         let (rust, corroded) = (item.erosion, item.obj.oeroded2);
         let (plural, blind, loc) = (self.is_plural(obj), self.blind(), self.locale);
         let who = self.yname2_observe(obj);
