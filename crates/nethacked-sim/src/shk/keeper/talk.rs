@@ -3,7 +3,6 @@
 
 use nethacked_arena::{ActorId, ItemId, ItemLocation};
 use nethacked_data::mondata::is_demon;
-use nethacked_data::objclass_of;
 use nethacked_dungeon::room::rtype::SHOPBASE;
 use nethacked_i18n::monnam::monnam_cap;
 use nethacked_i18n::Messages;
@@ -225,8 +224,8 @@ impl SimulationWorld {
                 return Messages::shk_embellish(0, false, false, loc);
             }
             let o = self.arena.items[itm].class;
-            let magic = match self.otyp(itm) {
-                Some(k) if self.oc_name_known(k) => objclass_of(k).magic,
+            let magic = match self.obj_idx(itm) {
+                Some(i) if self.oc_name_known_at(i) => self.oc_magic_at(i),
                 _ => matches!(
                     o,
                     ItemClass::Amulet

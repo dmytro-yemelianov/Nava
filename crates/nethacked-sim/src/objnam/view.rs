@@ -233,7 +233,7 @@ impl SimulationWorld {
             name_known: self.oc_name_known_at(idx),
             uses_known: c.is_some_and(|c| c.uses_known),
             unique: c.map_or(def.is_some_and(|d| d.unique), |c| c.unique),
-            magic: c.map_or(def.is_some_and(|d| d.oc_magic), |c| c.magic),
+            magic: self.oc_magic_at(idx),
             charged: c.is_some_and(|c| c.charged),
             mineral: self.oc_material_at(idx) == Material::Mineral,
         }

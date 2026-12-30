@@ -4,10 +4,11 @@
 use nethacked_arena::{ActorId, ItemId};
 use nethacked_core::ac::ArmorSlot;
 use nethacked_data::mondata::unique_corpstat;
-use nethacked_data::{ItemKindId as K, Material, Prop, RoleId};
+use nethacked_data::{ItemKindId as K, Material, ObjIdx, Prop, RoleId};
 use nethacked_types::{Buc, ItemClass, MAXULEV};
 
 use super::scaled;
+use crate::actions::equipment::resolve_item_def;
 use crate::mgear::intrinsic_possible;
 use crate::world::SimulationWorld;
 
@@ -51,11 +52,18 @@ impl SimulationWorld {
         def.map_or(0, |d| i64::from(d.cost))
     }
 
+    /// [`Self::oc_cost`] of the type of `obj`, a pack's item too.
+    fn cost_of(&self, obj: ItemId) -> i64 {
+        let item = self.arena.items.get(obj);
+        let def = item.and_then(|i| resolve_item_def(i, &self.ruleset));
+        def.map_or(0, |d| i64::from(d.cost))
+    }
+
     /// The type of `obj` while the hero does not know it (C
     /// `!obj->dknown || !objects[obj->otyp].oc_name_known`).
-    pub(crate) fn unknown_type(&self, obj: ItemId) -> Option<K> {
-        let otyp = self.otyp(obj)?;
-        (!self.dknown(obj) || !self.oc_name_known(otyp)).then_some(otyp)
+    pub(crate) fn unknown_type(&self, obj: ItemId) -> Option<ObjIdx> {
+        let otyp = self.obj_idx(obj)?;
+        (!self.dknown(obj) || !self.oc_name_known_at(otyp)).then_some(otyp)
     }
 
     /// C `Role_if(PM_TOURIST) && u.ulevel < (MAXULEV / 2)`, or a visible
@@ -90,7 +98,7 @@ impl SimulationWorld {
         let item = &self.arena.items[obj];
         let art = item.artifact_id.as_deref();
         let Some(a) = art.and_then(|id| self.ruleset.artifacts.iter().find(|a| a.id == id)) else {
-            return self.oc_cost(self.otyp(obj));
+            return self.cost_of(obj);
         };
         match self.oc_cost(Some(a.item)) {
             0 => 100 * self.oc_cost(Some(a.base)),
@@ -102,7 +110,7 @@ impl SimulationWorld {
     // C: shk.c getprice
     pub(crate) fn getprice(&self, obj: ItemId, shk_buying: bool) -> i64 {
         let otyp = self.otyp(obj);
-        let mut tmp = self.oc_cost(otyp);
+        let mut tmp = self.cost_of(obj);
         let item = &self.arena.items[obj];
         if item.artifact_id.is_some() {
             tmp = self.arti_cost(obj);
@@ -193,9 +201,12 @@ impl SimulationWorld {
             let m_id = i64::from(self.arena.actors[shkp].mon.m_id);
             let item = &self.arena.items[obj];
             if item.class == ItemClass::Gem {
-                if matches!(self.oc_material(otyp), Material::Gemstone | Material::Glass) {
+                if matches!(
+                    self.oc_material_at(otyp),
+                    Material::Gemstone | Material::Glass
+                ) {
                     let first = i64::from(K::DILITHIUM_CRYSTAL.obj_index().0);
-                    tmp = (i64::from(otyp.obj_index().0) - first) % (6 - m_id % 3);
+                    tmp = (i64::from(otyp.0) - first) % (6 - m_id % 3);
                     tmp = (tmp + 3) * i64::from(item.quantity);
                     divisor = 1;
                 }
