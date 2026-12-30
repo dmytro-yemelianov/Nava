@@ -1,9 +1,7 @@
 //! M5c Z2: the priest's offer and the guard's name are `Text` questions on every API
 //! (priest.c `priest_talk`, minion.c `bribe`, vault.c `invault`).
 
-use nethacked_agent::graphql::{create_schema, AppState, Authorized};
 use nethacked_agent::jsonrpc::handle_jsonrpc_request;
-use nethacked_agent::mcp::handle_mcp_request;
 use nethacked_agent::{ActionArgs, AgentSession, Answer, Command, PromptKind, Reply};
 use nethacked_i18n::Locale;
 use nethacked_sim::question::QuestionKind;
@@ -145,14 +143,6 @@ fn by_name(s: &mut AgentSession, action: &str, text: Option<&str>) -> Value {
     json!(s.step_named(action, &args).unwrap())
 }
 
-fn by_mcp(s: &mut AgentSession, action: &str, text: Option<&str>) -> Value {
-    let req = json!({"jsonrpc":"2.0","id":1,"method":"tools/call","params":
-        {"name":"nethacked_step","arguments":{"action": action, "text": text.unwrap_or("")}}});
-    let r = handle_mcp_request(s, &req.to_string()).unwrap();
-    assert!(r.get("error").is_none(), "{r}");
-    serde_json::from_str(r["result"]["content"][0]["text"].as_str().unwrap()).unwrap()
-}
-
 fn by_jsonrpc(s: &mut AgentSession, action: &str, text: Option<&str>) -> Value {
     let req = json!({"jsonrpc":"2.0","id":1,"method":"nethacked.step",
         "params":{"action": action, "text": text.unwrap_or("")}});
@@ -163,7 +153,7 @@ fn by_jsonrpc(s: &mut AgentSession, action: &str, text: Option<&str>) -> Value {
 
 #[test]
 fn the_text_transports_answer_both_questions() {
-    let transports: [Step; 3] = [by_name, by_mcp, by_jsonrpc];
+    let transports: [Step; 2] = [by_name, by_jsonrpc];
     for step in transports {
         let (mut s, asked) = at_the_offer(Locale::En);
         let high = suggested(&asked);
@@ -181,69 +171,6 @@ fn the_text_transports_answer_both_questions() {
         let mut s = at_the_name(Locale::En);
         assert!(step(&mut s, "answer_quit", None)["question"].is_null());
         assert!(s.world_mut().findgd().is_some());
-    }
-}
-
-async fn gql(schema: &nethacked_agent::graphql::NetHackEDSchema, args: Value) -> Value {
-    let list: Vec<String> = args
-        .as_object()
-        .unwrap()
-        .iter()
-        .map(|(k, v)| format!("{k}: {v}"))
-        .collect();
-    let q = format!(
-        "mutation {{ stepAction({}) {{ questionJson events }} }}",
-        list.join(", ")
-    );
-    let res = schema
-        .execute(async_graphql::Request::new(q).data(Authorized(true)))
-        .await;
-    assert!(res.is_ok(), "{:?}", res.errors);
-    res.data.into_json().unwrap()["stepAction"].clone()
-}
-
-fn question_of(step: &Value) -> Option<Value> {
-    let q = step["questionJson"].as_str()?;
-    Some(serde_json::from_str(q).unwrap())
-}
-
-#[tokio::test]
-async fn graphql_answers_both_questions() {
-    std::env::set_var("NETHACKED_DEV", "1");
-    // the seed and stage of `staged` give the same temple
-    let mut same = staged(TEMPLE, Locale::En);
-    walk_up(&mut same);
-    let dir = towards_the_priest(&same).1;
-    for quit in [false, true] {
-        let schema = create_schema(AppState::new(19).unwrap());
-        gql(&schema, json!({"action": "stage", "text": TEMPLE})).await;
-        for _ in 0..2 {
-            gql(&schema, json!({"action": "move", "direction": "north"})).await;
-        }
-        let asked = gql(&schema, json!({"action": "chat", "direction": dir})).await;
-        let q = question_of(&asked).expect("the priest asks");
-        assert_eq!(q["kind"], "Text");
-        let high = suggested(q["text"].as_str().unwrap()).to_string();
-        let args = if quit {
-            json!({"action": "answer_quit"})
-        } else {
-            json!({"action": "answer", "text": high})
-        };
-        let said = gql(&schema, args).await;
-        assert!(question_of(&said).is_none());
-        assert_eq!(said["events"].to_string().contains("You refuse."), quit);
-    }
-    for reply in [
-        json!({"action": "answer", "text": "Croesus"}),
-        json!({"action": "answer_quit"}),
-    ] {
-        let schema = create_schema(AppState::new(19).unwrap());
-        gql(&schema, json!({"action": "stage", "text": VAULT})).await;
-        let asked = gql(&schema, json!({"action": "wait"})).await;
-        assert_eq!(question_of(&asked).unwrap()["text"], name_prompt());
-        let again = gql(&schema, json!({"action": "answer", "text": ""})).await;
-        assert_eq!(question_of(&again).unwrap()["text"], name_prompt());
-        assert!(question_of(&gql(&schema, reply).await).is_none());
     }
 }
 

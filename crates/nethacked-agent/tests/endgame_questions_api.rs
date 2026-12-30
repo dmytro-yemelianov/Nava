@@ -1,11 +1,9 @@
 //! M6c F1: the endgame's questions (music.c `do_play_instrument`, apply.c
 //! `use_candle`, do.c `doup`) through the command API, the text actions, MCP,
-//! JSON-RPC and GraphQL; what `apply`, `read` and the altar offer; the look at
+//! and JSON-RPC; what `apply`, `read` and the altar offer; the look at
 //! the endgame's squares; and the ascension through the command API.
 
-use nethacked_agent::graphql::{create_schema, AppState, Authorized};
 use nethacked_agent::jsonrpc::handle_jsonrpc_request;
-use nethacked_agent::mcp::handle_mcp_request;
 use nethacked_agent::{ActionArgs, AgentSession, Answer, Command, PromptKind, Reply};
 use nethacked_i18n::Locale;
 use nethacked_sim::Coord;
@@ -96,14 +94,6 @@ fn with_action(action: &str, mut args: Value) -> Value {
     args
 }
 
-fn by_mcp(s: &mut AgentSession, action: &str, args: Value) -> Value {
-    let req = json!({"jsonrpc":"2.0","id":1,"method":"tools/call","params":
-        {"name":"nethacked_step","arguments": with_action(action, args)}});
-    let r = handle_mcp_request(s, &req.to_string()).unwrap();
-    assert!(r.get("error").is_none(), "{r}");
-    serde_json::from_str(r["result"]["content"][0]["text"].as_str().unwrap()).unwrap()
-}
-
 fn by_jsonrpc(s: &mut AgentSession, action: &str, args: Value) -> Value {
     let req = json!({"jsonrpc":"2.0","id":1,"method":"nethacked.step",
         "params": with_action(action, args)});
@@ -114,7 +104,7 @@ fn by_jsonrpc(s: &mut AgentSession, action: &str, args: Value) -> Value {
 
 #[test]
 fn the_text_transports_answer_each_question() {
-    let transports: [Step; 3] = [by_name, by_mcp, by_jsonrpc];
+    let transports: [Step; 2] = [by_name, by_jsonrpc];
     for (step, locale) in transports.into_iter().zip(LOCALES.into_iter().cycle()) {
         for case in &CASES {
             let mut s = staged(case.stage, locale);
@@ -160,51 +150,6 @@ fn the_command_api_answers_each_question() {
             }
             assert!(s.pending_question().is_none(), "{}", case.action);
         }
-    }
-}
-
-async fn gql(schema: &nethacked_agent::graphql::NetHackEDSchema, args: Value) -> Value {
-    let list: Vec<String> = args
-        .as_object()
-        .unwrap()
-        .iter()
-        .map(|(k, v)| format!("{k}: {v}"))
-        .collect();
-    let q = format!(
-        "mutation {{ stepAction({}) {{ questionJson }} }}",
-        list.join(", ")
-    );
-    let res = schema
-        .execute(async_graphql::Request::new(q).data(Authorized(true)))
-        .await;
-    assert!(res.is_ok(), "{:?}", res.errors);
-    res.data.into_json().unwrap()["stepAction"].clone()
-}
-
-#[tokio::test]
-async fn graphql_answers_each_question() {
-    std::env::set_var("NETHACKED_DEV", "1");
-    for case in &CASES {
-        // the same seed and stage give the same pack
-        let index = index_of(&staged(case.stage, Locale::En));
-        let schema = create_schema(AppState::new(19).unwrap());
-        gql(&schema, json!({"action": "stage", "text": case.stage})).await;
-        let args = match case.action {
-            "apply" | "read" => json!({"action": case.action, "index": index}),
-            other => json!({ "action": other }),
-        };
-        let mut said = gql(&schema, args).await;
-        for answer in case.answers {
-            assert!(said["questionJson"].is_string(), "{}: {said}", case.action);
-            said = gql(&schema, json!({"action": "answer", "text": answer})).await;
-        }
-        // here nothing reaches the world: the wish of the Amulet's first pickup follows
-        if case.stage == CLIMB_WITH_IT {
-            let wish = said["questionJson"].as_str().unwrap_or_default();
-            assert!(wish.contains("For what do you wish?"), "{said}");
-            said = gql(&schema, json!({"action": "answer", "text": "nothing"})).await;
-        }
-        assert!(said["questionJson"].is_null(), "{}: {said}", case.action);
     }
 }
 

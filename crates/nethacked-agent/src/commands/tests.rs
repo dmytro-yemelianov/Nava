@@ -49,13 +49,13 @@ fn every_mcp_step_action_parses() {
         target: Some((10, 9)),
         text: Some("x".into()),
     };
-    for n in crate::mcp::STEP_ACTIONS {
+    for n in crate::step_names::STEP_ACTIONS {
         assert!(
             parse_action(n, &p).is_ok(),
             "STEP_ACTIONS entry {n} rejected"
         );
     }
-    for n in crate::mcp::TOOL_STEP_ACTIONS {
+    for n in crate::step_names::TOOL_STEP_ACTIONS {
         assert!(
             parse_action(n, &p).is_ok(),
             "TOOL_STEP_ACTIONS entry {n} rejected"
@@ -306,7 +306,7 @@ fn simple_and_unknown() {
 
 #[test]
 fn every_legacy_name_still_parses() {
-    // Names accepted by MCP STEP_ACTIONS, JSON-RPC nethacked.step, bin/jsonrpc.rs, GraphQL stepAction, WASM step
+    // Names accepted by STEP_ACTIONS, JSON-RPC nethacked.step, bin/jsonrpc.rs, WASM step
     let p = at(10, 10);
     let legacy = [
         "move_north",

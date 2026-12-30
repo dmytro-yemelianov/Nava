@@ -111,14 +111,30 @@ impl AgentSession {
         }
     }
 
-    /// The command that the rest of its count runs once more, given once: the frontend runs it
-    /// as if it were typed. The session does not count it again.
+    /// The command that the rest of its count runs once more, or that asks once the armor's
+    /// delay is over, given once: the frontend runs it as if it were typed. The session does
+    /// not count it again.
     // C: allmain.c moveloop_core
     pub fn take_client_again(&mut self) -> Option<Command> {
+        if let Some(cmd) = self.after_delay.take() {
+            return Some(cmd);
+        }
         let (cmd, menu, _) = self.client_again.take().and_then(|w| parsed(&w))?;
         self.menu_prefix |= menu;
         self.rerun = Some(cmd.clone());
         Some(cmd)
+    }
+
+    /// Whether `cmd`, whose question waits, is run for the rest of a count, and if so whether
+    /// the `m` waits with it. A host that keeps the question for another session keeps this.
+    pub fn waiting_again(&self, cmd: &Command) -> Option<bool> {
+        (self.rerun.as_ref() == Some(cmd)).then_some(self.menu_prefix)
+    }
+
+    /// `cmd` is asked again in a new session, as [`Self::waiting_again`] said of it.
+    pub fn wait_again(&mut self, cmd: &Command, menu: bool) {
+        self.rerun = Some(cmd.clone());
+        self.menu_prefix |= menu;
     }
 
     /// The rerun of a counted command came to nothing: its count is over.

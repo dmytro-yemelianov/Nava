@@ -1,9 +1,9 @@
 //! M4 A4: the pending question on every transport. A question is staged with
 //! the dev-only `stage` action; the engine gives every word of it. The command
 //! API (terminal and browser) asks it as a yes/no, text or menu prompt; MCP
-//! (and JSON-RPC, GraphQL) carry it in the observation and take `answer`.
+//! (and JSON-RPC) carry it in the observation and take `answer`.
 
-use nethacked_agent::mcp::handle_mcp_request;
+use nethacked_agent::commands::action_args_from_json;
 use nethacked_agent::{AgentSession, Answer, Command, Prompt, PromptKind, Reply};
 use nethacked_i18n::Messages;
 use nethacked_sim::question::QuestionKind;
@@ -147,22 +147,20 @@ fn a_wrong_kind_of_answer_is_refused() {
     ));
 }
 
-fn mcp(s: &mut AgentSession, args: Value) -> Value {
-    let req = json!({"jsonrpc":"2.0","id":1,"method":"tools/call",
-        "params":{"name":"nethacked_step","arguments":args}});
-    let r = handle_mcp_request(s, &req.to_string()).unwrap();
-    assert!(r.get("error").is_none(), "{r}");
-    let text = r["result"]["content"][0]["text"].as_str().unwrap_or("{}");
-    serde_json::from_str(text).unwrap_or(r)
+/// One `step`: the observation's JSON.
+fn act(s: &mut AgentSession, args: Value) -> Value {
+    let parsed = action_args_from_json(&args, None).unwrap();
+    let action = args["action"].as_str().unwrap();
+    json!(s.step_named(action, &parsed).unwrap())
 }
 
-/// MCP: the observation carries the question and the `answer` action takes it.
+/// The observation carries the question and the `answer` action takes it.
 #[test]
-fn mcp_carries_each_kind_and_takes_its_answer() {
+fn the_observation_carries_each_kind_and_takes_its_answer() {
     std::env::set_var("NETHACKED_DEV", "1");
     for (kind, text, qk) in KINDS {
         let mut s = staged(kind, text);
-        let obs = mcp(&mut s, json!({"action": "wait"}));
+        let obs = act(&mut s, json!({"action": "wait"}));
         let q = &obs["question"];
         assert_eq!(q["text"], *text, "{kind}: wait shows the question");
         assert_eq!(q["kind"], format!("{qk:?}"));
@@ -179,22 +177,22 @@ fn mcp_carries_each_kind_and_takes_its_answer() {
             QuestionKind::Menu => "1:0 0",
             QuestionKind::Position => "3,4",
         };
-        let obs = mcp(&mut s, json!({"action": "answer", "text": answer}));
+        let obs = act(&mut s, json!({"action": "answer", "text": answer}));
         assert!(obs["question"].is_null(), "{kind}: answered");
         if *kind == "identify" {
             assert!(obs["last_events"].to_string().contains("b - "), "{obs}");
         }
         let mut s = staged(kind, text);
-        let obs = mcp(&mut s, json!({"action": "answer_quit"}));
+        let obs = act(&mut s, json!({"action": "answer_quit"}));
         assert!(obs["question"].is_null(), "{kind}: quit");
     }
 }
 
 // C: options.c optfn_versinfo (do_handler): the answer is every row ticked at the end
 #[test]
-fn mcp_ticks_unticks_and_leaves_the_menu_of_versinfo() {
+fn a_step_ticks_unticks_and_leaves_the_menu_of_versinfo() {
     let mut s = AgentSession::new(42).unwrap();
-    let mut act = |args: Value| mcp(&mut s, args);
+    let mut act = |args: Value| act(&mut s, args);
     let row = |obs: &Value, start: &str| {
         let rows = obs["question"]["rows"].as_array().expect("a menu");
         let at = rows
@@ -271,22 +269,6 @@ fn a_saved_game_reopens_its_question() {
     }
 }
 
-/// GraphQL: the step result carries the question (none here: GraphQL cannot
-/// stage one); `answer` with nothing pending says nothing.
-#[tokio::test]
-async fn graphql_step_result_has_no_question_when_none_is_pending() {
-    use nethacked_agent::graphql::{create_schema, AppState};
-    let schema = create_schema(AppState::new(42).unwrap());
-    for action in ["answer", "wait"] {
-        let q = format!(
-            r#"mutation {{ stepAction(action: "{action}", text: "y") {{ questionJson }} }}"#
-        );
-        let res = schema.execute(q).await;
-        assert!(res.is_ok(), "{action}: {:?}", res.errors);
-        assert!(res.data.into_json().unwrap()["stepAction"]["questionJson"].is_null());
-    }
-}
-
 const NO_RETURN: &str = "Beware, there will be no return!  Still climb?";
 const FLOAT: &str = "You start to float in the air!";
 
@@ -316,16 +298,16 @@ fn the_text_action_asks_before_it_leaves_the_dungeon() {
     let first = || {
         let mut s = AgentSession::new(42).unwrap();
         assert_eq!(s.world().hero_coord(), s.world().level.stairs_up);
-        let obs = mcp(&mut s, json!({"action": "ascend"}));
+        let obs = act(&mut s, json!({"action": "ascend"}));
         assert_eq!(obs["question"]["text"], NO_RETURN);
         assert_eq!(obs["turn"], 1);
         s
     };
     let mut s = first();
-    let obs = mcp(&mut s, json!({"action": "answer", "text": "n"}));
+    let obs = act(&mut s, json!({"action": "answer", "text": "n"}));
     assert!(obs["question"].is_null() && s.world().game_end().is_none());
     let mut s = first();
-    mcp(&mut s, json!({"action": "answer", "text": "y"}));
+    act(&mut s, json!({"action": "answer", "text": "y"}));
     assert!(s.world().game_end().is_some());
 }
 
@@ -357,10 +339,10 @@ fn a_potion_asks_before_it_takes_her_out_of_the_dungeon() {
         (json!({"action": "answer", "text": "y"}), true),
     ] {
         let mut s = quaffed_on_the_first_stairs();
-        let obs = mcp(&mut s, json!({"action": "wait"}));
+        let obs = act(&mut s, json!({"action": "wait"}));
         assert_eq!(obs["question"]["text"], NO_RETURN);
         assert_eq!(obs["question"]["kind"], "YesNo");
-        let obs = mcp(&mut s, args);
+        let obs = act(&mut s, args);
         assert!(obs["question"].is_null());
         assert_eq!(s.world().game_end().is_some(), leaves);
     }

@@ -1,7 +1,9 @@
 //! The options a frontend keeps for the next game: statements of C's config file, one a
 //! line. The engine's setter reads them; the few that only draw the screen are read here.
 
-use nethacked_sim::options::{option_of, AutopickupException, NewGameOptions, SetOutcome};
+use nethacked_sim::options::{
+    option_of, AutopickupException, NewGameOptions, PlayMode, SetOutcome,
+};
 use nethacked_sim::{Coord, SimulationWorld};
 use nethacked_types::Locale;
 
@@ -144,6 +146,43 @@ impl KeptOptions {
             Some((_, mapping)) => start.add_message_type_in(mapping, locale),
             None => start.set_statement_in(line, locale),
         }
+    }
+
+    /// These lines and then `more`, which may set what C takes only at the start: the
+    /// options of a new game and the lines to keep. `Err` is the setter's complaint of a
+    /// statement of `more` it refuses.
+    pub fn and(
+        &self,
+        more: &[String],
+        locale: Locale,
+    ) -> Result<(NewGameOptions, KeptOptions), String> {
+        let mut named = self.clone();
+        let (mut start, _) = named.new_game(locale);
+        let mut refused = Vec::new();
+        for statement in more {
+            let outcome = Self::read_line(&mut start, statement.trim(), locale);
+            if !outcome.accepted {
+                refused.extend(outcome.messages);
+            }
+            named.push(statement);
+        }
+        match refused.is_empty() {
+            true => Ok((start, named)),
+            false => Err(refused.join(" ")),
+        }
+    }
+
+    /// The game of these lines, `start`, for a player who may not play in the debug mode: it
+    /// begins in the explore mode instead. Whether it asked for the debug mode, however that
+    /// was spelled.
+    // C: options.c set_playmode, where authorize_wizard_mode says no
+    pub fn without_debug(&mut self, start: &mut NewGameOptions) -> bool {
+        let asked = start.options.playmode == PlayMode::Debug;
+        if asked {
+            start.options.playmode = PlayMode::Explore;
+            self.push("playmode:explore");
+        }
+        asked
     }
 
     /// The values of the drawn options.

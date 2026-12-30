@@ -12,8 +12,6 @@ mod target;
 use character::json_number;
 pub use character::{action_args_from_json, parse_character, role_of};
 pub(crate) use character::{choose_character, config_of};
-#[cfg(not(target_arch = "wasm32"))]
-pub(crate) use target::whole_square;
 
 /// Energy used by the `zap` action.
 pub const ZAP_ENERGY: u32 = 6;
@@ -264,7 +262,7 @@ pub fn parse_action(name: &str, args: &ActionArgs) -> Result<ActionAst, String> 
             medium: EngravingMedium::Dust,
         }),
         "dip" => parse_dip(args),
-        n if crate::mcp::M7_STEP_ACTIONS.contains(&n) => {
+        n if crate::step_names::M7_STEP_ACTIONS.contains(&n) => {
             magic_action(n, args).unwrap_or_else(|| Err(format!("unknown action '{n}'")))
         }
         "pickup" => Ok(ActionAst::PickUp),
@@ -274,7 +272,7 @@ pub fn parse_action(name: &str, args: &ActionArgs) -> Result<ActionAst, String> 
         "ascend" => Ok(ActionAst::Ascend),
         "descend" => Ok(ActionAst::Descend),
         "wait" => Ok(ActionAst::Wait),
-        n if crate::mcp::M5C_STEP_ACTIONS.contains(&n) => m5c::parse(n, args),
+        n if crate::step_names::M5C_STEP_ACTIONS.contains(&n) => m5c::parse(n, args),
         _ => other_action(&n, name, args),
     }
 }

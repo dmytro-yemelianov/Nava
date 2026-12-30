@@ -6,7 +6,7 @@ use std::path::PathBuf;
 use nethacked_data::ruleset::{Ruleset, RulesetRef};
 use nethacked_sim::{GameEvent, SimulationWorld};
 
-use super::{footer_of, limits, message_of, pool, Footer, Header, ENGINE, FORMAT};
+use super::{check_engine, footer_of, limits, message_of, pool, Footer, Header, FORMAT};
 use crate::arena::ending;
 use crate::bot_step::Input;
 
@@ -19,16 +19,7 @@ fn parse(text: &str) -> Result<(Header, Vec<Input>, Footer), String> {
     let last = lines.pop().unwrap_or_default();
     let header: Header = serde_json::from_str(lines[0]).map_err(|e| format!("bad header: {e}"))?;
     // Before the inputs and the footer: another engine's may not even parse.
-    if header.format != FORMAT {
-        return Err(format!("format {} is not {FORMAT}", header.format));
-    }
-    if header.engine != ENGINE {
-        return Err(format!(
-            "recorded by engine {}, this is {ENGINE}: a changed draw changes the game, \
-             so it cannot be replayed",
-            header.engine
-        ));
-    }
+    check_engine(header.format, FORMAT, &header.engine)?;
     if header.ruleset != RulesetRef::vanilla() {
         return Err(format!("unknown ruleset {}", header.ruleset.id));
     }

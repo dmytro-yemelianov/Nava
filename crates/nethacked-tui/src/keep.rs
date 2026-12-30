@@ -2,8 +2,7 @@
 
 use std::path::{Path, PathBuf};
 
-use crate::bones_files;
-
+use nethacked_agent::datadir::{keep_bones, sync_bones};
 use nethacked_agent::{AgentSession, KeptOptions};
 use nethacked_i18n::Locale;
 use nethacked_sim::options::NewGameOptions;
@@ -39,7 +38,7 @@ impl Keeper {
     /// Before a command: keeps the game's bones and reads what other games changed.
     pub(crate) fn sync_bones(&self, session: &mut AgentSession) {
         if let Some(dir) = self.dir() {
-            bones_files::sync(session, dir);
+            sync_bones(session, dir);
         }
     }
 
@@ -47,7 +46,7 @@ impl Keeper {
     /// now on.
     pub(crate) fn attach(&mut self, session: &mut AgentSession) {
         if let Some(dir) = self.dir() {
-            bones_files::sync(session, dir);
+            sync_bones(session, dir);
         }
         session.set_drawn(self.kept.drawn());
         self.kept.watch(session);
@@ -57,7 +56,7 @@ impl Keeper {
     /// its options changed; the error's line if it cannot.
     pub(crate) fn note(&mut self, session: &mut AgentSession) -> Option<String> {
         if let Some(dir) = self.dir() {
-            bones_files::keep(session, dir);
+            keep_bones(session, dir);
         }
         if !self.kept.note(session, session.drawn()) {
             return None;

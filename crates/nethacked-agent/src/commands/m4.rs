@@ -1,5 +1,5 @@
 //! The text names of M4's naming, dropping and picking actions, for MCP,
-//! JSON-RPC, GraphQL and the wasm `step`: `parse_action`'s fallback before
+//! JSON-RPC and the wasm `step`: `parse_action`'s fallback before
 //! M3's. The sim answers each with its not-yet line until its card lands.
 //!
 //! The item (or the discovery) is `index` or, when `index` is absent, the

@@ -1,98 +1,102 @@
 #!/usr/bin/env python3
-"""
-NetHackED MCP Agent Client Example.
+"""Play a little of NetHackED over MCP, on the standard streams.
 
-Demonstrates connecting an LLM agent / script to NetHackED via Model Context Protocol (MCP)
-over stdio JSON-RPC 2.0.
+usage: mcp_agent_client.py [SERVER [ARG ...]]
+
+SERVER is the `nethacked-mcp` to start; by default cargo builds and runs it. The
+games go to NETHACKED_GAMES, else to the data folder, and are still there after
+the client has gone.
 """
 
 import json
 import subprocess
 import sys
 
-def send_rpc(proc, msg_id, method, params=None):
-    payload = {
-        "jsonrpc": "2.0",
-        "id": msg_id,
-        "method": method,
-    }
-    if params is not None:
-        payload["params"] = params
-    
-    line = json.dumps(payload) + "\n"
-    proc.stdin.write(line)
-    proc.stdin.flush()
-    
-    resp_line = proc.stdout.readline()
-    if not resp_line:
-        return None
-    return json.loads(resp_line)
+VERSION = "2026-07-28"
+BUILD = ["cargo", "run", "-q", "-p", "nethacked-mcp"]
+
+
+class Client:
+    def __init__(self, command):
+        self.server = subprocess.Popen(
+            command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            text=True, encoding="utf-8",
+        )
+        self.sent = 0
+
+    def request(self, method, params):
+        self.sent += 1
+        params["_meta"] = {
+            "io.modelcontextprotocol/protocolVersion": VERSION,
+            "io.modelcontextprotocol/clientCapabilities": {},
+        }
+        message = {"jsonrpc": "2.0", "id": self.sent, "method": method, "params": params}
+        self.server.stdin.write(json.dumps(message) + "\n")
+        self.server.stdin.flush()
+        line = self.server.stdout.readline()
+        if not line:
+            sys.exit("the server ended")
+        reply = json.loads(line)
+        if "error" in reply:
+            sys.exit(f"{method}: {reply['error']['message']}")
+        return reply["result"]
+
+    def call(self, tool, **arguments):
+        result = self.request("tools/call", {"name": tool, "arguments": arguments})
+        if result["isError"]:
+            sys.exit(f"{tool}: {result['content'][0]['text']}")
+        return result["structuredContent"]
+
+    def close(self):
+        # the end of the input makes the server write its games
+        self.server.stdin.close()
+        return self.server.wait()
+
+
+def show(turn):
+    for message in turn["messages"]:
+        print(" ", message)
+    state = turn["state"]
+    status, hero = state["status"], state["hero"]
+    print(f"  turn {state['turn']}, {status['dlvl']}, HP {status['hp']}/{status['hpmax']},"
+          f" at {hero['x']},{hero['y']}")
+
+
+def play(client):
+    info = client.request("server/discover", {})["_meta"]["io.modelcontextprotocol/serverInfo"]
+    print(f"{info['name']} {info['version']}")
+    tools = client.request("tools/list", {})["tools"]
+    print("tools:", " ".join(tool["name"] for tool in tools))
+
+    new = client.call("new_game", name="Gandalf", role="wizard", race="elf", seed=9999)
+    game = new["game"]
+    for window in new["windows"]:
+        print("\n".join(window["lines"]))
+    show(new)
+    print("\n".join(new["state"]["map"]))
+
+    for command in ["search", "east", "south"]:
+        print(f"> {command}")
+        show(client.call("command", game=game, command=command))
+
+    # a command that asks: the question stays open until it is answered
+    turn = client.call("command", game=game, command="drop")
+    print("> drop:", turn["ask"]["text"])
+    show(client.call("answer", game=game, answers=[None]))
+
+    rows = client.call("inventory", game=game)["rows"]
+    print("pack:", "; ".join(row["text"] for row in rows if not row["heading"]))
+    print(f"game {game} is kept: observe it again to go on")
+
 
 def main():
-    print("🚀 Launching NetHackED MCP Server (nethacked-mcp)...")
-    cmd = ["cargo", "run", "-q", "-p", "nethacked-agent", "--bin", "nethacked-mcp"]
-    proc = subprocess.Popen(
-        cmd,
-        stdin=subprocess.PIPE,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-    )
-
+    client = Client(sys.argv[1:] or BUILD)
     try:
-        # 1. Initialize MCP Protocol
-        print("\n[1] Initializing MCP Session...")
-        init_resp = send_rpc(proc, 1, "initialize", {"protocolVersion": "2024-11-05"})
-        server_info = init_resp["result"]["serverInfo"]
-        print(f"    Connected to: {server_info['name']} v{server_info['version']}")
-
-        # 2. Query available MCP tools
-        print("\n[2] Discovering Available Tools...")
-        tools_resp = send_rpc(proc, 2, "tools/list", {})
-        tools = tools_resp["result"]["tools"]
-        for t in tools:
-            print(f"    🛠️  Tool: {t['name']} — {t['description']}")
-
-        # 3. Create a Wizard character
-        print("\n[3] Creating Character via MCP tool 'nethacked_reset_with_character'...")
-        create_resp = send_rpc(proc, 3, "tools/call", {
-            "name": "nethacked_reset_with_character",
-            "arguments": {
-                "seed": 9999,
-                "name": "Gandalf",
-                "role": "wizard",
-                "race": "elf",
-                "gender": "male",
-                "alignment": "chaotic",
-            }
-        })
-        obs = json.loads(create_resp["result"]["content"][0]["text"])
-        print(f"    ✨ Spawned: Gandalf the Wizard at ({obs['player_coord']['x']}, {obs['player_coord']['y']})")
-        print(f"    ❤️  HP: {obs['player_hp']}/{obs['player_max_hp']} | AC: {obs['player_ac']}")
-
-        # 4. Display initial ASCII Viewport
-        print("\n[4] Initial Viewport:")
-        print(obs["ascii_map"])
-
-        # 5. Execute consecutive actions
-        actions = ["move_east", "wait", "move_south"]
-        for idx, act in enumerate(actions, start=4):
-            print(f"\n[{idx}] Agent stepping: {act}...")
-            step_resp = send_rpc(proc, idx, "tools/call", {
-                "name": "nethacked_step",
-                "arguments": { "action": act }
-            })
-            step_obs = json.loads(step_resp["result"]["content"][0]["text"])
-            print(f"    Turn: {step_obs['turn']} | HP: {step_obs['player_hp']} | Pos: ({step_obs['player_coord']['x']}, {step_obs['player_coord']['y']})")
-            if step_obs["last_events"]:
-                print(f"    Events: {step_obs['last_events']}")
-
-        print("\n✅ MCP interaction test succeeded!")
-
+        play(client)
     finally:
-        proc.stdin.close()
-        proc.terminate()
-        proc.wait()
+        status = client.close()
+    sys.exit(status)
+
 
 if __name__ == "__main__":
     main()

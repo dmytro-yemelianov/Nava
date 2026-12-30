@@ -379,13 +379,11 @@ impl AgentSession {
                 return Ok(plan);
             }
         }
-        let direction = match &self.world().pending {
-            Some(PendingQuestion::Direction(_)) => true,
-            Some(PendingQuestion::Items(q)) => q.ask.asks_direction(),
-            // C: cmd.c dotherecmdmenu, getdir
-            Some(PendingQuestion::Ask(q)) => q.then == Then::ThereWay,
-            _ => false,
-        };
+        // C: cmd.c dotherecmdmenu, getdir. The world has this one for a question of a line:
+        // its `?` does not ask again.
+        let there = matches!(&self.world().pending,
+            Some(PendingQuestion::Ask(q)) if q.then == Then::ThereWay);
+        let direction = there || self.world().asks_direction();
         let keys = matches!(
             &self.world().pending,
             Some(PendingQuestion::Items(q)) if q.ask == ItemsAsk::HideOrWeb

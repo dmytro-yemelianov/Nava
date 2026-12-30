@@ -1,7 +1,7 @@
 //! Agent and LLM Interfaces for NetHackED.
 //!
 //! Provides structured observations, ASCII viewport rendering, JSON-RPC streaming,
-//! Model Context Protocol (MCP) server support, and automated evaluation arena.
+//! and automated evaluation arena. The MCP server is the crate `nethacked-mcp`.
 
 mod actions;
 mod again;
@@ -17,6 +17,7 @@ pub mod command;
 pub mod commands;
 pub mod conducts;
 mod count;
+pub mod datadir;
 mod dress;
 mod dumplog;
 pub mod effects;
@@ -28,12 +29,12 @@ pub mod getpos_keys;
 mod here;
 pub mod host_store;
 mod host_time;
+#[cfg(not(target_arch = "wasm32"))]
+pub use host_time::{host_zone, local_now};
 pub mod jsonrpc;
 pub mod kept;
 pub mod keymap;
 mod look;
-pub mod mcp;
-mod mcp_options;
 mod menus;
 mod message_types;
 pub mod messages;
@@ -62,25 +63,21 @@ mod stage_question;
 mod stage_rooms;
 mod stage_terrain;
 mod standing;
+mod things;
 mod yn;
 pub use getpos_keys::{goodpos_cell, CursorStep, GetposCursor, MarkStyle};
 pub use pad::PadKey;
 pub use pettype::{choose_new_game, parse_new_game, parse_pettype};
 pub use standing::Standing;
+pub use things::Thing;
 pub use yn::{yn_key, yn_line};
 pub mod chooser;
 pub mod status;
 pub mod stdio;
+pub mod step_names;
 mod topten;
 mod valuables;
 mod view;
-
-#[cfg(not(target_arch = "wasm32"))]
-pub mod graphql;
-#[cfg(not(target_arch = "wasm32"))]
-mod graphql_actor;
-#[cfg(not(target_arch = "wasm32"))]
-mod graphql_types;
 
 #[cfg(not(target_arch = "wasm32"))]
 pub mod netconfig;
@@ -109,7 +106,6 @@ pub use keymap::{
     unknown_command_text,
 };
 pub use look::CursorTip;
-pub use mcp::{handle_mcp_request, run_mcp_server};
 pub use menus::window::{MenuStep, MenuWindow};
 pub use messages::{messages_for, pack_messages, step_messages, MessageRing};
 pub use naming::{DiscoveryRow, InventoryRow};
@@ -128,7 +124,6 @@ pub use view::{PackRow, View};
 mod tests {
     use super::*;
     use nethacked_sim::ActionAst;
-    use serde_json::json;
 
     #[test]
     fn test_agent_session_observation() {
@@ -147,56 +142,5 @@ mod tests {
         let next_obs = session.step(ActionAst::Wait).unwrap();
 
         assert_eq!(next_obs.turn, 2);
-    }
-
-    #[test]
-    fn test_mcp_initialize_and_tools_list() {
-        let mut session = AgentSession::new(42).unwrap();
-
-        let init_req = json!({
-            "jsonrpc": "2.0",
-            "id": 1,
-            "method": "initialize",
-            "params": {}
-        })
-        .to_string();
-
-        let resp = mcp::handle_mcp_request(&mut session, &init_req).unwrap();
-        assert_eq!(resp["result"]["serverInfo"]["name"], "nethacked-mcp");
-
-        let list_req = json!({
-            "jsonrpc": "2.0",
-            "id": 2,
-            "method": "tools/list",
-            "params": {}
-        })
-        .to_string();
-
-        let resp2 = mcp::handle_mcp_request(&mut session, &list_req).unwrap();
-        let tools = resp2["result"]["tools"].as_array().unwrap();
-        assert!(tools
-            .iter()
-            .any(|t| t["name"] == "nethacked_get_observation"));
-        assert!(tools.iter().any(|t| t["name"] == "nethacked_step"));
-    }
-
-    #[test]
-    fn test_mcp_tool_call_observation() {
-        let mut session = AgentSession::new(42).unwrap();
-
-        let call_req = json!({
-            "jsonrpc": "2.0",
-            "id": 3,
-            "method": "tools/call",
-            "params": {
-                "name": "nethacked_get_observation",
-                "arguments": {}
-            }
-        })
-        .to_string();
-
-        let resp = mcp::handle_mcp_request(&mut session, &call_req).unwrap();
-        let content_text = resp["result"]["content"][0]["text"].as_str().unwrap();
-        assert!(content_text.contains("player_hp"));
     }
 }

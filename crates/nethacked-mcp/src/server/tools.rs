@@ -1,0 +1,232 @@
+//! The tools: what `tools/list` says of each, and the check of a call's arguments.
+
+use serde_json::{json, Map, Value};
+
+use super::schema::{self, list, of};
+
+/// An input schema: the arguments `properties`, of which `required` must be given.
+fn input(properties: Value, required: &[&str]) -> Value {
+    json!({
+        "type": "object",
+        "additionalProperties": false,
+        "required": required,
+        "properties": properties,
+    })
+}
+
+fn tool(name: &str, description: &str, input: Value, output: Value) -> Value {
+    json!({
+        "name": name,
+        "description": description,
+        "inputSchema": input,
+        "outputSchema": output,
+    })
+}
+
+fn game_only(name: &str, description: &str, output: Value) -> Value {
+    let taken = input(json!({ "game": of("string") }), &["game"]);
+    tool(name, description, taken, output)
+}
+
+fn answers() -> Value {
+    list(json!({ "type": ["string", "null"] }))
+}
+
+fn new_game() -> Value {
+    let roles = nethacked_data::ROLES.iter().map(|r| r.name.to_lowercase()); // static-ok: no world yet
+    let roles: Vec<String> = roles.chain(["random".into()]).collect();
+    let one_of = |words: &[&str]| json!({ "type": "string", "enum": words });
+    let properties = json!({
+        "name": of("string"),
+        "role": { "type": "string", "enum": roles },
+        "race": one_of(&["human", "elf", "dwarf", "gnome", "orc", "random"]),
+        "gender": one_of(&["male", "female", "random"]),
+        "alignment": one_of(&["lawful", "neutral", "chaotic", "random"]),
+        "pet": one_of(&["dog", "cat", "horse", "none", "random"]),
+        "fruit": of("string"),
+        "seed": of("integer"),
+        "options": list(of("string")),
+        "language": one_of(&["en", "uk"]),
+        "pack": of("string"),
+    });
+    tool(
+        "new_game",
+        "Begin a game of NetHack. Gives the game's id, the greeting and the first state. \
+         `options` are lines of NetHack's config file (`!autopickup`); `pack` is the id of \
+         an installed rule pack.",
+        input(properties, &[]),
+        schema::turn(),
+    )
+}
+
+fn command() -> Value {
+    let properties = json!({
+        "game": of("string"),
+        "command": { "type": "string", "enum": schema::command_names() },
+        "count": of("integer"),
+        "menu": of("boolean"),
+        "answers": answers(),
+    });
+    tool(
+        "command",
+        "Run one command of the player: C's name of it (`search`, `eat`, `pray`) or a \
+         direction, which moves. `count` repeats it, `menu` is the `m` prefix. A question \
+         it asks comes as `ask`; `answers` may answer it ahead. The resource commands.json \
+         says what each command does.",
+        input(properties, &["game", "command"]),
+        schema::turn(),
+    )
+}
+
+fn answer() -> Value {
+    let properties = json!({ "game": of("string"), "answers": answers() });
+    tool(
+        "answer",
+        "Answer the question the last reply asked, and those that follow. An answer is a \
+         text, or null for Escape: a letter of the pack with an optional count (`b`, `5b`), \
+         a direction (`east`), a square `x,y`, a key of a yes-or-no question, a line of \
+         text, or the rows of a menu (`a,c`, `2:5`).",
+        input(properties, &["game", "answers"]),
+        schema::turn(),
+    )
+}
+
+fn look_and_set() -> [Value; 2] {
+    let number = of("integer");
+    let square = json!({ "game": of("string"), "x": number, "y": number });
+    let option = json!({ "game": of("string"), "option": of("string") });
+    [
+        tool(
+            "look_at",
+            "What `;` says of the square. Takes no time.",
+            input(square, &["game", "x", "y"]),
+            schema::about(json!({ "x": number, "y": number, "what": of("string") })),
+        ),
+        tool(
+            "set_option",
+            "Set an option of the game, as a line of NetHack's config file (`autopickup`, \
+             `!time`, `pickup_types:$`).",
+            input(option, &["game", "option"]),
+            schema::about(json!({ "messages": list(of("string")) })),
+        ),
+    ]
+}
+
+fn dev_tools() -> [Value; 2] {
+    let number = of("integer");
+    let scene = json!({ "game": of("string"), "stage": of("object") });
+    let square = json!({ "game": of("string"), "x": number, "y": number });
+    [
+        tool(
+            "stage",
+            "Dev mode: set up a scene in the game.",
+            input(scene, &["game", "stage"]),
+            schema::turn(),
+        ),
+        tool(
+            "inspect_tile",
+            "Dev mode: a square as the engine has it, whatever the hero knows.",
+            input(square, &["game", "x", "y"]),
+            schema::inspection(),
+        ),
+    ]
+}
+
+fn branch_game() -> Value {
+    let properties = json!({ "game": of("string"), "turn": of("integer") });
+    tool(
+        "branch_game",
+        "Begin a new game that is the game up to `turn`; the old one stays as it is. The new \
+         one is a branch: its score does not go into the record, and it takes and leaves no \
+         bones.",
+        input(properties, &["game", "turn"]),
+        schema::turn(),
+    )
+}
+
+/// The tools of the server; dev mode has two more.
+pub(crate) fn all(dev: bool) -> Vec<Value> {
+    let [look_at, set_option] = look_and_set();
+    let mut tools = vec![
+        new_game(),
+        command(),
+        answer(),
+        game_only(
+            "observe",
+            "The state again, with the open question. Takes no time.",
+            schema::turn(),
+        ),
+        look_at,
+        game_only(
+            "inventory",
+            "The rows of the pack, as `i` shows them.",
+            schema::inventory(),
+        ),
+        game_only(
+            "discoveries",
+            "The rows of `\\`: the types of objects the hero has discovered.",
+            schema::discoveries(),
+        ),
+        game_only(
+            "messages",
+            "The last messages of the game, as `^P` recalls them.",
+            schema::about(json!({ "messages": list(of("string")) })),
+        ),
+        set_option,
+        branch_game(),
+        tool(
+            "list_games",
+            "Each game's id, name, role, turn, place, pack and whether it is over or a branch.",
+            input(json!({}), &[]),
+            schema::games(),
+        ),
+    ];
+    if dev {
+        tools.extend(dev_tools());
+    }
+    tools
+}
+
+/// Whether `value` is of the type `schema` says, its items too.
+fn fits(schema: &Value, value: &Value) -> bool {
+    let is = |kind: &Value| match kind.as_str() {
+        Some("string") => value.is_string(),
+        Some("integer") => value.is_u64(),
+        Some("boolean") => value.is_boolean(),
+        Some("object") => value.is_object(),
+        Some("array") => value.is_array(),
+        Some("null") => value.is_null(),
+        _ => false,
+    };
+    let typed = match schema["type"].as_array() {
+        Some(kinds) => kinds.iter().any(is),
+        None => is(&schema["type"]),
+    };
+    let items = value.as_array().into_iter().flatten();
+    typed && { items }.all(|item| fits(&schema["items"], item))
+}
+
+/// Refuses an argument the tool `name` does not have, one of the wrong type and a missing
+/// one. What a text may say is for the game to judge.
+pub(crate) fn check(name: &str, args: &Map<String, Value>) -> Result<(), String> {
+    let tools = all(true);
+    let tool = tools.iter().find(|t| t["name"] == name);
+    let schema = tool.map(|t| &t["inputSchema"]).ok_or("Unknown tool")?;
+    for (given, value) in args {
+        let Some(wanted) = schema["properties"].get(given) else {
+            return Err(format!("`{name}` has no argument `{given}`."));
+        };
+        if !fits(wanted, value) {
+            let kind = wanted["type"].to_string().replace('"', "");
+            return Err(format!(
+                "The argument `{given}` of `{name}` must be: {kind}."
+            ));
+        }
+    }
+    let required = schema["required"].as_array().into_iter().flatten();
+    let mut missing = required.filter_map(Value::as_str);
+    match missing.find(|field| !args.contains_key(*field)) {
+        Some(field) => Err(format!("`{name}` needs the argument `{field}`.")),
+        None => Ok(()),
+    }
+}

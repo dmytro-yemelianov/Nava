@@ -2,7 +2,7 @@
 //! and bill commands on every API.
 
 use nethacked_agent::jsonrpc::handle_jsonrpc_request;
-use nethacked_agent::mcp::{handle_mcp_request, M5C_STEP_ACTIONS};
+use nethacked_agent::step_names::M5C_STEP_ACTIONS;
 use nethacked_agent::{
     command_for_key, command_for_name, default_keymap, AgentSession, Answer, Command, PromptKind,
     Reply,
@@ -311,20 +311,9 @@ fn args_of(name: &str) -> Value {
 }
 
 #[test]
-fn mcp_and_json_rpc_know_the_same_names() {
+fn json_rpc_knows_the_step_names() {
     let mut s = AgentSession::new(5).unwrap();
-    let list = json!({"jsonrpc":"2.0","id":1,"method":"tools/list"});
-    let tools = handle_mcp_request(&mut s, &list.to_string()).unwrap();
-    let text = tools.to_string();
     for name in M5C_STEP_ACTIONS {
-        assert!(text.contains(&format!("\"{name}\"")), "{name} in the enum");
-        let call = json!({"jsonrpc":"2.0","id":2,"method":"tools/call",
-            "params":{"name":"nethacked_step","arguments": args_of(name)}});
-        let r = handle_mcp_request(&mut s, &call.to_string()).unwrap();
-        assert!(
-            r.get("error").is_none() && r["result"]["isError"] != json!(true),
-            "{r}"
-        );
         let step =
             json!({"jsonrpc":"2.0","id":3,"method":"nethacked.step","params": args_of(name)});
         let r = handle_jsonrpc_request(&mut s, &step.to_string()).unwrap();
@@ -338,21 +327,6 @@ fn mcp_and_json_rpc_know_the_same_names() {
     };
     let run = s.parse_named("run", &args).unwrap();
     assert_eq!(run, ActionAst::Run(Direction::East, RunMode::Run));
-}
-
-#[tokio::test]
-async fn graphql_knows_the_same_names() {
-    use nethacked_agent::graphql::{create_schema, AppState, Authorized};
-    let schema = create_schema(AppState::new(5).unwrap());
-    for name in M5C_STEP_ACTIONS {
-        let q = format!(
-            "mutation {{ stepAction(action: \"{name}\", direction: \"east\", targetX: 3, targetY: 3) {{ success }} }}"
-        );
-        let r = schema
-            .execute(async_graphql::Request::new(q).data(Authorized(true)))
-            .await;
-        assert!(r.errors.is_empty(), "{name}: {:?}", r.errors);
-    }
 }
 
 // C: invent.c dotypeinv, shk.c doinvbill(1)

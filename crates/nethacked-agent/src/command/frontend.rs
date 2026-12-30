@@ -131,21 +131,13 @@ impl AgentSession {
     /// which may set what C takes only at the start. `Err` is the setter's complaint of a
     /// statement of `more` it refuses; those kept were accepted and refuse no reset.
     pub fn next_options(&self, more: &[String]) -> Result<(NewGameOptions, KeptOptions), String> {
-        let locale = self.world().locale;
-        let mut named = self.named.clone();
-        let (mut start, _) = named.new_game(locale);
-        let mut refused = Vec::new();
-        for statement in more {
-            let outcome = KeptOptions::read_line(&mut start, statement.trim(), locale);
-            if !outcome.accepted {
-                refused.extend(outcome.messages);
-            }
-            named.push(statement);
-        }
-        match refused.is_empty() {
-            true => Ok((start, named)),
-            false => Err(refused.join(" ")),
-        }
+        self.named.and(more, self.world().locale)
+    }
+
+    /// The game asked for the debug mode and did not get it
+    /// ([`KeptOptions::without_debug`]): the greeting says so.
+    pub fn debug_was_refused(&mut self) {
+        self.world_mut().debug_was_refused();
     }
 
     /// Takes the options a reset session was made with.
@@ -182,12 +174,14 @@ impl AgentSession {
         }
     }
 
-    /// Escape at the top level: it drops a typed count and `m`, and `^A` has nothing.
+    /// Escape at the top level: it drops a typed count and `m`, the rest of a count, and `^A`
+    /// has nothing.
     // C: cmd.c get_count, parse, rhack (reset_cmd_vars)
     pub fn escape_key(&mut self) {
         self.count = 0;
         self.menu_prefix = false;
         self.counting = false;
+        (self.rerun, self.client_again, self.after_delay) = (None, None, None);
         self.world_mut().forget_command();
     }
 

@@ -23,7 +23,7 @@ What already worked well then:
 - C-faithful melee dice, peacefulness and alignment rules;
 - the invocation endgame;
 - rule packs that are byte-identical between the CLI and the browser;
-- browser, terminal, MCP, JSON-RPC and GraphQL frontends;
+- browser, terminal, MCP and JSON-RPC frontends;
 - Lean 4 models of selected mechanics. They are machine-checked but not formally linked to the Rust code.
 
 The roadmap below ordered the work to 1.0 by what a player notices first. Each milestone was defined by the parity-table rows it had to turn green; M9 comes after 1.0.
@@ -69,6 +69,7 @@ The initial counts above are historical. The checked-in parity summary has chang
 | v1.0.0 | M8e release 1.0 ([PR #103](https://github.com/dmytro-yemelianov/NetHackED/pull/103)): the settings of the interface, `number_pad` and `perm_invent`, the tap, the quest in Ukrainian, `-s`, the monsters' turn. Parity 525 → 540 ✅ of 544. |
 | v1.1.0 | M9a the API and the replay ([PR #105](https://github.com/dmytro-yemelianov/NetHackED/pull/105)): a view of the game for the frontends and the world closed to them, the replay in the crate `nethacked-replay`, species as numbers, the maps of a level as arrays, saves and bones about half the size, `nethacked-py` removed. Nothing changes in play; parity stays 540 ✅ of 544. |
 | v1.2.0 | M9b data ([PR #107](https://github.com/dmytro-yemelianov/NetHackED/pull/107)): a rule pack changes 34 numbers of play (`mechanics.toml`: prices, generation, durations, prayer); an item of a pack has its own price, material and translated name. The trial of the rings' effects as data failed on its count of lines, so effects stay in code. Nothing changes in play; parity stays 540 ✅ of 544. |
+| v1.3.0 | M10 the agent API: the MCP server in the crate `nethacked-mcp`, from the player's seat; games by id, kept on disk, recorded, replayed and branched; MCP 2026-07-28 beside the older revisions; programs for macOS, Linux and Windows in the release; GraphQL removed. A command given while armor comes off waits for it, also one that asks. Parity stays 540 ✅ of 544. |
 
 ## Milestones
 
@@ -285,6 +286,12 @@ Measured 2026-12-26, in `nethacked-sim`: about 1,900 dice rolls with their numbe
 
 **Exit criteria.** Every recorded game of C that matched before still matches, no golden moves, and the measurements before and after are written down.
 
+### M10 — The agent API · after 1.2 (owner, 2026-12-30)
+
+**Goal.** An agent plays over MCP from the player's seat: the commands, the questions and the knowledge of a player, in games named by an id that outlive the server. The plan is [M10](superpowers/plans/2026-12-30-m10-agent-api.md). The rules of the game do not change.
+
+**Exit criteria.** No reply tells what the hero does not know; a game goes on after the server was stopped; a recorded game replays to the same end; the release has the programs for macOS, Linux and Windows. GraphQL is gone.
+
 ## Order and dependencies
 
 ```
@@ -292,7 +299,7 @@ M1 core loop ──► M2 progression & endings ──► M3 equipment ──►
                                     │                                  │
                                     └──────────► M5 living monsters ◄──┘
                                                        │
-                                     M6 dungeon breadth ◄┘ ──► M7 content breadth ──► M8 flavor ──► 1.0 ──► M9 shape
+                                     M6 dungeon breadth ◄┘ ──► M7 content breadth ──► M8 flavor ──► 1.0 ──► M9 shape ──► M10 agent API
 ```
 
 - M2 depends on M1's message and status plumbing.

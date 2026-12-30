@@ -2,7 +2,7 @@
 
 This article is for contributors and engineers reading the repository. It describes how the NetHackED engine is put together today. It compares each part with the NetHack 5.0 C code it is modelled on, and it explains which choices aim to make the engine fast, reliable, compatible and fail-proof. It also lists where NetHackED falls short of NetHack and where it is known to diverge from it.
 
-The content figures describe v1.2.0 and the size figures v1.0.0; the timings of §5 were measured on 2026-10-04 (Apple Silicon, Rust 1.88.0). References to NetHack C use paths inside the local `NetHack-5.0.1/` reference tree. That tree is git-ignored, so those paths are written as code, not links.
+The content figures describe v1.3.0 and the size figures v1.0.0; the timings of §5 were measured on 2026-10-04 (Apple Silicon, Rust 1.88.0). References to NetHack C use paths inside the local `NetHack-5.0.1/` reference tree. That tree is git-ignored, so those paths are written as code, not links.
 
 ---
 
@@ -50,7 +50,8 @@ graph TD
     lua[nethacked-lua<br/>Lua 5.4 interpreter]
     i18n[nethacked-i18n<br/>EN/UK strings]
     sim[nethacked-sim<br/>SimulationWorld, actions, AI, turns, persistence]
-    agent[nethacked-agent<br/>command parser, MCP, JSON-RPC, GraphQL, bones, benchmark]
+    agent[nethacked-agent<br/>command parser, JSON-RPC, bones, benchmark]
+    mcp[nethacked-mcp<br/>MCP server, games on disk]
     tui[nethacked-tui<br/>terminal binary]
     wasm[nethacked-wasm<br/>browser API]
 
@@ -70,7 +71,9 @@ graph TD
     sim --> agent
     agent --> tui
     agent --> wasm
+    agent --> mcp
     data --> pack[nethacked-pack<br/>rule pack format and CLI]
+    pack --> mcp
     sim --> handbook[nethacked-handbook<br/>the handbook's data]
     sim --> replay[nethacked-replay<br/>the replay of C traces, tests only]
 ```
@@ -85,7 +88,8 @@ graph TD
 | [nethacked-i18n](../crates/nethacked-i18n/src/lib.rs) | 53,247 | English and Ukrainian strings, `t(key, locale)` |
 | [nethacked-lua](../crates/nethacked-lua/src/lib.rs) | 4,905 | A Lua 5.4 interpreter for C's level files over a host type; no dependencies, no I/O; the engine runs `dungeon.lua` and the level files through it |
 | [nethacked-sim](../crates/nethacked-sim/src/) | 204,051 | `SimulationWorld`, action dispatch, monster AI, turn processing, level persistence, bones |
-| [nethacked-agent](../crates/nethacked-agent/src/) | 20,905 | Shared command parser, sessions, MCP / JSON-RPC / GraphQL servers, bones server and client, benchmark arena, 6 binaries |
+| [nethacked-agent](../crates/nethacked-agent/src/) | 20,905 | Shared command parser, sessions, the JSON-RPC server, bones server and client, benchmark arena, 5 binaries |
+| [nethacked-mcp](../crates/nethacked-mcp/src/) | 3,000 | The MCP server: the player's seat, the games of a directory, the protocol |
 | [nethacked-tui](../crates/nethacked-tui/src/main.rs) | 5,767 | `nethacked` terminal binary (crossterm) |
 | [nethacked-wasm](../crates/nethacked-wasm/src/lib.rs) | 3,736 | `wasm-bindgen` API used by `web/index.html` |
 | [nethacked-pack](../crates/nethacked-pack/src/) | 2,937 | The rule pack format and the `nethacked-pack` CLI |
@@ -262,8 +266,8 @@ None of these has been a bottleneck at the current content size. They are the fi
 
 ### 6.2 Protocol and server hardening
 
-- **JSON-RPC 2.0 and MCP** ([rpc.rs](../crates/nethacked-agent/src/rpc.rs), [jsonrpc.rs](../crates/nethacked-agent/src/jsonrpc.rs), [mcp.rs](../crates/nethacked-agent/src/mcp.rs)) use the standard error codes -32700, -32600, -32601 and -32602. Handlers return `Err((code, msg))` rather than panicking. The stdio line reader ([stdio.rs](../crates/nethacked-agent/src/stdio.rs)) reports invalid UTF-8 as an error instead of aborting. [protocol_tests.rs](../crates/nethacked-agent/tests/protocol_tests.rs) has 17 tests for this.
-- **GraphQL** ([graphql.rs](../crates/nethacked-agent/src/graphql.rs)) caps request bodies at 64 KiB and limits query depth to 16 and complexity to 2000.
+- **JSON-RPC 2.0 and MCP** ([rpc.rs](../crates/nethacked-agent/src/rpc.rs), [jsonrpc.rs](../crates/nethacked-agent/src/jsonrpc.rs), [protocol.rs](../crates/nethacked-mcp/src/protocol.rs)) use the standard error codes -32700, -32600, -32601 and -32602. Handlers return `Err((code, msg))` rather than panicking. The stdio line reader ([stdio.rs](../crates/nethacked-agent/src/stdio.rs)) reports invalid UTF-8 as an error instead of aborting. [protocol_tests.rs](../crates/nethacked-agent/tests/protocol_tests.rs) and [tests/server](../crates/nethacked-mcp/tests/server) test this.
+- **MCP over HTTP** ([http.rs](../crates/nethacked-mcp/src/http.rs)) caps request bodies at 64 KiB.
 - **Bones server** ([bones/server.rs](../crates/nethacked-agent/src/bones/server.rs)) has these limits:
   - 64 KiB body limit
   - hero names of 1-32 characters, killer text of at most 64 characters
@@ -286,7 +290,7 @@ CI ([.github/workflows/lean_action_ci.yml](../.github/workflows/lean_action_ci.y
 | `wasm` | `cargo build -p nethacked-wasm --target wasm32-unknown-unknown --locked` |
 | `docs` | `bash scripts/check-doc-links.sh` |
 
-The toolchain is pinned to Rust 1.88.0 in [rust-toolchain.toml](../rust-toolchain.toml), and CI installs the same version. `Cargo.lock` is committed and every command passes `--locked`. `async-graphql` is pinned to an exact version (`=7.0.2`).
+The toolchain is pinned to Rust 1.88.0 in [rust-toolchain.toml](../rust-toolchain.toml), and CI installs the same version. `Cargo.lock` is committed and every command passes `--locked`.
 
 ### 6.4 Testing in layers
 
@@ -300,7 +304,6 @@ What this does and doesn't establish: the Lean models are **simplified abstracti
 ### 6.5 Known weak spots
 
 - The non-test source still has about 121 `.unwrap()`, 9 `.expect(` and 7 `panic!` calls. This count includes inline `#[cfg(test)]` modules, so it is an upper bound. One example in the hot path: `Search` does `self.arena.actors.get(self.player_id).unwrap()`.
-- GraphQL resolvers use `state.session.lock().unwrap()`. A panic while the lock is held poisons it for every later request, unlike the bones server's poison-tolerant lock.
 - The stdio servers' line reader has **no maximum line length**.
 - The bearer-token check uses plain `==`, not a constant-time comparison.
 - The tree uses two major versions of `rand`: 0.8 with `rand_chacha` 0.3 in `nethacked-agent`, and 0.9 in sim and dungeon.
@@ -333,7 +336,7 @@ The [formal mechanics spec](formal-mechanics-spec.md#known-divergences-from-neth
 
 ### 7.5 One parser for every frontend
 
-[commands.rs](../crates/nethacked-agent/src/commands.rs) is the single place where text and keys become `ActionAst`. It accepts direction names and vi-keys and enforces the wish-length limit. MCP, JSON-RPC, GraphQL and WASM all use it, so the same command means the same thing in every frontend.
+[commands.rs](../crates/nethacked-agent/src/commands.rs) is the single place where text and keys become `ActionAst`. It accepts direction names and vi-keys and enforces the wish-length limit. JSON-RPC and WASM use it, so the same command means the same thing in every frontend.
 
 ---
 
@@ -343,10 +346,9 @@ The [formal mechanics spec](formal-mechanics-spec.md#known-divergences-from-neth
 |---|---|---|
 | Terminal (`nethacked`) | [nethacked-tui](../crates/nethacked-tui/src/main.rs) | crossterm; pure key handler in [keys.rs](../crates/nethacked-tui/src/keys.rs); `--seed N`; panic hook restores the terminal |
 | Web | [nethacked-wasm](../crates/nethacked-wasm/src/lib.rs) + [web/index.html](../web/index.html), [web/play/](../web/play/) | `wasm-bindgen` API for stepping, rendering and observations; built with `wasm-pack` (see the README) |
-| MCP (stdio) | [mcp.rs](../crates/nethacked-agent/src/mcp.rs) | Tools for observing, stepping and resetting a game |
+| MCP (stdio, HTTP) | [nethacked-mcp](../crates/nethacked-mcp/src/lib.rs) | The player's seat: commands, questions and what the hero knows |
 | JSON-RPC 2.0 (stdio) | [jsonrpc.rs](../crates/nethacked-agent/src/jsonrpc.rs) | Standard error codes |
-| GraphQL (HTTP) | [graphql.rs](../crates/nethacked-agent/src/graphql.rs) | axum + async-graphql; game state, data tables and step mutations |
-| Handbook (spoilers) | [web/handbook/](../web/handbook/), [mcp/resources.rs](../crates/nethacked-agent/src/mcp/resources.rs) | A page and MCP resources over the same generated data |
+| Handbook (spoilers) | [web/handbook/](../web/handbook/), [resources.rs](../crates/nethacked-mcp/src/resources.rs) | A page and MCP resources over the same generated data |
 | Bones server | [bones/](../crates/nethacked-agent/src/bones/) | Shares bones between players over HTTP; limits in §6.2 |
 | Benchmark / demo | [benchmark.rs](../crates/nethacked-agent/src/bin/benchmark.rs), [arena.rs](../crates/nethacked-agent/src/arena.rs) | Fixed tournament of 4 policies (§5.1) |
 
@@ -381,7 +383,7 @@ C supports display back ends through one `window_procs` vtable. NetHackED has a 
 
 ## 9. Limitations and roadmap
 
-### 9.1 Scope of v1.2.0 compared with NetHack 5.0
+### 9.1 Scope of v1.3.0 compared with NetHack 5.0
 
 | | NetHack 5.0 C | NetHackED |
 |---|---:|---:|
@@ -404,7 +406,7 @@ The feature-by-feature status is in [parity/](parity/README.md).
 
 ### 9.2 Next
 
-v1.0.0 closed M8. M9, the shape of the engine, has two parts: the API and the replay (v1.1.0), and balance as data (v1.2.0). What comes after it is in the [roadmap](roadmap.md).
+v1.0.0 closed M8. M9, the shape of the engine, has two parts: the API and the replay (v1.1.0), and balance as data (v1.2.0). M10 is the agent API (v1.3.0). What comes after it is in the [roadmap](roadmap.md).
 
 ### 9.3 Rule packs
 
@@ -432,6 +434,6 @@ Data-only packs of TOML files change monster, item and role data on top of vanil
 - [formal-mechanics-spec.md](formal-mechanics-spec.md): mechanics formulas, C cross-references and known divergences.
 - [lean4-verification-guide.md](lean4-verification-guide.md): the Lean theorem catalog and how it maps to proptests.
 - [ontology-and-taxonomy.md](ontology-and-taxonomy.md): domain ontology and taxonomies.
-- [agent-and-mcp-integration.md](agent-and-mcp-integration.md): MCP, JSON-RPC and GraphQL usage.
+- [agent-and-mcp-integration.md](agent-and-mcp-integration.md): MCP and JSON-RPC usage.
 - [roadmap.md](roadmap.md) and [parity/](parity/README.md): the roadmap toward NetHack parity and the feature-by-feature status it is measured against.
 - [superpowers/specs/](superpowers/specs/): design specs, including the D1 fidelity pass and the hardening work.

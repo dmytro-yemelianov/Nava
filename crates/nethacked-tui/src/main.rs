@@ -24,7 +24,6 @@ use std::sync::Arc;
 
 mod app;
 mod args;
-mod bones_files;
 mod chargen;
 mod clip;
 #[cfg(test)]
@@ -96,20 +95,8 @@ fn load_ruleset(args: &TuiArgs) -> (Arc<Ruleset>, RulesetRef) {
     let Some(path) = &args.pack_path else {
         return (Ruleset::vanilla(), RulesetRef::vanilla());
     };
-    if !path.is_dir() {
-        return nethacked_pack::load_nhpack(path)
-            .unwrap_or_else(|e| fail(format!("error loading pack {}: {e}", path.display())));
-    }
-    let (nhpack, _report) = nethacked_pack::build(path)
-        .unwrap_or_else(|e| fail(format!("error building pack {}: {e}", path.display())));
-    let mut ruleset = nhpack.ruleset;
-    ruleset.reindex();
-    let rref = RulesetRef {
-        id: nhpack.manifest.id,
-        version: nhpack.manifest.version,
-        hash: nhpack.hash,
-    };
-    (Arc::new(ruleset), rref)
+    nethacked_pack::load_path(path)
+        .unwrap_or_else(|e| fail(format!("error loading pack {}: {e}", path.display())))
 }
 
 /// Installed before the guard so a panic anywhere restores the terminal first.

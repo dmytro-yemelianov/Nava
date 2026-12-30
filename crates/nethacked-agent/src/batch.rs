@@ -24,6 +24,28 @@ pub const FORMAT: u32 = 1;
 /// The version of the engine and the commit it was built from.
 pub const ENGINE: &str = concat!(env!("CARGO_PKG_VERSION"), " ", env!("NETHACKED_COMMIT"));
 
+/// Refuses a recording of another format or engine: a changed draw changes the game.
+pub fn check_engine(format: u32, wanted: u32, engine: &str) -> Result<(), String> {
+    if format != wanted {
+        return Err(format!("format {format} is not {wanted}"));
+    }
+    if engine != ENGINE {
+        return Err(format!(
+            "recorded by engine {engine}, this is {ENGINE}: a changed draw changes the game, \
+             so it cannot be replayed"
+        ));
+    }
+    Ok(())
+}
+
+/// The FNV-1a of `bytes`, as a recording keeps it.
+pub fn fnv_hex(bytes: &[u8]) -> String {
+    let fnv = bytes.iter().fold(0xcbf2_9ce4_8422_2325_u64, |h, &b| {
+        (h ^ u64::from(b)).wrapping_mul(0x100_0000_01b3)
+    });
+    format!("{fnv:016x}")
+}
+
 /// The first line of a recording.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Header {
@@ -97,10 +119,7 @@ fn hash(world: &SimulationWorld) -> String {
     let value: serde_json::Value = serde_json::from_str(&json).expect("a save is JSON");
     let mut bytes = Vec::with_capacity(json.len());
     canonical(&value, &mut bytes);
-    let fnv = bytes.iter().fold(0xcbf2_9ce4_8422_2325_u64, |h, &b| {
-        (h ^ u64::from(b)).wrapping_mul(0x100_0000_01b3)
-    });
-    format!("{fnv:016x}")
+    fnv_hex(&bytes)
 }
 
 /// `value` as JSON with the keys of every object in order, whatever order

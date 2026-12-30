@@ -1,10 +1,8 @@
-//! M7a F1: the questions of magic through the text actions, MCP, JSON-RPC and
-//! GraphQL: cast, jump, engrave (and add to it), dip, break a wand, write with
+//! M7a F1: the questions of magic through the text actions, MCP and
+//! JSON-RPC: cast, jump, engrave (and add to it), dip, break a wand, write with
 //! the marker, the spell list.
 
-use nethacked_agent::graphql::{create_schema, AppState, Authorized};
 use nethacked_agent::jsonrpc::handle_jsonrpc_request;
-use nethacked_agent::mcp::handle_mcp_request;
 use nethacked_agent::{parse_new_game, ActionArgs, AgentSession};
 use serde_json::{json, Value};
 
@@ -125,14 +123,6 @@ fn by_name(s: &mut AgentSession, action: &str, args: Value) -> Value {
     json!(s.step_named(action, &args).unwrap())
 }
 
-fn by_mcp(s: &mut AgentSession, action: &str, args: Value) -> Value {
-    let req = json!({"jsonrpc":"2.0","id":1,"method":"tools/call","params":
-        {"name":"nethacked_step","arguments": with_action(action, args)}});
-    let r = handle_mcp_request(s, &req.to_string()).unwrap();
-    assert!(r.get("error").is_none(), "{r}");
-    serde_json::from_str(r["result"]["content"][0]["text"].as_str().unwrap()).unwrap()
-}
-
 fn by_jsonrpc(s: &mut AgentSession, action: &str, args: Value) -> Value {
     let req = json!({"jsonrpc":"2.0","id":1,"method":"nethacked.step",
         "params": with_action(action, args)});
@@ -143,7 +133,7 @@ fn by_jsonrpc(s: &mut AgentSession, action: &str, args: Value) -> Value {
 
 #[test]
 fn the_text_transports_ask_and_answer() {
-    for step in [by_name as Step, by_mcp, by_jsonrpc] {
+    for step in [by_name as Step, by_jsonrpc] {
         for case in &CASES {
             let mut s = session(case);
             for (i, (action, args)) in case.steps.iter().enumerate() {
@@ -154,45 +144,4 @@ fn the_text_transports_ask_and_answer() {
             }
         }
     }
-}
-
-#[tokio::test]
-async fn graphql_asks_and_answers() {
-    std::env::set_var("NETHACKED_DEV", "1");
-    // GraphQL's session is made with the default character: the cases any
-    // character can do
-    for case in CASES.iter().filter(|c| c.role == "valkyrie") {
-        let schema = create_schema(AppState::new(19).unwrap());
-        gql(&schema, "stage", &json!({"text": case.stage})).await;
-        let mut twin = AgentSession::new(19).unwrap();
-        twin.set_dev(true);
-        twin.stage(case.stage).unwrap();
-        for (i, (action, args)) in case.steps.iter().enumerate() {
-            let args = filled(case, &twin, args);
-            let asked = gql(&schema, action, &args).await;
-            assert_eq!(!asked.is_null(), case.asks.contains(&i), "{action}");
-        }
-    }
-}
-
-/// `stepAction`'s question, as JSON.
-async fn gql(
-    schema: &nethacked_agent::graphql::NetHackEDSchema,
-    action: &str,
-    args: &Value,
-) -> Value {
-    let mut list = vec![format!("action: {}", json!(action))];
-    let fields = args.as_object().unwrap().iter();
-    list.extend(fields.map(|(k, v)| format!("{k}: {v}")));
-    let q = format!(
-        "mutation {{ stepAction({}) {{ questionJson }} }}",
-        list.join(", ")
-    );
-    let res = schema
-        .execute(async_graphql::Request::new(q).data(Authorized(true)))
-        .await;
-    assert!(res.is_ok(), "{:?}", res.errors);
-    let data = res.data.into_json().unwrap();
-    let text = data["stepAction"]["questionJson"].as_str();
-    text.map_or(Value::Null, |t| serde_json::from_str(t).unwrap())
 }

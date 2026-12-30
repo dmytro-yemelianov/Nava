@@ -1,14 +1,12 @@
 //! A character that an API draws for `random` is drawn on the stream its world goes on with
 //! (C `options.c` seeds `rn2` once; role.c draws; `newgame` follows).
 
-use nethacked_agent::graphql::{create_schema, AppState};
-use nethacked_agent::mcp::handle_mcp_request;
-use nethacked_agent::{AgentSession, Chooser, ChooserStep};
+use nethacked_agent::{choose_new_game, AgentSession, Chooser, ChooserStep, KeptOptions};
 use nethacked_data::choice::{CharacterPicks, Pick};
 use nethacked_data::ruleset::{Ruleset, RulesetRef};
 use nethacked_data::PetType;
 use nethacked_types::Locale;
-use serde_json::{json, Value};
+use serde_json::Value;
 
 fn chooser_game(seed: u64, picks: CharacterPicks, keys: &str) -> AgentSession {
     let mut c = Chooser::new(seed, "Hero", PetType::Any, picks, Locale::En);
@@ -29,14 +27,16 @@ fn all_random() -> CharacterPicks {
     }
 }
 
-fn mcp_game(seed: u64) -> AgentSession {
-    let mut session = AgentSession::new(1).unwrap();
-    let call = json!({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {
-        "name": "nethacked_reset_with_character",
-        "arguments": {"seed": seed, "role": "random"}}});
-    let reply = handle_mcp_request(&mut session, &call.to_string()).expect("a reply");
-    assert!(reply.get("error").is_none(), "{reply}");
-    session
+/// The game of a `new_game` with the role left to chance.
+fn named_game(seed: u64) -> AgentSession {
+    let field = |name: &str| (name == "role").then_some("random");
+    let choice = choose_new_game(seed, Some("Hero"), field).expect("a character");
+    let (start, _) = KeptOptions::default()
+        .and(&[], Locale::En)
+        .expect("options");
+    let (rules, of) = (Ruleset::vanilla(), RulesetRef::vanilla());
+    let world = choice.newgame_with_options(rules, of, start);
+    AgentSession::new_with_world(world.expect("a world")).expect("a session")
 }
 
 /// The first level, the hero and her kit, and the stream where they left it.
@@ -54,9 +54,9 @@ fn who(session: &AgentSession) -> String {
 }
 
 #[test]
-fn mcp_random_is_the_choosers_game_with_all_random() {
+fn named_random_is_the_choosers_game_with_all_random() {
     for seed in 0..6 {
-        let (api, keys) = (mcp_game(seed), chooser_game(seed, all_random(), ""));
+        let (api, keys) = (named_game(seed), chooser_game(seed, all_random(), ""));
         assert!(whole(&api) == whole(&keys), "seed {seed}");
     }
 }
@@ -64,31 +64,12 @@ fn mcp_random_is_the_choosers_game_with_all_random() {
 /// `a` draws gender before alignment, the options' checks the other way round, so the two
 /// give one character for some seeds only; where they do, the game is the same.
 #[test]
-fn mcp_random_is_the_game_of_the_answer_a_for_the_same_character() {
+fn named_random_is_the_game_of_the_answer_a_for_the_same_character() {
     let same = (0..64u64).find_map(|seed| {
         let a = chooser_game(seed, Default::default(), "a");
-        let api = mcp_game(seed);
+        let api = named_game(seed);
         (who(&a) == who(&api)).then_some((seed, a, api))
     });
     let (seed, a, api) = same.expect("a seed with one character both ways");
     assert!(whole(&api) == whole(&a), "seed {seed}");
-}
-
-#[tokio::test]
-async fn graphql_random_is_the_choosers_game() {
-    let schema = create_schema(AppState::new(1).unwrap());
-    let reset = r#"mutation { resetWithCharacter(seed: 7, role: "random") { success } }"#;
-    for query in [reset, "{ observationJson inventory }"] {
-        let res = schema.execute(query).await;
-        assert!(res.errors.is_empty(), "{:?}", res.errors);
-        if query != reset {
-            let data = res.data.into_json().unwrap();
-            let obs = data["observationJson"].as_str().unwrap();
-            let obs: Value = serde_json::from_str(obs).unwrap();
-            let keys = chooser_game(7, all_random(), "");
-            assert_eq!(obs["ascii_map"], keys.get_observation().ascii_map);
-            let kit = serde_json::to_value(keys.inventory_rows()).unwrap();
-            assert_eq!(data["inventory"], kit);
-        }
-    }
 }

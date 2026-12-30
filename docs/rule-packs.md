@@ -333,7 +333,7 @@ cargo run -p nethacked-pack -- simulate hard-mode.nhpack --seeds 5 --turns 500
 ```
 
 ### `install`, `list`, `info`
-Install packs into a local packs directory (`$NETHACKED_PACKS_DIR`, else `~/.nethacked/packs`) so tools can refer to them by id:
+Install packs into a local packs directory (`$NETHACKED_PACKS_DIR`, else `~/.nethacked/packs`, on Windows `%LOCALAPPDATA%\nethacked\packs`) so tools can refer to them by id:
 ```bash
 cargo run -p nethacked-pack -- install packs/examples/hard-mode   # validates, builds, copies <id>-<version>.nhpack
 cargo run -p nethacked-pack -- list                               # id, version, hash, path

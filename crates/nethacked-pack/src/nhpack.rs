@@ -169,6 +169,23 @@ pub fn load_nhpack(path: &Path) -> Result<(Arc<Ruleset>, RulesetRef), PackError>
     Ok((rs, rref))
 }
 
+/// The rules of the pack at `path`: a built `.nhpack` file, or a pack's folder, which is
+/// built here. For the path of a command line.
+pub fn load_path(path: &Path) -> Result<(Arc<Ruleset>, RulesetRef), PackError> {
+    if !path.is_dir() {
+        return load_nhpack(path);
+    }
+    let (nhpack, _report) = build(path)?;
+    let mut ruleset = nhpack.ruleset;
+    ruleset.reindex();
+    let rref = RulesetRef {
+        id: nhpack.manifest.id,
+        version: nhpack.manifest.version,
+        hash: nhpack.hash,
+    };
+    Ok((Arc::new(ruleset), rref))
+}
+
 /// A single field difference between two Rulesets.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct DiffEntry {

@@ -20,8 +20,8 @@ pub use install::{
 };
 pub use merge::resolve;
 pub use nhpack::{
-    build, build_from_files, diff, load_nhpack, load_nhpack_bytes, nhpack_to_bytes, ruleset_hash,
-    write_nhpack, DiffEntry, NhPack, PACK_FORMAT_VERSION,
+    build, build_from_files, diff, load_nhpack, load_nhpack_bytes, load_path, nhpack_to_bytes,
+    ruleset_hash, write_nhpack, DiffEntry, NhPack, PACK_FORMAT_VERSION,
 };
 pub use simulate::{run_simulation, RoleStats, SimulationReport};
 pub use validate::{validate, Diagnostic, Report};

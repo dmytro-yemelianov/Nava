@@ -11,13 +11,13 @@ NetHackED is a Rust reimplementation of **NetHack** 5.0.1 (derived from its sour
 ![NetHackED in the browser](docs/images/play-pixel.png)
 
 
-**Version 1.2.0.** Of 544 player-visible NetHack 5.0 features audited against the C source, 540 work as in C and 4 are left out by decision. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md). This is an independent port: a difference that no test or trace has met can still be in it.
+**Version 1.3.0.** Of 544 player-visible NetHack 5.0 features audited against the C source, 540 work as in C and 4 are left out by decision. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md). This is an independent port: a difference that no test or trace has met can still be in it.
 
-**Version 1.2.0 (M9b, data).** Nothing changes in play. A [rule pack](docs/rule-packs.md), data only, can now change 34 numbers of play in `mechanics.toml`: what shops ask and offer, how often monsters and objects appear, how long potions and some spells last, and the prayer timeouts. An item that a pack adds has its own price, material and translated name in the game. What a ring does is still code. A table of ring effects was tried and dropped: C's rings were already short, one arm each, so the table added 222 lines and removed 197, 25 more than before. Amulets, potions, wands and worn armor stay in code too.
+**Version 1.3.0 (M10, the agent API).** An AI agent can play the whole game over [MCP](docs/agent-and-mcp-integration.md) from the player's seat: it types the player's commands, answers the game's questions and knows only what the hero knows. Games have ids and are kept on disk, so they go on after the server stops; each is recorded, can be replayed and checked, and can be branched from an earlier turn. The release has [programs to download](#download-the-programs) for macOS, Linux and Windows. The rules of the game did not change. The MCP tool `nethacked_step` and the GraphQL server are gone.
 
-**Latest release: [v1.1.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.1.0) (M9a, the API and the replay).** Nothing changes in play. A save is about half as big and loads about twice as fast. For programmers: the frontends read a view of the game and can no longer reach the engine's world, the replay of C's traces is the crate `nethacked-replay`, monster species are numbers, the maps of a level are arrays, and `nethacked-py` with the Gym environment is gone.
+[All releases](https://github.com/dmytro-yemelianov/NetHackED/releases)
 
-**What of NetHack 1.1 leaves out:**
+**What of NetHack 1.3 leaves out:**
 
 - The encyclopedia and the rumors are English in the Ukrainian game.
 - Shell escape, suspending the game, the bug report, mail and its scroll.
@@ -55,7 +55,7 @@ What is and is not claimed:
 * The Rust engine is an **independent, hand-written implementation**, tested against those models with property tests (`proptest`). The Lean models and the Rust code are **not formally linked**; nothing machine-checks that the Rust code satisfies the Lean theorems.
 * Fidelity to the NetHack C source is **tested, not proven**; known divergences are listed in [docs/formal-mechanics-spec.md](docs/formal-mechanics-spec.md).
 
-Frontends: a **WebAssembly (WASM)** browser terminal, a human **terminal TUI**, a **Model Context Protocol (MCP)** server, a line-delimited **JSON** stdio stream, and a **GraphQL** API for autonomous agents and reinforcement learning.
+Frontends: a **WebAssembly (WASM)** browser terminal, a human **terminal TUI**, a **Model Context Protocol (MCP)** server, and a line-delimited **JSON** stdio stream for autonomous agents and reinforcement learning.
 
 > `NetHack-5.0.1/` is a local, git-ignored reference copy of the NetHack source; obtain it from nethack.org. Paths into it in this repository are plain code paths, not links.
 
@@ -75,15 +75,15 @@ The repository includes a comprehensive, formal architectural reference suite in
 
 3. **[docs/c-to-rust-migration-architecture.md](docs/c-to-rust-migration-architecture.md)**:
    * **Architectural Blueprint**: Eliminating global ambient state (`ga`..`gz`, `sv*`, `u`), transitioning from intrusive pointers (`union vptrs`) to generational handle arenas (`slotmap`), event-driven presentation decoupling, and a single seeded ChaCha8 RNG (cross-platform replay not yet tested).
-   * **Crate Graph**: Multi-crate workspace organization (`nethacked-types`, `nethacked-core`, `nethacked-arena`, `nethacked-data`, `nethacked-dungeon`, `nethacked-lua`, `nethacked-sim`, `nethacked-agent`, `nethacked-tui`, `nethacked-wasm`, plus `nethacked-i18n`, `nethacked-pack`, `nethacked-handbook` and the tests' `nethacked-replay`).
+   * **Crate Graph**: Multi-crate workspace organization (`nethacked-types`, `nethacked-core`, `nethacked-arena`, `nethacked-data`, `nethacked-dungeon`, `nethacked-lua`, `nethacked-sim`, `nethacked-agent`, `nethacked-mcp`, `nethacked-tui`, `nethacked-wasm`, plus `nethacked-i18n`, `nethacked-pack`, `nethacked-handbook` and the tests' `nethacked-replay`).
 
 4. **[docs/lean4-verification-guide.md](docs/lean4-verification-guide.md)**:
    * **Verification Reference**: Formal catalog of machine-checked theorems in Lean 4.
    * **Property Bridge**: Hand-maintained mapping of selected Lean 4 theorems to Rust property-based tests (`proptest`), plus known limitations of the Lean models.
 
 5. **[docs/agent-and-mcp-integration.md](docs/agent-and-mcp-integration.md)**:
-   * **AI Agent & LLM Guide**: Connecting autonomous agents and subagents via the Model Context Protocol (MCP), JSON line streaming, and GraphQL.
-   * **Tool Catalog**: `nethacked_get_observation`, `nethacked_step`, `nethacked_inspect_tile`, `nethacked_render_map`, `nethacked_reset_game`, `nethacked_get_roles`, `nethacked_reset_with_character`, `nethacked_get_inventory`, `nethacked_get_discoveries`; the handbook's data as resources.
+   * **AI Agent & LLM Guide**: Connecting autonomous agents and subagents via the Model Context Protocol (MCP) and JSON line streaming.
+   * **Tools**: `new_game`, `command`, `answer`, `observe`, `look_at`, `inventory`, `discoveries`, `messages`, `set_option`, `list_games`, `branch_game`.
 
 6. **[docs/architecture.md](docs/architecture.md)**:
    * **Architecture Article**: How NetHackED is built today compared with the original NetHack 5.0 C architecture: crate layering, entity arenas, action/event model, deterministic RNG, level persistence, measured performance, reliability measures, NetHack fidelity status, and known limitations.
@@ -112,7 +112,7 @@ NetHackED/
 │   ├── formal-mechanics-spec.md           # Mathematical rules + known divergences from C
 │   ├── c-to-rust-migration-architecture.md
 │   ├── lean4-verification-guide.md        # Lean theorem catalog, proptest bridge, limitations
-│   ├── agent-and-mcp-integration.md       # MCP, JSON stream, GraphQL, bones server
+│   ├── agent-and-mcp-integration.md       # MCP, JSON stream, bones server
 │   ├── roadmap.md                         # Milestones toward NetHack 5.0 parity
 │   ├── parity/                            # Feature-by-feature comparison with NetHack C
 │   └── superpowers/                       # Design specs and implementation plans
@@ -128,8 +128,9 @@ NetHackED/
 │   ├── nethacked-lua/                       # Lua 5.4 interpreter for the level files
 │   ├── nethacked-sim/                       # Seeded simulation world, AI, containers, altars
 │   ├── nethacked-core/                      # Rust mirror of modeled mechanics + proptests
-│   ├── nethacked-agent/                     # Agent session, MCP / JSON / GraphQL servers, bones server
-│   │   └── src/bin/                       # nethacked-mcp, nethacked-jsonrpc, nethacked-graphql,
+│   ├── nethacked-mcp/                       # MCP server: a game from the player's seat
+│   ├── nethacked-agent/                     # Agent session, JSON server, bones server
+│   │   └── src/bin/                       # nethacked-jsonrpc,
 │   │                                      # nethacked-benchmark, nethacked-demo, nethacked-bones-server
 │   ├── nethacked-tui/                       # Terminal UI (binary: nethacked)
 │   ├── nethacked-wasm/                      # WebAssembly bindings and browser simulation runner
@@ -190,6 +191,13 @@ bash scripts/check-doc-links.sh
 
 ## Frontends & Interaction Options
 
+### Download the Programs
+Releases from 1.3.0 on carry `nethacked` (the game, in a terminal) and `nethacked-mcp` (the MCP server) on [the releases page](https://github.com/dmytro-yemelianov/NetHackED/releases): an archive for macOS (`aarch64-apple-darwin` for Apple silicon, `x86_64-apple-darwin` for Intel), Linux (`x86_64` and `aarch64`, static: any distribution) and Windows (`x86_64-pc-windows-msvc`, a `.zip`), with their SHA-256 sums in `SHA256SUMS`. No Rust and no data files are needed: unpack and run.
+
+**macOS** does not know who made these programs: they are not signed by an Apple developer and not notarized. If it says that it cannot check them for malicious software, or that the developer cannot be verified, and you trust the archive (compare its sum), run `xattr -d com.apple.quarantine nethacked nethacked-mcp` in its folder, or choose "Open Anyway" in System Settings, Privacy & Security, after the first try.
+
+**Windows:** the games, saves and scores are kept in `%LOCALAPPDATA%\nethacked`.
+
 ### 1. Play in Web Browser (WebAssembly Terminal)
 **Play online:** https://dmytro-yemelianov.github.io/NetHackED/ — rule pack manager: https://dmytro-yemelianov.github.io/NetHackED/packs.html
 
@@ -211,7 +219,7 @@ Then visit **`http://localhost:8080`** in your browser:
 
 **Rule packs on the command line.**
 ```bash
-nethacked-pack install packs/examples/hard-mode   # build + copy into ~/.nethacked/packs (or $NETHACKED_PACKS_DIR)
+nethacked-pack install packs/examples/hard-mode   # build + copy into ~/.nethacked/packs (Windows: %LOCALAPPDATA%\nethacked\packs; or $NETHACKED_PACKS_DIR)
 nethacked-pack list                               # id, version, hash, path of installed packs
 nethacked-pack info hard-mode                     # manifest, hash, counts, diff size vs vanilla
 nethacked-tui --pack hard-mode                    # play an installed pack by id (or pass a path)
@@ -231,10 +239,24 @@ For LLM pair programming and autonomous game agents (compatible with Claude Desk
 ```bash
 cargo run --bin nethacked-mcp
 ```
-* Discover and call tools: `nethacked_get_observation`, `nethacked_step`, `nethacked_inspect_tile`, `nethacked_render_map`, `nethacked_reset_game`, `nethacked_get_roles`, `nethacked_reset_with_character`, `nethacked_get_inventory`, `nethacked_get_discoveries`.
-* The handbook's data (spoilers) are MCP resources, `nethacked://handbook/...`.
-* JSON-RPC 2.0 compliant: standard error codes, no reply to notifications, `ping` supported.
-* `--seed <n>` or `NETHACKED_SEED` sets the first game's seed (default 42).
+Add it to a client that starts the server itself, such as Claude Code, in one line. With a [downloaded program](#download-the-programs):
+```bash
+claude mcp add nethacked -- /path/to/nethacked-mcp
+```
+With one built from the sources (after `cargo build --release --bin nethacked-mcp`, in the repository):
+```bash
+claude mcp add nethacked -- "$PWD/target/release/nethacked-mcp"
+```
+Other clients take the same path as the `command` of a stdio server.
+
+One server at a time uses a directory of games. For clients that run at once, start one server with `--http` and add its address to each (below), or give each server a directory of its own in `NETHACKED_GAMES`.
+
+* A model plays from the player's seat: the commands a player types, the questions the game asks, and only what the hero sees and knows. Tools: `new_game`, `command`, `answer`, `observe`, `look_at`, `inventory`, `discoveries`, `messages`, `set_option`, `list_games`, `branch_game`.
+* Each game has an id and is kept on disk: it goes on after the server stops. `new_game` takes a seed, a character, options and a rule pack.
+* Each game is recorded: `branch_game` goes on from an earlier turn as a new game, and `nethacked-mcp replay FILE` plays a recording again and says whether it comes out the same.
+* The handbook's data (spoilers) are MCP resources, `nethacked://handbook/...`; `nethacked://commands.json` says what each command does.
+
+The [guide](docs/agent-and-mcp-integration.md) tells the tools and their replies.
 
 **Over HTTP.** Stdio is the default. `--http` serves MCP's Streamable HTTP transport instead, at `http://127.0.0.1:4001/mcp`:
 ```bash
@@ -246,10 +268,10 @@ claude mcp add --transport http nethacked http://127.0.0.1:4001/mcp
 # if the server was started with NETHACKED_TOKEN set (Claude Code stores the header in its configuration):
 claude mcp add --transport http nethacked http://127.0.0.1:4001/mcp --header "Authorization: Bearer $NETHACKED_TOKEN"
 ```
-* One process holds one game: every client plays it, and `initialize` does not reset it. No session id is given out.
+* Clients share the games of the server: who gives the id of a game plays it.
 * At most 64 connections are served at once (the next waits), and one the server has sent nothing to for 30 seconds is closed: a request that does not end, a reply nobody reads, an idle client.
 * A POST takes one JSON-RPC message of at most 64 KiB. A request is answered with JSON (no SSE), a notification or a response with 202; GET and DELETE are 405.
-* Protocol versions `2025-11-25`, `2025-06-18` and `2025-03-26` (stdio also `2024-11-05`).
+* Protocol versions `2026-07-28`, `2025-11-25`, `2025-06-18` and `2025-03-26` (stdio also `2024-11-05`).
 * `--bind <addr>` or `NETHACKED_BIND` changes the address (the flag wins). With `NETHACKED_TOKEN` set, every request needs `Authorization: Bearer <token>`; without it, the server refuses to start on an address that is not loopback.
 * A request whose `Origin` header names neither a loopback host nor the host of the bind address is refused (403), against DNS rebinding. The server speaks plain HTTP: beyond localhost, put it behind a TLS proxy or a tunnel.
 
@@ -270,20 +292,13 @@ cargo run --bin nethacked-jsonrpc
 ```
 Feeds line-delimited JSON state snapshots and consumes JSON action commands via stdio.
 
-### 6. Networked GraphQL Server & GraphiQL Explorer
-```bash
-cargo run --bin nethacked-graphql
-```
-* **Endpoint**: `http://127.0.0.1:4000/graphql` (binds to loopback by default; `PORT` changes the port)
-* **Interactive GraphiQL Explorer**: Open `http://localhost:4000/graphql` to execute GraphQL queries (`playerState`, `observationJson`, `asciiMap`, `inspectTile`, `bestiary`, `itemCatalog`, `roles`, `races`) and mutations (`stepAction`, `resetGame`, `resetWithCharacter`).
-
-**Binding and authentication (GraphQL and bones servers).** Both servers bind to `127.0.0.1` by default. Override the address with `--bind <addr>` or the `NETHACKED_BIND` environment variable (the flag wins), e.g. `cargo run --bin nethacked-graphql -- --bind 0.0.0.0:4000`. If `NETHACKED_TOKEN` is set, all GraphQL mutations and the bones server's `POST /api/v1/bones` and `POST /api/v1/reset` require the header `Authorization: Bearer <token>`. Set a token before exposing either server beyond localhost.
-
-### 7. Networked Bones Server
+### 6. Networked Bones Server
 ```bash
 cargo run --bin nethacked-bones-server   # default 127.0.0.1:7777
 ```
 Stores and serves bones files and gravestone records over HTTP; see [docs/agent-and-mcp-integration.md](docs/agent-and-mcp-integration.md).
+
+**Binding and authentication.** The bones server binds to `127.0.0.1` by default. Override the address with `--bind <addr>` or the `NETHACKED_BIND` environment variable (the flag wins). If `NETHACKED_TOKEN` is set, its `POST /api/v1/bones` and `POST /api/v1/reset` require the header `Authorization: Bearer <token>`. Set a token before exposing it beyond localhost.
 
 ---
 

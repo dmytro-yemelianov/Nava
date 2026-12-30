@@ -49,6 +49,8 @@ pub struct AgentSession {
     pub(crate) count: u32,
     /// What [`Self::take_client_again`] gives.
     pub(crate) client_again: Option<String>,
+    /// The command to ask anew, now that the armor's delay is over.
+    pub(crate) after_delay: Option<crate::command::Command>,
     /// The lines of C's `xlogfile` the host keeps, and those written since.
     pub(crate) xlog: String,
     /// The command running again for the rest of its count.
@@ -121,6 +123,17 @@ impl AgentSession {
         Self::new_with_world(world.ok_or("the character could not be chosen")?)
     }
 
+    /// [`new_with_choice`](Self::new_with_choice) with options set for the start.
+    pub fn new_with_choice_and_options(
+        choice: nethacked_sim::CharacterChoice,
+        rs: std::sync::Arc<nethacked_data::ruleset::Ruleset>,
+        rref: nethacked_data::ruleset::RulesetRef,
+        start: NewGameOptions,
+    ) -> Result<Self, String> {
+        let world = choice.newgame_with_options(rs, rref, start);
+        Self::new_with_world(world.ok_or("the character could not be chosen")?)
+    }
+
     pub(crate) fn from_world(mut world: SimulationWorld) -> Result<Self, String> {
         world.update_memory();
         // the disclosure is asked here, before the second half of the end
@@ -141,6 +154,7 @@ impl AgentSession {
             end_attributes: None,
             count: 0,
             client_again: None,
+            after_delay: None,
             rerun: None,
             xlog: String::new(),
             menu_prefix: false,
