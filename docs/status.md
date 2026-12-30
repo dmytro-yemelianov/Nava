@@ -10,7 +10,7 @@
 | C4 | gate and review GR50 | |
 | C5 | agents replay the eight games | |
 
-Latest release: [v1.3.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.3.0) (M10, [PR #110](https://github.com/dmytro-yemelianov/NetHackED/pull/110); [plan](superpowers/plans/2026-12-30-m10-agent-api.md)). The board of M10 is in the git history (`6d74f79f7`).
+Latest release: [v1.4.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.4.0) (M11, [PR #112](https://github.com/dmytro-yemelianov/NetHackED/pull/112)). The board of M11 is in the git history (`142c742a7`).
 
 ## Open, for later milestones
 
