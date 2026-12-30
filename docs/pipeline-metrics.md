@@ -1011,8 +1011,8 @@ At list prices, for the window of `pipeline_metrics.py` from 15:00 UTC on 2026-1
 | Total | 10 | 33 | 242 | cache write 52%, cache read 25%, output 23% |
 
 - **Eight games played by agents cost $28.6 more,** outside the session, as in M11 ($29.8).
-- **Tests and full checks took 21% of the wall time (M11: 34%).** 44% was idle, most of it waiting for games, CI and the owner.
+- **Tests and full checks took 21% of the wall time (M11: 34%).** 44% was idle: 104 minutes asleep, 77 between messages, 13 waiting for background work.
 - **As many scenes replay whole as at v1.4.0: 4234 of 4286.**
 - **The `#[test]` count went from 5174 to 5218, and `#[ignore` stayed at 4.**
-- **The review did not see what play showed in its first hour:** `explore` stopped at every sleeping or distant monster. A command for play needs a game played before its gate.
+- **The review did not see what play showed:** `explore` stopped at every sleeping or distant monster. A command for play needs a game played before its gate.
 - **One workspace run was stopped from outside while the Mac was busy.** It was run again at the lowest priority.
