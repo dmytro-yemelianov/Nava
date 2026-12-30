@@ -83,3 +83,23 @@ fn with_nothing_in_view_there_is_no_menu() {
     let nothing = "Ви не бачите нічого цікавого.";
     assert_eq!(m_travel(&mut w), (vec![nothing.into()], None));
 }
+
+/// C `interrupt_multi` stops a count, not a run nor a journey: a hero who gets
+/// well on the way walks on, and nothing is said.
+#[test]
+fn full_health_on_the_way_does_not_stop_a_journey() {
+    let mut w = hall();
+    let me = w.player_id;
+    w.arena.actors[me].level = 30; // C regen_hp: ulevel + Con out of 100 a turn
+    let mut healed = 0;
+    for trip in 0..20 {
+        let hero = &mut w.arena.actors[me];
+        hero.hp = hero.max_hp - 1;
+        let goal = if trip % 2 == 0 { APPLE } else { pack::HERE };
+        let said = pack::act(&mut w, ActionAst::Travel(goal));
+        assert_eq!(w.hero_coord(), goal, "trip {trip}: {said:?}");
+        assert!(!said.iter().any(|l| l.contains("full health")), "{said:?}");
+        healed += u32::from(w.arena.actors[me].hp == w.arena.actors[me].max_hp);
+    }
+    assert!(healed > 0, "no trip healed her");
+}

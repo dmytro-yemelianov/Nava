@@ -439,10 +439,12 @@ impl SimulationWorld {
         }
     }
 
-    /// C `interrupt_multi`: a running count stops (`nomul(0)`), with `msg`.
+    /// C `interrupt_multi`: a running count stops (`nomul(0)`), with `msg`; a run
+    /// and a journey go on without it.
     // C: allmain.c interrupt_multi
     fn interrupt_multi(&mut self, msg: &str, events: &mut Vec<GameEvent>) {
-        if self.moveloop.multi > 0 {
+        let moving = self.move_ctx.travel || self.move_ctx.run != 0;
+        if self.moveloop.multi > 0 && !moving {
             self.nomul();
             self.options.verbose.then(|| say(events, msg));
         }
