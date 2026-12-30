@@ -1,6 +1,6 @@
 use nethacked_agent::AgentSession;
 use nethacked_data::{CharacterConfig, RoleId};
-use nethacked_mcp::{AskKind, Outcome, Seat};
+use nethacked_mcp::{AskKind, Outcome, Seat, Turn};
 
 use crate::support::{answer, asked, letter, row, run, said, seat, texts};
 
@@ -165,4 +165,52 @@ fn a_spell_and_the_mirror_take_a_direction_by_name() {
         let turn = answer(&mut s, way);
         assert!(!said(&turn).contains("direction"), "{way}: {turn:?}");
     }
+}
+
+/// The commands that show a menu, each after its answers given ahead.
+const MENUS: [(&str, &[&str]); 7] = [
+    ("apply", &["SACK"]),
+    ("apply", &["SACK", ":"]),
+    ("loot", &["y"]),
+    ("?", &[]),
+    ("/", &[]),
+    ("#", &["?"]),
+    ("drop-type", &[]),
+];
+
+fn holder() -> Seat {
+    seat(r#"{"items":[{"name":"sack"},{"name":"dagger","qty":3},{"name":"food ration"}]}"#)
+}
+
+fn menu_of(name: &str, ahead: &[&str]) -> (Seat, Turn) {
+    let mut s = holder();
+    let sack = letter(&s, "sack");
+    let ahead: Vec<&str> = ahead
+        .iter()
+        .map(|&a| if a == "SACK" { &sack } else { a })
+        .collect();
+    let turn = s.command(name, None, false, &texts(&ahead));
+    (s, turn)
+}
+
+/// GR46-4: every key a menu offers is taken, `:` among them.
+#[test]
+fn every_key_a_menu_offers_is_taken() {
+    let mut colons = 0;
+    for (name, ahead) in MENUS {
+        let (_, turn) = menu_of(name, ahead);
+        let Some(ask) = turn.ask else {
+            continue;
+        };
+        if !matches!(ask.kind, AskKind::Menu | AskKind::MenuAny) {
+            continue;
+        }
+        for key in ask.choices.iter().filter_map(|c| c.key.as_deref()) {
+            colons += usize::from(key == ":");
+            let (mut s, _) = menu_of(name, ahead);
+            let turn = answer(&mut s, key);
+            assert_ne!(turn.outcome, Outcome::Refused, "{name} {key}: {turn:?}");
+        }
+    }
+    assert!(colons >= 2, "the bag and the search of commands");
 }
