@@ -32,6 +32,7 @@ pub fn read_record(dir: &Path) -> Vec<TopTenEntry> {
 }
 
 /// `(year, yyyymmdd, hhmmss)` from the output of `date +%Y%m%d%H%M%S`.
+#[cfg(any(test, not(windows)))]
 fn parse_local_stamp(out: &str) -> Option<(i32, u32, u32)> {
     let text = out.trim();
     if text.len() != 14 || !text.bytes().all(|b| b.is_ascii_digit()) {
@@ -45,27 +46,39 @@ fn parse_local_stamp(out: &str) -> Option<(i32, u32, u32)> {
     Some(((date / 10_000) as i32, date, time))
 }
 
+/// `(year, yyyymmdd, hhmmss)` of `secs` since 1970.
+fn stamp_of(secs: i64) -> (i32, u32, u32) {
+    let secs = u64::try_from(secs).unwrap_or(0);
+    let (year, date) = civil_date(secs);
+    let day = secs % 86_400;
+    let time = day / 3_600 * 10_000 + day / 60 % 60 * 100 + day % 60;
+    (year, date, time as u32)
+}
+
+/// Now in UTC, seconds since 1970.
+fn utc_secs() -> i64 {
+    let since = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH);
+    since.map_or(0, |d| i64::try_from(d.as_secs()).unwrap_or(0))
+}
+
 /// Now in local time, date and time from one `date` call so they cannot
 /// disagree (C `calendar.c yyyymmdd`, `hhmmss` use `localtime`); UTC when the
 /// system `date` is not there.
+#[cfg(not(windows))]
 fn local_stamp() -> (i32, u32, u32) {
     let local = std::process::Command::new("date")
         .arg("+%Y%m%d%H%M%S")
         .output()
         .ok()
         .and_then(|o| parse_local_stamp(&String::from_utf8_lossy(&o.stdout)));
-    local.unwrap_or_else(|| {
-        let secs = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map_or(0, |d| d.as_secs());
-        let (year, date) = civil_date(secs);
-        let day = secs % 86_400;
-        (
-            year,
-            date,
-            (day / 3_600 * 10_000 + day / 60 % 60 * 100 + day % 60) as u32,
-        )
-    })
+    local.unwrap_or_else(|| stamp_of(utc_secs()))
+}
+
+/// Now in local time, by the system's zone; UTC when it cannot be told.
+// C: calendar.c yyyymmdd, hhmmss
+#[cfg(windows)]
+fn local_stamp() -> (i32, u32, u32) {
+    stamp_of(utc_secs() + crate::host_time::system_offset().unwrap_or(0))
 }
 
 /// Give the session the year, the date and the record it ends against. Called
@@ -79,12 +92,9 @@ pub fn set_end_context(session: &mut AgentSession, dir: &Path) {
 /// [`set_end_context`] with the host's time `now`, local seconds since 1970, and the record's
 /// text given: what a recording of a game says, so that its end is made again.
 pub fn set_end_context_at(session: &mut AgentSession, now: i64, record: &str) {
-    let secs = u64::try_from(now).unwrap_or(0);
-    let (year, date) = civil_date(secs);
+    let (year, date, time) = stamp_of(now);
     session.set_end_context(year, date, parse_record(record));
-    let day = secs % 86_400;
-    let time = day / 3_600 * 10_000 + day / 60 % 60 * 100 + day % 60;
-    session.set_end_time(time as u32);
+    session.set_end_time(time);
 }
 
 /// Add this game's line to the record file (C `topten`'s rewrite).
