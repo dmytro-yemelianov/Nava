@@ -83,7 +83,7 @@ The repository includes a comprehensive, formal architectural reference suite in
 
 5. **[docs/agent-and-mcp-integration.md](docs/agent-and-mcp-integration.md)**:
    * **AI Agent & LLM Guide**: Connecting autonomous agents and subagents via the Model Context Protocol (MCP) and JSON line streaming.
-   * **Tool Catalog**: `nethacked_get_observation`, `nethacked_step`, `nethacked_inspect_tile`, `nethacked_render_map`, `nethacked_reset_game`, `nethacked_get_roles`, `nethacked_reset_with_character`, `nethacked_get_inventory`, `nethacked_get_discoveries`; the handbook's data as resources.
+   * **Tools**: `new_game`, `command`, `answer`, `observe`, `look_at`, `inventory`, `discoveries`, `messages`, `set_option`, `list_games`.
 
 6. **[docs/architecture.md](docs/architecture.md)**:
    * **Architecture Article**: How NetHackED is built today compared with the original NetHack 5.0 C architecture: crate layering, entity arenas, action/event model, deterministic RNG, level persistence, measured performance, reliability measures, NetHack fidelity status, and known limitations.

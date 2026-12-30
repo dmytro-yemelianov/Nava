@@ -1,6 +1,6 @@
 //! The names `step` takes, by the milestone that added them.
 
-/// Every action string `nethacked_step` accepts; also used as the schema enum.
+/// Every action string the JSON-RPC `step` accepts; also used as the schema enum.
 pub const STEP_ACTIONS: &[&str] = &[
     "move_north",
     "move_east",
@@ -25,7 +25,7 @@ pub const STEP_ACTIONS: &[&str] = &[
     "kick_west",
 ];
 
-/// The equipment actions `nethacked_step` accepts besides [`STEP_ACTIONS`]
+/// The equipment actions the JSON-RPC `step` accepts besides [`STEP_ACTIONS`]
 /// (M3), also in the schema enum. The item is `index`; `text` carries what
 /// `index` and `direction` cannot (`commands/m3.rs`): the ring hand of
 /// `puton`, the indices of `takeoffall`, the count of `wieldcount` and
@@ -50,7 +50,7 @@ pub const M3_STEP_ACTIONS: &[&str] = &[
     "enhance",
 ];
 
-/// The talk, rush, travel and bill actions `nethacked_step` accepts besides `pay`, also in
+/// The talk, rush, travel and bill actions the JSON-RPC `step` accepts besides `pay`, also in
 /// the schema enum: `chat`, `run` and `rush` take `direction`, `travel` takes `x` and `y`;
 /// `run<dir>` is the shifted walk key.
 #[rustfmt::skip]
@@ -60,7 +60,7 @@ pub const M5C_STEP_ACTIONS: &[&str] = &[
     "runeast", "runsoutheast", "runsouth", "runsouthwest",
 ];
 
-/// The naming, dropping and picking actions `nethacked_step` accepts besides
+/// The naming, dropping and picking actions the JSON-RPC `step` accepts besides
 /// [`STEP_ACTIONS`] and [`M3_STEP_ACTIONS`], also in the schema enum.
 /// `text` carries what `index` cannot (`commands/m4.rs`): the count, the
 /// picks, the name, the letters.
