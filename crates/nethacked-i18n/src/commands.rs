@@ -343,11 +343,31 @@ impl Messages {
         }
     }
 
-    /// A save made under a rule pack the caller did not supply.
-    pub fn save_needs_pack(pack: &str, locale: Locale) -> String {
+    /// Why a save of other rules is not read: what it needs and what is here, each as
+    /// (id, version, hash). The hashes are told when only they differ.
+    pub fn save_needs_rules(
+        needs: (&str, &str, &str),
+        here: (&str, &str, &str),
+        locale: Locale,
+    ) -> String {
+        let same_name = (needs.0, needs.1) == (here.0, here.1);
+        let named = |(id, version, hash): (&str, &str, &str)| {
+            let mut name = match (locale, id) {
+                (Locale::En, "vanilla") => format!("the original rules, version {version}"),
+                (Locale::En, _) => format!("the rule pack \"{id}\", version {version}"),
+                (Locale::Uk, "vanilla") => format!("оригінальні правила, версія {version}"),
+                (Locale::Uk, _) => format!("набір правил «{id}», версія {version}"),
+            };
+            if same_name {
+                let build: String = hash.trim_start_matches("sha256:").chars().take(8).collect();
+                name.push_str(&format!(" ({build})"));
+            }
+            name
+        };
+        let (needs, here) = (named(needs), named(here));
         match locale {
-            Locale::En => format!("The save file needs the rule pack \"{pack}\"."),
-            Locale::Uk => format!("Для файла збереження потрібен набір правил «{pack}»."),
+            Locale::En => format!("The save file needs {needs}; here: {here}."),
+            Locale::Uk => format!("Файл збереження потребує: {needs}; тут: {here}."),
         }
     }
 

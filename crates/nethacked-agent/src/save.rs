@@ -41,6 +41,13 @@ struct SessionState {
     ring: Vec<String>,
 }
 
+/// The rules that a save names, for the host to find the pack; `None` when it is no save
+/// that this program reads.
+pub fn ruleset_of_save(bytes: &[u8]) -> Option<RulesetRef> {
+    let envelope = open_envelope(serde_json::from_slice(bytes).ok()?)?;
+    serde_json::from_value(envelope.world.get("ruleset_ref")?.clone()).ok()
+}
+
 impl AgentSession {
     /// The save of this session: the world and the `^P` ring (C `dosave0`).
     pub fn save_bytes(&self) -> Vec<u8> {
@@ -90,9 +97,11 @@ impl AgentSession {
         let envelope = open_envelope(value).ok_or_else(|| unreadable(locale))?;
         let json = envelope.world.to_string();
         let world = SimulationWorld::from_save_json(&json, rs, rref).map_err(|e| match e {
-            LoadError::RulesetMismatch { found, .. } => {
-                Messages::save_needs_pack(&found.id, locale)
-            }
+            LoadError::RulesetMismatch { found, expected } => Messages::save_needs_rules(
+                (&found.id, &found.version, &found.hash),
+                (&expected.id, &expected.version, &expected.hash),
+                locale,
+            ),
             LoadError::Json(_) => unreadable(locale),
         })?;
         let mut session = Self::from_world(world)?;
