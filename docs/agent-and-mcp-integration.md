@@ -19,7 +19,7 @@ NetHackED decouples the game engine into pure state transitions and presentation
            ┌────────────────────────────┼───────────────────────────┐
            │                            │                           │
            ▼                            ▼                           ▼
-  [crates/nethacked-agent]       [crates/nethacked-agent]     [crates/nethacked-tui]
+  [crates/nethacked-mcp]         [crates/nethacked-agent]     [crates/nethacked-tui]
      (MCP Server)                (JSON line stream)        (Terminal UI)
    stdio JSON-RPC 2.0             stdin/stdout lines        crossterm/curses
    LLMs, Subagents, IDEs        RL agents, bash pipes       Human players
@@ -29,17 +29,83 @@ NetHackED decouples the game engine into pure state transitions and presentation
 
 ## 2. Model Context Protocol (MCP) Server (`nethacked-mcp`)
 
-The `nethacked-mcp` binary implements the open [Model Context Protocol (MCP)](https://modelcontextprotocol.io/): JSON-RPC 2.0 over standard input/output (the default) or, with `--http`, over MCP's Streamable HTTP transport.
+`nethacked-mcp` is a [Model Context Protocol](https://modelcontextprotocol.io/) server from which a model plays the game from the player's seat: the commands a player types, the questions the game asks, and what the hero sees and knows. It speaks over the standard streams, or over HTTP with `--http`.
 
-### Launching the MCP Server
+### Add the server to a client
+
+A client that starts the server itself needs its path. With a downloaded program (the releases page, see the [README](../README.md)):
 ```bash
-cargo run --bin nethacked-mcp
+claude mcp add nethacked -- /path/to/nethacked-mcp
 ```
-`--seed <n>` or `NETHACKED_SEED` sets the first game's seed (default 42).
+Built from the sources:
+```bash
+cargo build --release --bin nethacked-mcp
+claude mcp add nethacked -- "$PWD/target/release/nethacked-mcp"
+```
+Other clients take the same path as the `command` of a stdio server:
+```json
+{ "mcpServers": { "nethacked": { "command": "/path/to/nethacked-mcp" } } }
+```
+On macOS the programs are not signed or notarized; if the system refuses one, run `xattr -d com.apple.quarantine nethacked-mcp`, or choose Open Anyway in System Settings, Privacy & Security.
+
+### Tools
+
+`game` is the id that `new_game` gives.
+
+| Tool | Arguments | What it does |
+| :--- | :--- | :--- |
+| `new_game` | `name`, `role`, `race`, `gender`, `alignment`, `pet`, `fruit`, `seed`, `options`, `language` (`en`, `uk`), `pack`; none is required | Begins a game. Gives its id, the greeting and the first state. |
+| `command` | `game`, `command`, `count`, `menu`, `answers` | Runs one command of the player: C's name of it (`search`, `eat`, `pray`, `save`) or a direction, which moves. `count` repeats it; `menu` is the `m` prefix. |
+| `answer` | `game`, `answers` | Answers the question that is open, and those that follow. |
+| `observe` | `game` | The state again, with the open question. Takes no time. |
+| `look_at` | `game`, `x`, `y` | What `;` says of the square. |
+| `inventory` | `game` | The rows of the pack, as `i` shows them. |
+| `discoveries` | `game` | The rows of `\`. |
+| `messages` | `game` | The last messages, as `^P` recalls them. |
+| `set_option` | `game`, `option` | Sets an option: a line of NetHack's config file (`!autopickup`, `pickup_types:$`). |
+| `list_games` | none | Each game's id, name, role, turn, place, pack and whether it is over. |
+
+An argument that a tool does not have is an error that names it. Each tool has an input schema and an output schema; the input schema of `command` names every command, and the resource `nethacked://commands.json` says what each does.
+
+### A turn
+
+`new_game`, `command`, `answer` and `observe` give one shape, as `structuredContent` and as the same JSON in a text block:
+
+* `game`: the id;
+* `outcome`: `done`, `ask`, `refused`, `saved` or `ended`;
+* `messages`: what the game said, in its words;
+* `windows`: the texts it showed, each with a `title`, its `lines`, and `after`, the number of messages said before it;
+* `ask`, only while a question is open: its `text`, its `kind` (`item`, `direction`, `position`, `yes_no`, `text`, `menu`, `menu_any`) and the `choices`;
+* `state`: the `turn`, the `status` lines, the `hero`'s square, the `map` (21 lines) and `things`, each with its square, its symbol, what it is and whether it is only remembered;
+* `end`, only once the game is over: how it ended, the points and the lines.
+
+No reply tells what the hero does not know.
+
+### Questions
+
+An answer is a text, or `null` for Escape: a letter of the pack with an optional count (`b`, `5b`), a direction (`east`), a square `x,y`, a key of a yes-or-no question, a line of text, or the rows of a menu (`a,c`, `2:5`). The command waits while its question is open. `answers` of `command` answers ahead; the answers are used in order.
+
+A new `command` while a question of the command itself is open drops that question. While the game waits for the answer (after something has already happened), the command is refused with the question.
+
+### Games
+
+* A game is kept in `NETHACKED_GAMES`, else in `mcp` in the data folder of the terminal game. A call with its id opens it again, after a restart too, and the open question is asked again.
+* A game is written after each command, as long as a write takes under 20 ms; a slower one (a very long game) every 10 turns, and whenever it asks, ends or is saved. The end of the input, the stop of the server and more than 16 open games write the rest.
+* `save` keeps the game and closes it; the next call goes on. A game that is over keeps its last reply.
+* The record of scores, `xlogfile`, the dumplogs and the bones are the directory's, shared by its games.
+* One server serves a directory: a second one refuses to start.
+* `--pack PATH` offers the rule pack at `PATH` beside the installed ones; `pack` of `new_game` is its id. A game played under a pack opens under the same pack only.
+* A game runs on the host's clock, for C's night, moon and Friday the 13th. `NETHACKED_TIME` (local seconds since 1970) fixes it.
+
+### Protocol
+
+* The revision `2026-07-28`: a request names it in `_meta`; `server/discover` tells the rest.
+* The older revisions `2025-11-25`, `2025-06-18`, `2025-03-26` (stdio also `2024-11-05`), with `initialize`.
+* What a tool refuses is a result with `isError: true` and a text that says what to do. An unknown tool and a malformed request are JSON-RPC errors.
 
 ### Over HTTP
 ```bash
-cargo run --bin nethacked-mcp -- --http
+nethacked-mcp --http
 ```
 The server answers at `http://127.0.0.1:4001/mcp`. Add it to Claude Code while it runs:
 ```bash
@@ -47,110 +113,20 @@ claude mcp add --transport http nethacked http://127.0.0.1:4001/mcp
 # if the server was started with NETHACKED_TOKEN set (Claude Code stores the header in its configuration):
 claude mcp add --transport http nethacked http://127.0.0.1:4001/mcp --header "Authorization: Bearer $NETHACKED_TOKEN"
 ```
-* One process holds one game: every client plays it, and `initialize` does not reset it. No session id is given out.
-* At most 64 connections are served at once (the next waits), and one the server has sent nothing to for 30 seconds is closed: a request that does not end, a reply nobody reads, an idle client.
-* A POST takes one JSON-RPC message of at most 64 KiB. A request is answered with JSON (no SSE), a notification or a response with 202; GET and DELETE are 405.
-* Protocol versions `2025-11-25`, `2025-06-18` and `2025-03-26` (stdio also `2024-11-05`).
+* A POST takes one JSON-RPC message of at most 64 KiB. A request is answered with JSON (no SSE), a notification or a response with 202; GET and DELETE are 405. No session id is given out.
+* With `2026-07-28`, the headers `MCP-Protocol-Version`, `Mcp-Method` and `Mcp-Name` must say what the body says.
+* At most 64 connections are served at once (the next waits), and one the server has sent nothing to for 30 seconds is closed.
 * `--bind <addr>` or `NETHACKED_BIND` changes the address (the flag wins). With `NETHACKED_TOKEN` set, every request needs `Authorization: Bearer <token>`; without it, the server refuses to start on an address that is not loopback.
-* A request whose `Origin` header names neither a loopback host nor the host of the bind address is refused (403), against DNS rebinding. The server speaks plain HTTP: beyond localhost, put it behind a TLS proxy or a tunnel. None of the servers limits the time of a request or the number of connections: beyond loopback put a reverse proxy with time limits in front.
+* A request whose `Origin` header names neither a loopback host nor the host of the bind address is refused (403), against DNS rebinding. The server speaks plain HTTP: beyond localhost, put it behind a TLS proxy or a tunnel with time limits.
+* Whoever can call the server can play any game of its directory.
 
-### Supported MCP Tools
+### Resources
 
-| Tool Name | Arguments | Description |
-| :--- | :--- | :--- |
-| `nethacked_get_observation` | `{}` | Returns structured JSON observation: player stats, visible monsters, turn, and ASCII viewport with FOV fog-of-war. When the engine waits for an answer, the observation also has a `question` (see *Questions* below). |
-| `nethacked_step` | `{"action": "move_east"}` | Steps the simulation with an action and returns the new observation. The actions are listed under *Step actions*. Optional arguments: `index` (the item, the spell or the discovery), `direction`, `text`, `x` and `y` (a map square), `expected_item` (an item token). |
-| `nethacked_inspect_tile` | `{"x": 10, "y": 14}` | Inspects tile sum-type and any occupant actor at coordinate $(x, y)$. |
-| `nethacked_render_map` | `{}` | Returns the complete 80×21 ASCII dungeon level with FOV visibility shading. |
-| `nethacked_reset_game` | `{"seed": 42}` | Resets the dungeon level with a deterministic PRNG seed. |
-| `nethacked_get_roles` | `{}` | Returns the thirteen roles (Valkyrie, Wizard, Barbarian, etc.), races, starting stats, and inventories. |
-| `nethacked_reset_with_character` | `{"seed": 42, "role": "valkyrie", "race": "human"}` | Resets the game session with customizable role, race, gender, and alignment. Each may be `random`; a combination that does not fit is refused. |
-| `nethacked_get_inventory` | `{}` | The pack by class, each object named as the hero sees it (C `display_inventory`). A row has `heading` (true for a class heading), `index`, `letter`, `text`, `class`, `glyph`, `color`, `buc` and `enchantment` (all `null` on a heading). |
-| `nethacked_get_discoveries` | `{}` or `{"class": "!"}` | The discoveries list (C `\`), or with `class` the list of one item class (C `` ` ``): a class symbol, or `u` for the unique items. A row has `kind` (`title`, `blank`, `heading` or `row`), `text` and, on a `row`, `number`: the number `rename_discovery` takes. The number tells the class and the order of discovery, not the type. |
+`resources/list` and `resources/read` give `nethacked://commands.json` and the handbook's data (spoilers): `nethacked://handbook/items.json`, `monsters.json`, `artifacts.json`, `words.json` (the English and Ukrainian words for the codes), `ways.json` (branches and special levels) and `counts.json` (how often monsters and items turned up, by depth).
 
-### Step actions
+### Dev mode
 
-`nethacked_step` takes one of these names in `action` (the schema lists them all in its `enum`):
-
-* **Moves and simple commands** (`STEP_ACTIONS` in `crates/nethacked-agent/src/mcp.rs`): `move_<dir>` (8 directions: `north`, `northeast`, `east`, `southeast`, `south`, `southwest`, `west`, `northwest`), `wait`, `pickup`, `pay`, `pray`, `sacrifice`, `eat`, `cast`, `ascend`, `descend`, and `kick_<north|east|south|west>`. `index` is the item or the spell slot for `sacrifice`, `eat` and `cast` (default 0); `direction` is for `cast` (default east).
-* **Artifacts, food and the map:** `invoke` (`index` is the item), `eat_here` and `tin_here` (what lies underfoot), `terrain` and `genocided`. A look about the map (after `terrain` or a detection) is a question; `answer` takes a map square `x,y`, and the hero's own square ends it.
-* **Equipment and throwing** (`M3_STEP_ACTIONS`): `wield`, `wear`, `remove`, `takeoff`, `puton`, `takeoffall`, `wieldhands`, `wieldcount`, `quiver`, `quiverempty`, `quivercount`, `swap`, `twoweapon`, `throw`, `fire`, `enhance`. The item is `index`. `text` carries the rest: the hand of `puton` (`left` or `right`), the item indices of `takeoffall`, the count of `wieldcount` and `quivercount`, the shot limit of `throw`, and the skill of `enhance` (C's name, for example `long sword`). `throw` and `fire` take a `direction`. `quiver` and `quivercount` take `index` or the `expected_item` token.
-* **Dropping, picking, naming** (`M4_STEP_ACTIONS`): `drop_count` (`index`; `text` is the count), `pickup_some` (`text` is `index:count ...`), `call_type` and `name_item` (`index`; `text` is the name, empty takes it away), `call_floor` (`text` is the name; `x` and `y` together name the map square, else it is the hero's own), `rename_discovery` (`text` is `number name`, the number from `nethacked_get_discoveries`), `adjust` (`text` is `from to [count]`, the inventory letters).
-* **Talking and running** (`M5C_STEP_ACTIONS`): `chat`, `run` and `rush` take a `direction`; `travel` takes `x` and `y`; `retravel`, `inventorybill` (the used-up goods you owe for) and `run<dir>` (`runnorth`, `runsouthwest`, ...) take nothing.
-* **Terrain** (`M6A_STEP_ACTIONS`): `sit`, `force` and `teleport` take nothing; `quaff` takes an optional `index`, and without it drinks from the fountain or sink underfoot; `dip` takes `index`, or `text` as `object:here` (the `:here` may be left out) to dip that item into the feature underfoot, or `object:potion` to dip it into a carried potion; `-` as the object is the hero's hands. `overview` tells what the hero remembers of each level, and `annotate` asks for the level's name; neither takes anything or spends time.
-* **Magic** (`M7_STEP_ACTIONS`): `cast_at` takes the spell's `index` and a `target`; `turn`, `jump`, `spells` and `offer` take nothing; `engrave_with` takes the object's `index` and may take the `text`, else a question asks for it; `break_wand` takes `index`. `turn` turns the undead, `jump` asks for a square, `spells` opens the list of known spells, `offer` sacrifices what lies on the altar. Some of these, and dipping, praying or engraving, leave a question (see *Questions*).
-* **Forms and riding** (also in `M7_STEP_ACTIONS`): `monster` runs the power of the hero's form and takes nothing; `ride` takes a `direction`, or nothing to get off. A leash, a whistle, a stethoscope and the other tools are applied with `apply`. What C asks after them, a direction, a square or one key, is a question; `answer` takes it.
-* **The hero's own record** (also in `M7_STEP_ACTIONS`): `attributes` (`^X`), `conduct`, `vanquished` and `chronicle`, with `genocided`, take nothing. Their windows are in the observation's `pages`, as are the Oracle's consultation, a novel's passage and a quest's text.
-* **Options.** The MCP tool `nethacked_set_option` (`set_option` in Python) sets an option by C's name (`autopickup`, `!autopickup`, `name:value`) and the session keeps it over a reset. The menus of options, of an object, of a square and of kinds to drop are questions; `answer` takes them.
-* **The host's clock.** A session takes the host's local time at its start, for C's night, moon and Friday the 13th. The environment variable `NETHACKED_TIME` (local seconds since 1970) fixes it, so a run can be repeated.
-* **Answers** (`QUESTION_STEP_ACTIONS`): `answer` and `answer_quit`, see below.
-
-With `NETHACKED_DEV=1` the server also accepts `stage`, which sets up a game state from a JSON object in `stage` (see `docs/workflow.md`). It is not in the schema. Its `goto` field takes the hero to a level by C's name: a special level's (`oracle`, `castle`, `minetn`, `astral`; also what the level teleport takes, such as `delphi` or `gehennom`) or a dungeon's, for its first level (`Gnomish Mines`, `The Quest`). She need not have been there. It takes no `monsters`, `room` or `terrain` in the same stage, and the endgame needs the Amulet (carried, or staged in `items`).
-
-### Levels
-
-* **Depth.** The `depth` of an observation is the number C shows for the level: `dunlev`, the number within the branch, in the Quest; else `depth`, the distance below the surface, so Mines 1 reads as 3 or more and the planes of the endgame are negative. The arena scores a run by the deepest level reached.
-* **Status line.** The level reads `Dlvl:n`, `Home n` (the Quest), the element or `Astral Plane`, or `Fort Ludios`, in the session's language.
-* **Overview.** `overview` (`^O`) puts its lines into `last_events` (`LogMessage`).
-* **Tools and doors** (`TOOL_STEP_ACTIONS`): `apply`, `read`, `rub` and `drop` take `index`; `zap_selected` takes `index` (the wand) and a `direction`; `engrave` takes `text` and writes it in the dust; `search` takes nothing; `open_door`, `close_door` and `untrap` take a `direction`.
-* **A level's name.** `annotate` (M-A) leaves a `Text` question ("What do you want to call this dungeon level?"); answer with `answer`. An empty line changes nothing, spaces alone take the name away.
-
-### Handbook resources
-
-The server also offers the handbook's data (spoilers) as MCP resources, read-only and apart from the tools that play: `resources/list` and `resources/read` with the URIs `nethacked://handbook/items.json`, `monsters.json`, `artifacts.json`, `words.json` (the English and Ukrainian words for the codes), `ways.json` (branches and special levels) and `counts.json` (how often monsters and items turned up, by depth).
-
-### Questions
-
-Some commands ask the hero something (C's `yn_function`, `getlin`, a menu). The engine then waits: the observation from `nethacked_step` carries a `question` with `text`, `kind` and `rows`, and nothing else is done until it is answered.
-
-| `kind` | `answer` takes in `text` |
-| :--- | :--- |
-| `YesNo` | `y` or `n` |
-| `YesNoQuit` | `y`, `n` or `q` |
-| `Text` | the line to send (an empty line is allowed) |
-| `Position` | a map square, `x,y` (a controlled teleport) |
-| `Menu` | the numbers of the rows to pick, counting from 0, each `row` or `row:count`; empty for none |
-
-`answer_quit` leaves the question (Escape). A step with any other action while a question waits asks it again as a log message and spends no time; an answer that does not fit the question is a tool error (`answer y or n, not 'maybe'`).
-
-A question and its answer, run against `nethacked-mcp` (the observation is cut to the fields that matter; the hero stands on the up stairs of level 1):
-
-```jsonc
-// request
-{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"nethacked_step","arguments":{"action":"ascend"}}}
-// the text of the result: nothing happened yet, the engine asks
-{"turn": 1, "depth": 1, "last_events": [], "is_game_over": false,
- "question": {"text": "Beware, there will be no return!  Still climb?", "kind": "YesNo", "rows": []}}
-
-// request: no
-{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"nethacked_step","arguments":{"action":"answer","text":"n"}}}
-// the text of the result: no `question` any more, the hero is still on level 1, turn 1
-{"turn": 1, "depth": 1, "last_events": [], "is_game_over": false}
-```
-
-Answering `y` instead leaves the dungeon and ends the game.
-
-### Protocol Behavior
-
-* Requests are JSON-RPC 2.0. Errors use the standard codes: `-32700` (parse error), `-32600` (invalid request), `-32601` (method not found), `-32602` (invalid params).
-* Notifications (requests without an `id`) get no reply.
-* The server supports the MCP `ping` method (returns an empty result).
-* Unknown actions or bad arguments to a tool are reported as tool errors rather than crashing the server.
-
-### Configuration for Claude Desktop / Cursor / Antigravity
-
-Add the server to your MCP configuration file:
-
-```json
-{
-  "mcpServers": {
-    "nethacked": {
-      "command": "cargo",
-      "args": ["run", "--manifest-path", "/absolute/path/to/NetHackED/Cargo.toml", "--bin", "nethacked-mcp"]
-    }
-  }
-}
-```
+`NETHACKED_DEV=1` adds `stage`, which sets up a scene from a JSON object (see `docs/workflow.md`), and `inspect_tile`, which tells a square as the engine has it. Nothing else changes.
 
 ---
 
@@ -237,9 +213,10 @@ It binds to `127.0.0.1:7777` by default (`NETHACKED_BONES_HOST` / `NETHACKED_BON
 NetHackED provides turnkey example clients demonstrating how AI agents connect and explore:
 
 ### Python MCP Client (`examples/mcp_agent_client.py`)
-Spawns `nethacked-mcp` as a subprocess, initializes the protocol, discovers tools, generates a custom Wizard character, and executes movement/wait actions:
+Starts `nethacked-mcp`, lists the tools, begins a game as a Wizard, plays a few commands, answers a question and reads the pack. It takes the server to start as its arguments, else it builds one:
 ```bash
 python3 examples/mcp_agent_client.py
+python3 examples/mcp_agent_client.py /path/to/nethacked-mcp
 ```
 
 ### Rust Autonomous Agent (`crates/nethacked-agent/examples/autonomous_bot.rs`)
