@@ -4,25 +4,12 @@
 use std::io::{self, Stdout};
 use std::path::{Path, PathBuf};
 
+pub(crate) use nethacked_agent::datadir::data_dir;
 use nethacked_agent::{Answer, Prompt, PromptKind};
 
 use crate::app::{ask_key, draw, read_key, App};
 use crate::bones_files;
 use crate::more::show_messages;
-
-/// `$XDG_DATA_HOME/nethacked`, else `~/.local/share/nethacked`.
-pub(crate) fn data_dir() -> PathBuf {
-    data_dir_from(std::env::var_os("XDG_DATA_HOME"), std::env::var_os("HOME"))
-}
-
-fn data_dir_from(xdg: Option<std::ffi::OsString>, home: Option<std::ffi::OsString>) -> PathBuf {
-    match xdg.filter(|v| !v.is_empty()) {
-        Some(xdg) => PathBuf::from(xdg).join("nethacked"),
-        None => PathBuf::from(home.unwrap_or_default())
-            .join(".local/share")
-            .join("nethacked"),
-    }
-}
 
 /// The greeting, then the lines of the clock; between them C's question about the file of
 /// a restored explore or debug game, which goes unless the answer is yes.
@@ -117,7 +104,6 @@ pub(crate) fn write_save(path: &Path, bytes: &[u8]) -> io::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::ffi::OsString;
 
     /// A save refused for another reason than a full disk costs no bones.
     #[test]
@@ -132,16 +118,6 @@ mod tests {
         assert!(bones.exists());
         assert!(no_room(&io::Error::from(io::ErrorKind::StorageFull)));
         let _ = std::fs::remove_dir_all(&dir);
-    }
-
-    #[test]
-    fn data_dir_prefers_xdg_then_home() {
-        let d = data_dir_from(Some(OsString::from("/x")), Some(OsString::from("/h")));
-        assert_eq!(d, PathBuf::from("/x/nethacked"));
-        let d = data_dir_from(None, Some(OsString::from("/h")));
-        assert_eq!(d, PathBuf::from("/h/.local/share/nethacked"));
-        let d = data_dir_from(Some(OsString::new()), Some(OsString::from("/h")));
-        assert_eq!(d, PathBuf::from("/h/.local/share/nethacked"));
     }
 
     #[test]

@@ -17,6 +17,7 @@ pub mod command;
 pub mod commands;
 pub mod conducts;
 mod count;
+pub mod datadir;
 mod dress;
 mod dumplog;
 pub mod effects;
