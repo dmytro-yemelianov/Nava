@@ -6,6 +6,7 @@ mod client;
 mod example;
 mod games;
 mod http;
+mod mapped;
 mod recording;
 mod resources;
 mod tools;

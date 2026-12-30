@@ -54,12 +54,12 @@ On macOS the programs are not signed or notarized; if the system refuses one, ru
 
 | Tool | Arguments | What it does |
 | :--- | :--- | :--- |
-| `new_game` | `name`, `role`, `race`, `gender`, `alignment`, `pet`, `fruit`, `seed`, `options`, `language` (`en`, `uk`), `pack`; none is required | Begins a game. Gives its id, the greeting and the first state. |
-| `command` | `game`, `command`, `count`, `menu`, `answers` | Runs one command of the player: C's name of it (`search`, `eat`, `pray`, `save`) or a direction, which moves. `count` repeats it; `menu` is the `m` prefix. |
-| `answer` | `game`, `answers` | Answers the question that is open, and those that follow. |
-| `observe` | `game` | The state again, with the open question. Takes no time. |
+| `new_game` | `name`, `role`, `race`, `gender`, `alignment`, `pet`, `fruit`, `seed`, `options`, `language` (`en`, `uk`), `pack`; none is required | Begins a game. Gives its id, the greeting and the first state, with the whole map. |
+| `command` | `game`, `command`, `count`, `menu`, `answers` | Runs one command of the player: C's name of it (`search`, `eat`, `pray`, `save`) or a direction, which moves. `count` repeats it; `menu` is the `m` prefix. The map and `things` are told when they changed. |
+| `answer` | `game`, `answers` | Answers the question that is open, and those that follow. Replies as `command` does. |
+| `observe` | `game` | The state again, whole: all the map and all the things, with the open question. Takes no time. |
 | `look_at` | `game`, `x`, `y` | What `;` says of the square. |
-| `inventory` | `game` | The rows of the pack, as `i` shows them. |
+| `inventory` | `game` | The rows of the pack, as `i` shows them; the charges of a wand or a tool are `charges`. |
 | `discoveries` | `game` | The rows of `\`. |
 | `messages` | `game` | The last messages, as `^P` recalls them. |
 | `set_option` | `game`, `option` | Sets an option: a line of NetHack's config file (`!autopickup`, `pickup_types:$`). |
@@ -74,19 +74,36 @@ An argument that a tool does not have is an error that names it. Each tool has a
 
 * `game`: the id;
 * `outcome`: `done`, `ask`, `refused`, `saved` or `ended`;
-* `messages`: what the game said, in its words;
+* `messages`: what the game said, in its words, each line once;
+* `at`, when the game places a line on a square: `{message, x, y}` for it (a trap found, a door seen);
 * `windows`: the texts it showed, each with a `title`, its `lines`, and `after`, the number of messages said before it;
-* `ask`, only while a question is open: its `text`, its `kind` (`item`, `direction`, `position`, `yes_no`, `text`, `menu`, `menu_any`) and the `choices`;
-* `state`: the `turn`, the `status` lines, the `hero`'s square, the `map` (21 lines) and `things`, each with its square, its symbol, what it is and whether it is only remembered;
+* `ask`, only while a question is open: its `text` (the question alone), its `kind` (`item`, `direction`, `position`, `yes_no`, `text`, `menu`, `menu_any`) and the `choices`;
+* `used`, when answers were given: `{question, answer}` in the order taken; `unused`: the answers no question took;
+* `moved`, after a command that moves: `squares` and `turns` (`squares: 0` when nothing happened), and `short_of: "x,y"` for a journey that ended elsewhere than asked;
+* `state`: the `turn`, the `status` lines (`attrs` is `{St, Dx, Co, In, Wi, Ch}`), the `hero`'s square, `here`, `map` and `things`;
 * `end`, only once the game is over: how it ended, the points and the lines.
 
-No reply tells what the hero does not know.
+`here` is what lies or stands under the hero, as `look` says it; it is absent when there is nothing or she cannot see. The `map` is a list of rows, each with its number before it and no spaces at its end, under one line of column numbers; empty rows are left out. It is `"same"` when it did not change since the last reply that carried it. `things` have a square, a symbol, the exact name (`what`) and whether it is only remembered; a reply of `command` or `answer` lists the new and the changed ones and, in `gone`, the squares where something is no longer shown. `new_game` and `observe` give the whole map and every thing, and so does the first reply after a restart of the server. No reply tells what the hero does not know.
+
+A call returns when the game would read a key again: the turns in which the hero is busy or helpless (armor put on or taken off, a prayer, `#turn`, sleep) are played in the call that began them. It stops at a question and at the end of the game.
+
+One reply of `command`, `north` into a wall:
+
+```json
+{"game": "9146f915...", "outcome": "done", "messages": [], "windows": [],
+ "moved": {"squares": 0, "turns": 0},
+ "state": {"turn": 4, "hero": {"x": 26, "y": 14}, "map": "same", "things": [],
+   "status": {"title": "Hero the Stripling", "attrs": {"St": "18/03", "Dx": "11", "Co": "18",
+     "In": "7", "Wi": "8", "Ch": "10"}, "align": "Neutral", "dlvl": "Dlvl:1", "gold": 0,
+     "hp": 16, "hpmax": 16, "pw": 2, "pwmax": 2, "ac": 6, "xl": 1, "exp": 0, "turn": 4,
+     "hunger": "", "encumbrance": "", "conditions": []}}}
+```
 
 ### Questions
 
-An answer is a text, or `null` for Escape: a letter of the pack with an optional count (`b`, `5b`), a direction (`east`), a square `x,y`, a key of a yes-or-no question, a line of text, or the rows of a menu (`a,c`, `2:5`). The command waits while its question is open. `answers` of `command` answers ahead; the answers are used in order.
+An answer is a text, or `null` for Escape: a letter of the pack with an optional count (`b`, `5b`), a direction (`east`), a square `x,y` or a key by which C's cursor jumps (`<`, `>`, `_`, `m`, `d`, ...; a `.` or `,` after it confirms it), a key of a yes-or-no question, a line of text, or the rows of a menu (`a,c`, `2:5`). `answers` of `command` answers ahead; the answers are used in order. One that a question does not take is said so, with what it takes.
 
-A new `command` while a question of the command itself is open drops that question. While the game waits for the answer (after something has already happened), the command is refused with the question.
+While a question is open, `command` is refused with the question and runs nothing: answer it, or leave it with `answer [null]`. Leaving a question or saying no is `done`.
 
 ### Games
 

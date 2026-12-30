@@ -74,6 +74,8 @@ pub struct Answers<'a> {
     next: usize,
     /// What C printed since the last answer was taken: the reply shows it.
     said: Vec<String>,
+    /// What the steps ahead of a question print, which its text begins with.
+    pub(crate) ahead: Vec<String>,
     /// A key that answered a question of a direction and names none.
     pub(crate) stray: Option<String>,
     /// C's command ends with `ECMD_FAIL` or `ECMD_CANCEL`: `^A` forgets it.
@@ -88,6 +90,7 @@ impl<'a> Answers<'a> {
             stray: None,
             failed: false,
             said: Vec::new(),
+            ahead: Vec::new(),
         }
     }
 

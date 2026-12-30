@@ -171,7 +171,7 @@ impl SimulationWorld {
 
     /// A line of the light `obj`: C names its square only when it lies on the floor.
     // C: part of splash_lit, catch_lit (apply.c)
-    fn say_of_floor(&self, obj: ItemId, line: &str, events: &mut Vec<GameEvent>) {
+    fn say_of_floor(&mut self, obj: ItemId, line: &str, events: &mut Vec<GameEvent>) {
         match self.arena.items[obj].location {
             ItemLocation::Floor(at) => self.say_at(events, at, line),
             _ => say(events, line),

@@ -221,10 +221,12 @@ fn a_dropped_question_takes_the_reqmenu_and_the_count_with_it() {
     let mut s = seat("");
     s.command("reqmenu", Some(12), false, &[]);
     asked(&run(&mut s, "run"));
+    s.answer(&[None]);
     assert_eq!(run(&mut s, "search").state.turn, 2);
 
     s.command("reqmenu", None, false, &[]);
     asked(&run(&mut s, "run"));
+    s.answer(&[None]);
     let turn = run(&mut s, "zap");
     assert!(!said(&turn).contains("prefix"), "{turn:?}");
 }
@@ -237,5 +239,6 @@ fn the_same_command_takes_a_new_count_after_a_dropped_one() {
     for count in [3, 4] {
         let turn = s.command("quaff", Some(count), false, &potion);
         assert!(asked(&turn).contains("drink"), "{count}: {turn:?}");
+        s.answer(&[None]);
     }
 }

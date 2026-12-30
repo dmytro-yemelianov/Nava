@@ -193,7 +193,7 @@ impl SimulationWorld {
             CellKind::Terrain if ground => self.remembered_lookat(c, cell),
             CellKind::Terrain => (self.cloud_lookat(c))
                 .or_else(|| self.mimic_terrain(c))
-                .or_else(|| self.imagined_liquid(c))
+                .or_else(|| self.imagined_liquid(c, self.terrain_sym(c)))
                 .unwrap_or_else(|| self.terrain_lookat(c)),
             CellKind::Remembered => self.remembered_lookat(c, cell),
             CellKind::Blank => self.blank_lookat(c),
@@ -203,8 +203,8 @@ impl SimulationWorld {
 
     /// What a hallucinating hero takes water, lava or ice for.
     // C: part of lookat (pager.c), waterbody_name
-    fn imagined_liquid(&self, c: Coord) -> Option<String> {
-        let liquid = [S_pool, S_water, S_lava, S_lavawall, S_ice].contains(&self.terrain_sym(c));
+    fn imagined_liquid(&self, c: Coord, sym: usize) -> Option<String> {
+        let liquid = [S_pool, S_water, S_lava, S_lavawall, S_ice].contains(&sym);
         if !liquid || !self.hallucination() {
             return None;
         }
@@ -268,6 +268,10 @@ impl SimulationWorld {
             furniture
         } else if self.marks_a_trapped_place(c) {
             self.trap_lookat(c)
+        } else if let Some(sym) = self.remembered_sym(c, |drawn| is(Some(drawn))) {
+            // it may have changed since
+            (self.imagined_liquid(c, sym))
+                .unwrap_or_else(|| self.symbol_lookat(c, self.darkened(c, sym)))
         } else if matches!(self.level.posed.get(&c), Some(Posed::Furniture(_))) {
             self.terrain_lookat(c) // furniture that a mimic left
         } else if self.seen_trap_sym(c).is_some() && is(self.trap_glyph(c)) {

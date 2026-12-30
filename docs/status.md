@@ -1,6 +1,16 @@
 # Status
 
-**Nothing is in flight.** M10, the agent API, is released.
+**In flight: M11, what five agents met when they played v1.3.0** (branch `feat/m11`). A new variant of the rules is planned after it.
+
+| Card | What | State |
+|---|---|---|
+| J1 | `nethacked-jsonrpc` goes | merged |
+| D1 | F130, F184, T7; the seven other old findings closed | merged |
+| W1 | the page is built for size | merged, smokes to run |
+| P1 | remembered doors and engravings, a count with a boulder, a journey that goes nowhere | in work |
+| P2 | the server's answers: whole turns, questions, shorter state | in work |
+| U1 | Ukrainian names in the right case | in work |
+| G2 | agents play again on the repaired server | after P1 and P2 |
 
 Latest release: [v1.3.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.3.0) (M10, [PR #110](https://github.com/dmytro-yemelianov/NetHackED/pull/110); [plan](superpowers/plans/2026-12-30-m10-agent-api.md)). The board of M10 is in the git history (`6d74f79f7`).
 

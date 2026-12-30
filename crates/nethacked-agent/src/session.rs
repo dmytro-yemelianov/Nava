@@ -14,7 +14,9 @@ use crate::observation::{ActorObservation, GameObservation, TileInspection};
 use crate::screen::{screen_of, screen_with, Screen};
 use std::sync::atomic::{AtomicBool, Ordering};
 
+mod hosted;
 mod staged;
+pub use hosted::RecallMark;
 
 /// High-level session managing an interactive agent interaction.
 ///
@@ -35,6 +37,10 @@ pub struct AgentSession {
     pub(crate) standing_page: usize,
     /// The urgent lines of the last command.
     pub(crate) urgent_said: Vec<String>,
+    /// The lines said before the prompt of the last reply, which its text begins with.
+    pub(crate) asked_said: Vec<String>,
+    /// [`Self::take_placed`].
+    placed: Vec<(Coord, String)>,
     /// The prompt the last reply asked.
     pub(crate) shown_prompt: Option<crate::command::Prompt>,
     /// The `^P` ring: every step's lines.
@@ -145,6 +151,8 @@ impl AgentSession {
             stop_after: Vec::new(),
             prevmsg: String::new(),
             shown_prompt: None,
+            asked_said: Vec::new(),
+            placed: Vec::new(),
             urgent_said: Vec::new(),
             counting: false,
             standing_page: 0,
@@ -245,6 +253,7 @@ impl AgentSession {
             event => event,
         });
         self.last_events = shown.collect();
+        self.placed.append(&mut self.world.moveloop.placed);
         self.keep_xlog();
         self.page_after.clear();
         self.stop_after.clear();

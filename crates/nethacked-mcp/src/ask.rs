@@ -33,6 +33,8 @@ fn choice(key: impl ToString, text: &str) -> Choice {
 
 fn menu_choices(items: &[MenuItem]) -> Vec<Choice> {
     let rows = items.iter().enumerate();
+    // a blank row of the window is no choice and says nothing
+    let rows = rows.filter(|(_, item)| picks(item) || !item.text.is_empty());
     rows.map(|(n, item)| Choice {
         key: picks(item).then(|| row_key(items, n)),
         text: item.text.clone(),

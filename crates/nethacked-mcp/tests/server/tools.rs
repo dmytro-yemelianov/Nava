@@ -25,7 +25,8 @@ pub fn play_each_tool(c: &mut Client) {
         new["messages"][0].as_str().unwrap().contains("Ada"),
         "{new}"
     );
-    assert_eq!(new["state"]["map"].as_array().unwrap().len(), 21);
+    let rows = new["state"]["map"].as_array().unwrap();
+    assert!(rows[0].as_str().unwrap().contains("10        20"), "{new}");
 
     let searched = c.ok("command", json!({"game": game, "command": "search"}));
     assert_eq!(searched["state"]["turn"], 2);

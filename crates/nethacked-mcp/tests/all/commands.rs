@@ -64,6 +64,8 @@ fn a_dropped_question_takes_its_count_along() {
     let mut s = seat("");
     let turn = s.command("drop", Some(3), false, &[]);
     asked(&turn);
+    assert_eq!(run(&mut s, "search").outcome, Outcome::Refused);
+    assert!(s.answer(&[None]).ask.is_none());
     let turn = run(&mut s, "search");
     assert_eq!(turn.state.turn, 2);
     assert!(turn.ask.is_none());

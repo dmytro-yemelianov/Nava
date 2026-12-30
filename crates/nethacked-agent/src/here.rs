@@ -6,7 +6,6 @@
 //! blind hero, which may take a move, is the engine's.
 
 use nethacked_arena::{ActorId, ItemId};
-use nethacked_core::engraving::EngravingMedium;
 use nethacked_core::ActionAst;
 use nethacked_data::get_patron_deity;
 use nethacked_data::mondata::digests;
@@ -27,6 +26,25 @@ impl AgentSession {
     /// which makes it observed, and the engine form needs the world.
     pub fn look_here(&mut self) -> Vec<String> {
         self.look_here_felt().0
+    }
+
+    /// What `:` would say lies or stands under the hero, without the line that nothing does;
+    /// none when she is blind or inside a monster. The look is made in a copy of the game:
+    /// no time passes and she learns nothing.
+    // C: invent.c look_here
+    pub fn here(&self) -> Vec<String> {
+        let w = self.world();
+        let Some(at) = self.player_coord() else {
+            return Vec::new();
+        };
+        if w.blind() || w.engulfer().is_some() || game_over(w) {
+            return Vec::new();
+        }
+        let mut copy = w.clone();
+        let mut lines = look_here(&mut copy, at, 0, &mut Vec::new());
+        let nothing = no_objects_here(false, copy.locale);
+        lines.retain(|line| line != nothing);
+        lines
     }
 
     /// `:` (C `dolook`): the look, and a corpse it feels.
@@ -285,32 +303,10 @@ fn altar_to(w: &SimulationWorld, c: Coord, align: Alignment, high: bool) -> Stri
     Messages::altar_to(&god, align, high, w.locale)
 }
 
-/// C `engrave.c read_engr_at`. Blind, the hero feels only what is engraved
-/// or burned, and only on a floor in reach.
-fn read_engr_at(w: &SimulationWorld, c: Coord) -> Vec<String> {
-    let Some(e) = w.level.get_engraving(c).filter(|e| !e.text.is_empty()) else {
-        return Vec::new();
-    };
-    let (kind, felt) = match e.medium {
-        EngravingMedium::Dust => ("dust", false),
-        EngravingMedium::Carved => ("engrave", true),
-        EngravingMedium::Burned => ("burn", true),
-        EngravingMedium::Marked => ("mark", false),
-        EngravingMedium::Blood => ("blood", false),
-        EngravingMedium::Headstone => ("engrave", true),
-    };
-    let blind = hero_blind(w);
-    if blind && !(felt && w.can_reach_floor(true)) {
-        return Vec::new();
-    }
-    let ice = matches!(w.level.get_tile(c), Tile::Ice { .. });
-    let loc = w.locale;
-    let words = match blind {
-        true => Messages::you_feel_the_words(&e.text, e.endpunct(), loc),
-        false => Messages::you_read(&e.text, e.endpunct(), loc),
-    };
-    vec![
-        Messages::engraving_here(kind, w.true_surface(c), ice, loc),
-        words,
-    ]
+/// What is written at `c`, which she then remembers as she read it.
+// C: engrave.c read_engr_at
+fn read_engr_at(w: &mut SimulationWorld, c: Coord) -> Vec<String> {
+    let mut read = Vec::new();
+    w.read_engr_at(c, &mut read);
+    step_messages(&read, w.player_id, w.locale)
 }

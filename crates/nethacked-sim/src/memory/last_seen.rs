@@ -9,7 +9,8 @@ use nethacked_data::{ItemKindId as K, ObjIdx};
 use nethacked_dungeon::{LastSeen, Posed, SeenGround, SeenObject, SeenShape, SeenState};
 use nethacked_types::{Coord, ItemClass, ItemDefinition, TrapType};
 
-use super::posed_as;
+use super::symset::altar_color;
+use super::{posed_as, trap_sym};
 use crate::screen::CellKind;
 use crate::SimulationWorld;
 
@@ -165,6 +166,43 @@ impl SimulationWorld {
             generic: !item.obj.dknown && self.obj_is_generic(item),
             state: self.seen_state(id),
             pile,
+        }
+    }
+
+    /// The map symbol that she remembers at `at`, whatever has become of the square since: the
+    /// trap or the ground of her memory, if `is_drawn` says that the map shows its glyph.
+    /// `None` where she remembers an object.
+    // C: `levl[x][y].glyph`; display.h glyph_is_cmap, glyph_to_cmap
+    pub(crate) fn remembered_sym(
+        &self,
+        at: Coord,
+        is_drawn: impl Fn((char, u8)) -> bool,
+    ) -> Option<usize> {
+        let saw = self.level.last_seen.get(&at);
+        let saw = saw.filter(|saw| saw.object.is_none())?;
+        let trap = saw.trap.map(trap_sym);
+        if let Some(trap) = trap.filter(|&sym| is_drawn(self.cmap_glyph(sym))) {
+            return Some(trap);
+        }
+        let ground = saw.ground?;
+        let sym = ground.sym as usize;
+        let (ch, color) = self.cmap_glyph(sym);
+        let color = ground.altar.map_or(color, altar_color);
+        is_drawn((ch, color)).then_some(sym)
+    }
+
+    /// Whether `id` can be the object that she remembers at `at`: another object may lie
+    /// there now, which looks the same on the map. In sight the map shows what lies there.
+    // C: part of `object_from_map` (pager.c), `otmp->otyp == glyphotyp`
+    pub(crate) fn is_as_remembered(&self, id: ItemId, at: Coord) -> bool {
+        let saw = self.level.last_seen.get(&at);
+        let Some(saw) = saw.filter(|_| !self.cansee(at)) else {
+            return true;
+        };
+        match &saw.object {
+            Some(object) if object.generic => self.map_glyph_of(id).1,
+            Some(object) => object.definition == self.arena.items[id].definition,
+            None => true,
         }
     }
 

@@ -11,7 +11,9 @@ mod headers;
 mod held;
 pub mod http;
 mod http_gate;
+mod play;
 mod player;
+mod present;
 pub mod protocol;
 mod reading;
 mod replay;
@@ -31,4 +33,6 @@ pub use run::{run_http, run_stdio};
 pub use seat::Seat;
 pub use server::{Config, Games, Packs};
 pub use tape::BranchOf;
-pub use turn::{Ask, AskKind, Choice, End, Outcome, Square, State, Turn, Window};
+pub use turn::{
+    Ask, AskKind, Choice, End, Moved, Outcome, Placed, Square, State, Turn, Used, Window,
+};

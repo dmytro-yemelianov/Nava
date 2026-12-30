@@ -9,7 +9,6 @@ use nethacked_dungeon::{Posed, Shown as Imagined};
 use nethacked_i18n::{capitalize_first, t_explain, InSight, Messages};
 use nethacked_types::{Coord, COLNO, ROWNO};
 
-use super::describe::is_trap;
 use crate::events::GameEvent;
 use crate::screen::{screen_of, Screen};
 use crate::uhitm::Shown;
@@ -95,13 +94,10 @@ impl SimulationWorld {
         for at in self.look_region_nearby(nearby) {
             let symbol = symbol_at(&screen, at);
             let hero = at == self.hero_coord() && self.canspotself();
-            let shown = !hero
-                && match self.glyph_at(at) {
-                    Shown::Cmap(sym) => is_trap(sym),
-                    _ => self.marks_a_trapped_place(at),
-                };
-            if shown {
-                found.push(Row(at, symbol, self.trap_lookat(at)));
+            // the trap that the map shows, though it may be gone
+            let shown = self.shown_trap_sym(at).filter(|_| !hero);
+            if let Some(sym) = shown {
+                found.push(Row(at, symbol, self.trap_description(sym, at)));
                 continue;
             }
             let trap = self.level.traps.get(&at).filter(|t| t.tseen);

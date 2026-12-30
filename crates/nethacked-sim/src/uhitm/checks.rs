@@ -75,6 +75,10 @@ impl SimulationWorld {
         if let Some(posed) = self.remembered_pose(at) {
             return Shown::Posed(posed);
         }
+        let unseen = !self.cansee(at);
+        if let Some(sym) = (self.remembered_sym(at, |drawn| drawn == glyph)).filter(|_| unseen) {
+            return Shown::Cmap(self.darkened(at, sym)); // what is there now she does not know
+        }
         // what she imagines in sight is remembered in place of the object
         let imagined = self.hallucination() && self.level.posed.contains_key(&at);
         let is_shown = |id: &ItemId| imagined || self.map_glyph_of(*id).0 == glyph;
