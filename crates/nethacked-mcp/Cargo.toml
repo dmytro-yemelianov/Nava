@@ -1,0 +1,18 @@
+[package]
+name = "nethacked-mcp"
+license = "NGPL"
+version = "1.2.0"
+authors = ["Dmytro Yemelianov (Emelyanov)"]
+edition = "2021"
+description = "A game of NetHackED from the player's seat, for the MCP server"
+
+[dependencies]
+nethacked-agent = { path = "../nethacked-agent" }
+nethacked-sim = { path = "../nethacked-sim" }
+nethacked-types = { path = "../nethacked-types" }
+serde = { version = "1.0", features = ["derive"] }
+
+[dev-dependencies]
+nethacked-agent = { path = "../nethacked-agent", features = ["staging"] }
+nethacked-data = { path = "../nethacked-data" }
+serde_json = "1.0"

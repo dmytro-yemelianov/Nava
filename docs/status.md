@@ -4,11 +4,11 @@
 
 | Wave | Cards | Lane | State |
 |---|---|---|---|
-| 1 | A1 the player's seat | `api` | running |
+| 1 | A1 the player's seat | `api` | merged |
 | 1 | A2 GraphQL goes | `sim` | merged |
-| 2 | A3 the server: games by id, both revisions of MCP | `api` | waits for A1 and A2 |
+| 2 | A3 the server: games by id, both revisions of MCP | `api` | running |
 | 3 | A4 the recording | `api` | waits for A3 |
-| 3 | A5 the programs in the release | `sim` | waits for A3 |
+| 3 | A5 the programs in the release | `sim` | running |
 | 4 | Z1 version 1.3.0 | `sim` | waits for the gate |
 
 Latest release: [v1.2.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.2.0) (M9b, [PR #107](https://github.com/dmytro-yemelianov/NetHackED/pull/107); [plan](superpowers/plans/2026-12-30-m9b-data.md)). The board of M9b is in the git history (`1abfc4b63`).

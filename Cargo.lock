@@ -716,6 +716,18 @@ name = "nethacked-lua"
 version = "1.2.0"
 
 [[package]]
+name = "nethacked-mcp"
+version = "1.2.0"
+dependencies = [
+ "nethacked-agent",
+ "nethacked-data",
+ "nethacked-sim",
+ "nethacked-types",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "nethacked-pack"
 version = "1.2.0"
 dependencies = [

@@ -1,0 +1,8 @@
+//! The seat, as a client drives it: each test goes through [`Seat`].
+
+mod commands;
+mod end;
+mod knowledge;
+mod questions;
+mod support;
+mod timing;

@@ -100,6 +100,22 @@ impl AgentSession {
         self.end_context.time = valid.then_some(hhmmss);
     }
 
+    /// The lines C leaves at the end: the window with the stone, unless an answer stopped
+    /// the disclosure, then the score list. Empty while the game goes on.
+    // C: end.c really_done
+    pub fn end_lines(&self, stopped: bool) -> Vec<String> {
+        let Some(end) = self.world().game_end() else {
+            return Vec::new();
+        };
+        let year = self.end_context.at(end).year;
+        let mut lines = match stopped {
+            true => Vec::new(),
+            false => end_window(self.world(), end, year),
+        };
+        lines.extend(end.score_list.iter().cloned());
+        lines
+    }
+
     /// The questions of `#quit`; a no still ends a count and her sleep.
     // C: end.c done2
     #[allow(clippy::result_large_err)]
