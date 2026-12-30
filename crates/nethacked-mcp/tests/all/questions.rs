@@ -214,3 +214,17 @@ fn every_key_a_menu_offers_is_taken() {
     }
     assert!(colons >= 2, "the bag and the search of commands");
 }
+
+/// GR46-6: the `m` and the count of `reqmenu` go with the question that is dropped.
+#[test]
+fn a_dropped_question_takes_the_reqmenu_and_the_count_with_it() {
+    let mut s = seat("");
+    s.command("reqmenu", Some(12), false, &[]);
+    asked(&run(&mut s, "run"));
+    assert_eq!(run(&mut s, "search").state.turn, 2);
+
+    s.command("reqmenu", None, false, &[]);
+    asked(&run(&mut s, "run"));
+    let turn = run(&mut s, "zap");
+    assert!(!said(&turn).contains("prefix"), "{turn:?}");
+}
