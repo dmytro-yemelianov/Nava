@@ -166,7 +166,7 @@ impl Messages {
         match locale {
             Locale::En => format!("{}{who} is hit{force}", if egg { "Splat!  " } else { "" }),
             Locale::Uk => {
-                let who = crate::acc(&mon_nam(mon, locale));
+                let who = crate::acc(mon_nam(mon, locale));
                 match egg {
                     true => format!("Хлюп!  У {who} влучає яйце{force}"),
                     false => format!("У {who} влучили{force}"),

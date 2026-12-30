@@ -131,7 +131,7 @@ impl Holder<'_> {
             Holder::You => yours(ostr, case),
             Holder::Nobody => decline(ostr, case),
             Holder::Mon(m) => {
-                let owner = crate::gnt(&mon_nam(m, Locale::Uk));
+                let owner = crate::gnt(mon_nam(m, Locale::Uk));
                 format!("{} {owner}", decline(ostr, case))
             }
         }

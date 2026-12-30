@@ -73,6 +73,15 @@ fn by_uk(writer: &str) -> String {
     }
 }
 
+/// "тут у пилу", "тут на підлозі": after "тут" the place takes "у", not "в".
+fn here_on_uk(surface: &str) -> String {
+    let place = on_uk(surface).to_string();
+    match place.strip_prefix("в ") {
+        Some(rest) => format!("тут у {rest}"),
+        None => format!("тут {place}"),
+    }
+}
+
 impl Messages {
     /// C `wand_explode(obj, 0)`; `whose` is `Yname2`.
     pub fn wand_suddenly_explodes(whose: &str, locale: Locale) -> String {
@@ -274,7 +283,7 @@ impl Messages {
     pub fn wipe_out_the_message(script: Script, frosted: bool, locale: Locale) -> String {
         let (en, uk) = match (script, frosted) {
             (Script::Dust, true) => ("written in the frost", "на інеї"),
-            (Script::Dust, false) => ("written in the dust", "в пилу"),
+            (Script::Dust, false) => ("written in the dust", "у пилу"),
             (Script::Blood, _) => ("scrawled in blood", "кров'ю"),
             _ => ("written", "маркером"),
         };
@@ -294,7 +303,7 @@ impl Messages {
         tr(
             locale,
             format!("You cannot wipe out the message that is {en} the {surface} here."),
-            format!("Ви не можете стерти напис, {uk} тут {}.", on_uk(surface)),
+            format!("Ви не можете стерти напис, {uk} {}.", here_on_uk(surface)),
         )
     }
 
@@ -404,7 +413,19 @@ impl Messages {
         tr(
             locale,
             format!("What do you want to {en} the {eloc} here?"),
-            format!("Що ви хочете {uk} тут {}?", on_uk(eloc)),
+            format!("Що ви хочете {uk} {}?", here_on_uk(eloc)),
         )
+    }
+}
+
+#[cfg(test)]
+mod place_tests {
+    use super::*;
+
+    #[test]
+    fn the_preposition_fits_the_word_before_it() {
+        assert_eq!(here_on_uk("dust"), "тут у пилу");
+        assert_eq!(on_uk("dust"), "в пилу");
+        assert!(here_on_uk("floor").starts_with("тут на "));
     }
 }

@@ -52,7 +52,7 @@ impl FigurineLine {
                 "You cannot fit the figurine on the boulder.",
                 "Статуетка не вміститься на валуні.",
             ),
-            Self::PileOfDust => ("... into a pile of dust.", "... на купкв пилу."),
+            Self::PileOfDust => ("... into a pile of dust.", "... на купку пилу."),
             Self::Shatters => (
                 "The figurine writhes and then shatters into pieces!",
                 "Статуетка звивається, а тоді розлітається на друзки!",

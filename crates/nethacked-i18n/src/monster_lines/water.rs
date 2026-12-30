@@ -234,13 +234,13 @@ impl Messages {
             }
             Locale::Uk if exploded => format!(
                 "{} теж {}!",
-                crate::capitalize_first(&name),
-                crate::many(&name, "вибухає", "вибухають")
+                crate::capitalize_first(name),
+                crate::many(name, "вибухає", "вибухають")
             ),
             Locale::Uk => format!(
                 "{} {}!",
-                crate::capitalize_first(&name),
-                crate::many(&name, "вибухає", "вибухають")
+                crate::capitalize_first(name),
+                crate::many(name, "вибухає", "вибухають")
             ),
         }
     }

@@ -495,6 +495,6 @@ pub(super) fn heat_reason(heat: Option<Option<&MonsterView>>, locale: Locale) ->
         (Locale::En, Some(None)) => " from your heat".to_string(),
         (Locale::En, Some(Some(m))) => format!(" from {} heat", s_suffix(&mon_nam(m, locale))),
         (Locale::Uk, Some(None)) => " від вашого тепла".to_string(),
-        (Locale::Uk, Some(Some(m))) => format!(" від тепла {}", crate::gnt(&mon_nam(m, locale))),
+        (Locale::Uk, Some(Some(m))) => format!(" від тепла {}", crate::gnt(mon_nam(m, locale))),
     }
 }

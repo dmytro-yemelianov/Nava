@@ -277,7 +277,7 @@ impl Messages {
                 format!("As {who} grows up into {}, {he} {dies}!", an(name))
             }
             Locale::Uk => {
-                let name = crate::acc(&crate::t_monster(name, locale));
+                let name = crate::acc(crate::t_monster(name, locale));
                 format!("Виростаючи в {name}, {who} гине!")
             }
         }
