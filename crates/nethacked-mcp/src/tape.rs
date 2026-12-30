@@ -158,7 +158,12 @@ impl Tape {
     pub(crate) fn append(&mut self, line: &Line) -> io::Result<()> {
         let bytes = json_line(line)?;
         let mut file = std::fs::OpenOptions::new().append(true).open(&self.path)?;
-        file.write_all(&bytes)?;
+        let whole = file.metadata()?.len();
+        if let Err(e) = file.write_all(&bytes) {
+            // a part of a line would spoil the one written after it
+            let _ = file.set_len(whole);
+            return Err(e);
+        }
         self.lines += 1;
         Ok(())
     }

@@ -19,6 +19,19 @@ fn up_to(lines: &mut Vec<Line>, turn: u64) {
     lines.truncate(past.unwrap_or(lines.len()));
 }
 
+/// The turn a recording of the lines reaches: that of its last call, if nothing is lost
+/// before it.
+fn reach(header: u64, lines: &[Line]) -> u64 {
+    let whole = lines
+        .iter()
+        .take_while(|line| !matches!(line, Line::Lost { .. }));
+    let turns = whole.filter_map(|line| match line {
+        Line::Call { turn, .. } => Some(*turn),
+        _ => None,
+    });
+    turns.last().unwrap_or(header)
+}
+
 impl Games {
     /// The recording of the game `id`, to branch from.
     fn recording_of(&self, id: &str) -> Result<(Header, Vec<Line>), String> {
@@ -51,6 +64,15 @@ impl Games {
             return Err(format!(
                 "Game {parent} has the turns {} to {}.",
                 header.turn, of.turn
+            ));
+        }
+        // a recording that stopped would give an earlier turn than asked, and not say so
+        let reached = reach(header.turn, &lines);
+        if turn > reached {
+            return Err(format!(
+                "The recording of game {parent} stops at turn {reached}: it has the turns {} to \
+                 {reached}.",
+                header.turn
             ));
         }
         up_to(&mut lines, turn);

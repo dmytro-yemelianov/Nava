@@ -43,6 +43,8 @@ pub(crate) struct Game {
     pub(crate) given: Shared,
     /// The recording, while it is whole and goes on.
     pub(crate) tape: Option<Tape>,
+    /// A recording that stopped and does not say so yet: its `lost` line is tried again.
+    unsaid: Option<(Tape, Line)>,
     used: u64,
     /// What the last write took, and the turn it was made in.
     cost: Duration,
@@ -59,6 +61,7 @@ impl Game {
             greeting: Vec::new(),
             given,
             tape,
+            unsaid: None,
             used: 0,
             cost: Duration::ZERO,
             written: 0,
@@ -96,13 +99,24 @@ impl Game {
         let tape = self.tape.as_mut()?;
         let e = tape.append(line).err()?;
         let why = format!("a line could not be written: {e}");
-        let _ = tape.append(&Line::Lost { why });
-        self.tape = None;
+        self.unsaid = self.tape.take().map(|tape| (tape, Line::Lost { why }));
+        self.say_lost();
         Some(format!("The game is no longer recorded: {e}."))
+    }
+
+    /// Ends a stopped recording with its `lost` line, so that `replay` cannot take what it
+    /// has for the whole game.
+    fn say_lost(&mut self) {
+        if let Some((tape, lost)) = &mut self.unsaid {
+            if tape.append(lost).is_ok() {
+                self.unsaid = None;
+            }
+        }
     }
 
     /// Marks the save `save`, which is about to be written.
     fn mark(&mut self, save: &[u8]) {
+        self.say_lost();
         let turn = self.meta.turn;
         let hash = fnv_hex(save);
         // told with the next reply

@@ -260,3 +260,43 @@ fn a_count_goes_on_after_a_game_is_closed_at_its_question() {
         open[2].1.as_u64().unwrap()
     );
 }
+
+/// GR46-9: a recording that stopped gives no branch past its end, and says it stopped.
+#[cfg(unix)]
+#[test]
+fn a_stopped_recording_is_not_branched_past_its_end() {
+    use std::os::unix::fs::PermissionsExt;
+    let dir = Dir::new();
+    let mut c = Client::direct(&dir, true);
+    let game = c.begin(5);
+    (0..5).for_each(|n| call(&mut c, &game, n));
+    let last = state(&mut c, &game)["turn"].as_u64().unwrap();
+    let mode = |bits| {
+        let permissions = std::fs::Permissions::from_mode(bits);
+        std::fs::set_permissions(recording(&dir, &game), permissions).unwrap();
+    };
+    let search = json!({"game": game, "command": "search"});
+    mode(0o444);
+    // a superuser writes all the same, and there is nothing to see
+    if std::fs::OpenOptions::new()
+        .append(true)
+        .open(recording(&dir, &game))
+        .is_ok()
+    {
+        return;
+    }
+    c.ok("command", search.clone());
+    mode(0o644);
+    for _ in 0..5 {
+        c.ok("command", search.clone());
+    }
+    let now = state(&mut c, &game)["turn"].as_u64().unwrap();
+    assert!(now > last, "{now} {last}");
+    let why = c
+        .call("branch_game", json!({"game": game, "turn": now}))
+        .unwrap_err();
+    assert!(why.contains(&format!("stops at turn {last}")), "{why}");
+    c.ok("branch_game", json!({"game": game, "turn": last}));
+    let why = played(&dir, &game).unwrap_err();
+    assert!(why.contains("cannot be repeated"), "{why}");
+}
