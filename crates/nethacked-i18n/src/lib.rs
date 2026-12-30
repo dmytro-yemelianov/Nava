@@ -9,6 +9,7 @@ mod chooser_lines;
 mod commands;
 mod counts;
 pub mod declension;
+pub(crate) use declension::{acc, dat, gnt, ins, loc_, yours_gnt, yours_ins};
 mod deeds;
 mod discoveries;
 mod ending;
@@ -571,7 +572,10 @@ impl Messages {
         let target = tn(target, locale);
         match locale {
             Locale::En => format!("{attacker} misses {target}."),
-            Locale::Uk => format!("{attacker} промахується повз {target}."),
+            Locale::Uk => format!(
+                "{attacker} промахується повз {target}.",
+                target = crate::acc(&target)
+            ),
         }
     }
 
@@ -652,7 +656,7 @@ impl Messages {
     pub fn swap_places_with(who: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You swap places with {who}."),
-            Locale::Uk => format!("Ви міняєтеся місцями: {who}."),
+            Locale::Uk => format!("Ви міняєтеся місцями з {who}.", who = crate::ins(who)),
         }
     }
 
@@ -685,7 +689,10 @@ impl Messages {
                 format!("{whose} terrifying gaze is reflected back into its own eyes!")
             }
             Locale::Uk => {
-                format!("{monster}: жахливий погляд відбивається просто у власні очі!")
+                format!(
+                    "Жахливий погляд {monster} відбивається просто у власні очі!",
+                    monster = crate::gnt(&monster)
+                )
             }
         }
     }
@@ -908,7 +915,7 @@ impl Messages {
     pub fn you_see_here(object: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You see here {object}."),
-            Locale::Uk => format!("Ви бачите тут: {object}."),
+            Locale::Uk => format!("Ви бачите тут {object}.", object = crate::acc(object)),
         }
     }
 

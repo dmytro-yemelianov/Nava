@@ -38,6 +38,50 @@ pub fn decline(phrase: &str, case: Case) -> String {
         .unwrap_or_else(|| phrase.into())
 }
 
+/// The hero's own `phrase` in `case`: "вашої кулі".
+pub fn yours(phrase: &str, case: Case) -> String {
+    let possessive = match gender_of(phrase) {
+        Some(UkGender::Feminine) => "ваша",
+        Some(UkGender::Neuter) => "ваше",
+        Some(UkGender::Plural) => "ваші",
+        _ => "ваш",
+    };
+    decline(&format!("{possessive} {phrase}"), case)
+}
+
+/// The accusative, for a line's object.
+pub(crate) fn acc(name: impl AsRef<str>) -> String {
+    decline(name.as_ref(), Case::Accusative)
+}
+
+/// The genitive.
+pub(crate) fn gnt(name: impl AsRef<str>) -> String {
+    decline(name.as_ref(), Case::Genitive)
+}
+
+/// The dative.
+pub(crate) fn dat(name: impl AsRef<str>) -> String {
+    decline(name.as_ref(), Case::Dative)
+}
+
+/// The instrumental.
+pub(crate) fn ins(name: impl AsRef<str>) -> String {
+    decline(name.as_ref(), Case::Instrumental)
+}
+
+/// The locative.
+pub(crate) fn loc_(name: impl AsRef<str>) -> String {
+    decline(name.as_ref(), Case::Locative)
+}
+
+pub(crate) fn yours_gnt(name: impl AsRef<str>) -> String {
+    yours(name.as_ref(), Case::Genitive)
+}
+
+pub(crate) fn yours_ins(name: impl AsRef<str>) -> String {
+    yours(name.as_ref(), Case::Instrumental)
+}
+
 /// The form of `phrase` that stands after the number `n` as a subject or a
 /// direct object: "шакал", "шакали", "сіткових жуків".
 pub fn counted_form(n: u64, phrase: &str) -> String {

@@ -53,8 +53,8 @@ impl Messages {
         match (locale, worn) {
             (Locale::En, false) => format!("You can't handle {obj}!"),
             (Locale::En, true) => format!("You can't handle {obj} anymore!"),
-            (Locale::Uk, false) => format!("Вам не втримати: {obj}!"),
-            (Locale::Uk, true) => format!("Вам більше не втримати: {obj}!"),
+            (Locale::Uk, false) => format!("Вам не втримати {obj}!", obj = crate::acc(obj)),
+            (Locale::Uk, true) => format!("Вам більше не втримати {obj}!", obj = crate::acc(obj)),
         }
     }
 

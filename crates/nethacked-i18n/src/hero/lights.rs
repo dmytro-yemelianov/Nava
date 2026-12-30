@@ -376,7 +376,7 @@ impl Messages {
             Locale::En => format!("You burn your {face}."),
             Locale::Uk => {
                 let face = body_word(face, Case::Accusative).unwrap_or("обличчя");
-                format!("Ви обпікаєте собі {face}.")
+                format!("Ви обпікаєте собі {face}.", face = crate::acc(face))
             }
         }
     }

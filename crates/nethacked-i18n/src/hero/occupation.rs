@@ -10,7 +10,7 @@ impl Messages {
     pub fn stop_eating(food: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You stop eating {food}."),
-            Locale::Uk => format!("Ви перестаєте їсти: {}.", t_item(food, locale)),
+            Locale::Uk => format!("Ви перестаєте їсти {}.", crate::acc(t_item(food, locale))),
         }
     }
 
@@ -43,7 +43,7 @@ impl Messages {
     pub fn finish_eating(food: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You finish eating {food}."),
-            Locale::Uk => format!("Ви доїдаєте: {}.", t_item(food, locale)),
+            Locale::Uk => format!("Ви доїдаєте {}.", crate::acc(t_item(food, locale))),
         }
     }
 
@@ -52,8 +52,8 @@ impl Messages {
         match (locale, one_turn) {
             (Locale::En, true) => format!("You eat {food}."),
             (Locale::En, false) => format!("You begin eating {food}."),
-            (Locale::Uk, true) => format!("Ви їсте: {food}."),
-            (Locale::Uk, false) => format!("Ви починаєте їсти: {food}."),
+            (Locale::Uk, true) => format!("Ви їсте {food}.", food = crate::acc(food)),
+            (Locale::Uk, false) => format!("Ви починаєте їсти {food}.", food = crate::acc(food)),
         }
     }
 

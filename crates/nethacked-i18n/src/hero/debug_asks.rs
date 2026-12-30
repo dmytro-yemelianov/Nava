@@ -136,7 +136,10 @@ impl Messages {
             Locale::En => format!("Take off your {gloves} despite carrying a dead {corpse}?"),
             Locale::Uk => {
                 let gloves = wear_word_uk(gloves);
-                format!("Зняти {gloves}, хоча ви несете мертве тіло ({corpse})?")
+                format!(
+                    "Зняти {gloves}, хоча ви несете мертве тіло ({corpse})?",
+                    gloves = crate::acc(gloves)
+                )
             }
         }
     }

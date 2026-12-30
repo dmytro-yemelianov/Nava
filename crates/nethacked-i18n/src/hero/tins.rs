@@ -274,9 +274,15 @@ impl Messages {
                 "Tinning {} without wearing gloves is a fatal mistake...",
                 an(corpse)
             ),
-            (Locale::Uk, true) => format!("Ви консервуєте без рукавичок: {corpse}."),
+            (Locale::Uk, true) => format!(
+                "Ви консервуєте {corpse} без рукавичок.",
+                corpse = crate::acc(corpse)
+            ),
             (Locale::Uk, false) => {
-                format!("Консервувати без рукавичок ({corpse}) - фатальна помилка...")
+                format!(
+                    "Консервувати {corpse} без рукавичок — фатальна помилка...",
+                    corpse = crate::acc(corpse)
+                )
             }
         }
     }
@@ -285,7 +291,10 @@ impl Messages {
     pub fn cannot_pick_up_tin(tin: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You make, but cannot pick up, {tin}."),
-            Locale::Uk => format!("Ви зробили, але не можете підняти: {tin}."),
+            Locale::Uk => format!(
+                "Ви зробили, але не можете підняти {tin}.",
+                tin = crate::acc(tin)
+            ),
         }
     }
 }

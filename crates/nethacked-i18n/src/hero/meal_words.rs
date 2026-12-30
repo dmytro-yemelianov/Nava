@@ -204,7 +204,7 @@ impl Messages {
     pub fn finish_consuming(food: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You finish consuming {food}."),
-            Locale::Uk => format!("Ви дожираєте: {food}."),
+            Locale::Uk => format!("Ви дожираєте {food}.", food = crate::acc(food)),
         }
     }
 
@@ -266,10 +266,14 @@ impl Messages {
         match (locale, surface) {
             (Locale::En, None) => format!("You spit out {the_item}."),
             (Locale::En, Some(at)) => format!("You spit {the_item} out onto the {at}."),
-            (Locale::Uk, None) => format!("Ви випльовуєте: {the_item}."),
+            (Locale::Uk, None) => format!(
+                "Ви випльовуєте {the_item}.",
+                the_item = crate::acc(the_item)
+            ),
             (Locale::Uk, Some(at)) => format!(
-                "Ви випльовуєте на {}: {the_item}.",
-                crate::equipment::surface_onto_uk(at)
+                "Ви випльовуєте {the_item} на {}.",
+                crate::equipment::surface_onto_uk(at),
+                the_item = crate::acc(the_item)
             ),
         }
     }

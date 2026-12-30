@@ -36,7 +36,10 @@ impl Messages {
         match (on.whom(locale), locale) {
             (Err(line), _) => line,
             (Ok(whom), Locale::En) => format!("Your silver ring sears {whom}!"),
-            (Ok(whom), Locale::Uk) => format!("Ваш срібний перстень обпікає {whom}!"),
+            (Ok(whom), Locale::Uk) => format!(
+                "Ваш срібний перстень обпікає {whom}!",
+                whom = crate::acc(&whom)
+            ),
         }
     }
 
@@ -58,7 +61,7 @@ impl Messages {
                 let sear = vtense(Some(obj), "sear");
                 format!("Your {silver}{obj} {sear} {whom}!")
             }
-            Locale::Uk => format!("Срібло обпікає {whom}!"),
+            Locale::Uk => format!("Срібло обпікає {whom}!", whom = crate::acc(&whom)),
         }
     }
 
@@ -72,8 +75,13 @@ impl Messages {
         match locale {
             Locale::En if obj.is_empty() => format!("The light sears {whom}!"),
             Locale::En => format!("{} radiance penetrates deep into {whom}!", s_suffix(obj)),
-            Locale::Uk if obj.is_empty() => format!("Світло обпікає {whom}!"),
-            Locale::Uk => format!("Сяйво ({obj}) глибоко пронизує {whom}!"),
+            Locale::Uk if obj.is_empty() => {
+                format!("Світло обпікає {whom}!", whom = crate::acc(&whom))
+            }
+            Locale::Uk => format!(
+                "Сяйво ({obj}) глибоко пронизує {whom}!",
+                whom = crate::acc(&whom)
+            ),
         }
     }
 

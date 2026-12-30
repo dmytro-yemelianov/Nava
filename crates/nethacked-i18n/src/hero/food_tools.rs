@@ -108,7 +108,7 @@ impl Messages {
                 format!("You immerse your face in one of {pies}.")
             }
             (Locale::En, false) => format!("You immerse your face in {}.", the(pie)),
-            (Locale::Uk, _) => format!("Ви занурюєте обличчя: {pie}."),
+            (Locale::Uk, _) => format!("Ви занурюєте обличчя в {pie}.", pie = crate::acc(pie)),
         }
     }
 
@@ -116,7 +116,10 @@ impl Messages {
     pub fn smear_royal_jelly(yname: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You smear royal jelly all over {yname}."),
-            Locale::Uk => format!("Ви обмазуєте маточним молочком: {yname}."),
+            Locale::Uk => format!(
+                "Ви обмазуєте маточним молочком {yname}.",
+                yname = crate::acc(yname)
+            ),
         }
     }
 
@@ -143,7 +146,7 @@ impl Messages {
     pub fn flip_through_pages(book: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You flip through the pages of {book}."),
-            Locale::Uk => format!("Ви гортаєте сторінки: {book}."),
+            Locale::Uk => format!("Ви гортаєте сторінки {book}.", book = crate::gnt(book)),
         }
     }
 
@@ -200,7 +203,7 @@ impl Messages {
     pub fn you_summon(who: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You summon {who}!"),
-            Locale::Uk => format!("Ви прикликали: {who}!"),
+            Locale::Uk => format!("Ви прикликали {who}!", who = crate::acc(who)),
         }
     }
 
