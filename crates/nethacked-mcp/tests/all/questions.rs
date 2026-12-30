@@ -1,3 +1,5 @@
+use nethacked_agent::AgentSession;
+use nethacked_data::{CharacterConfig, RoleId};
 use nethacked_mcp::{AskKind, Outcome, Seat};
 
 use crate::support::{answer, asked, letter, row, run, said, seat, texts};
@@ -132,4 +134,35 @@ fn the_inventory_menu_is_closed_by_null() {
 fn an_answer_to_no_question_is_refused() {
     let mut s = seat("");
     assert_eq!(answer(&mut s, "y").outcome, Outcome::Refused);
+}
+
+fn wizard() -> Seat {
+    let config = CharacterConfig {
+        role: RoleId::Wizard,
+        ..CharacterConfig::default()
+    };
+    let mut session = AgentSession::new_with_character(7, config).unwrap();
+    session.set_dev(true);
+    session.stage(r#"{"items":[{"name":"mirror"}]}"#).unwrap();
+    Seat::new("g", session)
+}
+
+/// GR46-2: a directed spell and the mirror are asked as directions, answered by name.
+#[test]
+fn a_spell_and_the_mirror_take_a_direction_by_name() {
+    for way in ["north", "self", "down"] {
+        let mut s = wizard();
+        asked(&run(&mut s, "cast"));
+        let turn = answer(&mut s, "a");
+        assert_eq!(turn.ask.as_ref().unwrap().kind, AskKind::Direction);
+        let turn = answer(&mut s, way);
+        assert!(!said(&turn).contains("direction"), "{way}: {turn:?}");
+
+        let mut s = wizard();
+        let mirror = letter(&s, "mirror");
+        let turn = s.command("apply", None, false, &texts(&[&mirror]));
+        assert_eq!(turn.ask.as_ref().unwrap().kind, AskKind::Direction);
+        let turn = answer(&mut s, way);
+        assert!(!said(&turn).contains("direction"), "{way}: {turn:?}");
+    }
 }
