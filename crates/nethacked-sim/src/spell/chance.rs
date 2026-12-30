@@ -329,7 +329,8 @@ impl SimulationWorld {
     /// C `is_metallic(obj)`: iron to mithril.
     // C: objclass.h is_metallic
     pub(crate) fn is_metallic(&self, obj: ItemId) -> bool {
-        let of = self.otyp(obj).map(|k| self.oc_material(k));
+        // by the definition: an item of a pack has no C id
+        let of = self.material_of(obj);
         of.is_some_and(|m| (Material::Iron..=Material::Mithril).contains(&m))
     }
 

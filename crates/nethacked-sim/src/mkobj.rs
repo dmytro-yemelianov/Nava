@@ -238,7 +238,8 @@ impl SimulationWorld {
     pub(crate) fn oid_price_adjustment(&self, obj: &ItemRecord, oid: u32) -> bool {
         let otyp = resolve_item_def(obj, &self.ruleset).and_then(|d| d.id);
         let named = otyp.is_none_or(|o| self.oc_name_known(o));
-        let glass = otyp.is_some_and(|o| self.oc_material(o) == Material::Glass);
+        let row = self.obj_index_of_item(obj);
+        let glass = row.is_some_and(|i| self.oc_material_at(i) == Material::Glass);
         let identified = obj.obj.dknown && named;
         let glass = obj.class == ItemClass::Gem && glass;
         !identified && !glass && oid.is_multiple_of(4)

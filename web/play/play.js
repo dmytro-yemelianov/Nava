@@ -13,6 +13,7 @@ import { pagesOf, queueWindows } from './windows.js';
 import { saves, readSave, forgetSave } from './saves.js';
 import { setEndContext, downloadDumplog, scoreLines } from './records.js';
 import { giveBones } from './bones.js';
+import { savedPack } from './saved-pack.js';
 import { latinKey } from './layout.js';
 import { forgetSeed, startClock, packBytes } from './start.js';
 import { askFruit, toggleExplore, choiceBegun, choiceDrop, choiceKey, choicePet, choiceRole, choiceSession, exploreOn, lineTyping, savesOpen } from './choice.js';
@@ -29,7 +30,8 @@ function takeHero(i) {
   draw();
 }
 
-let starting = false; // the choice is made and the ruleset is on its way
+const packParam = params.get('pack');
+let starting = false; // a choice or a saved game is taken and its ruleset is on its way
 
 async function startGame() {
   starting = true;
@@ -109,13 +111,27 @@ function keyOf(e) {
   return arrowKey(typing() ? e.key : latinKey(e));
 }
 
-// Continue a saved game: the save is deleted once restored (C `dorecover`
-// removes the file); a refused restore shows the engine's message.
+// Continue a saved game, under the rule pack it names, which is looked for first.
 function continueGame(name) {
+  const bytes = readSave(name);
+  const needs = JSON.parse(wasm.saveRulesetJson(bytes));
+  if (!needs || needs.id === 'vanilla') return resume(name, () => wasm.restoreSave(bytes), '');
+  starting = true;
+  savedPack(wasm, needs).catch(() => null).then((pack) => {
+    starting = false;
+    // without the pack the engine says which one the save needs, and the save stays
+    resume(name, () => (pack ? wasm.restoreSaveWithPack(bytes, pack) : wasm.restoreSave(bytes)), needs.id);
+    draw();
+  });
+}
+
+// The save is deleted once restored (C `dorecover` removes the file); a refused restore shows
+// the engine's message.
+function resume(name, restore, packLabel) {
   try {
-    const bytes = readSave(name);
-    const r = wasm.restoreSave(bytes);
+    const r = restore();
     choiceDrop();
+    state.packLabel = packLabel;
     state.session = r.take();
     state.session.keepOptions(storedOptions(), exploreOn());
     // C: the file of an explore or debug game goes only if she does not keep it
@@ -237,6 +253,7 @@ function modalKey(key) {
 }
 
 function endGame() {
+  state.packLabel = packParam ?? ''; // of the game to come
   state.mode = 'pick';
   state.session = null;
 }
@@ -326,7 +343,6 @@ if (pixel) {
   requestAnimationFrame(loop);
 }
 
-const packParam = params.get('pack');
 if (packParam) state.packLabel = packParam;
 splashStart(draw);
 draw();

@@ -239,8 +239,7 @@ impl SimulationWorld {
         if self.mon_hates_silver(mon) && material == Material::Silver {
             return DogFood::Tabu;
         }
-        // is_organic
-        if mptr.id == Some(M::GELATINOUS_CUBE) && material <= Material::Wood {
+        if mptr.id == Some(M::GELATINOUS_CUBE) && self.is_organic(obj) {
             return DogFood::Accfood;
         }
         let metallic = (Material::Iron..=Material::Mithril).contains(&material);

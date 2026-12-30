@@ -156,3 +156,87 @@ The agent crate holds the session and stays on the world inside.
 | Product files over 450 / over 500 lines, exempt ones left out | 92 / 5 | 89 / 5 |
 
 The repeated lines and the dice rolls with numbers were not counted again: part A did not set out to change them.
+
+## After part B (v1.2.0)
+
+Taken on 2026-12-30 on the same Mac, v1.1.0 beside 1.2.0 (not released yet), in the same way as above: both built from exported trees with sccache off, runs alternating, medians unless a range is given. No other heavy job of this project ran; other work on the machine did, so the load average stands beside each group. It was lower than for the second figures: compare the two columns here with each other.
+
+### The trial of the rings, in lines
+
+Part B first tried to write what a ring does as data. The count is of added and removed lines in the sources of the engine, the data and the words, without files of tests, blank lines and lines that are only a comment (the command is in the [M9b plan](superpowers/plans/2026-12-30-m9b-data.md)). The trial's code is on the branch `trial/rings` and is not merged.
+
+| From, to | Added | Removed | Net |
+|---|---:|---:|---:|
+| The base to R0 (a pack's item is whole; merged) | 316 | 212 | +104 |
+| R0 to R1 (the rings' table): this decided the trial | 222 | 197 | +25 |
+| The base to R1 | 519 | 390 | +129 |
+
+The same count for the other crates: +38 for R0 (127 added, 89 removed), +1 for R1, +39 from the base. The table had to remove more than it added and did not, so the effects of objects stay in code.
+
+### Speed of the game
+
+| What | v1.1.0 | 1.2.0 | Load |
+|---|---:|---:|---|
+| 200 bot games, 151,620 turns, on the clock (10 runs) | 1.59 s | 1.58 s | 12 to 16 |
+| The same, CPU | 9.65 s | 9.60 s | |
+| A turn of a bot, CPU | 64 µs | 63 µs | |
+| The page: wasm size / gzip -9 | 16.38 / 5.83 MB | 16.58 / 5.90 MB | |
+| The page: compile and start the wasm (7 runs) | 12.9 ms | 12.2 ms | 15 to 16 |
+| The page: a new game | 2.6 ms | 2.6 ms | |
+| The page: one search command, with its JSON | 0.29 ms | 0.29 ms | |
+
+The benchmark's table of results is the same in all 20 runs of both versions. The page's wasm grew by 205 KB (70 KB after gzip); what takes the room was not measured.
+
+Where a turn goes (three sampled runs each; shares of the samples that are not waiting; the runs caught unequal parts of the benchmark, so only the shares are compared):
+
+| Part | v1.1.0 | 1.2.0 |
+|---|---:|---:|
+| the monsters' moves (`movemon_pass`) | 45% | 44% |
+| what the hero remembers of the map (`update_memory`) | 23% | 24% |
+| sight (`view`) | 19% | 20% |
+| level creation (`makelevel`) | 9% | 9% |
+| lookups of a monster's species | 3% | 3% |
+| hashing | 8% | 8% |
+| the allocator | 11% | 9% |
+
+### Saves
+
+The page's wasm in node, a wizard, seeds 7, 8 and 9, 7 runs; load 15 to 16. The sizes are the same in both versions.
+
+| Save | Size | gzip | Write | Read |
+|---|---:|---:|---:|---:|
+| level 1 | 0.15 MB | 0.01 MB | 1.3 and 1.4 ms | 4.8 and 3.8 ms |
+| 9 levels visited | 0.68 MB | 0.06 MB | 7.0 and 7.2 ms | 18 and 19 ms |
+| 10 levels visited | 0.88 MB | 0.07 MB | 8.7 and 8.5 ms | 24 and 22 ms |
+
+A pair of times is v1.1.0 and 1.2.0.
+
+### Build and tests
+
+A changed line is the same one as above, six times each (load 3 to 10, median about 5).
+
+| What | v1.1.0 | 1.2.0 |
+|---|---:|---:|
+| After a changed line: `cargo check -p nethacked-sim` | 2.7 s (2.1 to 2.8) | 2.9 s (2.1 to 3.2) |
+| After a changed line: the engine's test binary, incremental | 45 s (42 to 55) | 49 s (42 to 51) |
+| The same, not incremental (5 times each; load 7 to 19) | 94 s (84 to 103) | 92 s (90 to 95) |
+| After a changed line: `cargo build` | 41 s (39 to 47) | 43 s (38 to 49) |
+| Clean build of the workspace (dev), two runs (load 6 to 25) | 150, 97 s | 111, 108 s |
+| All test binaries on top of it, two runs | 158, 151 s | 159, 158 s |
+| Run of the engine's tests (opt-level 1), two runs (load 13 to 14) | 60, 53 s (3772 tests) | 54, 48 s (3803 tests) |
+
+The engine's incremental test binary has a higher median in 1.2.0, and the new tree was the faster one in two of six pairs. The ranges lie on one another; the test sources also grew by about 800 lines in the engine.
+
+### Shape of the code
+
+| What | v1.1.0 | 1.2.0 |
+|---|---:|---:|
+| Source lines of all crates | 407,609 | 408,344 |
+| Test lines | 174,698 | 175,829 |
+| `nethacked-sim`, source lines | 230,580 | 230,730 |
+| `nethacked-replay`, source lines | 13,074 | 13,074 |
+| Engine files / of them adding methods to `SimulationWorld` | 1155 / 998 | 1155 / 998 |
+| Functions in the engine's sources | about 10,200 | about 10,200 |
+| Product files over 450 / over 500 lines, exempt ones left out | 89 / 5 | 89 / 5 |
+
+The frontends' uses of the world are as in v1.1.0: none in the terminal, the page and the packs, 48 lines in the handbook, 2 calls in the agent's three protocols. The repeated lines and the dice rolls with numbers were not counted again.

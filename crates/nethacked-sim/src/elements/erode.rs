@@ -92,7 +92,7 @@ impl SimulationWorld {
     /// her object from fire or acid.
     fn erosion_kind(&mut self, otmp: ItemId, kind: ErodeType, uvictim: bool) -> Option<Kind> {
         let item = &self.arena.items[otmp];
-        let dmg = self.damageable(item.class, self.otyp(otmp));
+        let dmg = self.damageable(item.class, self.obj_idx(otmp));
         let resisted = |w: &mut Self, ad| uvictim && w.inventory_resistance_check(ad) != 0;
         let (vulnerable, is_primary, greasable) = match kind {
             ErodeType::Burn if resisted(self, DamageType::Fire) => return None,

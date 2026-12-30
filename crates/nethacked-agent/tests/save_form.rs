@@ -229,10 +229,25 @@ fn a_save_under_other_rules_is_refused() {
         ..RulesetRef::vanilla()
     };
     for (locale, line) in [
-        (Locale::En, "The save file needs the rule pack \"vanilla\"."),
+        (
+            Locale::En,
+            concat!(
+                "The save file needs the original rules, version ",
+                env!("CARGO_PKG_VERSION"),
+                " (edited); here: the original rules, version ",
+                env!("CARGO_PKG_VERSION"),
+                " (vanilla)."
+            ),
+        ),
         (
             Locale::Uk,
-            "Для файла збереження потрібен набір правил «vanilla».",
+            concat!(
+                "Файл збереження потребує: оригінальні правила, версія ",
+                env!("CARGO_PKG_VERSION"),
+                " (edited); тут: оригінальні правила, версія ",
+                env!("CARGO_PKG_VERSION"),
+                " (vanilla)."
+            ),
         ),
     ] {
         let config = CharacterConfig::default();
@@ -240,6 +255,6 @@ fn a_save_under_other_rules_is_refused() {
             AgentSession::new_with_ruleset(42, config, Ruleset::vanilla(), edited.clone()).unwrap();
         s.set_locale(locale).unwrap();
         let env: Value = serde_json::from_slice(&s.save_bytes()).unwrap();
-        assert_eq!(refusal(&env).replace("edited", ""), line);
+        assert_eq!(refusal(&env), line);
     }
 }

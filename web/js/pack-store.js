@@ -25,11 +25,17 @@ async function tx(mode, fn) {
   });
 }
 
+let base = ''; // where packs/ is, from the page
+/// For a page that does not stand beside packs/.
+export function setPackBase(url) {
+  base = url;
+}
+
 let bundledCache = null;
 async function bundled() {
   if (!bundledCache) {
     try {
-      const r = await fetch('packs/index.json', { cache: 'no-cache' });
+      const r = await fetch(`${base}packs/index.json`, { cache: 'no-cache' });
       bundledCache = r.ok ? await r.json() : [];
     } catch {
       bundledCache = [];
@@ -62,7 +68,7 @@ export async function openPack(wasm, key) {
   if (key.startsWith('bundled:')) {
     const b = (await bundled()).find((e) => `bundled:${e.id}` === key);
     if (!b) throw new Error(`Unknown bundled pack ${key}`);
-    const r = await fetch(`packs/${b.file}`);
+    const r = await fetch(`${base}packs/${b.file}`);
     if (!r.ok) throw new Error(`Could not download ${b.file} (${r.status})`);
     return wasm.WasmPack.fromNhpack(new Uint8Array(await r.arrayBuffer()));
   }
@@ -75,10 +81,10 @@ export async function getSources(key) {
   if (key.startsWith('bundled:')) {
     const b = (await bundled()).find((e) => `bundled:${e.id}` === key);
     if (!b) return null;
-    const list = await (await fetch(`packs/${b.sources}files.txt`)).text();
+    const list = await (await fetch(`${base}packs/${b.sources}files.txt`)).text();
     const out = {};
     for (const f of list.split('\n').map((s) => s.trim()).filter(Boolean)) {
-      out[f] = await (await fetch(`packs/${b.sources}${f}`)).text();
+      out[f] = await (await fetch(`${base}packs/${b.sources}${f}`)).text();
     }
     return out;
   }

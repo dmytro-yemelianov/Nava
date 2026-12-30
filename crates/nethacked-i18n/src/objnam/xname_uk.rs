@@ -60,6 +60,12 @@ fn full_name(t: &TypeView, actual: &str) -> String {
     format!("{word} of {actual}")
 }
 
+/// The type's name under `key` in `t_item`, unless a pack that adds the type
+/// names it itself.
+fn type_name(t: &TypeView, key: &str) -> String {
+    t.translated.clone().unwrap_or_else(|| t_item(key, UK))
+}
+
 /// The name, the hero's name or the look, by what the hero knows.
 fn base_uk(o: &ObjView) -> String {
     let t = &o.typ;
@@ -80,7 +86,7 @@ fn base_uk(o: &ObjView) -> String {
         return t_item(fruit_name(o), UK);
     }
     if always {
-        return t_item(actual, UK);
+        return type_name(t, actual);
     }
     if !seen {
         return match class_word_uk(t) {
@@ -94,7 +100,7 @@ fn base_uk(o: &ObjView) -> String {
     }
     if o.nn() {
         return match holiness(o) {
-            "" => t_item(&full_name(t, actual), UK),
+            "" => type_name(t, &full_name(t, actual)),
             holy => t_item(&format!("potion of {holy}{actual}"), UK),
         };
     }
@@ -116,7 +122,7 @@ fn base_uk(o: &ObjView) -> String {
 fn look_name(t: &TypeView, dn: &str, is_look: bool) -> String {
     match is_look {
         true => look_text_uk(t.class, dn),
-        false => t_item(dn, UK),
+        false => type_name(t, dn),
     }
 }
 
@@ -188,7 +194,7 @@ pub(super) fn obj_typename_uk(t: &TypeView, samurai: bool) -> String {
     let (actual, descr) = type_names(t, samurai);
     let word = class_word_uk(t).map(str::to_string);
     let name = if t.name_known {
-        t_item(&full_name(t, actual), UK)
+        type_name(t, &full_name(t, actual))
     } else {
         word.clone()
             .unwrap_or_else(|| look_name(t, descr.unwrap_or(actual), descr.is_some()))

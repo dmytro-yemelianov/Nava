@@ -149,9 +149,8 @@ impl SimulationWorld {
 
     /// trap.c:118: "<material> <helm or hat>", burnarmor's name of a helmet.
     fn helm_burn_name(&self, item: ItemId) -> String {
-        let kind = self.otyp(Some(item));
         // C: trap.c:117-118 `materialnm[objects[item->otyp].oc_material]`
-        let material = kind.map_or("mysterious", |k| self.oc_material(k).name());
+        let material = self.material(item).name();
         format!("{material} {}", self.helm_simple_name(item))
     }
 

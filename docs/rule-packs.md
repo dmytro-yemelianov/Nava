@@ -16,7 +16,7 @@ Packs can:
 Packs **cannot**:
 - Introduce arbitrary code execution. NetHackED rule packs are pure data (declarative TOML or JSON).
 - Break replay determinism. Given the same ruleset and seed, simulation execution is 100% reproducible bit-for-bit across platforms.
-- Add new roles or attack types in P1 (roles may only be patched; new roles and mechanics knobs arrive in P2).
+- Add new roles or attack types in P1 (roles may only be patched; new roles arrive in P2).
 
 ---
 
@@ -30,7 +30,7 @@ my-pack/
 ├── monsters.toml      # Optional: monster patches, new monsters, monster removals
 ├── items.toml         # Optional: item patches, new items, item removals
 ├── roles.toml         # Optional: role starting inventory patches
-├── mechanics.toml     # Optional: reserved for P2 mechanics knobs (must be empty or omitted in P1)
+├── mechanics.toml     # Optional: numbers of play (prices, generation, durations, prayer)
 └── i18n/              # Optional: localized entity name translations
     └── uk.toml        # Key-value mappings: "english name" = "українська назва"
 ```
@@ -156,6 +156,17 @@ name = "leather armor"
 cost = 2
 ```
 
+A new item names its `material` (C's `oc_material`): `Liquid`, `Wax`, `Veggy`, `Flesh`, `Paper`, `Cloth`, `Leather`, `Wood`, `Bone`, `DragonHide`, `Iron`, `Metal`, `Copper`, `Silver`, `Gold`, `Platinum`, `Mithril`, `Plastic`, `Glass`, `Gemstone` or `Mineral`. It decides what rusts, burns, rots or corrodes the item and who can eat it. Without it the item is built with a warning and none of that damages it.
+```toml
+[[item]]
+name = "moon blade"
+new = true
+class = "Weapon"
+material = "Iron"
+# and the other fields of a new item: weight, cost, damage_small, ...
+```
+The material of one of C's own items cannot be changed: validation refuses it.
+
 ### 4. `roles.toml`
 Contains a list of `[[role]]` tables. Roles cannot be added or removed in P1, only patched:
 ```toml
@@ -174,7 +185,66 @@ Flat key-value mappings of English names to translations:
 "dire jackal" = "лютий шакал"
 ```
 
+The Ukrainian file (`uk`) names the items that the pack adds in play: the name is the whole name, as the player reads it (`"wand of rime" = "жезл паморозі"`). Translations are part of the bundle but not of the ruleset hash. C's own items keep the engine's names.
+
 ---
+
+### 6. `mechanics.toml`
+
+Numbers of play, in four groups. A name left out has the original's value; a value is given whole (a duration with `base` and `spread`, and no step if `per_blessing` is left out).
+
+```toml
+[prices]
+offered = { num = 1, den = 3 }
+
+[prayer]
+timeout_at_start = 600
+```
+
+- A factor is `num` over `den`; the engine multiplies, divides and rounds in the original's order.
+- A duration lasts `base` to `base + spread - 1` turns, with `per_blessing` more for a blessed potion and fewer for a cursed one (the other way round when it is negative). Where the original has no step, none may be given.
+- The timeouts after a prayer, a god's anger and a gift are scaled at random, as the original does.
+- A value that would draw from nothing, divide by zero, last a negative time or overflow is refused, with its key and range.
+- A price factor's `num` is 0 to 100 and its `den` 1 to 100; `price_per_enchantment` is 0 to 1000.
+
+The calculators of the handbook show the original's rules, not a pack's.
+
+| Name | The original's | What it is |
+|---|---|---|
+| `prices.asked_from_dunce_or_tourist` | `{ num = 4, den = 3 }` | factor on what is asked of a dunce or a tourist |
+| `prices.asked_for_unidentified` | `{ num = 4, den = 3 }` | factor on what is asked, at times, for a thing the hero does not know |
+| `prices.anger_surcharge` | `{ num = 1, den = 3 }` | what an angry shopkeeper adds; taken back when he is pacified |
+| `prices.offered` | `{ num = 1, den = 2 }` | the share of the price a shopkeeper offers |
+| `prices.offered_to_dunce_or_tourist` | `{ num = 1, den = 3 }` | the same, to a dunce or a tourist |
+| `prices.price_per_enchantment` | `10` | added to the price of a weapon or armor for each point |
+| `generation.new_monster_one_in` | `70` | a random monster each turn, one chance in so many |
+| `generation.new_monster_below_castle_one_in` | `50` | the same, below the Castle |
+| `generation.new_monster_demigod_one_in` | `25` | the same, for a demigod |
+| `generation.room_sleeper_one_in` | `3` | a sleeping monster in a new room |
+| `generation.room_gold_one_in` | `3` | gold in a new room |
+| `generation.room_object_one_in` | `3` | a first object in a new room |
+| `generation.room_another_object_one_in` | `5` | each further object; at least 2 |
+| `generation.room_box_one_in_per_room` | `{ num = 5, den = 2 }` | a box, one chance in this many times the rooms of the level |
+| `durations.hallucination` | `{ base = 600, spread = 200, per_blessing = -300 }` | hallucination from a potion |
+| `durations.see_invisible` | `{ base = 750, spread = 100 }` | see invisible |
+| `durations.paralysis` | `{ base = 25, spread = 10, per_blessing = -12 }` | paralysis from a potion |
+| `durations.sleeping` | `{ base = 25, spread = 10, per_blessing = -12 }` | sleep from a potion |
+| `durations.confusion` | `{ base = 16, spread = 7, per_blessing = -8 }` | confusion from a potion |
+| `durations.speed` | `{ base = 100, spread = 10, per_blessing = 60 }` | speed |
+| `durations.blindness` | `{ base = 250, spread = 200, per_blessing = -125 }` | blindness from a potion |
+| `durations.levitation_blessed` | `{ base = 250, spread = 50 }` | blessed levitation |
+| `durations.levitation_uncursed` | `{ base = 10, spread = 140 }` | uncursed levitation |
+| `durations.monster_detection` | `{ base = 100, spread = 100 }` | monster detection from a potion |
+| `durations.detect_monsters_spell` | `{ base = 21, spread = 40 }` | the spell of detect monsters |
+| `durations.protection_layer_turns` | `10` | turns a layer of the spell of protection holds, 1 to 255 |
+| `durations.protection_layer_turns_expert` | `20` | the same, for an expert |
+| `prayer.timeout_at_start` | `300` | the timeout of a new hero |
+| `prayer.timeout_after_answered_prayer` | `350` | after an answered prayer |
+| `prayer.timeout_added_for_praying_too_soon` | `250` | added for praying too soon |
+| `prayer.timeout_after_god_is_angered` | `300` | after a god is angered; never shortens |
+| `prayer.timeout_after_gift` | `{ base = 300, per_artifact = 50 }` | after a gift, more for each artifact made |
+| `prayer.safe_timeout_major_trouble` | `200` | the longest timeout still heard in major trouble |
+| `prayer.safe_timeout_minor_trouble` | `100` | the same, in minor trouble |
 
 ## Validation Rules
 
@@ -190,10 +260,12 @@ When a pack is validated (`nethacked-pack validate`) or built (`nethacked-pack b
    - `base_hp` / `max_hp`: 1 to 10,000 (with `base_hp <= max_hp`)
    - `attacks`: `n` and `d` in 0..=255; `N`d0 with `N > 0` is invalid. C uses 0d0 for special attacks (engulf, gaze, seduction) and 0dN for "monster level + 1 dice"
    - `weight`: 0 to 10,000
-   - `cost`: 0 to 1,000,000
+   - `cost`: 0 to 100,000
+   - `corpse_nutrition`: 0 to 100,000
    - `glyph`: single printable ASCII character
-6. **Unknown Fields**: Unknown fields in TOML files are rejected immediately with file and field diagnostics.
-7. **i18n Coverage**: Added entities without corresponding translations in present i18n files trigger warnings.
+6. **Materials**: `material` on one of C's items is an error; a new item without it is a warning.
+7. **Unknown Fields**: Unknown fields in TOML files are rejected immediately with file and field diagnostics.
+8. **i18n Coverage**: Added entities without corresponding translations in present i18n files trigger warnings; an empty translation is an error.
 
 ---
 
@@ -205,7 +277,7 @@ cargo run -p nethacked-pack -- build packs/examples/hard-mode -o hard-mode.nhpac
 ```
 
 An `.nhpack` file is a deterministic, canonical JSON file containing:
-- `format`: Pack format version (`2`). A file of another version is refused with the instruction to build the pack again from its directory; older files are not converted.
+- `format`: Pack format version (`3`). A file of another version is refused with the instruction to build the pack again from its directory; older files are not converted.
 - `manifest`: Pack metadata (`id`, `name`, `version`, `base`, `description`).
 - `ruleset`: Complete resolved ruleset data.
 - `hash`: Cryptographic SHA-256 digest (`sha256:<hex>`) of the canonical ruleset JSON.
@@ -249,7 +321,7 @@ cargo run -p nethacked-pack -- export-vanilla packs/vanilla-exported
 ```
 
 ### `schema`
-Generate JSON Schema files (`pack.schema.json`, `monsters.schema.json`, `items.schema.json`, `roles.schema.json`) for IDE auto-completion and linting:
+Generate JSON Schema files (`pack.schema.json`, `monsters.schema.json`, `items.schema.json`, `roles.schema.json`, `mechanics.schema.json`) for IDE auto-completion and linting:
 ```bash
 cargo run -p nethacked-pack -- schema -o schemas/
 ```
@@ -281,6 +353,8 @@ The developer web client includes a pack manager at [`packs.html`](https://dmytr
 ![Pack manager: Hard Mode vs vanilla](images/pack-manager-diff.png)
 
 To play on a pack in the browser, use **Play with this pack** in the manager, or the clean terminal's URL option: `https://nethacked.yemelianov.dev/?pack=hard-mode`.
+
+A saved game of a pack is continued with that pack, whatever `?pack=` says: the page looks for it among the bundled and the stored packs. When it is not there, the page says which pack and version the save needs and keeps the save.
 
 ---
 

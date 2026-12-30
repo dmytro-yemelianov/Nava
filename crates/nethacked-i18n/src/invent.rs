@@ -68,7 +68,8 @@ impl Messages {
     /// A line of a list with prices: the letter, the name in 45 columns, the
     /// price in `currency`, the caller's C `currency(cost)`.
     // C: part of `xprname` (invent.c)
-    pub fn cost_line(letter: char, name: &str, cost: u32, currency: &str) -> String {
+    pub fn cost_line(letter: char, name: &str, cost: impl Into<i64>, currency: &str) -> String {
+        let cost: i64 = cost.into();
         format!("{letter} - {name:<45} {cost:6} {currency}")
     }
 
@@ -89,7 +90,7 @@ impl Messages {
     }
 
     /// The sum under the unpaid objects (invent.c:3753), in `currency`.
-    pub fn total_cost(cost: u32, currency: &str, locale: Locale) -> String {
+    pub fn total_cost(cost: impl Into<i64>, currency: &str, locale: Locale) -> String {
         let total = match locale {
             Locale::En => "Total:",
             Locale::Uk => "Разом:",

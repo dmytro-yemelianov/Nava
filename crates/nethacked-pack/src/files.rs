@@ -3,10 +3,11 @@
 use std::collections::BTreeMap;
 use std::path::Path;
 
-use nethacked_data::ruleset::{MonsterDef, RoleDef, Ruleset};
+use nethacked_data::ruleset::{ItemDef, MonsterDef, RoleDef, Ruleset};
 
 use crate::format::{
-    ItemPatch, ItemsToml, MonsterPatch, MonstersToml, PackDir, PackToml, RolePatch, RolesToml,
+    ItemPatch, ItemsToml, MechanicsToml, MonsterPatch, MonstersToml, PackDir, PackToml, RolePatch,
+    RolesToml,
 };
 use crate::validate::Diagnostic;
 use crate::PackError;
@@ -124,17 +125,10 @@ pub fn parse_pack_files(files: &PackFiles) -> Result<PackDir, PackError> {
         }
         None => Vec::new(),
     };
-    if let Some(t) = m.get("mechanics.toml") {
-        let has_content = t
-            .lines()
-            .any(|l| !l.trim().is_empty() && !l.trim().starts_with('#'));
-        if has_content {
-            return Err(PackError::Toml {
-                file: "mechanics.toml".into(),
-                message: "mechanics knobs arrive in P2".into(),
-            });
-        }
-    }
+    let mechanics = m
+        .get("mechanics.toml")
+        .map(|t| parse_toml("mechanics.toml", t))
+        .transpose()?;
 
     let mut i18n = BTreeMap::new();
     for (k, t) in &m {
@@ -153,6 +147,7 @@ pub fn parse_pack_files(files: &PackFiles) -> Result<PackDir, PackError> {
         monsters,
         items,
         roles,
+        mechanics,
         i18n,
     })
 }
@@ -240,6 +235,32 @@ fn monster_patch(m: &MonsterDef) -> MonsterPatch {
     }
 }
 
+fn item_patch(i: &ItemDef) -> ItemPatch {
+    ItemPatch {
+        name: i.name.clone(),
+        new: false,
+        remove: false,
+        class: Some(i.class),
+        weight: Some(i.weight),
+        cost: Some(i.cost),
+        damage_small: Some(i.damage_small),
+        damage_large: Some(i.damage_large),
+        ac_bonus: Some(i.ac_bonus),
+        is_container: Some(i.is_container),
+        is_bag_of_holding: Some(i.is_bag_of_holding),
+        oc_magic: Some(i.oc_magic),
+        wand_dir: i.wand_dir.map(Some),
+        nutrition: Some(i.nutrition),
+        material: i.material,
+        oc_delay: Some(i.oc_delay),
+        oprop: i.oprop,
+        clear_worn_property: i.oprop.is_none(),
+        armor: i.armor.clone().map(Some),
+        generation_weight: Some(i.generation_weight),
+        unique: Some(i.unique),
+    }
+}
+
 /// The vanilla ruleset written out as full patch files (`export-vanilla`).
 pub fn vanilla_pack_files() -> PackFiles {
     let vanilla = Ruleset::vanilla();
@@ -254,32 +275,7 @@ pub fn vanilla_pack_files() -> PackFiles {
         monster: vanilla.monsters.iter().map(monster_patch).collect(),
     };
     let items = ItemsToml {
-        item: vanilla
-            .items
-            .iter()
-            .map(|i| ItemPatch {
-                name: i.name.clone(),
-                new: false,
-                remove: false,
-                class: Some(i.class),
-                weight: Some(i.weight),
-                cost: Some(i.cost),
-                damage_small: Some(i.damage_small),
-                damage_large: Some(i.damage_large),
-                ac_bonus: Some(i.ac_bonus),
-                is_container: Some(i.is_container),
-                is_bag_of_holding: Some(i.is_bag_of_holding),
-                oc_magic: Some(i.oc_magic),
-                wand_dir: i.wand_dir.map(Some),
-                nutrition: Some(i.nutrition),
-                oc_delay: Some(i.oc_delay),
-                oprop: i.oprop,
-                clear_worn_property: i.oprop.is_none(),
-                armor: i.armor.clone().map(Some),
-                generation_weight: Some(i.generation_weight),
-                unique: Some(i.unique),
-            })
-            .collect(),
+        item: vanilla.items.iter().map(item_patch).collect(),
     };
     let roles = RolesToml {
         role: vanilla.roles.iter().map(role_patch).collect(),
@@ -300,6 +296,11 @@ pub fn vanilla_pack_files() -> PackFiles {
     m.insert(
         "roles.toml".into(),
         toml::to_string_pretty(&roles).expect("roles toml"),
+    );
+    let mechanics = MechanicsToml::from(vanilla.mechanics.clone());
+    m.insert(
+        "mechanics.toml".into(),
+        toml::to_string_pretty(&mechanics).expect("mechanics toml"),
     );
     PackFiles(m)
 }

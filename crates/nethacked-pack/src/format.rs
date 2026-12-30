@@ -4,7 +4,10 @@ use std::collections::BTreeMap;
 use std::path::Path;
 
 use nethacked_data::monsters::{CorpseThawPolicy, CorpseTimeoutPolicy};
-use nethacked_data::ruleset::{ArmorDef, QuestDef, StartingItem};
+use nethacked_data::ruleset::{
+    ArmorDef, DurationMechanics, GenerationMechanics, MechanicsSection, PrayerMechanics,
+    PriceMechanics, QuestDef, StartingItem,
+};
 use nethacked_data::{AiBehavior, MonsterSize, MonsterSound, RaceId, WandDir};
 use nethacked_types::{Alignment, Attack, Intrinsics, ItemClass, MonsterAbility};
 use serde::{Deserialize, Serialize};
@@ -149,6 +152,9 @@ pub struct ItemPatch {
     pub wand_dir: Option<Option<WandDir>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub nutrition: Option<u32>,
+    /// C `oc_material`, of an item that the pack adds.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub material: Option<nethacked_data::items::Material>,
     /// C `oc_delay` override; explicit zero disables a base definition's delay.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub oc_delay: Option<u32>,
@@ -219,6 +225,26 @@ pub struct RolesToml {
     pub role: Vec<RolePatch>,
 }
 
+/// `mechanics.toml` with every group written out, as `export-vanilla` gives it.
+#[derive(Debug, Clone, Serialize)]
+pub struct MechanicsToml {
+    pub prices: PriceMechanics,
+    pub generation: GenerationMechanics,
+    pub durations: DurationMechanics,
+    pub prayer: PrayerMechanics,
+}
+
+impl From<MechanicsSection> for MechanicsToml {
+    fn from(m: MechanicsSection) -> Self {
+        Self {
+            prices: m.prices,
+            generation: m.generation,
+            durations: m.durations,
+            prayer: m.prayer,
+        }
+    }
+}
+
 /// Parsed in-memory representation of a rule pack directory.
 #[derive(Debug, Clone)]
 pub struct PackDir {
@@ -226,6 +252,8 @@ pub struct PackDir {
     pub monsters: Vec<MonsterPatch>,
     pub items: Vec<ItemPatch>,
     pub roles: Vec<RolePatch>,
+    /// `mechanics.toml`, if the pack has one; a name it leaves out has the original's value.
+    pub mechanics: Option<MechanicsSection>,
     pub i18n: BTreeMap<String, BTreeMap<String, String>>,
 }
 

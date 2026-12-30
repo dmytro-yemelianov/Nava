@@ -20,7 +20,7 @@ impl SimulationWorld {
         let Some(gold) = pile.find(|id| self.oclass(*id) == Some(ItemClass::Coin)) else {
             return;
         };
-        let material = self.otyp(gold).map(|k| self.oc_material(k));
+        let material = self.material_of(gold);
         self.arena.set_location(gold, ItemLocation::Limbo);
         self.add_to_minv(mon, gold, events);
         if self.options.verbose && self.cansee(at) && !self.arena.actors[mon].mon.isgd {

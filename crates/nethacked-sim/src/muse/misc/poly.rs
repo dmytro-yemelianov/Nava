@@ -62,7 +62,7 @@ impl SimulationWorld {
     // C: trap.c wearing_iron_shoes
     pub(crate) fn wearing_iron_shoes(&self, mon: ActorId) -> bool {
         let armf = self.which_armor(mon, WornMask::W_ARMF);
-        let material = armf.and_then(|o| self.otyp(o)).map(|k| self.oc_material(k));
+        let material = armf.and_then(|o| self.material_of(o));
         material == Some(Material::Iron)
     }
 

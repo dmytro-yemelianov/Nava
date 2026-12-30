@@ -222,6 +222,11 @@ impl SimulationWorld {
         self.obj_index_of(resolve_item_def(item, &self.ruleset)?)
     }
 
+    /// [`Self::obj_idx`] of a record at hand.
+    pub(crate) fn obj_index_of_item(&self, item: &nethacked_arena::ItemRecord) -> Option<ObjIdx> {
+        self.obj_index_of(resolve_item_def(item, &self.ruleset)?)
+    }
+
     /// C `observe_object` (o_init.c:442): the hero sees the object, so its
     /// description is known and its type encountered, but not its name.
     // C: o_init.c observe_object

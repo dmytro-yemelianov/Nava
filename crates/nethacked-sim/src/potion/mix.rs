@@ -120,10 +120,10 @@ impl SimulationWorld {
     // C: potion.c potion_dip
     pub(super) fn mix_potions(&mut self, obj: ItemId, potion: ItemId, events: &mut Vec<GameEvent>) {
         let mixture = self.mixtype(obj, potion);
-        let is_magic = |otyp: Option<K>| otyp.is_some_and(|k| self.oc_magic(k));
+        let is_magic = |o| self.obj_idx(o).is_some_and(|i| self.oc_magic_at(i));
         let magic = match mixture {
-            Some(_) => is_magic(mixture),
-            None => is_magic(self.otyp(obj)) || is_magic(self.otyp(potion)),
+            Some(kind) => self.oc_magic(kind),
+            None => is_magic(obj) || is_magic(potion),
         };
         let amt = self.dipped_amount(obj, magic);
         let (obj, part) = match amt < self.arena.items[obj].quantity {

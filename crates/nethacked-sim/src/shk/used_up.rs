@@ -53,9 +53,8 @@ impl SimulationWorld {
             lines.push(self.cost_row('$', Messages::usage_fees(self.locale), debit));
         }
         let unit = self.currency(totused);
-        let total = u32::try_from(totused).unwrap_or(0);
         lines.push(String::new());
-        lines.push(Messages::total_cost(total, &unit, self.locale));
+        lines.push(Messages::total_cost(totused, &unit, self.locale));
         lines
     }
 
@@ -66,6 +65,6 @@ impl SimulationWorld {
             return format!("{letter} - {name}");
         }
         let unit = self.currency(cost);
-        Messages::cost_line(letter, name, u32::try_from(cost).unwrap_or(0), &unit)
+        Messages::cost_line(letter, name, cost, &unit)
     }
 }

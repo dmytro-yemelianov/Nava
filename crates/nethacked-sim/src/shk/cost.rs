@@ -33,6 +33,7 @@ impl SimulationWorld {
     /// `obj` (an angry one adds his surcharge).
     // C: shk.c get_cost
     pub fn get_cost(&self, obj: ItemId, shkp: ActorId) -> i64 {
+        let prices = self.ruleset.mechanics.prices;
         let mut tmp = self.getprice(obj, false);
         let (mut multiplier, mut divisor) = (1, 1);
         if tmp == 0 {
@@ -42,17 +43,20 @@ impl SimulationWorld {
         // especially when gem prices are concerned
         if let Some(otyp) = self.unknown_type(obj) {
             let item = &self.arena.items[obj];
-            if item.class == ItemClass::Gem && self.oc_material(otyp) == Material::Glass {
-                tmp = self.glass_price(otyp);
+            let glass = otyp.kind().filter(|_| {
+                item.class == ItemClass::Gem && self.oc_material_at(otyp) == Material::Glass
+            });
+            if let Some(glass) = glass {
+                tmp = self.glass_price(glass);
             } else if self.oid_price_adjustment(item, item.obj.o_id) {
-                // unid'd, arbitrarily impose surcharge: tmp *= 4/3
-                multiplier *= 4;
-                divisor *= 3;
+                // unid'd, arbitrarily impose surcharge
+                let surcharge = prices.asked_for_unidentified;
+                surcharge.stack(&mut multiplier, &mut divisor);
             }
         }
         if self.wears_dunce_cap() || self.touristy() {
-            multiplier *= 4;
-            divisor *= 3;
+            let surcharge = prices.asked_from_dunce_or_tourist;
+            surcharge.stack(&mut multiplier, &mut divisor);
         }
         let (m, d) = match self.acurr(Attr::Cha) {
             c if c > 18 => (1, 2),
@@ -73,7 +77,7 @@ impl SimulationWorld {
         }
         // anger surcharge should match rile_shk's
         if self.eshk(shkp).is_some_and(|e| e.surcharge) || self.shk_angry(shkp) {
-            tmp += (tmp + 2) / 3;
+            tmp += prices.anger_surcharge.share_of(tmp);
         }
         tmp
     }

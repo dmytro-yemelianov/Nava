@@ -186,7 +186,10 @@ impl SimulationWorld {
         }
         // liquid, wax, veggy, flesh, paper (except for scrolls and books),
         // cloth, leather, wood and bone, unless fireproof or not empty
-        let burns = self.material(obj) < Material::DragonHide
+        // a pack item without a material is not among them
+        let material = self.material(obj);
+        let burns = material != Material::NoMaterial
+            && material < Material::DragonHide
             && !matches!(ocls, Some(ItemClass::Scroll | ItemClass::Spellbook))
             && self.oc_oprop(obj) != Some(Prop::FireRes)
             && !matches!(otyp, Some(K::WAN_FIRE | K::FIRE_HORN))

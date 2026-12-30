@@ -161,6 +161,32 @@ fn restore_names_the_missing_pack() {
     assert!(AgentSession::restore_with_ruleset(&bytes, Ruleset::vanilla(), &rref).is_ok());
 }
 
+/// A save of another version names both versions, in the save's language.
+#[test]
+fn restore_names_both_versions() {
+    let older = RulesetRef {
+        version: "1.1.0".into(),
+        ..RulesetRef::vanilla()
+    };
+    let config = CharacterConfig::default();
+    let mut s =
+        AgentSession::new_with_ruleset(42, config, Ruleset::vanilla(), older.clone()).unwrap();
+    let here = env!("CARGO_PKG_VERSION");
+    assert_eq!(
+        restore_err(&s.save_bytes()),
+        format!("The save file needs the original rules, version 1.1.0; here: the original rules, version {here}.")
+    );
+    s.set_locale(Locale::Uk).unwrap();
+    assert_eq!(
+        restore_err(&s.save_bytes()),
+        format!("Файл збереження потребує: оригінальні правила, версія 1.1.0; тут: оригінальні правила, версія {here}.")
+    );
+    assert_eq!(
+        nethacked_agent::save::ruleset_of_save(&s.save_bytes()),
+        Some(older)
+    );
+}
+
 #[test]
 fn restore_greets_welcome_back() {
     let greet = |name: &str, role, locale| {

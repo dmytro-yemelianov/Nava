@@ -95,7 +95,7 @@ impl SimulationWorld {
     /// not, as the old one is.
     // C: zap.c poly_obj
     fn poly_random(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) -> ItemId {
-        let magic = |w: &Self, id: ItemId| w.otyp(id).is_some_and(|k| w.oc_magic(k));
+        let magic = |w: &Self, id: ItemId| w.obj_idx(id).is_some_and(|i| w.oc_magic_at(i));
         // C degraded_horn: the horn of a revived unicorn becomes no magic
         let degraded_horn =
             self.otyp(obj) == Some(K::UNICORN_HORN) && self.arena.items[obj].obj.obroken;
@@ -146,7 +146,7 @@ impl SimulationWorld {
         }
         let new_otyp = self.otyp(otmp);
         let class = self.arena.items[otmp].class;
-        let prone = self.damageable(class, new_otyp);
+        let prone = self.damageable(class, self.obj_idx(otmp));
         let matters = self.erosion_matters(class, new_otyp);
         let skill = new_otyp.and_then(nethacked_data::item_skill_id);
         let poisonable = self.is_poisonable(&self.arena.items[otmp], skill);
@@ -301,10 +301,7 @@ impl SimulationWorld {
 
     // C: zap.c poly_obj
     fn poly_gem(&mut self, obj: ItemId, otmp: ItemId) {
-        let mineral = |w: &Self, id| {
-            w.otyp(id)
-                .is_some_and(|k| w.oc_material(k) == Material::Mineral)
-        };
+        let mineral = |w: &Self, id| w.material_of(id) == Some(Material::Mineral);
         let quan = self.arena.items[otmp].quantity;
         if quan > self.rnd(4) && mineral(self, obj) && !mineral(self, otmp) {
             self.set_otyp(otmp, K::ROCK); // transmutation backfired

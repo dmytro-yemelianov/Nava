@@ -15,6 +15,9 @@ build_id="$(git rev-parse --short HEAD)-$(date -u +%Y%m%d%H%M%S)"
 sed -i.bak "s|<meta name=\"nethacked-build\" content=\"dev\">|<meta name=\"nethacked-build\" content=\"$build_id\">|" "$dist/index.html" && rm "$dist/index.html.bak"
 grep -q "content=\"$build_id\"" "$dist/index.html"
 cp web/play/*.js "$dist/"
+# saved-pack.js imports ../js/pack-store.js, which from the root is js/
+mkdir "$dist/js"
+cp web/js/pack-store.js "$dist/js/"
 cp -R web/pkg "$dist/pkg"
 cp -R web/view "$dist/view"
 # The handbook is a page of its own beside the game, without its tests.

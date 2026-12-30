@@ -1,10 +1,13 @@
 //! Save, restore and the engine's fixed UI lines for the browser. The page
 //! keeps the bytes (one per name in `localStorage`); the engine owns the text.
 
-use nethacked_agent::AgentSession;
+use std::sync::Arc;
+
+use nethacked_agent::{save::ruleset_of_save, AgentSession};
+use nethacked_data::ruleset::{Ruleset, RulesetRef};
 use wasm_bindgen::prelude::*;
 
-use crate::WasmGameSession;
+use crate::{WasmGameSession, WasmPack};
 
 /// A restored game and C's greeting lines; `take` hands out the session once.
 #[wasm_bindgen]
@@ -34,8 +37,8 @@ impl WasmRestore {
     }
 }
 
-fn restore_inner(bytes: &[u8]) -> Result<WasmRestore, String> {
-    let (session, greeting) = AgentSession::restore(bytes)?;
+fn restore_inner(bytes: &[u8], rs: Arc<Ruleset>, rref: &RulesetRef) -> Result<WasmRestore, String> {
+    let (session, greeting) = AgentSession::restore_with_ruleset(bytes, rs, rref)?;
     Ok(WasmRestore {
         session: Some(session),
         greeting,
@@ -46,7 +49,22 @@ fn restore_inner(bytes: &[u8]) -> Result<WasmRestore, String> {
 /// localized message.
 #[wasm_bindgen(js_name = restoreSave)]
 pub fn restore_save(bytes: &[u8]) -> Result<WasmRestore, JsValue> {
-    restore_inner(bytes).map_err(|e| JsValue::from_str(&e))
+    restore_inner(bytes, Ruleset::vanilla(), &RulesetRef::vanilla())
+        .map_err(|e| JsValue::from_str(&e))
+}
+
+/// `restoreSave` under the rules of `pack`.
+#[wasm_bindgen(js_name = restoreSaveWithPack)]
+pub fn restore_save_with_pack(bytes: &[u8], pack: &WasmPack) -> Result<WasmRestore, JsValue> {
+    let (rs, rref) = pack.ruleset_and_ref();
+    restore_inner(bytes, rs, &rref).map_err(|e| JsValue::from_str(&e))
+}
+
+/// The `{"id", "version", "hash"}` of the rules a save names, else `null`: the page looks
+/// for that pack.
+#[wasm_bindgen(js_name = saveRulesetJson)]
+pub fn save_ruleset_json(bytes: &[u8]) -> String {
+    serde_json::to_string(&ruleset_of_save(bytes)).unwrap_or_default()
 }
 
 #[wasm_bindgen]
@@ -98,6 +116,44 @@ impl WasmGameSession {
 mod tests {
     use super::*;
 
+    fn original(bytes: &[u8]) -> Result<WasmRestore, String> {
+        restore_inner(bytes, Ruleset::vanilla(), &RulesetRef::vanilla())
+    }
+
+    fn walk(s: &mut WasmGameSession) -> Vec<String> {
+        let mut seen = Vec::new();
+        for key in ["h", "j", "k", "l", ".", "s"].repeat(6) {
+            s.command_json(&format!("\"{key}\""), "[]", 80);
+            seen.push(s.screen_json() + &s.get_observation_json());
+        }
+        seen
+    }
+
+    #[test]
+    fn a_pack_game_goes_on_as_if_it_was_never_saved() {
+        let files = crate::packs::tests::hard_mode_files_json();
+        let pack = WasmPack::from_files_impl(&files).unwrap();
+        let mut kept = WasmGameSession::new_with_pack(7, "wizard", "human", "T", &pack).unwrap();
+        walk(&mut kept);
+        let saved = kept.save_bytes();
+        let needs: serde_json::Value = serde_json::from_str(&save_ruleset_json(&saved)).unwrap();
+        assert_eq!(needs["id"], "hard-mode");
+        assert_eq!(needs["hash"], pack.hash());
+        let line = original(&saved).err().unwrap();
+        assert!(line.contains("\"hard-mode\", version 0.1.0"), "{line}");
+        assert!(line.contains("the original rules, version "), "{line}");
+
+        let (rs, rref) = pack.ruleset_and_ref();
+        let mut back = restore_inner(&saved, rs, &rref)
+            .unwrap()
+            .take_session()
+            .unwrap();
+        assert_eq!(back.ruleset_hash(), kept.ruleset_hash());
+        assert_eq!(back.bones_ruleset(), kept.bones_ruleset());
+        assert_eq!(walk(&mut back), walk(&mut kept));
+        assert_eq!(save_ruleset_json(b"junk"), "null");
+    }
+
     #[test]
     fn save_and_restore_round_trip() {
         let mut s = WasmGameSession::new_with_character(7, "wizard", "human", "T").unwrap();
@@ -108,7 +164,7 @@ mod tests {
             serde_json::from_str(&s.command_json("\"save\"", r#"[{"YesNo":"y"}]"#, 80)).unwrap();
         let bytes: Vec<u8> =
             serde_json::from_value(out["reply"]["Saved"]["bytes"].clone()).unwrap();
-        let mut r = restore_inner(&bytes).unwrap();
+        let mut r = original(&bytes).unwrap();
         assert!(!r.greeting_json().contains("[]"));
         let back = r.take_session().unwrap();
         assert_eq!(back.status_value(true, false)["name"], "T");
@@ -117,7 +173,7 @@ mod tests {
 
     #[test]
     fn bad_bytes_give_the_engine_message() {
-        let e = restore_inner(b"junk").err().unwrap();
+        let e = original(b"junk").err().unwrap();
         assert!(!e.is_empty());
     }
 

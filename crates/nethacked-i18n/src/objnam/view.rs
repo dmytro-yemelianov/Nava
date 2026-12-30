@@ -76,6 +76,8 @@ pub struct TypeView {
     pub actual: Option<String>,
     /// C `OBJ_DESCR`: the look of this game.
     pub descr: Option<String>,
+    /// The whole Ukrainian name a rule pack gives a type it adds.
+    pub translated: Option<String>,
     /// C `oc_uname`: the name the hero gave the type.
     pub uname: Option<String>,
     /// C `Japanese_item_name`, for a Samurai.
@@ -271,6 +273,7 @@ impl Default for TypeView {
             kind: ObjKind::Whole,
             actual: Some(String::new()),
             descr: None,
+            translated: None,
             uname: None,
             japanese: None,
             name_known: true,

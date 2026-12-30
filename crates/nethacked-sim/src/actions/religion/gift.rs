@@ -62,7 +62,9 @@ impl SimulationWorld {
         let words = Messages::use_my_gift_wisely(self.locale);
         self.godvoice(self.hero_alignment(), Some(words), events);
         self.gods.ugifts += 1;
-        self.gods.ublesscnt = self.rnz(300 + 50 * nartifacts);
+        let gift = self.ruleset.mechanics.prayer.timeout_after_gift;
+        let more = (gift.per_artifact as i32).saturating_mul(nartifacts);
+        self.gods.ublesscnt = self.rnz((gift.base as i32).saturating_add(more));
         self.exercise(Attr::Wis, true, events);
         let god = self.align_gname(Some(self.hero_alignment()));
         let art = self.get_artifact(otmp).map(|a| &self.ruleset.artifacts[a]);

@@ -397,7 +397,7 @@ fn test_range_validation_rules() {
         ("monsters.toml", "[[monster]]\nname = \"jackal\"\nglyph = \"🦀\"", "glyph"),
         ("monsters.toml", "[[monster]]\nname = \"jackal\"\nattacks = [{ at = \"Bite\", ad = \"Phys\", n = 1, d = 0 }]", "attacks"),
         ("items.toml", "[[item]]\nname = \"dagger\"\nweight = 10001", "weight"),
-        ("items.toml", "[[item]]\nname = \"dagger\"\ncost = 1000001", "cost"),
+        ("items.toml", "[[item]]\nname = \"dagger\"\ncost = 100001", "cost"),
         ("items.toml", "[[item]]\nname = \"dagger\"\ndamage_small = [1, 0]", "damage_small"),
     ];
 
@@ -468,12 +468,12 @@ fn test_hash_determinism_and_tamper_rejection() {
     }
 
     // Tamper format version
-    json["format"] = serde_json::json!(3);
+    json["format"] = serde_json::json!(4);
     fs::write(&nhpack_file, serde_json::to_string_pretty(&json).unwrap()).unwrap();
 
     let format_err = load_nhpack(&nhpack_file).unwrap_err();
     match format_err {
-        PackError::Format(v) => assert_eq!(v, 3),
+        PackError::Format(v) => assert_eq!(v, 4),
         other => panic!("expected Format error, got {other:?}"),
     }
 }
@@ -574,6 +574,7 @@ proptest! {
         }];
 
         let pack_dir = nethacked_pack::PackDir {
+            mechanics: None,
             manifest: nethacked_pack::PackToml {
                 id: "prop-test".into(),
                 name: "Prop Test".into(),
@@ -977,19 +978,23 @@ generation_weight = {weight}
     fs::remove_dir_all(dir).unwrap();
 }
 
-/// GR4-3: a bundle of an older format (v0.7 wrote 1) is refused, with the way out in the message.
+/// GR4-3: a bundle of an older format (v0.7 wrote 1; 2 has no numbers of play) is refused, with
+/// the way out in the message.
 #[test]
 fn a_bundle_of_the_old_format_is_refused_with_what_to_do() {
     let (pack, _) =
         nethacked_pack::build_from_files(&nethacked_pack::vanilla_pack_files()).unwrap();
-    assert_eq!(nethacked_pack::PACK_FORMAT_VERSION, 2);
+    assert_eq!(nethacked_pack::PACK_FORMAT_VERSION, 3);
     let mut json = serde_json::to_value(&pack).unwrap();
-    json["format"] = serde_json::json!(1);
-    let err = nethacked_pack::load_nhpack_bytes(&serde_json::to_vec(&json).unwrap()).unwrap_err();
-    assert!(matches!(err, PackError::Format(1)));
-    let text = err.to_string();
-    assert!(
-        text.contains("version 1") && text.contains("Build the pack again"),
-        "{text}"
-    );
+    for old in [1, 2] {
+        json["format"] = serde_json::json!(old);
+        let bytes = serde_json::to_vec(&json).unwrap();
+        let err = nethacked_pack::load_nhpack_bytes(&bytes).unwrap_err();
+        assert!(matches!(err, PackError::Format(v) if v == old));
+        let text = err.to_string();
+        assert!(
+            text.contains(&format!("version {old}")) && text.contains("Build the pack again"),
+            "{text}"
+        );
+    }
 }

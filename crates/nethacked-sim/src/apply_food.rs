@@ -71,7 +71,7 @@ impl SimulationWorld {
             L::NovelInteresting.text(loc)
         } else {
             let fade = self.arena.items[obj].obj.spestudied.min(MAX_SPELL_STUDY);
-            let magical = otyp.is_some_and(|k| self.oc_magic(k));
+            let magical = self.obj_idx(obj).is_some_and(|i| self.oc_magic_at(i));
             say(events, &Messages::book_ink(magical, fade as usize, loc));
             return true;
         };
