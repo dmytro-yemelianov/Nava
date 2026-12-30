@@ -1304,3 +1304,12 @@ Four finders and four who tried to refute them (Opus) at `5af5e3a7f`: the seat, 
 | GR46-14 | README.md; docs/rule-packs.md | The place of the rule packs on Windows is not told | low | fixed (gate) |
 | GR46-15 | docs/agent-and-mcp-integration.md | The Rust example does not compile | low | fixed (gate) |
 | GR46-16 | docs/architecture.md | The graph of the crates has no `nethacked-mcp` | low | fixed (gate) |
+
+## Final review of M10 (GR47)
+
+One reader (Fable) at `38cde45a0`: the repairs of GR46, by playing the server. 61 recordings of its games replay the same.
+
+| id | where | text | severity | status |
+|---|---|---|---|---|
+| GR47-1 | crates/nethacked-mcp/src/flow.rs | The count of a command that waited for the armour is lost when the game is opened again at its question | low | fixed (gate) |
+| GR47-2 | crates/nethacked-agent/src/command/frontend.rs | After a dropped question of a counted command the next count of the same command does nothing | low | fixed (gate) |

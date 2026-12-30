@@ -228,3 +228,14 @@ fn a_dropped_question_takes_the_reqmenu_and_the_count_with_it() {
     let turn = run(&mut s, "zap");
     assert!(!said(&turn).contains("prefix"), "{turn:?}");
 }
+
+/// GR47-2: the count of a command counts, when the question of the last count was dropped.
+#[test]
+fn the_same_command_takes_a_new_count_after_a_dropped_one() {
+    let mut s = seat(r#"{"items":[{"name":"potion of fruit juice","qty":9}]}"#);
+    let potion = texts(&[&letter(&s, "potion")]);
+    for count in [3, 4] {
+        let turn = s.command("quaff", Some(count), false, &potion);
+        assert!(asked(&turn).contains("drink"), "{count}: {turn:?}");
+    }
+}

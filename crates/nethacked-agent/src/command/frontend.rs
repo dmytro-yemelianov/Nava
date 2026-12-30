@@ -174,12 +174,14 @@ impl AgentSession {
         }
     }
 
-    /// Escape at the top level: it drops a typed count and `m`, and `^A` has nothing.
+    /// Escape at the top level: it drops a typed count and `m`, the rest of a count, and `^A`
+    /// has nothing.
     // C: cmd.c get_count, parse, rhack (reset_cmd_vars)
     pub fn escape_key(&mut self) {
         self.count = 0;
         self.menu_prefix = false;
         self.counting = false;
+        (self.rerun, self.client_again, self.after_delay) = (None, None, None);
         self.world_mut().forget_command();
     }
 

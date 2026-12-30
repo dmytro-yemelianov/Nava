@@ -170,7 +170,12 @@ impl Seat {
                     let Some(next) = self.follows() else {
                         return Outcome::Done;
                     };
-                    (cmd, answers, prefix) = (next, Vec::new(), Prefix::default());
+                    // the same command after the armor's delay still has its `m` and its count;
+                    // one run for the rest of a count has not
+                    if next != cmd || self.session.waiting_again(&next).is_some() {
+                        prefix = Prefix::default();
+                    }
+                    (cmd, answers) = (next, Vec::new());
                 }
                 Reply::Refused { message } => return self.refused(message, told),
                 Reply::Saved { bytes } => {

@@ -300,3 +300,33 @@ fn a_stopped_recording_is_not_branched_past_its_end() {
     let why = played(&dir, &game).unwrap_err();
     assert!(why.contains("cannot be repeated"), "{why}");
 }
+
+/// Kicks by a count of three, begun while the mail comes off; `stops` as in [`quaffed`].
+fn kicked(stops: bool) -> (Value, Value, Value) {
+    let dir = Dir::new();
+    let mut c = Client::stdio(&dir, true);
+    let new = json!({"seed": 1, "role": "knight"});
+    let game = c.ok("new_game", new)["game"].as_str().unwrap().to_string();
+    let mail = json!({"game": game, "command": "takeoff", "answers": ["c"]});
+    c.ok("command", mail);
+    let kick = json!({"game": game, "command": "kick", "count": 3});
+    let asked = c.ok("command", kick)["ask"]["kind"].clone();
+    if stops {
+        drop(c);
+        c = Client::stdio(&dir, true);
+    }
+    let reply = c.ok("answer", json!({"game": game, "answers": ["east"]}));
+    (
+        asked,
+        reply["outcome"].clone(),
+        reply["state"]["turn"].clone(),
+    )
+}
+
+/// GR47-1: a command that waited for the armor's delay keeps its count over a stop.
+#[test]
+fn a_count_behind_the_armors_delay_lives_through_a_stop() {
+    let open = kicked(false);
+    assert_eq!((&open.0, &open.1), (&json!("direction"), &json!("ask")));
+    assert_eq!(kicked(true), open);
+}
