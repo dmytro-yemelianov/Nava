@@ -140,7 +140,7 @@ impl SimulationWorld {
             historic: typ.kind == ObjKind::Statue && self.sees_historic(item),
             owt: item.weight,
             oc_weight: def.map_or(item.weight, |d| d.weight),
-            damageable: self.damageable(item.class, otyp),
+            damageable: self.damageable(item.class, self.obj_index_of_item(item)),
             weptool: is_weptool(item.class, skill),
             oeroded: item.erosion,
             oeroded2: o.oeroded2,
@@ -364,25 +364,27 @@ impl SimulationWorld {
     /// C `is_rustprone`, `is_crackable`, `is_corrodeable`, `is_flammable` and
     /// `is_rottable` of an object: `add_erosion_words` says no word of an
     /// object none of them damages (its `is_damageable`).
-    /// A pack's item has no material: nothing damages it.
+    /// Read by the type's row: a pack's item has the material its pack names,
+    /// and without one nothing damages it.
     // C: mkobj.c is_flammable
     // C: mkobj.c is_rottable
     // C: objclass.h is_rustprone
     // C: objclass.h is_crackable
     // C: objclass.h is_corrodeable
     // C: objnam.c add_erosion_words
-    pub(crate) fn damageable(&self, class: ItemClass, otyp: Option<K>) -> Damageable {
+    pub(crate) fn damageable(&self, class: ItemClass, idx: Option<ObjIdx>) -> Damageable {
         use Material as M;
-        let Some(otyp) = otyp else {
+        let Some(idx) = idx else {
             return Damageable::default();
         };
-        let omat = self.oc_material(otyp);
+        let (omat, otyp) = (self.oc_material_at(idx), idx.kind());
+        if otyp.is_none() && omat == M::NoMaterial {
+            return Damageable::default();
+        }
         let organic = omat <= M::Wood && omat != M::Liquid;
-        let fire_res = self
-            .ruleset
-            .item_by_id(otyp)
-            .is_some_and(|d| d.oprop == Some(Prop::FireRes));
-        let fireproof = matches!(otyp, K::TALLOW_CANDLE | K::WAX_CANDLE | K::WAN_FIRE) || fire_res;
+        let fire_res = (self.def_at(idx)).is_some_and(|d| d.oprop == Some(Prop::FireRes));
+        let fireproof =
+            fire_res || matches!(otyp, Some(K::TALLOW_CANDLE | K::WAX_CANDLE | K::WAN_FIRE));
         Damageable {
             rustprone: omat == M::Iron,
             corrodeable: matches!(omat, M::Copper | M::Iron),

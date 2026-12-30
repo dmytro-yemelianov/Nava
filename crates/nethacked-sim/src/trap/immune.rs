@@ -130,7 +130,7 @@ impl SimulationWorld {
     fn wears_rustprone(&self, mon: ActorId, is_you: bool) -> bool {
         self.pack_of(mon, is_you).into_iter().any(|obj| {
             let item = &self.arena.items[obj];
-            let rustprone = self.damageable(item.class, self.otyp(obj)).rustprone;
+            let rustprone = self.damageable(item.class, self.obj_idx(obj)).rustprone;
             let idle = is_you
                 && (self.uquiver() == Some(obj)
                     || (self.uswapwep() == Some(obj) && !self.worn.twoweap));
@@ -155,7 +155,10 @@ impl SimulationWorld {
                 item.class,
                 ItemClass::Scroll | ItemClass::Potion | ItemClass::Spellbook
             );
-            let worn = item.obj.owornmask != 0 && self.damageable(item.class, otyp).flammable;
+            let worn = item.obj.owornmask != 0
+                && self
+                    .damageable(item.class, self.obj_index_of_item(item))
+                    .flammable;
             // mon knows scroll of fire or spellbook of fireball won't be
             // affected; hero knows iff this one has been seen and its type
             // has been discovered

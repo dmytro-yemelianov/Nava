@@ -36,6 +36,30 @@ impl Report {
     }
 }
 
+/// A material is for an item that a pack adds: C's items have the catalog's,
+/// which o_init shuffles with the looks of some classes.
+fn check_materials(rs: &Ruleset, report: &mut Report) {
+    for i in &rs.items {
+        let message = match (i.id, i.material) {
+            (Some(_), Some(_)) => "the material of a C item cannot be changed",
+            (None, None) => {
+                "a new item without a material: nothing rusts, burns or eats it as metal"
+            }
+            _ => continue,
+        };
+        let found = Diagnostic {
+            file: "items.toml".into(),
+            entry: i.name.clone(),
+            field: Some("material".into()),
+            message: message.into(),
+        };
+        match i.id {
+            Some(_) => report.errors.push(found),
+            None => report.warnings.push(found),
+        }
+    }
+}
+
 /// Validates a Ruleset against all game constraints and invariants.
 pub fn validate(rs: &Ruleset) -> Report {
     let mut report = Report::new();
@@ -311,6 +335,6 @@ pub fn validate(rs: &Ruleset) -> Report {
             });
         }
     }
-
+    check_materials(rs, &mut report);
     report
 }

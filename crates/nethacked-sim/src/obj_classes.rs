@@ -116,7 +116,7 @@ impl ObjClasses {
                         uname: None,
                         descr_idx: idx,
                         color: NO_COLOUR,
-                        material: Material::NoMaterial,
+                        material: def.material(),
                         tough: false,
                         prob: weight(def),
                         buy_seen: None,
@@ -325,11 +325,10 @@ impl SimulationWorld {
             .map_or(0, |i| i.erosion.max(i.obj.oeroded2))
     }
 
-    /// C `objects[].oc_material` of a definition's type, per game; a pack item
-    /// without a C id has `NoMaterial`.
+    /// C `objects[].oc_material` of a definition's type, per game.
     pub(crate) fn def_material(&self, def: &ItemDef) -> Material {
-        def.id
-            .map_or(Material::NoMaterial, |id| self.oc_material(id))
+        self.obj_index_of(def)
+            .map_or(Material::NoMaterial, |idx| self.oc_material_at(idx))
     }
 
     /// The item definition's C index: its C id's, or its row among the pack

@@ -84,7 +84,7 @@ impl SimulationWorld {
     // C: objclass.h is_crackable
     fn is_crackable(&self, obj: ItemId) -> bool {
         let class = self.arena.items[obj].class;
-        self.damageable(class, self.otyp(obj)).crackable
+        self.damageable(class, self.obj_idx(obj)).crackable
     }
 
     /// The breaking message; for glass armor `erode_obj` has its own.

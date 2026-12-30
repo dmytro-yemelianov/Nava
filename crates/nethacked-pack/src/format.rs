@@ -149,6 +149,9 @@ pub struct ItemPatch {
     pub wand_dir: Option<Option<WandDir>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub nutrition: Option<u32>,
+    /// C `oc_material`, of an item that the pack adds.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub material: Option<nethacked_data::items::Material>,
     /// C `oc_delay` override; explicit zero disables a base definition's delay.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub oc_delay: Option<u32>,

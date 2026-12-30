@@ -186,7 +186,7 @@ impl SimulationWorld {
         if !self.erosion_matters(w.oclass, otyp) {
             return;
         }
-        let damage = self.damageable(w.oclass, otyp);
+        let damage = self.damageable(w.oclass, self.obj_idx(w.otmp));
         let lucky = self.luck() >= 0 || w.wizard;
         let d = &w.d;
         let item = &mut self.arena.items[w.otmp];

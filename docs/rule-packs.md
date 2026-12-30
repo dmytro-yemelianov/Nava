@@ -156,6 +156,17 @@ name = "leather armor"
 cost = 2
 ```
 
+A new item names its `material` (C's `oc_material`): `Liquid`, `Wax`, `Veggy`, `Flesh`, `Paper`, `Cloth`, `Leather`, `Wood`, `Bone`, `DragonHide`, `Iron`, `Metal`, `Copper`, `Silver`, `Gold`, `Platinum`, `Mithril`, `Plastic`, `Glass`, `Gemstone` or `Mineral`. It decides what rusts, burns, rots or corrodes the item and who can eat it. Without it the item is built with a warning and none of that damages it.
+```toml
+[[item]]
+name = "moon blade"
+new = true
+class = "Weapon"
+material = "Iron"
+# and the other fields of a new item: weight, cost, damage_small, ...
+```
+The material of one of C's own items cannot be changed: validation refuses it.
+
 ### 4. `roles.toml`
 Contains a list of `[[role]]` tables. Roles cannot be added or removed in P1, only patched:
 ```toml
@@ -194,8 +205,9 @@ When a pack is validated (`nethacked-pack validate`) or built (`nethacked-pack b
    - `weight`: 0 to 10,000
    - `cost`: 0 to 1,000,000
    - `glyph`: single printable ASCII character
-6. **Unknown Fields**: Unknown fields in TOML files are rejected immediately with file and field diagnostics.
-7. **i18n Coverage**: Added entities without corresponding translations in present i18n files trigger warnings.
+6. **Materials**: `material` on one of C's items is an error; a new item without it is a warning.
+7. **Unknown Fields**: Unknown fields in TOML files are rejected immediately with file and field diagnostics.
+8. **i18n Coverage**: Added entities without corresponding translations in present i18n files trigger warnings.
 
 ---
 

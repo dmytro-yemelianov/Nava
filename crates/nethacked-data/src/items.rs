@@ -20,6 +20,7 @@ pub enum WandDir {
 /// C `enum obj_material_types` (objclass.h:12-35), with C's values, so
 /// objclass.h's ordered tests (`is_organic`, `is_metallic`) read as in C.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[repr(u8)]
 pub enum Material {
     NoMaterial = 0,
@@ -214,10 +215,10 @@ impl crate::ruleset::ItemDef {
     }
 
     /// C `objects[].oc_material` (objclass.h:82). A pack item without a C
-    /// kind has `NoMaterial`.
+    /// kind has the one its pack names, else `NoMaterial`.
     pub fn material(&self) -> Material {
-        self.id
-            .map_or(Material::NoMaterial, |id| ITEM_MATERIALS[id.index()])
+        let own = self.material.unwrap_or(Material::NoMaterial);
+        self.id.map_or(own, |id| ITEM_MATERIALS[id.index()])
     }
 }
 /// Look up an item archetype from the catalog table.

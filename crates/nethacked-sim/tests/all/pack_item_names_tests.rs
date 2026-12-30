@@ -4,6 +4,7 @@ use std::sync::Arc;
 
 use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_data::{ItemKindId as K, Material};
+use nethacked_sim::elements::ErodeType;
 use nethacked_sim::obj_classes::ObjClasses;
 use nethacked_sim::MonsterSpeciesId;
 use nethacked_sim::{ActionAst, Buc, Coord, EndHow, GameEvent, Killer, SimulationWorld, Tile};
@@ -22,9 +23,14 @@ const EAST: Coord = Coord::new_unchecked(11, 10);
 
 /// Adds to the rules of `w` a copy of `base` under `name`, called `uk`, as a pack does.
 fn add_item(w: &mut SimulationWorld, base: K, name: &str, uk: &str) {
+    add_item_of(w, base, name, uk, None);
+}
+
+fn add_item_of(w: &mut SimulationWorld, base: K, name: &str, uk: &str, material: Option<Material>) {
     let mut rules = (*w.ruleset).clone();
     let mut def = rules.item_by_id(base).unwrap().clone();
     (def.id, def.name, def.unique) = (None, name.into(), false);
+    def.material = material;
     rules.items.push(def);
     let names = rules.i18n.entry("uk".into()).or_default();
     names.insert(name.into(), uk.into());
@@ -101,19 +107,24 @@ fn a_packs_food_is_eaten_and_interrupted_in_ukrainian() {
 #[test]
 fn a_metallivore_eats_a_packs_ring_under_its_ukrainian_name() {
     let mut w = in_form(MonsterSpeciesId::ROCK_MOLE, (50, 50));
-    add_item(
-        &mut w,
-        K::RIN_ADORNMENT,
-        "ring of tides",
-        "каблучка припливів",
-    );
-    let (ring, index) = carry(&mut w, "ring of tides");
-    // a pack's row has no material yet; C's rings are metal for this test
-    let row = w.obj_idx(ring).unwrap();
-    w.set_oc_material_at(row, Material::Iron);
+    let (name, uk) = ("ring of tides", "каблучка припливів");
+    add_item_of(&mut w, K::RIN_ADORNMENT, name, uk, Some(Material::Iron));
+    let (ring, index) = carry(&mut w, name);
     let said = lines(&w.step_player_action(ActionAst::Eat(index)));
     assert!(!w.arena.items.contains_key(ring), "{said:?}");
     says(&said, "Каблучка припливів: смакота!", "ring of tides");
+}
+
+// C: objclass.h is_rustprone; trap.c erode_obj
+#[test]
+fn a_packs_iron_item_rusts_and_one_without_material_does_not() {
+    for (material, eroded) in [(Some(Material::Iron), 1), (None, 0)] {
+        let mut w = world();
+        add_item_of(&mut w, K::LONG_SWORD, "moon blade", "клинок", material);
+        let (blade, _) = carry(&mut w, "moon blade");
+        w.erode_obj(blade, None, ErodeType::Rust, 0, &mut Vec::new());
+        assert_eq!(w.arena.items[blade].erosion, eroded, "{material:?}");
+    }
 }
 
 // C: o_init.c dodiscovered

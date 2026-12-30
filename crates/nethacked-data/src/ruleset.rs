@@ -569,18 +569,9 @@ pub(crate) fn vanilla_starting_items(role: RoleId) -> Vec<StartingItem> {
         .collect()
 }
 
-fn build_vanilla_ruleset() -> Ruleset {
-    let manifest = PackManifest {
-        id: "vanilla".to_string(),
-        name: "Vanilla NetHack 3.6.1".to_string(),
-        version: env!("CARGO_PKG_VERSION").to_string(),
-        base: "".to_string(),
-        description: "Vanilla NetHack 3.6.1 ruleset".to_string(),
-    };
-
-    let monsters: Vec<MonsterDef> = BESTIARY.iter().map(MonsterDef::from).collect();
-
-    let items: Vec<ItemDef> = ITEM_CATALOG
+/// The items of C's catalog.
+fn vanilla_items() -> Vec<ItemDef> {
+    ITEM_CATALOG
         .iter()
         .map(|arch| {
             let armor = arch.armor_slot.map(|slot| ArmorDef {
@@ -606,11 +597,26 @@ fn build_vanilla_ruleset() -> Ruleset {
                 oc_delay: arch.oc_delay,
                 oprop: arch.oprop,
                 armor,
+                material: None,
                 generation_weight: arch.prob,
                 generation_weight_missing: false,
             }
         })
-        .collect();
+        .collect()
+}
+
+fn build_vanilla_ruleset() -> Ruleset {
+    let manifest = PackManifest {
+        id: "vanilla".to_string(),
+        name: "Vanilla NetHack 3.6.1".to_string(),
+        version: env!("CARGO_PKG_VERSION").to_string(),
+        base: "".to_string(),
+        description: "Vanilla NetHack 3.6.1 ruleset".to_string(),
+    };
+
+    let monsters: Vec<MonsterDef> = BESTIARY.iter().map(MonsterDef::from).collect();
+
+    let items = vanilla_items();
 
     let roles: Vec<RoleDef> = ROLES.iter().map(vanilla_role).collect();
 

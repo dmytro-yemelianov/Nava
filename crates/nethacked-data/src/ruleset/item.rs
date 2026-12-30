@@ -1,7 +1,7 @@
 //! The definition of an item archetype and its wire form.
 
 use super::ArmorDef;
-use crate::items::{ItemKindId, WandDir};
+use crate::items::{ItemKindId, Material, WandDir};
 use nethacked_types::ItemClass;
 use serde::{Deserialize, Serialize};
 
@@ -35,6 +35,10 @@ pub struct ItemDef {
     pub oprop: Option<crate::props::Prop>,
     /// Armor slot and C base AC (from `nethacked_core::ac` table); `None` for non-armor.
     pub armor: Option<ArmorDef>,
+    /// C `oc_material` of an item of a pack; absent for C's own items, whose
+    /// material is the catalog's.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub material: Option<Material>,
     /// Owned C oc_prob; custom definitions opt into content selection explicitly.
     #[serde(default)]
     pub generation_weight: u32,
@@ -79,6 +83,8 @@ struct ItemDefWire {
     pub oprop: Option<crate::props::Prop>,
     /// Armor slot and C base AC (from `nethacked_core::ac` table); `None` for non-armor.
     pub armor: Option<ArmorDef>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub material: Option<Material>,
     /// Owned C oc_prob; custom definitions opt into content selection explicitly.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub generation_weight: Option<u32>,
@@ -104,6 +110,7 @@ impl From<ItemDefWire> for ItemDef {
             oc_delay: w.oc_delay,
             oprop: w.oprop,
             armor: w.armor,
+            material: w.material,
             generation_weight: w.generation_weight.unwrap_or_default(),
             generation_weight_missing: w.generation_weight.is_none(),
         }
@@ -129,6 +136,7 @@ impl From<ItemDef> for ItemDefWire {
             oc_delay: d.oc_delay,
             oprop: d.oprop,
             armor: d.armor,
+            material: d.material,
             generation_weight: (!d.generation_weight_missing || d.generation_weight != 0)
                 .then_some(d.generation_weight),
         }
