@@ -75,7 +75,12 @@ impl Messages {
                 cap_the(&gold),
                 vtense(Some(&gold), "miss")
             ),
-            Locale::Uk => format!("{}: повз ціль ({target}).", capitalize_first(&gold)),
+            Locale::Uk => format!(
+                "{} не {} в {}.",
+                capitalize_first(&gold),
+                crate::many(&gold, "влучає", "влучають"),
+                crate::acc(target)
+            ),
         }
     }
 

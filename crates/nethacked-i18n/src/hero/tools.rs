@@ -246,8 +246,16 @@ impl Messages {
         match (locale, known) {
             (Locale::En, true) => format!("{who} empty."),
             (Locale::En, false) => format!("{who} to be empty."),
-            (Locale::Uk, true) => format!("Порожньо: {who}."),
-            (Locale::Uk, false) => format!("Здається, порожньо: {who}."),
+            (Locale::Uk, true) => format!(
+                "{} {}.",
+                crate::capitalize_first(who),
+                crate::gendered(who, ["порожній", "порожня", "порожнє", "порожні"])
+            ),
+            (Locale::Uk, false) => format!(
+                "{}, здається, {}.",
+                crate::capitalize_first(who),
+                crate::gendered(who, ["порожній", "порожня", "порожнє", "порожні"])
+            ),
         }
     }
 
@@ -269,7 +277,10 @@ impl Messages {
                 let one = if one { "one of " } else { "" };
                 format!("A sharp crack shatters {one}{what}.")
             }
-            Locale::Uk => format!("Різкий тріск, і на друзки розлітається: {what}."),
+            Locale::Uk => format!(
+                "Різкий тріск, і {what} {} на друзки.",
+                crate::many(what, "розлітається", "розлітаються")
+            ),
         }
     }
 
@@ -279,8 +290,16 @@ impl Messages {
         match (locale, polished) {
             (Locale::En, true) => format!("{who} a little more polished now."),
             (Locale::En, false) => format!("{who} a little wetter now."),
-            (Locale::Uk, true) => format!("Тепер блищить трохи краще: {who}."),
-            (Locale::Uk, false) => format!("Тепер трохи мокріше: {who}."),
+            (Locale::Uk, true) => format!(
+                "{} тепер {} трохи краще.",
+                crate::capitalize_first(who),
+                crate::many(who, "блищить", "блищать")
+            ),
+            (Locale::Uk, false) => format!(
+                "{} тепер трохи {}.",
+                crate::capitalize_first(who),
+                crate::gendered(who, ["мокріший", "мокріша", "мокріше", "мокріші"])
+            ),
         }
     }
 

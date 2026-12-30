@@ -88,26 +88,6 @@ fn seen(n: u8, en: &str, uk: (&str, &str), locale: Locale) -> String {
     }
 }
 
-/// A shop by the name of C's `shtypes[]` (`annotation`, or `name`).
-fn shop_uk(shop: &str) -> &str {
-    match shop {
-        "untended shop" => "крамниця без нагляду",
-        "general store" => "крамниця всякої всячини",
-        "armor shop" => "крамниця обладунків",
-        "scroll shop" => "крамниця сувоїв",
-        "potion shop" => "крамниця зілля",
-        "weapon shop" => "крамниця зброї",
-        "food shop" => "крамниця їжі",
-        "ring shop" => "крамниця перснів",
-        "wand shop" => "крамниця жезлів",
-        "tool shop" => "крамниця знарядь",
-        "bookstore" => "книгарня",
-        "vegetarian food shop" => "крамниця вегетаріанської їжі",
-        "lighting shop" => "крамниця світильників",
-        _ => "крамниця?",
-    }
-}
-
 impl Messages {
     /// C `print_mapseen`: the heading of a dungeon, "%s:" alone (`levels`
     /// `None`), "%s: levels %d to %d", or "%d up to %d" in one that builds up.
@@ -159,7 +139,7 @@ impl Messages {
         match f.nshop {
             0 => {}
             1 if en => parts.push(an(f.shop)),
-            1 => parts.push(shop_uk(f.shop).to_owned()),
+            1 => parts.push(crate::monster_lines::shk::shops::shop_nom(f.shop).to_owned()),
             n => parts.push(seen(n, "shop", ("крамниця", "крамниць"), locale)),
         }
         let temple = |n| seen(n, "temple", ("храм", "храмів"), locale);
@@ -174,8 +154,8 @@ impl Messages {
         parts.extend(holy.map(|holy| match f.god {
             Some(god) if en => format!("{holy} to {god}"),
             Some(god) => {
-                let god = drawn_god_uk(god, Case::Nominative);
-                format!("{holy} (бог: {god})")
+                let god = drawn_god_uk(god, Case::Genitive);
+                format!("{holy} {god}")
             }
             None => holy,
         }));
@@ -301,4 +281,13 @@ impl Messages {
         };
         format!(", {uk}")
     }
+}
+
+/// C `domove`'s trap the hero cannot move out of, "не може вибратися з ...".
+pub(super) fn out_of(trap: &str) -> String {
+    let what = ["that ", "an ", "a "]
+        .iter()
+        .find_map(|a| trap.strip_prefix(a));
+    let what = crate::t_explain(what.unwrap_or(trap), Locale::Uk);
+    format!("не може вибратися з {}.", crate::gnt(what))
 }

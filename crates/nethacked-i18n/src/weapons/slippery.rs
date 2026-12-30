@@ -68,7 +68,12 @@ impl Messages {
                     (Some(RingHand::Right), "hand") => "правої ",
                     _ => "",
                 };
-                format!("З {which}{} {also}вислизає: {}.", from_uk(s.hand), s.what)
+                format!(
+                    "{} {also}{} з {which}{}.",
+                    crate::capitalize_first(s.what),
+                    crate::many(s.what, "вислизає", "вислизають"),
+                    from_uk(s.hand)
+                )
             }
         }
     }

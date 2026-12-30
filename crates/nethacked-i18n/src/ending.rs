@@ -363,6 +363,36 @@ impl Messages {
     }
 
     /// C `dungeon.lua` names by dungeon number (`svd.dungeons[].dname`).
+    pub fn dungeon_name_in(dnum: i32) -> &'static str {
+        const UK: [&str; 9] = [
+            "Підземеллі Загибелі",
+            "Геєнні",
+            "Гном'ячих Копальнях",
+            "Завданні Героя",
+            "Сокобані",
+            "Форті Лудіос",
+            "Вежі Влада",
+            "Стихійних Планах",
+            "Навчанні",
+        ];
+        let at = usize::try_from(dnum).ok().and_then(|i| UK.get(i));
+        at.copied().unwrap_or(UK[0])
+    }
+
+    /// A branch's Ukrainian name after "до": the genitive.
+    pub fn dungeon_name_of(name: &str) -> &str {
+        match name {
+            "Геєнна" => "Геєнни",
+            "Гном'ячі Копальні" => "Гном'ячих Копалень",
+            "Сокобан" => "Сокобана",
+            "Форт Лудіос" => "Форту Лудіос",
+            "Вежа Влада" => "Вежі Влада",
+            "Стихійні Плани" => "Стихійних Планів",
+            "Астральний План" => "Астрального Плану",
+            other => other,
+        }
+    }
+
     pub fn dungeon_name(dnum: i32, locale: Locale) -> &'static str {
         const EN: [&str; 9] = [
             "The Dungeons of Doom",

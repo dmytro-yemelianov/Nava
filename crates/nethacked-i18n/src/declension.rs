@@ -4,9 +4,10 @@
 //! word before it that does not agree with it, stays whole.
 
 mod lexicon;
+mod state;
 
 use crate::imagined::{adjective, Case, UkGender};
-use lexicon::{entries, Entry};
+use lexicon::{entries, plurals, Entry};
 
 /// The pronouns that stand where a name does: nom,gen,dat,acc,ins,loc.
 const PRONOUNS: &[[&str; 6]] = &[
@@ -65,6 +66,24 @@ pub fn yours(phrase: &str, case: Case) -> String {
     decline(&format!("{possessive} {phrase}"), case)
 }
 
+/// The word that agrees in number with `name`.
+pub(crate) fn many<'a>(name: &str, one: &'a str, several: &'a str) -> &'a str {
+    match gender_of(name) {
+        Some(UkGender::Plural) => several,
+        _ => one,
+    }
+}
+
+/// The word that agrees with `name`: masculine, feminine, neuter, plural.
+pub(crate) fn gendered<'a>(name: &str, [m, f, n, pl]: [&'a str; 4]) -> &'a str {
+    match gender_of(name) {
+        Some(UkGender::Feminine) => f,
+        Some(UkGender::Neuter) => n,
+        Some(UkGender::Plural) => pl,
+        _ => m,
+    }
+}
+
 /// The accusative, for a line's object.
 pub(crate) fn acc(name: impl AsRef<str>) -> String {
     decline(name.as_ref(), Case::Accusative)
@@ -120,7 +139,10 @@ pub fn counted(n: u64, phrase: &str) -> String {
 
 /// What a name's head noun makes the words about it agree with.
 pub fn gender_of(phrase: &str) -> Option<UkGender> {
-    parse(phrase).map(|p| p.entry.gender)
+    parse(phrase).map(|p| match p.many {
+        true => UkGender::Plural,
+        false => p.entry.gender,
+    })
 }
 
 /// Whether the head of `phrase` has its forms.
@@ -140,6 +162,8 @@ struct Parsed<'a> {
     end: usize,
     tail: &'a str,
     entry: &'static Entry,
+    /// The head stands in the plural, as a stack's does.
+    many: bool,
 }
 
 /// The longest known head, at the first word it can begin at.
@@ -149,18 +173,24 @@ fn parse(phrase: &str) -> Option<Parsed<'_>> {
         for end in (at + 1..=words.len().min(at + 4)).rev() {
             let joined = words[at..end].join(" ");
             let head = joined.trim_end_matches([',', '.', '!', '?', ':', ';', '…']);
-            let Some(entry) = entries().get(&head.to_lowercase()) else {
-                continue;
-            };
+            let lower = head.to_lowercase();
             let tail = &words[end - 1][words[end - 1].len() - (joined.len() - head.len())..];
-            let agrees = |w: &&str| modifier(w, entry.gender, Case::Nominative, false).is_some();
-            if words[..at].iter().all(agrees) {
+            // as one of a kind, else as a stack, whose words are plural too
+            let single = entries().get(&lower).map(|e| (e, false));
+            let stack = plurals().get(&lower).map(|e| (*e, true));
+            let found = single.into_iter().chain(stack).find(|&(entry, many)| {
+                let worn = if many { UkGender::Plural } else { entry.gender };
+                let agrees = |w: &&str| modifier(w, worn, Case::Nominative, many).is_some();
+                words[..at].iter().all(agrees)
+            });
+            if let Some((entry, many)) = found {
                 return Some(Parsed {
                     words,
                     at,
                     end,
                     tail,
                     entry,
+                    many,
                 });
             }
         }
@@ -171,12 +201,18 @@ fn parse(phrase: &str) -> Option<Parsed<'_>> {
 impl Parsed<'_> {
     fn say(&self, case: Case, plural: bool) -> Option<String> {
         let entry = self.entry;
-        let plural = plural || entry.gender == UkGender::Plural;
+        let plural = plural || self.many || entry.gender == UkGender::Plural;
         let gender = match plural {
             true => UkGender::Plural,
             false => entry.gender,
         };
         let head = entry.form(case, plural)?;
+        // the gender the words as written agree with
+        let worn = if self.many {
+            UkGender::Plural
+        } else {
+            entry.gender
+        };
         let living = entry.animate && matches!(gender, UkGender::Masculine | UkGender::Plural);
         let said = case;
         let case = match case {
@@ -190,10 +226,13 @@ impl Parsed<'_> {
             } else {
                 case
             };
-            out.push(modifier(word, entry.gender, case, plural)?);
+            out.push(modifier(word, worn, case, plural)?);
         }
         out.push(like(self.words[self.at], head) + self.tail);
-        out.extend(self.words[self.end..].iter().map(|w| w.to_string()));
+        let mut states = state::Marks::default();
+        for word in &self.words[self.end..] {
+            out.push(states.said(word, |w| modifier(w, worn, case, plural)));
+        }
         Some(out.join(" "))
     }
 }
@@ -202,7 +241,11 @@ impl Parsed<'_> {
 fn like(model: &str, form: &str) -> String {
     match model.chars().next().is_some_and(char::is_uppercase) {
         true => crate::capitalize_first(form),
-        false => form.into(),
+        false => {
+            let mut rest = form.chars();
+            let first = rest.next().into_iter().flat_map(char::to_lowercase);
+            first.chain(rest).collect()
+        }
     }
 }
 
@@ -232,7 +275,8 @@ fn modifier(word: &str, gender: UkGender, case: Case, plural: bool) -> Option<St
 
 /// The stems of the soft adjectives: their other genders end like hard ones
 /// but for the softness.
-const SOFT: [&str; 9] = [
+const SOFT: [&str; 10] = [
+    "домашн",
     "син",
     "порожн",
     "верхн",

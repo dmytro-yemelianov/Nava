@@ -49,7 +49,10 @@ impl Messages {
         match locale {
             Locale::En => format!("As you open the bottle, an enormous {what} emerges!"),
             Locale::Uk => {
-                format!("Щойно ви відкорковуєте пляшку, із неї виходить щось величезне: {what}!")
+                format!(
+                    "Щойно ви відкорковуєте пляшку, із неї виходить {} {what}!",
+                    crate::declension::agreeing("величезний", &what, false)
+                )
             }
         }
     }

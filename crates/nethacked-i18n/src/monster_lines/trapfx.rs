@@ -78,8 +78,8 @@ impl Messages {
                 a_your(madeby_u)
             ),
             Locale::Uk => format!(
-                "Потоки повітря тягнуть вас униз: {}!",
-                t_explain(trap, locale)
+                "Потоки повітря тягнуть вас униз, у {}!",
+                crate::acc(t_explain(trap, locale))
             ),
         }
     }
@@ -97,7 +97,7 @@ impl Messages {
     pub fn escape_trap(owner: (bool, bool), trap: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You escape {} {trap}.", owner_of(owner)),
-            Locale::Uk => format!("Ви уникаєте пастки: {}.", t_explain(trap, locale)),
+            Locale::Uk => format!("Ви уникаєте {}.", crate::gnt(t_explain(trap, locale))),
         }
     }
 
@@ -181,7 +181,11 @@ impl Messages {
     pub fn does_not_protect_you(hat: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{hat} does not protect you."),
-            Locale::Uk => format!("Вас не захищає: {hat}."),
+            Locale::Uk => format!(
+                "{} вас не {}.",
+                crate::capitalize_first(hat),
+                crate::many(hat, "захищає", "захищають")
+            ),
         }
     }
 
@@ -312,7 +316,11 @@ impl Messages {
     pub fn boots_protect_leg(boots: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{boots} protects your leg."),
-            Locale::Uk => format!("Вашу ногу захищає взуття: {boots}."),
+            Locale::Uk => format!(
+                "{} {} вашу ногу.",
+                crate::capitalize_first(boots),
+                crate::many(boots, "захищає", "захищають")
+            ),
         }
     }
 
@@ -388,7 +396,11 @@ impl Messages {
     pub fn boots_warp(boots: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{boots} warps strangely."),
-            Locale::Uk => format!("Дивно викривляється: {boots}."),
+            Locale::Uk => format!(
+                "{} дивно {}.",
+                crate::capitalize_first(boots),
+                crate::many(boots, "викривляється", "викривляються")
+            ),
         }
     }
 
@@ -426,7 +438,10 @@ impl Messages {
     pub fn mon_pulls_free_of(who: &str, trap: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{who} pulls free of the {trap}."),
-            Locale::Uk => format!("{who} вивільняється: {}.", t_explain(trap, locale)),
+            Locale::Uk => format!(
+                "{who} вивільняється з {}.",
+                crate::gnt(t_explain(trap, locale))
+            ),
         }
     }
 
@@ -447,7 +462,7 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} {verb} into a {trap}!"),
-            Locale::Uk => format!("{who} {verb} сюди: {}!", t_explain(trap, locale)),
+            Locale::Uk => format!("{who} {verb} у {}!", crate::acc(t_explain(trap, locale))),
         }
     }
 

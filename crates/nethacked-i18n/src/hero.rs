@@ -324,6 +324,12 @@ impl Messages {
     pub fn ability_feel(word: &str, less: bool, locale: Locale) -> String {
         let uk = ABILITY_WORDS.iter().find(|(en, _)| *en == word);
         match (locale, less, uk) {
+            (Locale::Uk, false, _) if word == "stealthy" => {
+                "Ви відчуваєте, що ступаєте нечутно!".into()
+            }
+            (Locale::Uk, true, _) if word == "stealthy" => {
+                "Ви відчуваєте, що ступаєте вже не так нечутно!".into()
+            }
             (Locale::Uk, false, Some((_, uk))) => format!("Ви почуваєтеся {uk}!"),
             (Locale::Uk, true, Some((_, uk))) => format!("Ви почуваєтеся менш {uk}!"),
             (_, false, _) => format!("You feel {word}!"),

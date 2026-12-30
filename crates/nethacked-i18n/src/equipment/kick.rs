@@ -299,7 +299,10 @@ impl Messages {
     pub fn fruit_falls(fruit: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Some {fruit} fall from the tree!"),
-            Locale::Uk => format!("З дерева падає: {fruit}!"),
+            Locale::Uk => format!(
+                "З дерева падають {}!",
+                crate::declension::counted_form(2, fruit)
+            ),
         }
     }
 
@@ -307,7 +310,15 @@ impl Messages {
     pub fn fruit_caught(cnt: i64, fruit: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{cnt} {fruit} got caught in the branches."),
-            Locale::Uk => format!("Застрягло в гілках: {fruit}, {cnt} шт."),
+            Locale::Uk => {
+                let n = cnt.unsigned_abs();
+                let stuck = match (n % 10, n % 100) {
+                    (_, 11..=14) => "застрягло",
+                    (2..=4, _) => "застрягли",
+                    _ => "застрягло",
+                };
+                format!("У гілках {stuck} {}.", crate::declension::counted(n, fruit))
+            }
         }
     }
 
@@ -360,8 +371,16 @@ impl Messages {
             (Locale::En, false) => {
                 format!("{} {}n't come loose.", cap_the(obj), otense(plural, "do"))
             }
-            (Locale::Uk, true) => format!("Вивільняється: {obj}."),
-            (Locale::Uk, false) => format!("Не піддається: {obj}."),
+            (Locale::Uk, true) => format!(
+                "{} {}.",
+                crate::capitalize_first(obj),
+                crate::many(obj, "вивільняється", "вивільняються")
+            ),
+            (Locale::Uk, false) => format!(
+                "{} не {}.",
+                crate::capitalize_first(obj),
+                crate::many(obj, "піддається", "піддаються")
+            ),
         }
     }
 
@@ -373,7 +392,12 @@ impl Messages {
                 "Whee!  {obj} {} across the {surface}.",
                 otense(plural, "slide")
             ),
-            Locale::Uk => format!("Ух! Ковзає по {}: {obj}.", surface_uk(surface)),
+            Locale::Uk => format!(
+                "Ух! {} {} по {}.",
+                crate::capitalize_first(obj),
+                crate::many(obj, "ковзає", "ковзають"),
+                surface_uk(surface)
+            ),
         }
     }
 
@@ -381,7 +405,11 @@ impl Messages {
     pub fn stuck_in_web(yname2: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{yname2} gets stuck in a web!"),
-            Locale::Uk => format!("Застрягає в павутині: {yname2}!"),
+            Locale::Uk => format!(
+                "{} {} в павутині!",
+                crate::capitalize_first(yname2),
+                crate::many(yname2, "застрягає", "застрягають")
+            ),
         }
     }
 

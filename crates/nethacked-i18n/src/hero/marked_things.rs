@@ -71,7 +71,7 @@ impl Messages {
     pub fn nothing_to_read_on(hat: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You can't find anything to read on this {hat}."),
-            Locale::Uk => format!("Ви не знаходите, що тут читати: {hat}."),
+            Locale::Uk => format!("На {} нема чого читати.", crate::loc_(hat)),
         }
     }
 
@@ -113,7 +113,7 @@ impl Messages {
     pub fn has_no_label(can: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("This {can} has no label."),
-            Locale::Uk => format!("Етикетки немає: {can}."),
+            Locale::Uk => format!("На {} немає етикетки.", crate::loc_(can)),
         }
     }
 

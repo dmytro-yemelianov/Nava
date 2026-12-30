@@ -92,7 +92,7 @@ impl Messages {
     pub fn trapped_in_the(what: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You are trapped in the {what}."),
-            Locale::Uk => format!("Ви застрягли: {}.", trap_uk(what)),
+            Locale::Uk => format!("Ви застрягли в {}.", crate::loc_(trap_uk(what))),
         }
     }
 

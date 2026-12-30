@@ -222,7 +222,10 @@ pub(crate) fn whip_killer_uk(name: &str) -> Option<String> {
     let own = ["killed himself with his ", "killed herself with her "];
     let tool = own.iter().find_map(|own| name.strip_prefix(own))?;
     Some(format!(
-        "вбиває себе власним предметом: {}",
-        t_item(tool, Locale::Uk)
+        "вбиває себе {}",
+        crate::declension::decline(
+            &format!("власний {}", t_item(tool, Locale::Uk)),
+            crate::imagined::Case::Instrumental
+        )
     ))
 }

@@ -75,7 +75,10 @@ impl Messages {
     pub fn dungeon_branch(way: BranchWay, to: &str, depth: i32, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{} to {to}: {depth}", way.text(locale)),
-            Locale::Uk => format!("{} до: {to}: {depth}", way.text(locale)),
+            Locale::Uk => {
+                let to = Messages::dungeon_name_of(to);
+                format!("{} до {to}: {depth}", way.text(locale))
+            }
         }
     }
 
@@ -99,7 +102,10 @@ impl Messages {
     pub fn floating_branch(way: BranchWay, to: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("   {} to {to}", way.text(locale)),
-            Locale::Uk => format!("   {} до: {to}", way.text(locale)),
+            Locale::Uk => {
+                let to = Messages::dungeon_name_of(to);
+                format!("   {} до {to}", way.text(locale))
+            }
         }
     }
 

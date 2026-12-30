@@ -1,7 +1,7 @@
 //! What an angry god says and sends (pray.c `god_zaps_you`, `angrygods`, `desecrate_altar`,
 //! `altar_wrath`).
 
-use crate::imagined::{god_in, Case};
+use crate::imagined::{god_in, of_god, Case};
 use crate::monnam::{mon_nam, monnam_cap, MonsterView};
 use crate::{Locale, Messages};
 
@@ -153,7 +153,7 @@ impl Messages {
         let god = &god_in(god, Case::Nominative, locale);
         match locale {
             Locale::En => format!("{god} is not deterred..."),
-            Locale::Uk => format!("{god} на цьому не спиняється..."),
+            Locale::Uk => format!("{} на цьому не спиняється...", crate::capitalize_first(god)),
         }
     }
 
@@ -169,11 +169,13 @@ impl Messages {
 
     /// C `angrygods` cases 0 and 1.
     pub fn god_is_displeased(god: &str, hallucinating: bool, locale: Locale) -> String {
+        let angry = ["невдоволений", "невдоволена", "невдоволене", "невдоволені"];
+        let angry = of_god(god, angry);
         let god = &god_in(god, Case::Nominative, locale);
         match (locale, hallucinating) {
             (Locale::En, false) => format!("You feel that {god} is displeased."),
             (Locale::En, true) => format!("You feel that {god} is bummed."),
-            (Locale::Uk, false) => format!("Ви відчуваєте, що {god} невдоволено."),
+            (Locale::Uk, false) => format!("Ви відчуваєте, що {god} {angry}."),
             (Locale::Uk, true) => format!("Ви відчуваєте, що {god} в печалі."),
         }
     }
@@ -237,7 +239,7 @@ impl Messages {
             }
             (Locale::Uk, false) => format!("Голос (невже це {god}?) шепоче:"),
             (Locale::Uk, true) => {
-                format!("Попри глухоту, ви, здається, чуєте слова божества {god}:")
+                format!("Попри глухоту, ви, здається, чуєте, як каже {god}:")
             }
         }
     }

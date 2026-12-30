@@ -6,7 +6,9 @@ use nethacked_types::Locale;
 use serde::{Deserialize, Serialize};
 
 use crate::capitalize_first;
+use crate::declension::yours;
 use crate::grammar::an;
+use crate::imagined::Case;
 use crate::Messages;
 
 /// C `lock_action()`: what the hero does to the lock.
@@ -166,10 +168,7 @@ impl Messages {
     pub fn box_destroyed(the_box: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("In fact, you've totally destroyed {the_box}."),
-            Locale::Uk => format!(
-                "Насправді ви вщент розтрощили: {the_box}.",
-                the_box = crate::acc(the_box)
-            ),
+            Locale::Uk => format!("Насправді ви вщент розтрощили {}.", crate::acc(the_box)),
         }
     }
 
@@ -206,7 +205,7 @@ impl Messages {
                     Material::Wood => "розтрощено на тріски",
                     _ => "знищено",
                 };
-                format!("{}: {how}!", capitalize_first(thing))
+                format!("{} {how}!", capitalize_first(&crate::acc(thing)))
             }
         }
     }
@@ -234,8 +233,17 @@ impl Messages {
         match (locale, one_of) {
             (Locale::En, true) => format!("One of your {weapon} broke!"),
             (Locale::En, false) => format!("Your {weapon} broke!"),
-            (Locale::Uk, true) => format!("Одне з вашого зламалося: {weapon}!"),
-            (Locale::Uk, false) => format!("У вас зламалося: {weapon}!"),
+            (Locale::Uk, true) => format!(
+                "{} ваш{} {}!",
+                crate::gendered(weapon, ["Один", "Одна", "Одне", "Одні"]),
+                crate::gendered(weapon, [" {w}", "а {w}", "е {w}", "і {w}"]).replace("{w}", weapon),
+                crate::gendered(weapon, ["зламався", "зламалася", "зламалося", "зламалися"]),
+            ),
+            (Locale::Uk, false) => format!(
+                "{} {}!",
+                crate::capitalize_first(&yours(weapon, Case::Nominative)),
+                crate::gendered(weapon, ["зламався", "зламалася", "зламалося", "зламалися"]),
+            ),
         }
     }
 

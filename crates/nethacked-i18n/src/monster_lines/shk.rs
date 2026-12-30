@@ -6,6 +6,7 @@ mod damage; // shk_fixes_damage, repair_damage and watch_dig
 mod enter; // u_entered_shop and hack.c's check_special_room
 mod moves; // shk_move, pick_pick, block_door and block_entry
 mod pay_damage; // pay_for_damage, shopdig and impact_drop
+pub(super) mod shops; // shknam.c shtypes[] in Ukrainian
 mod talk; // shk_chat, price_quote, shk_embellish, getcad and cad
 
 use nethacked_types::Locale;

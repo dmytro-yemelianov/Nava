@@ -1,7 +1,7 @@
 //! The end of the game (M6c card E1): the guardian angel of the Astral Plane (minion.c) and the
 //! offering of the Amulet (pray.c).
 
-use crate::imagined::{god_in, Case};
+use crate::imagined::{drawn_god_uk, god_in, Case};
 use nethacked_types::Locale;
 
 use crate::{capitalize_first, Messages};
@@ -171,11 +171,11 @@ impl Messages {
 // C: pray.c offer_real_amulet, fry_by_god
 impl Messages {
     pub fn offer_amulet_to(god: &str, locale: Locale) -> String {
-        let god = &god_in(god, Case::Nominative, locale);
+        let god = &god_in(god, Case::Dative, locale);
         tr(
             locale,
             format!("You offer the Amulet of Yendor to {god}..."),
-            format!("Ви підносите Амулет Єндора божеству {god}..."),
+            format!("Ви підносите Амулет Єндора {god}..."),
         )
     }
 
@@ -189,14 +189,14 @@ impl Messages {
 
     /// Moloch keeps the hero's god down and kills her: two lines.
     pub fn moloch_shrugs(god: &str, locale: Locale) -> [String; 2] {
-        let god = &god_in(god, Case::Nominative, locale);
+        let god = &god_in(god, Case::Instrumental, locale);
         match locale {
             Locale::En => [
                 format!("Moloch shrugs and retains dominion over {god},"),
                 "then mercilessly snuffs out your life.".into(),
             ],
             Locale::Uk => [
-                format!("Молох знизує плечима і зберігає владу над божеством {god},"),
+                format!("Молох знизує плечима і зберігає владу над {god},"),
                 "а тоді безжально гасить ваше життя.".into(),
             ],
         }
@@ -235,9 +235,19 @@ impl Messages {
                 format!("Fortunately, {other} permits you to live..."),
             ],
             Locale::Uk => [
-                format!("Божество {other} приймає ваш дар і здобуває владу над божеством {own}..."),
-                format!("Божество {own} лютує..."),
-                format!("На щастя, божество {other} дозволяє вам жити..."),
+                format!(
+                    "{} приймає ваш дар і здобуває владу над {}...",
+                    capitalize_first(&drawn_god_uk(other, Case::Nominative)),
+                    drawn_god_uk(own, Case::Instrumental)
+                ),
+                format!(
+                    "{} лютує...",
+                    capitalize_first(&drawn_god_uk(own, Case::Nominative))
+                ),
+                format!(
+                    "На щастя, {} дозволяє вам жити...",
+                    drawn_god_uk(other, Case::Nominative)
+                ),
             ],
         }
     }

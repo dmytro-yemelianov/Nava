@@ -94,7 +94,14 @@ impl Messages {
     /// `doengrave`'s name of her fingers: "your fingertip".
     pub fn your_fingertip(finger: &str, locale: Locale) -> String {
         let uk = crate::imagined::your_part_uk(finger);
-        let uk = uk.unwrap_or_else(|| "ваш кінчик пальця".into());
+        // Ukrainian writes with "the fingertip": the possessive says nothing
+        let uk = uk.map_or_else(
+            || "кінчик пальця".into(),
+            |yours| {
+                let bare = yours.split_once(' ').map(|(_, part)| part.to_owned());
+                bare.unwrap_or(yours)
+            },
+        );
         tr(locale, format!("your {finger}"), uk)
     }
 
@@ -253,7 +260,7 @@ impl Messages {
     pub fn nowhere_with_your_dust(frosted: bool, locale: Locale) -> String {
         let (en, uk) = match frosted {
             true => ("frost", "на інеї"),
-            false => ("dust", "у пилу"),
+            false => ("dust", "в пилу"),
         };
         tr(
             locale,
@@ -267,7 +274,7 @@ impl Messages {
     pub fn wipe_out_the_message(script: Script, frosted: bool, locale: Locale) -> String {
         let (en, uk) = match (script, frosted) {
             (Script::Dust, true) => ("written in the frost", "на інеї"),
-            (Script::Dust, false) => ("written in the dust", "у пилу"),
+            (Script::Dust, false) => ("written in the dust", "в пилу"),
             (Script::Blood, _) => ("scrawled in blood", "кров'ю"),
             _ => ("written", "маркером"),
         };

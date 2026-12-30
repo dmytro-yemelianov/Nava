@@ -63,7 +63,7 @@ impl PowerLine {
             Self::YouShriek => ("You shriek.", "Ви верещите."),
             Self::SoundInRock => ("Unfortunately sound does not carry well through rock.", "На жаль, крізь камінь звук розходиться погано."),
             Self::PurelyReflexive => ("Any special ability you may have is purely reflexive.", "Якщо ви й маєте особливу здатність, вона діє лише сама собою."),
-            Self::NoAbility => ("You don't have a special ability in your normal form!", "У своїй звичайній подобі ви не маєте особливих здатностей!"),
+            Self::NoAbility => ("You don't have a special ability in your normal form!", "У своїй звичайній подобі ви не маєте особливих здібностей!"),
             Self::CantBreathe => ("You can't breathe.  Sorry.", "Ви не можете дихати.  Шкода."),
             Self::NoEnergyToBreathe => ("You don't have enough energy to breathe!", "Вам бракує енергії, щоб дихнути!"),
             Self::NotChained => ("You are not chained to anything!", "Ви ні до чого не прикуті!"),
@@ -158,11 +158,11 @@ impl Hiding {
 
     fn uk(&self) -> String {
         match self {
-            Self::Mimicking(what) => format!("вдаєте предмет: {what}"),
+            Self::Mimicking(what) => format!("вдаєте {}", crate::acc(what)),
             Self::MimickingSomething => "вдаєте щось інше".into(),
             Self::MimickingSomeone => "вдаєте когось іншого".into(),
             Self::InWater(_) => "ховаєтеся у воді".into(),
-            Self::Underneath(what) => format!("ховаєтеся під предметом: {what}"),
+            Self::Underneath(what) => format!("ховаєтеся під {}", crate::ins(what)),
             Self::OnCeiling(_) => "ховаєтеся вгорі".into(),
             Self::OnSurface(what) => format!("ховаєтеся на {}", surface_uk(what)),
             Self::InPit { spiked: true } => "ховаєтеся в ямі з шипами".into(),
@@ -264,7 +264,7 @@ impl Messages {
         };
         match locale {
             Locale::En => format!("You lock in on {} {en}.", s_suffix(&whom)),
-            Locale::Uk => format!("Ви дотягуєтеся до {uk}: {whom}."),
+            Locale::Uk => format!("Ви дотягуєтеся до {uk} {}.", crate::gnt(&whom)),
         }
     }
 
@@ -393,7 +393,10 @@ impl Messages {
     pub fn you_transform_into(form: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You transform into {}.", an(form)),
-            Locale::Uk => format!("Ви перетворюєтеся: {}.", t_monster(form, locale)),
+            Locale::Uk => format!(
+                "Ви перетворюєтеся на {}.",
+                crate::acc(t_monster(form, locale))
+            ),
         }
     }
 }

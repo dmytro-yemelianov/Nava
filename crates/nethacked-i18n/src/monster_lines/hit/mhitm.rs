@@ -111,7 +111,7 @@ impl Messages {
             (Locale::En, false) => format!("{who} misses {whom}."),
             (Locale::En, true) => format!("{who} pretends to be friendly to {whom}."),
             (Locale::Uk, false) => {
-                format!("{who} промахується повз {whom}.", whom = crate::acc(whom))
+                format!("{who} не влучає в {whom}.", whom = crate::acc(whom))
             }
             (Locale::Uk, true) => {
                 format!("{who} вдає з себе друга {whom}.", whom = crate::gnt(whom))
@@ -156,17 +156,17 @@ impl Messages {
                 format!("{who} {verb} {whom} {how}.")
             }
             Locale::Uk => {
-                let verb = if sees {
-                    "усміхається"
+                let said = if sees {
+                    format!("усміхається {}", crate::dat(whom))
                 } else {
-                    "розмовляє з"
+                    format!("розмовляє з {}", crate::ins(whom))
                 };
                 let how = if engagingly {
                     "привабливо"
                 } else {
                     "спокусливо"
                 };
-                format!("{who} {how} {verb}: {whom}.")
+                format!("{who} {how} {said}.")
             }
         }
     }
@@ -179,7 +179,14 @@ impl Messages {
                 format!("{} {} {whom}.", s_suffix(who), verb.en())
             }
             Locale::En => format!("{who} {} {whom}.", verb.en()),
-            Locale::Uk => format!("{who} {}: {whom}.", verb.uk()),
+            Locale::Uk => {
+                let said = match verb {
+                    MmVerb::Touches => format!("торкається {}", crate::gnt(whom)),
+                    MmVerb::Tentacles => format!("б'є щупальцями {}", crate::acc(whom)),
+                    _ => format!("{} {}", verb.uk(), crate::acc(whom)),
+                };
+                format!("{who} {said}.")
+            }
         }
     }
 
@@ -238,9 +245,10 @@ impl Messages {
                 )
             }
             Locale::Uk => {
-                let one_of = if one_of { "одним із: " } else { "" };
+                let _ = one_of;
                 format!(
-                    "{who} {verb} {one_of}{obj} на {whom}.",
+                    "{who} {verb} {} на {whom}.",
+                    crate::ins(obj),
                     whom = crate::acc(whom)
                 )
             }

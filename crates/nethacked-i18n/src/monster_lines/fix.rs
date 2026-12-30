@@ -151,11 +151,11 @@ impl Messages {
             (Locale::En, true) => format!("Startled, {who} drops {} as it revives!", an(cname)),
             (Locale::En, false) => format!("Startled, {who} drops {} as it disappears!", an(cname)),
             (Locale::Uk, true) => format!(
-                "Наляканий, {who} впускає {cname}, і той оживає!",
+                "З переляку {who} впускає {cname}, і той оживає!",
                 cname = crate::acc(cname)
             ),
             (Locale::Uk, false) => format!(
-                "Наляканий, {who} впускає {cname}, і той зникає!",
+                "З переляку {who} впускає {cname}, і той зникає!",
                 cname = crate::acc(cname)
             ),
         }

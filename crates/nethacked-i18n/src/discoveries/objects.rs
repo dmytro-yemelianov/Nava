@@ -319,7 +319,7 @@ impl Messages {
         let monnam = capitalize_first(mon_nam);
         match locale {
             Locale::En => format!("{monnam} stole {doname}."),
-            Locale::Uk => format!("{monnam} краде: {doname}."),
+            Locale::Uk => format!("{monnam} краде {}.", crate::acc(doname)),
         }
     }
 

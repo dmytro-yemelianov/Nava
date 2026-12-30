@@ -115,7 +115,7 @@ impl Messages {
         let gods = [
             ("priest of ", "жрець "),
             ("priestess of ", "жриця "),
-            ("the wrath of ", "гнів божества "),
+            ("the wrath of ", "гнів "),
         ];
         for (en, uk) in gods {
             if let Some(god) = name.strip_prefix(en) {

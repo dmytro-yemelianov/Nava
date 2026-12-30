@@ -125,7 +125,7 @@ pub enum WandWrites {
 /// "на підлозі", "в пилу": where she writes; `what` is C's `eloc`.
 pub(super) fn on_uk(what: &str) -> &'static str {
     match what {
-        "dust" => "у пилу",
+        "dust" => "в пилу",
         "frost" => "на інеї",
         "floor" => "на підлозі",
         "ice" => "на льоду",

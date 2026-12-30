@@ -121,7 +121,7 @@ fn holdings(text: &str, hero: Hero) -> Option<String> {
         let did = hero.v("украв", "украла");
         return Some(format!("{did} товару на {coins} (крамар {shk})"));
     }
-    meals(text, hero)
+    conduct(text, hero).or_else(|| meals(text, hero))
 }
 
 fn meals(text: &str, hero: Hero) -> Option<String> {
@@ -136,14 +136,18 @@ fn meals(text: &str, hero: Hero) -> Option<String> {
     }
     if let Some(food) = rest("ate for the first time - ") {
         return Some(format!(
-            "уперше {}: {}",
+            "уперше {} {}",
             hero.v("поїв", "поїла"),
-            thing(food)
+            crate::acc(thing(food))
         ));
     }
     if let Some(food) = rest("ate for the first time (") {
         let food = thing(food.strip_suffix(')')?);
-        return Some(format!("уперше {}: {food}", hero.v("поїв", "поїла")));
+        return Some(format!(
+            "уперше {} {}",
+            hero.v("поїв", "поїла"),
+            crate::acc(&food)
+        ));
     }
     let conducts = [
         (
@@ -168,5 +172,23 @@ fn meals(text: &str, hero: Hero) -> Option<String> {
             .strip_prefix(" (")?,
     };
     let did = hero.v(male, female);
-    Some(format!("уперше {did} {what}: {}", thing(food)))
+    Some(format!("уперше {did} {what} — {}", thing(food)))
+}
+
+/// The conducts she broke by chewing and by dropping.
+fn conduct(text: &str, hero: Hero) -> Option<String> {
+    let rest = |prefix: &str| text.strip_prefix(prefix);
+    if let Some(through) = rest("ate for the first time, by chewing through ") {
+        let ate = hero.v("поїв", "поїла");
+        let through = super::words::chewed(through);
+        return Some(format!("уперше {ate}, прогризши {through}"));
+    }
+    if let Some((what, _)) =
+        rest("eschewed atheism, by dropping ").and_then(|r| r.split_once(" on an altar"))
+    {
+        let gave = hero.v("відмовився", "відмовилася");
+        let what = cased(&thing(what), Case::Accusative);
+        return Some(format!("{gave} від атеїзму, поклавши на вівтар {what}"));
+    }
+    None
 }

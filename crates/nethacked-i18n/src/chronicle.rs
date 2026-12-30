@@ -9,6 +9,8 @@ use crate::imagined::{drawn_god_uk, Case, UkGender};
 use crate::{declension, t_monster, Messages};
 
 mod holdings;
+#[cfg(test)]
+mod tests;
 mod words;
 
 use words::{beast, cased, dungeon, form, got, thing, EXACT};
@@ -96,6 +98,11 @@ fn deed(text: &str, hero: Hero) -> Option<String> {
             "{rose} {level}-го рівня досвіду в новій подобі: {into}"
         ));
     }
+    for (en, verb) in [("regained ", "повернув"), ("gained ", "здобув")] {
+        if let Some(level) = rest(en).and_then(|r| r.strip_prefix("experience level ")) {
+            return Some(format!("{} {level}-й рівень досвіду", hero.past(verb)));
+        }
+    }
     if let Some(level) = rest("lost experience level ") {
         return Some(format!("{} {level}-й рівень досвіду", hero.past("втратив")));
     }
@@ -162,7 +169,7 @@ fn gift(text: &str, hero: Hero) -> Option<String> {
         return Some(match with.split_once(" by ") {
             Some((name, by)) => {
                 let name = thing(name);
-                format!("{got} дарунок від божества {}: {name}", god(by))
+                format!("{got} дарунок від {}: {name}", god(by))
             }
             None => format!("{got} дарунок: {}", thing(with)),
         });
@@ -170,7 +177,7 @@ fn gift(text: &str, hero: Hero) -> Option<String> {
     let crowned = "was crowned \"The Hand of Elbereth\" by ";
     if let Some(by) = text.strip_prefix(crowned) {
         let by = god(by);
-        return Some(format!("{got} від божества {by} титул «Рука Елберет»"));
+        return Some(format!("{got} від {by} титул «Рука Ельберет»"));
     }
     if let Some(name) = text.strip_prefix("became ") {
         let name = name.strip_suffix(" Envoy of Balance")?;
@@ -178,7 +185,7 @@ fn gift(text: &str, hero: Hero) -> Option<String> {
             .strip_suffix("'s")
             .or_else(|| name.strip_suffix('\''))?;
         let name = god(name);
-        return Some(format!("{got} звання Посланця Рівноваги божества {name}"));
+        return Some(format!("{got} звання Посланця Рівноваги {name}"));
     }
     let chosen = text.strip_prefix("was chosen to ")?;
     let (what, by) = chosen.split_once(" for the Glory of ")?;
@@ -187,7 +194,7 @@ fn gift(text: &str, hero: Hero) -> Option<String> {
         _ => "забирати життя",
     };
     let chosen = hero.v("був обраний", "була обрана");
-    Some(format!("{chosen} {what} на славу божества {}", god(by)))
+    Some(format!("{chosen} {what} на славу {}", god(by)))
 }
 
 /// A wish: what she typed stays as typed.

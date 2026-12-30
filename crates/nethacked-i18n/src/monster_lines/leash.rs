@@ -357,7 +357,10 @@ fn no_leash_uk(why: NoLeash) -> String {
         Something { tied: true } => "Вам не вдається щось відв\u{2bc}язати.".into(),
         Wild { who, tied: false } => format!("{who} не дається на повідець!"),
         Wild { who, tied: true } => format!("{who} не на повідку!"),
-        Already(who) => format!("Уже на повідку: {}.", who.unwrap_or("ця істота")),
+        Already(who) => format!(
+            "{} вже на повідку.",
+            crate::capitalize_first(who.unwrap_or("ця істота"))
+        ),
         FallsOff => "Повідець просто спаде.".into(),
         NoExtremities(who) => format!("{who} не має кінцівок, на яких тримався б повідець."),
         WontFit {

@@ -286,8 +286,12 @@ impl Messages {
             }
             (Locale::Uk, None) => "З крана тече якась дивна рідина.".into(),
             (Locale::Uk, Some(look)) => format!(
-                "З крана тече якась рідина: {}.",
-                look.uk(&look_text_uk(ItemClass::Potion, look.truth()))
+                "З крана тече {} рідина.",
+                crate::declension::agreeing(
+                    &look.uk(&look_text_uk(ItemClass::Potion, look.truth())),
+                    "рідина",
+                    false
+                )
             ),
         }
     }
@@ -315,7 +319,7 @@ impl Messages {
     pub fn hold_under_tap(the_obj: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You hold {the_obj} under the tap."),
-            Locale::Uk => format!("Ви тримаєте під краном: {the_obj}."),
+            Locale::Uk => format!("Ви тримаєте {} під краном.", crate::acc(the_obj)),
         }
     }
 

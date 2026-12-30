@@ -22,7 +22,7 @@ impl BrowseGoal {
             Self::Gold => ("gold", "золото"),
             Self::Food => ("food", "їжу"),
             Self::Object => ("object", "предмет"),
-            Self::Monster => ("monster of interest", "цікавого монстра"),
+            Self::Monster => ("monster of interest", "цікаве чудовисько"),
             Self::Trap => ("trap of interest", "цікаву пастку"),
             Self::Location => ("location", "місце"),
         };
@@ -192,7 +192,9 @@ impl Messages {
                 let what = if confused { "чогось" } else { "їжі" };
                 format!("Ви відчуваєте, що {what} поблизу бракує.")
             }
-            (Locale::Uk, FoodSense::Smell) => format!("Ви чуєте запах поблизу: {what}."),
+            (Locale::Uk, FoodSense::Smell) => {
+                format!("Ви чуєте поблизу запах {}.", crate::gnt(what))
+            }
         }
     }
 
@@ -240,12 +242,17 @@ impl Messages {
             (Locale::En, None) => format!("Your {nose} tingles and you smell {what}."),
             (Locale::Uk, Some(true)) => {
                 format!(
-                    "Ваш {} далі поколює, і ви чуєте запах: {what}.",
-                    nose_uk(nose)
+                    "Ваш {} далі поколює, і ви чуєте запах {}.",
+                    nose_uk(nose),
+                    crate::gnt(what)
                 )
             }
             (Locale::Uk, _) => {
-                format!("Ваш {} поколює, і ви чуєте запах: {what}.", nose_uk(nose))
+                format!(
+                    "Ваш {} поколює, і ви чуєте запах {}.",
+                    nose_uk(nose),
+                    crate::gnt(what)
+                )
             }
         }
     }
@@ -305,7 +312,7 @@ impl Messages {
         pick(
             locale,
             "Monsters sense the presence of you.",
-            "Монстри відчувають вашу присутність.",
+            "Чудовиська відчувають вашу присутність.",
         )
     }
 

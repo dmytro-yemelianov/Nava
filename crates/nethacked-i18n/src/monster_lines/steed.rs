@@ -143,10 +143,7 @@ impl Messages {
                 format!("Не виходить.  Сідло наче прилипло; його носить {who}.")
             }
             (Locale::Uk, TakenOff(saddle, who)) => {
-                format!(
-                    "Ви знімаєте {saddle}; його носив скакун: {who}.",
-                    saddle = crate::acc(saddle)
-                )
+                format!("Ви знімаєте {} з {}.", crate::acc(saddle), crate::gnt(who),)
             }
         }
     }
@@ -241,7 +238,7 @@ fn mount_uk(line: MountLine) -> String {
         DesignatedDriver => "Може, вам краще знайти тверезого водія.".into(),
         WontFit => "Ви не вміститеся в сідлі.".into(),
         Burdened => "З такою ношею цього не зробити.".into(),
-        LetAloneTail(who) => format!("На цьому не поїздиш, а на хвості й поготів: {who}."),
+        LetAloneTail(who) => format!("На {} не поїздиш, а на хвості й поготів.", crate::loc_(who)),
         CannotSwing(_) => "Вам не вдається перекинути ногу.".into(),
         StuckHere => "Поки що ви тут застрягли.".into(),
         NotSaddled(who) => format!("{who} без сідла."),
@@ -304,7 +301,7 @@ fn dismount_uk(line: DismountLine) -> String {
     use DismountLine::*;
     match line {
         Thrown(who) => format!("{who} скидає вас!"),
-        OffOf(_, who) => format!("Ви падаєте зі скакуна: {who}!"),
+        OffOf(_, who) => format!("Ви падаєте з {}!", crate::gnt(who)),
         NoLongerRide(who) => format!(
             "Ви більше не можете їздити верхи на {who}.",
             who = crate::loc_(who)
@@ -314,7 +311,10 @@ fn dismount_uk(line: DismountLine) -> String {
         NowhereToStand => "Не виходить.  Вам нема де стати.".into(),
         NoName(what) => {
             let what = crate::tn(what, Locale::Uk);
-            format!("Ви мандрували підземеллям на безіменному скакуні: {what}.")
+            format!(
+                "Ви мандрували підземеллям верхи на {} без імені.",
+                crate::loc_(what)
+            )
         }
         OutOfRain => "Приємно було сховатися від дощу.".into(),
         Dismounted(who) => format!("Ви злазите з {who}.", who = crate::gnt(who)),

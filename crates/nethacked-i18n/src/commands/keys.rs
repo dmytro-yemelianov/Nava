@@ -42,7 +42,7 @@ pub(super) fn command_help_uk_keys(name: &str) -> Option<&'static str> {
         "toggle" => "перемкнути опцію",
         "version" => "показати, з якими опціями зібрано цю версію NetHack",
         "wizdetect" => "виявити приховане поблизу",
-        "wizgenesis" => "створити монстра",
+        "wizgenesis" => "створити чудовисько",
         "wizidentify" => "розпізнати всі речі в інвентарі",
         "wizlevelport" => "телепортуватися на інший рівень",
         "wizmap" => "нанести рівень на мапу",

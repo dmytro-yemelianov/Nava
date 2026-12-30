@@ -150,7 +150,9 @@ impl Messages {
                 "{whip} не може обвитися навколо {weapon}.",
                 weapon = crate::gnt(weapon)
             ),
-            (Locale::Uk, false) => format!("{whip} обвивається навколо вашої зброї: {weapon}!"),
+            (Locale::Uk, false) => {
+                format!("{whip} обвивається навколо {}!", crate::yours_gnt(weapon))
+            }
         }
     }
 
@@ -256,10 +258,7 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} rummages through {}.", an(container)),
-            Locale::Uk => format!(
-                "{who} нишпорить у: {container}.",
-                container = crate::loc_(container)
-            ),
+            Locale::Uk => format!("{who} нишпорить у {}.", crate::loc_(container),),
         }
     }
 

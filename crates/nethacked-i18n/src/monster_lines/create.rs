@@ -65,8 +65,11 @@ impl Messages {
         match (locale, several) {
             (Locale::En, true) => format!("Sent in some {}.", makeplural(what)),
             (Locale::En, false) => format!("Sent in {}.", an(what)),
-            (Locale::Uk, true) => format!("Прислано кілька таких: {}.", tn(what, locale)),
-            (Locale::Uk, false) => format!("Прислано: {}.", tn(what, locale)),
+            (Locale::Uk, true) => format!(
+                "З'явилося кілька {}.",
+                crate::declension::counted_form(5, &tn(what, locale))
+            ),
+            (Locale::Uk, false) => format!("Вам прислано {}.", crate::acc(tn(what, locale))),
         }
     }
 }

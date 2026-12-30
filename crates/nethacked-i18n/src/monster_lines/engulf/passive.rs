@@ -141,7 +141,11 @@ impl Messages {
         let whose = mon_nam(owner, locale);
         match locale {
             Locale::En => format!("Your gaze is reflected by {} {what}.", s_suffix(&whose)),
-            Locale::Uk => format!("Ваш погляд відбиває: {what} ({whose})."),
+            Locale::Uk => format!(
+                "Ваш погляд відбивається від {} {}.",
+                crate::gnt(what),
+                crate::gnt(&whose)
+            ),
         }
     }
 
@@ -163,7 +167,11 @@ impl Messages {
             Locale::Uk => {
                 let eye = crate::imagined::body_word(eye, crate::imagined::Case::Nominative)
                     .unwrap_or(eye);
-                format!("Погляд ({eye}) відбиває: {what} ({whose}).")
+                format!(
+                    "Погляд ({eye}) відбивається від {} {}.",
+                    crate::gnt(what),
+                    crate::gnt(&whose)
+                )
             }
         }
     }
@@ -175,7 +183,7 @@ impl Messages {
         match (locale, gaze) {
             (Locale::En, true) => format!("{who} is frozen by your gaze!"),
             (Locale::En, false) => format!("{who} is frozen by you."),
-            (Locale::Uk, true) => format!("Ваш погляд знерухомлює: {who}!", who = crate::acc(&who)),
+            (Locale::Uk, true) => format!("Ваш погляд знерухомлює {who}!", who = crate::acc(&who)),
             (Locale::Uk, false) => format!("Ви знерухомлюєте {who}.", who = crate::acc(&who)),
         }
     }
@@ -210,7 +218,13 @@ impl Messages {
         };
         match locale {
             Locale::En => format!("{who} {en}"),
-            Locale::Uk => format!("{who}: {uk}"),
+            Locale::Uk => {
+                let who = match felt {
+                    Felt::VeryHot => crate::dat(who),
+                    _ => crate::acc(who),
+                };
+                format!("{} {uk}", crate::capitalize_first(&who))
+            }
         }
     }
 

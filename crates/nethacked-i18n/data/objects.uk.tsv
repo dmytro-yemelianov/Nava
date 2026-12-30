@@ -4,7 +4,7 @@
 elven arrow	ельфійська стріла
 orcish arrow	орківська стріла
 silver arrow	срібна стріла
-ya	я (японська стріла)
+ya	японська стріла
 dart	дротик
 shuriken	сюрікен
 boomerang	бумеранг
@@ -35,7 +35,7 @@ elven broadsword	ельфійський палаш
 two-handed sword	дворучний меч
 katana	катана
 tsurugi	цуруґі
-runesword	руничний меч
+runesword	рунний меч
 partisan	протазан
 ranseur	рансер
 spetum	спетум
@@ -152,7 +152,7 @@ ring of stealth	каблучка непомітності
 ring of sustain ability	каблучка збереження здібностей
 ring of levitation	каблучка левітації
 ring of hunger	каблучка голоду
-ring of aggravate monster	каблучка дратування монстрів
+ring of aggravate monster	каблучка дратування чудовиськ
 ring of conflict	каблучка розбрату
 ring of warning	каблучка попередження
 ring of poison resistance	каблучка опору отруті
@@ -259,7 +259,7 @@ potion of invisibility	зілля невидимості
 potion of see invisible	зілля бачення невидимого
 potion of gain level	зілля рівня
 potion of enlightenment	зілля просвітлення
-potion of monster detection	зілля виявлення монстрів
+potion of monster detection	зілля виявлення чудовиськ
 potion of object detection	зілля виявлення предметів
 potion of gain energy	зілля енергії
 potion of sleeping	зілля сну
@@ -270,9 +270,9 @@ potion of fruit juice	фруктовий сік
 slime mold juice	сік слизовика
 potion of oil	олія
 scroll of destroy armor	сувій знищення обладунку
-scroll of confuse monster	сувій сум'яття монстра
-scroll of scare monster	сувій відлякування монстрів
-scroll of create monster	сувій створення монстра
+scroll of confuse monster	сувій сум'яття чудовиська
+scroll of scare monster	сувій відлякування чудовиськ
+scroll of create monster	сувій створення чудовиська
 scroll of taming	сувій приручення
 scroll of light	сувій світла
 scroll of gold detection	сувій виявлення золота
@@ -292,19 +292,19 @@ spellbook of cone of cold	книга заклять конуса холоду
 spellbook of sleep	книга заклять сну
 spellbook of finger of death	книга заклять перста смерті
 spellbook of light	книга заклять світла
-spellbook of detect monsters	книга заклять виявлення монстрів
+spellbook of detect monsters	книга заклять виявлення чудовиськ
 spellbook of knock	книга заклять відмикання
-spellbook of confuse monster	книга заклять сум'яття монстра
+spellbook of confuse monster	книга заклять сум'яття чудовиська
 spellbook of cure blindness	книга заклять зцілення сліпоти
 spellbook of drain life	книга заклять висмоктування життя
-spellbook of slow monster	книга заклять уповільнення монстра
+spellbook of slow monster	книга заклять уповільнення чудовиська
 spellbook of wizard lock	книга заклять чарівного замка
-spellbook of create monster	книга заклять створення монстра
+spellbook of create monster	книга заклять створення чудовиська
 spellbook of detect food	книга заклять виявлення їжі
 spellbook of cause fear	книга заклять страху
 spellbook of clairvoyance	книга заклять ясновидіння
 spellbook of cure sickness	книга заклять зцілення хвороби
-spellbook of charm monster	книга заклять зачарування монстра
+spellbook of charm monster	книга заклять зачарування чудовиська
 spellbook of haste self	книга заклять прискорення
 spellbook of detect unseen	книга заклять виявлення невидимого
 spellbook of levitation	книга заклять левітації
@@ -328,12 +328,12 @@ spellbook of blank paper	чиста книга заклять
 novel	роман
 wand of light	жезл світла
 wand of enlightenment	жезл просвітлення
-wand of create monster	жезл створення монстра
+wand of create monster	жезл створення чудовиська
 wand of stasis	жезл стазису
 wand of nothing	жезл нічого
 wand of make invisible	жезл невидимості
-wand of slow monster	жезл уповільнення монстра
-wand of speed monster	жезл прискорення монстра
+wand of slow monster	жезл уповільнення чудовиська
+wand of speed monster	жезл прискорення чудовиська
 wand of undead turning	жезл вигнання нежиті
 wand of cancellation	жезл скасування
 wand of opening	жезл відмикання

@@ -15,7 +15,15 @@ impl Messages {
     pub fn resists_explosion(mon: &str, what: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{mon} resists the {what}!"),
-            Locale::Uk => format!("{mon} опирається: {}!", zap_uk(what)),
+            Locale::Uk => {
+                let what = match zap_uk(what).as_str() {
+                    "блискавку" => "блискавка".into(),
+                    "кислоту" => "кислота".into(),
+                    "палаючу олію" => "палаюча олія".into(),
+                    other => other.to_string(),
+                };
+                format!("{mon} опирається {}!", crate::dat(what))
+            }
         }
     }
 
@@ -29,7 +37,10 @@ impl Messages {
         };
         match locale {
             Locale::En => format!("{mon} is {how}!"),
-            Locale::Uk => format!("{mon}: {uk}!"),
+            Locale::Uk if uk == "знищено" => {
+                format!("{} {uk}!", crate::capitalize_first(&crate::acc(mon)))
+            }
+            Locale::Uk => format!("{mon} {uk}!"),
         }
     }
 
@@ -58,7 +69,23 @@ impl Messages {
         match (locale, digests) {
             (Locale::En, true) => format!("{mon} gets {adj}!"),
             (Locale::En, false) => format!("{mon} gets slightly {adj}!"),
-            (Locale::Uk, _) => format!("{mon} дістає: {adj}!"),
+            (Locale::Uk, _) => {
+                let gets = match adj {
+                    "heartburn" => "дістає печію",
+                    "chilly" => "мерзне",
+                    "irradiated by pure energy" => "опромінюється чистою енергією",
+                    "overwhelmed by pure energy" => "захлинається чистою енергією",
+                    "perforated" => "продірявлюється",
+                    "shocked" => "отримує удар струмом",
+                    "poisoned" => "отруюється",
+                    "intoxicated" => "п'яніє",
+                    "an upset stomach" => "дістає розлад шлунка",
+                    "burned" => "обпікається",
+                    _ => "підсмажується",
+                };
+                let slightly = if digests { "" } else { "трохи " };
+                format!("{mon} {slightly}{gets}!")
+            }
         }
     }
 }

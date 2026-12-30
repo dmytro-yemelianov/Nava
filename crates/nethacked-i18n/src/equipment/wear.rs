@@ -271,7 +271,7 @@ impl Messages {
                     "зняти"
                 };
                 format!(
-                    "Ви не можете {verb} {}, щоб зняти: {what}.",
+                    "Ви не можете {verb} {}, щоб зняти {what}.",
                     crate::acc(wear_word_uk(noun)),
                     what = crate::acc(what)
                 )

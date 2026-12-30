@@ -46,7 +46,10 @@ impl GetposGoal {
     // C: cmd.c dotravel; pager.c do_look; teleport.c scrolltele; apply.c use_pole
     pub fn text(self, locale: Locale) -> &'static str {
         let (en, uk) = match self {
-            Self::Location => ("a monster, object or location", "монстра, предмет чи місце"),
+            Self::Location => (
+                "a monster, object or location",
+                "чудовисько, предмет чи місце",
+            ),
             Self::Destination => ("the desired destination", "бажане місце призначення"),
             Self::Position => ("the desired position", "бажану позицію"),
             Self::Spot => ("the spot to hit", "місце для удару"),

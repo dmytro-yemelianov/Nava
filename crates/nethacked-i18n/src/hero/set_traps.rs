@@ -52,7 +52,7 @@ impl FigurineLine {
                 "You cannot fit the figurine on the boulder.",
                 "Статуетка не вміститься на валуні.",
             ),
-            Self::PileOfDust => ("... into a pile of dust.", "... на купку пилу."),
+            Self::PileOfDust => ("... into a pile of dust.", "... на купкв пилу."),
             Self::Shatters => (
                 "The figurine writhes and then shatters into pieces!",
                 "Статуетка звивається, а тоді розлітається на друзки!",
@@ -209,7 +209,7 @@ impl Messages {
                     DropsFrom::EmptyWater => "порожньої води".into(),
                     DropsFrom::ThinAir => "порожнього повітря".into(),
                 };
-                format!("Ви бачите: {mon} {verb} з {from}{then}!")
+                format!("Ви бачите, як {mon} {verb} з {from}{then}!")
             }
         }
     }
@@ -218,7 +218,11 @@ impl Messages {
     pub fn suddenly_vanishes(figurine: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{figurine} suddenly vanishes!"),
-            Locale::Uk => format!("Раптово зникає: {figurine}!"),
+            Locale::Uk => format!(
+                "{} раптово {}!",
+                crate::capitalize_first(figurine),
+                crate::many(figurine, "зникає", "зникають")
+            ),
         }
     }
 
@@ -227,7 +231,10 @@ impl Messages {
         let then = then.text(locale);
         match locale {
             Locale::En => format!("You see a figurine transform into {mon}{then}!"),
-            Locale::Uk => format!("Ви бачите, на що перетворюється статуетка: {mon}{then}!"),
+            Locale::Uk => format!(
+                "Ви бачите, як статуетка перетворюється на {}{then}!",
+                crate::acc(mon)
+            ),
         }
     }
 
@@ -275,7 +282,10 @@ impl Messages {
         let steed = mon_nam(steed, locale);
         match locale {
             Locale::En => format!("You aren't very skilled at reaching from {steed}."),
-            Locale::Uk => format!("Ви не дуже вправно дотягуєтеся до землі верхи: {steed}."),
+            Locale::Uk => format!(
+                "Ви не дуже вправно дотягуєтеся до землі верхи на {}.",
+                crate::loc_(steed)
+            ),
         }
     }
 

@@ -1,10 +1,10 @@
 //! What an offering brings (pray.c `offer_corpse` and its helpers, attrib.c `uchangealign`).
 
-use crate::imagined::{god_in, Case};
+use crate::imagined::{god_in, of_god, Case};
 use nethacked_types::Alignment;
 
 use crate::monnam::unseen_monster;
-use crate::{Locale, Messages};
+use crate::{capitalize_first, Locale, Messages};
 
 /// A line of a sacrifice that takes no words from the world.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -197,6 +197,8 @@ impl Messages {
             Rite::Accepts | Rite::Rejects => Case::Nominative,
             _ => Case::Genitive,
         };
+        let accepts = of_god(god, ["приймає", "приймає", "приймає", "приймають"]);
+        let rejects = of_god(god, ["відкидає", "відкидає", "відкидає", "відкидають"]);
         let god = &god_in(god, case, locale);
         match (locale, what) {
             (Locale::En, Rite::Angry) => {
@@ -208,24 +210,28 @@ impl Messages {
             (Locale::En, Rite::PowerShrinks) => {
                 format!("Unluckily, you feel the power of {god} decrease.")
             }
-            (Locale::Uk, Rite::Angry) => format!("Ви гостро відчуваєте гнів божества {god}..."),
-            (Locale::Uk, Rite::Accepts) => format!("{god} приймає вашу вірність."),
-            (Locale::Uk, Rite::Rejects) => format!("{god} відкидає вашу жертву!"),
+            (Locale::Uk, Rite::Angry) => format!("Ви гостро відчуваєте гнів {god}..."),
+            (Locale::Uk, Rite::Accepts) => {
+                format!("{} {accepts} вашу вірність.", crate::capitalize_first(god))
+            }
+            (Locale::Uk, Rite::Rejects) => {
+                format!("{} {rejects} вашу жертву!", crate::capitalize_first(god))
+            }
             (Locale::Uk, Rite::PowerGrows) => {
-                format!("Ви відчуваєте, як зростає сила божества {god}.")
+                format!("Ви відчуваєте, як зростає сила {god}.")
             }
             (Locale::Uk, Rite::PowerShrinks) => {
-                format!("На жаль, ви відчуваєте, як меншає сила божества {god}.")
+                format!("На жаль, ви відчуваєте, як меншає сила {god}.")
             }
         }
     }
 
     /// C `offer_different_alignment_altar`: the hero's god and the altar's.
     pub fn sense_a_conflict(ours: &str, theirs: &str, locale: Locale) -> String {
-        let [ours, theirs] = &[ours, theirs].map(|god| god_in(god, Case::Nominative, locale));
+        let [ours, theirs] = &[ours, theirs].map(|god| god_in(god, Case::Instrumental, locale));
         match locale {
             Locale::En => format!("You sense a conflict between {ours} and {theirs}."),
-            Locale::Uk => format!("Ви відчуваєте суперечку між божествами {ours} та {theirs}."),
+            Locale::Uk => format!("Ви відчуваєте суперечку між {ours} та {theirs}."),
         }
     }
 
@@ -298,16 +304,29 @@ impl Messages {
 
     /// C `offer_corpse`: an angry god is appeased, `wholly` or a little.
     pub fn god_is_mollified(god: &str, wholly: bool, hallu: bool, locale: Locale) -> String {
+        let seems = of_god(god, ["здається", "здається", "здається", "здаються"]);
+        let cosmic = of_god(god, ["космічним", "космічною", "космічним", "космічними"]);
+        let calm = of_god(
+            god,
+            [
+                "вмиротвореним",
+                "вмиротвореною",
+                "вмиротвореним",
+                "вмиротвореними",
+            ],
+        );
+        let cool = of_god(god, ["кльовим", "кльовою", "кльовим", "кльовими"]);
         let god = &god_in(god, Case::Nominative, locale);
+        let said = capitalize_first(god);
         match (locale, wholly, hallu) {
             (Locale::En, true, true) => format!("{god} seems cosmic (not a new fact)."),
             (Locale::En, true, false) => format!("{god} seems mollified."),
             (Locale::En, false, true) => format!("{god} seems groovy."),
             (Locale::En, false, false) => format!("{god} seems slightly mollified."),
-            (Locale::Uk, true, true) => format!("{god} здається космічним (це не новина)."),
-            (Locale::Uk, true, false) => format!("{god} здається вмиротвореним."),
-            (Locale::Uk, false, true) => format!("{god} здається кльовим."),
-            (Locale::Uk, false, false) => format!("{god} здається трохи вмиротвореним."),
+            (Locale::Uk, true, true) => format!("{said} {seems} {cosmic} (це не новина)."),
+            (Locale::Uk, true, false) => format!("{said} {seems} {calm}."),
+            (Locale::Uk, false, true) => format!("{said} {seems} {cool}."),
+            (Locale::Uk, false, false) => format!("{said} {seems} трохи {calm}."),
         }
     }
 
@@ -354,7 +373,7 @@ impl Messages {
                 format!("Divine knowledge of {spell} fills your mind!  Spell '{letter}'.")
             }
             Locale::Uk => {
-                format!("Ваш розум сповнює божественне знання: {spell}!  Закляття '{letter}'.")
+                format!("Ваш розум сповнює божественне знання закляття «{spell}»!  Закляття '{letter}'.")
             }
         }
     }
@@ -405,7 +424,12 @@ impl Messages {
 
     /// C `doturn`: calling upon `god`.
     pub fn turning(god: &str, how: Turning, locale: Locale) -> String {
-        let god = &god_in(god, Case::Nominative, locale);
+        let ignores = of_god(god, ["ігнорує", "ігнорує", "ігнорує", "ігнорують"]);
+        let case = match how {
+            Turning::Ignored => Case::Nominative,
+            _ => Case::Accusative,
+        };
+        let god = &god_in(god, case, locale);
         match (locale, how) {
             (Locale::En, Turning::Speechless { strangled }) => {
                 let able = match strangled {
@@ -421,11 +445,13 @@ impl Messages {
                 format!("Calling upon {god}, you chant an arcane formula.")
             }
             (Locale::Uk, Turning::Speechless { .. }) => {
-                format!("Ви не в змозі закликати божество {god}, щоб відвернути зло.")
+                format!("Ви не в змозі закликати {god}, щоб відвернути зло.")
             }
-            (Locale::Uk, Turning::Ignored) => format!("{god} чомусь вас ігнорує."),
+            (Locale::Uk, Turning::Ignored) => {
+                format!("{} чомусь вас {ignores}.", crate::capitalize_first(god))
+            }
             (Locale::Uk, Turning::Chanting) => {
-                format!("Закликаючи божество {god}, ви проказуєте таємну формулу.")
+                format!("Закликаючи {god}, ви проказуєте таємну формулу.")
             }
         }
     }

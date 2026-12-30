@@ -474,7 +474,7 @@ fn ukrainian_reads_the_same_view() {
     let potion = typ(C::Potion, ObjKind::Plain, "healing", "bubbly");
     assert_eq!(uk(&potion, K::Unseen), "зілля");
     assert_eq!(uk(&potion, K::Look), "булькаюче зілля");
-    assert_eq!(uk(&potion, K::Called), "зілля під назвою foo");
+    assert_eq!(uk(&potion, K::Called), "зілля під назвою «foo»");
     assert_eq!(uk(&potion, K::Known), "зілля зцілення");
     let water = typ(C::Potion, ObjKind::Water, "water", "clear");
     let holy = ObjView {
@@ -489,7 +489,7 @@ fn ukrainian_reads_the_same_view() {
     assert_eq!(uk(&scroll, K::Look), "сувій з написом KIRJE");
     let mut statue = view(&typ(C::Rock, ObjKind::Statue, "statue", ""), K::Known);
     statue.monster = mon("gnome");
-    assert_eq!(xname(&statue, Locale::Uk), "статуя (гном)");
+    assert_eq!(xname(&statue, Locale::Uk), "статуя гнома");
     let mut sword = ObjView::plain("long sword", 1);
     sword.oname = Some("Bob".into());
     assert_eq!(xname(&sword, Locale::Uk), "довгий меч на ім'я Bob");
@@ -936,7 +936,7 @@ fn ukrainian_doname_tells_the_same_facts() {
     );
     (o.known, o.bknown, o.oeroded, o.oeroded2) = (false, false, 0, 0);
     (o.quan, o.worn) = (3, WornPhrase::None);
-    assert_eq!(doname(&o, Locale::Uk), "довгий меч (3 шт.)");
+    assert_eq!(doname(&o, Locale::Uk), "довгі мечі (3 шт.)");
     let mut wand = view(&typ(C::Wand, ObjKind::Plain, "sleep", "oak"), K::Known);
     (wand.typ.charged, wand.spe) = (true, 5);
     assert_eq!(doname(&wand, Locale::Uk), "жезл сну (0:5)");
@@ -983,4 +983,20 @@ fn garments_and_wrappers_are_read_once_the_game_is_over() {
     assert_eq!(en(&shirt), "T-shirt");
     (shirt.gameover, shirt.o_id) = (true, 0);
     assert_eq!(en(&shirt), "T-shirt");
+}
+
+#[test]
+fn a_state_in_brackets_takes_the_case_of_its_name() {
+    use nethacked_i18n::declension::decline;
+    use nethacked_i18n::imagined::Case;
+    for (name, said) in [
+        ("древкова зброя (іржава)", "древкову зброю (іржаву)"),
+        (
+            "древкова зброя (дуже іржава, проклята)",
+            "древкову зброю (дуже іржаву, прокляту)",
+        ),
+        ("скриня (зламаний замок)", "скриню (зламаний замок)"),
+    ] {
+        assert_eq!(decline(name, Case::Accusative), said);
+    }
 }

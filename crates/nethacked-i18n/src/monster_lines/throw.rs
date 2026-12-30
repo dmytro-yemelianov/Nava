@@ -61,7 +61,7 @@ impl Messages {
 
     /// C `thitu` (mthrowu.c:109): the hero does not see what misses her.
     pub fn thitu_it_misses(locale: Locale) -> &'static str {
-        pick(locale, "It misses.", "Щось пролітає повз вас.")
+        pick(locale, "It misses.", "Щось не влучає у вас.")
     }
 
     /// C `thitu` (mthrowu.c:119): "You are hit!" by what she does not see.
@@ -129,8 +129,8 @@ impl Messages {
                 } else {
                     "кидає"
                 };
-                let at = target.map_or(String::new(), |t| format!(" у {t}"));
-                format!("{who} {verb}: {onm}{at}!")
+                let at = target.map_or(String::new(), |t| format!(" у {}", crate::acc(t)));
+                format!("{who} {verb} {}{at}!", crate::acc(onm))
             }
         }
     }
@@ -165,11 +165,13 @@ impl Messages {
         let force = exclam(dam);
         match locale {
             Locale::En => format!("{}{who} is hit{force}", if egg { "Splat!  " } else { "" }),
-            Locale::Uk => format!(
-                "{}У {who} влучили{force}",
-                if egg { "Хлюп!  " } else { "" },
-                who = crate::acc(&who)
-            ),
+            Locale::Uk => {
+                let who = crate::acc(&mon_nam(mon, locale));
+                match egg {
+                    true => format!("Хлюп!  У {who} влучає яйце{force}"),
+                    false => format!("У {who} влучили{force}"),
+                }
+            }
         }
     }
 
@@ -349,7 +351,11 @@ impl Messages {
         let who = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("{slips} as {who} throws it!"),
-            Locale::Uk => format!("{slips}, коли {who} кидає!"),
+            Locale::Uk => format!(
+                "{} {}, коли {who} кидає!",
+                slips,
+                crate::many(slips, "вислизає", "вислизають")
+            ),
         }
     }
 

@@ -234,7 +234,7 @@ impl Messages {
             (Locale::En, true) => "Your lantern is out of power.".into(),
             (Locale::En, false) => format!("This {xname} has no oil."),
             (Locale::Uk, true) => "Ваш ліхтар розряджений.".into(),
-            (Locale::Uk, false) => format!("Тут немає олії: {xname}."),
+            (Locale::Uk, false) => format!("У {} немає олії.", crate::loc_(xname)),
         }
     }
 
@@ -305,7 +305,7 @@ impl Messages {
         match (locale, blind) {
             (Locale::En, true) => format!("{yname2} {} warm.", otense(plural, "feel")),
             (Locale::En, false) => format!("{yname2} {} light!", otense(plural, "catch")),
-            (Locale::Uk, true) => format!("Від цього йде тепло: {yname2}."),
+            (Locale::Uk, true) => format!("Від {} йде тепло.", crate::gnt(yname2)),
             (Locale::Uk, false) if plural => format!("{yname2} загоряються!"),
             (Locale::Uk, false) => format!("{yname2} загоряється!"),
         }
@@ -318,7 +318,7 @@ impl Messages {
             Locale::En => {
                 format!("That's in addition to the cost of {yname} {itself}, of course.")
             }
-            Locale::Uk => format!("Звісно, це на додачу до ціни самого товару: {yname}."),
+            Locale::Uk => format!("Звісно, це на додачу до ціни {}.", crate::gnt(yname)),
         };
         Self::verbalize(&words, locale)
     }

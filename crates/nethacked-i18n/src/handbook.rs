@@ -30,7 +30,7 @@ seek|helps you search|допомагає шукати
 warn|warns of danger|попереджає про небезпеку
 attk|special attack|особлива атака
 defn|special defence|особливий захист
-drli|drains levels from monsters|висотує рівні в монстрів
+drli|drains levels from monsters|висотує рівні в чудовиськ
 search|helps searching|покращує пошук
 behead|beheads|відтинає голови
 halres|blocks hallucination|захищає від галюцинацій
@@ -42,9 +42,9 @@ hspdam|halves spell damage|удвічі менша шкода від закля�
 hphdam|halves physical damage|удвічі менша фізична шкода
 tctrl|teleport control|керування телепортацією
 luck|adds luck|додає удачі
-dmons|bonus against one kind of monster|сильніший проти одного виду монстрів
-dclas|bonus against a class of monsters|сильніший проти класу монстрів
-dflag2|bonus against a sort of monsters|сильніший проти групи монстрів
+dmons|bonus against one kind of monster|сильніший проти одного виду чудовиськ
+dclas|bonus against a class of monsters|сильніший проти класу чудовиськ
+dflag2|bonus against a sort of monsters|сильніший проти групи чудовиськ
 dalign|bonus against other alignments|сильніший проти іншого світогляду
 xray|X-ray vision|рентгенівський зір
 reflect|reflection|відбиття
@@ -96,7 +96,7 @@ regeneration|regeneration|регенерація
 searching|searching|пошук
 fixed_abil|keeps your attributes|зберігає характеристики
 hunger|hunger|посилений голод
-aggravate_monster|aggravates monsters|дратує монстрів
+aggravate_monster|aggravates monsters|дратує чудовиськ
 conflict|conflict|розбрат
 free_action|free action|свобода рухів
 slow_digestion|slow digestion|повільне травлення

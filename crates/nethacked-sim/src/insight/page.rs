@@ -88,7 +88,10 @@ impl SimulationWorld {
         let mode = Mode { basic, magic, fin };
         let mut en = Enlightenment::in_locale(fin.over(), self.locale);
         let name = capitalize_first(&self.arena.actors[self.player_id].name);
-        let role = self.enl_role(self.innate_female());
+        let mut role = self.enl_role(self.innate_female());
+        if self.locale == Locale::Uk {
+            role = role.to_lowercase();
+        }
         en.plain(phrase!("%s the %s's attributes:", name, role));
         let title = en.lines.remove(0);
         if basic {

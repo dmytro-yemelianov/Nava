@@ -89,8 +89,8 @@ impl Messages {
         match (locale, rotten) {
             (Locale::En, true) => format!("Blecch!  Rotten {word}!"),
             (Locale::En, false) => format!("Blecch!  Awful {word}!"),
-            (Locale::Uk, true) => format!("Тьху!  Гнилля: {}!", foodword_uk(word)),
-            (Locale::Uk, false) => format!("Тьху!  Гидота: {}!", foodword_uk(word)),
+            (Locale::Uk, true) => format!("Тьху!  {}!", foul("гнилий", word)),
+            (Locale::Uk, false) => format!("Тьху!  {}!", foul("гидкий", word)),
         }
     }
 
@@ -186,7 +186,7 @@ impl Messages {
         match locale {
             Locale::En => format!("You feel that eating the {pet} was a bad idea."),
             Locale::Uk => format!(
-                "Ви відчуваєте, що їсти це було поганою ідеєю: {}.",
+                "Ви відчуваєте, що їсти {} було поганою ідеєю.",
                 crate::t_monster(pet, locale)
             ),
         }
@@ -196,7 +196,7 @@ impl Messages {
     pub fn choke_over(word: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You choke over your {word}."),
-            Locale::Uk => format!("Ви давитеся: {}.", foodword_uk(word)),
+            Locale::Uk => format!("Ви давитеся {}.", crate::ins(foodword_uk(word))),
         }
     }
 
@@ -213,8 +213,8 @@ impl Messages {
         match (locale, hallu) {
             (Locale::En, true) => format!("My, this is a primo {fruit}!"),
             (Locale::En, false) => format!("My, this is a yummy {fruit}!"),
-            (Locale::Uk, true) => format!("Ого, вищий клас: {fruit}!"),
-            (Locale::Uk, false) => format!("Ох, яка смакота: {fruit}!"),
+            (Locale::Uk, true) => format!("Ого, {fruit} — вищий клас!"),
+            (Locale::Uk, false) => format!("Ох, {fruit} — яка смакота!"),
         }
     }
 
@@ -256,7 +256,10 @@ impl Messages {
     pub fn was_rustproofed(item: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Ulch - that {item} was rustproofed!"),
-            Locale::Uk => format!("Бе, це захищено від іржі: {item}!"),
+            Locale::Uk => format!(
+                "Бе, {item} — {} від іржі!",
+                crate::gendered(item, ["захищений", "захищена", "захищене", "захищені"])
+            ),
         }
     }
 
@@ -358,4 +361,11 @@ fn foodword_uk(word: &str) -> &str {
         "stone" => "камінь",
         other => other,
     }
+}
+
+/// "Гнила страва", the adjective agreeing with what is eaten.
+fn foul(adjective: &str, word: &str) -> String {
+    let word = foodword_uk(word);
+    let said = crate::declension::agreeing(adjective, word, false);
+    format!("{} {word}", capitalize_first(&said))
 }

@@ -244,7 +244,12 @@ impl Messages {
         let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{who} is almost hit by {missile}!"),
-            Locale::Uk => format!("{who} ледь не отримує влучання: {missile}!"),
+            Locale::Uk => format!(
+                "{} ледь не {} в {}!",
+                crate::capitalize_first(missile),
+                crate::many(missile, "влучає", "влучають"),
+                crate::acc(&who)
+            ),
         }
     }
 
@@ -254,8 +259,18 @@ impl Messages {
         match (locale, harmless) {
             (Locale::En, true) => format!("{who} is hit by {missile} but is not harmed."),
             (Locale::En, false) => format!("{who} is hit by {missile}!"),
-            (Locale::Uk, true) => format!("{who} отримує влучання без шкоди: {missile}."),
-            (Locale::Uk, false) => format!("{who} отримує влучання: {missile}!"),
+            (Locale::Uk, true) => format!(
+                "{} {} в {}, але без шкоди.",
+                crate::capitalize_first(missile),
+                crate::many(missile, "влучає", "влучають"),
+                crate::acc(&who)
+            ),
+            (Locale::Uk, false) => format!(
+                "{} {} в {}!",
+                crate::capitalize_first(missile),
+                crate::many(missile, "влучає", "влучають"),
+                crate::acc(&who)
+            ),
         }
     }
 
@@ -266,7 +281,19 @@ impl Messages {
             Locale::Uk => match item {
                 "door" => "БА-БАХ!!  Двері було заміновано!".into(),
                 "tin" => "БА-БАХ!!  Бляшанку було заміновано!".into(),
-                _ => format!("БА-БАХ!!  Тут була пастка: {}!", t_item(item, locale)),
+                _ => {
+                    let item = t_item(item, locale);
+                    let was = crate::gendered(
+                        &item,
+                        [
+                            "був замінований",
+                            "була замінована",
+                            "було заміноване",
+                            "були заміновані",
+                        ],
+                    );
+                    format!("БА-БАХ!!  {} {was}!", crate::capitalize_first(&item))
+                }
             },
         }
     }
@@ -289,7 +316,7 @@ impl Messages {
             Locale::En => format!("{en} touch the {pmname} corpse."),
             Locale::Uk => {
                 let corpse = t_item(&format!("{pmname} corpse"), locale);
-                format!("{uk} торкаєтеся того, що тримаєте: {corpse}.")
+                format!("{uk} торкаєтеся {}, що тримаєте.", crate::gnt(corpse))
             }
         }
     }
@@ -317,7 +344,7 @@ impl Messages {
         };
         match locale {
             Locale::En => format!("{who} touches {corpse}."),
-            Locale::Uk => format!("{who} торкається того, що тримає: {corpse}."),
+            Locale::Uk => format!("{who} торкається {}, що тримає.", crate::gnt(corpse)),
         }
     }
 

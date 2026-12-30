@@ -96,18 +96,38 @@ impl Messages {
             (_, 0) => pick(
                 locale,
                 format!("{you} {tumblers} tumbler{t} click."),
-                format!("{you}, як клацають засувки: {tumblers}."),
+                format!("{you}, як {}.", clicks(tumblers)),
             ),
             (0, _) => pick(
                 locale,
                 format!("{you} {gears} gear{g} turn."),
-                format!("{you}, як обертаються шестерні: {gears}."),
+                format!("{you}, як {}.", turns(gears)),
             ),
             _ => pick(
                 locale,
                 format!("{you} {tumblers} tumbler{t} click and {gears} gear{g} turn."),
-                format!("{you}, як клацають засувки: {tumblers}, і обертаються шестерні: {gears}."),
+                format!("{you}, як {}, і {}.", clicks(tumblers), turns(gears)),
             ),
         }
     }
+}
+
+/// "клацають 2 засувки".
+fn clicks(n: usize) -> String {
+    moving(n, ["клацає", "клацають"], ["засувка", "засувки", "засувок"])
+}
+
+fn turns(n: usize) -> String {
+    let verbs = ["обертається", "обертаються"];
+    moving(n, verbs, ["шестерня", "шестерні", "шестерень"])
+}
+
+fn moving(n: usize, [one, few]: [&str; 2], [a, b, c]: [&str; 3]) -> String {
+    let (verb, noun) = match (n % 10, n % 100) {
+        (_, 11..=14) => (one, c),
+        (1, _) => (one, a),
+        (2..=4, _) => (few, b),
+        _ => (one, c),
+    };
+    format!("{verb} {n} {noun}")
 }

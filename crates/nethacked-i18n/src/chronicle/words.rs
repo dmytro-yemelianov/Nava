@@ -18,8 +18,8 @@ pub(super) const EXACT: &[(&str, &str, &str)] = &[
     ("entered Gehennom", "увійшов до Геєнни", "увійшла до Геєнни"),
     (
         "acquired the Candelabrum of Invocation",
-        "здобув Канделябр Заклику",
-        "здобула Канделябр Заклику",
+        "здобув Свічник Поклику",
+        "здобула Свічник Поклику",
     ),
     (
         "acquired the Book of the Dead",
@@ -243,6 +243,12 @@ pub(super) fn literacy(by: &str) -> String {
         "reading a coin's engravings" => "читання написів на монеті",
         "reading a T-shirt" => "читання напису на футболці",
         "reading an apron" => "читання напису на фартуху",
+        "reading a dunce cap" => "читання напису на ковпаку тупиці",
+        "reading a cornuthaum" => "читання напису на корнутаумі",
+        "reading a credit card" => "читання кредитної картки",
+        "reading a magic marker" => "читання напису на маркері",
+        "reading the divine signature of Odin" => "читання божественного підпису Одіна",
+        "reading a candy bar wrapper" => "читання обгортки від батончика",
         "writing a spellbook" => "написання книги заклять",
         "writing a scroll" => "написання сувою",
         "deciphering a scroll label" => "розшифрування назви сувою",
@@ -275,10 +281,10 @@ pub(super) fn turned(how: &str) -> String {
         .and_then(|r| r.split_once(" on an altar of "))
     {
         let god = drawn_god_uk(god, Case::Genitive);
-        return format!("жертва на вівтарі божества {god}: {}", thing(what));
+        return format!("жертва на вівтарі {god}: {}", thing(what));
     }
     match how.strip_prefix("by consulting with ") {
-        Some(who) => format!("порада жерця ({who})"),
+        Some(who) => format!("порада {}", clergy(who)),
         None => how.to_string(),
     }
 }
@@ -326,4 +332,31 @@ pub(super) fn form(en: &str) -> String {
 /// `"rock", got "rock"`.
 pub(super) fn got(wish: &str) -> String {
     wish.replace("\", got \"", "\", отримано \"")
+}
+
+/// "the priest of Tyr" as the one whose counsel it was.
+fn clergy(en: &str) -> String {
+    let en = en.strip_prefix("the ").unwrap_or(en);
+    let Some((rank, god)) = en.split_once(" of ") else {
+        return format!("жерця ({en})");
+    };
+    let rank = match rank {
+        "priestess" => "жриці",
+        "high priest" => "верховного жерця",
+        "high priestess" => "верховної жриці",
+        _ => "жерця",
+    };
+    format!("{rank} {}", drawn_god_uk(god, Case::Genitive))
+}
+
+/// What she chewed through (hack.c `still_chewing`).
+pub(super) fn chewed(through: &str) -> &str {
+    match through {
+        "a boulder" => "валун",
+        "a tree" => "дерево",
+        "rock" => "камінь",
+        "iron bars" => "залізні ґрати",
+        "a door" => "двері",
+        other => other,
+    }
 }

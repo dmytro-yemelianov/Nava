@@ -82,7 +82,7 @@ impl CasterLine {
             ),
             C::NoChant => (
                 "You are unable to chant the incantation.",
-                "Ви не можете проказати заклинання.",
+                "Ви не можете проказати закляття.",
             ),
             C::ArmsNotFree => (
                 "Your arms are not free to cast!",

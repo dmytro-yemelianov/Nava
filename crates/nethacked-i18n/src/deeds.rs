@@ -57,6 +57,15 @@ fn never(past: bool, what: &str) -> String {
     format!("Ви {how} не {what}")
 }
 
+/// She has not hit with what she wields, not once.
+fn never_hit(past: bool) -> String {
+    let (how, hold) = match past {
+        true => ("так і", "тримали"),
+        false => ("ще", "тримаєте"),
+    };
+    format!("Ви {how} жодного разу не вдарили зброєю, яку {hold} в руках")
+}
+
 /// The present for a game that goes on, the past for one that is over.
 fn now(past: bool, present: &str, over: &str) -> String {
     format!("Ви {}", if past { over } else { present })
@@ -132,7 +141,7 @@ impl Messages {
                 "дотримувалися вегетаріанства",
             ),
             Deed::Atheist => now(past, "дотримуєтеся атеїзму", "дотримувалися атеїзму"),
-            Deed::WieldedHits(0) => never(past, "вдарили зброєю в руках"),
+            Deed::WieldedHits(0) => never_hit(past),
             Deed::WieldedHits(n) => format!("Ви вдарили зброєю в руках {}", times(n)),
             Deed::Pacifist => now(past, "дотримуєтеся пацифізму", "дотримувалися пацифізму"),
             Deed::Literate(0) => now(past, "не володієте грамотою", "не володіли грамотою"),
@@ -201,7 +210,7 @@ impl Messages {
             ACH_TUNE => "Ви вивчили мелодію, що відчиняє й зачиняє звідний міст Замку".into(),
             ACH_BELL => relic("Дзвін Відкриття"),
             ACH_HELL => "Ви ввійшли до Геєни".into(),
-            ACH_CNDL => relic("Канделябр Виклику"),
+            ACH_CNDL => relic("Свічник Поклику"),
             ACH_BOOK => relic("Книгу Мертвих"),
             ACH_INVK => "Ви здобули доступ до Святилища Молоха".into(),
             ACH_AMUL if past && a.ascended => "Ви доправили Амулет Єндора".into(),

@@ -77,7 +77,7 @@ impl CrystalBallLine {
             ),
             Self::MayLookFor => (
                 "You may look for an object, monster, or special map symbol.",
-                "Ви можете шукати предмет, монстра або особливий символ мапи.",
+                "Ви можете шукати предмет, чудовисько або особливий символ мапи.",
             ),
             Self::WhatDoYouLookFor => ("What do you look for?", "Що ви шукаєте?"),
             Self::Unaffected => ("You are unaffected!", "На вас це не діє!"),
@@ -205,7 +205,7 @@ impl Messages {
     pub fn too_bad_cannot_see(it: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Too bad you can't see {it}."),
-            Locale::Uk => format!("Шкода, що ви цього не бачите: {it}."),
+            Locale::Uk => format!("Шкода, що ви не бачите {}.", crate::gnt(it)),
         }
     }
 
@@ -213,7 +213,7 @@ impl Messages {
     pub fn peer_into(it: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You peer into {it}..."),
-            Locale::Uk => format!("Ви вдивляєтеся: {it}..."),
+            Locale::Uk => format!("Ви вдивляєтеся в {}...", crate::acc(it)),
         }
     }
 }

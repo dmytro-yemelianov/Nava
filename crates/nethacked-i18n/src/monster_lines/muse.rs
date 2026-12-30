@@ -133,7 +133,7 @@ impl Messages {
         match locale {
             Locale::En => format!("{who} zaps {}, which suddenly explodes!", an(wand)),
             Locale::Uk => format!(
-                "{who} застосовує {wand}, і та раптом вибухає!",
+                "{who} застосовує {wand}, і той раптом вибухає!",
                 wand = crate::acc(wand)
             ),
         }
@@ -412,10 +412,7 @@ impl Messages {
         match locale {
             Locale::En => format!("{who} {verb} onto a {trap}!"),
             Locale::Uk => {
-                let trap = match trap {
-                    "teleportation trap" => "пастку телепортації",
-                    other => other,
-                };
+                let trap = crate::t_explain(trap, locale);
                 format!("{who} {verb} на {trap}!", trap = crate::acc(trap))
             }
         }

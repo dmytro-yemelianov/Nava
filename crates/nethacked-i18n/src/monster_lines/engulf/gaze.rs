@@ -47,8 +47,8 @@ impl Messages {
                 s_suffix(&whose)
             ),
             Locale::Uk => format!(
-                "Погляд відбивається від: {what} ({whose}){end}",
-                what = crate::gnt(what)
+                "Погляд відбивається від {} ({whose}){end}",
+                crate::gnt(what),
             ),
         }
     }
@@ -176,8 +176,11 @@ impl Messages {
             }
             Locale::Uk => {
                 let whom = whom.unwrap_or_else(|| "щось".into());
-                let toward = if blinded { "у бік" } else { "на" };
-                format!("{who} дивиться {toward}: {whom}...")
+                let (toward, whom) = match blinded {
+                    true => ("у бік", crate::gnt(whom)),
+                    false => ("на", crate::acc(whom)),
+                };
+                format!("{who} дивиться {toward} {whom}...")
             }
         }
     }

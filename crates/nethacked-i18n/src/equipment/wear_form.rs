@@ -44,7 +44,10 @@ impl Messages {
             Locale::En => {
                 format!("You are not wearing armor but have {skin} embedded in your skin.")
             }
-            Locale::Uk => format!("На вас немає обладунків, але у вашу шкіру вросло: {skin}."),
+            Locale::Uk => format!(
+                "На вас немає обладунків, але {skin} {} у вашу шкіру.",
+                crate::gendered(&skin, ["вріс", "вросла", "вросло", "вросли"])
+            ),
         }
     }
 }
