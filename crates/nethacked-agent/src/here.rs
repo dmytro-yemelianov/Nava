@@ -28,6 +28,25 @@ impl AgentSession {
         self.look_here_felt().0
     }
 
+    /// What `:` would say lies or stands under the hero, without the line that nothing does;
+    /// none when she is blind or inside a monster. The look is made in a copy of the game:
+    /// no time passes and she learns nothing.
+    // C: invent.c look_here
+    pub fn here(&self) -> Vec<String> {
+        let w = self.world();
+        let Some(at) = self.player_coord() else {
+            return Vec::new();
+        };
+        if w.blind() || w.engulfer().is_some() || game_over(w) {
+            return Vec::new();
+        }
+        let mut copy = w.clone();
+        let mut lines = look_here(&mut copy, at, 0, &mut Vec::new());
+        let nothing = no_objects_here(false, copy.locale);
+        lines.retain(|line| line != nothing);
+        lines
+    }
+
     /// `:` (C `dolook`): the look, and a corpse it feels.
     pub(crate) fn look(&mut self) -> Plan {
         if self.world().blind() {

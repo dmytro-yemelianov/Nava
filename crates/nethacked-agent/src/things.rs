@@ -46,13 +46,13 @@ impl AgentSession {
                 let Some(at) = Coord::new(x, y) else {
                     continue;
                 };
-                let line = copy.screen_description(at);
-                let what = line.strip_prefix(cell.ch).unwrap_or(&line).trim_start();
+                // the exact name alone, not every name the character could stand for
+                let what = copy.first_match(at);
                 things.push(Thing {
                     x,
                     y,
                     ch: cell.ch,
-                    what: what.to_string(),
+                    what,
                     remembered: cell.kind == CellKind::Remembered,
                 });
             }

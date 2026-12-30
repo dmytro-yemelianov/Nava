@@ -29,17 +29,26 @@ impl SimulationWorld {
 
     /// A line of what happens at `at`; the option `accessiblemsg` says where.
     // C: pline.c pline_xy, set_msg_xy
-    pub(crate) fn say_at(&self, events: &mut Vec<GameEvent>, at: Coord, line: &str) {
+    pub(crate) fn say_at(&mut self, events: &mut Vec<GameEvent>, at: Coord, line: &str) {
         // C: isok, else the line is said as it is
-        match self.options.accessiblemsg && at.x > 0 {
-            true => say(events, &self.with_place(at, line)),
-            false => say(events, line),
+        let line = match self.options.accessiblemsg && at.x > 0 {
+            true => self.with_place(at, line),
+            false => line.to_string(),
+        };
+        say(events, &line);
+        if at.x > 0 {
+            self.moveloop.placed.push((at, line));
         }
     }
 
     /// A line of what happens next to the hero in the direction `(dx, dy)`.
     // C: pline.c pline_dir, set_msg_dir
-    pub(crate) fn say_dir(&self, events: &mut Vec<GameEvent>, (dx, dy): (i32, i32), line: &str) {
+    pub(crate) fn say_dir(
+        &mut self,
+        events: &mut Vec<GameEvent>,
+        (dx, dy): (i32, i32),
+        line: &str,
+    ) {
         let hero = self.hero_coord();
         let (x, y) = (hero.x as i32 + dx, hero.y as i32 + dy);
         match (x > 0 && x < COLNO as i32) && (y >= 0 && y < ROWNO as i32) {
@@ -50,7 +59,7 @@ impl SimulationWorld {
 
     /// A line of what `mon` does, said where it is.
     // C: pline.c pline_mon
-    pub(crate) fn say_of(&self, events: &mut Vec<GameEvent>, mon: ActorId, line: &str) {
+    pub(crate) fn say_of(&mut self, events: &mut Vec<GameEvent>, mon: ActorId, line: &str) {
         match mon == self.player_id {
             true => say(events, line),
             false => self.say_at(events, self.arena.actors[mon].coord, line),

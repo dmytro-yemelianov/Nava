@@ -125,7 +125,7 @@ impl SimulationWorld {
     /// `lookaround`'s terrain of the square `c` (C `levl[x][y].typ`).
     // C: hack.c lookaround
     fn look_at_terrain(
-        &self,
+        &mut self,
         u: &UDir,
         (c, tile): (Coord, &Tile),
         (mon, infront): (bool, bool),

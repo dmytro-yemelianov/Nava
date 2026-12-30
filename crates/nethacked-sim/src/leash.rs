@@ -69,7 +69,12 @@ impl SimulationWorld {
 
     /// [`Self::leash_says`] of what the pet `mon` does, said where it is.
     // C: pline.c pline_mon
-    pub(crate) fn leash_says_of(&self, mon: ActorId, line: LeashLine, events: &mut Vec<GameEvent>) {
+    pub(crate) fn leash_says_of(
+        &mut self,
+        mon: ActorId,
+        line: LeashLine,
+        events: &mut Vec<GameEvent>,
+    ) {
         self.say_of(events, mon, &Messages::leash_line(line, self.locale));
     }
 

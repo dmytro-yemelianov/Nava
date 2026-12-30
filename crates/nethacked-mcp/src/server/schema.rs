@@ -54,7 +54,8 @@ pub(crate) fn command_names() -> Vec<String> {
 
 fn status() -> Value {
     let (text, number) = (of("string"), of("integer"));
-    let attrs = list(of("string"));
+    let each = ["St", "Dx", "Co", "In", "Wi", "Ch"].map(|name| (name.to_string(), of("string")));
+    let attrs = object(Value::Object(each.into_iter().collect()), &[]);
     let hp_bar = object(json!({ "percent": number, "critical": of("boolean") }), &[]);
     let left_out = ["hd", "weapon", "armor", "terrain", "version", "hp_bar"];
     object(
@@ -79,12 +80,14 @@ fn state() -> Value {
         }),
         &[],
     );
+    let gone = list(square.clone());
+    let map = json!({ "type": ["array", "string"], "items": of("string") });
     object(
         json!({
-            "turn": number, "status": status(), "hero": square, "map": list(of("string")),
-            "things": list(thing),
+            "turn": number, "status": status(), "hero": square, "here": list(of("string")),
+            "map": map, "things": list(thing), "gone": gone,
         }),
-        &[],
+        &["here", "gone"],
     )
 }
 
@@ -127,6 +130,18 @@ pub(crate) fn turn() -> Value {
         json!({ "how": of("string"), "points": of("integer"), "lines": list(of("string")) }),
         &[],
     );
+    let used = object(
+        json!({ "question": of("string"), "answer": or_null("string") }),
+        &[],
+    );
+    let moved = object(
+        json!({ "squares": of("integer"), "turns": of("integer"), "short_of": of("string") }),
+        &["short_of"],
+    );
+    let placed = object(
+        json!({ "message": of("string"), "x": of("integer"), "y": of("integer") }),
+        &[],
+    );
     object(
         json!({
             "game": of("string"),
@@ -134,11 +149,15 @@ pub(crate) fn turn() -> Value {
             "messages": list(of("string")),
             "windows": list(window),
             "ask": ask(),
+            "used": list(used),
+            "unused": list(or_null("string")),
+            "moved": moved,
+            "at": list(placed),
             "state": state(),
             "end": end,
             "branch": branch(),
         }),
-        &["ask", "end", "branch"],
+        &["ask", "used", "unused", "moved", "at", "end", "branch"],
     )
 }
 
@@ -156,7 +175,7 @@ pub(crate) fn inventory() -> Value {
         json!({
             "letter": text, "text": of("string"), "heading": of("boolean"), "glyph": text,
             "color": of("integer"), "class": text, "buc": text,
-            "enchantment": or_null("integer"),
+            "enchantment": or_null("integer"), "charges": or_null("integer"),
         }),
         &[],
     );

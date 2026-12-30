@@ -111,7 +111,7 @@ pub use question::reply_of as question_reply_for_test;
 pub use question::QUESTION_STEP_ACTIONS;
 pub use save::SAVE_FORMAT_VERSION;
 pub use screen::{Cell, CellKind, Screen};
-pub use session::AgentSession;
+pub use session::{AgentSession, RecallMark};
 pub use status::{BarSpan, HpBar, Status, StatusLines};
 pub use topten::{insert_entry, parse_record, prscore, record_text, TopTenEntry};
 pub use view::{PackRow, View};

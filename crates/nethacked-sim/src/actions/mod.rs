@@ -55,6 +55,7 @@ impl SimulationWorld {
 
     /// One command of the hero, with or without C's `m` prefix.
     fn step_command(&mut self, action: ActionAst, menu_requested: bool) -> Vec<GameEvent> {
+        self.moveloop.placed.clear();
         let mut events = self.step_held(action, menu_requested);
         self.run_canned(&mut events);
         events
@@ -63,6 +64,7 @@ impl SimulationWorld {
     /// A command that a frontend took off the queue: what is queued behind it stays
     /// there for the frontend to take.
     pub fn step_queued(&mut self, action: ActionAst) -> Vec<GameEvent> {
+        self.moveloop.placed.clear();
         self.step_held(action, false)
     }
 

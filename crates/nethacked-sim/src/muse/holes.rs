@@ -26,7 +26,7 @@ impl SimulationWorld {
 
     /// The line of the pit or the `hole` that `mon` has dug under it.
     // C: muse.c use_defensive
-    fn mon_has_dug(&self, mon: ActorId, hole: bool, events: &mut Vec<GameEvent>) {
+    fn mon_has_dug(&mut self, mon: ActorId, hole: bool, events: &mut Vec<GameEvent>) {
         let surface = self.surface(self.arena.actors[mon].coord);
         let who = self.monster_view(mon);
         let line = Messages::mon_has_dug(&who, hole, surface, self.locale);

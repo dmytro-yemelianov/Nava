@@ -134,7 +134,12 @@ impl SimulationWorld {
 
     /// [`Self::mention_wall`] of what stands at `at`, next to the hero.
     // C: pline.c pline_dir, set_msg_xy
-    pub(crate) fn mention_wall_at(&self, at: Coord, line: WallLine, events: &mut Vec<GameEvent>) {
+    pub(crate) fn mention_wall_at(
+        &mut self,
+        at: Coord,
+        line: WallLine,
+        events: &mut Vec<GameEvent>,
+    ) {
         if self.options.mention_walls {
             self.say_at(events, at, line.text(self.locale));
         }

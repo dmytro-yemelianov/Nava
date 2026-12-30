@@ -49,6 +49,9 @@ pub enum FormChange {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct MoveLoop {
+    /// The lines of the last command that C places on a square, with the square.
+    #[serde(skip)]
+    pub placed: Vec<(nethacked_types::Coord, String)>,
     /// C `svc.context.seer_turn`: the turn random clairvoyance is next due.
     pub seer_turn: u64,
     /// C `gm.multi` while positive: the repeats a count has left. The caller

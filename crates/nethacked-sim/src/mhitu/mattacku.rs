@@ -153,7 +153,7 @@ impl SimulationWorld {
 
     /// C mattacku: in the midst of successful prayer monsters won't attack.
     // C: part of `mattacku` (mhitu.c)
-    fn attacks_a_prayer(&self, mon: ActorId, v: UVars, events: &mut Vec<GameEvent>) {
+    fn attacks_a_prayer(&mut self, mon: ActorId, v: UVars, events: &mut Vec<GameEvent>) {
         let seen = v.youseeit || self.sensemon(&self.arena.actors[mon]);
         let view = self.monster_view(mon);
         if self.plight.ustuck == Some(mon) {

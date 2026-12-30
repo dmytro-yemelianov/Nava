@@ -12,6 +12,7 @@ use nethacked_agent::AgentSession;
 use super::packs::Packs;
 use super::store::{is_id, Meta, Store};
 use crate::player::Shared;
+use crate::present::Sent;
 use crate::tape::{Line, Op, Tape};
 use crate::{Outcome, Seat, Turn};
 
@@ -138,6 +139,8 @@ pub struct Games {
     pub(crate) live: bool,
     open: HashMap<String, Game>,
     uses: u64,
+    /// What the client of each game has: a server that begins has sent nothing.
+    pub(crate) sent: HashMap<String, Sent>,
 }
 
 impl Games {
@@ -149,6 +152,7 @@ impl Games {
             live: config.live,
             open: HashMap::new(),
             uses: 0,
+            sent: HashMap::new(),
         })
     }
 

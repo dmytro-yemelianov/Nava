@@ -1021,9 +1021,10 @@ fn record_death_says_while_fainted() {
     w.moveloop.debug_hunger = false;
     w.player_nutrition = 2;
     let mut s = session(w);
-    for _ in 0..2 {
-        s.command(Command::Wait, &[]);
-    }
+    s.command(Command::Wait, &[]);
+    // the engine alone: a command would play the faint to its end
+    s.world_mut()
+        .step_player_action(nethacked_sim::ActionAst::Wait);
     assert_eq!(s.world().multi_reason(), Some("fainted from lack of food"));
     s.world_mut().end_game(EndHow::Died, Killer::an("jackal"));
     let (_, _, summary) = disclose_all(&mut s);

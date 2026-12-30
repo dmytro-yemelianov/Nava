@@ -1,9 +1,9 @@
 //! The open question as the host keeps it beside the save, so that it lives through a stop.
 
-use nethacked_agent::{Answer, Command, Reply};
+use nethacked_agent::{Answer, Command};
 use serde::{Deserialize, Serialize};
 
-use crate::flow::{Open, Prefix};
+use crate::flow::Prefix;
 use crate::seat::Seat;
 
 /// A command that waits for an answer, with the answers it has.
@@ -42,13 +42,6 @@ impl Seat {
         if let Some(menu) = again {
             self.session.wait_again(&cmd, menu);
         }
-        if let Reply::Ask(prompt) = self.session.command(cmd.clone(), &answers) {
-            self.open = Some(Open {
-                cmd,
-                answers,
-                prompt,
-                prefix,
-            });
-        }
+        self.ask_anew(cmd, answers, prefix);
     }
 }
