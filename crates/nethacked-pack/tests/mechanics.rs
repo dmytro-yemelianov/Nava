@@ -85,3 +85,27 @@ fn a_number_out_of_range_is_refused_with_its_key_and_range() {
         assert_eq!(refusals(text), expected);
     }
 }
+
+/// The table of docs/rule-packs.md says all the names and the original's values.
+#[test]
+fn the_documented_table_is_the_originals_values() {
+    let docs = include_str!("../../../docs/rule-packs.md");
+    let mut documented = toml::Table::new();
+    for row in docs.lines().filter(|l| l.starts_with("| `")) {
+        let mut cells = row.split('|').map(|c| c.trim().trim_matches('`'));
+        let (Some(key), Some(value)) = (cells.nth(1), cells.next()) else {
+            continue;
+        };
+        let Some((group, name)) = key.split_once('.') else {
+            continue;
+        };
+        let parsed: toml::Table = toml::from_str(&format!("v = {value}")).unwrap();
+        let group = documented
+            .entry(group)
+            .or_insert_with(|| toml::Value::Table(Default::default()));
+        let group = group.as_table_mut().unwrap();
+        group.insert(name.to_string(), parsed["v"].clone());
+    }
+    let exported: toml::Table = toml::from_str(&vanilla_pack_files().0["mechanics.toml"]).unwrap();
+    assert_eq!(documented, exported);
+}
