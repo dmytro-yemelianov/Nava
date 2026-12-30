@@ -208,13 +208,14 @@ impl SimulationWorld {
     // C: shk.c pacify_shk
     pub fn pacify_shk(&mut self, shkp: ActorId, clear_surcharge: bool) {
         self.arena.actors[shkp].is_peaceful = true;
+        let anger = self.ruleset.mechanics.prices.anger_surcharge;
         let Some(eshk) = self.arena.actors[shkp].mon.eshk.as_deref_mut() else {
             return;
         };
         if clear_surcharge && eshk.surcharge {
             eshk.surcharge = false;
             for bp in &mut eshk.bill {
-                let reduction = (bp.price + 3) / 4;
+                let reduction = anger.share_back_of(bp.price);
                 bp.price -= reduction;
             }
         }

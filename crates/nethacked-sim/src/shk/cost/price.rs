@@ -135,7 +135,9 @@ impl SimulationWorld {
             ItemClass::Potion if otyp == Some(K::POT_WATER) && item.buc == Buc::Uncursed => {
                 tmp = 0;
             }
-            ItemClass::Armor | ItemClass::Weapon if spe > 0 => tmp += 10 * spe,
+            ItemClass::Armor | ItemClass::Weapon if spe > 0 => {
+                tmp += i64::from(self.ruleset.mechanics.prices.price_per_enchantment) * spe
+            }
             ItemClass::Tool if self.partly_used_candle(obj) => tmp /= 2,
             _ => {}
         }
@@ -190,11 +192,13 @@ impl SimulationWorld {
         let unit_price = self.getprice(obj, true);
         let (mut multiplier, mut divisor) = (1, 1);
         let mut tmp = self.get_pricing_units(obj) * unit_price;
-        divisor *= if self.wears_dunce_cap() || self.touristy() {
-            3
+        let prices = self.ruleset.mechanics.prices;
+        let offer = if self.wears_dunce_cap() || self.touristy() {
+            prices.offered_to_dunce_or_tourist
         } else {
-            2
+            prices.offered
         };
+        offer.stack(&mut multiplier, &mut divisor);
         // shopkeeper may notice if the player isn't very knowledgeable -
         // especially when gem prices are concerned
         if let Some(otyp) = self.unknown_type(obj) {
@@ -208,7 +212,7 @@ impl SimulationWorld {
                     let first = i64::from(K::DILITHIUM_CRYSTAL.obj_index().0);
                     tmp = (i64::from(otyp.0) - first) % (6 - m_id % 3);
                     tmp = (tmp + 3) * i64::from(item.quantity);
-                    divisor = 1;
+                    (multiplier, divisor) = (1, 1);
                 }
             } else if tmp > 1 && m_id % 4 == 0 {
                 multiplier *= 3;

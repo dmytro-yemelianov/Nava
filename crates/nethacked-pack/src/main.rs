@@ -6,7 +6,7 @@ use std::process::ExitCode;
 use std::sync::Arc;
 
 use clap::{Parser, Subcommand};
-use nethacked_data::ruleset::{Ruleset, RulesetRef};
+use nethacked_data::ruleset::{MechanicsSection, Ruleset, RulesetRef};
 use nethacked_pack::{
     build, diff, load_nhpack, read_pack_dir, resolve, run_simulation, validate, write_nhpack,
     ItemsToml, MonstersToml, PackError, PackToml, RolesToml,
@@ -524,16 +524,13 @@ description = "A custom NetHackED rule pack"
                     return ExitCode::FAILURE;
                 }
 
-                let pack_schema = schemars::schema_for!(PackToml);
-                let monsters_schema = schemars::schema_for!(MonstersToml);
-                let items_schema = schemars::schema_for!(ItemsToml);
-                let roles_schema = schemars::schema_for!(RolesToml);
-
+                use schemars::schema_for;
                 let files = [
-                    ("pack.schema.json", pack_schema),
-                    ("monsters.schema.json", monsters_schema),
-                    ("items.schema.json", items_schema),
-                    ("roles.schema.json", roles_schema),
+                    ("pack.schema.json", schema_for!(PackToml)),
+                    ("monsters.schema.json", schema_for!(MonstersToml)),
+                    ("items.schema.json", schema_for!(ItemsToml)),
+                    ("roles.schema.json", schema_for!(RolesToml)),
+                    ("mechanics.schema.json", schema_for!(MechanicsSection)),
                 ];
 
                 for (name, schema) in files {

@@ -16,7 +16,7 @@ use crate::validate::{validate, Diagnostic, Report};
 use crate::PackError;
 
 /// Number of the .nhpack format specification.
-pub const PACK_FORMAT_VERSION: u32 = 2;
+pub const PACK_FORMAT_VERSION: u32 = 3;
 
 /// Packed rule pack bundle containing the manifest, resolved ruleset, and SHA-256 hash.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]

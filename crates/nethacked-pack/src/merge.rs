@@ -230,7 +230,7 @@ pub fn resolve(pack: &PackDir, base: &Ruleset) -> Result<Ruleset, PackError> {
         items,
         roles,
         base.races.clone(),
-        base.mechanics.clone(),
+        pack.mechanics.unwrap_or(base.mechanics),
     );
     ruleset.i18n = pack.i18n.clone();
     Ok(ruleset)

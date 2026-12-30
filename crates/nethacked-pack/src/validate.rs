@@ -38,6 +38,8 @@ impl Report {
 
 /// A material is for an item that a pack adds: C's items have the catalog's,
 /// which o_init shuffles with the looks of some classes.
+mod mechanics;
+
 fn check_materials(rs: &Ruleset, report: &mut Report) {
     for i in &rs.items {
         let message = match (i.id, i.material) {
@@ -62,7 +64,7 @@ fn check_materials(rs: &Ruleset, report: &mut Report) {
 
 /// Validates a Ruleset against all game constraints and invariants.
 pub fn validate(rs: &Ruleset) -> Report {
-    let mut report = Report::new();
+    let mut report = mechanics::check(&rs.mechanics);
     let mut artifact_ids = std::collections::BTreeSet::new();
     let mut artifact_items = std::collections::BTreeSet::new();
     for a in &rs.artifacts {

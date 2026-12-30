@@ -184,15 +184,24 @@ impl SimulationWorld {
     pub(super) fn riled_price(&self, shkp: ActorId, price: i64) -> i64 {
         let riled = self.eshk(shkp).is_none_or(|e| e.surcharge);
         match self.shk_angry(shkp) && !riled {
-            true => price + (price + 2) / 3,
+            true => {
+                price
+                    + self
+                        .ruleset
+                        .mechanics
+                        .prices
+                        .anger_surcharge
+                        .share_of(price)
+            }
             false => price,
         }
     }
 
-    /// C `rile_shk(shkp)`: he is angry, and once a third more is on every
+    /// C `rile_shk(shkp)`: he is angry, and once the surcharge is on every
     /// price of his bill (his surcharge).
     // C: shk.c rile_shk
     pub fn rile_shk(&mut self, shkp: ActorId) {
+        let anger = self.ruleset.mechanics.prices.anger_surcharge;
         let m = &mut self.arena.actors[shkp];
         m.is_peaceful = false; // make angry
         let Some(eshk) = m.mon.eshk.as_deref_mut() else {
@@ -201,7 +210,7 @@ impl SimulationWorld {
         if !eshk.surcharge {
             eshk.surcharge = true;
             for bp in &mut eshk.bill {
-                let surcharge = (bp.price + 2) / 3;
+                let surcharge = anger.share_of(bp.price);
                 bp.price += surcharge;
             }
         }

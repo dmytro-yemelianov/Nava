@@ -6,7 +6,8 @@ use std::path::Path;
 use nethacked_data::ruleset::{ItemDef, MonsterDef, RoleDef, Ruleset};
 
 use crate::format::{
-    ItemPatch, ItemsToml, MonsterPatch, MonstersToml, PackDir, PackToml, RolePatch, RolesToml,
+    ItemPatch, ItemsToml, MechanicsToml, MonsterPatch, MonstersToml, PackDir, PackToml, RolePatch,
+    RolesToml,
 };
 use crate::validate::Diagnostic;
 use crate::PackError;
@@ -124,17 +125,10 @@ pub fn parse_pack_files(files: &PackFiles) -> Result<PackDir, PackError> {
         }
         None => Vec::new(),
     };
-    if let Some(t) = m.get("mechanics.toml") {
-        let has_content = t
-            .lines()
-            .any(|l| !l.trim().is_empty() && !l.trim().starts_with('#'));
-        if has_content {
-            return Err(PackError::Toml {
-                file: "mechanics.toml".into(),
-                message: "mechanics knobs arrive in P2".into(),
-            });
-        }
-    }
+    let mechanics = m
+        .get("mechanics.toml")
+        .map(|t| parse_toml("mechanics.toml", t))
+        .transpose()?;
 
     let mut i18n = BTreeMap::new();
     for (k, t) in &m {
@@ -153,6 +147,7 @@ pub fn parse_pack_files(files: &PackFiles) -> Result<PackDir, PackError> {
         monsters,
         items,
         roles,
+        mechanics,
         i18n,
     })
 }
@@ -301,6 +296,11 @@ pub fn vanilla_pack_files() -> PackFiles {
     m.insert(
         "roles.toml".into(),
         toml::to_string_pretty(&roles).expect("roles toml"),
+    );
+    let mechanics = MechanicsToml::from(vanilla.mechanics);
+    m.insert(
+        "mechanics.toml".into(),
+        toml::to_string_pretty(&mechanics).expect("mechanics toml"),
     );
     PackFiles(m)
 }
