@@ -1219,7 +1219,7 @@ Wave 3 of M6b (`m6b-gate-2`..`e5a9ccda`), read by one agent a part (the engine, 
 
 ## Gate 1 review of 1.0 (GR42)
 
-Four readers and four refuters on the diff `v0.20.0..96837e288`: 16 findings, 12 confirmed, 4 in part, none refuted.
+Four readers and four refuters on the diff `v0.20.0..96837e288`: 16 findings, 12 confirmed, 4 in part, none refuted. GR50-14 was met at the gate, on a phone's screen.
 
 | ID | Where | What | Severity | Status |
 |---|---|---|---|---|
@@ -1371,7 +1371,7 @@ One reviewer (Fable) of what came after GR48, `ec9cccf3f..047cb0e29`: 9 findings
 
 ## Review of M12 (GR50)
 
-Four finders (`explore`, the other switches, the hosts, the page) and a refuter for each; 14 findings, 13 after the one met twice is counted once, none refuted.
+Four finders (`explore`, the other switches, the hosts, the page) and a refuter for each; 14 findings, 13 after the one met twice is counted once, none refuted. GR50-14 was met at the gate, on a phone's screen.
 
 | ID | Where | What | Severity | Status |
 |---|---|---|---|---|
@@ -1388,3 +1388,4 @@ Four finders (`explore`, the other switches, the hosts, the page) and a refuter 
 | GR50-11 | docs/agent-and-mcp-integration.md | The guide does not say where the scores of a game under a pack lie | low | fixed (gate) |
 | GR50-12 | web/play/start.js | An error page of the server is kept as the pack until the page is reloaded | low | fixed (gate) |
 | GR50-13 | web/play/hall.js | The lines of the rules do not fit the panel of a low picture | low | fixed (gate) |
+| GR50-14 | web/play/bar.js | The start screen's buttons share one row on a phone and their labels run over each other | medium | fixed (gate) |

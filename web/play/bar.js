@@ -67,8 +67,8 @@ function choiceBar({ yesno, paged, rows, pet, fruit, saved, typing, explore, tut
   const turns = paged ? [key('<', '‹'), key('>', '›')] : [];
   return bar(
     'choice',
-    [...turns, ...answers.map(([k, l]) => key(k, l)), key('=', pet), key('%', fruit), key('!', explore), key('^', tutorial), key('#', scores), ...rulesKey(rules), ...saved.map((name, i) => key(String(i + 1), name))],
-    rows.map((k) => key(k)),
+    [...turns, ...answers.map(([k, l]) => key(k, l))],
+    [...rows.map((k) => key(k)), key('=', pet), key('%', fruit), key('!', explore), key('^', tutorial), key('#', scores), ...rulesKey(rules), ...saved.map((name, i) => key(String(i + 1), name))],
   );
 }
 
