@@ -1,8 +1,8 @@
 //! The overview and a level's name over each transport: the question comes
 //! with the observation, and the `answer` action gives the name.
 
-use nethacked_agent::{handle_jsonrpc_request, handle_mcp_request, AgentSession};
-use serde_json::{json, Value};
+use nethacked_agent::{handle_jsonrpc_request, AgentSession};
+use serde_json::json;
 
 const ASKS: &str = "What do you want to call this dungeon level?";
 
@@ -41,22 +41,6 @@ fn over_json_rpc() {
             "params": {"action": name, "text": text}});
         let reply = handle_jsonrpc_request(&mut s, &request.to_string()).expect("a reply");
         assert!(reply.get("error").is_none(), "{reply}");
-        reply.to_string()
-    });
-}
-
-#[test]
-fn over_mcp() {
-    let mut s = session();
-    name_and_read(|name, text| {
-        let mut args = json!({"action": name});
-        if let Some(text) = text {
-            args["text"] = Value::from(text);
-        }
-        let request = json!({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
-            "params": {"name": "nethacked_step", "arguments": args}});
-        let reply = handle_mcp_request(&mut s, &request.to_string()).expect("a reply");
-        assert_ne!(reply["result"]["isError"], true, "{reply}");
         reply.to_string()
     });
 }

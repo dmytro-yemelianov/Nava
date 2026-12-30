@@ -211,32 +211,3 @@ fn a_pile_is_one_list_without_sortpack() {
     assert_eq!((heads("sortpack"), heads("!sortpack")), (2, 0));
     assert_eq!(menu("!sortpack").len(), 4);
 }
-
-// C: options.c parseoptions
-#[test]
-fn mcp_sets_an_option_by_name_and_a_reset_keeps_it() {
-    let mut s = AgentSession::new(42).unwrap();
-    let call = |s: &mut AgentSession, name: &str, args: serde_json::Value| {
-        let request = serde_json::json!({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
-            "params": {"name": name, "arguments": args}});
-        let reply = nethacked_agent::mcp::handle_mcp_request(s, &request.to_string());
-        reply.unwrap().to_string()
-    };
-    let set = "nethacked_set_option";
-    let told = call(&mut s, set, serde_json::json!({"option": "autopickup"}));
-    assert!(!told.contains("\"error\""), "{told}");
-    let told = call(&mut s, set, serde_json::json!({"option": "nudist"}));
-    assert!(told.contains("\"error\""), "{told}");
-    let options = serde_json::json!({"seed": 7, "options": ["nudist", "!time"]});
-    call(&mut s, "nethacked_reset_game", options);
-    assert!(s.world().options.autopickup && !s.draws("time"));
-    assert!(s.world().option_value("nudist").as_deref() == Some("true"));
-    call(
-        &mut s,
-        "nethacked_reset_game",
-        serde_json::json!({"seed": 8}),
-    );
-    assert!(
-        s.world().options.autopickup && s.world().option_value("nudist").as_deref() == Some("true")
-    );
-}

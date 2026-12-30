@@ -1,4 +1,4 @@
-//! The talk, rush, travel and bill actions (`mcp::M5C_STEP_ACTIONS`).
+//! The talk, rush, travel and bill actions (`step_names::M5C_STEP_ACTIONS`).
 
 use nethacked_sim::{ActionAst, RunMode};
 

@@ -131,21 +131,7 @@ impl AgentSession {
     /// which may set what C takes only at the start. `Err` is the setter's complaint of a
     /// statement of `more` it refuses; those kept were accepted and refuse no reset.
     pub fn next_options(&self, more: &[String]) -> Result<(NewGameOptions, KeptOptions), String> {
-        let locale = self.world().locale;
-        let mut named = self.named.clone();
-        let (mut start, _) = named.new_game(locale);
-        let mut refused = Vec::new();
-        for statement in more {
-            let outcome = KeptOptions::read_line(&mut start, statement.trim(), locale);
-            if !outcome.accepted {
-                refused.extend(outcome.messages);
-            }
-            named.push(statement);
-        }
-        match refused.is_empty() {
-            true => Ok((start, named)),
-            false => Err(refused.join(" ")),
-        }
+        self.named.and(more, self.world().locale)
     }
 
     /// Takes the options a reset session was made with.

@@ -41,6 +41,11 @@ impl<'a> View<'a> {
         w.arena.actors.get(w.player_id).map_or("", |p| &p.name)
     }
 
+    /// The name of her role, as C's `urole.name.m`.
+    pub fn role_name(self) -> &'static str {
+        self.session.world().role_name()
+    }
+
     pub fn nutrition(self) -> i32 {
         self.session.world().player_nutrition
     }

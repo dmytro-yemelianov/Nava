@@ -54,23 +54,3 @@ fn a_later_game_takes_the_bones_it_was_given() {
     }
     panic!("no game found the bones");
 }
-
-/// What `nethacked_get_files` returns, `nethacked_give_files` takes.
-#[test]
-fn mcp_gives_the_files_to_a_game_and_gets_them_back() {
-    let call = |s: &mut AgentSession, name: &str, args: serde_json::Value| {
-        let request = serde_json::json!({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
-            "params": {"name": name, "arguments": args}});
-        let reply = nethacked_agent::mcp::handle_mcp_request(s, &request.to_string());
-        let reply = reply.unwrap();
-        let text = reply["result"]["content"][0]["text"].as_str();
-        text.unwrap_or_else(|| panic!("{reply}")).to_string()
-    };
-    let mut s = AgentSession::new(3).unwrap();
-    let given = serde_json::json!({"bones": {"D0.3": "head\nbody"}});
-    call(&mut s, "nethacked_give_files", given);
-    let got: HostFiles =
-        serde_json::from_str(&call(&mut s, "nethacked_get_files", serde_json::json!({}))).unwrap();
-    assert_eq!(got.bones["D0.3"], "head\nbody");
-    assert_eq!(got.record.as_deref(), Some(""));
-}

@@ -6,9 +6,6 @@ use std::net::{SocketAddr, ToSocketAddrs};
 /// Where `nethacked-mcp --http` listens unless told otherwise.
 pub const DEFAULT_MCP_BIND: &str = "127.0.0.1:4001";
 
-/// The first game's seed unless told otherwise.
-pub const DEFAULT_SEED: u64 = 42;
-
 /// `--bind <addr>` on the command line wins, then a non-empty env value, else the default.
 pub fn resolve_bind_addr(
     cli_args: &[String],
@@ -61,24 +58,4 @@ pub fn check_bind(bind: &str, token: Option<&str>) -> Result<Vec<SocketAddr>, St
         ));
     }
     Ok(addrs)
-}
-
-/// `--seed <n>` on the command line wins, then a non-empty env value, else 42.
-pub fn resolve_seed(cli_args: &[String], env_seed: Option<String>) -> Result<u64, String> {
-    let given = match cli_args.iter().position(|a| a == "--seed") {
-        Some(pos) => Some(
-            cli_args
-                .get(pos + 1)
-                .cloned()
-                .ok_or("--seed takes a number")?,
-        ),
-        None => env_seed.filter(|s| !s.trim().is_empty()),
-    };
-    match given {
-        Some(s) => s
-            .trim()
-            .parse()
-            .map_err(|_| format!("bad seed '{s}': a number from 0 to {}", u64::MAX)),
-        None => Ok(DEFAULT_SEED),
-    }
 }

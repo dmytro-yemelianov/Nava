@@ -93,7 +93,7 @@ fn the_way_out_of_the_dungeon_is_asked_yes_or_no() {
 fn m4_actions_are_text_actions() {
     // M4 A0: every `M4_STEP_ACTIONS` name carries its argument as text.
     let mut s = wizard();
-    for name in nethacked_agent::mcp::M4_STEP_ACTIONS {
+    for name in nethacked_agent::step_names::M4_STEP_ACTIONS {
         let arg = match *name {
             "drop_count" => "0 1",
             "pickup_some" => "0:1",

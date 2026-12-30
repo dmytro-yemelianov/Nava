@@ -99,6 +99,17 @@ pub struct End {
     pub lines: Vec<String>,
 }
 
+impl Turn {
+    /// Puts `windows` and `messages`, said before this turn's, in front of them.
+    pub fn put_first(&mut self, windows: Vec<Window>, messages: Vec<String>) {
+        for window in &mut self.windows {
+            window.after += messages.len();
+        }
+        self.windows.splice(0..0, windows);
+        self.messages.splice(0..0, messages);
+    }
+}
+
 /// The reply to a new game, a command, an answer and a look at the state.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct Turn {

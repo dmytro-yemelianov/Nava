@@ -1,6 +1,6 @@
 //! Wasm `step` takes the names of the talk, travel and bill actions, as the other APIs do.
 
-use nethacked_agent::mcp::M5C_STEP_ACTIONS;
+use nethacked_agent::step_names::M5C_STEP_ACTIONS;
 use nethacked_wasm::WasmGameSession;
 
 #[test]

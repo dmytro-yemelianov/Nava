@@ -121,6 +121,17 @@ impl AgentSession {
         Self::new_with_world(world.ok_or("the character could not be chosen")?)
     }
 
+    /// [`new_with_choice`](Self::new_with_choice) with options set for the start.
+    pub fn new_with_choice_and_options(
+        choice: nethacked_sim::CharacterChoice,
+        rs: std::sync::Arc<nethacked_data::ruleset::Ruleset>,
+        rref: nethacked_data::ruleset::RulesetRef,
+        start: NewGameOptions,
+    ) -> Result<Self, String> {
+        let world = choice.newgame_with_options(rs, rref, start);
+        Self::new_with_world(world.ok_or("the character could not be chosen")?)
+    }
+
     pub(crate) fn from_world(mut world: SimulationWorld) -> Result<Self, String> {
         world.update_memory();
         // the disclosure is asked here, before the second half of the end

@@ -2,7 +2,6 @@
 //! (priest.c `priest_talk`, minion.c `bribe`, vault.c `invault`).
 
 use nethacked_agent::jsonrpc::handle_jsonrpc_request;
-use nethacked_agent::mcp::handle_mcp_request;
 use nethacked_agent::{ActionArgs, AgentSession, Answer, Command, PromptKind, Reply};
 use nethacked_i18n::Locale;
 use nethacked_sim::question::QuestionKind;
@@ -144,14 +143,6 @@ fn by_name(s: &mut AgentSession, action: &str, text: Option<&str>) -> Value {
     json!(s.step_named(action, &args).unwrap())
 }
 
-fn by_mcp(s: &mut AgentSession, action: &str, text: Option<&str>) -> Value {
-    let req = json!({"jsonrpc":"2.0","id":1,"method":"tools/call","params":
-        {"name":"nethacked_step","arguments":{"action": action, "text": text.unwrap_or("")}}});
-    let r = handle_mcp_request(s, &req.to_string()).unwrap();
-    assert!(r.get("error").is_none(), "{r}");
-    serde_json::from_str(r["result"]["content"][0]["text"].as_str().unwrap()).unwrap()
-}
-
 fn by_jsonrpc(s: &mut AgentSession, action: &str, text: Option<&str>) -> Value {
     let req = json!({"jsonrpc":"2.0","id":1,"method":"nethacked.step",
         "params":{"action": action, "text": text.unwrap_or("")}});
@@ -162,7 +153,7 @@ fn by_jsonrpc(s: &mut AgentSession, action: &str, text: Option<&str>) -> Value {
 
 #[test]
 fn the_text_transports_answer_both_questions() {
-    let transports: [Step; 3] = [by_name, by_mcp, by_jsonrpc];
+    let transports: [Step; 2] = [by_name, by_jsonrpc];
     for step in transports {
         let (mut s, asked) = at_the_offer(Locale::En);
         let high = suggested(&asked);

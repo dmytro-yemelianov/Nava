@@ -14,21 +14,21 @@ use tokio::sync::Semaphore;
 use tokio::time::{sleep, timeout};
 
 #[derive(Debug, Clone, Copy)]
-pub(super) struct Limits {
+pub(crate) struct Limits {
     pub connections: usize,
     /// A connection the server has written nothing to for so long is closed: a
     /// request that does not end, a reply nobody reads, an idle client.
     pub quiet: Duration,
 }
 
-pub(super) const LIMITS: Limits = Limits {
+pub(crate) const LIMITS: Limits = Limits {
     connections: 64,
     quiet: Duration::from_secs(30),
 };
 
 /// Relays the connections of `public` to `inner`; those over the limit wait
 /// until one ends.
-pub(super) async fn serve(public: TcpListener, inner: SocketAddr, limits: Limits) {
+pub(crate) async fn serve(public: TcpListener, inner: SocketAddr, limits: Limits) {
     let slots = Arc::new(Semaphore::new(limits.connections));
     while let Ok(slot) = slots.clone().acquire_owned().await {
         match public.accept().await {

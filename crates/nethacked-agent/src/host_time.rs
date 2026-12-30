@@ -86,20 +86,6 @@ impl AgentSession {
             self.set_time(now);
         }
     }
-
-    /// A new game for a running client keeps its dev mode, and starts its
-    /// clock where the old one had: at the host's time, or in the browser at
-    /// the time the page gave the old one.
-    pub(crate) fn replacing(mut self, old: &Self) -> Self {
-        self.set_dev(old.dev());
-        self.host_clock = old.host_clock;
-        let offset = old.world().utc_offset();
-        self.world_mut().set_utc_offset(offset);
-        if let Some(at) = old.world().clock.now {
-            self.start_clock(self.host_now().unwrap_or(at));
-        }
-        self
-    }
 }
 
 #[cfg(test)]
@@ -130,14 +116,5 @@ mod tests {
         host.set_time(100);
         host.command(crate::Command::Wait, &[]);
         assert!(at(&host) > Some(100));
-    }
-
-    #[test]
-    fn a_new_game_reads_the_clock_only_where_the_old_one_did() {
-        let mut old = AgentSession::new(3).unwrap();
-        let fresh = |old: &AgentSession| AgentSession::new(4).unwrap().replacing(old);
-        assert!(fresh(&old).world().clock.now.is_none());
-        old.start_host_clock();
-        assert!(fresh(&old).world().clock.now.is_some());
     }
 }
