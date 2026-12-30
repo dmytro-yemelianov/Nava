@@ -263,7 +263,7 @@ When a pack is validated (`nethacked-pack validate`) or built (`nethacked-pack b
    - `glyph`: single printable ASCII character
 6. **Materials**: `material` on one of C's items is an error; a new item without it is a warning.
 7. **Unknown Fields**: Unknown fields in TOML files are rejected immediately with file and field diagnostics.
-8. **i18n Coverage**: Added entities without corresponding translations in present i18n files trigger warnings.
+8. **i18n Coverage**: Added entities without corresponding translations in present i18n files trigger warnings; an empty translation is an error.
 
 ---
 
