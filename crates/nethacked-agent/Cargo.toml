@@ -23,11 +23,6 @@ rand_chacha = "0.3"
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 tokio = { version = "1.0", features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
 axum = "0.7"
-async-graphql = "=7.0.2"
-async-graphql-axum = "=7.0.2"
-async-graphql-derive = "=7.0.2"
-async-graphql-parser = "=7.0.2"
-async-graphql-value = "=7.0.2"
 
 [features]
 # The session's world, for tests that set up a scene. No shipped build turns it on.
@@ -46,10 +41,6 @@ path = "src/bin/mcp.rs"
 [[bin]]
 name = "nethacked-jsonrpc"
 path = "src/bin/jsonrpc.rs"
-
-[[bin]]
-name = "nethacked-graphql"
-path = "src/bin/graphql.rs"
 
 [[bin]]
 name = "nethacked-benchmark"

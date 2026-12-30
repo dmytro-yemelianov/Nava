@@ -55,7 +55,7 @@ What is and is not claimed:
 * The Rust engine is an **independent, hand-written implementation**, tested against those models with property tests (`proptest`). The Lean models and the Rust code are **not formally linked**; nothing machine-checks that the Rust code satisfies the Lean theorems.
 * Fidelity to the NetHack C source is **tested, not proven**; known divergences are listed in [docs/formal-mechanics-spec.md](docs/formal-mechanics-spec.md).
 
-Frontends: a **WebAssembly (WASM)** browser terminal, a human **terminal TUI**, a **Model Context Protocol (MCP)** server, a line-delimited **JSON** stdio stream, and a **GraphQL** API for autonomous agents and reinforcement learning.
+Frontends: a **WebAssembly (WASM)** browser terminal, a human **terminal TUI**, a **Model Context Protocol (MCP)** server, and a line-delimited **JSON** stdio stream for autonomous agents and reinforcement learning.
 
 > `NetHack-5.0.1/` is a local, git-ignored reference copy of the NetHack source; obtain it from nethack.org. Paths into it in this repository are plain code paths, not links.
 
@@ -82,7 +82,7 @@ The repository includes a comprehensive, formal architectural reference suite in
    * **Property Bridge**: Hand-maintained mapping of selected Lean 4 theorems to Rust property-based tests (`proptest`), plus known limitations of the Lean models.
 
 5. **[docs/agent-and-mcp-integration.md](docs/agent-and-mcp-integration.md)**:
-   * **AI Agent & LLM Guide**: Connecting autonomous agents and subagents via the Model Context Protocol (MCP), JSON line streaming, and GraphQL.
+   * **AI Agent & LLM Guide**: Connecting autonomous agents and subagents via the Model Context Protocol (MCP) and JSON line streaming.
    * **Tool Catalog**: `nethacked_get_observation`, `nethacked_step`, `nethacked_inspect_tile`, `nethacked_render_map`, `nethacked_reset_game`, `nethacked_get_roles`, `nethacked_reset_with_character`, `nethacked_get_inventory`, `nethacked_get_discoveries`; the handbook's data as resources.
 
 6. **[docs/architecture.md](docs/architecture.md)**:
@@ -112,7 +112,7 @@ NetHackED/
 │   ├── formal-mechanics-spec.md           # Mathematical rules + known divergences from C
 │   ├── c-to-rust-migration-architecture.md
 │   ├── lean4-verification-guide.md        # Lean theorem catalog, proptest bridge, limitations
-│   ├── agent-and-mcp-integration.md       # MCP, JSON stream, GraphQL, bones server
+│   ├── agent-and-mcp-integration.md       # MCP, JSON stream, bones server
 │   ├── roadmap.md                         # Milestones toward NetHack 5.0 parity
 │   ├── parity/                            # Feature-by-feature comparison with NetHack C
 │   └── superpowers/                       # Design specs and implementation plans
@@ -128,8 +128,8 @@ NetHackED/
 │   ├── nethacked-lua/                       # Lua 5.4 interpreter for the level files
 │   ├── nethacked-sim/                       # Seeded simulation world, AI, containers, altars
 │   ├── nethacked-core/                      # Rust mirror of modeled mechanics + proptests
-│   ├── nethacked-agent/                     # Agent session, MCP / JSON / GraphQL servers, bones server
-│   │   └── src/bin/                       # nethacked-mcp, nethacked-jsonrpc, nethacked-graphql,
+│   ├── nethacked-agent/                     # Agent session, MCP / JSON servers, bones server
+│   │   └── src/bin/                       # nethacked-mcp, nethacked-jsonrpc,
 │   │                                      # nethacked-benchmark, nethacked-demo, nethacked-bones-server
 │   ├── nethacked-tui/                       # Terminal UI (binary: nethacked)
 │   ├── nethacked-wasm/                      # WebAssembly bindings and browser simulation runner
@@ -270,20 +270,13 @@ cargo run --bin nethacked-jsonrpc
 ```
 Feeds line-delimited JSON state snapshots and consumes JSON action commands via stdio.
 
-### 6. Networked GraphQL Server & GraphiQL Explorer
-```bash
-cargo run --bin nethacked-graphql
-```
-* **Endpoint**: `http://127.0.0.1:4000/graphql` (binds to loopback by default; `PORT` changes the port)
-* **Interactive GraphiQL Explorer**: Open `http://localhost:4000/graphql` to execute GraphQL queries (`playerState`, `observationJson`, `asciiMap`, `inspectTile`, `bestiary`, `itemCatalog`, `roles`, `races`) and mutations (`stepAction`, `resetGame`, `resetWithCharacter`).
-
-**Binding and authentication (GraphQL and bones servers).** Both servers bind to `127.0.0.1` by default. Override the address with `--bind <addr>` or the `NETHACKED_BIND` environment variable (the flag wins), e.g. `cargo run --bin nethacked-graphql -- --bind 0.0.0.0:4000`. If `NETHACKED_TOKEN` is set, all GraphQL mutations and the bones server's `POST /api/v1/bones` and `POST /api/v1/reset` require the header `Authorization: Bearer <token>`. Set a token before exposing either server beyond localhost.
-
-### 7. Networked Bones Server
+### 6. Networked Bones Server
 ```bash
 cargo run --bin nethacked-bones-server   # default 127.0.0.1:7777
 ```
 Stores and serves bones files and gravestone records over HTTP; see [docs/agent-and-mcp-integration.md](docs/agent-and-mcp-integration.md).
+
+**Binding and authentication.** The bones server binds to `127.0.0.1` by default. Override the address with `--bind <addr>` or the `NETHACKED_BIND` environment variable (the flag wins). If `NETHACKED_TOKEN` is set, its `POST /api/v1/bones` and `POST /api/v1/reset` require the header `Authorization: Bearer <token>`. Set a token before exposing it beyond localhost.
 
 ---
 

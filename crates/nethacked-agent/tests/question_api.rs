@@ -1,7 +1,7 @@
 //! M4 A4: the pending question on every transport. A question is staged with
 //! the dev-only `stage` action; the engine gives every word of it. The command
 //! API (terminal and browser) asks it as a yes/no, text or menu prompt; MCP
-//! (and JSON-RPC, GraphQL) carry it in the observation and take `answer`.
+//! (and JSON-RPC) carry it in the observation and take `answer`.
 
 use nethacked_agent::mcp::handle_mcp_request;
 use nethacked_agent::{AgentSession, Answer, Command, Prompt, PromptKind, Reply};
@@ -268,22 +268,6 @@ fn a_saved_game_reopens_its_question() {
         assert_eq!(back.pending_question(), Some(before), "{kind}");
         assert_eq!(back.get_observation().question.unwrap().kind, *qk);
         assert_eq!(ask(&mut back).text, *text);
-    }
-}
-
-/// GraphQL: the step result carries the question (none here: GraphQL cannot
-/// stage one); `answer` with nothing pending says nothing.
-#[tokio::test]
-async fn graphql_step_result_has_no_question_when_none_is_pending() {
-    use nethacked_agent::graphql::{create_schema, AppState};
-    let schema = create_schema(AppState::new(42).unwrap());
-    for action in ["answer", "wait"] {
-        let q = format!(
-            r#"mutation {{ stepAction(action: "{action}", text: "y") {{ questionJson }} }}"#
-        );
-        let res = schema.execute(q).await;
-        assert!(res.is_ok(), "{action}: {:?}", res.errors);
-        assert!(res.data.into_json().unwrap()["stepAction"]["questionJson"].is_null());
     }
 }
 

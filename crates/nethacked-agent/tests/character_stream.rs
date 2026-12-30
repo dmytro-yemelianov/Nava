@@ -1,7 +1,6 @@
 //! A character that an API draws for `random` is drawn on the stream its world goes on with
 //! (C `options.c` seeds `rn2` once; role.c draws; `newgame` follows).
 
-use nethacked_agent::graphql::{create_schema, AppState};
 use nethacked_agent::mcp::handle_mcp_request;
 use nethacked_agent::{AgentSession, Chooser, ChooserStep};
 use nethacked_data::choice::{CharacterPicks, Pick};
@@ -72,23 +71,4 @@ fn mcp_random_is_the_game_of_the_answer_a_for_the_same_character() {
     });
     let (seed, a, api) = same.expect("a seed with one character both ways");
     assert!(whole(&api) == whole(&a), "seed {seed}");
-}
-
-#[tokio::test]
-async fn graphql_random_is_the_choosers_game() {
-    let schema = create_schema(AppState::new(1).unwrap());
-    let reset = r#"mutation { resetWithCharacter(seed: 7, role: "random") { success } }"#;
-    for query in [reset, "{ observationJson inventory }"] {
-        let res = schema.execute(query).await;
-        assert!(res.errors.is_empty(), "{:?}", res.errors);
-        if query != reset {
-            let data = res.data.into_json().unwrap();
-            let obs = data["observationJson"].as_str().unwrap();
-            let obs: Value = serde_json::from_str(obs).unwrap();
-            let keys = chooser_game(7, all_random(), "");
-            assert_eq!(obs["ascii_map"], keys.get_observation().ascii_map);
-            let kit = serde_json::to_value(keys.inventory_rows()).unwrap();
-            assert_eq!(data["inventory"], kit);
-        }
-    }
 }
