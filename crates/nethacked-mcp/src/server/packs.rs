@@ -56,9 +56,14 @@ impl Packs {
     /// The rules the save `bytes` was made under.
     pub(crate) fn of_save(&self, bytes: &[u8]) -> Result<Rules, String> {
         // a save that names none is refused by the restore, in the game's words
-        let Some(wanted) = ruleset_of_save(bytes) else {
-            return Ok(vanilla());
-        };
+        match ruleset_of_save(bytes) {
+            Some(wanted) => self.of_ref(&wanted),
+            None => Ok(vanilla()),
+        }
+    }
+
+    /// The rules a save or a recording names.
+    pub(crate) fn of_ref(&self, wanted: &RulesetRef) -> Result<Rules, String> {
         let same = |id: &str, hash: &str| id == wanted.id && hash == wanted.hash;
         let base = vanilla();
         if same(&base.1.id, &base.1.hash) {

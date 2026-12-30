@@ -3,6 +3,8 @@
 use nethacked_agent::{Status, Thing};
 use serde::Serialize;
 
+use crate::tape::BranchOf;
+
 /// What a call came to.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "lowercase")]
@@ -125,4 +127,7 @@ pub struct Turn {
     /// Only once the game is over.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end: Option<End>,
+    /// Only in the reply of `branch_game`: the game it was made from.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub branch: Option<BranchOf>,
 }

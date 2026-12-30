@@ -12,9 +12,11 @@ use rand::RngCore;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
-use crate::Held;
+use crate::{BranchOf, Held};
 
 const EXTENSION: &str = "game";
+/// The extension of a game's recording, beside its file.
+const RECORDING: &str = "record";
 /// The bytes of an id, two hex digits each.
 const ID_BYTES: usize = 16;
 
@@ -34,6 +36,10 @@ pub(crate) struct Meta {
     pub held: Option<Held>,
     /// The reply that ended the game.
     pub last: Option<Value>,
+    /// The lines of the recording that this save covers.
+    pub lines: usize,
+    /// The game this one is a branch of: its score is not recorded.
+    pub branch: Option<BranchOf>,
 }
 
 /// A directory of games, locked against a second server while this one lives.
@@ -104,6 +110,16 @@ impl Store {
     fn path(&self, id: &str) -> PathBuf {
         debug_assert!(is_id(id));
         self.dir.join("games").join(format!("{id}.{EXTENSION}"))
+    }
+
+    /// The recording of the game `id`, which must have [`is_id`]'s form.
+    pub(crate) fn recording(&self, id: &str) -> PathBuf {
+        self.path(id).with_extension(RECORDING)
+    }
+
+    /// Removes the recording of a game that was never begun.
+    pub(crate) fn drop_recording(&self, id: &str) {
+        let _ = std::fs::remove_file(self.recording(id));
     }
 
     pub(crate) fn write(&self, id: &str, meta: &Meta, save: &[u8]) -> io::Result<()> {

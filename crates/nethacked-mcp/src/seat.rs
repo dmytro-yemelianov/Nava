@@ -228,6 +228,7 @@ impl Seat {
             ask: self.open.as_ref().map(|open| ask_of(&open.prompt)),
             state: self.state(),
             end: self.end.clone(),
+            branch: None,
         }
     }
 }

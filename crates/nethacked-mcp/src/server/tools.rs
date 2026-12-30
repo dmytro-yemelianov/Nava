@@ -132,6 +132,18 @@ fn dev_tools() -> [Value; 2] {
     ]
 }
 
+fn branch_game() -> Value {
+    let properties = json!({ "game": of("string"), "turn": of("integer") });
+    tool(
+        "branch_game",
+        "Begin a new game that is the game up to `turn`; the old one stays as it is. The new \
+         one is a branch: its score does not go into the record, and it takes and leaves no \
+         bones.",
+        input(properties, &["game", "turn"]),
+        schema::turn(),
+    )
+}
+
 /// The tools of the server; dev mode has two more.
 pub(crate) fn all(dev: bool) -> Vec<Value> {
     let [look_at, set_option] = look_and_set();
@@ -161,9 +173,10 @@ pub(crate) fn all(dev: bool) -> Vec<Value> {
             schema::about(json!({ "messages": list(of("string")) })),
         ),
         set_option,
+        branch_game(),
         tool(
             "list_games",
-            "Each game's id, name, role, turn, place, pack and whether it is over.",
+            "Each game's id, name, role, turn, place, pack and whether it is over or a branch.",
             input(json!({}), &[]),
             schema::games(),
         ),

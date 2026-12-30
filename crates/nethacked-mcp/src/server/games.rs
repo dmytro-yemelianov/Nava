@@ -5,11 +5,14 @@ use std::collections::HashMap;
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
-use nethacked_agent::datadir::{keep_bones, keep_end, set_end_context, sync_bones};
+use nethacked_agent::batch::fnv_hex;
+use nethacked_agent::datadir::{keep_bones, keep_end};
 use nethacked_agent::AgentSession;
 
 use super::packs::Packs;
 use super::store::{is_id, Meta, Store};
+use crate::player::Shared;
+use crate::tape::{Line, Op, Tape};
 use crate::{Outcome, Seat, Turn};
 
 /// The games open at once; one more closes the one used longest ago.
@@ -36,6 +39,10 @@ pub(crate) struct Game {
     pub(crate) meta: Meta,
     /// What was said as the game was opened, for the next reply.
     pub(crate) greeting: Vec<String>,
+    /// What the end of the game is judged against.
+    pub(crate) given: Shared,
+    /// The recording, while it is whole and goes on.
+    pub(crate) tape: Option<Tape>,
     used: u64,
     /// What the last write took, and the turn it was made in.
     cost: Duration,
@@ -45,11 +52,13 @@ pub(crate) struct Game {
 }
 
 impl Game {
-    pub(crate) fn new(seat: Seat, meta: Meta) -> Self {
+    pub(crate) fn new(seat: Seat, meta: Meta, given: Shared, tape: Option<Tape>) -> Self {
         Self {
             seat,
             meta,
             greeting: Vec::new(),
+            given,
+            tape,
             used: 0,
             cost: Duration::ZERO,
             written: 0,
@@ -59,6 +68,13 @@ impl Game {
 
     pub(crate) fn session(&mut self) -> &mut AgentSession {
         self.seat.session_mut()
+    }
+
+    /// The game was read from its file: whether the file has all of it.
+    pub(crate) fn written(&mut self, all: bool) {
+        self.note();
+        self.written = self.meta.turn;
+        self.behind = !all;
     }
 
     /// What the file is to say of the game now.
@@ -73,19 +89,41 @@ impl Game {
     }
 }
 
+impl Game {
+    /// Appends `line` to the recording. One that cannot be written ends the recording: what
+    /// to tell.
+    pub(crate) fn record(&mut self, line: &Line) -> Option<String> {
+        let tape = self.tape.as_mut()?;
+        let e = tape.append(line).err()?;
+        let why = format!("a line could not be written: {e}");
+        let _ = tape.append(&Line::Lost { why });
+        self.tape = None;
+        Some(format!("The game is no longer recorded: {e}."))
+    }
+
+    /// Marks the save `save`, which is about to be written.
+    fn mark(&mut self, save: &[u8]) {
+        let turn = self.meta.turn;
+        let hash = fnv_hex(save);
+        // told with the next reply
+        let warning = self.record(&Line::Mark { turn, hash });
+        self.greeting.extend(warning);
+        self.meta.lines = self.tape.as_ref().map_or(0, |tape| tape.lines);
+        // the last save of a game that is over ends its recording
+        if self.meta.over {
+            self.tape = None;
+        }
+    }
+}
+
 /// The games of one directory.
 pub struct Games {
     pub(crate) store: Store,
     pub(crate) packs: Packs,
     pub(crate) dev: bool,
-    live: bool,
+    pub(crate) live: bool,
     open: HashMap<String, Game>,
     uses: u64,
-}
-
-/// Gives the session the date and the record that its end is judged against, as it ends.
-fn watch_the_end(seat: &mut Seat, dir: PathBuf) {
-    seat.before_the_end(move |session| set_end_context(session, &dir));
 }
 
 impl Games {
@@ -117,24 +155,6 @@ impl Games {
         self.open.remove(id);
     }
 
-    /// Sets up a session for play: dev mode, the clock and the bones. The clock's lines.
-    pub(crate) fn settle(&self, session: &mut AgentSession) -> Vec<String> {
-        session.set_dev(self.dev);
-        let said = match self.live {
-            true => session.start_host_clock(),
-            false => Vec::new(),
-        };
-        sync_bones(session, self.store.dir());
-        said
-    }
-
-    /// The seat of a session, watched for its end.
-    pub(crate) fn seat(&self, id: &str, session: AgentSession) -> Seat {
-        let mut seat = Seat::new(id, session);
-        watch_the_end(&mut seat, self.store.dir().to_path_buf());
-        seat
-    }
-
     /// The game `id`, opened from its file if it is not in memory.
     pub(crate) fn get(&mut self, id: &str) -> Result<&mut Game, String> {
         if !is_id(id) {
@@ -143,8 +163,12 @@ impl Games {
             ));
         }
         if !self.open.contains_key(id) {
-            let game = self.load(id)?;
+            let (game, pending) = self.load(id)?;
             self.insert(id, game);
+            // the calls of a server that died are in the file now
+            if pending {
+                let _ = self.write(id);
+            }
         }
         self.uses += 1;
         let uses = self.uses;
@@ -153,31 +177,6 @@ impl Games {
             .get_mut(id)
             .ok_or("the game could not be opened")?;
         game.used = uses;
-        Ok(game)
-    }
-
-    fn load(&self, id: &str) -> Result<Game, String> {
-        let (meta, save) = self.store.read(id)?;
-        let (rules, of) = self.packs.of_save(&save)?;
-        let restored = AgentSession::restore_with_ruleset(&save, rules, &of);
-        let (mut session, mut greeting) =
-            restored.map_err(|e| format!("The save of game {id} cannot be opened: {e}"))?;
-        session.set_drawn(meta.drawn.clone());
-        greeting.extend(self.settle(&mut session));
-        if meta.over {
-            greeting.clear();
-        }
-        if session.view().game_over() {
-            set_end_context(&mut session, self.store.dir());
-        }
-        let mut seat = self.seat(id, session);
-        if let Some(held) = meta.held.clone() {
-            seat.resume(held);
-        }
-        let mut game = Game::new(seat, meta);
-        game.greeting = greeting;
-        game.written = game.meta.turn;
-        game.behind = false;
         Ok(game)
     }
 
@@ -214,6 +213,7 @@ impl Games {
             Some(bytes) => bytes.to_vec(),
             None => game.session().save_bytes(),
         };
+        game.mark(&save);
         let written = self.store.write(id, &game.meta, &save);
         written.map_err(|e| format!("The game could not be written: {e}"))?;
         game.cost = from.elapsed();
@@ -235,26 +235,23 @@ impl Games {
         failed
     }
 
-    /// Reads the bones other games made and took, before a command of `id`.
-    pub(crate) fn before_play(&mut self, id: &str) {
-        let dir = self.store.dir().to_path_buf();
-        if let Some(game) = self.open.get_mut(id) {
-            sync_bones(game.session(), &dir);
-        }
-    }
-
     /// Keeps what a call changed: the bones, the record of an end and the game's file.
     pub(crate) fn after_play(&mut self, id: &str, turn: &mut Turn) -> Result<(), String> {
         let dir = self.store.dir().to_path_buf();
         let Some(game) = self.open.get_mut(id) else {
             return Ok(());
         };
-        keep_bones(game.session(), &dir);
+        match game.meta.branch {
+            // as C's explore mode, a branch leaves no bones
+            Some(_) => drop(game.session().bones_changes()),
+            None => keep_bones(game.session(), &dir),
+        }
         turn.put_first(Vec::new(), std::mem::take(&mut game.greeting));
         game.behind = true;
         if turn.outcome == Outcome::Ended {
             let name = game.session().view().hero_name().to_string();
-            if let Some(summary) = game.seat.summary() {
+            let recorded = game.seat.summary().filter(|_| game.meta.branch.is_none());
+            if let Some(summary) = recorded {
                 if let Err(e) = keep_end(&dir, &name, turn.state.turn, summary) {
                     turn.messages
                         .push(format!("The record was not written: {e}"));
@@ -286,9 +283,8 @@ impl Games {
                 Ok(())
             }
             Err(e) => {
-                if let Some(game) = self.open.get_mut(id) {
-                    game.seat.reopen();
-                }
+                // the recording has the call that closed it, and now that it is open
+                let _ = self.act(id, Op::Reopen);
                 Err(format!("{e}. The game is not saved and stays open."))
             }
         }

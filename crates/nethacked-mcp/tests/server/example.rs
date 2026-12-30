@@ -27,5 +27,10 @@ fn the_example_client_plays() {
         String::from_utf8_lossy(&out.stderr)
     );
     assert!(said.contains("is kept"), "{said}");
-    assert_eq!(std::fs::read_dir(dir.games()).unwrap().count(), 1);
+    // one game: its save and its recording
+    let mut files: Vec<_> = (std::fs::read_dir(dir.games()).unwrap())
+        .map(|entry| entry.unwrap().path().extension().unwrap().to_owned())
+        .collect();
+    files.sort();
+    assert_eq!(files, ["game", "record"]);
 }
