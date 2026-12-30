@@ -1,6 +1,10 @@
 //! Inventory interaction mechanics: potion dilution, lamp rubbing, and shop price identification.
 //!
 //! Formalized in Lean 4 (`NetMechanics/InventoryInteraction.lean`).
+//!
+//! The price functions here are the Rust side of the Lean price theorems, for
+//! the property tests. They are not the game's prices: those are in
+//! `nethacked-sim` (`shk/cost.rs`), with a rule pack's factors.
 
 /// Dilution state representing potion concentration.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
