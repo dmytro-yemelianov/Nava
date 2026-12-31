@@ -3,7 +3,7 @@
 // pack-messages.test.mjs holds the rules to the sources.
 import { LANG } from './pack-strings.js';
 
-const RANGED = { 'damage dice sides': 'кількість граней кубика ушкоджень' };
+const RANGED = { 'damage dice sides': 'кількість граней кубика шкоди' };
 const KIND = { monster: 'чудовисько', item: 'річ', role: 'роль' };
 const OF = { monster: 'чудовиська', item: 'речі', role: 'ролі' };
 const NEW_OF = { monster: 'нового чудовиська', item: 'нової речі' };
@@ -13,17 +13,18 @@ const QUEST = { leader: 'проводиря місії', nemesis: 'заклят�
 const NO_SUCH = { 'resistance (MR_*, MR2_*)': 'опору (MR_*, MR2_*)', 'colour (CLR_*)': 'кольору (CLR_*)' };
 const TYPES = [
   [/\ba character\b/, 'один символ'], [/\b(?:a )?string\b/, 'рядок'], [/\bfloating point\b/, 'дробове число'], [/\b(?:an )?integer\b/, 'ціле число'],
-  [/\b(?:a )?boolean\b/, 'true або false'], [/\b(?:a )?sequence\b/, 'список'], [/\b(?:a )?map\b/, 'таблиця'],
+  [/\ba boolean\b/, 'true або false'], [/\bboolean\b/, 'логічне значення'], [/\bstruct \w+/, 'таблиця з полями'], [/\b(?:a )?sequence\b/, 'список'], [/\b(?:a )?map\b/, 'таблиця'],
   [/\b[ui]8\b|\b[ui]16\b|\b[ui]32\b|\b[ui]64\b/, (t) => (t[0] === 'u' ? `ціле число, не менше нуля (${t})` : `ціле число (${t})`)],
 ];
-const typed = (s) => TYPES.reduce((said, [from, to]) => said.replace(from, to), s);
+// what stands in quotes is the author's own value
+const typed = (s) => s.split(/("(?:[^"\\]|\\.)*"|`[^`]*`)/).map((p, i) => (i % 2 ? p : TYPES.reduce((said, [from, to]) => said.replace(from, to), p))).join('');
 const oneOf = (s) => s.replace(/^one of /, 'одне з: ').replaceAll(' or ', ' або ');
 
 const RULES = [
   // the wrappings: what they hold is said by the other rules
   [/^IO error: ([^]*)$/, (m) => say(m)],
   [/^TOML parse error in ([^:]+): ([^]*)$/, (file, m) => `${file}: ${say(m)}`],
-  [/^Resolution error in (.+?\.toml)(?:\.(\S+))?: ([^]*)$/, (file, field, m) => `${file}${field ? `, поле ${field}` : ''}: ${say(m)}`],
+  [/^Resolution error in (.+?\.toml)(?:\.(.+?))?: ([^]*)$/, (file, field, m) => `${file}${field ? `, поле ${field.replace(' and ', ' і ')}` : ''}: ${say(m)}`],
   [/^Validation failed with (\d+) error\(s\)(?:: ([^]*))?$/, (n, m) => `Перевірка знайшла помилок: ${n}${m ? `. ${m.split('; ').map(sayAt).join('; ')}` : ''}`],
   [/^Failed to parse \.nhpack: ([^]*)$/, (m) => `Файл .nhpack не читається: ${say(m)}`],
   // validate.rs
@@ -41,7 +42,7 @@ const RULES = [
   [/^attack (.+) has (.+) dice with 0 sides .*$/, (i, n) => `атака ${i}: кубиків ${n}, а граней 0 (оригінал дозволяє лише 0d0 і 0dN)`],
   [/^a built-in item keeps its container and holding flags$/, () => 'річ з оригіналу лишається тим вмістищем, яким була: ці позначки змінити не можна'],
   [/^generation_weight must be <=(\d+)$/, (n) => `generation_weight має бути не більше ${n}`],
-  [/^weapon damage dice sides cannot be 0$/, () => 'кубик ушкоджень зброї не може мати 0 граней'],
+  [/^weapon damage dice sides cannot be 0$/, () => 'кубик шкоди зброї не може мати 0 граней'],
   // validate/mechanics.rs
   [/^(\S+) is (\S+): it must be from (\S+) to (\S+)$/, (key, n, from, to) => (from === to ? `${key}: ${n}, а має бути ${from}` : `${key}: ${n}, а має бути від ${from} до ${to}`)],
   // merge.rs
@@ -83,8 +84,11 @@ const RULES = [
   [/^invalid table header$/, () => 'хибний заголовок таблиці'],
   [/^invalid (?:basic |literal )?string$/, () => 'хибний рядок у лапках'],
   [/^invalid (?:key|inline table|array|number|integer)$/, () => 'хибний запис'],
+  [/^EOF while parsing .*$/, () => 'файл обривається'],
+  [/^key must be a string$/, () => 'ключ має бути рядком'],
+  [/^trailing characters$/, () => 'зайві символи після кінця даних'],
   [/^expected value$/, () => 'тут має бути значення'],
-  [/^expected (.*)$/, (want) => `має бути ${want.replace('newline', 'новий рядок')}`],
+  [/^expected (.*)$/, (want) => `має бути ${want.replace('newline', 'новий рядок').replaceAll(' or ', ' або ')}`],
 ];
 
 function sayOne(message) {

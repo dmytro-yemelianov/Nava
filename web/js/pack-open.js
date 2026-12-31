@@ -27,6 +27,6 @@ export function refusedHtml(entry, hasSources, esc) {
     <h2>${esc(packTitle(entry))} <small>${esc(entry.version)}</small></h2>
     <p>${T.refused}${hasSources ? ` ${T.refusedSources}` : ''}</p>
     <div class="actions">
-      ${entry.origin === 'stored' ? '<button id="act-delete" class="danger">${T.delete}</button>' : ''}
+      ${entry.origin === 'stored' ? `<button id="act-delete" class="danger">${T.delete}</button>` : ''}
     </div>`;
 }

@@ -52,10 +52,22 @@ test('a broken file is shown as it is, with the reason in Ukrainian', () => {
   assert.equal(refusal({ 'pack.toml': PACK.replace('"vanilla"', '"mine"') }), 'pack.toml: ця версія підтримує лише base = "vanilla"');
 });
 
+test('the values of the author stay, and those of the reader are said', () => {
+  const level = (v) => refusal({ 'monsters.toml': `[[monster]]\nname = "jackal"\nlevel = ${v}\n` });
+  assert.match(level('"map"'), /хибне значення: рядок "map"; має бути/);
+  assert.match(level('true'), /хибне значення: логічне значення `true`; має бути/);
+  assert.match(refusal({ 'mechanics.toml': '[prices]\noffered = 3\n' }), /має бути таблиця з полями/);
+});
+
 test('a bundle that does not open says why', () => {
   const open = (text) => thrown(() => wasm.WasmPack.fromNhpack(new TextEncoder().encode(text)));
   assert.equal(open('x'), 'Файл .nhpack не читається: тут має бути значення (рядок 1, стовпець 1)');
   assert.equal(open('{}'), 'Файл .nhpack не читається: немає поля `format` (рядок 1, стовпець 2)');
+  assert.match(open('{"format": 1'), /^Файл \.nhpack не читається: файл обривається \(рядок 1, /);
+  assert.match(open('{1: 2}'), /ключ має бути рядком/);
+  assert.match(open('3'), /має бути таблиця з полями/);
+  const both = thrown(() => wasm.WasmPack.fromFiles(JSON.stringify({ 'pack.toml': PACK, 'monsters.toml': '[[monster]]\nname = "jackal"\nflags = ["animal"]\nmindless = true\n' })));
+  assert.match(both, /^monsters\.toml, поле flags і mindless: jackal: поля `flags` і `mindless` суперечать/);
   const build = (level) => thrown(() => wasm.WasmPack.fromFiles(JSON.stringify({ 'pack.toml': PACK, 'monsters.toml': `[[monster]]\nname = "jackal"\nlevel = ${level}\nspeed = 90\n` })));
   assert.equal(build(200), 'Перевірка знайшла помилок: 2. monsters.toml: jackal.level: level поза межами: 200, а має бути від 0 до 127; monsters.toml: jackal.speed: speed поза межами: 90, а має бути від 0 до 60');
 });

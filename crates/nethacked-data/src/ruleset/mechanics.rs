@@ -199,8 +199,8 @@ pub struct GiftTimeout {
     pub per_artifact: u32,
 }
 
-/// The prayer timeout, in turns. All but the first and the safe limits are scaled at random,
-/// as C's `rnz` does.
+/// The prayer timeout, in turns. All but a new hero's and the safe limits are scaled at
+/// random, as C's `rnz` does.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(default, deny_unknown_fields)]
