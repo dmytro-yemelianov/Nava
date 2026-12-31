@@ -3,6 +3,7 @@ import { loadWasm } from './wasm.js';
 import { packsState as state, render, downloadBytes } from './packs.js';
 import { savePack } from './pack-store.js';
 import { parseEntries, serializeEntries } from './toml-lite.js';
+import { drawMechanics, markMechanics } from './mechanics-form.js';
 
 const FILES = { monsters: 'monsters.toml', items: 'items.toml', roles: 'roles.toml' };
 const ARRAY_KEY = { monsters: 'monster', items: 'item', roles: 'role' };
@@ -26,6 +27,7 @@ function loadSchemas() {
           out[k] = { properties: {}, __defs: {} };
         }
       }
+      out.mechanics = await fetch('packs/schema/mechanics.schema.json').then((r) => r.json()).catch(() => null);
       schemas = out;
       return out;
     })();
@@ -47,24 +49,37 @@ function propType(schema, prop) {
 let mode = 'form';
 let activeTable = 'monsters';
 let timer = null;
+let refused = []; // what the validator says of the sources as they are
+let rebuilding = false; // the editor's own change: its fields and the cursor in them stay
 
 function scheduleRebuild() {
   clearTimeout(timer);
   timer = setTimeout(rebuild, 300);
 }
 
+function showRefused() {
+  markMechanics(document.getElementById('editor-body'), refused);
+  const said = (d) => `${d.file}: ${d.entry}${d.field ? '.' + d.field : ''} ${d.message}`;
+  document.getElementById('editor-errors').innerHTML = refused.map((d) => `<li>${esc(d.file ? said(d) : d.message)}</li>`).join('');
+}
+
+/// Builds the sources as they are now; false when the validator refuses them.
 function rebuild() {
+  clearTimeout(timer);
   const json = JSON.stringify(state.sources);
-  const errBox = document.getElementById('editor-errors');
   try {
     state.pack = state.wasm.WasmPack.fromFiles(json);
-    errBox.innerHTML = '';
+    refused = [];
+    rebuilding = true;
     render();
   } catch (e) {
-    const rep = JSON.parse(state.wasm.reportForFilesJson(json));
-    const items = rep.errors.length ? rep.errors.map((d) => `${d.file}: ${d.entry}${d.field ? '.' + d.field : ''} ${d.message}`) : [String(e.message || e)];
-    errBox.innerHTML = items.map((t) => `<li>${esc(t)}</li>`).join('');
+    const { errors } = JSON.parse(state.wasm.reportForFilesJson(json));
+    refused = errors.length ? errors : [{ message: String(e.message || e) }];
+  } finally {
+    rebuilding = false;
   }
+  showRefused();
+  return !refused.length;
 }
 
 async function drawEditor() {
@@ -83,18 +98,13 @@ async function drawEditor() {
     <ul id="editor-errors" class="pack-error"></ul>
     <div id="editor-body"></div>`;
   panel.querySelectorAll('[data-mode]').forEach((b) => (b.onclick = () => { mode = b.dataset.mode; drawEditor(); }));
-  // a pack whose bundle was refused has sources only: build it from them
-  const built = () => {
-    if (!state.pack) rebuild();
-    return state.pack;
-  };
   panel.querySelector('#ed-save').onclick = async () => {
-    if (!built()) return;
+    if (!rebuild()) return;
     const entry = await savePack(state.wasm, { bytes: state.pack.nhpackBytes(), sources: state.sources });
     location.search = `?pack=${encodeURIComponent(entry.key)}`;
   };
   panel.querySelector('#ed-dl-pack').onclick = () => {
-    if (!built()) return;
+    if (!rebuild()) return;
     const m = JSON.parse(state.pack.manifestJson());
     downloadBytes(`${m.id}-${m.version}.nhpack`, state.pack.nhpackBytes());
   };
@@ -103,6 +113,7 @@ async function drawEditor() {
   };
   const body = panel.querySelector('#editor-body');
   if (mode === 'raw') drawRaw(body); else drawForm(body);
+  showRefused();
 }
 
 function drawRaw(body) {
@@ -116,10 +127,23 @@ function drawRaw(body) {
   show(current);
 }
 
+const TABLES = [...Object.keys(FILES), 'mechanics'];
+const tableTabs = () => `<div class="tabs">${TABLES.map((t) => `<button data-table="${t}" class="${t === activeTable ? 'active' : ''}">${t}</button>`).join('')}</div>`;
+const tabsWork = (body) => body.querySelectorAll('[data-table]').forEach((b) => (b.onclick = () => { activeTable = b.dataset.table; drawForm(body); }));
+
+function drawMechanicsForm(body) {
+  body.innerHTML = `${tableTabs()}<div id="mechanics-form"></div>`;
+  tabsWork(body);
+  const form = body.querySelector('#mechanics-form');
+  if (!schemas.mechanics) { form.textContent = 'The list of the numbers did not load. Edit mechanics.toml in Raw TOML mode.'; return; }
+  drawMechanics(form, schemas.mechanics, state.sources['mechanics.toml'] || '', (text) => { state.sources['mechanics.toml'] = text; scheduleRebuild(); });
+  markMechanics(form, refused);
+}
+
 function drawForm(body) {
   const table = activeTable;
-  const file = FILES[table];
-  const schema = schemas[table];
+  if (table === 'mechanics') return drawMechanicsForm(body);
+  const file = FILES[table], schema = schemas[table];
   const entries = parseEntries(state.sources[file] || '', ARRAY_KEY[table]);
   const vanilla = JSON.parse(state.wasm.WasmPack.vanilla().rulesetJson())[table].map((r) => r.name);
   const props = Object.keys(schema.properties || {}).filter((p) => !['name', 'new', 'remove'].includes(p));
@@ -127,7 +151,7 @@ function drawForm(body) {
   const lossy = entries.lossy;
   body.innerHTML = `
     ${lossy ? `<p class="notice">${esc(file)} has entries the form cannot round-trip (nested tables, arrays or comments inside entries). Edit it in Raw TOML mode.</p>` : ''}
-    <div class="tabs">${Object.keys(FILES).map((t) => `<button data-table="${t}" class="${t === table ? 'active' : ''}">${t}</button>`).join('')}</div>
+    ${tableTabs()}
     <datalist id="vanilla-names">${vanilla.map((n) => `<option value="${esc(n)}">`).join('')}</datalist>
     <div class="entries">${entries.map((e, i) => `
       <fieldset data-i="${i}">
@@ -141,7 +165,7 @@ function drawForm(body) {
       <button id="add-entry">+ Patch entry</button>
     </div>`;
 
-  body.querySelectorAll('[data-table]').forEach((b) => (b.onclick = () => { activeTable = b.dataset.table; drawForm(body); }));
+  tabsWork(body);
   if (lossy) {
     body.querySelectorAll('.entries input, .entries select, .entries button, .add-entry input, .add-entry button').forEach((el) => (el.disabled = true));
     return;
@@ -193,6 +217,9 @@ function fieldInput(schema, i, k, v) {
 }
 
 document.addEventListener('pack-selected', async () => {
+  if (rebuilding) return;
+  clearTimeout(timer);
+  refused = [];
   state.wasm = state.wasm || (await loadWasm());
   if (!document.getElementById('tab-edit').hidden || state.key === 'new') drawEditor();
 });

@@ -42,11 +42,17 @@ fn rounded_up(price: i64, num: u32, den: u32) -> i64 {
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(default, deny_unknown_fields)]
 pub struct PriceMechanics {
+    /// What a dunce or a tourist is asked, as a factor of the price.
     pub asked_from_dunce_or_tourist: Factor,
+    /// What is asked, at times, for a thing the hero does not know, as a factor of the price.
     pub asked_for_unidentified: Factor,
+    /// What an angry shopkeeper adds, as a share of the price; taken back when he is pacified.
     pub anger_surcharge: Factor,
+    /// The share of the price that a shopkeeper offers.
     pub offered: Factor,
+    /// The share of the price that a shopkeeper offers to a dunce or a tourist.
     pub offered_to_dunce_or_tourist: Factor,
+    /// Added to the price of a weapon or armor for each point of enchantment.
     pub price_per_enchantment: u32,
 }
 
@@ -69,14 +75,21 @@ impl Default for PriceMechanics {
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(default, deny_unknown_fields)]
 pub struct GenerationMechanics {
+    /// A random monster each turn: one chance in so many.
     pub new_monster_one_in: u32,
+    /// A random monster each turn below the Castle: one chance in so many.
     pub new_monster_below_castle_one_in: u32,
+    /// A random monster each turn for a demigod: one chance in so many.
     pub new_monster_demigod_one_in: u32,
+    /// A sleeping monster in a new room: one chance in so many.
     pub room_sleeper_one_in: u32,
+    /// Gold in a new room: one chance in so many.
     pub room_gold_one_in: u32,
+    /// A first object in a new room: one chance in so many.
     pub room_object_one_in: u32,
+    /// Each further object in a new room: one chance in so many, at least 2.
     pub room_another_object_one_in: u32,
-    /// Times the rooms of the level.
+    /// A box in a new room: one chance in this many times the rooms of the level.
     pub room_box_one_in_per_room: Factor,
 }
 
@@ -128,19 +141,31 @@ impl Lasting {
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(default, deny_unknown_fields)]
 pub struct DurationMechanics {
+    /// Hallucination from a potion.
     pub hallucination: Lasting,
+    /// Seeing the invisible, from a potion.
     pub see_invisible: Lasting,
+    /// Paralysis from a potion.
     pub paralysis: Lasting,
+    /// Sleep from a potion.
     pub sleeping: Lasting,
+    /// Confusion from a potion.
     pub confusion: Lasting,
+    /// Speed from a potion or the spell of haste self.
     pub speed: Lasting,
+    /// Blindness from a potion.
     pub blindness: Lasting,
+    /// Levitation from a blessed potion, or from the spell of a skilled caster.
     pub levitation_blessed: Lasting,
+    /// Levitation from an uncursed potion, or from the spell of an unskilled caster.
     pub levitation_uncursed: Lasting,
+    /// Monster detection from a blessed potion.
     pub monster_detection: Lasting,
+    /// Monster detection from the spell, for a skilled caster.
     pub detect_monsters_spell: Lasting,
     /// Turns that one layer of the spell of protection holds.
     pub protection_layer_turns: u32,
+    /// Turns that one layer of the spell of protection holds for an expert.
     pub protection_layer_turns_expert: u32,
 }
 
@@ -180,14 +205,19 @@ pub struct GiftTimeout {
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(default, deny_unknown_fields)]
 pub struct PrayerMechanics {
+    /// The timeout of a new hero.
     pub timeout_at_start: u32,
+    /// The timeout after an answered prayer.
     pub timeout_after_answered_prayer: u32,
+    /// Added to the timeout for praying too soon.
     pub timeout_added_for_praying_too_soon: u32,
     /// An angry god's: it never shortens the one that is running.
     pub timeout_after_god_is_angered: u32,
+    /// The timeout after a god's gift, more for each artifact made.
     pub timeout_after_gift: GiftTimeout,
     /// The longest timeout with which a prayer in major trouble is still heard.
     pub safe_timeout_major_trouble: u32,
+    /// The longest timeout with which a prayer in minor trouble is still heard.
     pub safe_timeout_minor_trouble: u32,
 }
 

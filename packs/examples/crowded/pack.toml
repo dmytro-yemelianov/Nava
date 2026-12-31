@@ -1,0 +1,5 @@
+id = "crowded"
+name = "Crowded Dungeon"
+version = "0.1.0"
+base = "vanilla"
+description = "More company: monsters come more than twice as often, and every other room has a sleeper"

@@ -1,0 +1,8 @@
+# More monsters, and so more fights and more experience (see docs/rule-packs.md).
+[generation]
+# a random monster about every 30 turns instead of 70
+new_monster_one_in = 30
+new_monster_below_castle_one_in = 20
+new_monster_demigod_one_in = 10
+# a sleeper in every other room instead of every third
+room_sleeper_one_in = 2
