@@ -14,7 +14,7 @@ nava-dungeon = { path = "../nava-dungeon" }
 nava-sim = { path = "../nava-sim" }
 nava-data = { path = "../nava-data" }
 nava-i18n = { path = "../nava-i18n" }
-nava-scene = { git = "https://github.com/dmytro-yemelianov/nava-view.git", tag = "scene-v9.8" }
+nava-scene = { git = "https://github.com/dmytro-yemelianov/nava-view.git", tag = "scene-v9.9" }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 rand = "0.8"
