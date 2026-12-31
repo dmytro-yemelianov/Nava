@@ -11,7 +11,9 @@ NetHackED is a Rust reimplementation of **NetHack** 5.0.1 (derived from its sour
 ![NetHackED in the browser](docs/images/play-pixel.png)
 
 
-**Version 1.5.0.** Of 544 player-visible NetHack 5.0 features audited against the C source, 540 work as in C and 4 are left out by decision. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md). This is an independent port: a difference that no test or trace has met can still be in it.
+**Version 1.5.1.** Of 544 player-visible NetHack 5.0 features audited against the C source, 540 work as in C and 4 are left out by decision. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md). This is an independent port: a difference that no test or trace has met can still be in it.
+
+**Version 1.5.1.** Of 4286 scenes recorded from the original C, 4272 now replay whole (4234 in v1.5.0). What they showed is repaired: Sunsword turned on herself no longer says that nothing happens, a potion or a meal that changes her form stays in the pack until the form is chosen, the tutorial names the right keys under `number_pad`, and the debug mode is asked which monster to create.
 
 **Version 1.5.0 (M12, the comfort rules).** A second set of rules to choose before a game, with less walking by hand: the command `explore` walks the hero to what she has not seen and stops where a choice is needed; a count pushes a boulder on; a journey takes the gold it ends on, and one that finds no way costs no turn. The original rules stay the default and their mechanics did not change. Games under the comfort rules have saves and scores of their own. Choose them on the start screen of the page, with `--pack packs/comfort` for the [downloaded programs](#download-the-programs) (`packs/examples/comfort` in the repository), the game and [the MCP server](docs/agent-and-mcp-integration.md). A trap that carries the hero away now stays on the map, as in C.
 
