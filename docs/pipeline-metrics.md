@@ -1046,3 +1046,10 @@ At list prices, for the window of `pipeline_metrics.py` from 11:50 UTC on 2026-1
 - **No rule and no Rust test changed.** The tests of the page went from 472 to 484.
 - **The review found a broken label that every test had passed:** the test of the Delete button looked for its id and not for its word.
 - **The pull request stood green and open:** the script that merges had stopped waiting after 80 minutes, and its exit was hidden by a pipe.
+
+## v2.0.0, the game is called Nava (2026-12-31)
+
+At list prices, for the window of `pipeline_metrics.py` from 15:58 to 20:16 UTC on 2026-12-31. It also has the release of v1.7.0 and the first part of the picture all round (issue 156). The orchestrator: $12.4, 196 active minutes of 258, of which 70 were full checks. One review (Opus): $1.0, 4 minutes. Cache write 49%, cache read 32%, output 18%.
+
+- **No rule changed.** The tests of the page went from 484 to 487.
+- **Two faults came from the owner's play and from no check:** the greeting still named NetHack, and the legend asked for a key twice.
