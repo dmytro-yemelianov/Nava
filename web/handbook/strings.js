@@ -120,8 +120,8 @@ const WORDS = {
     search: 'Пошук за назвою',
     filter: 'Вид',
     all: 'Усе',
-    kinds: { item: 'Речі', monster: 'Монстри', artifact: 'Артефакти', level: 'Рівні' },
-    kind: { item: 'Річ', monster: 'Монстр', artifact: 'Артефакт', level: 'Рівень', depth: 'Глибина' },
+    kinds: { item: 'Речі', monster: 'Чудовиська', artifact: 'Артефакти', level: 'Рівні' },
+    kind: { item: 'Річ', monster: 'Чудовисько', artifact: 'Артефакт', level: 'Рівень', depth: 'Глибина' },
     results: (n) => `Знайдено записів: ${n}`,
     none: 'Нічого не знайдено.',
     more: (n) => `Показати ще ${n}`,
@@ -135,7 +135,7 @@ const WORDS = {
     sec: {
       note: 'Що робить', numbers: 'Числа', combat: 'У бою', attacks: 'Напади', traits: 'Властивості',
       where: 'Завжди є на рівнях', depth: 'Глибина', entrance: 'Вхід до його підземелля',
-      always: 'Завжди є', place: 'Місце', files: 'Файл рівня', monsters: 'Монстри', items: 'Речі', artifacts: 'Артефакти', features: 'Особливості', traps: 'Пастки',
+      always: 'Завжди є', place: 'Місце', files: 'Файл рівня', monsters: 'Чудовиська', items: 'Речі', artifacts: 'Артефакти', features: 'Особливості', traps: 'Пастки',
       rates: 'Як часто трапляється', counted: 'Як це пораховано',
     },
     f: {
