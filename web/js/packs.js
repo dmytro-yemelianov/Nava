@@ -2,6 +2,9 @@
 import { loadWasm } from './wasm.js';
 import { listPacks, openPack, getSources, savePack, deletePack, ACTIVE_KEY } from './pack-store.js';
 import { openSelection, refusedHtml } from './pack-open.js';
+import { LANG, T, packTitle, translatePage, otherLanguage } from './pack-strings.js';
+import { said } from './pack-messages.js';
+import { loadNames, nameOf } from './pack-names.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -40,15 +43,15 @@ export function packQuery(key) {
 }
 
 function showError(msg) {
-  $('pack-error').textContent = msg || '';
+  $('pack-error').textContent = msg ? said(msg) : '';
 }
 
 async function refreshList(selectKey) {
   state.entries = await listPacks();
   $('pack-list').innerHTML = state.entries
     .map((e) => `<li><button data-key="${esc(e.key)}" class="${e.key === selectKey ? 'active' : ''}">
-        ${esc(e.title)} <small>${esc(e.version)}</small>
-        <span class="badge">${esc(e.origin)}</span></button></li>`)
+        ${esc(packTitle(e))} <small>${esc(e.version)}</small>
+        <span class="badge">${esc(T.origin[e.origin])}</span></button></li>`)
     .join('');
   if (selectKey) await select(selectKey);
 }
@@ -87,19 +90,19 @@ export function render() {
   const changed = new Set(diff.map((d) => `${d.table}/${d.entry}`));
 
   $('tab-overview').innerHTML = `
-    <h2>${esc(m.name || m.id)} <small>${esc(m.version)}</small></h2>
-    <p>${esc(m.description || '')}</p>
+    <h2>${esc(entry && entry.origin !== 'stored' ? packTitle(entry) : m.name || m.id)} <small>${esc(m.version)}</small></h2>
+    <p>${esc((entry?.origin === 'bundled' && T.packs[entry.id]?.about) || (LANG === 'uk' && entry?.origin === 'vanilla' ? '' : m.description || ''))}</p>
     <dl class="kv">
-      <dt>id</dt><dd>${esc(m.id)}</dd>
-      <dt>hash</dt><dd><code>${esc(p.hash())}</code></dd>
-      <dt>entries</dt><dd>${rs.monsters.length} monsters · ${rs.items.length} items · ${rs.roles.length} roles</dd>
-      <dt>vs vanilla</dt><dd>${diff.length} changed field(s)</dd>
-      <dt>validation</dt><dd>${report.errors.length} error(s), ${report.warnings.length} warning(s)</dd>
+      <dt>${T.about.id}</dt><dd>${esc(m.id)}</dd>
+      <dt>${T.about.hash}</dt><dd><code>${esc(p.hash())}</code></dd>
+      <dt>${T.about.entries}</dt><dd>${T.entries(rs.monsters.length, rs.items.length, rs.roles.length)}</dd>
+      <dt>${T.about.diff}</dt><dd>${T.changedFields(diff.length)}</dd>
+      <dt>${T.about.validation}</dt><dd>${T.found(report.errors.length, report.warnings.length)}</dd>
     </dl>
     <div class="actions">
-      ${state.key && state.key !== 'new' ? '<button id="act-play">Play with this pack</button>' : '<em>Unsaved: use Edit → Save to store it, then play.</em>'}
-      <button id="act-download">Download .nhpack</button>
-      ${entry?.origin === 'stored' ? '<button id="act-delete" class="danger">Delete</button>' : ''}
+      ${state.key && state.key !== 'new' ? `<button id="act-play">${T.playWith}</button>` : `<em>${T.unsaved}</em>`}
+      <button id="act-download">${T.download}</button>
+      ${entry?.origin === 'stored' ? `<button id="act-delete" class="danger">${T.delete}</button>` : ''}
     </div>`;
   if ($('act-play')) $('act-play').onclick = () => { localStorage.setItem(ACTIVE_KEY, state.key); location.href = `index.html${packQuery(state.key)}`; };
   $('act-download').onclick = () => downloadBytes(`${m.id}-${m.version}.nhpack`, p.nhpackBytes());
@@ -111,15 +114,15 @@ export function render() {
   renderTable('tab-roles', 'roles', rs.roles, ['name', 'base_hp', 'ac', 'speed', 'default_alignment', 'initial_alignment_record'], changed);
 
   $('tab-diff').innerHTML = diff.length
-    ? `<table class="grid"><thead><tr><th>table</th><th>entry</th><th>field</th><th>before</th><th>after</th></tr></thead><tbody>${
-        diff.map((d) => `<tr><td>${esc(d.table)}</td><td>${esc(d.entry)}</td><td>${esc(d.field)}</td><td><code>${esc(d.before)}</code></td><td><code>${esc(d.after)}</code></td></tr>`).join('')
+    ? `<table class="grid"><thead><tr>${Object.values(T.diffHead).map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${
+        diff.map((d) => `<tr><td>${esc(T.table[d.table] ?? d.table)}</td><td>${esc(d.entry)}</td><td>${esc(d.field)}</td><td><code>${esc(d.before)}</code></td><td><code>${esc(d.after)}</code></td></tr>`).join('')
       }</tbody></table>`
-    : '<p>Identical to vanilla.</p>';
+    : `<p>${T.identical}</p>`;
 
-  const diagRow = (sev) => (d) => `<tr class="${sev}"><td>${sev}</td><td>${esc(d.file)}</td><td>${esc(d.entry)}${d.field ? '.' + esc(d.field) : ''}</td><td>${esc(d.message)}</td></tr>`;
+  const diagRow = (sev) => (d) => `<tr class="${sev}"><td>${T.severity[sev]}</td><td>${esc(d.file)}</td><td>${esc(d.entry)}${d.field ? '.' + esc(d.field) : ''}</td><td>${esc(said(d.message))}</td></tr>`;
   $('tab-diagnostics').innerHTML = report.errors.length + report.warnings.length
     ? `<table class="grid"><tbody>${report.errors.map(diagRow('error')).join('')}${report.warnings.map(diagRow('warning')).join('')}</tbody></table>`
-    : '<p>No errors or warnings.</p>';
+    : `<p>${T.clean}</p>`;
 
   $('edit-tab-btn').hidden = !(state.sources || state.key === 'new');
   document.dispatchEvent(new CustomEvent('pack-selected'));
@@ -127,17 +130,17 @@ export function render() {
 
 function renderTable(panelId, table, rows, cols, changed) {
   const panel = $(panelId);
-  panel.innerHTML = `<input type="search" placeholder="Filter…" class="filter">
-    <table class="grid"><thead><tr>${cols.map((c) => `<th data-col="${c}">${c}</th>`).join('')}</tr></thead><tbody></tbody></table>`;
+  panel.innerHTML = `<input type="search" placeholder="${T.filter}" class="filter">
+    <table class="grid"><thead><tr>${cols.map((c) => `<th data-col="${c}" title="${c}">${T.column[c] ?? c}</th>`).join('')}</tr></thead><tbody></tbody></table>`;
   const tbody = panel.querySelector('tbody');
   let sortCol = 'name', dir = 1, filter = '';
   const fmt = (v) => (v && typeof v === 'object' ? JSON.stringify(v) : v);
   const draw = () => {
     const f = filter.toLowerCase();
     tbody.innerHTML = rows
-      .filter((r) => !f || String(r.name).toLowerCase().includes(f))
+      .filter((r) => !f || `${r.name} ${nameOf(table, r)}`.toLowerCase().includes(f))
       .sort((a, b) => (a[sortCol] > b[sortCol] ? dir : a[sortCol] < b[sortCol] ? -dir : 0))
-      .map((r) => `<tr class="${changed.has(`${table}/${r.name}`) ? 'changed' : ''}">${cols.map((c) => `<td>${esc(fmt(r[c]))}</td>`).join('')}</tr>`)
+      .map((r) => `<tr class="${changed.has(`${table}/${r.name}`) ? 'changed' : ''}">${cols.map((c) => `<td>${esc(c === 'name' ? r.name : T.value[r[c]] ?? fmt(r[c]))}${c === 'name' && nameOf(table, r) ? ` <small>${esc(nameOf(table, r))}</small>` : ''}</td>`).join('')}</tr>`)
       .join('');
   };
   panel.querySelector('.filter').oninput = (e) => { filter = e.target.value; draw(); };
@@ -147,7 +150,7 @@ function renderTable(panelId, table, rows, cols, changed) {
 
 async function importFiles(files) {
   showError('');
-  if (!Object.keys(files).length) return showError('No .toml files found.');
+  if (!Object.keys(files).length) return showError(T.noToml);
   try {
     const pack = state.wasm.WasmPack.fromFiles(JSON.stringify(files));
     const entry = await savePack(state.wasm, { bytes: pack.nhpackBytes(), sources: files });
@@ -163,13 +166,17 @@ async function importNhpack(file) {
     const entry = await savePack(state.wasm, { bytes: new Uint8Array(await file.arrayBuffer()) });
     await refreshList(entry.key);
   } catch (e) {
-    showError(`${file.name}: ${e.message || e}`);
+    showError(`${file.name}: ${said(e.message || e)}`);
   }
 }
 
 async function main() {
+  translatePage();
+  if (LANG === 'uk') $('play-link').search = '?lang=uk';
+  $('other-language').search = otherLanguage(location.search);
   state.wasm = await loadWasm();
   state.vanilla = state.wasm.WasmPack.vanilla();
+  await loadNames(JSON.parse(state.vanilla.rulesetJson()));
 
   for (const btn of document.querySelectorAll('.tabs button')) {
     btn.onclick = () => {
@@ -196,7 +203,7 @@ async function main() {
   $('new-from-vanilla').onclick = async () => {
     const files = JSON.parse(state.wasm.vanillaPackFilesJson());
     // Start from an empty patch set on top of vanilla, not a full dump.
-    files['pack.toml'] = 'id = "my-pack"\nname = "My Pack"\nversion = "0.1.0"\nbase = "vanilla"\ndescription = "Created in the NetHackED web pack editor"\n';
+    files['pack.toml'] = `id = "my-pack"\nname = "${T.newPack.name}"\nversion = "0.1.0"\nbase = "vanilla"\ndescription = "${T.newPack.description}"\n`;
     files['monsters.toml'] = '# [[monster]]\n# name = "jackal"\n# level = 3\n';
     files['items.toml'] = '# [[item]]\n# name = "leather armor"\n# cost = 10\n';
     files['roles.toml'] = '# [[role]]\n# name = "Valkyrie"\n# base_hp = 20\n';

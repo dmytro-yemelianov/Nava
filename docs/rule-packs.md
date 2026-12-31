@@ -365,7 +365,7 @@ cargo run -p nethacked-pack -- info hard-mode                     # manifest, ha
 
 ## Rule Packs in the Browser
 
-The game's page has a pack manager, linked under the game as **Rule packs**: [`packs.html`](https://nethacked.yemelianov.dev/packs.html) (the developer web client has [the same](https://dmytro-yemelianov.github.io/NetHackED/packs.html)). It runs the same Rust pack library compiled to WebAssembly, so a pack it builds is byte-identical to the CLI's. It can:
+The game's page has a pack manager, linked under the game as **Rule packs**: [`packs.html`](https://nethacked.yemelianov.dev/packs.html) (the developer web client has [the same](https://dmytro-yemelianov.github.io/NetHackED/packs.html)). It runs the same Rust pack library compiled to WebAssembly, so a pack it builds is byte-identical to the CLI's. The page speaks English and, with `?lang=uk` (the link from the Ukrainian game has it), Ukrainian; what is written in a pack's files, such as the names of its entries and fields, is English in both. It can:
 - load vanilla, the bundled example packs, or your own uploads (`.nhpack`, pack `.toml` files, or a pack folder);
 - show monsters, items and roles, validation diagnostics, and a field-level diff against vanilla;
 - edit patches in a form (typed from the pack JSON schemas) or as raw TOML; the form `mechanics` lists every number and switch with the original's value beside it, and writes only what differs. The pack is rebuilt live; then save it or download the `.nhpack`.

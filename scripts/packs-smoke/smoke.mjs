@@ -124,7 +124,42 @@ async function mainSite() {
   check(/\[my-pack\]/.test(await screen()), 'the game is played with the pack');
 }
 
+// The same page in Ukrainian: its words, the validator's, the names, and the way back to the game.
+async function ukrainian() {
+  await page.send('Page.navigate', { url: `${base}/packs.html?lang=uk` });
+  await until(`document.querySelectorAll('#pack-list li').length >= 7 && !!${$('#tab-monsters tbody tr')}`, 'the list of packs in Ukrainian');
+  check(await js(`document.documentElement.lang`) === 'uk' && /[а-яіїє]/.test(await js('document.title')), 'the page says that it is Ukrainian');
+  check(/Зручна гра/.test(await js(`${$('#pack-list')}.textContent`)), 'the packs have their Ukrainian names');
+  check(/шакал/.test(await js(`${$('#tab-monsters')}.textContent`)), 'the monsters have their Ukrainian names');
+  check(new URL(await js(`${$('#play-link')}.href`)).search === '?lang=uk', 'the way to the game keeps the language');
+  check(!(await js(`${$('#other-language')}.href`)).includes('lang=uk'), 'the other language is one step away');
+  await click('#new-from-vanilla');
+  await until(`!!${$('[data-table="mechanics"]')}`, 'the editor in Ukrainian');
+  await click('[data-table="mechanics"]');
+  await until(`!!${$('[data-row]')}`, 'the form in Ukrainian');
+  const bad = 'generation.room_another_object_one_in';
+  await put(`[data-mech="${bad}"]`, 1);
+  await until(`${errorAt(bad)} !== ''`, 'the refusal in Ukrainian');
+  check(/має бути від 2/.test(await js(errorAt(bad))), 'the validator speaks Ukrainian');
+  await phone();
+  // identifiers stand in <code>; every other word of the page is Ukrainian
+  const left = await js(`(() => { const p = ${$('.packs-page')}.cloneNode(true); p.querySelectorAll('code, small, script, #other-language, #tab-monsters, #tab-items, #tab-roles, #tab-diff tbody, datalist').forEach((e) => e.remove()); return [...new Set(p.textContent.match(/[A-Za-z][A-Za-z_.-]{2,}/g))].join(' '); })()`);
+  const kept = new Set(['TOML', 'NetHackED', '.toml', 'nhpack', 'toml', 'my-pack', ...left.split(' ').filter((w) => /^(generation|mechanics)\./.test(w))]);
+  check(left.split(' ').every((w) => kept.has(w)), `no English word is left (${left})`);
+  await click(`[data-reset="${bad}"]`);
+  await put('[data-mech="generation.new_monster_one_in"]', 34);
+  if (shot) {
+    const r = await page.send('Page.captureScreenshot', { format: 'png' });
+    fs.writeFileSync(shot.replace('.png', '-uk.png'), Buffer.from(r.result.data, 'base64'));
+  }
+  await click('#ed-save');
+  await until(`location.search.includes('stored') && location.search.includes('lang=uk') && !!${$('#act-play')}`, 'the saved pack opens in Ukrainian');
+  check(/Мій набір/.test(await js(`${$('#tab-overview')}.textContent`)), 'the new pack has a Ukrainian name');
+}
+
 try {
+  await ukrainian();
+  await js(`import('./js/pack-store.js').then((m) => m.deletePack(new URLSearchParams(location.search).get('pack')))`);
   await form();
   await changes();
   await refusals();

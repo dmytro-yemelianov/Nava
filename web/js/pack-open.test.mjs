@@ -32,7 +32,7 @@ test('a refused bundle says why, keeps no key and leaves its sources', async () 
   assert.equal(state.key, null);
   assert.equal(state.pack, null);
   assert.deepEqual(state.sources, sources);
-  assert.match(refusedHtml(answer.entry, !!state.sources, String), /act-delete/);
+  assert.match(refusedHtml(answer.entry, !!state.sources, String), /id="act-delete"[^>]*>Delete</);
   // Save from Edit builds it again, into a bundle that opens
   const again = wasm.WasmPack.fromNhpack(build(state.sources).nhpackBytes());
   assert.equal(JSON.parse(again.manifestJson()).id, 'old');

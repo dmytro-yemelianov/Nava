@@ -19,7 +19,7 @@ cp web/play/*.js "$dist/"
 mkdir "$dist/js" "$dist/css"
 cp web/packs.html "$dist/"
 cp web/css/app.css "$dist/css/"
-for f in packs pack-editor pack-open pack-store mechanics-form mechanics-toml toml-lite wasm; do
+for f in packs pack-editor pack-open pack-store pack-strings pack-messages pack-names pack-words-mechanics mechanics-form mechanics-toml toml-lite wasm; do
   cp "web/js/$f.js" "$dist/js/"
 done
 cp -R web/pkg "$dist/pkg"

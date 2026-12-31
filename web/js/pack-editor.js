@@ -4,6 +4,9 @@ import { packsState as state, render, downloadBytes, packQuery } from './packs.j
 import { savePack } from './pack-store.js';
 import { parseEntries, serializeEntries } from './toml-lite.js';
 import { drawMechanics, markMechanics } from './mechanics-form.js';
+import { T } from './pack-strings.js';
+import { said } from './pack-messages.js';
+import { nameInPage } from './pack-names.js';
 
 const FILES = { monsters: 'monsters.toml', items: 'items.toml', roles: 'roles.toml' };
 const ARRAY_KEY = { monsters: 'monster', items: 'item', roles: 'role' };
@@ -59,8 +62,9 @@ function scheduleRebuild() {
 
 function showRefused() {
   markMechanics(document.getElementById('editor-body'), refused);
-  const said = (d) => `${d.file}: ${d.entry}${d.field ? '.' + d.field : ''} ${d.message}`;
-  document.getElementById('editor-errors').innerHTML = refused.map((d) => `<li>${esc(d.file ? said(d) : d.message)}</li>`).join('');
+  // no entry: the reader's own words, which name the file
+  const line = (d) => (d.entry ? `${d.file}: ${d.entry}${d.field ? '.' + d.field : ''} — ${said(d.message)}` : said(d.message));
+  document.getElementById('editor-errors').innerHTML = refused.map((d) => `<li>${esc(line(d))}</li>`).join('');
 }
 
 /// Builds the sources as they are now; false when the validator refuses them.
@@ -84,16 +88,16 @@ function rebuild() {
 
 async function drawEditor() {
   const panel = document.getElementById('tab-edit');
-  if (!state.sources) { panel.innerHTML = '<p>This pack has no source files to edit. Download it or create a new pack from vanilla.</p>'; return; }
+  if (!state.sources) { panel.innerHTML = `<p>${T.noSources}</p>`; return; }
   await loadSchemas();
   panel.innerHTML = `
     <div class="editor-bar">
-      <button data-mode="form" class="${mode === 'form' ? 'active' : ''}">Form</button>
-      <button data-mode="raw" class="${mode === 'raw' ? 'active' : ''}">Raw TOML</button>
+      <button data-mode="form" class="${mode === 'form' ? 'active' : ''}">${T.form}</button>
+      <button data-mode="raw" class="${mode === 'raw' ? 'active' : ''}">${T.raw}</button>
       <span class="spacer"></span>
-      <button id="ed-save">Save</button>
-      <button id="ed-dl-pack">Download .nhpack</button>
-      <button id="ed-dl-src">Download sources</button>
+      <button id="ed-save">${T.save}</button>
+      <button id="ed-dl-pack">${T.download}</button>
+      <button id="ed-dl-src">${T.downloadSources}</button>
     </div>
     <ul id="editor-errors" class="pack-error"></ul>
     <div id="editor-body"></div>`;
@@ -128,14 +132,14 @@ function drawRaw(body) {
 }
 
 const TABLES = [...Object.keys(FILES), 'mechanics'];
-const tableTabs = () => `<div class="tabs">${TABLES.map((t) => `<button data-table="${t}" class="${t === activeTable ? 'active' : ''}">${t}</button>`).join('')}</div>`;
+const tableTabs = () => `<div class="tabs">${TABLES.map((t) => `<button data-table="${t}" class="${t === activeTable ? 'active' : ''}">${T.table[t]}</button>`).join('')}</div>`;
 const tabsWork = (body) => body.querySelectorAll('[data-table]').forEach((b) => (b.onclick = () => { activeTable = b.dataset.table; drawForm(body); }));
 
 function drawMechanicsForm(body) {
   body.innerHTML = `${tableTabs()}<div id="mechanics-form"></div>`;
   tabsWork(body);
   const form = body.querySelector('#mechanics-form');
-  if (!schemas.mechanics) { form.textContent = 'The list of the numbers did not load. Edit mechanics.toml in Raw TOML mode.'; return; }
+  if (!schemas.mechanics) { form.textContent = T.noSchema; return; }
   drawMechanics(form, schemas.mechanics, state.sources['mechanics.toml'] || '', (text) => { state.sources['mechanics.toml'] = text; scheduleRebuild(); });
   markMechanics(form, refused);
 }
@@ -150,19 +154,19 @@ function drawForm(body) {
 
   const lossy = entries.lossy;
   body.innerHTML = `
-    ${lossy ? `<p class="notice">${esc(file)} has entries the form cannot round-trip (nested tables, arrays or comments inside entries). Edit it in Raw TOML mode.</p>` : ''}
+    ${lossy ? `<p class="notice">${esc(T.lossy(file))}</p>` : ''}
     ${tableTabs()}
-    <datalist id="vanilla-names">${vanilla.map((n) => `<option value="${esc(n)}">`).join('')}</datalist>
+    <datalist id="vanilla-names">${vanilla.map((n) => `<option value="${esc(n)}">${esc(nameInPage(table, n))}</option>`).join('')}</datalist>
     <div class="entries">${entries.map((e, i) => `
       <fieldset data-i="${i}">
-        <legend>${esc(e.fields.name)} ${e.fields.new ? '<span class="badge">new</span>' : ''} <button data-del-entry="${i}" title="Remove entry">×</button></legend>
+        <legend>${esc(e.fields.name)} <small>${esc(nameInPage(table, e.fields.name))}</small> ${e.fields.new ? `<span class="badge">${T.badgeNew}</span>` : ''} <button data-del-entry="${i}" title="${T.removeEntry}">×</button></legend>
         ${Object.entries(e.fields).filter(([k]) => k !== 'name').map(([k, v]) => fieldInput(schema, i, k, v)).join('')}
-        <select data-add-field="${i}"><option value="">+ field</option>${props.filter((p) => !(p in e.fields)).map((p) => `<option>${p}</option>`).join('')}</select>
+        <select data-add-field="${i}"><option value="">${T.addField}</option>${props.filter((p) => !(p in e.fields)).map((p) => `<option>${p}</option>`).join('')}</select>
       </fieldset>`).join('')}
     </div>
     <div class="add-entry">
-      <input list="vanilla-names" id="new-entry-name" placeholder="name (vanilla to patch, or new)">
-      <button id="add-entry">+ Patch entry</button>
+      <input list="vanilla-names" id="new-entry-name" placeholder="${T.entryName}">
+      <button id="add-entry">${T.addEntry}</button>
     </div>`;
 
   tabsWork(body);
@@ -193,7 +197,7 @@ function drawForm(body) {
     if (!name) return;
     const fields = { name };
     if (!vanilla.includes(name)) {
-      if (table === 'roles') return alertInline('Roles can only be patched, not added.');
+      if (table === 'roles') return alertInline(T.rolesOnlyPatched);
       fields.new = true;
     }
     entries.push({ fields, complex: false });
@@ -207,8 +211,8 @@ function alertInline(msg) {
 
 function fieldInput(schema, i, k, v) {
   const id = `${i}|${k}`;
-  const del = `<button data-del-field="${id}" title="Remove field">×</button>`;
-  if (v && typeof v === 'object' && 'raw' in v) return `<label>${k} <code>${esc(v.raw)}</code> <em>(edit in raw mode)</em> ${del}</label>`;
+  const del = `<button data-del-field="${id}" title="${T.removeField}">×</button>`;
+  if (v && typeof v === 'object' && 'raw' in v) return `<label>${k} <code>${esc(v.raw)}</code> <em>${T.inRaw}</em> ${del}</label>`;
   const t = propType(schema, k);
   if (t.kind === 'boolean') return `<label>${k} <input type="checkbox" data-field="${id}" ${v ? 'checked' : ''}> ${del}</label>`;
   if (t.kind === 'integer' || t.kind === 'number') return `<label>${k} <input type="number" data-field="${id}" value="${esc(v)}"> ${del}</label>`;
