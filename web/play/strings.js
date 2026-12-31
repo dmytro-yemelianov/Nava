@@ -57,7 +57,7 @@ export const STR = {
     },
     help: {
       title: 'Keys', close: 'Close (Esc)', windows: 'Windows and display', fp: 'First-person view', map: 'Map', ask: 'Which thing?', commands: 'Commands',
-      windowKeys: [['F1', 'this window'], ['F6', 'first person or map'], ['F7', 'small window: on the map, the first-person picture; in first person, the map near or whole'], ['F2', 'display system'], ['F3', 'palette'], ['F4', 'visual effects'], ['F8', 'turn counter'], ['F9', 'experience points'], ['F10', 'buttons of the actions that fit now'], ['Esc', 'cancel a question'], ['?', "the game's own list"]],
+      windowKeys: [['F1', 'this window'], ['F6', 'first person or map'], ['F7', 'small window: on the map, all that is round you; in first person, the map near or whole'], ['F2', 'display system'], ['F3', 'palette'], ['F4', 'visual effects'], ['F8', 'turn counter'], ['F9', 'experience points'], ['F10', 'buttons of the actions that fit now'], ['Esc', 'cancel a question'], ['?', "the game's own list"]],
       fpKeys: [['↑ ↓', 'walk forward, back'], ['← →', 'turn; takes no game time'], ['Numpad', 'walk eight ways by the facing'], ['h j k l', 'walk by the compass, as on the map'], [':', 'look down at your feet'], [';', 'what is there: the arrows and Enter, or a click']],
       askKeys: [['↑ ↓ Enter', 'pick from the list of things; a letter or a click picks at once'], ['0-9', 'before a thing: how many'], ['* ?', 'everything you carry, only what fits']],
       mapKeys: [['h j k l', 'west, south, north, east'], ['y u b n', 'north-west, north-east, south-west, south-east'], ['arrows', 'west, south, north, east']],
@@ -116,7 +116,7 @@ export const STR = {
     },
     help: {
       title: 'Клавіші', close: 'Закрити (Esc)', windows: 'Вікна й зображення', fp: 'Від першої особи', map: 'Карта', ask: 'Яка річ?', commands: 'Команди',
-      windowKeys: [['F1', 'це вікно'], ['F6', 'від першої особи або карта'], ['F7', 'мале вікно: на карті — вид від першої особи; у виді від першої особи — карта поблизу або вся'], ['F2', 'система дисплея'], ['F3', 'палітра'], ['F4', 'візуальні ефекти'], ['F8', 'лічильник ходів'], ['F9', 'очки досвіду'], ['F10', 'кнопки доступних дій'], ['Esc', 'скасувати запит'], ['?', 'список самої гри']],
+      windowKeys: [['F1', 'це вікно'], ['F6', 'від першої особи або карта'], ['F7', 'мале вікно: на карті — усе довкола вас; у виді від першої особи — карта поблизу або вся'], ['F2', 'система дисплея'], ['F3', 'палітра'], ['F4', 'візуальні ефекти'], ['F8', 'лічильник ходів'], ['F9', 'очки досвіду'], ['F10', 'кнопки доступних дій'], ['Esc', 'скасувати запит'], ['?', 'список самої гри']],
       fpKeys: [['↑ ↓', 'іти вперед, назад'], ['← →', 'повернутися; ходу не забирає'], ['Цифри', 'на цифровій клавіатурі: іти у 8 боків від погляду'], ['h j k l', 'іти за компасом, як на карті'], [':', 'подивитися під ноги'], [';', 'що там: стрілки й Enter або клацання']],
       askKeys: [['↑ ↓ Enter', 'вибрати зі списку речей; літера чи клацання вибирає одразу'], ['0-9', 'перед річчю: скільки'], ['* ?', 'усе, що несете; лише те, що підходить']],
       mapKeys: [['h j k l', 'захід, південь, північ, схід'], ['y u b n', 'північний захід, північний схід, південний захід, південний схід'], ['стрілки', 'захід, південь, північ, схід']],

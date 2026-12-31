@@ -1,8 +1,8 @@
 // The first-person view (nava-view's module, built into web/view/ by scripts/build-view.sh).
 // F6 or the button turns it on and off. On, it takes the window, with the game's own map small
 // over it (minimap.js), and a game begins in the hall of heroes (hall.js); a game's end stays in
-// the terminal. Off, it can stand small in a corner of the terminal. F7 is for the small
-// window: near or whole for the map, there or not for the picture.
+// the terminal. Off, it can stand small by the terminal, with the whole circle round the hero.
+// F7 is for the small window: near or whole for the map, there or not for the picture.
 import { choiceBegun } from './choice.js';
 import { BASE, BUILD, params, canvas, term, pixel } from './env.js';
 import { state } from './state.js';
@@ -19,6 +19,7 @@ import { hallKey, hallReady, hallShow, hallTap } from './hall.js';
 
 const stage = document.getElementById('fp');
 const button = document.getElementById('fp-toggle');
+const links = document.querySelector('.project-links');
 let ink = null; // the engine's letters
 let on = false, small = false, view = null, loading = null, acted = -Infinity;
 let shown = null; // null, 'full' or 'small'
@@ -76,16 +77,26 @@ function itemSheet(line, { rows, at }) {
   };
 }
 
-// The small window: beside the terminal if there is room, else over a corner of the map.
+// The small window, a low strip with all that is round the hero: under the terminal if there is
+// room, else over a corner of the map, where it takes few rows.
+const LOW = 16 / 3;
+// Where the window ends below, or the buttons under the terminal begin.
+function floor() {
+  const bar = document.getElementById('touch').getBoundingClientRect();
+  return bar.height && bar.top > window.innerHeight / 2 ? bar.top : window.innerHeight;
+}
 function placeSmall() {
   const r = (pixel ? canvas : term).getBoundingClientRect(), cell = cellBox(r);
-  const beside = window.innerWidth - r.right - 24;
-  const w = Math.round(beside >= 240 ? Math.min(beside, r.width * 0.5) : r.width * 0.34), h = Math.round(w / 1.6);
-  let x = r.right + 12, y = r.top + cell.y + cell.h;
-  if (beside < 240) {
+  const under = Math.min(80 * cell.w, (floor() - r.bottom - 16) * LOW);
+  const below = under >= 50 * cell.w;
+  const w = Math.round(below ? under : 48 * cell.w), h = Math.round(w / LOW);
+  let x = r.left + cell.x + (80 * cell.w - w) / 2, y = r.bottom + 8;
+  if (!below) {
     place = corner(state.screen, Math.ceil(w / cell.w), Math.ceil(h / cell.h), place);
     x = r.left + cell.x + (place.startsWith('right') ? 80 * cell.w - w : 0);
-    if (place.endsWith('bottom')) y += 21 * cell.h - h;
+    y = r.top + cell.y + cell.h + (place.endsWith('bottom') ? 21 * cell.h - h : 0);
+    // The page's links stand over the top rows.
+    y = Math.max(y, links.getBoundingClientRect().bottom + 4);
   }
   Object.assign(stage.style, { left: `${Math.round(x)}px`, top: `${Math.round(y)}px`, width: `${w}px`, height: `${h}px` });
 }
@@ -132,7 +143,7 @@ export function fpSync(line, rowHtml) {
   document.body.classList.toggle('fp-small', shown === 'small');
   if (shown === 'small') placeSmall();
   else for (const k of ['left', 'top', 'width', 'height']) stage.style[k] = '';
-  view?.bare(shown === 'small');
+  view?.around(shown === 'small');
   view?.show(Boolean(shown));
   if (full && !hall) {
     mapDraw(at, rowHtml);
