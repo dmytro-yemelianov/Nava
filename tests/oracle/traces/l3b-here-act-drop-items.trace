@@ -24,7 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 2864042563
 # now: 1797163200
-# script-hash: ae06c77561806eb7
+# script-hash: e54a87a10f7fa313
 # end-St: 18
 # end-Dx: 13
 # end-Co: 17
@@ -82,13 +82,19 @@ menu Drop items
 menu Rest one turn
 menu Search around you
 menu Look at what is here
+menu Pray here
+menu Engrave here
+menu View attributes
+menu Access memories
 ask What do you want to do?
 cmd pickrow Drop items
 sq 10 5 pile=[{"o_id":51,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"age":1}]
-ask What do you want to drop? [a or ?*]
-cmd yn a
+menu Comestibles
+menu an uncursed apple
+ask What would you like to drop?
+cmd pick a
 msg You drop an uncursed apple.
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=33 @moveloop_core allmain.c:360
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=33 @moveloop_core allmain.c:376
 sq 10 5 pile=[{"o_id":53,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":51,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"age":1}]
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]

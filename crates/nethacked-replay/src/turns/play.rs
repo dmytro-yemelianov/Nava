@@ -46,6 +46,7 @@ fn answered_here(
             if actual.blind() {
                 actual.end_hero_action(start, false, &mut events);
             }
+            actual.record_events(&events); // C: pline.c gp.prevmsg
         }
         Command::Inventory => {}
         Command::Escape => actual.cmdq_clear(Cq::Repeat), // C: cmd.c rhack

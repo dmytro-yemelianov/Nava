@@ -127,11 +127,15 @@ fn gamestate(_lua: &mut State, world: &mut SimulationWorld, args: Vec<Value>) ->
     Ok(Vec::new())
 }
 
-/// `nh.eckey("eat")`: the command's key. The frontends bind C's own.
+/// `nh.eckey("eat")`: the command's key, under her `number_pad`.
 // C: nhlua.c nhl_get_cmd_key
-fn nhl_get_cmd_key(lua: &mut State, _: &mut SimulationWorld, args: Vec<Value>) -> Ret {
+fn nhl_get_cmd_key(lua: &mut State, world: &mut SimulationWorld, args: Vec<Value>) -> Ret {
+    let pad = world.options.screen.number_pad;
     match args.as_slice() {
-        [_] => Ok(vec![Value::str(cmd_from_ecname(&only_str(lua, &args)?))]),
+        [_] => Ok(vec![Value::str(cmd_from_ecname(
+            pad,
+            &only_str(lua, &args)?,
+        ))]),
         _ => Ok(Vec::new()),
     }
 }

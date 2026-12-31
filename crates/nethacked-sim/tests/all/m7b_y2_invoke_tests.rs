@@ -139,3 +139,20 @@ fn she_who_changes_her_mind_is_not_charged_for_the_key() {
     assert_eq!(charged(hole, &[quit]), (false, false));
     assert_eq!(charged(hole, &[yes]), (false, false)); // "cannot disable"
 }
+
+// C: zap.c flashburn, artifact.c invoke_blinding_ray: the sword guards her eyes, and that is seen
+#[test]
+fn sunsword_turned_on_herself_blinds_nobody_and_says_nothing_of_it() {
+    let mut w = hero();
+    let sword = carry_spe(&mut w, K::ART_SUNSWORD, Buc::Uncursed, 0);
+    w.setworn(Some(sword), nethacked_data::WornMask::W_WEP);
+    (w.player_pw, w.player_max_pw) = (100, 100);
+    let item = index(&w, sword);
+    act(&mut w, ActionAst::Invoke(item));
+    let said = answer(&mut w, Reply::Text(".".into()));
+    assert!(w.pending.is_none());
+    assert!(
+        !said.iter().any(|l| l.contains("Nothing seems to happen")),
+        "{said:?}"
+    );
+}

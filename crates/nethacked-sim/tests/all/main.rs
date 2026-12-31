@@ -269,6 +269,7 @@ mod pack_item_names_tests;
 mod pack_item_tests;
 mod pack_material_tests;
 mod pager_tests;
+mod particular_tests;
 mod passive_gaze_tests;
 mod peacefulness_tests;
 mod pickup_tests;

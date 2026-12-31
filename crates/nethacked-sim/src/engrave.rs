@@ -237,7 +237,7 @@ impl SimulationWorld {
             return took;
         }
         if self.wish_waits_with(&de, text) {
-            return false; // `wish_is_over` goes on with `engrave_on`
+            return false; // the answer goes on with `engrave_on`
         }
         self.engrave_on(de, text, events)
     }

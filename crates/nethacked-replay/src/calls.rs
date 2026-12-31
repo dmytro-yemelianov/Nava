@@ -11,6 +11,7 @@ use nethacked_arena::ActorId;
 use nethacked_types::Coord;
 
 use super::compare::finish_call;
+use super::ending::{is_end_question, SAVE_BONES};
 use super::loader::{mon_by_id, Loader};
 use super::state::{Fields, StateLine};
 use super::words::has_words;
@@ -221,6 +222,10 @@ impl CallReport {
 /// What the state lines of a span name.
 #[derive(Debug, Clone, Default)]
 pub(super) struct Touched {
+    /// How many draws C had made at the last question of the disclosure.
+    disclosed: Option<usize>,
+    /// C's debug mode saves bones.
+    saves_bones: bool,
     pub(super) mons: BTreeSet<u32>,
     pub(super) sqs: BTreeSet<(usize, usize)>,
     pub(super) hero: bool,
@@ -371,5 +376,51 @@ fn on_event(cap: &mut Option<Capture>, e: &TraceEvent) {
             words.for_each(|w| w.push((*helper, word.clone())));
         }
         _ => {}
+    }
+}
+
+impl Touched {
+    /// C asks `q`. The debug mode here makes no bones (decided), so what C draws for them is
+    /// left out: her corpse, before it asks, and all after.
+    // C: end.c really_done, "Save bones?"
+    pub(super) fn asked(&mut self, q: &str, draws: &mut Vec<Draw>) {
+        if is_end_question(q) {
+            self.disclosed = Some(draws.len());
+        }
+        if let Some(disclosed) = self.disclosed.filter(|_| q.trim_end() == SAVE_BONES) {
+            draws.truncate(disclosed);
+            self.saves_bones = true;
+        } else {
+            self.asks.push(q.to_owned());
+        }
+    }
+
+    /// `draw` is one of the command, not of the bones.
+    pub(super) fn drew(&self, draw: &Draw, draws: &mut Vec<Draw>) {
+        if !self.saves_bones {
+            draws.push(draw.clone());
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Draw, Touched, SAVE_BONES};
+
+    #[test]
+    fn the_draws_of_the_debug_modes_bones_are_left_out() {
+        let draw = Draw {
+            func: "rn2".into(),
+            args: vec![5],
+            result: 2,
+            site: "drop_upon_death bones.c:294".into(),
+        };
+        let (mut touched, mut draws) = (Touched::default(), vec![draw.clone()]);
+        touched.asked("Do you want your possessions identified?", &mut draws);
+        touched.drew(&draw, &mut draws);
+        assert_eq!(draws.len(), 2);
+        touched.asked(SAVE_BONES, &mut draws);
+        touched.drew(&draw, &mut draws);
+        assert_eq!((draws.len(), touched.asks.len()), (1, 1));
     }
 }

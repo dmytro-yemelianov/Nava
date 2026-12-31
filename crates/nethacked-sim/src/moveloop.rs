@@ -80,6 +80,10 @@ pub struct MoveLoop {
     /// C `ga.afternmv` when it is none of the armor's, `unfaint` and the
     /// thief's, which the engine tells by their own state.
     pub afternmv: Option<crate::helpless::AfterNmv>,
+    /// What she drank or ate up to be asked for a new form: C uses it up when the change is
+    /// over, so that it still weighs on her and is in her hands.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub used_after_form: Option<nethacked_arena::ItemId>,
     /// The rest of the turn while a question asked in it waits.
     pub turn_rest: Option<crate::turn_rest::TurnRest>,
     /// The rest of a prayer while a question asked in it waits.

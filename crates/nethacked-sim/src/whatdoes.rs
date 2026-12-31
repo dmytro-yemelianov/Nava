@@ -68,17 +68,27 @@ fn bound(key: u8) -> Option<&'static ExtCommand> {
     }
 }
 
-/// C `cmd_from_ecname(ecname)`: the key of the command of the name, as C writes it, one that
-/// prints before another; `#name` for a command without a key and nothing for no command.
+/// C `cmd_from_ecname(ecname)`: the key of the command of the name under `number_pad`, as C
+/// writes it, one that prints before another; `#name` for a command without a key and nothing
+/// for no command.
 // C: cmd.c cmd_from_ecname, cmd_from_func
-pub(crate) fn cmd_from_ecname(ecname: &str) -> String {
+pub(crate) fn cmd_from_ecname(pad: i8, ecname: &str) -> String {
     if !EXT_COMMANDS.iter().any(|c| c.name == ecname) {
         return String::new();
     }
+    let numbers = pad > 0;
     // a digit counts and `-` fights with the number pad alone; C keeps the space for the last
-    let skipped = |key: u8| key.is_ascii_digit() || (key == b'-' && ecname == "fight");
-    let bound = |key: &u8| !skipped(*key) && bound(*key).is_some_and(|c| c.name == ecname);
-    let prints = (b'!'..=b'~').find(bound);
+    let skipped =
+        |key: u8| !numbers && (key.is_ascii_digit() || (key == b'-' && ecname == "fight"));
+    let does = |key: &u8| {
+        let key = pad_key(pad, char::from(*key)).and_then(|k| u8::try_from(k).ok());
+        key.and_then(bound).is_some_and(|c| c.name == ecname)
+    };
+    let bound = |key: &u8| !skipped(*key) && does(key);
+    let mut prints = (b'!'..=b'~').filter(bound);
+    // C looks from the key it bound last, which with the number pad is one of the second table
+    let late = |key: &u8| numbers && MORE_KEYS.iter().any(|k| k.0 == *key);
+    let prints = prints.clone().find(late).or_else(|| prints.next());
     let other = || (0..=u8::MAX).rev().find(|key| *key != b' ' && bound(key));
     match prints.or_else(other) {
         Some(key) => visctrl(key),
@@ -222,3 +232,7 @@ fn whatdoes_help(events: &mut Vec<GameEvent>) {
             .collect(),
     });
 }
+
+#[cfg(test)]
+#[path = "whatdoes_tests.rs"]
+mod tests;

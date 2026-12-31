@@ -2,7 +2,7 @@
 //! otherwise, is a difference; and where the log ends at a question, which tells nothing of the
 //! rest of the command, it is the only proof that the engine stopped there too.
 
-use crate::ending::is_dump_core;
+use crate::ending::{is_dump_core, is_end_question};
 use nethacked_sim::world::SimulationWorld;
 
 /// The difference of the questions of a command: C asked `asked`, and `actual` asked
@@ -136,7 +136,8 @@ fn missing(asked: &[String], ours: &[String], one_dungeon: bool) -> Option<Strin
 /// this command, waits at `pending`: another one, or none.
 pub(super) fn stops_elsewhere(q: &str, pending: Option<&str>, asked: bool) -> Option<String> {
     let same = pending.map(str::trim_end) == Some(q.trim_end());
-    let frontends = pending.is_none() && !asked && q != "Die?";
+    // the disclosure's questions are the agent's (its `oracle_end_replay` answers them)
+    let frontends = pending.is_none() && (!asked && q != "Die?" || is_end_question(q));
     (!same && !frontends).then(|| format!("C stops at {q:?}, Rust at {pending:?}"))
 }
 
@@ -211,5 +212,9 @@ mod tests {
         assert!(elsewhere(Some(die), true));
         assert!(elsewhere(None, true), "asked and answered");
         assert!(!elsewhere(None, false), "a frontend's");
+        let ending = |q, asked| stops_elsewhere(q, None, asked).is_some();
+        assert!(ending(die, false), "the engine asks it");
+        let disclosed = "Do you want your possessions identified?";
+        assert!(!ending(disclosed, true), "after the end of the game");
     }
 }

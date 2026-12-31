@@ -49,15 +49,18 @@ impl SimulationWorld {
         } else {
             // C uses it up at the end, also when she dies of it (`in_use`)
             let drunk = self.arena.items[otmp].clone();
-            // the page of enlightenment tells her load with the potion in it
-            let shown = [K::POT_ENLIGHTENMENT, K::POT_HALLUCINATION].map(Some);
-            let first = !shown.contains(&self.otyp(otmp));
+            // the page of enlightenment tells her load with the potion in it, and a new form's
+            // strength bears it
+            let shown = [K::POT_ENLIGHTENMENT, K::POT_HALLUCINATION, K::POT_POLYMORPH];
+            let first = !self.otyp(otmp).is_some_and(|ty| shown.contains(&ty));
             if first {
                 self.useup(otmp);
+            } else {
+                self.arena.items[otmp].obj.in_use = true;
             }
             self.dopotion(&drunk, false, events);
             if !first {
-                self.useup(otmp);
+                self.used_up_after_form(otmp, events);
             }
         }
         self.scheduler.hero_act(NORMAL_SPEED);

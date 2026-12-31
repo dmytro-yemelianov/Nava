@@ -37,14 +37,17 @@ use keys::{
     answers_after, asked_replies, cursor_among, cursor_moved, cursor_reply, group_action,
     is_answer, picked, travel_action, travel_picking, Command,
 };
-use look_keys::{asks_where_to_look, describe_passed, draw_for_look, looks, pick_key, place_of};
+use look_keys::{
+    asks_where_to, asks_where_to_look, describe_passed, draw_for_look, lands_there, looks,
+    pick_key, place_of,
+};
 use pages::{compared, helps_to_a_direction, shows_a_passage, ATTRIBUTES};
 use play::play;
 pub use report::{Ending, TurnDiff, TurnReport};
 use setup::{
     as_she_was_told, is_jump, is_setup, jump, left_behind, looked, rerolled, set_up, with_all_sets,
 };
-use way_keys::after_prefixes;
+use way_keys::{after_prefixes, under_pad};
 
 /// The lines after which C reads the cursor's keys.
 const ASKS_A_PLACE: [fn(Locale) -> &'static str; 4] = [
@@ -53,13 +56,6 @@ const ASKS_A_PLACE: [fn(Locale) -> &'static str; 4] = [
     Messages::explosion_where,
     Messages::where_to_hit,
 ];
-
-/// Whether `m` asks a teleport's square, of the hero or of her and her steed.
-fn asks_where_to(m: &str) -> bool {
-    let steed = m.strip_prefix("Where do you and ");
-    let steed = steed.and_then(|m| m.strip_suffix(" want to be teleported?"));
-    m == Messages::where_teleported(steed, Locale::En)
-}
 
 /// The question the log ends at: its last line, or that of a teleport whose cursor waits.
 fn last_question(t: &Trace) -> Option<String> {
@@ -120,10 +116,10 @@ impl Turns<'_> {
     }
 
     /// What the cursor's `keys` say: the square they pick from where she is,
-    /// or, for a teleport, the one she lands on.
+    /// or, for a teleport that took it, the one she lands on.
     fn cursor_answer(&self, keys: &[String]) -> Option<String> {
         let start = { self.actual.as_ref() }.map(|w| magic_keys::cursor_start(w, &self.msgs));
-        match start.filter(|_| !self.msgs.iter().any(|m| asks_where_to(m))) {
+        match start.filter(|_| !lands_there(&self.msgs)) {
             Some(start) => {
                 let mons = { self.actual.as_ref() }.map(magic_keys::cursor_monsters);
                 cursor_among(start, keys, &mons.unwrap_or_default())
@@ -245,12 +241,12 @@ impl Turns<'_> {
         let moves = looks(&self.group) && self.cursor_moves();
         let playing = !self.group.is_empty() && !moves;
         match e {
-            TraceEvent::Rng(d) if playing => self.draws.push(d.clone()),
+            TraceEvent::Rng(d) if playing => self.touched.drew(d, &mut self.draws),
             TraceEvent::Win(m) => self.note_window(m, false),
             TraceEvent::Menu(m) => self.note_window(m, true),
             TraceEvent::Msg(m) => self.note_line(m),
             TraceEvent::File(name) if playing => self.msgs.push(format!("file {name}")),
-            TraceEvent::Ask(q) if playing => self.touched.asks.push(q.clone()),
+            TraceEvent::Ask(q) if playing => self.touched.asked(q, &mut self.draws),
             TraceEvent::History(text) if playing => self.msgs.push(format!("history {text}")),
             TraceEvent::Word(helper, word) if playing => self.words.push((*helper, word.clone())),
             _ => {}
@@ -308,7 +304,7 @@ impl Turns<'_> {
         drop_object_answer(&action, actual, &mut replies);
         self.report.played += 1;
         self.exp.end_group(); // the monsters of a new level
-        draw_for_look(&group, actual, &self.exp);
+        draw_for_look((&group, &msgs), actual, &self.exp);
         let (action, forced) = after_prefixes(&group, action, travels);
         let found = play(
             actual,
@@ -494,7 +490,8 @@ impl Turns<'_> {
             self.start_turn = self.turn();
             self.touched = Touched::default();
         }
-        self.group.push(c.to_owned());
+        let keys = { self.actual.as_ref() }.map(|w| under_pad(w, &self.group, c));
+        (self.group).extend(keys.unwrap_or_else(|| vec![c.to_owned()]));
         true
     }
 }

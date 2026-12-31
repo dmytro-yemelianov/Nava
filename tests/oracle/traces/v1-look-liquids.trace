@@ -25,7 +25,7 @@
 # seed: 3024790225
 # now: 1797163200
 # options: !autodescribe
-# script-hash: 7fb85d59030c8e72
+# script-hash: 0c625cb5afadd445
 # end-St: 16
 # end-Dx: 13
 # end-Co: 16
@@ -50,8 +50,8 @@ level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8
 level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
 level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
 level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
-level row 5 typ=20202P{9}2H2G2K2I2L2P{63}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
-level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 5 typ=20202P{9}2H2G2K2I2P{64}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{9}2L2P{67}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
@@ -114,10 +114,7 @@ word hliquid "ink" @ waterbody_name(pager.c:603)
 msg }        pool or moat or wall of water or lava or wall of lava (wall of ink)
 cmd key ;
 msg Pick a monster, object or location.
-cmd key l
-cmd key l
-cmd key l
-cmd key l
-cmd key l
+cmd key n
 cmd key .
-msg .        a doorway or the floor of a room or the dark part of a room or ice (floor of a room)
+word hliquid "mineral water" @ waterbody_name(pager.c:606)
+msg }        pool or moat or wall of water or lava or wall of lava (wall of mineral water)

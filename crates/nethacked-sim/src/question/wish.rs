@@ -11,6 +11,7 @@ use serde::{Deserialize, Serialize};
 use super::{PendingQuestion, QuestionKind, QuestionView};
 use crate::engrave::Doengrave;
 use crate::events::GameEvent;
+use crate::makemon::CrittersFor;
 use crate::world::{say, SimulationWorld};
 
 /// What gave the hero a wish: where C's `makewish` returns to.
@@ -81,10 +82,21 @@ impl SimulationWorld {
         }));
     }
 
-    /// Whether the wand of `writing` left a wish to answer: then the rest of
+    /// Whether the wand of `writing` left a wish, or a kind of monster, to answer: then the rest of
     /// the engraving waits with it.
     // C: part of engrave.c doengrave_sfx_item_WAN
     pub(crate) fn wish_waits_with(&mut self, writing: &Doengrave, text: Option<&str>) -> bool {
+        let text = text.map(str::to_string);
+        if let Some(caller) = self.critters_are_asked() {
+            if let CrittersFor::Wand(wand) = *caller {
+                *caller = CrittersFor::Engraving {
+                    wand,
+                    writing: Box::new(writing.clone()),
+                    text,
+                };
+            }
+            return true;
+        }
         let Some(PendingQuestion::Wish(q)) = &mut self.pending else {
             return false;
         };
@@ -92,7 +104,7 @@ impl SimulationWorld {
             q.giver = WishGiver::Engraving {
                 wand,
                 writing: Box::new(writing.clone()),
-                text: text.map(str::to_string),
+                text,
             };
         }
         true

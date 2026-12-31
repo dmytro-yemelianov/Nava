@@ -54,12 +54,7 @@ pub(super) fn shop_reply<'a>(
         }
         Some(q) if asks_ynq(q) => return yes_no_quit(answers),
         Some(q) if asks_a_line(q) => return Some(line_reply(answers)),
-        Some(q) if asks_a_key(q) => {
-            // the driver's `\e` is Escape, which gives the question up
-            let key = answers.next().and_then(|a| a.strip_prefix("yn "));
-            let key = key.filter(|k| *k != "\\e");
-            return Some(key.map_or(Reply::Quit, |k| Reply::Text(k.into())));
-        }
+        Some(q) if asks_a_key(q) => return Some(key_reply(answers)),
         Some(
             PendingQuestion::Trap(_)
             | PendingQuestion::Feature(_)
@@ -68,7 +63,11 @@ pub(super) fn shop_reply<'a>(
             | PendingQuestion::Attack(_)
             | PendingQuestion::Teleport(_)
             | PendingQuestion::Magic(MagicQuestion {
-                ask: MagicAsk::Become { .. } | MagicAsk::WereChange { .. } | MagicAsk::RemainBeast,
+                ask:
+                    MagicAsk::Become { .. }
+                    | MagicAsk::WereChange { .. }
+                    | MagicAsk::RemainBeast
+                    | MagicAsk::ForceKind { .. },
                 ..
             }),
         ) => {
@@ -175,7 +174,9 @@ fn asks_a_line(q: &PendingQuestion) -> bool {
             kind: QuestionKind::Text,
             ..
         }) | PendingQuestion::Magic(MagicQuestion {
-            ask: MagicAsk::BecomeKind { .. } | MagicAsk::EngraveWhat { .. },
+            ask: MagicAsk::BecomeKind { .. }
+                | MagicAsk::EngraveWhat { .. }
+                | MagicAsk::CreateKind { .. },
             ..
         }) | PendingQuestion::Priest(_)
             | PendingQuestion::Call(_)

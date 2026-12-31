@@ -1,6 +1,6 @@
 l3b-far-adjacent-open	whole	1
 l3b-far-left	whole	2
-l3b-far-look	differs Message	0
+l3b-far-look	whole	2
 l3b-far-plain	whole	2
 l3b-far-throw	whole	1
 l3b-far-travel	whole	1
@@ -17,7 +17,7 @@ l3b-help-options	whole	2
 l3b-help-optmenu	whole	2
 l3b-help-symbol	whole	1
 l3b-help-whatkey	whole	1
-l3b-here-act-drop-items	differs Message	0
+l3b-here-act-drop-items	whole	1
 l3b-here-act-eat	whole	1
 l3b-here-act-inventory	whole	1
 l3b-here-act-look-at-what	whole	1

@@ -136,5 +136,8 @@ pub(super) fn level_flags(
     if (f.nfountains, f.nsinks) == level_features(&got.level) {
         (f.nfountains, f.nsinks) = (exp.flags.nfountains, exp.flags.nsinks);
     }
+    // nor of the undead that made a graveyard of the level
+    // C: mkroom.c mkundead
+    f.graveyard |= got.level.flags.graveyard;
     f
 }

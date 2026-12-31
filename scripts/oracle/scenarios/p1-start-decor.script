@@ -1,5 +1,5 @@
-; p1-start-decor: the look and pickup at the start of a game
-@want ^msg There is a staircase up out of the dungeon here\.
+; p1-start-decor: a game's start says nothing of the ground, though mention_decor is on
+@want ^msg Velkommen
 @options mention_decor,autopickup
 @log start
 @lua -

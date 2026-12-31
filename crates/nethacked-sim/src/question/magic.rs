@@ -10,6 +10,8 @@ use serde::{Deserialize, Serialize};
 use super::{CallQuestion, PendingQuestion, QuestionKind, QuestionRow, QuestionView};
 use crate::engrave::Doengrave;
 use crate::events::GameEvent;
+use crate::makemon::{Critters, Particular};
+use crate::mkobj::species::Mndx;
 use crate::spell::cast::Casting;
 use crate::world::{say, SimulationWorld};
 
@@ -70,6 +72,20 @@ pub enum MagicAsk {
     EngraveWhat { writing: Box<Doengrave> },
     /// zap.c `wish_history_menu`: the wishes, newest first.
     EarlierWishes { wishes: Vec<String> },
+    /// read.c `create_particular`: the kind, as typed, with `tryct` tries left; `altmsg` once an
+    /// empty line was answered.
+    CreateKind {
+        critters: Critters,
+        tryct: u32,
+        altmsg: bool,
+    },
+    /// read.c `create_particular_creation`: whether to force the kind of `wanted`, which would
+    /// be `instead`.
+    ForceKind {
+        critters: Critters,
+        wanted: Particular,
+        instead: Mndx,
+    },
 }
 
 /// What a `Browse` question shows (C `getpos` with `iflags.terrainmode`):
@@ -128,9 +144,10 @@ impl MagicAsk {
         use MagicAsk as A;
         match self {
             A::CastDirection { .. } | A::MirrorDirection { .. } => QuestionKind::Text,
-            A::BecomeKind { .. } | A::WriteWhat { .. } | A::EngraveWhat { .. } => {
-                QuestionKind::Text
-            }
+            A::BecomeKind { .. }
+            | A::WriteWhat { .. }
+            | A::EngraveWhat { .. }
+            | A::CreateKind { .. } => QuestionKind::Text,
             A::CastWhere { .. } | A::JumpWhere { .. } | A::CloudWhere { .. } | A::Browse { .. } => {
                 QuestionKind::Position
             }
@@ -141,7 +158,7 @@ impl MagicAsk {
             A::RefreshSpell { .. } | A::DifficultBook { .. } | A::Become { .. } => {
                 QuestionKind::YesNo
             }
-            A::WereChange { .. } | A::RemainBeast => QuestionKind::YesNo,
+            A::WereChange { .. } | A::RemainBeast | A::ForceKind { .. } => QuestionKind::YesNo,
         }
     }
 
@@ -230,6 +247,17 @@ impl SimulationWorld {
         }
     }
 
+    /// Where the scroll in `rows` puts its cloud.
+    fn answer_cloud(&mut self, rows: &[QuestionRow], reply: &Reply, events: &mut Vec<GameEvent>) {
+        let at = match reply {
+            Reply::Position(at) => Some(*at),
+            _ => None,
+        };
+        if let Some(row) = rows.first() {
+            self.stinking_cloud_at(row.item, at, events);
+        }
+    }
+
     /// The answer: a wrong kind of reply shows the question again.
     pub(crate) fn answer_magic(&mut self, reply: Reply) -> Vec<GameEvent> {
         let mut events = Vec::new();
@@ -256,21 +284,16 @@ impl SimulationWorld {
             MagicAsk::SpellList | MagicAsk::SwapSpell { .. } | MagicAsk::SortSpells => {
                 self.answer_spell_menu(&q.ask, &reply);
             }
-            MagicAsk::CloudWhere { .. } => {
-                let at = match reply {
-                    Reply::Position(at) => Some(at),
-                    _ => None,
-                };
-                if let Some(row) = q.rows.first() {
-                    self.stinking_cloud_at(row.item, at, &mut events);
-                }
-            }
+            MagicAsk::CloudWhere { .. } => self.answer_cloud(&q.rows, &reply, &mut events),
             MagicAsk::AddToEngraving { writing, text } => {
                 let writing = ((**writing).clone(), text.as_deref());
                 self.answer_add_to_engraving(writing, &reply, &mut events);
             }
             MagicAsk::EngraveWhat { writing } => {
                 self.answer_engrave_what((**writing).clone(), &reply, &mut events);
+            }
+            MagicAsk::CreateKind { .. } | MagicAsk::ForceKind { .. } => {
+                self.answer_particular(q.ask.clone(), &reply, &mut events);
             }
             MagicAsk::EarlierWishes { wishes } => {
                 self.answer_earlier_wish(wishes, &reply, &mut events);

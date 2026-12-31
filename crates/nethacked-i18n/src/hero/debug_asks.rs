@@ -1,6 +1,6 @@
 //! What C asks the hero of the debug mode, and the way into the explore mode.
 use crate::equipment::wear_word_uk;
-use crate::Messages;
+use crate::{t_monster, Messages};
 use nethacked_types::Locale;
 
 /// A question or a line of C's debug and explore modes.
@@ -38,6 +38,10 @@ pub enum DebugLine {
     NowExploring,
     /// C `cmd.c enter_explore_mode`; `true` with the debug mode.
     Continuing(bool),
+    /// C `read.c create_particular`: `true` from the second try.
+    CreateWhat(bool),
+    /// C `read.c create_particular`, after an empty line.
+    CreateAgain,
     /// C `unixmain.c wd_message`.
     NonScoring,
     /// C `unixmain.c main`, after a restore in the explore or debug mode.
@@ -100,8 +104,9 @@ impl DebugLine {
                 "You are now in non-scoring explore mode.",
                 "Тепер ви в режимі дослідження, без рахунку.",
             ),
-            Self::Continuing(false) => ("Continuing with normal game.", "Звичайна гра триває."),
-            Self::Continuing(true) => ("Continuing with debug mode.", "Режим налагодження триває."),
+            Self::Continuing(debug) => continuing(debug),
+            Self::CreateWhat(again) => create_what(again),
+            Self::CreateAgain => CREATE_AGAIN,
             Self::NonScoring => (
                 "You are in non-scoring explore/discovery mode.",
                 "Ви в режимі дослідження, без рахунку.",
@@ -114,7 +119,43 @@ impl DebugLine {
     }
 }
 
+/// C `cmd.c enter_explore_mode`, when she stays as she is.
+fn continuing(debug: bool) -> (&'static str, &'static str) {
+    match debug {
+        false => ("Continuing with normal game.", "Звичайна гра триває."),
+        true => ("Continuing with debug mode.", "Режим налагодження триває."),
+    }
+}
+
+/// C `read.c create_particular`'s prompt.
+fn create_what(again: bool) -> (&'static str, &'static str) {
+    match again {
+        false => ("Create what kind of monster?", "Яке чудовисько створити?"),
+        true => (
+            "Create what kind of monster? [type name or symbol]",
+            "Яке чудовисько створити? [введіть назву або символ]",
+        ),
+    }
+}
+
+/// C `read.c create_particular`, after an empty line.
+const CREATE_AGAIN: (&str, &str) = (
+    "Try again (type * for random, ESC to cancel).",
+    "Спробуйте ще раз (* — будь-яке, ESC — скасувати).",
+);
+
 impl Messages {
+    /// C `read.c create_particular_creation`; the names are C's.
+    pub fn force_kind(instead: &str, named: &str, locale: Locale) -> String {
+        match locale {
+            Locale::En => format!("Creating {instead} instead; force {named}?"),
+            Locale::Uk => {
+                let (instead, named) = (t_monster(instead, locale), t_monster(named, locale));
+                format!("Натомість буде створено: {instead}; усе ж створити: {named}?")
+            }
+        }
+    }
+
     /// C `unixmain.c wd_message`'s lines for a debug mode that was asked for in vain, where
     /// `sysconf` names nobody who may have it.
     pub fn no_debug_mode(locale: Locale) -> [&'static str; 2] {
