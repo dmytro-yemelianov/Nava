@@ -187,12 +187,12 @@ const WHOLE: [(&str, usize); 40] = [
 /// stub it entered, or a part of the difference's text), and who owns it.
 #[rustfmt::skip]
 const STOPS: [(&str, usize, &str, &str); 6] = [
-    ("level-door-01", 0, "\"^V\"", "decided: C's developers, the debug commands, whose key ^V asks for a level"),
-    ("level-door-02", 0, "\"^V\"", "decided: C's developers, the debug commands, whose key ^V asks for a level"),
-    ("level-door-03", 0, "\"^V\"", "decided: C's developers, the debug commands, whose key ^V asks for a level"),
-    ("level-plain-01", 0, "\"^V\"", "decided: C's developers, the debug commands, whose key ^V asks for a level"),
-    ("level-plain-02", 0, "\"^V\"", "decided: C's developers, the debug commands, whose key ^V asks for a level"),
-    ("level-plain-03", 0, "\"^V\"", "decided: C's developers, the debug commands, whose key ^V asks for a level"),
+    ("level-door-01", 0, "C: no draw left", "decided: its log has the levels and no draws; `mklev_tests` makes them from the seed"),
+    ("level-door-02", 0, "C: no draw left", "decided: its log has the levels and no draws; `mklev_tests` makes them from the seed"),
+    ("level-door-03", 0, "C: no draw left", "decided: its log has the levels and no draws; `mklev_tests` makes them from the seed"),
+    ("level-plain-01", 0, "C: no draw left", "decided: its log has the levels and no draws; `mklev_tests` makes them from the seed"),
+    ("level-plain-02", 0, "C: no draw left", "decided: its log has the levels and no draws; `mklev_tests` makes them from the seed"),
+    ("level-plain-03", 0, "C: no draw left", "decided: its log has the levels and no draws; `mklev_tests` makes them from the seed"),
 ];
 
 /// Each of the 46 traces stops where the tables say, not before and not beyond: a card that moves

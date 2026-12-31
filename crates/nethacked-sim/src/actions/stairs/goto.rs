@@ -82,7 +82,7 @@ impl SimulationWorld {
             if !self.hero_has_amulet() {
                 return; // must have the Amulet
             }
-            depth = self.dungeon.topology.earth_level.dlevel as usize;
+            depth = self.level_of_endgame(depth);
         }
         self.tutorial_way((branch, depth), &mut left, events);
         if depth == 0 {
@@ -115,6 +115,16 @@ impl SimulationWorld {
             self.arrived(new, &left, how.falling, events);
         } else {
             self.notice_mon_on();
+        }
+    }
+
+    /// The level of the endgame that she comes to from the dungeon: the Plane of Earth,
+    /// but the debug mode may bypass it.
+    // C: part of do.c goto_level
+    fn level_of_endgame(&self, depth: usize) -> usize {
+        match self.wizard() {
+            true => depth,
+            false => self.dungeon.topology.earth_level.dlevel as usize,
         }
     }
 

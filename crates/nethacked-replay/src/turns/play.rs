@@ -95,7 +95,6 @@ fn answered_by_rules(actual: &mut SimulationWorld, command: &Command) -> Option<
         Command::WizDetect => {
             actual.findit(&mut events);
         }
-        Command::ToQuest => return Some(magic_keys::to_quest(actual)),
         // C: wizcmds.c wiz_kill
         Command::WizKillSelf => {
             let own = Killer::by("his own player");
@@ -110,7 +109,6 @@ fn answered_by_rules(actual: &mut SimulationWorld, command: &Command) -> Option<
                 events.extend(actual.step_player_action(action.clone()));
             }
         }
-        Command::ToAstral => return Some(magic_keys::to_astral(actual)),
         // C: wizcmds.c wiz_level_change
         Command::LevelChange(level) => {
             while actual.hero_level() < (*level).min(MAXULEV) {
@@ -179,6 +177,14 @@ fn action_of(
             actual.wiz_wish(forced);
             None
         }
+        Command::LevelTele => {
+            actual.wiz_level_tele(events);
+            None
+        }
+        Command::Genesis => {
+            actual.wiz_genesis();
+            None
+        }
         Command::WizCast(otyp) => {
             wiz_cast(actual, otyp, events);
             None
@@ -216,6 +222,7 @@ fn step(
         return ([events, more].concat(), asked);
     }
     let debug_polyself = matches!(command, Command::Polyself);
+    let level_tele = matches!(command, Command::LevelTele);
     let action = action_of(actual, command, forced, &mut events);
     events.extend(match action {
         Some(action) if forced => actual.step_menu_requested(action),
@@ -229,6 +236,10 @@ fn step(
     });
     let mut replies = replies.iter();
     let mut asked = answer_all(actual, (&mut replies, end), &mut events);
+    if level_tele {
+        actual.amulet_wish(&mut events); // it took no time. C: allmain.c moveloop_core
+        asked.extend(answer_all(actual, (&mut replies, end), &mut events));
+    }
     if debug_polyself {
         // C: cmd.c reset_cmd_vars, for a command that took no time
         actual.hero.afflictions.transient.helpless = 0;

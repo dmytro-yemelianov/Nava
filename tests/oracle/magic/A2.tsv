@@ -42,10 +42,10 @@ iv-sceptre-on	whole	2
 iv-sceptre-tired	whole	4
 iv-storm-fire	whole	2
 iv-storm-frost	whole	2
-iv-talk-other	unplayed command 0: key "^V" has no action in replay_turns
-iv-talk-other-2	unplayed command 0: key "^V" has no action in replay_turns
-iv-talk-same	unplayed command 0: key "^V" has no action in replay_turns
-iv-talk-same-2	unplayed command 0: key "^V" has no action in replay_turns
+iv-talk-other	whole	3
+iv-talk-other-2	whole	3
+iv-talk-same	whole	3
+iv-talk-same-2	whole	3
 iv-tired-ignore	whole	3
 iv-tired-power	whole	3
 iv-untrap	whole	1

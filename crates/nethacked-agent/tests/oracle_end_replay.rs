@@ -24,7 +24,7 @@ const ROOT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/oracle");
 /// The card a scene checks, by the first word of its name.
 fn card_of(name: &str) -> &'static str {
     match name.split('-').next().unwrap_or_default() {
-        "en" | "a2" => "M8c-E1",
+        "en" | "a2" | "e1" => "M8c-E1",
         "bn" => "M8c-B1",
         "bf" => "M8c-B2",
         "sc" => "M8c-E2",
@@ -35,8 +35,8 @@ fn card_of(name: &str) -> &'static str {
     }
 }
 
-/// The scenes: those of `traces/end`, and the five of the lists of the end (card M8a A2),
-/// which the sim's replay stops at.
+/// The scenes: those of `traces/end`, and the seven of card M8a whose last command ends the
+/// game: the lists of the end (A2) and her attributes at it (E1).
 fn scenes() -> Vec<String> {
     let dir = std::fs::read_dir(format!("{ROOT}/traces/end")).expect("the traces");
     let mut names: Vec<String> = dir
@@ -47,12 +47,13 @@ fn scenes() -> Vec<String> {
         })
         .collect();
     names.extend(["a", "a-esc", "n", "q", "y"].map(|how| format!("a2-end-disclose-{how}")));
+    names.extend(["e1-final", "e1-final-normal"].map(String::from));
     names.sort();
     names
 }
 
 fn load(name: &str) -> Trace {
-    match name.starts_with("a2-") {
+    match name.starts_with("a2-") || name.starts_with("e1-") {
         true => oracle::load(name),
         false => oracle::load(&format!("end/{name}")),
     }

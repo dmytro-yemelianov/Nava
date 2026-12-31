@@ -16,7 +16,7 @@ l1-far-goal	whole	8
 l1-fog	whole	1
 l1-follow	whole	8
 l1-leash	whole	1
-l1-levelport-far	unplayed command 0: key "^V" has no action in replay_turns
+l1-levelport-far	whole	1
 l1-long-worm	whole	1
 l1-magic-appear	whole	1
 l1-magic-blind-pet	whole	1

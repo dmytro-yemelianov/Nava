@@ -2,17 +2,15 @@
 //! command the engine does not have yet is [`Command::NotPorted`]: C's
 //! function on its path, which no port calls yet, and the card that does.
 
-use nethacked_arena::DLevel;
 use nethacked_core::skills::{can_advance, can_advance_freely, next_level};
 use nethacked_core::{ActionAst, Reply};
 use nethacked_i18n::{Locale, Messages};
-use nethacked_sim::replay_access::{MoveAccess, WorldAccess, WornAccess};
+use nethacked_sim::replay_access::{WorldAccess, WornAccess};
 use nethacked_types::{Coord, Direction, ItemClass, RingHand, Skill, COLNO, ROWNO};
 
 use super::keys::{direction, Command};
-use nethacked_sim::events::GameEvent;
 use nethacked_sim::options::{PARANOID_CONFIRM, PARANOID_PRAY, PARANOID_QUIT};
-use nethacked_sim::question::{TeleportAfter, TeleportStage, WholeWord};
+use nethacked_sim::question::WholeWord;
 use nethacked_sim::world::SimulationWorld;
 
 /// `u.` of a direction C read: `.`, `<`, `>` or a letter.
@@ -43,6 +41,10 @@ pub(super) fn magic_command(
         "+" => Command::Act(ActionAst::KnownSpells),
         "^E" => Command::WizDetect,
         "^W" => Command::WizWish,
+        "^V" => Command::LevelTele,
+        "^G" => Command::Genesis,
+        // decided: the engine saves in the tutorial, where C has this key do nothing
+        "S" if world.quit_leaves_tutorial() => Command::Inventory,
         "^X" => Command::Act(ActionAst::Attributes),
         "X" => Command::Act(ActionAst::TwoWeapon),
         "a" => return applied(answers, world),
@@ -280,39 +282,6 @@ fn dipped(answers: &[&str], world: &SimulationWorld) -> Option<Command> {
         .find(|a| !["yn y", "yn n"].contains(*a))
         .and_then(|a| index_of(Some(a), world));
     Some(Command::Act(ActionAst::Dip { item_index, potion }))
-}
-
-/// C's debug mode comes to the Astral Plane from the main dungeon, past the Plane of Earth
-/// (do.c goto_level, `if (!wizard)`). The engine's `goto_level` knows no debug mode: for this
-/// one command the number of the endgame's first level is that of the Astral Plane, in a dungeon
-/// that is none, so that no level passes for the Plane of Earth.
-pub(super) fn to_astral(actual: &mut SimulationWorld) -> Vec<GameEvent> {
-    let top = &mut actual.dungeon.topology;
-    let (astral, earth) = (top.astral_level, top.earth_level);
-    top.earth_level = DLevel {
-        dnum: i16::MIN,
-        ..astral
-    };
-    let post = Messages::materialize_on_level(actual.locale);
-    let post = actual.options.verbose.then_some(post);
-    actual.schedule_goto((astral.dnum, astral.dlevel), 0, None, post);
-    actual.ask_teleport(TeleportStage::Level { trycnt: 1 }, TeleportAfter::Nothing);
-    let events = actual.step_player_action(ActionAst::Answer(Reply::Quit));
-    actual.dungeon.topology.earth_level = earth;
-    events
-}
-
-/// `^V` to the first level of the quest.
-// C: teleport.c level_tele
-pub(super) fn to_quest(actual: &mut SimulationWorld) -> Vec<GameEvent> {
-    let start = actual.dungeon.topology.qstart_level;
-    // the scene's own `noflip` stays in C's `gc.coder`, which the next level file takes over
-    actual.coder_mut().allow_flips = 0;
-    let post = Messages::materialize_on_level(actual.locale);
-    let post = actual.options.verbose.then_some(post);
-    actual.schedule_goto((start.dnum, start.dlevel), 0, None, post);
-    actual.ask_teleport(TeleportStage::Level { trycnt: 1 }, TeleportAfter::Nothing);
-    actual.step_player_action(ActionAst::Answer(Reply::Quit))
 }
 
 /// Whether `m` is the prompt of a look about the map, which the engine asks

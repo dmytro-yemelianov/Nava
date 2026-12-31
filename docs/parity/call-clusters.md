@@ -6,7 +6,7 @@ The port work left, derived from the C call graph: each cluster is a group of un
 
 ## How it is derived
 
-- **Graph.** 1666 mechanics functions. 1556 are ported (`rust_src` is not empty) and 7 more are c_logic's own draw, message and prompt primitives (`You`, `yn_function`, ...): both are fixed points that cut the graph. 103 unported functions remain, with 18 calls among them.
+- **Graph.** 1666 mechanics functions. 1558 are ported (`rust_src` is not empty) and 7 more are c_logic's own draw, message and prompt primitives (`You`, `yn_function`, ...): both are fixed points that cut the graph. 101 unported functions remain, with 18 calls among them.
 - **Clusters.** Strongly connected parts first: 0 with more than one function ( functions); a part above the slice size is cut by file, then into callee-first runs. Then a group called from one group only joins it; then groups that call each other in the same file join; then what is left of a file packs in source order, one milestone hint at a time. No merge goes above the slice size; a single function above it is a cluster of its own.
 - **Slice size.** The median engine slice of the M2, M3, M4, M5A, M5B, M5C, M6A, M6B, M6B, M6C, M7A, M7B, M7C, M8A, M8B, M8C, M8D, M8E, M9A, M9B, M10 and M12 plans (below): at most 14 functions and 799 C lines (`end - line`). Draws and messages are shown, not capped.
 - **Milestone.** Through the parity rows that cite a cluster's functions in their C column (the earliest open milestone among them; a row's milestone comes from the roadmap's exit criteria and scope, rules in the script). Else the roadmap's scope by file (the `.c` files the scope names, and those a ruled parity section names), else by area (`monsters` M5, `levelgen` M6c, `hero` M7). Else unassigned, with the first milestone that calls it.
@@ -212,8 +212,8 @@ Unassigned clusters are split by the first milestone that calls them, directly o
 | M5 Living monsters | 1 | 1 | 76 | 0 | 2 | 0 | 0 | 1 |
 | M7 Content breadth | 2 | 2 | 18 | 2 | 0 | 0 | 1 | 1 |
 | M8 Text, flavor and meta | 4 | 16 | 971 | 2 | 18 | 1 | 3 | 0 |
-| unassigned, first called from no milestone | 29 | 84 | 4428 | 27 | 104 | 0 | 0 | 0 |
-| all | 36 | 103 | 5493 | 31 | 124 | | | |
+| unassigned, first called from no milestone | 29 | 82 | 4410 | 27 | 102 | 0 | 0 | 0 |
+| all | 36 | 101 | 5475 | 31 | 122 | | | |
 
 ## Calls against the milestone order
 
@@ -259,7 +259,7 @@ Calls from a cluster into a cluster of a later milestone, or into an unassigned 
 
 ## Unassigned
 
-29 clusters, 84 functions, 4428 C lines, 27 draws, 104 messages.
+29 clusters, 82 functions, 4410 C lines, 27 draws, 102 messages.
 
 No parity row, scope file or area places these. *First called from* is the earliest milestone that calls one, directly or through other unassigned clusters; *Callers* are the clusters that call it from there.
 
@@ -281,7 +281,7 @@ No parity row, scope file or area places these. *First called from* is the earli
 | U-14 | end.c: fuzzer_savelife | 71 | 6 | 0 | - | - | - |
 | U-15 | invent.c: ggetobj, repopulate_perminvent, invdisp_nothing, sync_perminvent | 279 | 0 | 9 | - | - | - |
 | U-16 | pickup.c: simple_look, query_classes, is_boh_item_gone, traditional_loot | 195 | 1 | 3 | - | - | - |
-| U-17 | wizcmds.c: wiz_intrinsic, list_migrating_mons, wiz_show_nhuuid, wiz_migrate_mons, wiz_custom | 364 | 1 | 9 | - | - | - |
+| U-17 | wizcmds.c: list_migrating_mons, wiz_migrate_mons, wiz_custom | 213 | 0 | 5 | - | - | - |
 | U-18 | mkobj.c: mandatory_initializations | 63 | 1 | 0 | - | - | - |
 | U-19 | sfstruct.c: mread | 45 | 0 | 1 | - | - | - |
 | U-20 | nhlua.c: nhl_getlin, nhl_menu, nhl_text, nhl_test | 161 | 0 | 1 | - | - | - |
@@ -293,4 +293,4 @@ No parity row, scope file or area places these. *First called from* is the earli
 | U-26 | display.c: show_glyph | 195 | 0 | 1 | - | - | - |
 | U-27 | mkmaze.c: water_friction | 31 | 5 | 1 | - | - | - |
 | U-28 | dig.c: wiz_debug_cmd_bury | 32 | 0 | 3 | - | - | - |
-| U-29 | wizcmds.c: wiz_identify, wiz_makemap, wiz_map, wiz_genesis, wiz_where, wiz_detect, wiz_load_lua, wiz_load_splua, wiz_level_tele, wiz_flip_level, wiz_telekinesis, wiz_panic, wiz_fuzzer, wiz_smell | 287 | 0 | 21 | - | - | - |
+| U-29 | wizcmds.c: wiz_identify, wiz_makemap, wiz_map, wiz_where, wiz_detect, wiz_load_lua, wiz_load_splua, wiz_flip_level, wiz_telekinesis, wiz_panic, wiz_fuzzer, wiz_smell, wiz_intrinsic, wiz_show_nhuuid | 420 | 1 | 23 | - | - | - |
