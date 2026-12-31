@@ -365,14 +365,14 @@ cargo run -p nethacked-pack -- info hard-mode                     # manifest, ha
 
 ## Rule Packs in the Browser
 
-The developer web client includes a pack manager at [`packs.html`](https://dmytro-yemelianov.github.io/NetHackED/packs.html). It runs the same Rust pack library compiled to WebAssembly, so a pack it builds is byte-identical to the CLI's. It can:
+The game's page has a pack manager, linked under the game as **Rule packs**: [`packs.html`](https://nethacked.yemelianov.dev/packs.html) (the developer web client has [the same](https://dmytro-yemelianov.github.io/NetHackED/packs.html)). It runs the same Rust pack library compiled to WebAssembly, so a pack it builds is byte-identical to the CLI's. It can:
 - load vanilla, the bundled example packs, or your own uploads (`.nhpack`, pack `.toml` files, or a pack folder);
 - show monsters, items and roles, validation diagnostics, and a field-level diff against vanilla;
 - edit patches in a form (typed from the pack JSON schemas) or as raw TOML; the form `mechanics` lists every number and switch with the original's value beside it, and writes only what differs. The pack is rebuilt live; then save it or download the `.nhpack`.
 
 ![Pack manager: Hard Mode vs vanilla](images/pack-manager-diff.png)
 
-To play on a pack in the browser, use **Play with this pack** in the manager, or the clean terminal's URL option: `https://nethacked.yemelianov.dev/?pack=hard-mode`.
+To play on a pack in the browser, use **Play with this pack** in the manager, or `+` on the start screen: it goes through the original's rules, the bundled packs and your own (of each id the one saved last). The URL names one too: `https://nethacked.yemelianov.dev/?pack=hard-mode`.
 
 A saved game of a pack is continued with that pack, whatever `?pack=` says: the page looks for it among the bundled and the stored packs. When it is not there, the page says which pack and version the save needs and keeps the save.
 

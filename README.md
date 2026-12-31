@@ -4,14 +4,16 @@
 
 NetHackED is a Rust reimplementation of **NetHack** 5.0.1 (derived from its source), accompanied by **Lean 4** models of those mechanics in `NetMechanics/`.
 
-**Play now:** [nethacked.yemelianov.dev](https://nethacked.yemelianov.dev/) (clean keyboard terminal) · [developer web client](https://dmytro-yemelianov.github.io/NetHackED/) · [pack manager](https://dmytro-yemelianov.github.io/NetHackED/packs.html) · terminal and SSH: see [Playing NetHackED](docs/playing-nethacked.md)
+**Play now:** [nethacked.yemelianov.dev](https://nethacked.yemelianov.dev/) (clean keyboard terminal) · [developer web client](https://dmytro-yemelianov.github.io/NetHackED/) · [pack manager](https://nethacked.yemelianov.dev/packs.html) · terminal and SSH: see [Playing NetHackED](docs/playing-nethacked.md)
 
 **Handbook (spoilers):** [items, monsters, levels, shop prices, spell failure and prayer calculators](https://nethacked.yemelianov.dev/handbook/) · [Ukrainian](https://nethacked.yemelianov.dev/handbook/?lang=uk) — it tells what the game leaves you to find out.
 
 ![NetHackED in the browser](docs/images/play-pixel.png)
 
 
-**Version 1.5.1.** Of 544 player-visible NetHack 5.0 features audited against the C source, 540 work as in C and 4 are left out by decision. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md). This is an independent port: a difference that no test or trace has met can still be in it.
+**Version 1.6.0.** Of 544 player-visible NetHack 5.0 features audited against the C source, 540 work as in C and 4 are left out by decision. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md). This is an independent port: a difference that no test or trace has met can still be in it.
+
+**Version 1.6.0 (M13, rule packs without an editor of texts).** Make rules of your own in the browser: the [pack editor](https://nethacked.yemelianov.dev/packs.html) has a form for the 38 numbers and switches of the game's mechanics, with the original's value beside each, and a pack saved there is chosen on the start screen of the page. Four packs more are ready: Gentle, Treasure Hunt, Crowded Dungeon and Lean Times. The original rules stay the default and their mechanics did not change. Of 4281 scenes recorded from the original C, 4280 replay whole; the last differs by decision.
 
 **Version 1.5.1.** Of 4286 scenes recorded from the original C, 4272 now replay whole (4234 in v1.5.0). What they showed is repaired: Sunsword turned on herself no longer says that nothing happens, a potion or a meal that changes her form stays in the pack until the form is chosen, the tutorial names the right keys under `number_pad`, and the debug mode is asked which monster to create.
 
@@ -201,7 +203,7 @@ Releases from 1.3.0 on carry `nethacked` (the game, in a terminal) and `nethacke
 **Windows:** the games, saves and scores are kept in `%LOCALAPPDATA%\nethacked`.
 
 ### 1. Play in Web Browser (WebAssembly Terminal)
-**Play online:** https://dmytro-yemelianov.github.io/NetHackED/ — rule pack manager: https://dmytro-yemelianov.github.io/NetHackED/packs.html
+**Play online:** https://dmytro-yemelianov.github.io/NetHackED/ — rule pack manager: https://nethacked.yemelianov.dev/packs.html
 
 No backend server required. NetHackED compiles to a WebAssembly module that the page loads from `web/pkg/`. Build it first (requires [`wasm-pack`](https://rustwasm.github.io/wasm-pack/)):
 ```bash

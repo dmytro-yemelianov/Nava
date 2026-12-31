@@ -1024,3 +1024,17 @@ At list prices, for the window of `pipeline_metrics.py` from 21:45 UTC on 2026-1
 - **4272 of 4286 scenes replay whole (v1.5.0: 4234),** and none got worse.
 - **The lines of `#[test]` went from 5714 to 5729, and `#[ignore` stayed at 4.**
 - **The first full check failed on the orchestrator's shell:** `NETHACK_SRC` was set, and a tool's test read the real C tree in place of its own.
+
+## M13, rule packs without an editor of texts (2026-12-31)
+
+At list prices, for the window of `pipeline_metrics.py` from 10:05 UTC on 2026-12-31 to the preparation of v1.6.0. It also has the release of v1.5.1, the last 13 recorded scenes and the entry of the backlog.
+
+| Group | Agents | Dollars | Active minutes | Note |
+|---|---:|---:|---:|---|
+| Gate review (Opus) | 6 | 2.1 | 6 | GR51, 14 findings, none refuted, recorded as 12 |
+| The orchestrator | 1 | 11.5 | 94 | |
+| Total | 8 | 14 | 101 | cache write 54%, cache read 24%, output 22%; one more agent (Haiku) read a page |
+
+- **4280 of 4281 scenes replay whole (v1.5.1: 4272 of 4286).** The last differs by decision.
+- **The lines of `#[test]` went from 5729 to 5734, and `#[ignore` stayed at 4.** The tests of the page went to 472, and CI now runs all of them; before, it ran a list of names.
+- **The editor stood on the developer's site only until the end of the milestone.** The plan did not ask where a player would find it.

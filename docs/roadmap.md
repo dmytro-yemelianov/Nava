@@ -73,6 +73,7 @@ The initial counts above are historical. The checked-in parity summary has chang
 | v1.4.0 | M11 what agents met in play ([PR #112](https://github.com/dmytro-yemelianov/NetHackED/pull/112)): eight games played by agents through the MCP server and the repairs after them; Ukrainian names in the right case, and read in wishes, genocide and polymorph; a pack's `starting_items` given again; `nethacked-jsonrpc` removed; the page's program built for size, 11.7 MB. Parity stays 540 ✅ of 544. |
 | v1.5.0 | M12 the comfort rules ([PR #115](https://github.com/dmytro-yemelianov/NetHackED/pull/115)): a rule pack with the command `explore`, boulders pushed by a count, gold taken at a journey's end and a journey to nowhere free of cost; off in the original rules; saves and scores of its own; eight games replayed by agents and the repairs after them. Parity stays 540 ✅ of 544. |
 | v1.5.1 | The recorded scenes that differed from C ([PR #118](https://github.com/dmytro-yemelianov/NetHackED/pull/118)): 38 of 39 are whole, 4272 of 4286 in all; five findings (F263 to F267). Parity stays 540 ✅ of 544. |
+| v1.6.0 | M13 rule packs without an editor of texts ([PR #144](https://github.com/dmytro-yemelianov/NetHackED/pull/144)): a form for every number and switch of `mechanics.toml`, four packs more, the editor on the main site and its packs on the start screen; the last recorded scenes ([PR #120](https://github.com/dmytro-yemelianov/NetHackED/pull/120)), 4280 of 4281 whole. Parity stays 540 ✅ of 544. |
 
 ## Milestones
 

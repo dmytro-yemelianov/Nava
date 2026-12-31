@@ -24,6 +24,18 @@ globalThis.window = { addEventListener() {}, innerWidth: 800, innerHeight: 600 }
 globalThis.location = { search: '' };
 const stored = new Map();
 globalThis.localStorage = { getItem: (k) => stored.get(k) ?? null, setItem: (k, v) => stored.set(k, v) };
+// The part of IndexedDB that the store uses, over `kept`.
+const kept = [];
+const asked = (result) => { const r = { result }; queueMicrotask(() => r.onsuccess?.()); return r; };
+globalThis.indexedDB = {
+  open: () => asked({
+    transaction: () => {
+      const t = { objectStore: () => ({ getAll: () => ({ result: kept }), get: (k) => ({ result: kept.find((r) => r.key === k) }) }) };
+      queueMicrotask(() => t.oncomplete());
+      return t;
+    },
+  }),
+};
 const index = [{ id: 'comfort', title: 'Comfort', file: 'comfort.nhpack' }, { id: 'other', title: 'Other', file: 'other.nhpack' }];
 let down = false;
 globalThis.fetch = async (url) => ({
@@ -33,13 +45,13 @@ globalThis.fetch = async (url) => ({
   arrayBuffer: async () => new TextEncoder().encode(url.split('/').pop()).buffer,
 });
 
-const { listPacksBuilt, nextRules, packBytes, rulesChosen, rulesWords } = await import('./start.js');
+const { listRules, nextRules, packBytes, rulesChosen, rulesId, rulesWords } = await import('./start.js');
 const { STR } = await import('./strings.js');
 const { keepScore, readRecord } = await import('./records.js');
 
 test('the original is chosen first, and the packs follow in turn with their names', async () => {
   assert.equal(rulesWords(STR), null); // nothing to choose before the list is there
-  await listPacksBuilt();
+  await listRules();
   assert.equal(rulesChosen(), '');
   assert.equal(rulesWords(STR).name, 'the original');
   assert.equal(await packBytes(), null);
@@ -53,6 +65,23 @@ test('the original is chosen first, and the packs follow in turn with their name
   assert.equal(new TextDecoder().decode(await packBytes()), 'other.nhpack');
   nextRules();
   assert.equal(rulesChosen(), '');
+});
+
+test("a player's own packs follow, of each id the last saved, by the title it has", async () => {
+  const own = (n, id, title, saved) => ({ key: `stored:sha256:${n}`, id, version: '0.1.0', title, hash: `sha256:${n}`, bytes: new Uint8Array([n]), saved });
+  kept.push(own(1, 'mine', 'Mine, old', 10), own(2, 'mine', 'Mine', 20), own(3, 'long', 'L'.repeat(60), 5));
+  await listRules();
+  for (let i = 0; i < 3; i += 1) nextRules();
+  assert.equal(rulesChosen(), 'stored:sha256:2');
+  assert.equal(rulesId(), 'mine');
+  assert.deepEqual(rulesWords(STR), { name: 'Mine', note: 'your own pack' });
+  assert.deepEqual([...await packBytes()], [2]);
+  nextRules();
+  assert.equal([...rulesWords(STR).name].length, 32);
+  nextRules();
+  assert.equal(rulesChosen(), '');
+  kept.length = 0;
+  await listRules();
 });
 
 test('an error of the server is not kept as the pack', async () => {

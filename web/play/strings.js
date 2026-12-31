@@ -26,6 +26,8 @@ export const STR = {
     handbook: 'Handbook (spoilers)',
     rules: 'Rules',
     original: 'the original',
+    ownPack: 'your own pack',
+    packEditor: 'Rule packs',
     packs: {
       comfort: { name: 'Comfort', note: "less walking by hand: explore ('), boulders by count, journey gold" },
       gentle: { name: 'Gentle', note: 'a first game: patient gods, fewer monsters, short bad effects' },
@@ -82,6 +84,8 @@ export const STR = {
     handbook: 'Довідник (спойлери)',
     rules: 'Правила',
     original: 'оригінальні',
+    ownPack: 'ваш власний набір',
+    packEditor: 'Набори правил',
     packs: {
       comfort: { name: '«Зручна гра»', note: "менше ходьби: досліджувати ('), камені з лічбою, золото в дорозі" },
       gentle: { name: '«Лагідна гра»', note: 'для першої гри: терплячі боги, менше чудовиськ, коротші біди' },
