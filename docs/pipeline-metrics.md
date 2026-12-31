@@ -1038,3 +1038,11 @@ At list prices, for the window of `pipeline_metrics.py` from 10:05 UTC on 2026-1
 - **4280 of 4281 scenes replay whole (v1.5.1: 4272 of 4286).** The last differs by decision.
 - **The lines of `#[test]` went from 5729 to 5734, and `#[ignore` stayed at 4.** The tests of the page went to 472, and CI now runs all of them; before, it ran a list of names.
 - **The editor stood on the developer's site only until the end of the milestone.** The plan did not ask where a player would find it.
+
+## v1.7.0, the pack editor in Ukrainian (2026-12-31)
+
+At list prices, for the window of `pipeline_metrics.py` from 11:50 UTC on 2026-12-31 to the preparation of v1.7.0. It also has the release of v1.6.0. The orchestrator: $7.7, 148 active minutes of 248. One review (Opus): $0.9, 2 minutes, nine findings, none refuted. Cache write 65%, cache read 17%, output 17%.
+
+- **No rule and no Rust test changed.** The tests of the page went from 472 to 484.
+- **The review found a broken label that every test had passed:** the test of the Delete button looked for its id and not for its word.
+- **The pull request stood green and open:** the script that merges had stopped waiting after 80 minutes, and its exit was hidden by a pipe.
