@@ -1,4 +1,5 @@
-//! A screen of the handbook as lines of dressed text, and how it is put on the terminal.
+//! A screen of the handbook or of the pack editor as lines of dressed text, and how it is put on
+//! the terminal.
 
 use crossterm::{
     cursor::MoveTo,
@@ -12,14 +13,14 @@ use std::io::{self, Write};
 const WIDEST: usize = 100;
 
 /// The columns and rows of a screen on a terminal of `cols` x `rows`.
-pub(super) fn room((cols, rows): (u16, u16)) -> (usize, usize) {
+pub(crate) fn room((cols, rows): (u16, u16)) -> (usize, usize) {
     let cols = usize::from(cols).min(WIDEST);
     (cols.max(20), usize::from(rows).max(6))
 }
 
 /// What a piece of text is, which says how it looks.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(super) enum Look {
+pub(crate) enum Look {
     Plain,
     Title,
     Heading,
@@ -33,20 +34,20 @@ pub(super) enum Look {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(super) struct Piece {
+pub(crate) struct Piece {
     pub text: String,
     pub look: Look,
 }
 
-pub(super) fn piece(text: impl Into<String>, look: Look) -> Piece {
+pub(crate) fn piece(text: impl Into<String>, look: Look) -> Piece {
     let text = text.into();
     Piece { text, look }
 }
 
-pub(super) type Line = Vec<Piece>;
+pub(crate) type Line = Vec<Piece>;
 
 /// `text` cut to `cols`, with `…` for what is left out.
-pub(super) fn cut(text: &str, cols: usize) -> String {
+pub(crate) fn cut(text: &str, cols: usize) -> String {
     match text.chars().count() > cols {
         true => {
             let kept: String = text.chars().take(cols.saturating_sub(1)).collect();
@@ -57,7 +58,7 @@ pub(super) fn cut(text: &str, cols: usize) -> String {
 }
 
 /// `text` in lines of at most `cols`, broken at spaces.
-pub(super) fn wrapped(text: &str, cols: usize) -> Vec<String> {
+pub(crate) fn wrapped(text: &str, cols: usize) -> Vec<String> {
     let cells: Vec<(char, ())> = text.chars().map(|c| (c, ())).collect();
     let line = |cells: &[(char, ())]| cells.iter().map(|(c, ())| c).collect();
     broken(&cells, cols).into_iter().map(line).collect()
@@ -65,7 +66,7 @@ pub(super) fn wrapped(text: &str, cols: usize) -> Vec<String> {
 
 /// `cells` in lines of at most `cols`: broken at a space, which is left out, or inside a
 /// word longer than a line.
-pub(super) fn broken<T>(cells: &[(char, T)], cols: usize) -> Vec<&[(char, T)]> {
+pub(crate) fn broken<T>(cells: &[(char, T)], cols: usize) -> Vec<&[(char, T)]> {
     let mut lines = Vec::new();
     let mut rest = cells;
     while rest.len() > cols {
@@ -84,7 +85,7 @@ pub(super) fn broken<T>(cells: &[(char, T)], cols: usize) -> Vec<&[(char, T)]> {
 
 /// The lines of a screen, from the top, and the cursor of a line being typed.
 #[derive(Debug, Default)]
-pub(super) struct Frame {
+pub(crate) struct Frame {
     pub lines: Vec<Line>,
     pub cursor: Option<(usize, usize)>,
 }
@@ -159,13 +160,13 @@ impl Frame {
     }
 }
 
-pub(super) fn clear(out: &mut impl Write) -> io::Result<()> {
+pub(crate) fn clear(out: &mut impl Write) -> io::Result<()> {
     queue!(out, Clear(ClearType::All))?;
     out.flush()
 }
 
 /// The first row shown so that row `at` of `len` is among the `rows` seen from `top`.
-pub(super) fn scrolled(top: usize, at: usize, rows: usize, len: usize) -> usize {
+pub(crate) fn scrolled(top: usize, at: usize, rows: usize, len: usize) -> usize {
     let least = (at + 1).saturating_sub(rows);
     top.clamp(least, at.max(least))
         .min(len.saturating_sub(rows))

@@ -1,14 +1,18 @@
 //! Rule pack library, parser, patch merger, validator, and pack format for Nava.
 
+pub mod check;
 pub mod files;
 pub mod format;
 pub mod install;
 pub mod merge;
 pub mod nhpack;
+#[cfg(feature = "schema")]
+pub mod schema;
 pub mod simulate;
 pub mod species;
 pub mod validate;
 
+pub use check::check_files;
 pub use files::{parse_pack_files, read_pack_files_from_dir, vanilla_pack_files, PackFiles};
 pub use format::{
     read_pack_dir, ItemPatch, ItemsToml, MonsterPatch, MonstersToml, PackDir, PackToml, RolePatch,

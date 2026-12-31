@@ -1,7 +1,7 @@
 //! What a calculator asks, a line for each field.
 
-use super::frame::{cut, piece, scrolled, wrapped, Frame, Line, Look};
 use super::{Calculator, Go};
+use crate::frame::{cut, piece, scrolled, wrapped, Frame, Line, Look};
 use crossterm::event::{KeyCode, KeyEvent};
 use nava_i18n::{t, Locale, Messages};
 use serde_json::Value as Json;

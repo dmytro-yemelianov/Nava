@@ -1,7 +1,7 @@
 //! A page of the handbook, or a calculator's answer: its lines, and the way from link to link.
 
-use super::frame::{broken, piece, wrapped, Frame, Line, Look};
 use super::Go;
+use crate::frame::{broken, piece, wrapped, Frame, Line, Look};
 use crate::render::color_for;
 use crossterm::event::{KeyCode, KeyEvent};
 use nava_handbook::book::{Page, Part, Section, Target, Words};

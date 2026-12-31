@@ -74,6 +74,7 @@ graph TD
     agent --> mcp
     data --> pack[nava-pack<br/>rule pack format and CLI]
     pack --> mcp
+    pack --> tui
     sim --> handbook[nava-handbook<br/>the handbook's data]
     handbook --> tui
     sim --> replay[nava-replay<br/>the replay of C traces, tests only]
@@ -349,6 +350,7 @@ The [formal mechanics spec](formal-mechanics-spec.md#known-divergences-from-neth
 | Web | [nava-wasm](../crates/nava-wasm/src/lib.rs) + [web/index.html](../web/index.html), [web/play/](../web/play/) | `wasm-bindgen` API for stepping, rendering and observations; built with `wasm-pack` (see the README) |
 | MCP (stdio, HTTP) | [nava-mcp](../crates/nava-mcp/src/lib.rs) | The player's seat: commands, questions and what the hero knows |
 | Handbook (spoilers) | [web/handbook/](../web/handbook/), [resources.rs](../crates/nava-mcp/src/resources.rs) | A page and MCP resources over the same generated data; the terminal shows the same pages, made by [nava_handbook::book](../crates/nava-handbook/src/book/) ([F2](../crates/nava-tui/src/handbook/)) |
+| Rule packs | [web/js/](../web/js/), [packs/](../crates/nava-tui/src/packs/) | The editor of the page and that of the terminal (F3); the words and the rules of the messages are the page's, copied to `crates/nava-tui/data/pack-words.json` by [pack-words.mjs](../scripts/pack-words.mjs) |
 | Bones server | [bones/](../crates/nava-agent/src/bones/) | Shares bones between players over HTTP; limits in §6.2 |
 | Benchmark / demo | [benchmark.rs](../crates/nava-agent/src/bin/benchmark.rs), [arena.rs](../crates/nava-agent/src/arena.rs) | Fixed tournament of 4 policies (§5.1) |
 

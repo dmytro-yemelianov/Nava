@@ -1,7 +1,7 @@
 //! The list of the handbook: what is typed is searched for, in either language.
 
-use super::frame::{cut, piece, scrolled, Frame, Line, Look};
 use super::{book, Calculator, Go};
+use crate::frame::{cut, piece, scrolled, Frame, Line, Look};
 use crossterm::event::{KeyCode, KeyEvent};
 use nava_handbook::book::{Entry, Kind, Target, Words};
 use nava_i18n::{t, Locale};

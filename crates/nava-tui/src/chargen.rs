@@ -3,6 +3,7 @@
 
 use crate::keys::map_ukrainian_key;
 use crate::modals::show_page;
+use crate::packs::{self, Chosen};
 use crate::render::screen_offsets;
 use crossterm::{
     cursor::MoveTo,
@@ -11,9 +12,12 @@ use crossterm::{
     style::{Color, Print, ResetColor, SetForegroundColor},
     terminal::{Clear, ClearType},
 };
+use nava_agent::datadir::scores_dir;
 use nava_agent::{Chooser, ChooserLine, ChooserStep, ChooserView};
+use nava_data::ruleset::{Ruleset, RulesetRef};
 use nava_i18n::{Locale, Messages};
 use std::io::{self, Stdout, Write};
+use std::sync::Arc;
 
 /// The rows of a window of the menu under its title and blank line, over its footer.
 const PAGE: usize = 20;
@@ -56,6 +60,8 @@ fn draw(stdout: &mut Stdout, lines: &[String]) -> io::Result<()> {
 
 /// F2 among the chooser's characters: one no question asks for.
 const HANDBOOK: char = '\u{f002}';
+/// F3 there.
+const PACKS: char = '\u{f003}';
 
 /// The character of a key event, as the chooser reads it: Enter is `\n`, Escape `\x1b`.
 /// Ctrl+C and Ctrl+D leave, as Escape does.
@@ -67,6 +73,7 @@ pub(crate) fn char_of(key: KeyEvent) -> Option<char> {
         KeyCode::Enter => Some('\n'),
         KeyCode::Esc => Some('\x1b'),
         KeyCode::F(2) => Some(HANDBOOK),
+        KeyCode::F(3) => Some(PACKS),
         _ => None,
     }
 }
@@ -133,21 +140,51 @@ fn ask_fruit(stdout: &mut Stdout, chooser: &mut Chooser, locale: Locale) -> io::
 }
 
 /// What the start offers beside the character: the explore mode, which `!` turns, and the
-/// list of scores, which `#` opens.
+/// list of scores, which `#` opens; and the rules of the game, which F3 chooses.
 pub(crate) struct StartScreen {
     pub explore: bool,
-    pub scores: Vec<String>,
+    pub rules: (Arc<Ruleset>, RulesetRef),
+    scores: Vec<String>,
 }
 
 impl StartScreen {
-    fn footer(&self, fruit: &str, locale: Locale) -> [String; 5] {
+    pub fn new(explore: bool, rules: (Arc<Ruleset>, RulesetRef), locale: Locale) -> StartScreen {
+        // each pack has scores of its own
+        let dir = scores_dir(&crate::saves::data_dir(), &rules.1);
+        StartScreen {
+            explore,
+            rules,
+            scores: crate::endgame::score_lines(&dir, locale),
+        }
+    }
+
+    fn footer(&self, fruit: &str, locale: Locale) -> [String; 6] {
+        let rules = packs::name(&self.rules.0, locale);
         [
             String::new(),
             Messages::chooser_fruit(fruit, locale),
             Messages::chooser_explore(self.explore, locale),
             Messages::chooser_scores(locale).into(),
             Messages::chooser_handbook(locale).into(),
+            Messages::chooser_packs(rules.as_deref(), locale),
         ]
+    }
+
+    /// F3: the rule packs; the one she chooses there is played.
+    fn choose_rules(&mut self, stdout: &mut Stdout, locale: Locale) -> io::Result<()> {
+        let rules = match packs::open(stdout, locale)? {
+            None => return Ok(()),
+            Some(Chosen::Original) => (Ruleset::vanilla(), RulesetRef::vanilla()),
+            Some(Chosen::Pack(path)) => match nava_pack::load_path(&path) {
+                Ok(rules) => rules,
+                Err(e) => {
+                    let why = [format!("{}: {e}", path.display())];
+                    return show_page(stdout, &why, Messages::more_label(locale));
+                }
+            },
+        };
+        *self = StartScreen::new(self.explore, rules, locale);
+        Ok(())
     }
 
     /// `#`: the list, in windows as long as the screen.
@@ -189,6 +226,10 @@ pub(crate) fn choose(
         }
         if key == HANDBOOK {
             crate::handbook::open(stdout, "", locale)?;
+            continue;
+        }
+        if key == PACKS {
+            screen.choose_rules(stdout, locale)?;
             continue;
         }
         if key == '#' {

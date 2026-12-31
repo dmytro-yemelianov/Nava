@@ -5,13 +5,13 @@
 mod answers;
 mod calc;
 mod form;
-mod frame;
+
 mod list;
 mod reader;
 
+use crate::frame::{self, Frame};
 use crossterm::event::{Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
 use form::Form;
-use frame::Frame;
 use list::List;
 use nava_handbook::book::{Book, Target};
 use nava_i18n::Locale;

@@ -814,8 +814,11 @@ dependencies = [
  "nava-pack",
  "nava-sim",
  "nava-types",
+ "regex-lite",
  "serde_json",
  "signal-hook",
+ "toml",
+ "toml_edit",
 ]
 
 [[package]]

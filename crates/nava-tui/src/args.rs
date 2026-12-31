@@ -23,6 +23,8 @@ pub struct TuiArgs {
     pub scores: Option<Vec<String>>,
     /// `--handbook`, with the words to search for after it: no game starts.
     pub handbook: Option<Vec<String>>,
+    /// `--packs`: the rule packs first, to choose the rules of the game and to edit them.
+    pub packs: bool,
 }
 
 /// The login name, which C takes for hers when `-u` gives none.
@@ -69,6 +71,7 @@ struct Switches {
     dev: bool,
     explore: bool,
     no_motion: bool,
+    packs: bool,
 }
 
 impl Switches {
@@ -85,6 +88,7 @@ impl Switches {
         match flag {
             "--dev" => self.dev = true,
             "-X" => self.explore = true,
+            "--packs" => self.packs = true,
             // no brief effect is drawn over the map
             "--no-motion" => self.no_motion = true,
             _ => return false,
@@ -170,6 +174,7 @@ pub fn parse_args(args: &[String]) -> Result<TuiArgs, String> {
         no_motion: switches.no_motion,
         scores,
         handbook,
+        packs: switches.packs,
     })
 }
 
@@ -256,6 +261,13 @@ mod tests {
         assert_eq!(of(&long), Some("-v Bo".into()));
         assert_eq!(parse(&long).name, "Ann");
         assert_eq!(of(&["nava", "--seed", "3"]), None);
+    }
+
+    #[test]
+    fn the_rule_packs_are_asked_for() {
+        let parse = |line: &[&str]| parse_args(&s(line)).unwrap();
+        assert!(!parse(&["nava"]).packs);
+        assert!(parse(&["nava", "--packs", "--uk"]).packs);
     }
 
     #[test]

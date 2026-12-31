@@ -238,6 +238,8 @@ nava-tui --pack hard-mode                    # play an installed pack by id (or 
 cargo run --bin nava
 # Or load a custom rule pack (.nhpack or directory)
 cargo run --bin nava -- --pack packs/examples/hard-mode
+# Or choose or make one in the terminal (also F3 on the start screen)
+cargo run --bin nava -- --packs
 ```
 * Asks for role, race, gender and alignment upon boot, as C does. The name is the login name or `-u`, which takes C's suffixes (`-u Ann-Wiz-Elf`).
 * Standard NetHack keyboard controls: Vi-keys, arrows, `o` (open), `c` (close), `Ctrl+D` (kick), `z` (zap wand), `Z` (cast), `+` (spell list), `E` (engrave), `M-t` (turn the undead), `M-j` (jump), `M-d` (dip), `M-m` (`#monster`), `M-R` (`#ride`), `,` (pick up), `p` (pay shopkeeper), `P` (put on a ring or an amulet), `M-p` (pray), `M-o` (sacrifice), `M-c` (chat), `e` (eat, the floor first), `M-i` (`#invoke`), `M-g` (`#genocided`), `#terrain`, `_` (travel), a capital walk key (run that way), `S` (save and quit), `d` (drop), `w` (wield), `<` (ascend), `>` (descend), `.` (wait), `Esc` (quit), `q` (quaff), `a` (apply), `r` (read), `M-l` (loot a box).

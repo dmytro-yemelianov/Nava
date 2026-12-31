@@ -8,10 +8,10 @@ use std::sync::Arc;
 mod skeleton;
 
 use clap::{Parser, Subcommand};
-use nava_data::ruleset::{MechanicsSection, Ruleset, RulesetRef};
+use nava_data::ruleset::{Ruleset, RulesetRef};
 use nava_pack::{
     build, diff, load_nhpack, read_pack_dir, resolve, run_simulation, validate, write_nhpack,
-    ItemsToml, MonstersToml, PackError, PackToml, RolesToml,
+    PackError,
 };
 
 #[derive(Parser)]
@@ -470,16 +470,7 @@ description = "A custom Nava rule pack"
                     return ExitCode::FAILURE;
                 }
 
-                use schemars::schema_for;
-                let files = [
-                    ("pack.schema.json", schema_for!(PackToml)),
-                    ("monsters.schema.json", schema_for!(MonstersToml)),
-                    ("items.schema.json", schema_for!(ItemsToml)),
-                    ("roles.schema.json", schema_for!(RolesToml)),
-                    ("mechanics.schema.json", schema_for!(MechanicsSection)),
-                ];
-
-                for (name, schema) in files {
+                for (name, schema) in nava_pack::schema::schemas() {
                     let content = match serde_json::to_string_pretty(&schema) {
                         Ok(c) => c,
                         Err(e) => {

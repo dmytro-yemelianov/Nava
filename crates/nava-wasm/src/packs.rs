@@ -5,9 +5,8 @@ use std::sync::Arc;
 use nava_data::choice::Pick;
 use nava_data::ruleset::{Ruleset, RulesetRef};
 use nava_pack::{
-    build_from_files, diff, load_nhpack_bytes, nhpack_to_bytes, parse_pack_files, resolve,
-    ruleset_hash, validate, vanilla_pack_files, NhPack, PackError, PackFiles, Report,
-    PACK_FORMAT_VERSION,
+    build_from_files, check_files, diff, load_nhpack_bytes, nhpack_to_bytes, ruleset_hash,
+    vanilla_pack_files, NhPack, PackError, PackFiles, Report, PACK_FORMAT_VERSION,
 };
 use wasm_bindgen::prelude::*;
 
@@ -103,23 +102,7 @@ pub fn report_for_files_impl(files_json: &str) -> String {
             errors: vec![diag("files", &msg)],
             warnings: vec![],
         },
-        Ok(files) => {
-            match parse_pack_files(&files).and_then(|pd| resolve(&pd, &Ruleset::vanilla())) {
-                Err(PackError::Resolve(d)) => Report {
-                    errors: vec![d],
-                    warnings: vec![],
-                },
-                Err(e) => Report {
-                    errors: vec![diag("pack", &e.to_string())],
-                    warnings: vec![],
-                },
-                Ok(rs) => match build_from_files(&files) {
-                    Ok((_, r)) => r,
-                    Err(PackError::Invalid(r)) => r,
-                    Err(_) => validate(&rs),
-                },
-            }
-        }
+        Ok(files) => check_files(&files),
     };
     serde_json::to_string(&report).expect("report json")
 }

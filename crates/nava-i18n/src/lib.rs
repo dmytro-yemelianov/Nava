@@ -41,12 +41,14 @@ pub use religion::glow::{AltarWater, GlowingRing, HeroGlow};
 pub use religion::offering::{OfferLine, Rite, Turning};
 pub use religion::prayer::{Contentment, PrayerLine, ProgressGift};
 pub use religion::wrath::{EngulferStruck, WrathLine};
+pub use rule_packs::PackLine;
 pub mod objnam;
 mod pager;
 pub mod quest;
 pub mod reading; // a typed Ukrainian name as C's English
 mod religion;
 pub mod role_choice;
+mod rule_packs;
 pub mod stairs;
 mod standing;
 mod status;
