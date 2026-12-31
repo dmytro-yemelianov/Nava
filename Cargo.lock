@@ -770,7 +770,7 @@ dependencies = [
 [[package]]
 name = "nava-scene"
 version = "0.9.0"
-source = "git+https://github.com/dmytro-yemelianov/nava-view.git?tag=scene-v9.8#505da707c902d129a8eed0ab817135102d8b89f4"
+source = "git+https://github.com/dmytro-yemelianov/nava-view.git?tag=scene-v9.9#79bf05dec72b259e9ff7f1c8f6b0a7b159bf3708"
 dependencies = [
  "serde",
 ]
