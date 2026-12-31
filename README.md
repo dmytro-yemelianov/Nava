@@ -11,7 +11,9 @@ NetHackED is a Rust reimplementation of **NetHack** 5.0.1 (derived from its sour
 ![NetHackED in the browser](docs/images/play-pixel.png)
 
 
-**Version 1.6.0.** Of 544 player-visible NetHack 5.0 features audited against the C source, 540 work as in C and 4 are left out by decision. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md). This is an independent port: a difference that no test or trace has met can still be in it.
+**Version 1.7.0.** Of 544 player-visible NetHack 5.0 features audited against the C source, 540 work as in C and 4 are left out by decision. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md). This is an independent port: a difference that no test or trace has met can still be in it.
+
+**Version 1.7.0.** The [pack editor](https://nethacked.yemelianov.dev/packs.html?lang=uk) speaks Ukrainian: its words, the descriptions of the 38 numbers and switches, what it says of a mistake, and the names of monsters, items and roles. A link in its header changes the language.
 
 **Version 1.6.0 (M13, rule packs without an editor of texts).** Make rules of your own in the browser: the [pack editor](https://nethacked.yemelianov.dev/packs.html) has a form for the 38 numbers and switches of the game's mechanics, with the original's value beside each, and a pack saved there is chosen on the start screen of the page. Four packs more are ready: Gentle, Treasure Hunt, Crowded Dungeon and Lean Times. The original rules stay the default and their mechanics did not change. Of 4281 scenes recorded from the original C, 4280 replay whole; the last differs by decision.
 

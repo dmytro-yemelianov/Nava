@@ -2,7 +2,7 @@
 
 Nothing is in flight. The next work is chosen from the backlog.
 
-Latest release: [v1.6.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.6.0), M13 rule packs without an editor of texts ([plan](superpowers/plans/2026-12-31-m13-packs.md), reviewed as GR51), the pack editor on the main site, and the last recorded scenes. 4280 of 4281 replay whole; `bf-statue` differs by decision ([F231](findings.md)).
+Latest release: [v1.7.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.7.0), the pack editor in Ukrainian ([PR #148](https://github.com/dmytro-yemelianov/NetHackED/pull/148)). Of 4281 recorded scenes 4280 replay whole; `bf-statue` differs by decision ([F231](findings.md)).
 
 ## Open, for later milestones
 
