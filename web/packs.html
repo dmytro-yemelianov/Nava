@@ -8,38 +8,39 @@
 </head>
 <body class="packs-page">
   <header class="packs-header">
-    <a href="index.html">← Play</a>
-    <h1>Rule packs</h1>
+    <a id="play-link" href="index.html" data-t="play">← Play</a>
+    <h1 data-t="heading">Rule packs</h1>
     <nav class="project-links" aria-label="Project links">
-      <a href="https://yemelianov.dev/">Portfolio</a>
-      <a href="https://github.com/dmytro-yemelianov/NetHackED">Source</a>
+      <a id="other-language" href="packs.html?lang=uk" data-t="other">Українською</a>
+      <a href="https://yemelianov.dev/" data-t="portfolio">Portfolio</a>
+      <a href="https://github.com/dmytro-yemelianov/NetHackED" data-t="source">Source</a>
     </nav>
   </header>
   <main class="packs-layout">
     <aside class="packs-sidebar">
       <ul id="pack-list" class="pack-list"></ul>
-      <button id="new-from-vanilla">+ New from vanilla</button>
-      <label class="upload">Upload .nhpack
+      <button id="new-from-vanilla" data-t="new">+ New from vanilla</button>
+      <label class="upload"><span data-t="uploadPack">Upload .nhpack</span>
         <input id="upload-nhpack" type="file" accept=".nhpack,.nrpack,application/json">
       </label>
-      <label class="upload">Upload pack files
+      <label class="upload"><span data-t="uploadFiles">Upload pack files</span>
         <input id="upload-files" type="file" accept=".toml" multiple>
       </label>
-      <label class="upload">Upload pack folder
+      <label class="upload"><span data-t="uploadFolder">Upload pack folder</span>
         <input id="upload-folder" type="file" webkitdirectory>
       </label>
-      <div id="drop-zone" class="drop-zone">Drop .nhpack or .toml files here</div>
+      <div id="drop-zone" class="drop-zone" data-t="drop">Drop .nhpack or .toml files here</div>
       <p id="pack-error" class="pack-error" role="alert"></p>
     </aside>
     <section class="packs-main">
       <nav class="tabs" role="tablist">
-        <button data-tab="overview" class="active">Overview</button>
-        <button data-tab="monsters">Monsters</button>
-        <button data-tab="items">Items</button>
-        <button data-tab="roles">Roles</button>
-        <button data-tab="diff">Diff vs vanilla</button>
-        <button data-tab="diagnostics">Diagnostics</button>
-        <button data-tab="edit" id="edit-tab-btn">Edit</button>
+        <button data-tab="overview" data-t="overview" class="active">Overview</button>
+        <button data-tab="monsters" data-t="monsters">Monsters</button>
+        <button data-tab="items" data-t="items">Items</button>
+        <button data-tab="roles" data-t="roles">Roles</button>
+        <button data-tab="diff" data-t="diff">Diff vs vanilla</button>
+        <button data-tab="diagnostics" data-t="diagnostics">Diagnostics</button>
+        <button data-tab="edit" data-t="edit" id="edit-tab-btn">Edit</button>
       </nav>
       <div id="tab-overview" class="tab-panel"></div>
       <div id="tab-monsters" class="tab-panel" hidden></div>

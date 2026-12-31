@@ -487,7 +487,10 @@ body.crt-mode .viewport::after {
 .pack-list button { width: 100%; text-align: left; padding: .4rem .5rem; }
 .pack-list button.active { outline: 2px solid currentColor; }
 .badge { font-size: .7rem; opacity: .7; margin-left: .35rem; }
-.upload { display: block; margin: .4rem 0; font-size: .9rem; }
+.upload { position: relative; display: block; width: fit-content; margin: .4rem 0; padding: .35rem .75rem; font-size: .85rem; cursor: pointer; color: var(--text-cyan); border: 1px solid var(--border-color); border-radius: 4px; }
+/* the browser words its own button in its own language: the label is the button */
+.upload input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.upload:hover, .upload:focus-within { outline: 1px solid var(--text-cyan); }
 .drop-zone { border: 1px dashed currentColor; padding: 1rem; text-align: center; opacity: .7; margin-top: .5rem; }
 .drop-zone.over { opacity: 1; }
 .pack-error { color: #ff6b6b; white-space: pre-wrap; }
@@ -527,6 +530,7 @@ fieldset.mechanics { margin: 0 0 1rem; overflow-x: auto; border: 1px solid var(-
   .mechanics td { border: 0; }
   .mechanics tr { border-bottom: 1px solid rgba(127,127,127,.25); }
   .mechanics .original::before { content: 'original: '; }
+  html[lang=uk] .mechanics .original::before { content: 'в оригіналі: '; }
 }
 .mechanics [data-error] { display: block; }
 .notice { color: var(--text-yellow); }
