@@ -28,17 +28,17 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 
 ENUMS = {
-    "Command": "crates/nethacked-agent/src/command/kinds.rs",
-    "PromptKind": "crates/nethacked-agent/src/command/prompt.rs",
-    "Answer": "crates/nethacked-agent/src/command/prompt.rs",
-    "ActionAst": "crates/nethacked-core/src/ast.rs",
+    "Command": "crates/nava-agent/src/command/kinds.rs",
+    "PromptKind": "crates/nava-agent/src/command/prompt.rs",
+    "Answer": "crates/nava-agent/src/command/prompt.rs",
+    "ActionAst": "crates/nava-core/src/ast.rs",
 }
 ENUM_ORDER = ["Command", "PromptKind", "Answer", "ActionAst"]
 SKIP_DIRS = {"target", "node_modules", ".git", "__pycache__"}
 SRC_SUFFIXES = {".rs", ".js", ".mjs", ".html", ".inc"}
-FRONTEND_CRATES = ("nethacked-agent", "nethacked-mcp", "nethacked-tui", "nethacked-wasm")
-STRING_FILES = ("nethacked-wasm/src/", "nethacked-agent/src/step_names.rs",
-                "nethacked-agent/src/session.rs")
+FRONTEND_CRATES = ("nava-agent", "nava-mcp", "nava-tui", "nava-wasm")
+STRING_FILES = ("nava-wasm/src/", "nava-agent/src/step_names.rs",
+                "nava-agent/src/session.rs")
 GROUP_CAP = 12
 FN_RE = re.compile(r"^(\s*)(?:(?:pub(?:\([^)]*\))?|const|async|unsafe|extern\s+\"[^\"]*\")\s+)*fn\s+(\w+)")
 JS_FN_RE = re.compile(r"^(\s*)(?:(?:async\s+)?function\s+(\w+)|(?:const|let|var)\s+(\w+)\s*=\s*(?:async\s*)?(?:function|\([^)]*\)\s*=>)"
@@ -119,7 +119,7 @@ def group_of(rel):
         return "web"
     parts = rel.split("/")
     crate = parts[1] if len(parts) > 1 else ""
-    if crate == "nethacked-agent":
+    if crate == "nava-agent":
         base = parts[-1]
         if base == "keymap.rs":
             return "agent: keymap"
@@ -130,11 +130,11 @@ def group_of(rel):
             if base == g + ".rs":
                 return "agent: " + g
         return "agent: other"
-    if crate == "nethacked-sim":
+    if crate == "nava-sim":
         return "sim"
-    if crate == "nethacked-tui":
+    if crate == "nava-tui":
         return "tui"
-    if crate == "nethacked-wasm":
+    if crate == "nava-wasm":
         return "wasm"
     return "other: " + crate
 
@@ -223,7 +223,7 @@ def collect(tree, variants):
                     v = by.get((m.group(1), m.group(2)))
                     if v and relevant(v.enum, rel) and not (rel == ENUMS[v.enum] and n == v.line):
                         v.refs.append((rel, n, "use", text.strip()))
-            if rel.endswith("nethacked-agent/src/keymap.rs"):
+            if rel.endswith("nava-agent/src/keymap.rs"):
                 m = KEYMAP_ROW_RE.match(text)
                 if m and m.group(2) in {v.name for v in variants["Command"]}:
                     by[("Command", m.group(2))].refs.append((rel, n, "keymap", text.strip()))
@@ -249,7 +249,7 @@ def collect(tree, variants):
 
 def load_keys(tree):
     """name -> [key shown] from the generated EXT_COMMANDS, with the file:line of the row."""
-    rel = "crates/nethacked-data/src/generated/commands.rs"
+    rel = "crates/nava-data/src/generated/commands.rs"
     out = {}
     for i, l in enumerate(tree.files.get(rel, []), 1):
         m = EXT_ROW_RE.search(l)
@@ -325,7 +325,7 @@ def agent_fn_defs(tree):
     skip = ("keymap.rs", "session.rs", "mcp.rs")
     out = {}
     for rel in sorted(tree.files):
-        if not rel.startswith("crates/nethacked-agent/src/") or "/bin/" in rel or rel.endswith(skip):
+        if not rel.startswith("crates/nava-agent/src/") or "/bin/" in rel or rel.endswith(skip):
             continue
         for i, _, name in tree.fn_starts(rel):
             out.setdefault(name, []).append((rel, i))
@@ -354,7 +354,7 @@ def find_arm(tree, name):
     """[(rel, line, [(n, text)] arm body lines)] of the `Command::name` match arms."""
     found = []
     for rel in sorted(tree.files):
-        if not rel.startswith("crates/nethacked-agent/src/") or not rel.endswith(".rs") or rel.endswith("keymap.rs"):
+        if not rel.startswith("crates/nava-agent/src/") or not rel.endswith(".rs") or rel.endswith("keymap.rs"):
             continue
         lines = tree.files[rel]
         for n in tree.live_lines(rel):
@@ -458,7 +458,7 @@ def flow(tree, variants, keys, name, out):
         hs = []
         if v:
             for r in v.refs:
-                if r[0].startswith("crates/nethacked-sim/src/") and "=>" in r[3] and \
+                if r[0].startswith("crates/nava-sim/src/") and "=>" in r[3] and \
                         re.search(r"ActionAst::%s\b[^=]*=>" % a, r[3]):
                     hs.append(r)
         if not hs:
@@ -468,7 +468,7 @@ def flow(tree, variants, keys, name, out):
             fm = re.search(r"self\.(\w+)\(", call)
             where = ""
             if fm:
-                ds = [(rr, ln) for rr in sorted(tree.files) if rr.startswith("crates/nethacked-sim/src/")
+                ds = [(rr, ln) for rr in sorted(tree.files) if rr.startswith("crates/nava-sim/src/")
                       for ln, _, nm in tree.fn_starts(rr) if nm == fm.group(1)]
                 where = "  -> fn %s %s" % (fm.group(1), ", ".join("%s:%d" % d for d in ds[:2]) if ds else "?")
             out.append("7. sim handler  %-16s %s:%d fn %s  %s%s" % (a, r[0], r[1], tree.enclosing_fn(r[0], r[1]),

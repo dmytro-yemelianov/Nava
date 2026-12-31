@@ -8,7 +8,8 @@ export const ROLE = { text: 0, hero: 1, monster: 2, gold: 3, item: 4, stairs: 5,
 // Text the page draws itself (engine messages are localized by the engine).
 export const STR = {
   en: {
-    tagline: 'NetHackED — classic NetHack in Rust and WebAssembly',
+    title: 'Nava',
+    tagline: 'Nava — classic NetHack in Rust and WebAssembly',
     pet: 'Pet',
     fruit: 'Fruit',
     explore: (on) => `Explore mode: ${on ? 'on' : 'off'}`,
@@ -66,7 +67,8 @@ export const STR = {
     recordFail: (e) => `Cannot write record file: ${e}`,
   },
   uk: {
-    tagline: 'NetHackED — класичний NetHack на Rust і WebAssembly',
+    title: 'Нава',
+    tagline: 'Нава — класичний NetHack на Rust і WebAssembly',
     pet: 'Улюбленець',
     fruit: 'Плід',
     explore: (on) => `Режим дослідження: ${on ? 'увімкнено' : 'вимкнено'}`,

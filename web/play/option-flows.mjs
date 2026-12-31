@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 
-const TABLE = new URL('../../crates/nethacked-i18n/data/words/option_names.tbl', import.meta.url);
+const TABLE = new URL('../../crates/nava-i18n/data/words/option_names.tbl', import.meta.url);
 const UK = new Map(fs.readFileSync(TABLE, 'utf8').trim().split('\n').map((l) => l.split('|')));
 
 export function runOptionFlows(t, lang) {
@@ -37,23 +37,23 @@ export function runOptionFlows(t, lang) {
     keys('<Escape>');
     assert.equal(state.mode, 'play');
     assert.ok(JSON.parse(state.session.statusJson(true, false)).lines[1].endsWith(' @'));
-    assert.match(localStorage.getItem('nethacked.options'), /^autopickup$/m);
+    assert.match(localStorage.getItem('nava.options'), /^autopickup$/m);
   });
 
   test(tag('the next game takes the kept options, the drawn ones too'), () => {
-    hero().keepOptions(localStorage.getItem('nethacked.options') ?? '', false);
+    hero().keepOptions(localStorage.getItem('nava.options') ?? '', false);
     keys('O');
     pick('time');
     keys('<Escape>');
     assert.equal(state.showTime, false);
     const c = new wasm.WasmChoice(7n, 'Tester', 'none', lang, '');
-    c.setOptions(localStorage.getItem('nethacked.options'));
+    c.setOptions(localStorage.getItem('nava.options'));
     c.key('y');
     c.key('a');
     const next = c.intoSession();
     assert.equal(next.draws('time'), false);
     assert.ok(JSON.parse(next.statusJson(false, false)).lines[1].endsWith(' @'));
-    localStorage.setItem('nethacked.options', '');
+    localStorage.setItem('nava.options', '');
   });
 
   test(tag('? opens the menu of the help and a stray direction is told'), () => {

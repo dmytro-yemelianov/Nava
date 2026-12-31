@@ -1,9 +1,9 @@
-# Gap audit: Monsters and Combat (NetHack 5.0 C vs NetHackED)
+# Gap audit: Monsters and Combat (NetHack 5.0 C vs Nava)
 
 Limited refresh, 2026-10-07: P01a reconciles 15 rows across three tables. The [obligation register](obligations/2026-10-07-p01a.json) separates implemented subsets, test evidence and remaining gaps; other rows retain their historical audit.
 
-Audited 2026-10-05. C tree: NetHack 5.0.1 (src/, include/; audited against 5.0.0). Rust: `crates/nethacked-*`.
-Paths: `sim/` = `crates/nethacked-sim/src/`, `core/` = `crates/nethacked-core/src/`, `data/` = `crates/nethacked-data/src/`, `types/` = `crates/nethacked-types/src/lib.rs`.
+Audited 2026-10-05. C tree: NetHack 5.0.1 (src/, include/; audited against 5.0.0). Rust: `crates/nava-*`.
+Paths: `sim/` = `crates/nava-sim/src/`, `core/` = `crates/nava-core/src/`, `data/` = `crates/nava-data/src/`, `types/` = `crates/nava-types/src/lib.rs`.
 "Spec div." means the gap is already listed under *Known divergences* in `docs/formal-mechanics-spec.md`.
 
 ## Bestiary count
@@ -11,7 +11,7 @@ Paths: `sim/` = `crates/nethacked-sim/src/`, `core/` = `crates/nethacked-core/sr
 | | Count | Source |
 |---|---|---|
 | C species | **383** | `include/monsters.h` expanded by the C preprocessor (`scripts/extract/c_tables.py`; a plain `grep -c MON(` counts 394, including `#if 0` blocks) |
-| NetHackED archetypes | **383** | `data/nethack-5.0/monsters.toml` → `nethacked-data/src/generated/monsters.rs` (all generated, no hand entries) |
+| Nava archetypes | **383** | `data/nethack-5.0/monsters.toml` → `nava-data/src/generated/monsters.rs` (all generated, no hand entries) |
 | Matching C names | 383 of 383 ("The Norn"/"The Dark One" carry an extra article; a repeated C name becomes its neutral name or "human …") | the generator asserts every C species appears once |
 | Coverage | 100% of the species data. Behaviour is not covered by this: attack side effects, AI and generation rules are tracked in the rows below | |
 
@@ -28,7 +28,7 @@ What each monster does is in the rows below; the counts are generated in the [su
 | 4 | Full AD_* set (50) | include/monattk.h | ✅ PRESENT | types/lib.rs `DamageType`; sim/mhitm_ad.rs `mhitm_adtyping` | Every type that C's bestiary uses has its variant; `AD_SPC1` and `AD_SPC2` are only reserved in C |
 | 5 | Full AT_* set (16) | include/monattk.h | ✅ PRESENT | types/lib.rs `AttackType`; sim/mhitu/mattacku.rs; sim/uhitm/form_body.rs | - |
 | **makemon.c** |||||
-| 6 | Random generation by difficulty (`rndmonst`, `mkclass`) | makemon.c:1652, 1873 | ✅ PRESENT | `nethacked-data/src/generation.rs` `rndmonst_candidates`, `mk_gen_ok`; `sim/makemon/choice.rs` `rndmonst_adj`, `mkclass_aligned`; `sim/makemon/mimic.rs` `set_mimic_sym`; `choice_tests`, `difficulty_tests::species_follow_the_difficulty`; sim/makemon/choice.rs `rndmonst_adj`, `mkclass_aligned`; test `difficulty_tests::species_follow_the_difficulty` | By chance and by class as C: the strict band of difficulty, extinct and genocided ones never, the alignment of the branch, heat and cold, the weaker of a class for a beginner. Mimics take the shape of their place. |
+| 6 | Random generation by difficulty (`rndmonst`, `mkclass`) | makemon.c:1652, 1873 | ✅ PRESENT | `nava-data/src/generation.rs` `rndmonst_candidates`, `mk_gen_ok`; `sim/makemon/choice.rs` `rndmonst_adj`, `mkclass_aligned`; `sim/makemon/mimic.rs` `set_mimic_sym`; `choice_tests`, `difficulty_tests::species_follow_the_difficulty`; sim/makemon/choice.rs `rndmonst_adj`, `mkclass_aligned`; test `difficulty_tests::species_follow_the_difficulty` | By chance and by class as C: the strict band of difficulty, extinct and genocided ones never, the alignment of the branch, heat and cold, the weaker of a class for a beginner. Mimics take the shape of their place. |
 | 7 | Ongoing random spawns over time (1/50 or 1/70 per turn) | allmain.c `makemon(NULL…)` | ✅ PRESENT | `sim/monster_generation.rs` `maybe_generate_rnd_mon`; `sim/makemon/place.rs` `makemon_rnd_goodpos`; `makemon_tests`; `m6c_r1_tests` `the_ritual_replays_as_c_played_it` | A turn brings a monster one time in 70, in 50 in Gehennom and in 25 for a hero who did the invocation or killed the Wizard, anywhere out of her sight, with its company and its things. |
 | 8 | Group generation (G_SGROUP/G_LGROUP, `m_initgrp`) | makemon.c:79 | ✅ PRESENT | `sim/makemon/company.rs` `m_initgrp`; `makemon_tests` `a_low_level_hero_meets_small_packs`; `monster_group_tests` | Jackals come in packs and soldiers in hordes, smaller ones for a beginner; each of them has its own draws and things |
 | 9 | Monster HP `d(lvl,8)` (`newmonhp`) | makemon.c:1012 | ✅ PRESENT | `sim/makemon/hp.rs` `adj_lev`, `newmonhp`, `monhp_per_lvl`; `makemon_tests` `every_species_is_made_as_c_makes_it`; `monster_hp_tests` | Level and hit points are C's: by the difficulty of the place and the hero's level, with golems, Riders, dragons and level 0 on their own. A pack's species with fixed hit points keeps them |

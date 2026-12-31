@@ -90,8 +90,8 @@ class JoinTests(Base):
         self.write("crates/a/src/late.rs", "#[cfg(test)]\nmod t {\n// f.c f\n}\n")
         self.write("crates/a/src/b/tests.rs", "// f.c f\n")
         self.write("crates/a/src/b_tests.rs", "// f.c f\n")
-        self.write("crates/nethacked-sim/src/owner_persistence/x.rs", "// f.c f\n")
-        self.write("crates/nethacked-data/src/generated/y.rs", "// f.c f\n")
+        self.write("crates/nava-sim/src/owner_persistence/x.rs", "// f.c f\n")
+        self.write("crates/nava-data/src/generated/y.rs", "// f.c f\n")
         c_logic.join(idx, self.tmp / "crates")
         fn = idx["functions"][0]
         self.assertEqual(fn["rust_src"], ["a/src/lib.rs", "a/src/other.rs"])

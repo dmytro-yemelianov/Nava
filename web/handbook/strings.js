@@ -4,7 +4,7 @@ import { CALC } from './strings-calc.js';
 
 const WORDS = {
   en: {
-    title: 'NetHackED handbook',
+    title: 'Nava handbook',
     spoiler: 'Spoiler: this page tells what the game leaves you to find out.',
     search: 'Search by name',
     filter: 'Kind',
@@ -115,7 +115,7 @@ const WORDS = {
     },
   },
   uk: {
-    title: 'Довідник NetHackED',
+    title: 'Довідник Нави',
     spoiler: 'Спойлер: тут сказано те, що гра лишає вам з’ясувати самим.',
     search: 'Пошук за назвою',
     filter: 'Вид',

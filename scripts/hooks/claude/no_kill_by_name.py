@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PreToolUse guard for the Bash tool in the NetHackED repo.
+"""PreToolUse guard for the Bash tool in the Nava repo.
 
 Owner's decision (2026-12-13): nobody stops processes by name here. Other lanes
 and the owner's other projects run the same commands (2026-12-12: one

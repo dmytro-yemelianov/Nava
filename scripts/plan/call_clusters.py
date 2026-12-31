@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Remaining port work of NetHackED, derived from the C call graph.
+"""Remaining port work of Nava, derived from the C call graph.
 
 Reads the logic map (data/nethack-5.0/logic-index.json), the roadmap, the parity
 tables and the engine plans (PLANS), and writes docs/parity/call-clusters.md:

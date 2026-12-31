@@ -54,7 +54,7 @@ Rendering:
 | `for (i = 0; i < n; ++i)` | init; `while …`; step at the end and before every `continue` |
 | `do … while (c)` | `loop { …; if !(c) { break; } }` |
 | forward `goto L` | `'L: { … break 'L; … }`. 57 of the 95 gotos in ported functions become this. Backward gotos stay `todo!("goto L")`. |
-| `rn2(x)`, `!rn2(x)`, `rnd`, `rn1`, `d`, `rnl`, `rne`, `rnz` | `self.rn2(x) != 0`, `self.rn2(x) == 0`, … These are the `SimulationWorld` methods in `crates/nethacked-sim/src/rng.rs`. |
+| `rn2(x)`, `!rn2(x)`, `rnd`, `rn1`, `d`, `rnl`, `rne`, `rnz` | `self.rn2(x) != 0`, `self.rn2(x) == 0`, … These are the `SimulationWorld` methods in `crates/nava-sim/src/rng.rs`. |
 | `a && !rn2(3)`, `c ? rn2(4) : rnd(6)` | `todo!("a") && self.rn2(3) == 0`, `if … { … } else { … }`. A conditional draw stays conditional, in C order. |
 | other expressions with a draw | `c!(<C with the draws as engine calls>)` |
 | expressions without one | `todo!("<C>")`, except locals, literals and arithmetic on them |
@@ -185,14 +185,14 @@ All 209 functions with a non-empty `rust_src` produced a skeleton:
 
 | Function | Area | Milestone | Hand port |
 |---|---|---|---|
-| exper.c `pluslvl` | hero | M2 | `nethacked-sim/src/experience.rs:173-205` |
-| attrib.c `exerchk` | hero | M2 | `nethacked-sim/src/exercise.rs:113-156` |
-| attrib.c `gainstr` | hero | M2 | `nethacked-sim/src/attributes.rs:221-241` |
-| allmain.c `regen_hp` | interface | M2 | `nethacked-sim/src/moveloop.rs:104-127` |
-| eat.c `newuhs` | items | M2 | `nethacked-sim/src/hunger.rs:18-168` |
-| engrave.c `wipe_engr_at` | world | older | `nethacked-sim/src/actions/engrave.rs:58-87` |
-| uhitm.c `mhitm_ad_drst` | combat | older | `nethacked-sim/src/ad_effects.rs:265-281` |
-| makemon.c `peace_minded` | monsters | older | `nethacked-core/src/peace.rs:51-130`, `nethacked-sim/src/peace.rs:32-52` |
+| exper.c `pluslvl` | hero | M2 | `nava-sim/src/experience.rs:173-205` |
+| attrib.c `exerchk` | hero | M2 | `nava-sim/src/exercise.rs:113-156` |
+| attrib.c `gainstr` | hero | M2 | `nava-sim/src/attributes.rs:221-241` |
+| allmain.c `regen_hp` | interface | M2 | `nava-sim/src/moveloop.rs:104-127` |
+| eat.c `newuhs` | items | M2 | `nava-sim/src/hunger.rs:18-168` |
+| engrave.c `wipe_engr_at` | world | older | `nava-sim/src/actions/engrave.rs:58-87` |
+| uhitm.c `mhitm_ad_drst` | combat | older | `nava-sim/src/ad_effects.rs:265-281` |
+| makemon.c `peace_minded` | monsters | older | `nava-core/src/peace.rs:51-130`, `nava-sim/src/peace.rs:32-52` |
 
 How I counted:
 

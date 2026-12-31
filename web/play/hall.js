@@ -41,7 +41,7 @@ export function hallShow(view) {
   // A low picture has no room for a line more: the rules stand beside the name, their note goes.
   if (MOUSE.matches) hints.push(`& - ${nameLabel()}${rules ? `   + - ${rulesLabel()}` : ''}`);
   if (MOUSE.matches && rules?.note && window.innerHeight * (window.devicePixelRatio || 1) >= 600) hints.push(rules.note);
-  view.hall({ title: 'NetHackED', heroes: heroes(), hints }, at);
+  view.hall({ title: STR.title, heroes: heroes(), hints }, at);
 }
 
 // What the bar's buttons say in the hall.

@@ -3,7 +3,7 @@
 // (an answer, Escape, the cross, a close) answers. A position is picked on a
 // map the dialog draws (the page's own map is behind the modal dialog). Decisions: question.js.
 import { renderQuestion } from './question-view.js';
-import { directionForKey } from '../pkg/nethacked_wasm.js';
+import { directionForKey } from '../pkg/nava_wasm.js';
 import { keyAnswer, rowOfKey, botAnswer, QUIT } from './question.js';
 
 const el = (id) => document.getElementById(id);
@@ -72,7 +72,7 @@ export function createQuestionDialog({ getSession, run, getLocale }) {
     if (box) { e.preventDefault(); box.checked = !box.checked; box.dispatchEvent(new Event('change')); }
   });
   // ?dev=1 only: lets a test stage a question on the live session
-  if (new URLSearchParams(location.search).get('dev') === '1') window.nethackedSession = getSession;
+  if (new URLSearchParams(location.search).get('dev') === '1') window.navaSession = getSession;
 
   return { sync, after, asBot, isOpen: () => dialog.open };
 }

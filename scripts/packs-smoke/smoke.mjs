@@ -144,7 +144,7 @@ async function ukrainian() {
   await phone();
   // identifiers stand in <code>; every other word of the page is Ukrainian
   const left = await js(`(() => { const p = ${$('.packs-page')}.cloneNode(true); p.querySelectorAll('code, small, script, #other-language, #tab-monsters, #tab-items, #tab-roles, #tab-diff tbody, datalist').forEach((e) => e.remove()); return [...new Set(p.textContent.match(/[A-Za-z][A-Za-z_.-]{2,}/g))].join(' '); })()`);
-  const kept = new Set(['TOML', 'NetHackED', '.toml', 'nhpack', 'toml', 'my-pack', ...left.split(' ').filter((w) => /^(generation|mechanics)\./.test(w))]);
+  const kept = new Set(['TOML', 'Nava', '.toml', 'nhpack', 'toml', 'my-pack', ...left.split(' ').filter((w) => /^(generation|mechanics)\./.test(w))]);
   check(left.split(' ').every((w) => kept.has(w)), `no English word is left (${left})`);
   await click(`[data-reset="${bad}"]`);
   await put('[data-mech="generation.new_monster_one_in"]', 34);

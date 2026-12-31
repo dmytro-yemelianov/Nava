@@ -187,7 +187,7 @@
 "invent.c update_inventory" = "ui"
 # iflags.showdamage, an option the engine has not (hack.c showdamage prints "[-N pts.]")
 "hack.c showdamage" = "ui"
-# the name variants over x_monnam: nethacked-i18n composes them with C's flags; the hallucinated draw they share is F193's
+# the name variants over x_monnam: nava-i18n composes them with C's flags; the hallucinated draw they share is F193's
 "do_name.c Amonnam" = "M5c"
 "do_name.c Some_Monnam" = "M5c"
 "do_name.c m_monnam" = "M5c"

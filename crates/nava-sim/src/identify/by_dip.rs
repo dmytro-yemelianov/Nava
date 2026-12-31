@@ -1,0 +1,28 @@
+//! Rubbing (C `apply.c` `dorub`): what the hero is told of the object.
+
+use nava_arena::ItemId;
+use nava_data::ItemKindId as K;
+use nava_i18n::Messages;
+use nava_types::ItemClass;
+
+use crate::events::GameEvent;
+use crate::world::{say, SimulationWorld};
+
+impl SimulationWorld {
+    /// `dorub` of anything but a magic lamp.
+    // C: part of `dorub` (apply.c)
+    pub(crate) fn rub_in_vain(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) {
+        let loc = self.locale;
+        match (self.oclass(obj), self.otyp(obj)) {
+            (Some(ItemClass::Gem | ItemClass::Food), _) => {
+                say(events, Messages::dont_know_how_to_use_that(loc));
+            }
+            (_, Some(K::BRASS_LANTERN)) => {
+                for line in Messages::rubbing_the_electric_lamp(loc) {
+                    say(events, line);
+                }
+            }
+            _ => say(events, Messages::nothing_happens(loc)),
+        }
+    }
+}

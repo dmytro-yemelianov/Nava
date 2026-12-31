@@ -4,7 +4,7 @@
 The C of a branch is upstream/pin.toml's `base` (a release) plus upstream/patches/*.patch (single upstream
 commits, in order). scripts/nhversion.py gives every tool that tree, so data, oracle and checks read one C.
 
-  upstream.py sync                 fetch the mirror (~/.cache/nethacked-upstream/NetHack.git); say what is new
+  upstream.py sync                 fetch the mirror (~/.cache/nava-upstream/NetHack.git); say what is new
   upstream.py new [--all]          the commits after `triaged` (--all: after the base) by what they touch
   upstream.py show SHA             one commit: its functions, our files and tests, later commits to the same functions
   upstream.py take SHA... --why W  write the commits as patches; on a conflict it leaves a folder to resolve in,
@@ -137,7 +137,7 @@ def bodies(blob):
 
 def use_cache(path):
     """A worker of Linux's fork server keeps the environment of the server's start: name the cache to it."""
-    os.environ["NETHACKED_UPSTREAM"] = path
+    os.environ["NAVA_UPSTREAM"] = path
 
 
 def scan_commit(sha):

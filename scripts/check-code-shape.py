@@ -15,7 +15,8 @@ A file over 500 lines fails when it is longer than at the base (new file: 0).
 A function over 60 lines fails when it is longer than its own earlier version (same
 file and name, longest if several) at the base. With none, it is compared with the
 longest same-named function of the same crate (.js: directory) at the base that no
-longer exists in its file at HEAD (a split moved it); otherwise it counts as 0. Standard library only.
+longer exists in its file at HEAD (a split moved it); otherwise it counts as 0. A file that git sees as renamed is
+compared with the one it was. Standard library only.
 """
 import argparse
 import fnmatch
@@ -114,8 +115,8 @@ def group(path):
 class Base:
     """Function lengths per file and name in a crate or directory at the base ref."""
 
-    def __init__(self, repo, ref):
-        self.repo, self.ref, self.cache = repo, ref, {}
+    def __init__(self, repo, ref, was=None):
+        self.repo, self.ref, self.was, self.cache = repo, ref, was or {}, {}
 
     def files(self, path):
         """{file: {name: [lengths]}} of the crate (.js: directory) of `path` at the base."""
@@ -136,6 +137,7 @@ class Base:
         """Length a function may keep: its own earlier version (same file and name), else
         the longest same-named function of the crate that no longer exists in its file
         (a split moved it here). Same-named functions that stay where they were do not count."""
+        path = self.was.get(path, path)
         files = self.files(path)
         if name in files.get(path, {}):
             return max(files[path][name])
@@ -152,7 +154,7 @@ class Base:
         return best
 
     def length(self, path):
-        p = subprocess.run(["git", "-C", str(self.repo), "show", f"{self.ref}:{path}"],
+        p = subprocess.run(["git", "-C", str(self.repo), "show", f"{self.ref}:{self.was.get(path, path)}"],
                            capture_output=True, text=True)
         return len(p.stdout.splitlines()) if p.returncode == 0 else 0
 
@@ -172,10 +174,17 @@ def changed(repo, base, worktree, staged=False):
         lambda n: (Path(repo) / n).read_text(errors="replace")
 
 
+def renamed(repo, base, worktree, staged):
+    """{path now: path at the base} of the files that were renamed."""
+    trees = ["--cached", base] if staged else [base] if worktree else [base, "HEAD"]
+    rows = git(repo, "diff", "-M", "-l0", "--name-status", "--diff-filter=R", *trees).splitlines()
+    return {new: old for _, old, new in (row.split("\t") for row in rows)}
+
+
 def check(base, repo=".", exempt=HERE / "code-shape-exempt.txt", worktree=False, staged=False):
     rules = exempt_rules(exempt) if Path(exempt).exists() else []
     names, read = changed(repo, base, worktree, staged)
-    ref, problems = Base(repo, base), []
+    ref, problems = Base(repo, base, renamed(repo, base, worktree, staged)), []
     for path in names:
         ext = Path(path).suffix
         if ext not in START or is_exempt(path, rules):

@@ -57,7 +57,7 @@ async function connect(port) {
 
 // -> {send, js, errors, until, close}
 export async function open(exe) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nethacked-handbook-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nava-handbook-'));
   const port = await freePort();
   const chrome = spawn(exe, ['--headless=new', `--user-data-dir=${dir}`, `--remote-debugging-port=${port}`,
     '--no-first-run', '--window-size=1200,800', '--disable-gpu', 'about:blank'], { stdio: 'ignore' });

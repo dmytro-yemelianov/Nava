@@ -113,7 +113,7 @@ export function runEndFlows(t, lang) {
       const record = [...stored.values()].join('\n');
       assert.match(record, /,ascended/);
       // C topten.c writexlentry: the extended log beside the record, the end's line
-      assert.match(stored.get('nethacked.xlog'), /^version=[^\n]*\tdeath=ascended[^\n]*\n$/);
+      assert.match(stored.get('nava.xlog'), /^version=[^\n]*\tdeath=ascended[^\n]*\n$/);
     } finally {
       globalThis.localStorage = before;
     }

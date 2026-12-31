@@ -1,0 +1,491 @@
+//! WebAssembly (WASM) Bindings for Nava.
+//!
+//! Enables zero-install in-browser NetHack gameplay and remote agent control.
+
+use nava_agent::scene::SceneTracker;
+use nava_agent::{render_ascii_map, run_seed_games, summarize, AgentSession, RunResult};
+use nava_data::roles::{CharacterConfig, RoleId};
+use nava_data::ruleset::{Ruleset, RulesetRef};
+use wasm_bindgen::prelude::*;
+
+mod askname;
+mod calc;
+mod choice;
+mod command;
+mod end;
+mod getpos;
+mod inventory;
+#[cfg(test)]
+mod levels_tests;
+mod menu;
+mod newgame;
+mod options;
+mod packs;
+#[cfg(test)]
+mod page_json_tests;
+pub mod pixel;
+mod save;
+mod scene;
+mod status;
+pub use choice::WasmChoice;
+use command::{action_args_for, INDEX_ACTIONS};
+pub use menu::WasmMenu;
+use newgame::new_game_choice;
+pub use packs::*;
+#[cfg(target_arch = "wasm32")]
+pub use pixel::PixelScreen;
+
+/// Installs the panic hook so Rust panics show up in the browser console.
+#[wasm_bindgen(start)]
+pub fn wasm_start() {
+    #[cfg(target_arch = "wasm32")]
+    console_error_panic_hook::set_once();
+}
+
+#[wasm_bindgen]
+pub struct WasmGameSession {
+    session: AgentSession,
+    /// What the first-person view has been told so far.
+    scenes: SceneTracker,
+    /// The options the page stores for the next game.
+    kept: nava_agent::KeptOptions,
+    /// What the setter said of the stored options it refused.
+    refused: Vec<String>,
+    /// The cursor of the position prompt that is open.
+    cursor: nava_agent::GetposCursor,
+}
+
+impl From<AgentSession> for WasmGameSession {
+    fn from(session: AgentSession) -> Self {
+        let mut game = Self {
+            session,
+            scenes: SceneTracker::new(),
+            kept: Default::default(),
+            refused: Vec::new(),
+            cursor: Default::default(),
+        };
+        // the page draws these, so the menu of `O` lists them
+        game.keep(Default::default());
+        game
+    }
+}
+
+#[wasm_bindgen]
+impl WasmGameSession {
+    /// Create a new session with seed and default character.
+    #[wasm_bindgen(constructor)]
+    pub fn new(seed: u64) -> Result<Self, JsValue> {
+        let session = AgentSession::new(seed).map_err(|e| JsValue::from_str(&e))?;
+        Ok(session.into())
+    }
+
+    /// Create a new session with a custom character configuration.
+    /// Returns an error string for an unknown role or race.
+    #[wasm_bindgen]
+    pub fn new_with_character(
+        seed: u64,
+        role: &str,
+        race: &str,
+        name: &str,
+    ) -> Result<WasmGameSession, JsValue> {
+        Self::new_with_pet(seed, role, race, name, "")
+    }
+
+    /// Like `new_with_character` with the starting pet: `dog`, `cat`,
+    /// `horse`, `none` or `random`; empty is C's default.
+    #[wasm_bindgen]
+    pub fn new_with_pet(
+        seed: u64,
+        role: &str,
+        race: &str,
+        name: &str,
+        pet: &str,
+    ) -> Result<WasmGameSession, JsValue> {
+        let choice = new_game_choice(seed, role, race, name, pet)?;
+        let (rs, rref) = (Ruleset::vanilla(), RulesetRef::vanilla());
+        let session =
+            AgentSession::new_with_choice(choice, rs, rref).map_err(|e| JsValue::from_str(&e))?;
+        Ok(session.into())
+    }
+
+    /// Dev mode (the page URL has `?dev=1`): allows the `stage` action.
+    #[wasm_bindgen(js_name = setDev)]
+    pub fn set_dev(&mut self, dev: bool) {
+        self.session.set_dev(dev);
+    }
+
+    /// Id of the ruleset this session plays on (`vanilla` or a pack id).
+    #[wasm_bindgen(js_name = rulesetId)]
+    pub fn ruleset_id(&self) -> String {
+        self.session.view().ruleset_id().to_owned()
+    }
+
+    /// Hash of the ruleset this session plays on.
+    #[wasm_bindgen(js_name = rulesetHash)]
+    pub fn ruleset_hash(&self) -> String {
+        self.session.view().ruleset_hash().to_owned()
+    }
+
+    /// Render 80x21 ASCII viewport with FOV shading.
+    #[wasm_bindgen]
+    pub fn render_ascii(&self) -> String {
+        render_ascii_map(&self.session)
+    }
+
+    /// Return full JSON observation payload for LLM/Agent interfaces.
+    #[wasm_bindgen]
+    pub fn get_observation_json(&self) -> String {
+        let obs = self.session.get_observation();
+        serde_json::to_string(&obs).unwrap_or_default()
+    }
+
+    /// Step the simulation with an action string (e.g. "move", "wait", "pickup", "pay", "pray", "sacrifice").
+    /// `x` and `y` are a map square, for the actions that take one
+    /// (`call_floor`: both or neither).
+    #[wasm_bindgen]
+    pub fn step(
+        &mut self,
+        action_str: &str,
+        arg: Option<String>,
+        x: Option<u32>,
+        y: Option<u32>,
+    ) -> String {
+        let name = action_str.trim().to_lowercase();
+        if INDEX_ACTIONS.contains(&name.as_str()) {
+            if let Some(a) = &arg {
+                if a.trim().parse::<usize>().is_err() {
+                    return serde_json::json!({"error": "index must be a number"}).to_string();
+                }
+            }
+        }
+        if name == "call_floor" && x.is_some() != y.is_some() {
+            return serde_json::json!({"error": "call_floor: x and y go together"}).to_string();
+        }
+        let target = x.zip(y).map(|(x, y)| (x as usize, y as usize));
+        let args = action_args_for(&name, arg, self.session.player_coord(), target);
+        let obs = match self.session.step_named(&name, &args) {
+            Ok(obs) => obs,
+            Err(e) => return serde_json::json!({"error": e}).to_string(),
+        };
+        serde_json::to_string(&obs).unwrap_or_default()
+    }
+
+    /// Return carried inventory as a JSON array for UI rendering: each item
+    /// named as the hero sees it (see `inventory.rs`).
+    #[wasm_bindgen]
+    pub fn get_inventory_json(&self) -> String {
+        serde_json::to_string(&inventory::inventory_value(&self.session)).unwrap_or_default()
+    }
+
+    /// The discoveries list as JSON rows (`kind`, `text`, `number`); `class` is an
+    /// item class symbol (`u`: the unique items), else all. A row's `number` is
+    /// what the `rename_discovery` action takes.
+    #[wasm_bindgen]
+    pub fn get_discoveries_json(&mut self, class: Option<String>) -> String {
+        let class = class.and_then(|c| c.chars().next());
+        serde_json::to_string(&self.session.discovery_rows(class)).unwrap_or_default()
+    }
+
+    #[wasm_bindgen]
+    pub fn set_locale(&mut self, locale_str: &str) -> Result<(), JsValue> {
+        let loc = nava_types::Locale::parse(locale_str);
+        self.session
+            .set_locale(loc)
+            .map_err(|e| JsValue::from_str(&e))
+    }
+
+    #[wasm_bindgen]
+    pub fn get_locale(&self) -> String {
+        self.session.view().locale().code().to_string()
+    }
+
+    #[wasm_bindgen]
+    pub fn get_i18n_strings_json(locale_str: &str) -> String {
+        let loc = nava_types::Locale::parse(locale_str);
+        let keys = [
+            "hero",
+            "align",
+            "dlvl",
+            "gold",
+            "hp",
+            "pw",
+            "ac",
+            "nutr",
+            "turn",
+            "eat",
+            "cast",
+            "read",
+            "pickup",
+            "pay",
+            "pray",
+            "sacrifice",
+            "wield",
+            "drop",
+            "descend",
+            "ascend",
+            "wait",
+            "leaderboard",
+            "character",
+            "reset",
+            "inventory",
+            "quaff",
+            "dip",
+            "rub",
+            "price_check",
+            "engrave",
+        ];
+        let mut map = std::collections::HashMap::new();
+        for k in keys {
+            map.insert(k, nava_i18n::t(k, loc));
+        }
+        map.insert("welcome", nava_i18n::Messages::welcome(loc));
+        serde_json::to_string(&map).unwrap_or_default()
+    }
+}
+
+/// Incremental tournament runner so the UI can show progress between seeds.
+#[wasm_bindgen]
+pub struct TournamentRun {
+    seeds: Vec<u64>,
+    roles: Vec<RoleId>,
+    max_turns: u64,
+    done: usize,
+    results: Vec<RunResult>,
+}
+
+#[wasm_bindgen]
+impl TournamentRun {
+    #[wasm_bindgen(constructor)]
+    pub fn new(num_seeds: u32, max_turns: u32) -> TournamentRun {
+        TournamentRun {
+            seeds: (1..=(num_seeds as u64).max(1)).collect(),
+            roles: vec![RoleId::Valkyrie, RoleId::Wizard],
+            max_turns: (max_turns as u64).max(10),
+            done: 0,
+            results: Vec::new(),
+        }
+    }
+
+    /// Run up to `k` more seeds. Returns true once every seed has completed.
+    pub fn step(&mut self, k: u32) -> bool {
+        let end = self.seeds.len().min(self.done.saturating_add(k as usize));
+        while self.done < end {
+            let seed = self.seeds[self.done];
+            self.results
+                .extend(run_seed_games(seed, &self.roles, self.max_turns));
+            self.done += 1;
+        }
+        self.done >= self.seeds.len()
+    }
+
+    /// Seeds completed so far.
+    pub fn progress(&self) -> u32 {
+        self.done as u32
+    }
+
+    /// Total seeds to run.
+    pub fn total(&self) -> u32 {
+        self.seeds.len() as u32
+    }
+
+    /// Summary JSON over the runs completed so far (keys sorted for stable output).
+    pub fn report_json(&self) -> String {
+        let summary = summarize(&self.results);
+        serde_json::to_value(&summary)
+            .map(|v| v.to_string())
+            .unwrap_or_default()
+    }
+}
+
+/// Run tournament benchmark across seeds comparing Random, Survival, Speedrunner, and PetTesterTactical.
+#[wasm_bindgen]
+pub fn run_tournament_benchmark(num_seeds: u32, max_turns: u32) -> String {
+    let mut t = TournamentRun::new(num_seeds, max_turns);
+    while !t.step(u32::MAX) {}
+    t.report_json()
+}
+
+/// Run a match with PetTesterTacticalPolicy and return full decision trajectory JSON for replay in Web UI.
+#[wasm_bindgen]
+pub fn run_tactical_trajectory(seed: u64, max_turns: u32) -> String {
+    let config = CharacterConfig::default();
+    let (_res, traj) = nava_agent::run_game_with_trajectory(
+        nava_agent::PetTesterTacticalPolicy::new(),
+        seed,
+        config,
+        (max_turns as u64).max(10),
+    );
+    serde_json::to_string(&traj).unwrap_or_default()
+}
+
+/// Localized labels the clean terminal page draws itself: role and race
+/// names and the status-line labels, for `locale` (`"en"` / `"uk"`).
+#[wasm_bindgen(js_name = uiStringsJson)]
+pub fn ui_strings_json(locale: &str) -> String {
+    use nava_i18n::t;
+    let loc = nava_types::Locale::parse(locale);
+    let uk = loc == nava_types::Locale::Uk;
+    let roles = serde_json::json!({
+        "valkyrie": t("role.valkyrie", loc),
+        "wizard": t("role.wizard", loc),
+        "barbarian": t("role.barbarian", loc),
+        "rogue": t("role.rogue", loc),
+        "knight": t("role.knight", loc),
+        "monk": t("role.monk", loc),
+        "healer": t("role.healer", loc), "tourist": t("role.tourist", loc),
+        "archaeologist": t("role.archaeologist", loc), "caveman": t("role.caveman", loc),
+        "priest": t("role.priest", loc), "ranger": t("role.ranger", loc), "samurai": t("role.samurai", loc),
+    });
+    let race = |en: &'static str, ua: &'static str| if uk { ua } else { en };
+    let races = serde_json::json!({
+        "human": race("human", "людина"),
+        "elf": race("elf", "ельф"),
+        "dwarf": race("dwarf", "дворф"),
+        "gnome": race("gnome", "гном"),
+        "orc": race("orc", "орк"),
+    });
+    let status = serde_json::json!({
+        "dlvl": t("dlvl", loc),
+        "gold": t("gold", loc),
+        "hp": t("hp", loc),
+        "pw": t("pw", loc),
+        "ac": t("ac", loc),
+        "turn": t("turn", loc),
+    });
+    serde_json::json!({ "role": roles, "race": races, "status": status }).to_string()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn inventory_has_localized_display_name() {
+        let mut s = WasmGameSession::new_with_character(7, "valkyrie", "human", "T").unwrap();
+        let en: serde_json::Value = serde_json::from_str(&s.get_inventory_json()).unwrap();
+        assert_eq!(en[0]["display_name"], en[0]["name"]);
+        s.set_locale("uk").unwrap();
+        let uk: serde_json::Value = serde_json::from_str(&s.get_inventory_json()).unwrap();
+        // the engine's name of the object, in the locale
+        let name = uk[1]["name"].as_str().unwrap();
+        assert!(name.starts_with("кинджал"), "{name}");
+        assert_eq!(uk[1]["display_name"], uk[1]["name"]);
+        assert_eq!(uk[1]["glyph"], ")");
+    }
+
+    #[test]
+    fn ui_strings_cover_roles_races_and_status_labels() {
+        let uk: serde_json::Value = serde_json::from_str(&ui_strings_json("uk")).unwrap();
+        assert_eq!(uk["role"]["valkyrie"], "Валькірія");
+        assert_eq!(
+            uk["role"]["archaeologist"].as_str().map(|s| s.is_empty()),
+            Some(false)
+        );
+        assert_eq!(
+            uk["race"]["human"].as_str().map(|s| s.is_empty()),
+            Some(false)
+        );
+        assert_eq!(uk["status"]["turn"], "Хід");
+        let en: serde_json::Value = serde_json::from_str(&ui_strings_json("en")).unwrap();
+        assert_eq!(en["role"]["valkyrie"], "Valkyrie");
+        assert_eq!(en["status"]["turn"], "Turn");
+    }
+
+    #[test]
+    fn step_rejects_unknown_action_without_advancing() {
+        let mut s = WasmGameSession::new(7).unwrap();
+        let turn = s.status_value(true, false)["status"]["turn"].clone();
+        let out = s.step("dance", None, None, None);
+        assert!(out.contains("\"error\""));
+        assert_eq!(s.status_value(true, false)["status"]["turn"], turn);
+    }
+
+    #[test]
+    fn cast_and_zap_take_direction() {
+        let args = action_args_for("cast", Some("west".into()), None, None);
+        assert_eq!(args.direction.as_deref(), Some("west"));
+        let args = action_args_for("drop", Some("2".into()), None, None);
+        assert_eq!(args.index, Some(2));
+    }
+
+    #[test]
+    fn non_numeric_index_is_error() {
+        let mut s = WasmGameSession::new(7).unwrap();
+        assert!(s
+            .step("drop", Some("abc".into()), None, None)
+            .contains("\"error\""));
+    }
+
+    #[test]
+    fn chunked_tournament_matches_one_shot() {
+        // Independent one-shot path: the agent crate's suite, not TournamentRun.
+        let (results, _) =
+            nava_agent::run_evaluation_suite(&[1, 2, 3], &[RoleId::Valkyrie, RoleId::Wizard], 30);
+        let one = serde_json::to_value(summarize(&results))
+            .unwrap()
+            .to_string();
+        let mut t = TournamentRun::new(3, 30);
+        assert!(!t.step(0));
+        assert_eq!(t.progress(), 0);
+        while !t.step(1) {}
+        assert_eq!(t.progress(), 3);
+        assert!(t.step(1), "after completion step is a no-op returning true");
+        assert_eq!(t.report_json(), one);
+    }
+
+    #[test]
+    fn test_wasm_session_init_and_step() {
+        let mut wasm_sess = WasmGameSession::new(42).unwrap();
+        assert_eq!(wasm_sess.status_value(true, false)["status"]["hp"], 16); // C u_init: role infix + race infix (Valkyrie 14 + human 2)
+        assert_eq!(wasm_sess.status_value(true, false)["status"]["turn"], 1);
+
+        let ascii = wasm_sess.render_ascii();
+        assert!(ascii.contains('@'));
+
+        let obs_json = wasm_sess.get_observation_json();
+        assert!(obs_json.contains("player_hp"));
+
+        let step_res = wasm_sess.step("wait", None, None, None);
+        assert!(step_res.contains("turn"));
+        assert_eq!(wasm_sess.status_value(true, false)["status"]["turn"], 2);
+    }
+
+    #[test]
+    fn test_wasm_session_character_creation() {
+        let wasm_sess =
+            WasmGameSession::new_with_character(42, "barbarian", "orc", "Conan").unwrap();
+        assert_eq!(wasm_sess.status_value(true, false)["status"]["hp"], 15); // C u_init: role infix + race infix (Barbarian 14 + orc 1)
+        assert_eq!(wasm_sess.status_value(true, false)["name"], "Conan");
+        assert_eq!(
+            wasm_sess.status_value(true, false)["status"]["align"],
+            "Chaotic"
+        );
+    }
+
+    #[test]
+    fn test_wasm_inventory_and_extended_actions() {
+        let mut wasm_sess = WasmGameSession::new(42).unwrap();
+        let inv_json = wasm_sess.get_inventory_json();
+        assert!(inv_json.contains("name"));
+        assert!(inv_json.contains("buc"));
+
+        // Test dip and engrave actions
+        let res_dip = wasm_sess.step("dip", Some("0".into()), None, None);
+        assert!(res_dip.contains("turn"));
+        let refused = wasm_sess.step("dip", Some("0:holy".into()), None, None);
+        assert!(refused.contains("error"), "{refused}");
+
+        let res_engrave = wasm_sess.step("engrave", Some("Elbereth".into()), None, None);
+        assert!(res_engrave.contains("turn"));
+    }
+
+    #[test]
+    fn test_wasm_get_roles_json_parity() {
+        let json = WasmGameSession::get_roles_json();
+        let val: serde_json::Value = serde_json::from_str(&json).unwrap();
+        assert_eq!(val["roles"].as_array().unwrap().len(), 13);
+        assert_eq!(val["races"].as_array().unwrap().len(), 5);
+        assert_eq!(val["roles"][0]["name"], "Valkyrie");
+        assert_eq!(val["races"][0]["name"], "Human");
+    }
+}

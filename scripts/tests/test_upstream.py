@@ -30,7 +30,7 @@ class Upstream(unittest.TestCase):
         t = tempfile.TemporaryDirectory()
         self.addCleanup(self.unlock, t)
         self.tmp = Path(t.name)
-        env = {"NETHACKED_UPSTREAM": str(self.tmp / "cache"), "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull}
+        env = {"NAVA_UPSTREAM": str(self.tmp / "cache"), "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull}
         for k in ("AUTHOR", "COMMITTER"):
             env |= {f"GIT_{k}_NAME": "t", f"GIT_{k}_EMAIL": "t@localhost"}
         p = mock.patch.dict(os.environ, env)
@@ -115,7 +115,7 @@ class Upstream(unittest.TestCase):
         self.assertEqual((t / "src/a.c").read_text(), ALPHA.replace("1", "2") + BETA.replace("1", "2"))
         self.assertEqual((t / "doc/x").read_text(), "1\n")            # only what CI checks out
         self.assertFalse((t / "src/a.c").stat().st_mode & 0o222)
-        self.assertEqual((t / ".nethacked-tree").read_text().strip(), t.name)
+        self.assertIn("+2-", t.name)  # scripts/oracle/build.sh tells the trees apart by it
         self.assertEqual(nhv.tree(self.port), t)
         self.assertEqual((self.port / nhv.DEFAULT_TREE / "src/a.c").read_text(), ALPHA + BETA)
         self.assertIn("with 2 later upstream fixes", self.up("notes"))

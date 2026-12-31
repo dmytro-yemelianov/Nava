@@ -12,7 +12,7 @@ export function runNameFlows(t, lang) {
   test(tag('#version, #optionsfull, #? and the rushes are reached'), () => {
     hero();
     named('version');
-    assert.ok(shown().includes('NetHackED'), seen());
+    assert.ok(shown().includes('Nava'), seen());
     keys('<Escape>');
     through();
     named('optionsfull');

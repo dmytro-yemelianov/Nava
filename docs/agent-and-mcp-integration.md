@@ -1,12 +1,12 @@
 # Agent, LLM & Model Context Protocol (MCP) Integration Guide
 
-NetHackED provides first-class support for autonomous agents, Reinforcement Learning (RL) environments, and Large Language Models (LLMs) through multiple programmatic interfaces without requiring a graphical or terminal display.
+Nava provides first-class support for autonomous agents, Reinforcement Learning (RL) environments, and Large Language Models (LLMs) through multiple programmatic interfaces without requiring a graphical or terminal display.
 
 ---
 
 ## 1. Architectural Overview
 
-NetHackED decouples the game engine into pure state transitions and presentation adapters:
+Nava decouples the game engine into pure state transitions and presentation adapters:
 
 ```
                           ┌───────────────────────────┐
@@ -19,7 +19,7 @@ NetHackED decouples the game engine into pure state transitions and presentation
                         ┌───────────────┴───────────────┐
                         │                               │
                         ▼                               ▼
-             [crates/nethacked-mcp]          [crates/nethacked-tui]
+             [crates/nava-mcp]          [crates/nava-tui]
                   (MCP Server)                   (Terminal UI)
                stdio or HTTP, JSON-RPC 2.0       crossterm/curses
                LLMs, Subagents, IDEs              Human players
@@ -27,26 +27,26 @@ NetHackED decouples the game engine into pure state transitions and presentation
 
 ---
 
-## 2. Model Context Protocol (MCP) Server (`nethacked-mcp`)
+## 2. Model Context Protocol (MCP) Server (`nava-mcp`)
 
-`nethacked-mcp` is a [Model Context Protocol](https://modelcontextprotocol.io/) server from which a model plays the game from the player's seat: the commands a player types, the questions the game asks, and what the hero sees and knows. It speaks over the standard streams, or over HTTP with `--http`.
+`nava-mcp` is a [Model Context Protocol](https://modelcontextprotocol.io/) server from which a model plays the game from the player's seat: the commands a player types, the questions the game asks, and what the hero sees and knows. It speaks over the standard streams, or over HTTP with `--http`.
 
 ### Add the server to a client
 
 A client that starts the server itself needs its path. With a downloaded program (the releases page, see the [README](../README.md)):
 ```bash
-claude mcp add nethacked -- /path/to/nethacked-mcp
+claude mcp add nava -- /path/to/nava-mcp
 ```
 Built from the sources:
 ```bash
-cargo build --release --bin nethacked-mcp
-claude mcp add nethacked -- "$PWD/target/release/nethacked-mcp"
+cargo build --release --bin nava-mcp
+claude mcp add nava -- "$PWD/target/release/nava-mcp"
 ```
 Other clients take the same path as the `command` of a stdio server:
 ```json
-{ "mcpServers": { "nethacked": { "command": "/path/to/nethacked-mcp" } } }
+{ "mcpServers": { "nava": { "command": "/path/to/nava-mcp" } } }
 ```
-On macOS the programs are not signed or notarized; if the system refuses one, run `xattr -d com.apple.quarantine nethacked-mcp`, or choose Open Anyway in System Settings, Privacy & Security.
+On macOS the programs are not signed or notarized; if the system refuses one, run `xattr -d com.apple.quarantine nava-mcp`, or choose Open Anyway in System Settings, Privacy & Security.
 
 ### Tools
 
@@ -66,7 +66,7 @@ On macOS the programs are not signed or notarized; if the system refuses one, ru
 | `branch_game` | `game`, `turn` | Begins a new game that is the game up to that turn; see [Recording, replay and branches](#recording-replay-and-branches). |
 | `list_games` | none | Each game's id, name, role, turn, place, pack, whether it is over and, of a branch, the game and turn it was made from. |
 
-An argument that a tool does not have is an error that names it. Each tool has an input schema and an output schema; the input schema of `command` names every command, and the resource `nethacked://commands.json` says what each does.
+An argument that a tool does not have is an error that names it. Each tool has an input schema and an output schema; the input schema of `command` names every command, and the resource `nava://commands.json` says what each does.
 
 ### A turn
 
@@ -123,13 +123,13 @@ While a question is open, `command` is refused with the question and runs nothin
 
 ### Games
 
-* A game is kept in `NETHACKED_GAMES`, else in `mcp` in the data folder of the terminal game. A call with its id opens it again, after a restart too, and the open question is asked again.
+* A game is kept in `NAVA_GAMES`, else in `mcp` in the data folder of the terminal game. A call with its id opens it again, after a restart too, and the open question is asked again.
 * A game is written after each command, as long as a write takes under 20 ms; a slower one (a very long game) every 10 turns, and whenever it asks, ends or is saved. The end of the input, the stop of the server and more than 16 open games write the rest. A server that died goes on from the last write: the calls its recording has after it are played once more on that save.
 * `save` keeps the game and closes it; the next call goes on. A game that is over keeps its last reply.
 * The record of scores, `xlogfile`, the dumplogs and the bones are the directory's, shared by its games. A game under a rule pack has its record, `xlogfile` and dumplogs in `scores/<pack id>-<hash>/` of the directory, one folder for each ruleset. A dumplog is `dumplog/<name>-<turn>.txt`; a later one of the same name and turn takes `-2`, `-3` and so on.
 * One server serves a directory: a second one refuses to start. Clients that run at once share one server with `--http`, or each server gets a directory of its own.
 * `--pack PATH` offers the rule pack at `PATH` beside the installed ones; `pack` of `new_game` is its id. A game played under a pack opens under the same pack only.
-* A game runs on the host's clock, for C's night, moon and Friday the 13th. `NETHACKED_TIME` (local seconds since 1970) fixes it.
+* A game runs on the host's clock, for C's night, moon and Friday the 13th. `NAVA_TIME` (local seconds since 1970) fixes it.
 
 ### Recording, replay and branches
 
@@ -140,7 +140,7 @@ Beside each game, `<id>.record` is its recording, written as it runs: one JSON l
 * A line for each time the save is opened again (after a stop or `save`), and a mark with the hash of the save for each write of the game. A game's recording ends with the write of its end.
 
 ```bash
-nethacked-mcp replay /path/to/games/<id>.record [--pack PATH]...
+nava-mcp replay /path/to/games/<id>.record [--pack PATH]...
 ```
 plays it again and compares each reply and each mark. It prints the turn, the end, the points and the hash of the save, or the first line of the file that differs, and it writes nothing. A game under a pack needs that pack, installed or given with `--pack`.
 
@@ -156,38 +156,38 @@ A game cannot be repeated by another build of the program, without its pack, or 
 
 ### Over HTTP
 ```bash
-nethacked-mcp --http
+nava-mcp --http
 ```
 The server answers at `http://127.0.0.1:4001/mcp`. Add it to Claude Code while it runs:
 ```bash
-claude mcp add --transport http nethacked http://127.0.0.1:4001/mcp
-# if the server was started with NETHACKED_TOKEN set (Claude Code stores the header in its configuration):
-claude mcp add --transport http nethacked http://127.0.0.1:4001/mcp --header "Authorization: Bearer $NETHACKED_TOKEN"
+claude mcp add --transport http nava http://127.0.0.1:4001/mcp
+# if the server was started with NAVA_TOKEN set (Claude Code stores the header in its configuration):
+claude mcp add --transport http nava http://127.0.0.1:4001/mcp --header "Authorization: Bearer $NAVA_TOKEN"
 ```
 * A POST takes one JSON-RPC message of at most 64 KiB. A request is answered with JSON (no SSE), a notification or a response with 202; GET and DELETE are 405. No session id is given out.
 * With `2026-07-28`, the headers `MCP-Protocol-Version`, `Mcp-Method` and `Mcp-Name` must say what the body says.
 * At most 64 connections are served at once (the next waits), and one the server has sent nothing to for 30 seconds is closed.
-* `--bind <addr>` or `NETHACKED_BIND` changes the address (the flag wins). With `NETHACKED_TOKEN` set, every request needs `Authorization: Bearer <token>`; without it, the server refuses to start on an address that is not loopback.
+* `--bind <addr>` or `NAVA_BIND` changes the address (the flag wins). With `NAVA_TOKEN` set, every request needs `Authorization: Bearer <token>`; without it, the server refuses to start on an address that is not loopback.
 * A request whose `Origin` header names neither a loopback host nor the host of the bind address is refused (403), against DNS rebinding. The server speaks plain HTTP: beyond localhost, put it behind a TLS proxy or a tunnel with time limits.
 * Whoever can call the server can play any game of its directory.
 
 ### Resources
 
-`resources/list` and `resources/read` give `nethacked://commands.json` and the handbook's data (spoilers): `nethacked://handbook/items.json`, `monsters.json`, `artifacts.json`, `words.json` (the English and Ukrainian words for the codes), `ways.json` (branches and special levels) and `counts.json` (how often monsters and items turned up, by depth).
+`resources/list` and `resources/read` give `nava://commands.json` and the handbook's data (spoilers): `nava://handbook/items.json`, `monsters.json`, `artifacts.json`, `words.json` (the English and Ukrainian words for the codes), `ways.json` (branches and special levels) and `counts.json` (how often monsters and items turned up, by depth).
 
 ### Dev mode
 
-`NETHACKED_DEV=1` adds `stage`, which sets up a scene from a JSON object (see `docs/workflow.md`), and `inspect_tile`, which tells a square as the engine has it. Nothing else changes.
+`NAVA_DEV=1` adds `stage`, which sets up a scene from a JSON object (see `docs/workflow.md`), and `inspect_tile`, which tells a square as the engine has it. Nothing else changes.
 
 ---
 
-## 3. Programmatic Rust API ([crates/nethacked-agent](../crates/nethacked-agent))
+## 3. Programmatic Rust API ([crates/nava-agent](../crates/nava-agent))
 
 You can also embed the agent session directly in Rust binaries:
 
 ```rust
-use nethacked_agent::AgentSession;
-use nethacked_sim::ActionAst;
+use nava_agent::AgentSession;
+use nava_sim::ActionAst;
 
 fn main() -> Result<(), String> {
     let mut session = AgentSession::new(12345)?;
@@ -203,31 +203,31 @@ fn main() -> Result<(), String> {
 
 ---
 
-## 4. Networked Bones Server (`nethacked-bones-server`)
+## 4. Networked Bones Server (`nava-bones-server`)
 
 A standalone HTTP daemon that stores and serves bones files and gravestone records (`/api/v1/bones`, `/api/v1/graves`, `/api/v1/stats`, `/api/v1/reset`).
 ```bash
-cargo run --bin nethacked-bones-server
+cargo run --bin nava-bones-server
 ```
-It binds to `127.0.0.1:7777` by default (`NETHACKED_BONES_HOST` / `NETHACKED_BONES_PORT` adjust the default). Override the full address with `--bind <addr>` or `NETHACKED_BIND`. If `NETHACKED_TOKEN` is set, `POST /api/v1/bones` and `POST /api/v1/reset` require `Authorization: Bearer <token>`; read-only `GET` endpoints stay open.
+It binds to `127.0.0.1:7777` by default (`NAVA_BONES_HOST` / `NAVA_BONES_PORT` adjust the default). Override the full address with `--bind <addr>` or `NAVA_BIND`. If `NAVA_TOKEN` is set, `POST /api/v1/bones` and `POST /api/v1/reset` require `Authorization: Bearer <token>`; read-only `GET` endpoints stay open.
 
 ---
 
 ## 5. Runnable Agent Examples
 
-NetHackED provides turnkey example clients demonstrating how AI agents connect and explore:
+Nava provides turnkey example clients demonstrating how AI agents connect and explore:
 
 ### Python MCP Client (`examples/mcp_agent_client.py`)
-Starts `nethacked-mcp`, lists the tools, begins a game as a Wizard, plays a few commands, answers a question and reads the pack. It takes the server to start as its arguments, else it builds one:
+Starts `nava-mcp`, lists the tools, begins a game as a Wizard, plays a few commands, answers a question and reads the pack. It takes the server to start as its arguments, else it builds one:
 ```bash
 python3 examples/mcp_agent_client.py
-python3 examples/mcp_agent_client.py /path/to/nethacked-mcp
+python3 examples/mcp_agent_client.py /path/to/nava-mcp
 ```
 
-### Rust Autonomous Agent (`crates/nethacked-agent/examples/autonomous_bot.rs`)
+### Rust Autonomous Agent (`crates/nava-agent/examples/autonomous_bot.rs`)
 An autonomous bot loop inspecting tiles, detecting monsters in FOV, and executing actions:
 ```bash
-cargo run --example autonomous_bot -p nethacked-agent
+cargo run --example autonomous_bot -p nava-agent
 ```
 
 

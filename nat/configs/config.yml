@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# NeMo Agent Toolkit (NAT) Configuration for NetHackED Review & Development
+# NeMo Agent Toolkit (NAT) Configuration for Nava Review & Development
 
 general:
   telemetry:
@@ -7,7 +7,7 @@ general:
       file_trace:
         _type: file
         output_path: .nat/traces/
-        project: nethacked-rule-packs
+        project: nava-rule-packs
 
 llms:
   nim_llm:
@@ -19,42 +19,42 @@ llms:
     max_tokens: 4096
 
 functions:
-  nethacked_workspace_reader:
-    _type: nethacked_workspace_reader
+  nava_workspace_reader:
+    _type: nava_workspace_reader
     max_read_lines: 500
 
-  nethacked_cargo_runner:
-    _type: nethacked_cargo_runner
+  nava_cargo_runner:
+    _type: nava_cargo_runner
     timeout_seconds: 300
 
-  nethacked_golden_verifier:
-    _type: nethacked_golden_verifier
+  nava_golden_verifier:
+    _type: nava_golden_verifier
     timeout_seconds: 180
 
-  nethacked_rulepacks_auditor:
-    _type: nethacked_rulepacks_auditor
+  nava_rulepacks_auditor:
+    _type: nava_rulepacks_auditor
 
 workflow:
   _type: react_agent
   llm_name: nim_llm
   tool_names:
-    - nethacked_workspace_reader
-    - nethacked_cargo_runner
-    - nethacked_golden_verifier
-    - nethacked_rulepacks_auditor
+    - nava_workspace_reader
+    - nava_cargo_runner
+    - nava_golden_verifier
+    - nava_rulepacks_auditor
   max_tool_calls: 10
   retry_agent_response_parsing_errors: true
   use_native_tool_calling: true
   additional_instructions: |
-    You are an expert NetHackED Systems Architect and Game Engine Specialist assisting with the NetHackED codebase and the Rule Packs P1 implementation.
+    You are an expert Nava Systems Architect and Game Engine Specialist assisting with the Nava codebase and the Rule Packs P1 implementation.
 
     The repository consists of:
-    1. NetHackED Engine crates: nethacked-core, nethacked-types, nethacked-data, nethacked-sim, nethacked-agent, nethacked-dungeon, nethacked-tui, nethacked-wasm.
+    1. Nava Engine crates: nava-core, nava-types, nava-data, nava-sim, nava-agent, nava-dungeon, nava-tui, nava-wasm.
     2. Formal Verification: Lean 4 proofs (lake build).
     3. Rule Packs P1: Architectural overhaul moving game data to Arc<Ruleset> while ensuring bit-for-bit vanilla determinism preservation (Task 1 golden determinism tests).
 
     Your role is to:
     - Review and audit code changes against global constraints and the plan in docs/superpowers/plans/2026-10-04-rule-packs-p1.md.
-    - Run toolchain gates (cargo fmt, cargo clippy, cargo test, cargo build -p nethacked-wasm, lake build) using nethacked_cargo_runner.
-    - Always verify golden determinism using nethacked_golden_verifier.
-    - Verify WASM hygiene and absence of forbidden dependencies using nethacked_rulepacks_auditor.
+    - Run toolchain gates (cargo fmt, cargo clippy, cargo test, cargo build -p nava-wasm, lake build) using nava_cargo_runner.
+    - Always verify golden determinism using nava_golden_verifier.
+    - Verify WASM hygiene and absence of forbidden dependencies using nava_rulepacks_auditor.

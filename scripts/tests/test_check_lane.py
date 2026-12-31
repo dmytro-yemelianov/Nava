@@ -156,11 +156,11 @@ class Plan(unittest.TestCase):
 
     def test_the_handbook_data_alone_runs_the_tests_that_compare_it(self):
         # the real crates: their sources name the folder, which is how it is found
-        ws = {n: {"dir": f"crates/{n}", "deps": set()} for n in ("nethacked-handbook", "nethacked-types")}
+        ws = {n: {"dir": f"crates/{n}", "deps": set()} for n in ("nava-handbook", "nava-types")}
         steps = [{"name": "test", "cmd": "cargo test --workspace --locked"}]
         for f in ("counts.json", "words.json", "ways.json", "items.json"):
             step = cl.build_plan([f"web/handbook/data/{f}"], ws, steps)[3][0]
-            self.assertEqual((step["action"], step["cmd"]), ("run", "cargo test -p nethacked-handbook --locked"), f)
+            self.assertEqual((step["action"], step["cmd"]), ("run", "cargo test -p nava-handbook --locked"), f)
 
 
 if __name__ == "__main__":

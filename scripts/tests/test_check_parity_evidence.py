@@ -19,8 +19,8 @@ class EvidenceTests(unittest.TestCase):
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.root, True)
-        self.put("crates/nethacked-sim/src/naming.rs", "fn docall() {}\n" * 10)
-        self.put("crates/nethacked-sim/tests/naming_tests.rs", "#[test]\nfn a_called_type_shows_its_name() {}\n")
+        self.put("crates/nava-sim/src/naming.rs", "fn docall() {}\n" * 10)
+        self.put("crates/nava-sim/tests/naming_tests.rs", "#[test]\nfn a_called_type_shows_its_name() {}\n")
         self.put("web/play/play.js", "x\n" * 5)
         self.put("docs/plans/p.md", "plan\n")
         for name in cpe.AREAS:
@@ -42,10 +42,10 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(self.problems(row), [])
 
     def test_a_test_file_of_the_one_binary_is_named_by_its_old_path(self):
-        self.put("crates/nethacked-sim/tests/all/throw_tests.rs", "x\n" * 20)
-        row = "| Call | c | ✅ PRESENT | `crates/nethacked-sim/tests/throw_tests.rs:20` | - |\n"
+        self.put("crates/nava-sim/tests/all/throw_tests.rs", "x\n" * 20)
+        row = "| Call | c | ✅ PRESENT | `crates/nava-sim/tests/throw_tests.rs:20` | - |\n"
         self.assertEqual(self.problems(row), [])
-        out = self.problems("| Call | c | ✅ PRESENT | `crates/nethacked-sim/tests/throw_tests.rs:21` | - |\n")
+        out = self.problems("| Call | c | ✅ PRESENT | `crates/nava-sim/tests/throw_tests.rs:21` | - |\n")
         self.assertIn("past the end", out[0])
 
     def test_a_missing_file(self):

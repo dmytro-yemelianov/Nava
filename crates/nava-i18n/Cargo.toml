@@ -1,0 +1,14 @@
+[package]
+name = "nava-i18n"
+license = "NGPL"
+version = "2.0.0"
+authors = ["Dmytro Yemelianov (Emelyanov)"]
+edition = "2021"
+
+[dependencies]
+nava-data = { path = "../nava-data" }
+nava-types = { path = "../nava-types" }
+serde = { version = "1.0", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1.0"

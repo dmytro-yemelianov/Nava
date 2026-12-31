@@ -1,0 +1,440 @@
+//! The question the engine waits on (M4 A4): shown by every transport, answered
+//! with [`Command::Answer`] or the `answer` text action. The engine gives every
+//! word of the question ([`SimulationWorld::pending_question`]); nothing here
+//! writes one.
+
+use nava_i18n::words::Words;
+use nava_i18n::Messages;
+use nava_sim::question::{
+    GetobjOk, ItemsAsk, PagesAsk, PendingQuestion, QuestionKind, QuestionView, Then,
+};
+use nava_sim::EXT_LIST_HEADING;
+use nava_sim::{ActionAst, SimulationWorld};
+use nava_types::{Coord, Direction};
+
+use crate::command::MenuItem;
+use crate::command::{Answer, MenuMode, Plan, Prompt, PromptKind, Reply as CommandReply};
+use crate::getobj::{item_prompt, next_answer, Answers, Fit, ItemQuery};
+use crate::menus::{heading, line, MenuAsk, Row};
+use crate::session::AgentSession;
+
+mod items;
+use nava_data::commands::{DIRECTION_KEYS, SELF_DIRECTION_KEYS};
+
+/// Text actions that answer the pending question.
+pub const QUESTION_STEP_ACTIONS: &[&str] = &["answer", "answer_quit"];
+
+/// C `hidespinchars`: the question of `#monster` is one key of `yn_function`,
+/// though the engine reads it as a text.
+const HIDE_SPIN_CHARS: &str = "hsq";
+
+/// The prompt a question comes to; `None` for a menu. `direction`: the line it
+/// waits for is the one key of C `getdir`; `keys`: it is one of these keys.
+fn prompt_of(q: &QuestionView, direction: bool, keys: Option<&str>) -> Option<Prompt> {
+    let kind = match q.kind {
+        _ if direction => PromptKind::Direction,
+        _ if keys.is_some() => PromptKind::yes_no(keys.unwrap_or_default(), q.default),
+        QuestionKind::YesNo => PromptKind::yes_no("yn", q.default),
+        QuestionKind::YesNoQuit => PromptKind::yes_no("ynq", q.default),
+        QuestionKind::YesNoAllQuit => PromptKind::yes_no("ynaq", q.default),
+        QuestionKind::YesNoQuitMenu => PromptKind::yes_no("ynqm", q.default),
+        QuestionKind::Text => PromptKind::Text,
+        QuestionKind::Position => PromptKind::Position,
+        QuestionKind::Menu => return None,
+    };
+    Some(Prompt {
+        id: "question:answer".into(),
+        text: q.text.clone(),
+        kind,
+    })
+}
+
+impl AgentSession {
+    /// The prompt of the direction that also takes `_`, a far square, under its own id:
+    /// a frontend with buttons offers the key there.
+    // C: cmd.c getdir (NHKF_GETDIR_MOUSE), dotherecmdmenu
+    fn named_getdir(&self, mut prompt: Prompt) -> Prompt {
+        let pending = &self.world().pending;
+        if matches!(pending, Some(PendingQuestion::Ask(q)) if q.then == Then::ThereWay) {
+            prompt.id = "getdir:therecmdmenu".into();
+        }
+        prompt
+    }
+}
+
+pub(crate) fn fit_of(ok: Option<GetobjOk>) -> Fit {
+    match ok {
+        Some(GetobjOk::Suggest) => Fit::Suggest,
+        Some(GetobjOk::Downplay) => Fit::Downplay,
+        Some(GetobjOk::ExcludeSelectable) => Fit::ExcludeSelectable,
+        Some(GetobjOk::Exclude) | None => Fit::Exclude,
+    }
+}
+
+/// The key of `sdir`, or of self, that names `dir`: what a direction question
+/// reads.
+// C: cmd.c getdir
+fn direction_text(dir: Direction) -> Option<Answer> {
+    let keys = SELF_DIRECTION_KEYS.iter().chain(DIRECTION_KEYS);
+    let (key, _) = keys.into_iter().find(|(_, d)| *d == dir)?;
+    Some(Answer::Text(key.to_string()))
+}
+
+/// The rows of a menu question in the engine's order, each with its number in the
+/// question, under the question's own headings (`heads`), else those of their classes.
+// C: the headings of `query_objlist` (pickup.c) with INVORDER_SORT
+pub(crate) fn menu_rows(w: &SimulationWorld, q: &QuestionView) -> Vec<Row<usize>> {
+    let mut rows = Vec::new();
+    let mut shown = None;
+    for (i, row) in q.rows.iter().enumerate() {
+        let class = w.arena.items.get(row.item).map(|item| item.class);
+        let own = q.heads.iter().filter(|(at, _)| *at == i);
+        rows.extend(own.map(|(_, text)| (None, head_of(w, text))));
+        if q.heads.is_empty() && class != shown {
+            rows.push((None, heading(Messages::let_to_name(class, false, w.locale))));
+            shown = class;
+        }
+        let keys = [Some(row.letter), group_key(w, i)].into_iter().flatten();
+        let mut item = line(row.text.clone(), String::from_iter(keys));
+        item.preselected = in_use(w) == Some(i);
+        item.ticked = q.ticked.as_ref().is_some_and(|on| on.contains(&i));
+        item.symbol = (class.is_some())
+            .then(|| w.menu_glyph(Some(row.item)))
+            .flatten();
+        rows.push((Some(i), item));
+    }
+    let below = q.heads.iter().filter(|(at, _)| *at >= q.rows.len());
+    rows.extend(below.map(|(_, text)| (None, head_of(w, text))));
+    rows
+}
+
+/// [`head`], but `#?`'s lines are C's `add_menu_str` but for its heading.
+// C: cmd.c doextlist
+fn head_of(w: &SimulationWorld, text: &str) -> MenuItem {
+    let ext = matches!(&w.pending, Some(PendingQuestion::Ask(q))
+        if matches!(q.then, Then::ExtList { .. }));
+    let heading = Words::HelpHeading.say(EXT_LIST_HEADING, w.locale);
+    match ext && text != heading {
+        true => line(text, ""),
+        false => head(text),
+    }
+}
+
+/// A line of a menu that picks nothing: a heading, or, set in by four spaces, the text of
+/// the row above (C `add_menu_str`).
+fn head(text: &str) -> MenuItem {
+    match text.starts_with("    ") {
+        true => line(text, ""),
+        false => heading(text),
+    }
+}
+
+/// The row of the order in use in the menu of the orders.
+// C: insight.c set_vanq_order
+fn in_use(w: &SimulationWorld) -> Option<usize> {
+    let Some(PendingQuestion::Pages(q)) = &w.pending else {
+        return None;
+    };
+    let PagesAsk::SortOrder { modes } = &q.ask else {
+        return None;
+    };
+    modes.iter().position(|m| *m == w.options.vanq_sortmode)
+}
+
+/// The second key of row `i` of `/`'s menu and of `versinfo`'s (C `gch` of `add_menu`).
+// C: pager.c do_look, options.c handler_versinfo
+fn group_key(w: &SimulationWorld, i: usize) -> Option<char> {
+    match &w.pending {
+        Some(PendingQuestion::Ask(q)) => match &q.then {
+            Then::LookMenu { picks } => picks.get(i)?.1,
+            // the second row: `s` searches and `:` goes back
+            Then::ExtList { list } if i == 1 => {
+                Some(if list.search.is_empty() { 's' } else { ':' })
+            }
+            Then::Options { .. } => w.version_key(i),
+            _ => None,
+        },
+        _ => None,
+    }
+}
+
+/// The line the engine reads for an answer to a prompt that is not one: a
+/// direction, a letter of the pack, or one of the keys.
+fn typed_answer(a: &Answer, direction: bool, keys: bool, counted: bool) -> Option<Answer> {
+    match a {
+        Answer::Direction(d) if direction => direction_text(*d),
+        Answer::Item(letter) => Some(Answer::Text(letter.to_string())),
+        Answer::ItemCount(letter, count) if counted => {
+            Some(Answer::Text(format!("{count}{letter}")))
+        }
+        Answer::YesNo(key) if keys => Some(Answer::Text(key.to_string())),
+        _ => None,
+    }
+}
+
+/// The engine reply of `key` to a question of `kind`.
+fn yes_no_reply(kind: QuestionKind, key: char) -> Option<nava_core::Reply> {
+    use nava_core::Reply;
+    use QuestionKind as K;
+    Some(match (kind, key) {
+        (K::YesNo | K::YesNoQuit | K::YesNoAllQuit | K::YesNoQuitMenu, 'y') => Reply::Yes,
+        (K::YesNo | K::YesNoQuit | K::YesNoAllQuit | K::YesNoQuitMenu, 'n') => Reply::No,
+        (K::YesNoQuit | K::YesNoAllQuit | K::YesNoQuitMenu, 'q') => Reply::Quit,
+        (K::YesNoQuitMenu, 'm') => Reply::Text("m".into()),
+        (K::YesNoAllQuit, 'a') => Reply::All,
+        _ => return None,
+    })
+}
+
+/// `x,y`, with the key that picks it after a space if not `.`.
+fn position_reply(text: &str) -> Option<nava_core::Reply> {
+    use nava_core::ast::PickKey;
+    let (square, key) = match text.trim().rsplit_once(' ') {
+        Some((square, ".")) => (square, Some(PickKey::Traditional)),
+        Some((square, ",")) => (square, Some(PickKey::Quick)),
+        Some((square, ";")) => (square, Some(PickKey::Once)),
+        Some((square, ":")) => (square, Some(PickKey::Verbose)),
+        _ => (text, None),
+    };
+    let (x, y) = square.split_once(',')?;
+    let at = Coord::new(x.trim().parse().ok()?, y.trim().parse().ok()?)?;
+    Some(match key {
+        Some(key) => nava_core::Reply::Pick(at, key),
+        None => nava_core::Reply::Position(at),
+    })
+}
+
+/// The reply an answer to a prompt of `kind` stands for; `None` when the
+/// answer does not fit the question, as no line answers a menu. Escape (`Cancel`) is `Quit`.
+pub fn reply_of(kind: QuestionKind, answer: &Answer) -> Option<nava_core::Reply> {
+    use nava_core::Reply;
+    match (kind, answer) {
+        (_, Answer::Cancel) => Some(Reply::Quit),
+        (kind, &Answer::YesNo(key)) => yes_no_reply(kind, key),
+        (QuestionKind::Text, Answer::Text(s)) => Some(Reply::Text(s.clone())),
+        (QuestionKind::Position, Answer::Position(c)) => Some(Reply::Position(*c)),
+        (QuestionKind::Position, Answer::Pick(c, key)) => Some(Reply::Pick(*c, *key)),
+        _ => None,
+    }
+}
+
+/// The `answer` text action's `text`, read for a question of `kind`: `y`,
+/// `n` or, where the question has it, `q` (or the word); a line; `row[:count]`
+/// words (row from 0, count 0 or none: all of it).
+fn reply_from_text(kind: QuestionKind, text: &str) -> Result<nava_core::Reply, String> {
+    use nava_core::Reply;
+    match kind {
+        QuestionKind::YesNo
+        | QuestionKind::YesNoQuit
+        | QuestionKind::YesNoAllQuit
+        | QuestionKind::YesNoQuitMenu => {
+            let quits = kind != QuestionKind::YesNo;
+            match text.trim().to_ascii_lowercase().as_str() {
+                "y" | "yes" => Ok(Reply::Yes),
+                "n" | "no" => Ok(Reply::No),
+                "q" | "quit" if quits => Ok(Reply::Quit),
+                "m" if kind == QuestionKind::YesNoQuitMenu => Ok(Reply::Text("m".into())),
+                other if quits => Err(format!("answer y, n or q, not '{other}'")),
+                other => Err(format!("answer y or n, not '{other}'")),
+            }
+        }
+        QuestionKind::Text => Ok(Reply::Text(text.to_string())),
+        QuestionKind::Position => {
+            position_reply(text).ok_or_else(|| format!("answer x,y, not '{text}'"))
+        }
+        QuestionKind::Menu => {
+            let mut picks = Vec::new();
+            for word in text.split_whitespace() {
+                let (row, count) = word.split_once(':').unwrap_or((word, "0"));
+                let row = row.parse().map_err(|_| format!("bad row '{word}'"))?;
+                let count = count.parse().map_err(|_| format!("bad count '{word}'"))?;
+                picks.push((row, count));
+            }
+            picks.sort_by_key(|(row, _)| *row); // the order of C's menu
+            Ok(Reply::Picks(picks))
+        }
+    }
+}
+
+impl AgentSession {
+    /// C `PICK_ONE` for the menus of places, maps, looks, help and commands: a letter answers at once.
+    // C: cmd.c doterrain, artifact.c invoke_create_portal, apply.c use_grapple, pager.c do_look
+    fn menu_mode(&self) -> MenuMode {
+        use ItemsAsk as A;
+        match &self.world().pending {
+            Some(PendingQuestion::Items(q))
+                if matches!(
+                    q.ask,
+                    A::Terrain | A::InvokePortal { .. } | A::GrappleMenu { .. }
+                ) =>
+            {
+                MenuMode::One
+            }
+            Some(PendingQuestion::Ask(q))
+                if matches!(
+                    q.then,
+                    Then::LookMenu { .. }
+                        | Then::LookItem
+                        | Then::HelpMenu
+                        | Then::ExtList { .. }
+                        | Then::SquareMenu { .. }
+                        | Then::SpellToCast
+                        | Then::CannedObject { .. }
+                        | Then::TravelGoal { .. }
+                        | Then::Options { .. }
+                        // C: iactions.c itemactions, invent.c reroll_menu, options.c ask_do_tutorial
+                        | Then::Tutorial
+                        | Then::ItemActions { .. }
+                        | Then::Reroll
+                ) =>
+            {
+                MenuMode::One
+            }
+            _ => MenuMode::Any,
+        }
+    }
+
+    /// The prompt of [`item_question`](Self::item_question).
+    #[allow(clippy::result_large_err)]
+    fn getobj_question(&self, query: &ItemQuery) -> Result<Prompt, CommandReply> {
+        let w = self.world();
+        let all = self.pack_choices();
+        let fits: Vec<Fit> = all
+            .iter()
+            .map(|c| c.index.map_or(query.gold, |i| (query.fit)(w, i)))
+            .collect();
+        let prompt = item_prompt("question", None, query, all, &fits, w.locale)?;
+        Ok(Prompt {
+            id: "question:answer".into(),
+            ..prompt
+        })
+    }
+
+    /// The question the hero must answer before anything else, if any.
+    pub fn pending_question(&self) -> Option<QuestionView> {
+        self.world().pending_question()
+    }
+
+    /// The engine says some prompts as a line too (C `scrolltele`'s "Where do
+    /// you want to be teleported?"). The question shows it, so it leaves the
+    /// step's lines: a client would put it behind `--More--` and ask again.
+    /// The ring and the events keep it.
+    // C: teleport.c scrolltele
+    pub(crate) fn drop_asked_line(&self, reply: &mut CommandReply) {
+        let CommandReply::Done {
+            messages,
+            observation,
+            ..
+        } = reply
+        else {
+            return;
+        };
+        let Some(q) = self.pending_question() else {
+            return;
+        };
+        if let Some(at) = messages.iter().rposition(|line| *line == q.text) {
+            messages.remove(at);
+            let places = observation.page_after.iter_mut();
+            let places = places.chain(&mut observation.stop_after);
+            places.filter(|n| **n > at).for_each(|n| *n -= 1);
+        }
+    }
+
+    /// The `answer` and `answer_quit` text actions. `None`: another name.
+    pub(crate) fn answer_action(
+        &self,
+        name: &str,
+        text: Option<&str>,
+    ) -> Option<Result<ActionAst, String>> {
+        let name = name.trim().to_ascii_lowercase();
+        if !QUESTION_STEP_ACTIONS.contains(&name.as_str()) {
+            return None;
+        }
+        // Nobody asked: the engine says nothing and spends nothing.
+        let Some(q) = self.pending_question() else {
+            return Some(Ok(ActionAst::Answer(nava_core::Reply::Quit)));
+        };
+        let reply = if name == "answer_quit" {
+            Ok(nava_core::Reply::Quit)
+        } else {
+            reply_from_text(q.kind, text.unwrap_or(""))
+        };
+        Some(reply.map(ActionAst::Answer))
+    }
+
+    /// C `yn_function`, `getlin`, `select_menu` of the pending question
+    /// ([`Command::Answer`](crate::Command::Answer)).
+    #[allow(clippy::result_large_err)]
+    pub(crate) fn ask_answer(&mut self, answers: &mut Answers) -> Result<Plan, CommandReply> {
+        let Some(q) = self.pending_question() else {
+            return Err(crate::command::refuse(""));
+        };
+        if let Some(PendingQuestion::Loot(q)) = &self.world().pending {
+            let q = q.clone();
+            return self.answer_loot(&q, answers);
+        }
+        if let Some(PendingQuestion::Tip(q)) = &self.world().pending {
+            let q = q.clone();
+            if let Some(plan) = self.answer_tip(&q, answers)? {
+                return Ok(plan);
+            }
+        }
+        // C: cmd.c dotherecmdmenu, getdir. The world has this one for a question of a line:
+        // its `?` does not ask again.
+        let there = matches!(&self.world().pending,
+            Some(PendingQuestion::Ask(q)) if q.then == Then::ThereWay);
+        let direction = there || self.world().asks_direction();
+        let keys = matches!(
+            &self.world().pending,
+            Some(PendingQuestion::Items(q)) if q.ask == ItemsAsk::HideOrWeb
+        )
+        .then_some(HIDE_SPIN_CHARS);
+        let query = self.item_question();
+        let prompt = match query {
+            Some(query) => Some(self.getobj_question(query)?),
+            None => prompt_of(&q, direction, keys).map(|p| self.named_getdir(p)),
+        };
+        let Some(prompt) = prompt else {
+            let how = match q.ticked {
+                Some(_) => MenuMode::Any,
+                None => self.menu_mode(),
+            };
+            let menu = MenuAsk {
+                id: "question",
+                title: q.text.clone(),
+                how,
+            };
+            let picks = menu.select(menu_rows(self.world(), &q), answers)?;
+            let reply = picks.map_or(nava_core::Reply::Quit, nava_core::Reply::Picks);
+            return Ok(Plan::Act(ActionAst::Answer(reply)));
+        };
+        let a = self.take_answer(query, &prompt, answers)?;
+        let typed = typed_answer(&a, direction, keys.is_some(), query.is_some());
+        match reply_of(q.kind, typed.as_ref().unwrap_or(&a)) {
+            Some(r) => Ok(Plan::Act(ActionAst::Answer(r))),
+            None => Err(crate::command::refuse("")),
+        }
+    }
+
+    /// The next answer; `Err` asks `prompt`. At an item prompt that takes no
+    /// count, one typed with a count is told so and passed over.
+    // C: invent.c getobj, without GETOBJ_ALLOWCNT
+    #[allow(clippy::result_large_err)]
+    fn take_answer(
+        &self,
+        query: Option<&ItemQuery>,
+        prompt: &Prompt,
+        answers: &mut Answers,
+    ) -> Result<Answer, CommandReply> {
+        let countless = query.is_some_and(|q| !q.allow_count);
+        let hands = query.map_or(Fit::Exclude, |q| q.hands);
+        loop {
+            match next_answer(self.world(), prompt, hands, answers)? {
+                Answer::ItemCount(_, count) if countless && count > 0 => {
+                    answers.say(Messages::no_count_allowed(self.world().locale));
+                }
+                answer => return Ok(answer),
+            }
+        }
+    }
+}

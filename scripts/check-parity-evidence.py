@@ -5,10 +5,10 @@
 
 Each table of the four area files (flow-ui, hero, monsters-combat, objects-dungeon) has a status
 column; the next column is the evidence. In the evidence of a ✅ PRESENT or 🟡 PARTIAL row, a file
-name (`agent/arms/naming.rs`, `play.js`, `crates/nethacked-sim/tests/x.rs`) must match a tracked
+name (`agent/arms/naming.rs`, `play.js`, `crates/nava-sim/tests/x.rs`) must match a tracked
 file, and a line (`file.rs:1184`, `file.rs:10-20`, `file.rs:5, :9`) must not be past the end of it.
 A function or test named in backticks with three or more snake_case words (`a_long_pick_any_menu`)
-must occur in the code, or be the name of a code file without its extension. A short path is read as the end of a path (`sim/naming.rs` is `crates/nethacked-sim/src/naming.rs`);
+must occur in the code, or be the name of a code file without its extension. A short path is read as the end of a path (`sim/naming.rs` is `crates/nava-sim/src/naming.rs`);
 when several files match, one long enough is enough. Rows of ❌ MISSING name what is not there and
 are not looked at. Reports file, line, row and what is wrong; --check exits 1 if there is any.
 Standard library and git only.
@@ -38,8 +38,8 @@ def tracked(root):
 
 def names(f):
     """The names a row may give file `f`: the loader of traces keeps the one it had in the engine."""
-    moved = "crates/nethacked-replay/src/"
-    return (f, "crates/nethacked-sim/src/oracle/" + f[len(moved):]) if f.startswith(moved) else (f,)
+    moved = "crates/nava-replay/src/"
+    return (f, "crates/nava-sim/src/oracle/" + f[len(moved):]) if f.startswith(moved) else (f,)
 
 
 def candidates(token, files, here="docs/parity"):
@@ -48,12 +48,12 @@ def candidates(token, files, here="docs/parity"):
         return [f for f in files if f == posixnorm(here + "/" + token)]
     found = [f for f in files if any(n == token or n.endswith("/" + token) for n in names(f))]
     parts = token.split("/")
-    if parts[0] in CRATE_SHORT and len(parts) > 1:  # `sim/naming.rs` is `crates/nethacked-sim/src/naming.rs`
-        prefix, rest = f"crates/nethacked-{parts[0]}/", "/".join(parts[1:])
+    if parts[0] in CRATE_SHORT and len(parts) > 1:  # `sim/naming.rs` is `crates/nava-sim/src/naming.rs`
+        prefix, rest = f"crates/nava-{parts[0]}/", "/".join(parts[1:])
         found += [f for f in files
                   if any(n.startswith(prefix) and (n.endswith("/" + rest) or n == rest) for n in names(f))]
     if not found and "tests/" in token and "tests/all/" not in token:
-        # the tests of nethacked-sim are modules of one binary: `tests/x.rs` is `tests/all/x.rs`
+        # the tests of nava-sim are modules of one binary: `tests/x.rs` is `tests/all/x.rs`
         return candidates(token.replace("tests/", "tests/all/", 1), files, here)
     return found
 

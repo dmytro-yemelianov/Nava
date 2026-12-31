@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-CRATES = ("nethacked-sim", "nethacked-i18n")
+CRATES = ("nava-sim", "nava-i18n")
 
 
 def expand_braces(name):

@@ -616,21 +616,21 @@ dependencies = [
 ]
 
 [[package]]
-name = "nethacked-agent"
-version = "1.7.0"
+name = "nava-agent"
+version = "2.0.0"
 dependencies = [
  "axum",
  "libc",
- "nethacked-agent",
- "nethacked-arena",
- "nethacked-core",
- "nethacked-data",
- "nethacked-dungeon",
- "nethacked-i18n",
- "nethacked-replay",
- "nethacked-scene",
- "nethacked-sim",
- "nethacked-types",
+ "nava-agent",
+ "nava-arena",
+ "nava-core",
+ "nava-data",
+ "nava-dungeon",
+ "nava-i18n",
+ "nava-replay",
+ "nava-scene",
+ "nava-sim",
+ "nava-types",
  "rand 0.8.8",
  "rand_chacha 0.3.1",
  "serde",
@@ -640,10 +640,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "nethacked-arena"
-version = "1.7.0"
+name = "nava-arena"
+version = "2.0.0"
 dependencies = [
- "nethacked-types",
+ "nava-types",
  "proptest",
  "serde",
  "serde_json",
@@ -651,10 +651,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "nethacked-core"
-version = "1.7.0"
+name = "nava-core"
+version = "2.0.0"
 dependencies = [
- "nethacked-types",
+ "nava-types",
  "proptest",
  "schemars",
  "serde",
@@ -662,13 +662,13 @@ dependencies = [
 ]
 
 [[package]]
-name = "nethacked-data"
-version = "1.7.0"
+name = "nava-data"
+version = "2.0.0"
 dependencies = [
  "miniz_oxide",
- "nethacked-arena",
- "nethacked-core",
- "nethacked-types",
+ "nava-arena",
+ "nava-core",
+ "nava-types",
  "rand 0.9.5",
  "schemars",
  "serde",
@@ -676,11 +676,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "nethacked-dungeon"
-version = "1.7.0"
+name = "nava-dungeon"
+version = "2.0.0"
 dependencies = [
- "nethacked-core",
- "nethacked-types",
+ "nava-core",
+ "nava-types",
  "proptest",
  "rand 0.9.5",
  "rand_chacha 0.9.0",
@@ -689,14 +689,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "nethacked-handbook"
-version = "1.7.0"
+name = "nava-handbook"
+version = "2.0.0"
 dependencies = [
- "nethacked-arena",
- "nethacked-data",
- "nethacked-i18n",
- "nethacked-sim",
- "nethacked-types",
+ "nava-arena",
+ "nava-data",
+ "nava-i18n",
+ "nava-sim",
+ "nava-types",
  "rand 0.9.5",
  "rand_chacha 0.9.0",
  "serde_json",
@@ -704,30 +704,30 @@ dependencies = [
 ]
 
 [[package]]
-name = "nethacked-i18n"
-version = "1.7.0"
+name = "nava-i18n"
+version = "2.0.0"
 dependencies = [
- "nethacked-data",
- "nethacked-types",
+ "nava-data",
+ "nava-types",
  "serde",
  "serde_json",
 ]
 
 [[package]]
-name = "nethacked-lua"
-version = "1.7.0"
+name = "nava-lua"
+version = "2.0.0"
 
 [[package]]
-name = "nethacked-mcp"
-version = "1.7.0"
+name = "nava-mcp"
+version = "2.0.0"
 dependencies = [
  "axum",
  "libc",
- "nethacked-agent",
- "nethacked-data",
- "nethacked-pack",
- "nethacked-sim",
- "nethacked-types",
+ "nava-agent",
+ "nava-data",
+ "nava-pack",
+ "nava-sim",
+ "nava-types",
  "rand 0.8.8",
  "serde",
  "serde_json",
@@ -735,16 +735,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "nethacked-pack"
-version = "1.7.0"
+name = "nava-pack"
+version = "2.0.0"
 dependencies = [
  "clap",
- "nethacked-agent",
- "nethacked-arena",
- "nethacked-core",
- "nethacked-data",
- "nethacked-sim",
- "nethacked-types",
+ "nava-agent",
+ "nava-arena",
+ "nava-core",
+ "nava-data",
+ "nava-sim",
+ "nava-types",
  "proptest",
  "schemars",
  "serde",
@@ -754,40 +754,40 @@ dependencies = [
 ]
 
 [[package]]
-name = "nethacked-replay"
-version = "1.7.0"
+name = "nava-replay"
+version = "2.0.0"
 dependencies = [
- "nethacked-arena",
- "nethacked-core",
- "nethacked-data",
- "nethacked-dungeon",
- "nethacked-i18n",
- "nethacked-sim",
- "nethacked-types",
+ "nava-arena",
+ "nava-core",
+ "nava-data",
+ "nava-dungeon",
+ "nava-i18n",
+ "nava-sim",
+ "nava-types",
  "serde_json",
 ]
 
 [[package]]
-name = "nethacked-scene"
+name = "nava-scene"
 version = "0.9.0"
-source = "git+https://github.com/dmytro-yemelianov/nethacked-view.git?tag=scene-v9.7#e5a17e84c4ccc214fb02cfb3f8543b140781c695"
+source = "git+https://github.com/dmytro-yemelianov/nava-view.git?tag=scene-v9.8#505da707c902d129a8eed0ab817135102d8b89f4"
 dependencies = [
  "serde",
 ]
 
 [[package]]
-name = "nethacked-sim"
-version = "1.7.0"
+name = "nava-sim"
+version = "2.0.0"
 dependencies = [
- "nethacked-arena",
- "nethacked-core",
- "nethacked-data",
- "nethacked-dungeon",
- "nethacked-i18n",
- "nethacked-lua",
- "nethacked-replay",
- "nethacked-sim",
- "nethacked-types",
+ "nava-arena",
+ "nava-core",
+ "nava-data",
+ "nava-dungeon",
+ "nava-i18n",
+ "nava-lua",
+ "nava-replay",
+ "nava-sim",
+ "nava-types",
  "proptest",
  "rand 0.9.5",
  "rand_chacha 0.9.0",
@@ -798,27 +798,27 @@ dependencies = [
 ]
 
 [[package]]
-name = "nethacked-tui"
-version = "1.7.0"
+name = "nava-tui"
+version = "2.0.0"
 dependencies = [
  "crossterm",
  "libc",
- "nethacked-agent",
- "nethacked-arena",
- "nethacked-core",
- "nethacked-data",
- "nethacked-dungeon",
- "nethacked-i18n",
- "nethacked-pack",
- "nethacked-sim",
- "nethacked-types",
+ "nava-agent",
+ "nava-arena",
+ "nava-core",
+ "nava-data",
+ "nava-dungeon",
+ "nava-i18n",
+ "nava-pack",
+ "nava-sim",
+ "nava-types",
  "serde_json",
  "signal-hook",
 ]
 
 [[package]]
-name = "nethacked-types"
-version = "1.7.0"
+name = "nava-types"
+version = "2.0.0"
 dependencies = [
  "proptest",
  "schemars",
@@ -828,21 +828,21 @@ dependencies = [
 ]
 
 [[package]]
-name = "nethacked-wasm"
-version = "1.7.0"
+name = "nava-wasm"
+version = "2.0.0"
 dependencies = [
  "console_error_panic_hook",
  "getrandom 0.2.17",
  "getrandom 0.3.4",
- "nethacked-agent",
- "nethacked-arena",
- "nethacked-core",
- "nethacked-data",
- "nethacked-dungeon",
- "nethacked-i18n",
- "nethacked-pack",
- "nethacked-sim",
- "nethacked-types",
+ "nava-agent",
+ "nava-arena",
+ "nava-core",
+ "nava-data",
+ "nava-dungeon",
+ "nava-i18n",
+ "nava-pack",
+ "nava-sim",
+ "nava-types",
  "pixel-ssh-framebuffer",
  "pixel-ssh-render-web",
  "pixel-ssh-view",

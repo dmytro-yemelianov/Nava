@@ -11,7 +11,7 @@ TOOL = REPO / "scripts" / "plan" / "apply_rows.py"
 
 TABLE = """# Table
 
-| Mechanic | C reference | NetHackED status | Evidence | Player impact |
+| Mechanic | C reference | Nava status | Evidence | Player impact |
 |---|---|---|---|---|
 | Rings (a \\| b) | do_wear.c | ✅ PRESENT | `old.rs` | old impact |
 | Potions | quaff | 🟡 PARTIAL | `p.rs` | p impact |

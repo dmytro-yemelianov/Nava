@@ -1,9 +1,0 @@
-[package]
-name = "nethacked-lua"
-license = "NGPL"
-version = "1.7.0"
-authors = ["Dmytro Yemelianov (Emelyanov)"]
-edition = "2021"
-description = "A Lua 5.4 interpreter for NetHackED's level files: no dependencies, no I/O"
-
-[dependencies]

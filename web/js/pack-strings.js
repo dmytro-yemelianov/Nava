@@ -8,7 +8,7 @@ export const LANG = new URLSearchParams(query).get('lang') === 'uk' ? 'uk' : 'en
 export const WORDS = {
   en: {
     page: {
-      title: 'NetHackED Packs — from Yemelianov (Emelyanov Dmytro)',
+      title: 'Nava Packs — from Yemelianov (Emelyanov Dmytro)',
       play: '← Play', heading: 'Rule packs', portfolio: 'Portfolio', source: 'Source', other: 'Українською',
       new: '+ New from vanilla', uploadPack: 'Upload .nhpack', uploadFiles: 'Upload pack files', uploadFolder: 'Upload pack folder',
       drop: 'Drop .nhpack or .toml files here',
@@ -36,7 +36,7 @@ export const WORDS = {
     noToml: 'No .toml files found.',
     refused: "This pack's bundle does not open.",
     refusedSources: 'Its sources are stored: use Edit → Save to build it again.',
-    newPack: { name: 'My Pack', description: 'Created in the NetHackED web pack editor' },
+    newPack: { name: 'My Pack', description: 'Created in the Nava web pack editor' },
     form: 'Form', raw: 'Raw TOML', save: 'Save', downloadSources: 'Download sources',
     noSources: 'This pack has no source files to edit. Download it or create a new pack from vanilla.',
     noSchema: 'The list of the numbers did not load. Edit mechanics.toml in Raw TOML mode.',
@@ -53,7 +53,7 @@ export const WORDS = {
   },
   uk: {
     page: {
-      title: 'NetHackED: набори правил — Yemelianov (Ємельянов Дмитро)',
+      title: 'Нава: набори правил — Yemelianov (Ємельянов Дмитро)',
       play: '← До гри', heading: 'Набори правил', portfolio: 'Портфоліо', source: 'Код', other: 'English',
       new: '+ Новий набір', uploadPack: 'Завантажити .nhpack', uploadFiles: 'Завантажити файли набору', uploadFolder: 'Завантажити теку набору',
       drop: 'Перетягніть сюди файли .nhpack або .toml',
@@ -90,7 +90,7 @@ export const WORDS = {
     noToml: 'Файлів .toml не знайдено.',
     refused: 'Цей набір не відкривається.',
     refusedSources: 'Його вихідні файли збережено: відкрийте «Редагувати» й натисніть «Зберегти», щоб зібрати набір знову.',
-    newPack: { name: 'Мій набір', description: 'Створено в редакторі наборів правил NetHackED' },
+    newPack: { name: 'Мій набір', description: 'Створено в редакторі наборів правил Нави' },
     form: 'Форма', raw: 'Текст TOML', save: 'Зберегти', downloadSources: 'Звантажити вихідні файли',
     noSources: 'Цей набір не має вихідних файлів, тож редагувати його не можна. Звантажте його або створіть новий.',
     noSchema: 'Список чисел не завантажився. Редагуйте mechanics.toml у режимі «Текст TOML».',

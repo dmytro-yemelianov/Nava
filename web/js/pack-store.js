@@ -1,9 +1,9 @@
 // Catalog of rule packs: vanilla, bundled (web/packs/index.json), and packs
 // the visitor uploaded or edited (IndexedDB, keyed by hash).
 
-const DB_NAME = 'nethacked-packs';
+const DB_NAME = 'nava-packs';
 const STORE = 'packs';
-export const ACTIVE_KEY = 'nethacked.activePack';
+export const ACTIVE_KEY = 'nava.activePack';
 
 function openDb() {
   return new Promise((resolve, reject) => {

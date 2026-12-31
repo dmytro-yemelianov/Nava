@@ -36,7 +36,7 @@ CODE = """impl World {
 class StubsTests(unittest.TestCase):
     def run_tool(self, *args, code=CODE):
         with tempfile.TemporaryDirectory() as tmp:
-            src = Path(tmp) / "crates" / "nethacked-sim" / "src"
+            src = Path(tmp) / "crates" / "nava-sim" / "src"
             src.mkdir(parents=True)
             (src / "a.rs").write_text(code)
             (src / "a_tests.rs").write_text("pub fn lost_one() {}\n")
@@ -74,8 +74,8 @@ class StubsTests(unittest.TestCase):
     def test_tests_lists_what_asserts_a_stub_was_entered(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            src = root / "crates" / "nethacked-sim" / "src"
-            tests = root / "crates" / "nethacked-sim" / "tests"
+            src = root / "crates" / "nava-sim" / "src"
+            tests = root / "crates" / "nava-sim" / "tests"
             src.mkdir(parents=True)
             tests.mkdir(parents=True)
             (src / "a.rs").write_text(CODE)
@@ -89,12 +89,12 @@ class StubsTests(unittest.TestCase):
             r = subprocess.run([sys.executable, str(TOOL), "--plan", str(plan), "--root", tmp, "--tests"],
                                capture_output=True, text=True)
             lines = r.stdout.splitlines()
-            self.assertIn("       test crates/nethacked-sim/tests/t.rs:3", lines)
-            self.assertIn("       test crates/nethacked-sim/tests/t.rs:6", lines)
-            self.assertIn("       test crates/nethacked-sim/tests/t.rs:9", lines)  # the name on the line after the call
+            self.assertIn("       test crates/nava-sim/tests/t.rs:3", lines)
+            self.assertIn("       test crates/nava-sim/tests/t.rs:6", lines)
+            self.assertIn("       test crates/nava-sim/tests/t.rs:9", lines)  # the name on the line after the call
             self.assertEqual(sum(l.startswith("       test") for l in lines), 3)
             at = next(i for i, l in enumerate(lines) if "couldsee" in l and l.startswith("S1"))
-            self.assertEqual(lines[at + 1], "       test crates/nethacked-sim/tests/t.rs:3")
+            self.assertEqual(lines[at + 1], "       test crates/nava-sim/tests/t.rs:3")
             plain = subprocess.run([sys.executable, str(TOOL), "--plan", str(plan), "--root", tmp],
                                    capture_output=True, text=True)
             self.assertNotIn("       test ", plain.stdout)
@@ -103,8 +103,8 @@ class StubsTests(unittest.TestCase):
             mod = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(mod)
             self.assertEqual(mod.stub_tests(PLAN, root), {
-                "S1": [("couldsee", "crates/nethacked-sim/tests/t.rs:3"), ("cansee", "crates/nethacked-sim/tests/t.rs:9")],
-                "W2": [("m_move", "crates/nethacked-sim/tests/t.rs:6")]})
+                "S1": [("couldsee", "crates/nava-sim/tests/t.rs:3"), ("cansee", "crates/nava-sim/tests/t.rs:9")],
+                "W2": [("m_move", "crates/nava-sim/tests/t.rs:6")]})
 
     def test_a_plan_without_a_table_says_so(self):
         r = self.run_tool("--card", "Z9")

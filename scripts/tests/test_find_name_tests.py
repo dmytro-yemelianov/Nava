@@ -27,7 +27,7 @@ class NameTests(unittest.TestCase):
     def found(self):
         return [(f[1].split("/")[-1], f[3], f[4].split(", ")[1]) for f in fnt.find(self.root)]
 
-    def one(self, body, rel="crates/nethacked-sim/src/a.rs"):
+    def one(self, body, rel="crates/nava-sim/src/a.rs"):
         self.write(rel, body)
         return self.found()
 
@@ -103,21 +103,21 @@ class NameTests(unittest.TestCase):
         body = '#[cfg(test)]\nmod tests {\n fn f(a: &A) -> bool { a.name == "x" }\n}\n'
         self.assertEqual(self.one(body), [])
         bad = 'fn f(a: &A) -> bool { a.name == "x" }\n'
-        self.assertEqual(self.one(bad, "crates/nethacked-sim/src/tests.rs"), [])
-        self.assertEqual(self.one(bad, "crates/nethacked-sim/src/x_tests.rs"), [])
-        self.assertEqual(self.one(bad, "crates/nethacked-sim/tests/x.rs"), [])
+        self.assertEqual(self.one(bad, "crates/nava-sim/src/tests.rs"), [])
+        self.assertEqual(self.one(bad, "crates/nava-sim/src/x_tests.rs"), [])
+        self.assertEqual(self.one(bad, "crates/nava-sim/tests/x.rs"), [])
 
     def test_exception_owner_persistence(self):
-        self.assertEqual(self.one('fn f(a: &A) -> bool { a.name == "x" }', "crates/nethacked-sim/src/owner_persistence/a.rs"), [])
+        self.assertEqual(self.one('fn f(a: &A) -> bool { a.name == "x" }', "crates/nava-sim/src/owner_persistence/a.rs"), [])
 
     def test_exception_typed_text(self):
         bad = 'fn f(a: &A) -> bool { a.name == "x" }\n'
-        self.assertEqual(self.one(bad, "crates/nethacked-sim/src/wish/names.rs"), [])
-        self.assertEqual(self.one(bad, "crates/nethacked-agent/src/commands.rs"), [])
+        self.assertEqual(self.one(bad, "crates/nava-sim/src/wish/names.rs"), [])
+        self.assertEqual(self.one(bad, "crates/nava-agent/src/commands.rs"), [])
         self.assertEqual(self.one("// typed: the player's search words\n" + bad.replace("fn f", "fn g")), [])
 
     def test_other_crates_and_comments(self):
-        self.assertEqual(self.one('fn f(a: &A) -> bool { a.name == "x" }', "crates/nethacked-tui/src/a.rs"), [])
+        self.assertEqual(self.one('fn f(a: &A) -> bool { a.name == "x" }', "crates/nava-tui/src/a.rs"), [])
         self.assertEqual(self.one('fn f(a: &A) -> bool { // a.name == "x"\n true }'), [])
 
     def test_allowed_file(self):
@@ -132,15 +132,15 @@ class NameTests(unittest.TestCase):
                                "--allowed", str(self.root / "allowed.txt"), *args], capture_output=True, text=True)
 
     def test_check_fails_on_unnamed_and_stale(self):
-        self.write("crates/nethacked-sim/src/a.rs", 'fn f(a: &A) -> bool { a.name == "x" }\n')
+        self.write("crates/nava-sim/src/a.rs", 'fn f(a: &A) -> bool { a.name == "x" }\n')
         (self.root / "allowed.txt").write_text("")
         r = self.run_cli("--check")
         self.assertEqual(r.returncode, 1)
         self.assertIn("a.rs:1 f", r.stdout)
-        (self.root / "allowed.txt").write_text("name-test crates/nethacked-sim/src/a.rs f  # reason\n")
+        (self.root / "allowed.txt").write_text("name-test crates/nava-sim/src/a.rs f  # reason\n")
         self.assertEqual(self.run_cli("--check").returncode, 0)
-        (self.root / "allowed.txt").write_text("name-test crates/nethacked-sim/src/a.rs f  # reason\n"
-                                               "name-test crates/nethacked-sim/src/a.rs gone  # reason\n")
+        (self.root / "allowed.txt").write_text("name-test crates/nava-sim/src/a.rs f  # reason\n"
+                                               "name-test crates/nava-sim/src/a.rs gone  # reason\n")
         r = self.run_cli("--check")
         self.assertEqual(r.returncode, 1)
         self.assertIn("matches no finding", r.stderr)

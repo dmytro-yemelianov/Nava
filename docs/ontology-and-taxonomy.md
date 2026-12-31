@@ -1,6 +1,6 @@
-# NetHack & NetHackED Domain Ontology and Taxonomy
+# NetHack & Nava Domain Ontology and Taxonomy
 
-This document establishes the authoritative formal ontology, taxonomic classifications, and semantic relationships for the NetHack domain and its verified Rust rewrite (**NetHackED**).
+This document establishes the authoritative formal ontology, taxonomic classifications, and semantic relationships for the NetHack domain and its verified Rust rewrite (**Nava**).
 
 ---
 

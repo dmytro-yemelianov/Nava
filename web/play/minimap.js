@@ -8,7 +8,7 @@ const box = document.getElementById('fp-map');
 const text = document.getElementById('fp-map-text');
 const stage = document.getElementById('fp');
 let whole = false, part = null, hero = null, eye = null;
-try { whole = localStorage.getItem('nethacked.map') === '1'; } catch { /* storage unavailable */ }
+try { whole = localStorage.getItem('nava.map') === '1'; } catch { /* storage unavailable */ }
 
 const size = () => stage.classList.toggle('whole', whole);
 size();
@@ -16,7 +16,7 @@ size();
 export function mapWhole() {
   whole = !whole;
   size();
-  try { localStorage.setItem('nethacked.map', whole ? '1' : '0'); } catch { /* storage unavailable */ }
+  try { localStorage.setItem('nava.map', whole ? '1' : '0'); } catch { /* storage unavailable */ }
 }
 
 // Sets what the map shows round the hero's square.

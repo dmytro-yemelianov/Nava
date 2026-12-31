@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PreToolUse guard for the Agent tool in the NetHackED repo (registered in .claude/settings.json).
+"""PreToolUse guard for the Agent tool in the Nava repo (registered in .claude/settings.json).
 
 Owner's rule (docs/workflow.md, "Models"): Opus only ports C into the engine; tools, frontends
 and mechanical work run on Sonnet; chores on Haiku; the reviews of a gate on Opus; Fable only for

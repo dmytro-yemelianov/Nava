@@ -21,12 +21,12 @@ class ApiMapTests(unittest.TestCase):
     def test_variant_wield(self):
         out = run("--variant", "Wield")
         self.assertIn("## Command::Wield", out)
-        self.assertIn("def:    crates/nethacked-agent/src/command/kinds.rs:", out)
+        self.assertIn("def:    crates/nava-agent/src/command/kinds.rs:", out)
         self.assertIn("[agent: keymap]", out)
         self.assertIn("keys:   w ", out)
         self.assertIn("## ActionAst::Wield", out)
         self.assertIn("[sim]", out)
-        self.assertIn("crates/nethacked-sim/src/actions/dispatch/worn.rs", out)
+        self.assertIn("crates/nava-sim/src/actions/dispatch/worn.rs", out)
 
     def test_flow_wield_has_no_gap(self):
         out = run("--flow", "Wield")

@@ -4,7 +4,7 @@
   find-data-copies.py [--root DIR] [--c-root DIR] [--by-lane --trunk BRANCH] [--check]
 
 The rule is that tables come from C through the generators (the generated files of
-crates/nethacked-data/src/generated/), never from a hand copy. Looked at: .rs files of
+crates/nava-data/src/generated/), never from a hand copy. Looked at: .rs files of
 crates/*/src outside the generated files, `tests/` folders, `tests.rs`, `*_tests.rs` and
 `#[cfg(test)] mod` blocks. Four rules, one line per finding:
 
@@ -34,7 +34,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import nhversion as nhv  # noqa: E402  (the one place that names the C version)
-GENERATED = "crates/nethacked-data/src/generated/"
+GENERATED = "crates/nava-data/src/generated/"
 ALLOWED = HERE / "data-copies-allowed.txt"
 MIN_ENTRIES = 4
 CONST_RE = re.compile(r"^[ \t]*(?:pub(?:\([^)]*\))?[ \t]+)?(?:const|static)[ \t]+(?:mut[ \t]+)?"

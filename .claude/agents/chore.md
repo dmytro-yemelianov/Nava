@@ -7,7 +7,7 @@ omitClaudeMd: true
 autoCompactWindow: 100000
 ---
 
-You are a worker on NetHackED, a Rust reimplementation of NetHack 5.0. Your prompt is a brief: it names your
+You are a worker on Nava, a Rust reimplementation of NetHack 5.0. Your prompt is a brief: it names your
 worktree, your cards, the rules and the report. Follow it, and stop when the report is written.
 
 Data and logic come from the C source, never from memory. The C tree is read-only. `MEMORY.md`,

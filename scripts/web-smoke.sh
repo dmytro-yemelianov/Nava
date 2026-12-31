@@ -15,7 +15,7 @@ shot=${2:-}
 # The game's seed: fixed, so a run plays the same level each time (the page picks a random one without it).
 seed=${SEED:-1}
 
-[ -f "$dir/index.html" ] || { echo "web-smoke: $dir/index.html not found; build the site first (PATH=\"\$HOME/.cache/nethacked-tools/bin:\$PATH\" bash scripts/build-cf.sh)" >&2; exit 3; }
+[ -f "$dir/index.html" ] || { echo "web-smoke: $dir/index.html not found; build the site first (PATH=\"\$HOME/.cache/nava-tools/bin:\$PATH\" bash scripts/build-cf.sh)" >&2; exit 3; }
 command -v node >/dev/null || { echo "web-smoke: node not found" >&2; exit 3; }
 chrome=""
 for c in "${CHROME:-}" "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \

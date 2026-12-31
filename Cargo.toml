@@ -1,38 +1,38 @@
 [workspace]
 members = [
-    "crates/nethacked-types",
-    "crates/nethacked-arena",
-    "crates/nethacked-dungeon",
-    "crates/nethacked-data",
-    "crates/nethacked-sim",
-    "crates/nethacked-core",
-    "crates/nethacked-agent",
-    "crates/nethacked-mcp",
-    "crates/nethacked-tui",
-    "crates/nethacked-wasm",
-    "crates/nethacked-i18n",
-    "crates/nethacked-pack",
-    "crates/nethacked-lua",
-    "crates/nethacked-handbook",
-    "crates/nethacked-replay",
+    "crates/nava-types",
+    "crates/nava-arena",
+    "crates/nava-dungeon",
+    "crates/nava-data",
+    "crates/nava-sim",
+    "crates/nava-core",
+    "crates/nava-agent",
+    "crates/nava-mcp",
+    "crates/nava-tui",
+    "crates/nava-wasm",
+    "crates/nava-i18n",
+    "crates/nava-pack",
+    "crates/nava-lua",
+    "crates/nava-handbook",
+    "crates/nava-replay",
 ]
-# Every member but nethacked-replay: it turns the engine's feature `oracle` on, and Cargo
+# Every member but nava-replay: it turns the engine's feature `oracle` on, and Cargo
 # joins features over the packages of one build.
 default-members = [
-    "crates/nethacked-types",
-    "crates/nethacked-arena",
-    "crates/nethacked-dungeon",
-    "crates/nethacked-data",
-    "crates/nethacked-sim",
-    "crates/nethacked-core",
-    "crates/nethacked-agent",
-    "crates/nethacked-mcp",
-    "crates/nethacked-tui",
-    "crates/nethacked-wasm",
-    "crates/nethacked-i18n",
-    "crates/nethacked-pack",
-    "crates/nethacked-lua",
-    "crates/nethacked-handbook",
+    "crates/nava-types",
+    "crates/nava-arena",
+    "crates/nava-dungeon",
+    "crates/nava-data",
+    "crates/nava-sim",
+    "crates/nava-core",
+    "crates/nava-agent",
+    "crates/nava-mcp",
+    "crates/nava-tui",
+    "crates/nava-wasm",
+    "crates/nava-i18n",
+    "crates/nava-pack",
+    "crates/nava-lua",
+    "crates/nava-handbook",
 ]
 resolver = "2"
 
@@ -47,7 +47,7 @@ debug = "line-tables-only"
 [profile.dev.package."*"]
 debug = false
 
-# Batches of bot games (nethacked-batch): 18 to 28% less CPU for a build of
+# Batches of bot games (nava-batch): 18 to 28% less CPU for a build of
 # three minutes, so not in `release`.
 [profile.batch]
 inherits = "release"
@@ -56,5 +56,5 @@ codegen-units = 1
 
 # The walker recurses; unoptimised its frames are several kilobytes, too deep for
 # a test thread at the limit of nested calls.
-[profile.dev.package.nethacked-lua]
+[profile.dev.package.nava-lua]
 opt-level = 1

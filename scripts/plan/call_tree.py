@@ -61,7 +61,7 @@ GLYPH_MINES = {(f, "In_mines") for f in (
 # table of functions `nhl_get_timertype` does not read; `dealloc_obj` frees what an object holds
 # M6b C3: `makelevel`'s guard against a game without dungeons, which `new_game` has made, and the quest's locate
 # level, which the engine keeps in its topology (mklev.c:1262, 1280); a migrant keeps its dungeon and its level, no
-# ledger number (dog.c:942); the end page is the frontends' (end.c:1535, nethacked-agent rip.rs)
+# ledger number (dog.c:942); the end page is the frontends' (end.c:1535, nava-agent rip.rs)
 # M6b V1: a look records the ground she sees: `update_memory` writes `last_seen` after her step and before what the
 # square does to her (hack.c:2972), when she leaves a level (do.c:1625) and at the end of an action that took time;
 # a square she feels is recorded by `_map_location`'s port (display.c:469); the end's pages are the frontends'
@@ -95,7 +95,7 @@ GLYPH_MINES = {(f, "In_mines") for f in (
 # agent crate (`ending.rs`)
 # M8c T1: `free_tutorial` frees the pack put aside at the end of the program; at the way out it is empty (nhlua.c:1813)
 # M8c B2: `newebones` is the memory for a part that `restmon` reads; here a record is read with all its parts (restore.c:365)
-# M8c E1, E2: `#quit` is a row of the command list, whose fn is the agent's `quit` (nethacked-agent ending.rs calls `done2`);
+# M8c E1, E2: `#quit` is a row of the command list, whose fn is the agent's `quit` (nava-agent ending.rs calls `done2`);
 # the agent's `disclose` asks `should_query_disclose_option`;
 # `prscore` runs without a game and makes the dungeons for their names, which are texts here (topten.c:1234)
 NO_CALL = {("doextlist", "done2"), ("cmd_from_ecname", "done2"), ("update_rest_on_space", "done2"),
@@ -190,7 +190,7 @@ NO_CALL = {("doextlist", "done2"), ("cmd_from_ecname", "done2"), ("update_rest_o
            # `order_chosen` (insight.c:2805,2854); lines for C's own debugging of its Lua (nhlua.c:2376)
            ("show_achievements", "record_achievement"), ("list_vanquished", "set_vanq_order"),
            ("nhl_done", "livelog_printf"),
-           # the agent asks the end's questions and shows their pages (nethacked-agent ending.rs `disclose`, tested by
+           # the agent asks the end's questions and shows their pages (nava-agent ending.rs `disclose`, tested by
            # `disclose_lists_api`), and no fn of the agent is read as a port (end.c:651,660,670,685)
            ("disclose", "enlightenment"), ("disclose", "list_vanquished"), ("disclose", "count_achievements"),
            ("disclose", "show_conduct"),
@@ -224,15 +224,15 @@ CITE_DOC = re.compile(r"\bC:?[ \t]+`([A-Za-z_]\w*)")  # C `savelife(how)` (end.c
 # The frontends and the save format cite C too, but port none of its mechanics: no fn of theirs is a port or a
 # hop. The i18n crate is not one of them: the engine calls it, and C's text builders (`x_monnam`, `YMonnam`,
 # `mon_nam`) are ported there (MESSAGES).
-NOT_PORTS = ("nethacked-tui/", "nethacked-wasm/", "nethacked-agent/",
+NOT_PORTS = ("nava-tui/", "nava-wasm/", "nava-agent/",
              "nethacked-persistence/",
-             "nethacked-sim/src/oracle", "nethacked-replay/")  # the trace loader cites the C it reads, and ports none of it
+             "nava-sim/src/oracle", "nava-replay/")  # the trace loader cites the C it reads, and ports none of it
 GENERIC = {"new", "get", "set", "init", "run", "main", "done", "reset", "update", "clear", "find", "next", "add",
            "remove", "insert", "push", "pop", "len", "is_empty", "contains", "default", "from", "into", "fmt"}
 # A fn of the message crate ports a C text builder (returns `char *`); a tag of it that names any other C
 # function names the function whose lines it renders: a share of it (`part of`), never its port
 # (2026-12-20: `dismount_steed`'s message made the steed's logic look ported).
-MESSAGES = ("nethacked-i18n/",)
+MESSAGES = ("nava-i18n/",)
 IDENT_RE = re.compile(r"`([A-Za-z_]\w*)|\b([a-z]\w*_\w+)\b|\b([a-z_]\w*)\s*\(")
 
 

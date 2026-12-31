@@ -46,7 +46,7 @@ class Owners(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.root, True)
         for rel, text in {
             "docs/superpowers/plans/2026-12-19-m5b-attacks.md": PLAN,
-            "crates/nethacked-sim/tests/all/x_tests.rs": TESTS,
+            "crates/nava-sim/tests/all/x_tests.rs": TESTS,
             "data/nethack-5.0/logic-index.json": json.dumps({"functions": [
                 {"name": n} for n in ("missum", "mattacku", "hitmu", "gulpmu")]}),
         }.items():
@@ -66,7 +66,7 @@ class Owners(unittest.TestCase):
         self.assertEqual(len(f), 3)  # the H1 port, the card-Q1 form and the M6 reason pass
 
     def test_filters(self):
-        (self.root / "crates/nethacked-sim/tests/all/y_tests.rs").write_text('''\
+        (self.root / "crates/nava-sim/tests/all/y_tests.rs").write_text('''\
 fn known_gap(d: &CallDiff) -> Option<&'static str> {
     if d.a { return Some("a gap with no owner"); }
     if d.b { return Some("the Con, GR11-5"); }
@@ -93,7 +93,7 @@ fn excuse(d: &CallDiff) -> bool {
         self.assertEqual(got, ["a gap with no owner", "filter fn purse: an arm has no owner comment"])
 
     def test_arms_inside_some_match_and_table_reasons(self):  # GR12-6, GR12-7
-        (self.root / "crates/nethacked-sim/tests/all/z_tests.rs").write_text('''\
+        (self.root / "crates/nava-sim/tests/all/z_tests.rs").write_text('''\
 const STOPS: [(&str, usize, &str); 2] = [
     ("a", 1, "look_here of a hero (a gap)"),
     ("b", 2, "look_here of a hero (F108, M5c)"),
@@ -115,7 +115,7 @@ fn unrelated() { assert_eq!(1, 1, "a message that is no reason"); }
                                         capture_output=True, text=True)
         self.assertEqual(run().returncode, 1)
         allow = self.root / "allow.txt"
-        lines = [f"crates/nethacked-sim/tests/all/x_tests.rs | {r}  # F176" for r in (
+        lines = [f"crates/nava-sim/tests/all/x_tests.rs | {r}  # F176" for r in (
             "the hero's miss, missum (uhitm.c), I1's replay (M5b)",
             "a card that does not exist, Z9 (M5b)", "the blow, uhitm (M5b)")]
         allow.write_text("\n".join(lines) + "\n")

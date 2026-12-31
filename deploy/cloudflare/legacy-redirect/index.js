@@ -1,8 +1,8 @@
-// Permanent redirect from the old NetRust domain to NetHackED, keeping path and query.
+// Permanent redirect from the old names of the game, NetRust and NetHackED, to Nava, keeping path and query.
 export default {
   fetch(request) {
     const url = new URL(request.url);
-    url.hostname = 'nethacked.yemelianov.dev';
+    url.hostname = 'nava.yemelianov.dev';
     return Response.redirect(url.toString(), 301);
   },
 };

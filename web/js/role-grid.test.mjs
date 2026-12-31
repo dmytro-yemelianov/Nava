@@ -3,10 +3,10 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import init, { WasmGameSession } from '../pkg/nethacked_wasm.js';
+import init, { WasmGameSession } from '../pkg/nava_wasm.js';
 import { roleButtons } from './role-grid.js';
 
-await init({ module_or_path: fs.readFileSync(new URL('../pkg/nethacked_wasm_bg.wasm', import.meta.url)) });
+await init({ module_or_path: fs.readFileSync(new URL('../pkg/nava_wasm_bg.wasm', import.meta.url)) });
 const catalog = JSON.parse(WasmGameSession.get_roles_json());
 
 test('the creator offers the thirteen roles, each with a race the engine takes', () => {

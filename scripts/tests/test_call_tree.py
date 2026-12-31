@@ -337,18 +337,18 @@ class K4Test(unittest.TestCase):
         self.assertTrue(r.ports[("a.c", "hit")])
 
     def test_message_crate_ports_text_and_shares_logic(self):
-        """A fn of nethacked-i18n ports a C text builder; its tag of any other function is a share."""
+        """A fn of nava-i18n ports a C text builder; its tag of any other function is a share."""
         text = "// C: a.c name_of\nfn y_name() {}\n\n// C: a.c dismount\nfn dismount_line() {}\n"
         def item(name, start):
-            return {"file": "nethacked-i18n/src/lib.rs", "name": name, "owner": None, "start": start,
+            return {"file": "nava-i18n/src/lib.rs", "name": name, "owner": None, "start": start,
                     "sig": start, "end": start, "test": False, "calls": []}
         d = tempfile.TemporaryDirectory()
         self.addCleanup(d.cleanup)
         root = Path(d.name)
         (root / "src").mkdir()
         (root / "src" / "a.c").write_text("\n" * 5)
-        (root / "crates" / "nethacked-i18n" / "src").mkdir(parents=True)
-        (root / "crates" / "nethacked-i18n" / "src" / "lib.rs").write_text(text)
+        (root / "crates" / "nava-i18n" / "src").mkdir(parents=True)
+        (root / "crates" / "nava-i18n" / "src" / "lib.rs").write_text(text)
         name_of = dict(fn("name_of", 1, 1, []), ret="char *")
         c = ct.C({"functions": [name_of, fn("dismount", 2, 2, [])], "tables": []}, root)
         r = ct.Rust([item("y_name", 2), item("dismount_line", 5)], root / "crates", c)
@@ -410,12 +410,12 @@ class StubsAndSeams(unittest.TestCase):
         (d / "crates" / "x" / "src" / "oracle").mkdir(parents=True)
         (d / "crates" / "x" / "src" / "lib.rs").write_text(
             "// C: a.c grab\npub fn grab(&self) {\n    self.entered_stub(\"grab\");\n}\n")
-        (d / "crates" / "nethacked-sim" / "src" / "oracle").mkdir(parents=True)
-        (d / "crates" / "nethacked-sim" / "src" / "oracle" / "rooms.rs").write_text("// C: a.c sting\nfn sting() {}\n")
+        (d / "crates" / "nava-sim" / "src" / "oracle").mkdir(parents=True)
+        (d / "crates" / "nava-sim" / "src" / "oracle" / "rooms.rs").write_text("// C: a.c sting\nfn sting() {}\n")
         fns = [
             {"file": "x/src/lib.rs", "name": "grab", "owner": None, "start": 2, "sig": 2, "end": 4, "test": False,
              "calls": ["entered_stub"]},
-            {"file": "nethacked-sim/src/oracle/rooms.rs", "name": "sting", "owner": None, "start": 2, "sig": 2,
+            {"file": "nava-sim/src/oracle/rooms.rs", "name": "sting", "owner": None, "start": 2, "sig": 2,
              "end": 2, "test": False, "calls": []},
         ]
         self.c = ct.C(GRAPH, d)

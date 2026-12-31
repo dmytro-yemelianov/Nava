@@ -1,7 +1,7 @@
 // The bones beside the options: one localStorage entry for a level of a ruleset, named by C's
 // `bonesid`. The engine makes and reads them and says which to delete; the page only stores the
 // text. A full storage costs bones, never a saved game or the record.
-const PREFIX = 'nethacked.bones.';
+const PREFIX = 'nava.bones.';
 
 const prefixOf = (session) => `${PREFIX}${session.bonesRuleset}/`;
 

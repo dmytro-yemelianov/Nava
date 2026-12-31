@@ -1,4 +1,4 @@
-// The first-person view (nethacked-view's module, built into web/view/ by scripts/build-view.sh).
+// The first-person view (nava-view's module, built into web/view/ by scripts/build-view.sh).
 // F6 or the button turns it on and off. On, it takes the window, with the game's own map small
 // over it (minimap.js), and a game begins in the hall of heroes (hall.js); a game's end stays in
 // the terminal. Off, it can stand small in a corner of the terminal. F7 is for the small
@@ -159,7 +159,7 @@ async function ready() {
 // Turns the view on or off; `redraw` draws the page.
 export async function fpToggle(redraw) {
   on = !on;
-  keep('nethacked.fp', on ? '1' : '0');
+  keep('nava.fp', on ? '1' : '0');
   if (on && !(await ready())) on = false;
   redraw();
 }
@@ -169,7 +169,7 @@ export async function fpSmall(redraw) {
   if (on) mapWhole();
   else {
     small = !small;
-    keep('nethacked.small', small ? '1' : '0');
+    keep('nava.small', small ? '1' : '0');
     if (small && !(await ready())) small = false;
   }
   redraw();
@@ -247,8 +247,8 @@ export function fpStart(redraw, begin) {
     redraw();
   });
   window.addEventListener('resize', redraw);
-  if (kept('nethacked.small') === '1') ready().then((ok) => { small = ok; redraw(); });
-  if (params.get('view') === 'fp' || kept('nethacked.fp') === '1') fpToggle(redraw);
+  if (kept('nava.small') === '1') ready().then((ok) => { small = ok; redraw(); });
+  if (params.get('view') === 'fp' || kept('nava.fp') === '1') fpToggle(redraw);
 }
 
 // The hall covers the screen, and with it the question of the choice.

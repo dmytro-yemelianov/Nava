@@ -375,7 +375,7 @@ CITE_NAME = re.compile(r"([A-Za-z0-9_]+\.c)[ \t]+([A-Za-z_]\w*)")
 def rust_files(crates):
     for p in sorted(Path(crates).rglob("*.rs")):
         rel = p.relative_to(crates).as_posix()
-        if rel.startswith("nethacked-sim/src/owner_persistence/") or "/generated/" in rel:
+        if rel.startswith("nava-sim/src/owner_persistence/") or "/generated/" in rel:
             continue
         yield p, rel
 

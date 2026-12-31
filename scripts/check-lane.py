@@ -49,7 +49,7 @@ ALL_PREFIXES = (".cargo/",)
 # Folders that no crate reads unless a crate's sources name a path inside them.
 NO_CRATE_TOP = {"docs", "scripts", "web", ".github", "deploy", nhv.DEFAULT_TREE, "upstream", "tools", "schemas"}
 PAGE_TESTS = "node --test web/play/*.test.mjs web/js/*.test.mjs web/handbook/*.test.mjs"
-PAGE_CRATE = "nethacked-wasm"   # the crate web/pkg is built from (scripts/build-web.sh)
+PAGE_CRATE = "nava-wasm"   # the crate web/pkg is built from (scripts/build-web.sh)
 
 
 def git(*args, check=True):

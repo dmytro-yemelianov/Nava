@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Copy the level files that C's makefile puts into the game to data/<version>/dat/, byte for byte, and
-write the Rust table that compiles their text in (crates/nethacked-data/src/generated/level_files.rs).
+write the Rust table that compiles their text in (crates/nava-data/src/generated/level_files.rs).
 
 The list is `SPEC_LEVS`, `QUEST_LEVS`, `dungeon.lua` and the quest's texts, `quest.lua`, of
 sys/unix/Makefile.top.
@@ -19,7 +19,7 @@ import nhversion as nhv  # noqa: E402
 
 C = nhv.tree(ROOT)
 OUT = nhv.data_dir(ROOT, C) / "dat"
-TABLE = ROOT / "crates" / "nethacked-data" / "src" / "generated" / "level_files.rs"
+TABLE = ROOT / "crates" / "nava-data" / "src" / "generated" / "level_files.rs"
 LEFT_OUT = []
 
 

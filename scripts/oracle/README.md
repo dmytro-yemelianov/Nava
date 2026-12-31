@@ -25,7 +25,7 @@ Environment:
 
 - `NETHACK_SRC`: the C tree (default: the tree `scripts/nhversion.py` names, the
   `NetHack-5.0.1` link in the repository root). It is only read.
-- `NETHACKED_ORACLE`: the work directory (default `~/.cache/nethacked-oracle`):
+- `NAVA_ORACLE`: the work directory (default `~/.cache/nava-oracle`):
   `nh/` (patched copy), `driver`, `play/` (playground), `logs/` (the raw log
   and expanded script of each trace's last recording), `build.log`.
 
@@ -123,7 +123,7 @@ walls are no longer seen)
 
 Two recordings of one scenario are the same bytes. `record.py` gives the driver
 `NH_ORACLE_SEED` and `NH_ORACLE_NOW`, and a clean environment (`PATH`,
-`TMPDIR`, and a `HOME` of the kit's own, `$NETHACKED_ORACLE/home`, always empty: with a NETHACKOPTIONS
+`TMPDIR`, and a `HOME` of the kit's own, `$NAVA_ORACLE/home`, always empty: with a NETHACKOPTIONS
 that is not a file name C still reads the default file found through HOME, cfgfiles.c rcfile; `TZ=UTC`, `LC_ALL=C`, `-u Oracle`); the playground is emptied
 before each run (record, logfile, bones, saves). The patch makes
 `sys_random_seed` (libnhmain.c) return a splitmix64 stream that starts at the
@@ -393,11 +393,11 @@ change the stack size. See [tests/oracle](../../tests/oracle/README.md).
 cards the scenarios reach. A local tool, not a CI step; macOS, needs Xcode's `llvm-cov`.
 
 - It builds a second copy of the kit with `-fprofile-instr-generate -fcoverage-mapping`
-  (`ORACLE_COVERAGE=1 build.sh`) in `$NETHACKED_ORACLE/cov` (default `~/.cache/nethacked-oracle/cov`),
+  (`ORACLE_COVERAGE=1 build.sh`) in `$NAVA_ORACLE/cov` (default `~/.cache/nava-oracle/cov`),
   runs the scenarios there (default: every `walk-`, `makemon-`, `startup-pet-`, `items-`, `sleep-`,
   `flee-`, `shape-`, `death-`, `pet-`, `sight-` scenario, `names` and `mondata`), merges the counters and
   writes `tests/oracle/coverage.tsv`.
-- `record.py` writes under `$NETHACKED_OUT` when it is set (`cov/out` here), so a coverage run never
+- `record.py` writes under `$NAVA_OUT` when it is set (`cov/out` here), so a coverage run never
   changes a stored trace. A scenario has a fixed seed and clock (see *The same game twice*), so the run
   of `coverage.sh` is the stored trace, and the table is about the stored traces and not about a sample:
   `record.py` deletes the counter files of an attempt whose `@want` missed, so only the attempt that is stored is merged.

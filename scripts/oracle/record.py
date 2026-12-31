@@ -26,14 +26,14 @@ import nhversion as nhv  # noqa: E402  (the one place that names the C version)
 
 KIT = Path(__file__).resolve().parent
 SCENARIOS = KIT / "scenarios"
-# NETHACKED_OUT: write traces and tables under this folder instead of tests/oracle
+# NAVA_OUT: write traces and tables under this folder instead of tests/oracle
 # (coverage.sh does, so that a coverage run changes no stored trace)
-OUT = Path(os.environ.get("NETHACKED_OUT", KIT.parent.parent / "tests" / "oracle"))
+OUT = Path(os.environ.get("NAVA_OUT", KIT.parent.parent / "tests" / "oracle"))
 TRACES = OUT / "traces"
 GRAMMAR = OUT / "grammar"
 C_SRC = nhv.tree(KIT.parent.parent)
-ORACLE = Path(os.environ.get("NETHACKED_ORACLE",
-                             Path.home() / ".cache" / "nethacked-oracle"))
+ORACLE = Path(os.environ.get("NAVA_ORACLE",
+                             Path.home() / ".cache" / "nava-oracle"))
 PLAY = ORACLE / "play"
 HOME_DIR = ORACLE / "home"
 DRIVER = ORACLE / "driver"

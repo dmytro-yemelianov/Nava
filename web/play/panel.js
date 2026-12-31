@@ -13,11 +13,11 @@ document.body.append(root);
 const KINDS = ['play', 'yesno', 'direction', 'position'];
 const ROOM = 150; // beside the map, in CSS pixels
 let off = false, drawn = '';
-try { off = localStorage.getItem('nethacked.panel') === '0'; } catch { /* storage unavailable */ }
+try { off = localStorage.getItem('nava.panel') === '0'; } catch { /* storage unavailable */ }
 
 export function panelToggle(redraw) {
   off = !off;
-  try { localStorage.setItem('nethacked.panel', off ? '0' : '1'); } catch { /* storage unavailable */ }
+  try { localStorage.setItem('nava.panel', off ? '0' : '1'); } catch { /* storage unavailable */ }
   redraw();
 }
 

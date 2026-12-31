@@ -74,11 +74,11 @@ class SameGameTwice(unittest.TestCase):
         for extra in ({}, {"HOME": home}):
             d = tempfile.mkdtemp(prefix="o6-")
             subprocess.run([sys.executable, str(ROOT / "scripts/oracle/record.py"), "walk-room"],
-                           env=dict(os.environ, NETHACKED_OUT=d, TZ="Asia/Tokyo",
+                           env=dict(os.environ, NAVA_OUT=d, TZ="Asia/Tokyo",
                                     USER="someone", PYTHONHASHSEED="9",
                                     # the kit stays where it was built: a HOME of the test's own
                                     # moved it (2026-12-20, `no driver at <home>/.cache/...`)
-                                    NETHACKED_ORACLE=str(record.ORACLE), **extra),
+                                    NAVA_ORACLE=str(record.ORACLE), **extra),
                            check=True, capture_output=True)
             outs.append((Path(d) / "traces" / "walk-room.trace").read_bytes())
         self.assertEqual(outs[0], outs[1])

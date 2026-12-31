@@ -10,7 +10,7 @@ Usage:
 - With --test-log (the output of `cargo test`): the failing tests grouped by test binary, the ten slowest
   binaries with their time and test count, the total time, and the agreement lines that trace tests print
   (`<name>: N calls, M agreed`).
-- The runs of `scripts/check-all.sh`: the stamps in `<git common dir>/nethacked-checked/<sha>` (written by
+- The runs of `scripts/check-all.sh`: the stamps in `<git common dir>/nava-checked/<sha>` (written by
   a run in which every step passed; the first line is the date, the others the steps, a step with `NNs`
   carries its time). Nothing is printed when there are none.
 - A section "Merges": for each merge commit between the two refs, the files both of its sides changed since
@@ -117,7 +117,7 @@ AGREE = re.compile(r"^\s*(\S[^:]*?): (\d+) calls, (\d+) agreed")
 def parse_log(text):
     """Per binary: {name, tests, failed [names], ignored, secs}; and the agreement lines.
 
-    A `cargo test -q -p nethacked-sim --test all` log has no `Running` line: the one binary is named
+    A `cargo test -q -p nava-sim --test all` log has no `Running` line: the one binary is named
     "tests" and its failures come from the `<name> --- FAILED` lines of the quiet output.
     """
     bins, cur, agree = [], None, []
@@ -201,7 +201,7 @@ def stamp_steps(lines):
 def stamps(root):
     """The check-all.sh runs of K1's stamps: [(sha, when, steps, seconds or None)] by date."""
     common = git(root, "rev-parse", "--git-common-dir").strip()
-    d = os.path.join(root if not os.path.isabs(common) else "", common, "nethacked-checked")
+    d = os.path.join(root if not os.path.isabs(common) else "", common, "nava-checked")
     if not os.path.isdir(d):
         return []
     rows = []

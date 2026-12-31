@@ -22,3 +22,10 @@ test('it comes line by line, and then only the fire and the eyes move', () => {
   assert.notDeepEqual(a, c);
   assert.deepEqual(a.chars.slice(0, 8 * COLS), c.chars.slice(0, 8 * COLS), 'the name stands still');
 });
+
+test('the name stands in the middle, over the gate', () => {
+  const p = picture(COME, []), at = [];
+  for (let i = 0; i < 6 * COLS; i++) if (p.chars[i] !== ' ') at.push(i % COLS);
+  const left = Math.min(...at), right = COLS - 1 - Math.max(...at);
+  assert.ok(Math.abs(left - right) <= 1, `${left} columns on the left, ${right} on the right`);
+});

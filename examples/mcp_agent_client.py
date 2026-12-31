@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Play a little of NetHackED over MCP, on the standard streams.
+"""Play a little of Nava over MCP, on the standard streams.
 
 usage: mcp_agent_client.py [SERVER [ARG ...]]
 
-SERVER is the `nethacked-mcp` to start; by default cargo builds and runs it. The
-games go to NETHACKED_GAMES, else to the data folder, and are still there after
+SERVER is the `nava-mcp` to start; by default cargo builds and runs it. The
+games go to NAVA_GAMES, else to the data folder, and are still there after
 the client has gone.
 """
 
@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 VERSION = "2026-07-28"
-BUILD = ["cargo", "run", "-q", "-p", "nethacked-mcp"]
+BUILD = ["cargo", "run", "-q", "-p", "nava-mcp"]
 
 
 class Client:

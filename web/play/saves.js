@@ -2,7 +2,7 @@
 // save bytes. The engine owns the format and every message about it.
 import { writeWithRoom } from './bones.js';
 
-const PREFIX = 'nethacked.save.';
+const PREFIX = 'nava.save.';
 
 export function saves() {
   try {

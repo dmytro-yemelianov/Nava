@@ -1,7 +1,7 @@
 // The sound of the first-person view: its switch and volume beside the view's button, and the
-// player's choice, kept for the next visit. The view plays (nethacked-view's sound.js); the map
+// player's choice, kept for the next visit. The view plays (nava-view's sound.js); the map
 // alone is silent, so the controls show only with the picture.
-const PLACE = 'nethacked.sound', DEFAULT = { on: true, volume: 0.6 };
+const PLACE = 'nava.sound', DEFAULT = { on: true, volume: 0.6 };
 
 // The choice kept as `text`; the default for what is missing or broken.
 export function choiceOf(text) {

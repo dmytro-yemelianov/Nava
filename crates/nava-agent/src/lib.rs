@@ -1,0 +1,142 @@
+//! Agent and LLM Interfaces for Nava.
+//!
+//! Provides structured observations, ASCII viewport rendering
+//! and automated evaluation arena. The MCP server is the crate `nava-mcp`.
+
+mod actions;
+mod again;
+pub mod arena;
+mod arms;
+pub mod ascii;
+pub mod batch;
+pub mod bones;
+mod bot_step;
+pub mod calc;
+mod click;
+pub mod command;
+pub mod commands;
+pub mod conducts;
+mod count;
+pub mod datadir;
+mod dress;
+mod dumplog;
+pub mod effects;
+mod ending;
+mod endpages;
+mod filters;
+mod getobj;
+pub mod getpos_keys;
+mod here;
+pub mod host_store;
+mod host_time;
+#[cfg(not(target_arch = "wasm32"))]
+pub use host_time::{host_zone, local_now};
+pub mod kept;
+pub mod keymap;
+mod look;
+mod menus;
+mod message_types;
+pub mod messages;
+mod naming;
+pub mod observation;
+mod pad;
+mod pettype;
+mod question;
+mod queue;
+mod rip;
+pub mod save;
+pub mod scene;
+mod scene_detect;
+mod scene_effects;
+mod scene_hero;
+mod scene_look;
+mod scene_state;
+pub mod screen;
+pub mod session;
+pub mod stage;
+mod stage_goto;
+mod stage_hero;
+mod stage_monster;
+mod stage_question;
+mod stage_rooms;
+mod stage_terrain;
+mod standing;
+mod things;
+mod yn;
+pub use getpos_keys::{goodpos_cell, CursorStep, GetposCursor, MarkStyle};
+pub use pad::PadKey;
+pub use pettype::{choose_new_game, parse_new_game, parse_pettype};
+pub use standing::Standing;
+pub use things::Thing;
+pub use yn::{yn_key, yn_line};
+pub mod chooser;
+pub mod status;
+pub mod step_names;
+mod topten;
+mod valuables;
+mod view;
+
+#[cfg(not(target_arch = "wasm32"))]
+pub mod netconfig;
+
+#[cfg(feature = "staging")]
+pub use arena::AgentPolicy;
+pub use arena::{
+    run_evaluation_suite, run_game_with_trajectory, run_seed_games, run_seed_games_with_ruleset,
+    run_single_game, run_single_game_with_ruleset, summarize, ArenaSummary, BenchmarkReport,
+    PetTesterTacticalPolicy, PolicyStats, RandomPolicy, RunResult, SpeedrunPolicy, SurvivalPolicy,
+    TrajectoryRecording, TrajectoryStep,
+};
+pub use ascii::render_ascii_map;
+pub use chooser::{Chooser, ChooserLine, ChooserStep, ChooserView};
+pub use command::{
+    inventory_letter, Answer, Command, EndSummary, ItemChoice, MenuItem, MenuMode, Prompt,
+    PromptKind, Reply,
+};
+pub use commands::{parse_action, parse_character, role_of, ActionArgs, ZAP_ENERGY};
+pub use getobj::{Answers, Fit, ItemPick};
+pub use host_store::{score_list, scores_asked, scores_ruleset, BonesChange, HostFiles};
+pub use kept::KeptOptions;
+pub use keymap::{
+    command_for_key, command_for_name, command_help, default_keymap, direction_for_key,
+    unknown_command_text, EXPLORE_KEY, EXPLORE_NAME,
+};
+pub use look::CursorTip;
+pub use menus::window::{MenuStep, MenuWindow};
+pub use messages::{messages_for, pack_messages, step_messages, MessageRing};
+pub use naming::{DiscoveryRow, InventoryRow};
+pub use observation::{ActorObservation, GameObservation, TileInspection};
+#[doc(hidden)]
+pub use question::reply_of as question_reply_for_test;
+pub use question::QUESTION_STEP_ACTIONS;
+pub use save::SAVE_FORMAT_VERSION;
+pub use screen::{Cell, CellKind, Screen};
+pub use session::{AgentSession, RecallMark};
+pub use status::{BarSpan, HpBar, Status, StatusLines};
+pub use topten::{insert_entry, parse_record, prscore, record_text, TopTenEntry};
+pub use view::{PackRow, View};
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use nava_sim::ActionAst;
+
+    #[test]
+    fn test_agent_session_observation() {
+        let session = AgentSession::new(42).unwrap();
+        let obs = session.get_observation();
+
+        assert_eq!(obs.turn, 1);
+        assert_eq!(obs.player_hp, 16); // C u_init: role infix + race infix (Valkyrie 14 + human 2)
+        assert!(!obs.ascii_map.is_empty());
+        assert!(!obs.is_game_over);
+    }
+
+    #[test]
+    fn test_agent_session_step() {
+        let mut session = AgentSession::new(42).unwrap();
+        let next_obs = session.step(ActionAst::Wait).unwrap();
+
+        assert_eq!(next_obs.turn, 2);
+    }
+}

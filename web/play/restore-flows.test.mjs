@@ -27,7 +27,7 @@ globalThis.localStorage = Object.create(Object.defineProperties({}, {
   setItem: { value(k, v) { this[k] = String(v); } },
   removeItem: { value(k) { delete this[k]; } },
 }));
-localStorage.setItem('nethacked.name', 'Tester');
+localStorage.setItem('nava.name', 'Tester');
 const keydown = [];
 globalThis.window.addEventListener = (type, run) => type === 'keydown' && keydown.push(run);
 globalThis.fakeTerm.focus = () => {};
@@ -89,7 +89,7 @@ test('a restored explore game says so and asks about its file', () => {
 // GR39-21. C: options.c ask_do_tutorial (`OPTIONS=!tutorial`); the page's key is `^`
 test('the start screen turns the question of the tutorial off and on', async () => {
   const { storedOptions, tutorialAsked } = await import('./options.js');
-  localStorage.setItem('nethacked.options', 'autopickup\n');
+  localStorage.setItem('nava.options', 'autopickup\n');
   state.mode = 'pick';
   state.session = null;
   choiceDrop();

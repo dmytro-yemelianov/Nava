@@ -1,0 +1,16 @@
+[package]
+name = "nava-arena"
+license = "NGPL"
+version = "2.0.0"
+authors = ["Dmytro Yemelianov (Emelyanov)"]
+edition = "2021"
+description = "Generational arena entity storage replacing intrusive pointers for Nava"
+
+[dependencies]
+nava-types = { path = "../nava-types" }
+slotmap = { version = "1.0", features = ["serde"] }
+serde = { version = "1.0", features = ["derive"] }
+
+[dev-dependencies]
+proptest = "1.5"
+serde_json = "1"

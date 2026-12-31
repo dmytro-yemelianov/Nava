@@ -2,7 +2,7 @@
 # Oracle kit: build the patched C NetHack library and the trace driver.
 # usage: scripts/oracle/build.sh        (idempotent; macOS only)
 #
-# Everything goes under $NETHACKED_ORACLE (default ~/.cache/nethacked-oracle):
+# Everything goes under $NAVA_ORACLE (default ~/.cache/nava-oracle):
 #   nh/       copy of $NETHACK_SRC with rnglog.patch applied
 #   driver    the trace driver linked against nh's libnh.a
 #   play/     the playground record.py runs scenarios in
@@ -21,7 +21,7 @@ fi
 KIT=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$KIT/../.." && pwd)
 SRC=$(python3 "$ROOT/scripts/nhversion.py" --root "$ROOT" tree)
-ORACLE=${NETHACKED_ORACLE:-$HOME/.cache/nethacked-oracle}
+ORACLE=${NAVA_ORACLE:-$HOME/.cache/nava-oracle}
 NH=$ORACLE/nh
 PLAY=$ORACLE/play
 COVFLAGS=
@@ -38,8 +38,10 @@ fi
 mkdir -p "$ORACLE"
 
 # 1. copy the C tree and apply the patch; a changed patch starts over
-# (so does a tree with other upstream fixes: scripts/nhversion.py names it in .nethacked-tree)
-stamp=$(shasum -a 256 "$KIT/rnglog.patch" | cut -c1-16)$(cat "$SRC/.nethacked-tree" 2> /dev/null || true)
+# (so does a tree with other upstream fixes: scripts/nhversion.py puts them in the folder's name, after a +)
+fixes=$(basename "$(cd "$SRC" && pwd -P)")
+case "$fixes" in *+*) ;; *) fixes= ;; esac
+stamp=$(shasum -a 256 "$KIT/rnglog.patch" | cut -c1-16)$fixes
 if [ ! -f "$NH/.oracle-patch" ] || [ "$(cat "$NH/.oracle-patch")" != "$stamp" ]; then
     rm -rf "$NH"
     echo "build.sh: copying $SRC"

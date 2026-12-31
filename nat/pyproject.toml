@@ -3,10 +3,10 @@ requires = ["setuptools>=64"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "nethacked-nat"
+name = "nava-nat"
 version = "0.4.0"
 authors = [{ name = "Dmytro Yemelianov (Emelyanov)" }]
-description = "NVIDIA NeMo Agent Toolkit (NAT) configuration and tools for NetHackED review and development"
+description = "NVIDIA NeMo Agent Toolkit (NAT) configuration and tools for Nava review and development"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -14,4 +14,4 @@ dependencies = [
 ]
 
 [project.entry-points.'nat.components']
-nethacked_nat = "nethacked_nat.register"
+nava_nat = "nava_nat.register"

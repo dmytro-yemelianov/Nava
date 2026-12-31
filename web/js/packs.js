@@ -195,7 +195,7 @@ async function main() {
     e.preventDefault();
     dz.classList.remove('over');
     const list = [...e.dataTransfer.files];
-    const nr = list.find((f) => f.name.endsWith('.nhpack') || f.name.endsWith('.nrpack')); // .nrpack: pre-rename name
+    const nr = list.find((f) => f.name.endsWith('.nhpack'));
     if (nr) return importNhpack(nr);
     importFiles(await filesFromInput(list));
   };

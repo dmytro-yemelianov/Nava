@@ -54,7 +54,7 @@ failures:
 
 ---- cast_tests::a_hit_of_an_undirected_cast_keeps_the_caster_in_place stdout ----
 
-thread 'cast_tests::a_hit_of_an_undirected_cast_keeps_the_caster_in_place' panicked at crates/nethacked-sim/tests/all/cast_tests.rs:215:13:
+thread 'cast_tests::a_hit_of_an_undirected_cast_keeps_the_caster_in_place' panicked at crates/nava-sim/tests/all/cast_tests.rs:215:13:
 assertion `left == right` failed: ["The master lich vanishes and reappears next to you.", "The master lich touches you!", "The master lich casts a spell!", "The master lich is suddenly moving faster."]
   left: Coord { x: 19, y: 11 }
  right: Coord { x: 24, y: 10 }
@@ -63,20 +63,20 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ---- engulf_tests::every_mattacku_of_the_engulf_traces_agrees_with_c stdout ----
 engulf-cube mattacku: mattacku: 17 calls, 3 agreed, 14 differed, 0 entered a stub
   first: call 0 (event 64), 3 draws agreed
-    Draw: Rust drew rn2(3) at crates/nethacked-sim/src/missile/knockback.rs:87:37; C: rn2([6])=1 at mhitm_knockback uhitm.c:5269
+    Draw: Rust drew rn2(3) at crates/nava-sim/src/missile/knockback.rs:87:37; C: rn2([6])=1 at mhitm_knockback uhitm.c:5269
   skipped fields: {"hero.alignabuse", "hero.dlevel", "hero.dnum", "hero.invoked", "hero.mfemale", "hero.moreluck", "hero.qexpelled", "hero.ublessed", "hero.udemigod", "hero.uhave", "hero.uinvulnerable", "hero.uinwater", "hero.uluck", "hero.ulycn", "hero.ux0", "hero.uy0", "hero.uz0", "level.dlevel", "level.dnum", "level.flags (but noteleport, shortsighted)", "level.ledger", "level.row.roomno", "level.row.seenv", "level.special", "level.stair.ladder", "level.stair.to", "level.stair.traversed", "level.typ (corners, tees, trees, bars, sinks, fountains: the nearest Tile)"}
 
 
-thread 'engulf_tests::every_mattacku_of_the_engulf_traces_agrees_with_c' panicked at crates/nethacked-sim/tests/all/engulf_tests.rs:171:9:
+thread 'engulf_tests::every_mattacku_of_the_engulf_traces_agrees_with_c' panicked at crates/nava-sim/tests/all/engulf_tests.rs:171:9:
 engulf-cube: mattacku: 17 calls, 3 agreed, 14 differed, 0 entered a stub
   first: call 0 (event 64), 3 draws agreed
-    Draw: Rust drew rn2(3) at crates/nethacked-sim/src/missile/knockback.rs:87:37; C: rn2([6])=1 at mhitm_knockback uhitm.c:5269
+    Draw: Rust drew rn2(3) at crates/nava-sim/src/missile/knockback.rs:87:37; C: rn2([6])=1 at mhitm_knockback uhitm.c:5269
   skipped fields: {"hero.alignabuse", "hero.dlevel", "hero.dnum", "hero.invoked", "hero.mfemale", "hero.moreluck", "hero.qexpelled", "hero.ublessed", "hero.udemigod", "hero.uhave", "hero.uinvulnerable", "hero.uinwater", "hero.uluck", "hero.ulycn", "hero.ux0", "hero.uy0", "hero.uz0", "level.dlevel", "level.dnum", "level.flags (but noteleport, shortsighted)", "level.ledger", "level.row.roomno", "level.row.seenv", "level.special", "level.stair.ladder", "level.stair.to", "level.stair.traversed", "level.typ (corners, tees, trees, bars, sinks, fountains: the nearest Tile)"}
 
 
 ---- m5b_gate1::every_attack_call_of_every_wave_one_trace_agrees_up_to_wave_twos_stubs stdout ----
 
-thread 'm5b_gate1::every_attack_call_of_every_wave_one_trace_agrees_up_to_wave_twos_stubs' panicked at crates/nethacked-sim/tests/all/m5b_gate1.rs:79:13:
+thread 'm5b_gate1::every_attack_call_of_every_wave_one_trace_agrees_up_to_wave_twos_stubs' panicked at crates/nava-sim/tests/all/m5b_gate1.rs:79:13:
 hit-were: mattacku: 51 calls, 50 agreed, 1 differed, 0 entered a stub
   first: call 26 (event 678), 9 draws agreed
     Hero: hero props[9]
@@ -85,7 +85,7 @@ hit-were: mattacku: 51 calls, 50 agreed, 1 differed, 0 entered a stub
 
 ---- mattacku_tests::every_mattacku_and_hitmu_call_of_the_hit_traces_agrees_up_to_its_first_stub stdout ----
 
-thread 'mattacku_tests::every_mattacku_and_hitmu_call_of_the_hit_traces_agrees_up_to_its_first_stub' panicked at crates/nethacked-sim/tests/all/mattacku_tests.rs:118:13:
+thread 'mattacku_tests::every_mattacku_and_hitmu_call_of_the_hit_traces_agrees_up_to_its_first_stub' panicked at crates/nava-sim/tests/all/mattacku_tests.rs:118:13:
 hit-were: mattacku: 51 calls, 50 agreed, 1 differed, 0 entered a stub
   first: call 26 (event 678), 9 draws agreed
     Hero: hero props[9]
@@ -177,42 +177,42 @@ walk-unseen-bump: 7 agree, then look_here of a hero who steps on objects (gap of
 walk-water: 8 agree, then `s` of a swallowed hero: dosearch0 says the line and draws nothing (detect.c:2024), E2 (M5b wave 2)
 1900 commands agree, with 12467 draws of dochug, distfleeck and mcalcmove
 
-thread 'dochug_tests::the_turns_of_the_traces' panicked at crates/nethacked-sim/tests/all/dochug_tests.rs:492:5:
+thread 'dochug_tests::the_turns_of_the_traces' panicked at crates/nava-sim/tests/all/dochug_tests.rs:492:5:
 death-lifesaving: command 1: Message C ["You hit the hill orc.", "The hill orc hits!"], Rust ["wizard hits the hill orc for 4 damage!", "The hill orc hits!"]
 sleep-room: command 4: Message C ["You hit the soldier ant!", "The soldier ant bites!", "The soldier ant misses!", "The dwarf wields a pick-axe!", "The jackal bites!", "The soldier ant just misses!", "The soldier ant stings!", "The soldier ant's sting was poisoned!"], Rust ["wizard hits the soldier ant for 9 damage!", "The soldier ant bites!", "The soldier ant misses!", "The dwarf wields a pick-axe!", "The jackal bites!", "The soldier ant just misses!", "The soldier ant stings!", "The soldier ant's sting was poisoned!"]
 walk-angry: command 0: Message C ["You hit the gnome!", "The gnome gets angry!", "The hobbit exclaims \"Oh my!\" and then turns to flee.", "The dwarf turns to flee.", "The gnome lord turns to flee."], Rust ["wizard hits the gnome for 5 damage!", "The gnome gets angry!", "The hobbit exclaims \"Oh my!\" and then turns to flee.", "The dwarf turns to flee.", "The gnome lord turns to flee."]
 
 ---- muse_misc_tests::a_confused_monster_wastes_a_scroll_of_fire stdout ----
 
-thread 'muse_misc_tests::a_confused_monster_wastes_a_scroll_of_fire' panicked at crates/nethacked-sim/tests/all/muse_misc_tests.rs:606:5:
+thread 'muse_misc_tests::a_confused_monster_wastes_a_scroll_of_fire' panicked at crates/nava-sim/tests/all/muse_misc_tests.rs:606:5:
 assertion `left == right` failed
   left: ["The gnome lord starts turning green.", "The gnome lord reads a scroll labeled PRATYAVAYAH!", "Being confused, the gnome lord mispronounces the magic words...", "Oh, what a pretty fire!"]
  right: ["The gnome lord starts turning green.", "Oh, what a pretty fire!"]
 
 ---- muse_misc_tests::a_gain_level_potion_is_drunk_and_a_cursed_one_lifts_the_monster_up stdout ----
 
-thread 'muse_misc_tests::a_gain_level_potion_is_drunk_and_a_cursed_one_lifts_the_monster_up' panicked at crates/nethacked-sim/tests/all/muse_misc_tests.rs:232:5:
+thread 'muse_misc_tests::a_gain_level_potion_is_drunk_and_a_cursed_one_lifts_the_monster_up' panicked at crates/nava-sim/tests/all/muse_misc_tests.rs:232:5:
 assertion `left == right` failed
   left: "The gnome drinks a dark green potion!"
  right: "The gnome seems more experienced."
 
 ---- muse_misc_tests::a_monster_zaps_speed_on_itself stdout ----
 
-thread 'muse_misc_tests::a_monster_zaps_speed_on_itself' panicked at crates/nethacked-sim/tests/all/muse_misc_tests.rs:292:9:
+thread 'muse_misc_tests::a_monster_zaps_speed_on_itself' panicked at crates/nava-sim/tests/all/muse_misc_tests.rs:292:9:
 assertion `left == right` failed
   left: ["The gnome zaps himself with a brass wand!", "The gnome is suddenly moving faster."]
  right: ["The gnome is suddenly moving faster."]
 
 ---- muse_misc_tests::a_monster_polymorphs_by_wand_potion_and_trap stdout ----
 
-thread 'muse_misc_tests::a_monster_polymorphs_by_wand_potion_and_trap' panicked at crates/nethacked-sim/tests/all/muse_misc_tests.rs:327:5:
+thread 'muse_misc_tests::a_monster_polymorphs_by_wand_potion_and_trap' panicked at crates/nava-sim/tests/all/muse_misc_tests.rs:327:5:
 assertion `left == right` failed
   left: (2, "The gnome drinks a black potion!")
  right: (2, "The gnome suddenly mutates!")
 
 ---- muse_misc_tests::an_invisible_monster_quaffs_and_a_cursed_potion_aggravates_the_hero stdout ----
 
-thread 'muse_misc_tests::an_invisible_monster_quaffs_and_a_cursed_potion_aggravates_the_hero' panicked at crates/nethacked-sim/tests/all/muse_misc_tests.rs:262:5:
+thread 'muse_misc_tests::an_invisible_monster_quaffs_and_a_cursed_potion_aggravates_the_hero' panicked at crates/nava-sim/tests/all/muse_misc_tests.rs:262:5:
 assertion `left == right` failed
   left: (2, ["The gnome drinks a magenta potion!", "Suddenly you cannot see the gnome."])
  right: (2, ["Suddenly you cannot see the gnome."])
@@ -222,7 +222,7 @@ muse-misc: 5 calls, 4 agreed
   call 4 []: [Diff { kind: Mon, text: "mon 59 minvent: C [{\"age\":1,\"corpsenm\":-1,\"cursed\":1,\"o_id\":65,\"otyp\":34,\"owt\":10,\"quan\":1,\"spe\":0,\"timers\":[]},{\"age\":1,\"corpsenm\":-1,\"dknown\":1,\"known\":1,\"o_id\":61,\"otyp\":219,\"owt\":15,\"quan\":1,\"spe\":0,\"timers\":[]}], Rust [{\"age\":1,\"corpsenm\":-1,\"cursed\":1,\"o_id\":65,\"otyp\":34,\"owt\":10,\"quan\":1,\"spe\":0},{\"age\":1,\"corpsenm\":-1,\"known\":1,\"o_id\":61,\"otyp\":219,\"owt\":15,\"quan\":1,\"spe\":0}]" }]
 use_misc: 5 calls, 4 agreed, 1 differed, held back {}
 
-thread 'muse_misc_tests::every_use_misc_of_the_trace_agrees_up_to_u1s_stubs' panicked at crates/nethacked-sim/tests/all/support/replay.rs:25:9:
+thread 'muse_misc_tests::every_use_misc_of_the_trace_agrees_up_to_u1s_stubs' panicked at crates/nava-sim/tests/all/support/replay.rs:25:9:
 assertion `left == right` failed
   left: ["muse-misc: CallDiff { call: 4, event: 877, entered: [], draws_agreed: 3, diffs: [Diff { kind: Mon, text: \"mon 59 minvent: C [{\\\"age\\\":1,\\\"corpsenm\\\":-1,\\\"cursed\\\":1,\\\"o_id\\\":65,\\\"otyp\\\":34,\\\"owt\\\":10,\\\"quan\\\":1,\\\"spe\\\":0,\\\"timers\\\":[]},{\\\"age\\\":1,\\\"corpsenm\\\":-1,\\\"dknown\\\":1,\\\"known\\\":1,\\\"o_id\\\":61,\\\"otyp\\\":219,\\\"owt\\\":15,\\\"quan\\\":1,\\\"spe\\\":0,\\\"timers\\\":[]}], Rust [{\\\"age\\\":1,\\\"corpsenm\\\":-1,\\\"cursed\\\":1,\\\"o_id\\\":65,\\\"otyp\\\":34,\\\"owt\\\":10,\\\"quan\\\":1,\\\"spe\\\":0},{\\\"age\\\":1,\\\"corpsenm\\\":-1,\\\"known\\\":1,\\\"o_id\\\":61,\\\"otyp\\\":219,\\\"owt\\\":15,\\\"quan\\\":1,\\\"spe\\\":0}]\" }] }"]
  right: []
@@ -236,25 +236,25 @@ muse-stone: mdamagem: 3 calls, 3 agreed, 0 differed, 0 entered a stub
 
 muse-slime: mattackm: 6 calls, 5 agreed, 1 differed, 0 entered a stub
   first: call 5 (event 424), 11 draws agreed
-    Draw: Rust drew rn2(6) at crates/nethacked-sim/src/mdeath/xkilled.rs:148:17; C: rn2([3])=0 at corpse_chance mon.c:3248
+    Draw: Rust drew rn2(6) at crates/nava-sim/src/mdeath/xkilled.rs:148:17; C: rn2([3])=0 at corpse_chance mon.c:3248
   skipped fields: {"hero.alignabuse", "hero.dlevel", "hero.dnum", "hero.invoked", "hero.mfemale", "hero.moreluck", "hero.qexpelled", "hero.ublessed", "hero.udemigod", "hero.uhave", "hero.uinvulnerable", "hero.uinwater", "hero.uluck", "hero.ulycn", "hero.ux0", "hero.uy0", "hero.uz0", "level.dlevel", "level.dnum", "level.flags (but noteleport, shortsighted)", "level.ledger", "level.row.roomno", "level.row.seenv", "level.special", "level.stair.ladder", "level.stair.to", "level.stair.traversed", "level.typ (corners, tees, trees, bars, sinks, fountains: the nearest Tile)", "obj.timed"}
 
 
-thread 'muse_misc_tests::the_fights_against_stoning_and_slime_agree' panicked at crates/nethacked-sim/tests/all/muse_misc_tests.rs:99:13:
+thread 'muse_misc_tests::the_fights_against_stoning_and_slime_agree' panicked at crates/nava-sim/tests/all/muse_misc_tests.rs:99:13:
 muse-slime: mattackm: 6 calls, 5 agreed, 1 differed, 0 entered a stub
   first: call 5 (event 424), 11 draws agreed
-    Draw: Rust drew rn2(6) at crates/nethacked-sim/src/mdeath/xkilled.rs:148:17; C: rn2([3])=0 at corpse_chance mon.c:3248
+    Draw: Rust drew rn2(6) at crates/nava-sim/src/mdeath/xkilled.rs:148:17; C: rn2([3])=0 at corpse_chance mon.c:3248
   skipped fields: {"hero.alignabuse", "hero.dlevel", "hero.dnum", "hero.invoked", "hero.mfemale", "hero.moreluck", "hero.qexpelled", "hero.ublessed", "hero.udemigod", "hero.uhave", "hero.uinvulnerable", "hero.uinwater", "hero.uluck", "hero.ulycn", "hero.ux0", "hero.uy0", "hero.uz0", "level.dlevel", "level.dnum", "level.flags (but noteleport, shortsighted)", "level.ledger", "level.row.roomno", "level.row.seenv", "level.special", "level.stair.ladder", "level.stair.to", "level.stair.traversed", "level.typ (corners, tees, trees, bars, sinks, fountains: the nearest Tile)", "obj.timed"}
 
 
 ---- passive_gaze_tests::the_archons_gaze_blinds_and_stuns stdout ----
 
-thread 'passive_gaze_tests::the_archons_gaze_blinds_and_stuns' panicked at crates/nethacked-sim/tests/all/passive_gaze_tests.rs:110:5:
+thread 'passive_gaze_tests::the_archons_gaze_blinds_and_stuns' panicked at crates/nava-sim/tests/all/passive_gaze_tests.rs:110:5:
 [LogMessage { text: "You are blinded by the Archon's radiance!" }, LogMessage { text: "You stagger..." }]
 
 ---- were_tests::the_were_summon_draws_of_hit_were_wait_for_summonmu_s_stub stdout ----
 
-thread 'were_tests::the_were_summon_draws_of_hit_were_wait_for_summonmu_s_stub' panicked at crates/nethacked-sim/tests/all/were_tests.rs:206:5:
+thread 'were_tests::the_were_summon_draws_of_hit_were_wait_for_summonmu_s_stub' panicked at crates/nava-sim/tests/all/were_tests.rs:206:5:
 {75} {}: mattacku: 51 calls, 50 agreed, 1 differed, 0 entered a stub
   first: call 26 (event 678), 9 draws agreed
     Hero: hero props[9]
@@ -263,18 +263,18 @@ thread 'were_tests::the_were_summon_draws_of_hit_were_wait_for_summonmu_s_stub' 
 
 ---- wizard_tests::intervene_each_of_six stdout ----
 
-thread 'wizard_tests::intervene_each_of_six' panicked at crates/nethacked-sim/src/mcastu.rs:285:28:
-tape: Rust drew rnd(6) at crates/nethacked-sim/src/mcastu.rs:285:28; C has no draw left
+thread 'wizard_tests::intervene_each_of_six' panicked at crates/nava-sim/src/mcastu.rs:285:28:
+tape: Rust drew rnd(6) at crates/nava-sim/src/mcastu.rs:285:28; C has no draw left
 
 ---- wizard_tests::intervene_on_the_astral_plane stdout ----
 
-thread 'wizard_tests::intervene_on_the_astral_plane' panicked at crates/nethacked-sim/src/mcastu.rs:285:28:
-tape: Rust drew rnd(6) at crates/nethacked-sim/src/mcastu.rs:285:28; C has no draw left
+thread 'wizard_tests::intervene_on_the_astral_plane' panicked at crates/nava-sim/src/mcastu.rs:285:28:
+tape: Rust drew rnd(6) at crates/nava-sim/src/mcastu.rs:285:28; C has no draw left
 
 ---- wizard_tests::nasty_in_gehennom_summons stdout ----
 
-thread 'wizard_tests::nasty_in_gehennom_summons' panicked at crates/nethacked-sim/src/minion/summon.rs:120:29:
-tape: Rust drew rn2(20) at crates/nethacked-sim/src/minion/summon.rs:120:29; C has no draw left
+thread 'wizard_tests::nasty_in_gehennom_summons' panicked at crates/nava-sim/src/minion/summon.rs:120:29:
+tape: Rust drew rn2(20) at crates/nava-sim/src/minion/summon.rs:120:29; C has no draw left
 
 
 failures:
@@ -298,4 +298,4 @@ failures:
 
 test result: FAILED. 2013 passed; 17 failed; 13 ignored; 0 measured; 0 filtered out; finished in 40.17s
 
-error: test failed, to rerun pass `-p nethacked-sim --test all`
+error: test failed, to rerun pass `-p nava-sim --test all`
