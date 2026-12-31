@@ -71,7 +71,7 @@ engrave-wand-add-lightning	whole	16
 engrave-wand-blengr	whole	13
 engrave-wand-cancellation	whole	16
 engrave-wand-cold	whole	16
-engrave-wand-create-monster	differs Draw	0
+engrave-wand-create-monster	whole	16
 engrave-wand-death	whole	16
 engrave-wand-digging	whole	16
 engrave-wand-empty-01	whole	3

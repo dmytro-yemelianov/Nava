@@ -10,6 +10,6 @@ log on
 key #
 ext herecmdmenu
 pickrow Drop items
-yn a
+pick a
 log off
 probe

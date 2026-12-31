@@ -3,7 +3,7 @@ v2-camera	whole	2
 v2-cat-box	whole	2
 v2-climb-pit	whole	9
 v2-explode	whole	3
-v2-far-look-unseen	differs Message	0
+v2-far-look-unseen	whole	2
 v2-figurine-wish	whole	3
 v2-float-up	whole	3
 v2-floor-name	whole	2
@@ -51,7 +51,7 @@ v2-trap-rolling-seen	whole	9
 v2-trap-squeaky	whole	4
 v2-trap-squeaky-seen	whole	9
 v2-trap-statue	whole	3
-v2-trap-statue-seen	differs Message	8
+v2-trap-statue-seen	whole	9
 v2-trap-web	whole	4
 v2-trap-web-seen	whole	9
 v2-trapped-mon	whole	30

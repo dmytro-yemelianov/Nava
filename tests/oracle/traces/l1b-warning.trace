@@ -17,14 +17,14 @@
 # exp: 0
 # dlvl: 1
 # nutrition: 900
-# moves: 1
+# moves: 3
 # luck: 0
 # encumbrance: Unencumbered
 # setup: l1b-warning.lua
 # debug_flags: mongen=on hunger=off
 # seed: 3869732550
 # now: 1797163200
-# script-hash: 9473c05eb7ec189b
+# script-hash: ab8fc7ee1ce39cd0
 # end-St: 18
 # end-Dx: 13
 # end-Co: 18
@@ -39,7 +39,7 @@
 # end-exp: 0
 # end-dlvl: 1
 # end-nutrition: 900
-# end-moves: 1
+# end-moves: 3
 # end-luck: 0
 # end-encumbrance: Unencumbered
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
@@ -71,9 +71,10 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 52 mnum=2 species=2 cham=-1 x=16 y=5 mux=0 muy=0 mhp=10 mhpmax=10 m_lev=2 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] msleeping=1 meverseen=1
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=53 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=51 uy0=13 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=7 dex=13 con=18 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[31,0,0,30]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
-vitals 2 born=1 died=0 flags=0
+mon 52 mnum=221 species=221 cham=-1 x=16 y=5 mux=0 muy=0 mhp=36 mhpmax=36 m_lev=8 movement=12 mtame=0 mpeaceful=0 malign=5 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] msleeping=1 meverseen=1 minvent=[{"o_id":54,"otyp":299,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1},{"o_id":53,"otyp":59,"quan":1,"spe":0,"corpsenm":-1,"owt":80,"age":1}]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=3 ident=56 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=51 uy0=13 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=7 dex=13 con=18 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[31,0,0,30]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[]
+vitals 221 born=1 died=0 flags=0
+cmd key ^R
 cmd key ;
 msg Pick a monster, object or location.
 menu Tip: Farlooking or selecting a map location
@@ -96,6 +97,6 @@ msg floor of a room
 cmd key l
 msg floor of a room
 cmd key l
-msg it, asleep
+msg unknown creature causing you anxiety
 cmd key .
-msg a        an ant or other insect (it, asleep)
+msg 2        unknown creature causing you anxiety

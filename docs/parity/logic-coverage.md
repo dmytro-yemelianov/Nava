@@ -9,7 +9,7 @@ Referenced is not the same as ported exactly.
 
 |  | Functions | Mechanics | Referenced | Tested |
 |---|---:|---:|---:|---:|
-| all | 5132 | 1666 | 1562 | 919 |
+| all | 5132 | 1666 | 1564 | 920 |
 
 ## By area
 
@@ -18,7 +18,7 @@ Referenced is not the same as ported exactly.
 | combat | 251 | 169 | 169 | 113 |
 | hero | 232 | 90 | 89 | 39 |
 | interface | 1643 | 233 | 155 | 94 |
-| items | 1315 | 541 | 524 | 279 |
+| items | 1315 | 541 | 526 | 280 |
 | levelgen | 577 | 127 | 122 | 42 |
 | monsters | 464 | 184 | 184 | 138 |
 | world | 650 | 322 | 319 | 214 |
@@ -112,7 +112,7 @@ Referenced is not the same as ported exactly.
 | priest.c | monsters | 23 | 6 | 6 | 6 |
 | quest.c | hero | 22 | 4 | 4 | 4 |
 | questpgr.c | hero | 22 | 3 | 3 | 2 |
-| read.c | items | 62 | 39 | 34 | 11 |
+| read.c | items | 62 | 39 | 36 | 11 |
 | rect.c | levelgen | 10 | 1 | 1 | 0 |
 | region.c | world | 33 | 6 | 6 | 5 |
 | report.c | interface | 10 | 1 | 0 | 0 |
@@ -158,7 +158,7 @@ Referenced is not the same as ported exactly.
 | worm.c | combat | 27 | 3 | 3 | 3 |
 | worn.c | items | 27 | 3 | 3 | 3 |
 | write.c | items | 4 | 1 | 1 | 1 |
-| zap.c | items | 86 | 53 | 53 | 29 |
+| zap.c | items | 86 | 53 | 53 | 30 |
 
 ## Regex-fallback files
 

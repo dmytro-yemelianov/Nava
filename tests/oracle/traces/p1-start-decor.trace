@@ -255,27 +255,27 @@ step mklev ident=2
 draws 1997
 step makedog ident=42
 step u_init_inventory_attrs ident=42
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(11)=0 @mksobj_init mkobj.c:878
-rng rne(3)=2 @mksobj_init mkobj.c:879
-rng rn2(2)=1 @mksobj_init mkobj.c:880
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(11)=9 @mksobj_init mkobj.c:878
-rng rn2(10)=7 @mksobj_init mkobj.c:881
-rng rn2(10)=9 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(10)=8 @mksobj_init mkobj.c:1086
-rng rn2(11)=5 @mksobj_init mkobj.c:1090
-rng rn2(10)=7 @mksobj_init mkobj.c:1093
-rng rn2(10)=9 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=0 @mksobj_init mkobj.c:971
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(11)=0 @mksobj_init mkobj.c:885
+rng rne(3)=2 @mksobj_init mkobj.c:886
+rng rn2(2)=1 @mksobj_init mkobj.c:887
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(11)=9 @mksobj_init mkobj.c:885
+rng rn2(10)=7 @mksobj_init mkobj.c:888
+rng rn2(10)=9 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(10)=8 @mksobj_init mkobj.c:1092
+rng rn2(11)=5 @mksobj_init mkobj.c:1096
+rng rn2(10)=7 @mksobj_init mkobj.c:1099
+rng rn2(10)=9 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=0 @mksobj_init mkobj.c:978
 rng rn2(6)=4 @u_init_role u_init.c:769
 rng rn2(100)=89 @rnd_attr attrib.c:684
 rng rn2(100)=56 @rnd_attr attrib.c:684
@@ -315,5 +315,4 @@ step u_init_skills_discoveries ident=49
 step newgame_end ident=49
 draws 2
 msg Velkommen wizard, welcome to NetHack!  You are a neutral human Valkyrie.
-msg There is a staircase up out of the dungeon here.
 cmd key \e

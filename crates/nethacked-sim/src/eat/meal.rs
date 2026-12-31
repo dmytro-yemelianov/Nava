@@ -334,9 +334,7 @@ impl SimulationWorld {
         if self.ending.game.is_some() {
             return;
         }
-        if self.arena.items.contains_key(piece) {
-            self.use_up_one(piece, events);
-        }
+        self.used_up_after_form(piece, events);
         self.moveloop.victual = Victual::default();
     }
 

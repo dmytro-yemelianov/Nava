@@ -26,19 +26,19 @@ po-confusion-blessed	whole	3
 po-confusion-cursed	whole	3
 po-confusion-uncursed	whole	3
 po-create-blessed-normal	whole	3
-po-create-blessed-wizard	differs Draw	0
+po-create-blessed-wizard	whole	3
 po-create-conf	whole	3
 po-create-cursed-normal	whole	3
-po-create-cursed-wizard	differs Draw	0
+po-create-cursed-wizard	whole	3
 po-create-many-1	whole	3
 po-create-many-2	whole	3
 po-create-many-3	whole	3
 po-create-spell-normal-1	whole	3
 po-create-spell-normal-2	whole	3
-po-create-spell-wizard-1	differs Draw	0
-po-create-spell-wizard-2	differs Draw	0
+po-create-spell-wizard-1	whole	3
+po-create-spell-wizard-2	whole	3
 po-create-uncursed-normal	whole	3
-po-create-uncursed-wizard	differs Draw	0
+po-create-uncursed-wizard	whole	3
 po-destroy-blessed-1	whole	15
 po-destroy-blessed-2	whole	15
 po-destroy-conf	whole	5

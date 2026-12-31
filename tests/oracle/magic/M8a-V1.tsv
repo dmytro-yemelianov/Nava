@@ -13,7 +13,7 @@ v1-book-dead	whole	1
 v1-book-fire	whole	1
 v1-boulder-lava	whole	2
 v1-charge	whole	2
-v1-choke	differs Draw	5
+v1-choke	whole	6
 v1-confuse	whole	3
 v1-confuse-blessed	whole	3
 v1-confuse-conf	whole	3
@@ -40,7 +40,7 @@ v1-lava-book	whole	3
 v1-lava-die	whole	1
 v1-lava-predicament	whole	3
 v1-lava-sink-fr	whole	8
-v1-look-liquids	differs Word	4
+v1-look-liquids	whole	5
 v1-loot-water	whole	4
 v1-mirror	whole	3
 v1-mix-healing	whole	3

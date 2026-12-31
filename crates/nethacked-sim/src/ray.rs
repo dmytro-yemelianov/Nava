@@ -339,6 +339,7 @@ impl SimulationWorld {
         // one sparkle for a lightning ray, not two: her resistance to it had one already
         if !via_lightning && self.resists_blnd_by_arti(self.player_id) {
             self.shieldeff_hero(events);
+            return true;
         }
         false
     }

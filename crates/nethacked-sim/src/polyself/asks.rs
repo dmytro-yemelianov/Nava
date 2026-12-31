@@ -1,7 +1,7 @@
 //! What follows the answers about a new form, and a lycanthrope's changes to
 //! and from the beast (C were.c `you_were`, `you_unwere`).
 
-use nethacked_arena::ItemRecord;
+use nethacked_arena::{ItemId, ItemRecord};
 use nethacked_core::Reply;
 use nethacked_data::mondata::is_were;
 use nethacked_data::{pmname, MonGender};
@@ -10,7 +10,7 @@ use nethacked_i18n::Messages;
 
 use crate::events::GameEvent;
 use crate::options::PARANOID_WERECHANGE;
-use crate::question::MagicAsk;
+use crate::question::{MagicAsk, PendingQuestion};
 use crate::world::{say, SimulationWorld};
 
 use super::{POLY_CONTROLLED, POLY_LOW_CTRL, POLY_MONSTER, POLY_NOFLAGS};
@@ -24,6 +24,9 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) {
         let yes = *reply == Reply::Yes;
+        if !matches!(ask, MagicAsk::BecomeKind { .. } | MagicAsk::Become { .. }) {
+            return self.answer_beast(ask, yes, events);
+        }
         match *ask {
             MagicAsk::BecomeKind { psflags, tryct } => {
                 self.become_answer(reply, (psflags, tryct), events);
@@ -39,6 +42,29 @@ impl SimulationWorld {
                 }
                 self.short_controlled_form(psflags);
             }
+            _ => {}
+        }
+        if let Some(obj) = self.moveloop.used_after_form.take() {
+            self.used_up_after_form(obj, events);
+        }
+    }
+
+    /// Uses up what changed her once she has her new form: now, or after the answer to the
+    /// question about it.
+    // C: part of potion.c dopotion; part of eat.c done_eating
+    pub(crate) fn used_up_after_form(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) {
+        let asks = matches!(&self.pending, Some(PendingQuestion::Magic(q))
+            if matches!(q.ask, MagicAsk::BecomeKind { .. } | MagicAsk::Become { .. }));
+        if asks {
+            self.moveloop.used_after_form = Some(obj);
+        } else if self.ending.game.is_none() && self.arena.items.contains_key(obj) {
+            self.use_up_one(obj, events);
+        }
+    }
+
+    /// The rest of `you_were` or `you_unwere` from an answer.
+    fn answer_beast(&mut self, ask: &MagicAsk, yes: bool, events: &mut Vec<GameEvent>) {
+        match *ask {
             MagicAsk::WereChange { mnum, exercise } => {
                 if yes {
                     self.become_beast(mnum, events);

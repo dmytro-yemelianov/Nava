@@ -127,6 +127,7 @@ fn menu_command(
         "$" if answers.first() == Some(&"pick $") => ActionAst::Gold(GoldUse::Menu),
         "$" => ActionAst::ShowGold,
         "`" => return Some(Ok(Command::ClassDiscoveries)),
+        "^R" => return Some(Ok(Command::Inventory)), // C: display.c docrt
         "?" => ActionAst::Help,
         "&" => ActionAst::WhatDoes,
         "v" => ActionAst::Chronicle,

@@ -35,6 +35,8 @@ mod hp;
 mod mimic;
 mod nature;
 mod outfit;
+mod particular;
+pub use particular::{Critters, CrittersFor, Particular};
 mod place;
 mod rnd_items;
 mod rooms;

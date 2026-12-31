@@ -24,7 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 2588323768
 # now: 1797163200
-# script-hash: 0c1fede0b9427cbc
+# script-hash: 69d0ac95b15e55dc
 # end-St: 18/01
 # end-Dx: 10
 # end-Co: 18
@@ -94,7 +94,7 @@ msg floor of a room
 cmd key l
 msg an apple
 cmd key .
-menu Look at map symbol
+menu Throw something
+menu Travel here
 ask What do you want to do?
-cmd pickrow Look
-msg an apple
+cmd key \e

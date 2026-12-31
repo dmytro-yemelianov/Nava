@@ -41,7 +41,7 @@ const MAGIC: &[(&str, Reads)] = &[
     ("DifficultBook", Other), ("SpellList", Other), ("SwapSpell", Other), ("SortSpells", Other),
     ("Offer", Other), ("BecomeKind", Line), ("Become", Other), ("WereChange", Other),
     ("RemainBeast", Other), ("WriteWhat", Object), ("AddToEngraving", Other),
-    ("EngraveWhat", Line), ("EarlierWishes", Other),
+    ("EngraveWhat", Line), ("EarlierWishes", Other), ("CreateKind", Line), ("ForceKind", Other),
 ];
 
 #[rustfmt::skip]

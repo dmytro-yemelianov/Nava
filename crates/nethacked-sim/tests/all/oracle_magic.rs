@@ -194,13 +194,19 @@ fn discover_pack(artifacts: bool, w: &mut SimulationWorld) {
 
 /// The types that C names as they are put on, which she wears since before
 /// the log.
-// C: do_wear.c Cloak_on, Boots_on
+// C: do_wear.c Cloak_on, Boots_on, toggle_displacement
 fn discover_worn(w: &mut SimulationWorld) {
     for slot in [WornMask::W_ARMC, WornMask::W_ARMF] {
         let Some(kind) = w.worn().slot(slot).and_then(|id| w.otyp(id)) else {
             continue;
         };
-        if [K::CLOAK_OF_PROTECTION, K::LEVITATION_BOOTS].contains(&kind) {
+        if [
+            K::CLOAK_OF_PROTECTION,
+            K::CLOAK_OF_DISPLACEMENT,
+            K::LEVITATION_BOOTS,
+        ]
+        .contains(&kind)
+        {
             w.discover_object(kind, true, true, false);
         }
     }
@@ -226,6 +232,15 @@ fn before_the_log(name: &str, w: &mut SimulationWorld) {
     }
     discover_worn(w);
     last_letter(name, w);
+    // the lua made the temple around her, and she has not walked in it; where it finishes a
+    // level she enters her room there
+    // C: cmd.c makemap_prepost, sp_lev.c lspo_finalize_level
+    let lua = scenario(name, "lua");
+    let temple = lua.contains(r#"type = "temple""#) && !lua.contains("finalize_level");
+    let before = script.iter().take_while(|l| *l != "log on");
+    if temple && !before.into_iter().any(|l| l.starts_with("key ")) {
+        w.hero_rooms.urooms = [0; 5];
+    }
 }
 
 /// Whether her kit had taught her the scroll that she writes, which no line tells: C asks her

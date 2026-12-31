@@ -31,6 +31,6 @@ tu-priest	whole	18
 tu-quit-back	whole	16
 tu-quit-no	whole	13
 tu-quit-yes	whole	2
-tu-rebound	differs Message	0
+tu-rebound	whole	16
 tu-save	unplayed command 1: key "S" has no action in replay_turns
 tu-terrain	whole	19

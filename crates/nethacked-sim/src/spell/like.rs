@@ -6,6 +6,7 @@ use nethacked_data::ItemKindId as K;
 
 use crate::attributes::Attr;
 use crate::events::GameEvent;
+use crate::makemon::CrittersFor;
 use crate::world::SimulationWorld;
 
 impl SimulationWorld {
@@ -25,7 +26,7 @@ impl SimulationWorld {
                 self.seffect_magic_mapping(&sobj, events);
             }
             Some(K::SPE_CREATE_MONSTER) => {
-                self.seffect_create_monster(book, events);
+                self.seffect_create_monster(book, CrittersFor::Spell, events);
             }
             Some(K::SPE_CONFUSE_MONSTER) => self.seffect_confuse_monster(book, events),
             Some(K::SPE_DETECT_FOOD) => {

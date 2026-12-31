@@ -16,6 +16,7 @@ use nethacked_data::ItemKindId as K;
 use crate::actions::equipment::resolve_item_def;
 use crate::attributes::Attr;
 use crate::events::GameEvent;
+use crate::makemon::CrittersFor;
 use crate::question::QuestionRow;
 use crate::world::SimulationWorld;
 
@@ -102,7 +103,10 @@ impl SimulationWorld {
                 self.seffect_scare_monster(id, events);
                 false.into()
             }
-            Some(K::SCR_CREATE_MONSTER) => self.seffect_create_monster(id, events).into(),
+            Some(K::SCR_CREATE_MONSTER) => {
+                let known = self.seffect_create_monster(id, CrittersFor::Scroll(id), events);
+                known.map_or(Reading::Asked, Reading::from)
+            }
             Some(K::SCR_ENCHANT_WEAPON) => self.seffect_enchant_weapon(id, events),
             Some(K::SCR_TAMING) => self.seffect_taming(id, events).into(),
             Some(K::SCR_GENOCIDE) => self.seffect_genocide(id, events),

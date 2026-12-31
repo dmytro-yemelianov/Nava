@@ -1,6 +1,6 @@
-; l3b-far-look: look at a far thing
+; l3b-far-look: a distant square's menu, which has no Look while a mouse button looks
 @turns
-@want ^(?:cmd pickrow Look)[^\n]*\n(?:msg|ask|win|menu) 
+@want ^menu Travel here
 @cap 900
 yn-default n
 setup
@@ -14,6 +14,6 @@ key l
 key l
 key l
 key .
-pickrow Look
+key \e
 log off
 probe

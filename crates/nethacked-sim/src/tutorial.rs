@@ -286,7 +286,7 @@ impl SimulationWorld {
             self.place_object_with(obj, self.hero_coord(), events);
         }
         say(events, Messages::tutorial_hungry(self.locale));
-        let key = cmd_from_ecname("eat");
+        let key = cmd_from_ecname(self.options.screen.number_pad, "eat");
         say(events, &Messages::tutorial_eat(&key, self.locale));
         self.progress.tutorial.ration_given = true;
     }

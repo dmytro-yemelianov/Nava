@@ -9,6 +9,7 @@ use nethacked_types::{Buc, ItemClass};
 use crate::afflict::NOTELL;
 use crate::attributes::Attr;
 use crate::events::GameEvent;
+use crate::makemon::CrittersFor;
 use crate::monmove::isok;
 use crate::ray::c_oclass;
 use crate::trap::parts::Part;
@@ -117,13 +118,15 @@ impl SimulationWorld {
     }
 
     /// C's `gk.known`: she saw what came. (C's note: we ask for
-    /// identification only if the monsters are not visible.)
+    /// identification only if the monsters are not visible.) `None` while the debug mode's
+    /// hero is asked for the kind.
     // C: read.c seffect_create_monster
     pub(crate) fn seffect_create_monster(
         &mut self,
         sobj: ItemId,
+        caller: CrittersFor,
         events: &mut Vec<GameEvent>,
-    ) -> bool {
+    ) -> Option<bool> {
         let buc = self.arena.items[sobj].buc;
         let confused = self.confusion();
         let mut cnt = 1;
@@ -134,7 +137,7 @@ impl SimulationWorld {
             cnt += self.rnd(4);
         }
         let blob = self.species_index(M::ACID_BLOB).filter(|_| confused);
-        self.create_critters(cnt, blob, events)
+        self.create_critters_for((cnt, blob), caller, events)
     }
 
     /// Those near her become tame or peaceful, or with a cursed scroll angry.

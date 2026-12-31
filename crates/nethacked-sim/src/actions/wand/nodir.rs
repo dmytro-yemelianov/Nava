@@ -6,6 +6,7 @@ use nethacked_i18n::Messages;
 
 use crate::attributes::Attr;
 use crate::events::GameEvent;
+use crate::makemon::CrittersFor;
 use crate::question::WishGiver;
 use crate::world::{say, SimulationWorld};
 
@@ -37,7 +38,9 @@ impl SimulationWorld {
                     0 => self.rn1(7, 2) as u32,
                     _ => 1,
                 };
-                self.create_critters(cnt, None, events)
+                let caller = CrittersFor::Wand(obj);
+                let known = self.create_critters_for((cnt, None), caller, events);
+                known.unwrap_or(false) // critters_are_over learns it then
             }
             Some(K::WAN_WISHING) => {
                 if self.luck() + (self.rn2(5) as i32) < 0 {

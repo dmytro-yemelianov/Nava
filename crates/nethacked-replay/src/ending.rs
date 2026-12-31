@@ -65,6 +65,10 @@ impl EndLog {
     }
 }
 
+/// C's question of the debug mode after the disclosure.
+// C: end.c really_done
+pub(super) const SAVE_BONES: &str = "Save bones?";
+
 /// Reads C's events of the command that ended the game.
 pub fn end_log(events: &[TraceEvent]) -> EndLog {
     let mut log = EndLog::default();
@@ -78,6 +82,8 @@ pub fn end_log(events: &[TraceEvent]) -> EndLog {
             TraceEvent::Win(_) if log.stopped() => {}
             TraceEvent::Win(m) | TraceEvent::Menu(m) => lines.push(m.clone()),
             TraceEvent::Ask(q) if is_dump_core(q) => {}
+            // decided: the debug mode here makes no bones
+            TraceEvent::Ask(q) if q.trim_end() == SAVE_BONES => {}
             TraceEvent::Ask(q) if !log.asks.is_empty() || is_end_question(q) => {
                 log.asks.push(q.trim_end().to_string());
                 log.answers.push(None);
