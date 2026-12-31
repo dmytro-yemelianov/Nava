@@ -34,6 +34,8 @@ const QUAN_LIMIT: u32 = 21 * 79;
 pub enum CrittersFor {
     /// A spell: nothing is left to do.
     Spell,
+    /// The debug mode's own command, which makes no monster but the one she names.
+    Genesis,
     /// A scroll in the pack (read.c `doread`).
     Scroll(ItemId),
     /// A zapped wand (zap.c `zapnodir`, `dozap`).
@@ -123,6 +125,19 @@ impl SimulationWorld {
         None
     }
 
+    /// The debug mode's command that makes a monster of the kind she types: it takes no time.
+    // C: wizcmds.c wiz_genesis
+    #[cfg(feature = "oracle")]
+    pub(crate) fn wiz_genesis(&mut self) {
+        let critters = Critters {
+            cnt: 1,
+            species: None,
+            known: false,
+            caller: CrittersFor::Genesis,
+        };
+        self.ask_particular(critters, (CP_TRYLIM, false));
+    }
+
     fn ask_particular(&mut self, critters: Critters, (tryct, altmsg): (u32, bool)) {
         let prompt = DebugLine::CreateWhat(tryct < CP_TRYLIM).text(self.locale);
         let ask = MagicAsk::CreateKind {
@@ -187,7 +202,7 @@ impl SimulationWorld {
 
     // C: read.c create_particular_parse
     fn create_particular_parse(&mut self, line: &str) -> Option<Particular> {
-        // C: `gm.multi` is of ^G alone, which the engine does not have
+        // C: `gm.multi` is the count before ^G, a key no frontend has
         let initquan = 1;
         let digits = line.bytes().take_while(u8::is_ascii_digit).count();
         let mut line = line.to_string();
@@ -377,6 +392,9 @@ impl SimulationWorld {
     /// The loop of `create_critters` after `create_particular`: ESC shuts off prompting.
     // C: makemon.c create_critters
     fn critters_go_on(&mut self, mut run: Critters, made: bool, events: &mut Vec<GameEvent>) {
+        if run.caller == CrittersFor::Genesis {
+            return;
+        }
         if made {
             (run.known, run.cnt) = (true, run.cnt - 1);
             if run.cnt > 0 {
@@ -391,7 +409,7 @@ impl SimulationWorld {
     // C: part of read.c doread; part of zap.c zapnodir, dozap; part of engrave.c doengrave
     fn critters_are_over(&mut self, caller: CrittersFor, known: bool, events: &mut Vec<GameEvent>) {
         match caller {
-            CrittersFor::Spell => {}
+            CrittersFor::Spell | CrittersFor::Genesis => {}
             CrittersFor::Scroll(scroll) => self.reading_ends(scroll, known),
             CrittersFor::Wand(wand) => {
                 if known {

@@ -32,5 +32,5 @@ tu-quit-back	whole	16
 tu-quit-no	whole	13
 tu-quit-yes	whole	2
 tu-rebound	whole	16
-tu-save	unplayed command 1: key "S" has no action in replay_turns
+tu-save	whole	14
 tu-terrain	whole	19

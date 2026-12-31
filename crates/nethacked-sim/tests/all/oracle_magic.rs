@@ -99,8 +99,12 @@ const UNMARKED: [&str; 17] = [
     "l2b", "l3b",
 ];
 
+/// The scenes whose last command ends the game: its questions and pages are the agent's, whose
+/// test `oracle_end_replay` plays them whole.
+const ENDS: [&str; 2] = ["a2-end-disclose-", "e1-final"];
+
 /// The traces whose hero's line has the `@magic` fields, and M8a's and M8b's; not a scene of
-/// calls alone (without `@turns` no line tells the world between two commands).
+/// calls alone (without `@turns` no line tells the world between two commands), nor of `ENDS`.
 fn magic_traces() -> Vec<String> {
     let files = std::fs::read_dir(format!("{ROOT}/traces")).expect("the traces");
     let unmarked = |p: &std::path::Path| {
@@ -116,6 +120,7 @@ fn magic_traces() -> Vec<String> {
             unmarked(p) || marked && has_turns(p)
         })
         .filter_map(|p| p.file_stem().map(|s| s.to_string_lossy().into_owned()))
+        .filter(|name| !ENDS.iter().any(|end| name.starts_with(end)))
         .collect();
     names.sort();
     names

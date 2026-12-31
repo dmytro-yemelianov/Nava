@@ -65,10 +65,9 @@ pub(super) enum Command {
     Quit,
     /// `^W` (C `wiz_wish`), which takes no time.
     WizWish,
-    /// `^V` to the Astral Plane, picked in the debug mode's menu of levels.
-    ToAstral,
-    /// `^V` to the first level of the quest, picked in the same menu.
-    ToQuest,
+    /// `^V` and `^G` (C `wiz_level_tele` and `wiz_genesis`), which take no time.
+    LevelTele,
+    Genesis,
     /// `#polyself` of the debug mode, which takes no time.
     Polyself,
     /// `#levelchange` of the debug mode to a higher level, which takes no time.
@@ -77,9 +76,9 @@ pub(super) enum Command {
     WizCast(ItemKindId),
     /// A key that is no command: its line.
     Unknown(String),
-    /// A command whose direction was answered with keys that are none, and what C still does.
     /// C: wizcmds.c wiz_kill of the hero herself
     WizKillSelf,
+    /// A command whose direction was answered with keys that are none, and what C still does.
     NoDirection {
         keys: Vec<String>,
         trap: bool,
@@ -139,6 +138,7 @@ pub(super) fn asked_replies(group: &[String]) -> Vec<String> {
             "ext wizcast",
             "key ?",
             "key /",
+            "key ^V",
             "ext herecmdmenu",
             "ext therecmdmenu",
             "ext terrain",

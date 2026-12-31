@@ -20,23 +20,10 @@ pub(super) fn early_command(
     if let Some(command) = strange_direction(key, answers, world) {
         return Some(Ok(command));
     }
-    if let Some(command) = to_level(key, answers) {
-        return Some(Ok(command));
-    }
     let steed = kick_from_the_saddle(key, answers, world);
     match steed.or_else(|| magic_command(key, answers, world)) {
         Some(command) => Some(Ok(command)),
         None => menu_command(key, answers, world),
-    }
-}
-
-/// `^V` to a row of the menu of levels.
-// C: teleport.c level_tele
-fn to_level(key: &str, answers: &[&str]) -> Option<Command> {
-    match (key, answers) {
-        ("^V", ["line ?", "pickrow  astral:"]) => Some(Command::ToAstral),
-        ("^V", ["line ?", "pickrow Val-strt"]) => Some(Command::ToQuest),
-        _ => None,
     }
 }
 

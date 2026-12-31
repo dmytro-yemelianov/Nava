@@ -9,7 +9,7 @@ Referenced is not the same as ported exactly.
 
 |  | Functions | Mechanics | Referenced | Tested |
 |---|---:|---:|---:|---:|
-| all | 5132 | 1666 | 1564 | 920 |
+| all | 5132 | 1666 | 1566 | 920 |
 
 ## By area
 
@@ -17,7 +17,7 @@ Referenced is not the same as ported exactly.
 |---|---:|---:|---:|---:|
 | combat | 251 | 169 | 169 | 113 |
 | hero | 232 | 90 | 89 | 39 |
-| interface | 1643 | 233 | 155 | 94 |
+| interface | 1643 | 233 | 157 | 94 |
 | items | 1315 | 541 | 526 | 280 |
 | levelgen | 577 | 127 | 122 | 42 |
 | monsters | 464 | 184 | 184 | 138 |
@@ -154,7 +154,7 @@ Referenced is not the same as ported exactly.
 | wield.c | items | 26 | 14 | 14 | 8 |
 | windows.c | interface | 73 | 5 | 3 | 3 |
 | wizard.c | monsters | 21 | 10 | 10 | 9 |
-| wizcmds.c | interface | 49 | 22 | 3 | 1 |
+| wizcmds.c | interface | 49 | 22 | 5 | 1 |
 | worm.c | combat | 27 | 3 | 3 | 3 |
 | worn.c | items | 27 | 3 | 3 | 3 |
 | write.c | items | 4 | 1 | 1 | 1 |

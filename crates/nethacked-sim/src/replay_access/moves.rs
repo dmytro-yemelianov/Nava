@@ -4,7 +4,6 @@ use nethacked_data::ItemKindId as K;
 use nethacked_types::Coord;
 
 use crate::events::GameEvent;
-use crate::question::{TeleportAfter, TeleportStage};
 use crate::world::SimulationWorld;
 
 open! {
@@ -14,16 +13,11 @@ open! {
         fn level_reached(self: &mut Self);
         fn livelog_new_level(self: &mut Self);
         fn reach_mine_town(self: &mut Self);
+        fn wiz_level_tele(self: &mut Self, events: &mut Vec<GameEvent>);
+        fn wiz_genesis(self: &mut Self);
+        fn amulet_wish(self: &mut Self, events: &mut Vec<GameEvent>);
         fn newgame_goes_on(self: &mut Self);
         fn decor_settled(self: &mut Self);
-        fn schedule_goto(
-            self: &mut Self,
-            dlev: (i16, i16),
-            utotype_flags: u32,
-            pre: Option<&str>,
-            post: Option<&str>
-        );
-        fn ask_teleport(self: &mut Self, stage: TeleportStage, after: TeleportAfter);
         fn begin_hero_action(self: &mut Self, events: &mut Vec<GameEvent>) -> (u32, u64, u32);
         fn end_hero_action(
             self: &mut Self,

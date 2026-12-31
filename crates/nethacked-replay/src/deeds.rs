@@ -8,7 +8,7 @@ use nethacked_data::achievements::{ACH_BGRM, ACH_MINE, ACH_SOKO};
 use nethacked_sim::replay_access::{MoveAccess, WorldAccess};
 use nethacked_types::{BranchId, ConductTracker, Coord};
 
-use super::loader::script_of;
+use super::loader::{scenario_file, script_of};
 use super::{Trace, TraceEvent};
 use nethacked_sim::world::SimulationWorld;
 
@@ -199,4 +199,24 @@ fn unescaped(text: &str) -> String {
         out += part.get(2..).unwrap_or_default();
     }
     out
+}
+
+/// The scene's own `noflip`, which stays in C's `gc.coder`: the next level file, of the level
+/// that `^V` goes to, takes it over.
+// C: sp_lev.c lspo_level_flags, create_des_coder
+pub(super) fn flips(w: &mut SimulationWorld, t: &Trace) {
+    let scenario = t.header.get("scenario").map_or("", String::as_str);
+    let script = script_of(scenario);
+    let mut logged = script.lines().map(str::trim).skip_while(|l| *l != "log on");
+    if !logged.any(|l| l == "key ^V") {
+        return;
+    }
+    let own = scenario_file(scenario, "lua");
+    let included = { own.lines() }
+        .filter_map(|l| l.trim().strip_prefix("--@include "))
+        .map(|name| scenario_file(&format!("lib/{}", name.trim()), "lua"));
+    let files: Vec<String> = included.chain([own.clone()]).collect();
+    if files.iter().any(|f| f.contains("\"noflip\"")) {
+        w.coder_mut().allow_flips = 0;
+    }
 }

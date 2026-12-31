@@ -38,6 +38,13 @@ fn is_number(buf: &str) -> bool {
 }
 
 impl SimulationWorld {
+    /// The debug mode's command that asks for a level: it takes no time.
+    // C: wizcmds.c wiz_level_tele
+    #[cfg(feature = "oracle")]
+    pub(crate) fn wiz_level_tele(&mut self, events: &mut Vec<GameEvent>) {
+        self.level_tele(TeleportAfter::Nothing, events);
+    }
+
     /// C `level_tele()`: the hero goes to another level, of her choice if
     /// she has teleport control and is not stunned. Whether it asked: then
     /// [`Self::answer_teleport`] goes on, and does what `after` says.

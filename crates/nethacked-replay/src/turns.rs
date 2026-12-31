@@ -385,7 +385,7 @@ fn playable(
 /// The world follows C's lines for the driver's own commands (`mkmon`,
 /// `monset`, `hungry`). The table of keys has the moves, `F`, `m`, `G` and `g` with a
 /// direction, the shifted directions, `_` with its cursor's keys, `s`, `.`, `<`, `>`, `,`,
-/// `:`, `i`, `^V` to the Astral Plane, `#` with `chat`, `force` and `untrap`, `o`, `c`, `p`, `D` with the coins alone, the item commands of
+/// `:`, `i`, `^V`, `^G`, `#` with `chat`, `force` and `untrap`, `o`, `c`, `p`, `D` with the coins alone, the item commands of
 /// `item_action` and the commands of magic (`magic_keys`); another key stops the replay (`stopped`).
 ///
 /// # Panics
@@ -483,6 +483,7 @@ impl Turns<'_> {
                 self.exp.world.hero_stands_in_rooms();
                 super::deeds::arrive(&mut self.exp.world, t);
                 super::deeds::lost(&mut self.exp.world, t);
+                super::deeds::flips(&mut self.exp.world, t);
                 as_she_was_told(&mut self.exp.world);
                 prepare(self.actual.insert(self.exp.world.clone()));
                 self.actual = self.actual.as_ref().map(looked);
