@@ -1,10 +1,8 @@
 # Status
 
-**In flight: M13, rule packs without an editor of texts** ([plan](superpowers/plans/2026-12-31-m13-packs.md)): the pack editor has a form for the numbers and switches of `mechanics.toml`, and four packs more are ready to play (Gentle, Treasure Hunt, Crowded Dungeon, Lean Times). Reviewed as GR51; every finding is fixed.
+Nothing is in flight. The next work is chosen from the backlog.
 
-Unreleased: the last recorded scenes that were not whole. 4280 of 4281 are; `bf-statue` differs by decision ([F231](findings.md)). The fault found is F268.
-
-Latest release: [v1.5.1](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.5.1) ([PR #118](https://github.com/dmytro-yemelianov/NetHackED/pull/118) and [PR #119](https://github.com/dmytro-yemelianov/NetHackED/pull/119)).
+Latest release: [v1.6.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v1.6.0), M13 rule packs without an editor of texts ([plan](superpowers/plans/2026-12-31-m13-packs.md), reviewed as GR51), the pack editor on the main site, and the last recorded scenes. 4280 of 4281 replay whole; `bf-statue` differs by decision ([F231](findings.md)).
 
 ## Open, for later milestones
 
