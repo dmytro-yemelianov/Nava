@@ -220,6 +220,9 @@ pub const ALL_KEYS: &[&str] = &[
     "tui.miss",
     "tui.none",
     "tui.cmd_bar",
+    "tui.book_list_keys",
+    "tui.book_page_keys",
+    "tui.book_form_keys",
     "help.west",
     "help.south",
     "help.north",
@@ -257,6 +260,7 @@ pub const ALL_KEYS: &[&str] = &[
     "help.time",
     "help.exp",
     "help.help",
+    "help.handbook",
     "help.ext",
 ];
 
@@ -326,6 +330,14 @@ pub fn t(key: &'static str, locale: Locale) -> &'static str {
             "tui.lang_switched" => "Interface language switched to English (en-US).",
             "tui.miss" => "You miss the monster.",
             "tui.none" => "none",
+            "tui.book_list_keys" => {
+                "type to search   up/down: choose   Tab: kind   Enter: open   Esc: leave"
+            }
+            "tui.book_page_keys" => "up/down: links   PgUp/PgDn: pages   Enter: follow   Esc: back",
+            "tui.book_form_keys" => {
+                "up/down: fields   left/right: change   digits   Enter: answer   Esc: back"
+            }
+            "help.handbook" => "the handbook (it tells what the game hides)",
             "tui.cmd_bar" => {
                 "[hjklyubn: Move | #: Extended | ?: Help | L: Language | Esc: Cancel | ^C: Quit]"
             }
@@ -426,6 +438,16 @@ pub fn t(key: &'static str, locale: Locale) -> &'static str {
             "tui.lang_switched" => "Мову інтерфейсу перемкнено на українську (uk-UA).",
             "tui.miss" => "Ви не влучаєте в чудовисько.",
             "tui.none" => "пусто",
+            "tui.book_list_keys" => {
+                "пишіть, щоб шукати   вгору/вниз: вибір   Tab: вид   Enter: відкрити   Esc: вийти"
+            }
+            "tui.book_page_keys" => {
+                "вгору/вниз: посилання   PgUp/PgDn: сторінки   Enter: перейти   Esc: назад"
+            }
+            "tui.book_form_keys" => {
+                "вгору/вниз: поля   вліво/вправо: змінити   цифри   Enter: відповідь   Esc: назад"
+            }
+            "help.handbook" => "довідник (розповідає те, що гра приховує)",
             "tui.cmd_bar" => {
                 "[hjklyubn: Рух | #: Розширені | ?: Довідка | L: Мова | Esc: Відміна | ^C: Вихід]"
             }

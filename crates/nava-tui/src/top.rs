@@ -2,6 +2,7 @@
 //! and the terminal's own.
 
 use crate::app::{run_command, run_extended, App};
+use crate::handbook;
 use crate::keys::{key_label, local_key, LocalKey};
 use crate::modals::show_help_modal;
 use crate::more::show_step;
@@ -17,6 +18,7 @@ pub(crate) enum TopKey {
     Nothing,
     /// The terminal's own help.
     Help,
+    Handbook,
     Local(LocalKey),
     Run(Command),
     /// What the session answered without a command.
@@ -27,6 +29,7 @@ pub(crate) fn top_key(app: &mut App, key: KeyEvent) -> TopKey {
     match key.code {
         // the terminal's own keys, which C's help does not list
         KeyCode::F(1) => return TopKey::Help,
+        KeyCode::F(2) => return TopKey::Handbook,
         KeyCode::Esc => {
             app.session.escape_key();
             app.message.clear();
@@ -75,6 +78,7 @@ pub(crate) fn handle_key(stdout: &mut Stdout, app: &mut App, key: KeyEvent) -> i
     match top_key(app, key) {
         TopKey::Nothing => Ok(()),
         TopKey::Help => show_help_modal(stdout, app),
+        TopKey::Handbook => handbook::open(stdout, "", app.session.view().locale()),
         TopKey::Local(local) => run_local(stdout, app, local),
         TopKey::Run(cmd) => run_command(stdout, app, cmd),
         TopKey::Said(reply) => match *reply {

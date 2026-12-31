@@ -34,6 +34,22 @@ impl Messages {
         }
     }
 
+    /// The start's line that opens the handbook.
+    pub fn chooser_handbook(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "F2 - Handbook (spoilers)",
+            Locale::Uk => "F2 - Довідник (розкриває таємниці гри)",
+        }
+    }
+
+    /// What a field of a calculator takes.
+    pub fn number_from_to(min: i64, max: i64, locale: Locale) -> String {
+        match locale {
+            Locale::En => format!("A number from {min} to {max} is needed here."),
+            Locale::Uk => format!("Тут потрібне число від {min} до {max}."),
+        }
+    }
+
     /// C `doset`'s getlin for the `fruit` option.
     // C: options.c doset_simple_menu
     pub fn chooser_fruit_prompt(locale: Locale) -> &'static str {

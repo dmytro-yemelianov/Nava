@@ -14,9 +14,11 @@ nava-dungeon = { path = "../nava-dungeon" }
 nava-sim = { path = "../nava-sim" }
 nava-data = { path = "../nava-data" }
 nava-agent = { path = "../nava-agent" }
+nava-handbook = { path = "../nava-handbook" }
 nava-i18n = { path = "../nava-i18n" }
 nava-pack = { path = "../nava-pack" }
 crossterm = "0.28"
+serde_json = "1"
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
@@ -24,7 +26,6 @@ signal-hook = "0.3"
 
 [dev-dependencies]
 nava-agent = { path = "../nava-agent", features = ["staging"] }
-serde_json = "1"
 
 [[bin]]
 name = "nava"

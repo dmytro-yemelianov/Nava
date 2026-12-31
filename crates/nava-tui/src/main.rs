@@ -37,6 +37,7 @@ mod end_flow_tests;
 mod endgame;
 #[cfg(test)]
 mod flow_tests;
+mod handbook;
 #[cfg(test)]
 mod headless_tests;
 mod input;
@@ -294,10 +295,25 @@ fn print_scores(args: &TuiArgs) -> bool {
     true
 }
 
+/// `--handbook`: the handbook alone; false when it was not asked for.
+fn read_handbook(args: &TuiArgs) -> io::Result<bool> {
+    let Some(words) = &args.handbook else {
+        return Ok(false);
+    };
+    install_panic_hook();
+    input::install()?;
+    let mut stdout = stdout();
+    let _guard = TerminalGuard::new(&mut stdout)?;
+    match handbook::open(&mut stdout, &words.join(" "), args.locale) {
+        Err(e) if !input::is_gone(&e) => Err(e),
+        _ => Ok(true),
+    }
+}
+
 fn main() -> io::Result<()> {
     let args: Vec<String> = std::env::args().collect();
     let tui_args = parse_args(&args).unwrap_or_else(|msg| fail(msg));
-    if print_scores(&tui_args) {
+    if print_scores(&tui_args) || read_handbook(&tui_args)? {
         return Ok(());
     }
     let (ruleset, ruleset_ref) = load_ruleset(&tui_args);

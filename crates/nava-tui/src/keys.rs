@@ -4,7 +4,7 @@
 use nava_agent::{command_help, Command};
 use nava_i18n::{t, Locale};
 
-/// Keys the terminal itself answers, beside F1 for its help. None of them is bound by
+/// Keys the terminal itself answers, beside F1 for its help and F2 for the handbook. None of them is bound by
 /// `default_keymap()`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum LocalKey {
@@ -27,6 +27,7 @@ pub fn local_key(c: char) -> Option<LocalKey> {
 /// Help rows for the local keys: the label and an `nava-i18n` key.
 pub const LOCAL_HELP: &[(&str, &str)] = &[
     ("F1", "help.help"),
+    ("F2", "help.handbook"),
     ("#", "help.ext"),
     ("#enhance", "help.enhance"),
     ("#conduct", "help.conducts"),

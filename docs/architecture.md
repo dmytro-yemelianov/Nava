@@ -75,6 +75,7 @@ graph TD
     data --> pack[nava-pack<br/>rule pack format and CLI]
     pack --> mcp
     sim --> handbook[nava-handbook<br/>the handbook's data]
+    handbook --> tui
     sim --> replay[nava-replay<br/>the replay of C traces, tests only]
 ```
 
@@ -347,7 +348,7 @@ The [formal mechanics spec](formal-mechanics-spec.md#known-divergences-from-neth
 | Terminal (`nava`) | [nava-tui](../crates/nava-tui/src/main.rs) | crossterm; pure key handler in [keys.rs](../crates/nava-tui/src/keys.rs); `--seed N`; panic hook restores the terminal |
 | Web | [nava-wasm](../crates/nava-wasm/src/lib.rs) + [web/index.html](../web/index.html), [web/play/](../web/play/) | `wasm-bindgen` API for stepping, rendering and observations; built with `wasm-pack` (see the README) |
 | MCP (stdio, HTTP) | [nava-mcp](../crates/nava-mcp/src/lib.rs) | The player's seat: commands, questions and what the hero knows |
-| Handbook (spoilers) | [web/handbook/](../web/handbook/), [resources.rs](../crates/nava-mcp/src/resources.rs) | A page and MCP resources over the same generated data |
+| Handbook (spoilers) | [web/handbook/](../web/handbook/), [resources.rs](../crates/nava-mcp/src/resources.rs) | A page and MCP resources over the same generated data; the terminal shows the same pages, made by [nava_handbook::book](../crates/nava-handbook/src/book/) ([F2](../crates/nava-tui/src/handbook/)) |
 | Bones server | [bones/](../crates/nava-agent/src/bones/) | Shares bones between players over HTTP; limits in §6.2 |
 | Benchmark / demo | [benchmark.rs](../crates/nava-agent/src/bin/benchmark.rs), [arena.rs](../crates/nava-agent/src/arena.rs) | Fixed tournament of 4 policies (§5.1) |
 

@@ -6,13 +6,14 @@ const MARKS: &str = " _-–—,;:!?.'’\"«»()[]{}@*/\\&#%";
 const UKRAINIAN: &str = "абвгґдеєжзиіїйклмнопрстуфхцчшщьюя";
 
 /// The letters, then their case: of two names with the same letters the small one is first.
-pub(super) type Key = (Vec<(u8, u64)>, Vec<bool>);
+pub type Key = (Vec<(u8, u64)>, Vec<bool>);
 
 fn place(all: &str, c: char) -> Option<u64> {
     all.chars().position(|a| a == c).map(|at| at as u64)
 }
 
-pub(super) fn key(name: &str) -> Key {
+/// What to sort names by.
+pub fn key(name: &str) -> Key {
     let mut out: Vec<(u8, u64)> = Vec::new();
     let mut in_number = false;
     for c in name.to_lowercase().chars() {

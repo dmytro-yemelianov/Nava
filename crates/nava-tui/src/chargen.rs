@@ -54,6 +54,9 @@ fn draw(stdout: &mut Stdout, lines: &[String]) -> io::Result<()> {
     stdout.flush()
 }
 
+/// F2 among the chooser's characters: one no question asks for.
+const HANDBOOK: char = '\u{f002}';
+
 /// The character of a key event, as the chooser reads it: Enter is `\n`, Escape `\x1b`.
 /// Ctrl+C and Ctrl+D leave, as Escape does.
 pub(crate) fn char_of(key: KeyEvent) -> Option<char> {
@@ -63,6 +66,7 @@ pub(crate) fn char_of(key: KeyEvent) -> Option<char> {
         KeyCode::Char(c) => Some(map_ukrainian_key(c)),
         KeyCode::Enter => Some('\n'),
         KeyCode::Esc => Some('\x1b'),
+        KeyCode::F(2) => Some(HANDBOOK),
         _ => None,
     }
 }
@@ -136,12 +140,13 @@ pub(crate) struct StartScreen {
 }
 
 impl StartScreen {
-    fn footer(&self, fruit: &str, locale: Locale) -> [String; 4] {
+    fn footer(&self, fruit: &str, locale: Locale) -> [String; 5] {
         [
             String::new(),
             Messages::chooser_fruit(fruit, locale),
             Messages::chooser_explore(self.explore, locale),
             Messages::chooser_scores(locale).into(),
+            Messages::chooser_handbook(locale).into(),
         ]
     }
 
@@ -180,6 +185,10 @@ pub(crate) fn choose(
         }
         if key == '!' {
             screen.explore = !screen.explore;
+            continue;
+        }
+        if key == HANDBOOK {
+            crate::handbook::open(stdout, "", locale)?;
             continue;
         }
         if key == '#' {

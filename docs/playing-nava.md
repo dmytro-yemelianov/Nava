@@ -171,9 +171,13 @@ nava -s                   # list your scores (also --scores, with names to look 
 nava --pack hard-mode     # an installed rule pack (see `nava-pack install`)
 nava --pack path/to/pack  # or a pack directory / .nhpack file
 nava --uk                 # Ukrainian
+nava --handbook           # the handbook alone, no game
+nava --handbook long sword   # and what to search for
 ```
 
 The TUI needs a terminal of at least 80×24, and it redraws when the terminal is resized. The bottom line lists the main keys. `?` shows the rest, and `Esc` asks before quitting.
+
+`F2` opens the **handbook**, on the start screen and in the game: every monster, item, artifact, special level and depth, and the calculators of prices, spell failure and prayer. It is the handbook of the page, so it tells what the game hides. Type to search, in English or Ukrainian; `Tab` holds the list to one kind; the arrows go from link to link, `Enter` follows a link and `Esc` goes back. Reading it takes no turn.
 
 ---
 

@@ -809,6 +809,7 @@ dependencies = [
  "nava-core",
  "nava-data",
  "nava-dungeon",
+ "nava-handbook",
  "nava-i18n",
  "nava-pack",
  "nava-sim",

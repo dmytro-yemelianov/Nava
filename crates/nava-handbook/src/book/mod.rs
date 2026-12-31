@@ -10,6 +10,7 @@ mod search;
 mod things;
 mod words;
 
+pub use order::key as order_key;
 pub use page::{plain, Page, Part, Section, Target};
 pub use search::Entry;
 pub use words::Words;
