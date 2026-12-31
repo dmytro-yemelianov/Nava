@@ -617,7 +617,7 @@ dependencies = [
 
 [[package]]
 name = "nethacked-agent"
-version = "1.5.0"
+version = "1.5.1"
 dependencies = [
  "axum",
  "libc",
@@ -641,7 +641,7 @@ dependencies = [
 
 [[package]]
 name = "nethacked-arena"
-version = "1.5.0"
+version = "1.5.1"
 dependencies = [
  "nethacked-types",
  "proptest",
@@ -652,7 +652,7 @@ dependencies = [
 
 [[package]]
 name = "nethacked-core"
-version = "1.5.0"
+version = "1.5.1"
 dependencies = [
  "nethacked-types",
  "proptest",
@@ -663,7 +663,7 @@ dependencies = [
 
 [[package]]
 name = "nethacked-data"
-version = "1.5.0"
+version = "1.5.1"
 dependencies = [
  "miniz_oxide",
  "nethacked-arena",
@@ -677,7 +677,7 @@ dependencies = [
 
 [[package]]
 name = "nethacked-dungeon"
-version = "1.5.0"
+version = "1.5.1"
 dependencies = [
  "nethacked-core",
  "nethacked-types",
@@ -690,7 +690,7 @@ dependencies = [
 
 [[package]]
 name = "nethacked-handbook"
-version = "1.5.0"
+version = "1.5.1"
 dependencies = [
  "nethacked-arena",
  "nethacked-data",
@@ -705,7 +705,7 @@ dependencies = [
 
 [[package]]
 name = "nethacked-i18n"
-version = "1.5.0"
+version = "1.5.1"
 dependencies = [
  "nethacked-data",
  "nethacked-types",
@@ -715,11 +715,11 @@ dependencies = [
 
 [[package]]
 name = "nethacked-lua"
-version = "1.5.0"
+version = "1.5.1"
 
 [[package]]
 name = "nethacked-mcp"
-version = "1.5.0"
+version = "1.5.1"
 dependencies = [
  "axum",
  "libc",
@@ -736,7 +736,7 @@ dependencies = [
 
 [[package]]
 name = "nethacked-pack"
-version = "1.5.0"
+version = "1.5.1"
 dependencies = [
  "clap",
  "nethacked-agent",
@@ -755,7 +755,7 @@ dependencies = [
 
 [[package]]
 name = "nethacked-replay"
-version = "1.5.0"
+version = "1.5.1"
 dependencies = [
  "nethacked-arena",
  "nethacked-core",
@@ -777,7 +777,7 @@ dependencies = [
 
 [[package]]
 name = "nethacked-sim"
-version = "1.5.0"
+version = "1.5.1"
 dependencies = [
  "nethacked-arena",
  "nethacked-core",
@@ -799,7 +799,7 @@ dependencies = [
 
 [[package]]
 name = "nethacked-tui"
-version = "1.5.0"
+version = "1.5.1"
 dependencies = [
  "crossterm",
  "libc",
@@ -818,7 +818,7 @@ dependencies = [
 
 [[package]]
 name = "nethacked-types"
-version = "1.5.0"
+version = "1.5.1"
 dependencies = [
  "proptest",
  "schemars",
@@ -829,7 +829,7 @@ dependencies = [
 
 [[package]]
 name = "nethacked-wasm"
-version = "1.5.0"
+version = "1.5.1"
 dependencies = [
  "console_error_panic_hook",
  "getrandom 0.2.17",
