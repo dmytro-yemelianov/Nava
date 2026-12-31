@@ -11,7 +11,9 @@ Nava is a Rust reimplementation of **NetHack** 5.0.1 (derived from its source), 
 ![Nava in the browser](docs/images/play-pixel.png)
 
 
-**Version 2.0.0.** Of 544 player-visible NetHack 5.0 features audited against the C source, 540 work as in C and 4 are left out by decision. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md). This is an independent port: a difference that no test or trace has met can still be in it.
+**Version 2.1.0.** Of 544 player-visible NetHack 5.0 features audited against the C source, 540 work as in C and 4 are left out by decision. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md). This is an independent port: a difference that no test or trace has met can still be in it.
+
+**Version 2.1.0 (the terminal).** What only the page had is now in the terminal too. `F2` opens the [handbook](docs/playing-nava.md): every monster, item, artifact and level, and the calculators. `F3` on the start screen, or `nava --packs`, opens the [rule packs](docs/rule-packs.md#using-rule-packs-in-the-tui): choose a ready one or make your own with forms, in English or Ukrainian. A saved game finds the pack it was begun with by itself. On the page, the small first-person window under the map now shows all that is round the hero, so there is no need to turn. No rule of the game changed.
 
 **Version 2.0.0 (the name).** NetHackED is now called **Nava**, in Ukrainian «Нава». The programs are `nava` and `nava-mcp`, the crates `nava-*`, the environment variables `NAVA_*`, and the site is [nava.yemelianov.dev](https://nava.yemelianov.dev/); the old `yemelianov.dev` addresses lead there, and the developer page moved to `github.io/Nava/`. No rule of the game changed.
 

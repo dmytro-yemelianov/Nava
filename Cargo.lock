@@ -617,7 +617,7 @@ dependencies = [
 
 [[package]]
 name = "nava-agent"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "axum",
  "libc",
@@ -641,7 +641,7 @@ dependencies = [
 
 [[package]]
 name = "nava-arena"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "nava-types",
  "proptest",
@@ -652,7 +652,7 @@ dependencies = [
 
 [[package]]
 name = "nava-core"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "nava-types",
  "proptest",
@@ -663,7 +663,7 @@ dependencies = [
 
 [[package]]
 name = "nava-data"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "miniz_oxide",
  "nava-arena",
@@ -677,7 +677,7 @@ dependencies = [
 
 [[package]]
 name = "nava-dungeon"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "nava-core",
  "nava-types",
@@ -690,7 +690,7 @@ dependencies = [
 
 [[package]]
 name = "nava-handbook"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "nava-arena",
  "nava-data",
@@ -706,7 +706,7 @@ dependencies = [
 
 [[package]]
 name = "nava-i18n"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "nava-data",
  "nava-types",
@@ -716,11 +716,11 @@ dependencies = [
 
 [[package]]
 name = "nava-lua"
-version = "2.0.0"
+version = "2.1.0"
 
 [[package]]
 name = "nava-mcp"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "axum",
  "libc",
@@ -737,7 +737,7 @@ dependencies = [
 
 [[package]]
 name = "nava-pack"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "clap",
  "nava-agent",
@@ -756,7 +756,7 @@ dependencies = [
 
 [[package]]
 name = "nava-replay"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "nava-arena",
  "nava-core",
@@ -778,7 +778,7 @@ dependencies = [
 
 [[package]]
 name = "nava-sim"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "nava-arena",
  "nava-core",
@@ -800,7 +800,7 @@ dependencies = [
 
 [[package]]
 name = "nava-tui"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "crossterm",
  "libc",
@@ -823,7 +823,7 @@ dependencies = [
 
 [[package]]
 name = "nava-types"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "proptest",
  "schemars",
@@ -834,7 +834,7 @@ dependencies = [
 
 [[package]]
 name = "nava-wasm"
-version = "2.0.0"
+version = "2.1.0"
 dependencies = [
  "console_error_panic_hook",
  "getrandom 0.2.17",

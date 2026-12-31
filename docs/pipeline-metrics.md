@@ -1053,3 +1053,10 @@ At list prices, for the window of `pipeline_metrics.py` from 15:58 to 20:16 UTC 
 
 - **No rule changed.** The tests of the page went from 484 to 487.
 - **Two faults came from the owner's play and from no check:** the greeting still named NetHack, and the legend asked for a key twice.
+
+## v2.1.0, the handbook and the rule packs in the terminal (2026-12-31)
+
+At list prices, for the window of `pipeline_metrics.py` from 20:16 to 21:13 UTC on 2026-12-31, before the full checks and the release. $17 in all, 61 active minutes, of which 8 were full checks. One review (Opus): 5 minutes. Cache write 57%, cache read 15%, output 29%.
+
+- **No rule changed.** The tests of the page went from 487 to 491; the editor in the terminal has 21 of its own.
+- **The review of the editor found ten defects, and none was refuted.** Some lost a player's text: comments in a pack's files, and changes made in another program. The editor's first 12 tests had found none of them. All are repaired, and eight have a test now. The ninth, `--packs` with a game saved under other rules, was only driven in a terminal; the tenth was wording.

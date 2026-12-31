@@ -2,7 +2,7 @@
 
 This article is for contributors and engineers reading the repository. It describes how the Nava engine is put together today. It compares each part with the NetHack 5.0 C code it is modelled on, and it explains which choices aim to make the engine fast, reliable, compatible and fail-proof. It also lists where Nava falls short of NetHack and where it is known to diverge from it.
 
-The content figures describe v2.0.0 and the size figures v1.0.0; the timings of §5 were measured on 2026-10-04 (Apple Silicon, Rust 1.88.0). References to NetHack C use paths inside the local `NetHack-5.0.1/` reference tree. That tree is git-ignored, so those paths are written as code, not links.
+The content figures describe v2.1.0 and the size figures v1.0.0; the timings of §5 were measured on 2026-10-04 (Apple Silicon, Rust 1.88.0). References to NetHack C use paths inside the local `NetHack-5.0.1/` reference tree. That tree is git-ignored, so those paths are written as code, not links.
 
 ---
 
@@ -385,7 +385,7 @@ C supports display back ends through one `window_procs` vtable. Nava has a separ
 
 ## 9. Limitations and roadmap
 
-### 9.1 Scope of v2.0.0 compared with NetHack 5.0
+### 9.1 Scope of v2.1.0 compared with NetHack 5.0
 
 | | NetHack 5.0 C | Nava |
 |---|---:|---:|
