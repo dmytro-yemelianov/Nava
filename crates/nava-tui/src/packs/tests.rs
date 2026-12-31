@@ -8,9 +8,9 @@ use nava_pack::PackFiles;
 const SIZE: (usize, usize) = (80, 24);
 
 /// An editor of the packs in a folder of the test's own.
-struct Desk {
-    editor: Editor,
-    dir: PathBuf,
+pub(super) struct Desk {
+    pub(super) editor: Editor,
+    pub(super) dir: PathBuf,
 }
 
 impl Desk {
@@ -22,7 +22,7 @@ impl Desk {
     }
 
     /// One with a pack of her own open.
-    fn with_pack(test: &str, locale: Locale) -> Desk {
+    pub(super) fn with_pack(test: &str, locale: Locale) -> Desk {
         let mut desk = Desk::new(test, locale);
         desk.pick("new pack…", "Новий набір…");
         desk.typed("My rules");
@@ -30,7 +30,7 @@ impl Desk {
         desk
     }
 
-    fn press(&mut self, codes: &[KeyCode]) -> bool {
+    pub(super) fn press(&mut self, codes: &[KeyCode]) -> bool {
         let mut open = true;
         for &code in codes {
             open = self
@@ -40,18 +40,18 @@ impl Desk {
         open
     }
 
-    fn control(&mut self, c: char) {
+    pub(super) fn control(&mut self, c: char) {
         let key = KeyEvent::new(KeyCode::Char(c), KeyModifiers::CONTROL);
         self.editor.key(key, SIZE);
     }
 
-    fn typed(&mut self, text: &str) {
+    pub(super) fn typed(&mut self, text: &str) {
         let codes: Vec<KeyCode> = text.chars().map(KeyCode::Char).collect();
         self.press(&codes);
     }
 
     /// Goes to the first row with either label, without opening it.
-    fn to(&mut self, en: &str, uk: &str) {
+    pub(super) fn to(&mut self, en: &str, uk: &str) {
         let has = |r: &Row, l: &str| !l.is_empty() && r.label.contains(l);
         let is = |r: &Row| has(r, en) || has(r, uk);
         let at = self.editor.rows.iter().position(|r| !r.heading && is(r));
@@ -59,21 +59,21 @@ impl Desk {
         self.editor.screens.last_mut().unwrap().at = at;
     }
 
-    fn pick(&mut self, en: &str, uk: &str) {
+    pub(super) fn pick(&mut self, en: &str, uk: &str) {
         self.to(en, uk);
         self.press(&[KeyCode::Enter]);
     }
 
-    fn text(&self) -> String {
+    pub(super) fn text(&self) -> String {
         self.editor.frame(SIZE).text().join("\n")
     }
 
-    fn file(&self, name: &str) -> String {
+    pub(super) fn file(&self, name: &str) -> String {
         let path = self.dir.join("src/my-rules").join(name);
         std::fs::read_to_string(path).unwrap_or_default()
     }
 
-    fn write(&self, name: &str, text: &str) {
+    pub(super) fn write(&self, name: &str, text: &str) {
         std::fs::write(self.dir.join("src/my-rules").join(name), text).unwrap();
     }
 

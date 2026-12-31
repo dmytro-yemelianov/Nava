@@ -2,6 +2,7 @@
 //! are folders of TOML (`docs/rule-packs.md`): a change is written at once, and the pack is
 //! checked after each by the crate that builds it.
 
+mod document;
 mod fields;
 mod keys;
 mod messages;
@@ -9,6 +10,7 @@ mod ready;
 mod rows;
 mod shelf;
 mod source;
+mod twins;
 mod typing;
 mod view;
 mod words;
@@ -123,6 +125,10 @@ impl Editor {
     /// Closes the last screen; the row that opened it is the chosen one.
     fn back(&mut self) {
         let closed = self.screens.pop().map(|s| s.view);
+        if self.screens.len() == 1 {
+            // no pack is open among the packs, and nothing of one is undone there
+            self.source = None;
+        }
         self.refresh();
         let Some(closed) = closed else {
             return;
@@ -161,7 +167,7 @@ impl Editor {
     }
 
     fn refuse(&mut self, why: impl Into<String>) {
-        self.said = Some((why.into(), Look::Wrong));
+        self.said = Some((messages::on_a_line(&why.into()), Look::Wrong));
     }
 
     /// What a change of the pack came to.
@@ -173,9 +179,16 @@ impl Editor {
     }
 }
 
-/// Shows the packs until she closes them or chooses the rules of a game.
-pub(crate) fn open(stdout: &mut Stdout, locale: Locale) -> io::Result<Option<Chosen>> {
+/// Shows the packs until she closes them or chooses the rules of a game; `said` is told first.
+pub(crate) fn open(
+    stdout: &mut Stdout,
+    locale: Locale,
+    said: Option<PackLine>,
+) -> io::Result<Option<Chosen>> {
     let mut editor = Editor::new(Shelf::open(), locale);
+    if let Some(line) = said {
+        editor.refuse(line.text(locale));
+    }
     loop {
         let (cols, rows) = crate::render::terminal_size();
         let size = frame::room((cols, rows));
@@ -191,5 +204,7 @@ pub(crate) fn open(stdout: &mut Stdout, locale: Locale) -> io::Result<Option<Cho
     }
 }
 
+#[cfg(test)]
+mod keep_tests;
 #[cfg(test)]
 mod tests;

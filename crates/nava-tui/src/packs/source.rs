@@ -1,14 +1,18 @@
 //! The sources of one pack as they are edited: what a row holds, and a change of it written in
 //! the file with everything else of the file, its comments too, left as it was.
 
+use super::document::{commented, drop_empty, put, take_out, List};
 use super::fields::{entries, fields, groups, original, Table};
+use super::twins::agree;
 use nava_data::ruleset::Ruleset;
 use nava_i18n::Locale;
-use nava_pack::{build_from_files, check_files, diff, DiffEntry, PackFiles, Report};
+use nava_pack::{
+    build_from_files, check_files, diff, read_pack_files_from_dir, DiffEntry, PackFiles, Report,
+};
 use std::collections::BTreeMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use toml::Value;
-use toml_edit::{ArrayOfTables, DocumentMut, Item, TableLike};
+use toml_edit::{DocumentMut, Item};
 
 /// The Ukrainian names of what the pack adds.
 const NAMES: &str = "i18n/uk.toml";
@@ -44,41 +48,20 @@ fn same(a: &Value, b: &Value) -> bool {
     x.keys().chain(y.keys()).all(|k| part(x, k) == part(y, k))
 }
 
-/// `key = value` in `table`; the comments of a key that is there stay.
-fn put(table: &mut dyn TableLike, key: &str, value: &Value) -> Result<(), String> {
-    let mut new: toml_edit::Value = value.to_string().parse().map_err(text)?;
-    match table.get_mut(key) {
-        Some(Item::Value(old)) => {
-            *new.decor_mut() = old.decor().clone();
-            *old = new;
-        }
-        _ => {
-            table.remove(key);
-            table.insert(key, Item::Value(new));
-        }
-    }
-    Ok(())
-}
-
 fn text(e: impl std::fmt::Display) -> String {
     e.to_string()
 }
 
-/// The entries of `table` in the document.
-fn list(doc: &mut DocumentMut, table: Table) -> Result<&mut ArrayOfTables, String> {
-    let item = doc.entry(table.key());
-    let item = item.or_insert(Item::ArrayOfTables(ArrayOfTables::new()));
-    if !item.is_array_of_tables() {
-        // `monster = [{ … }]`
-        let made = std::mem::take(item).into_array_of_tables();
-        *item = Item::ArrayOfTables(made.map_err(|_| format!("`{}`?", table.key()))?);
+/// Writes a file whole or not at all, so that a full disk does not leave half of it.
+pub(super) fn write_whole(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    let path = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
+    std::fs::create_dir_all(path.parent().expect("a folder"))?;
+    let beside = path.with_extension("tmp");
+    let written = std::fs::write(&beside, bytes).and_then(|()| std::fs::rename(&beside, &path));
+    if written.is_err() {
+        let _ = std::fs::remove_file(&beside);
     }
-    Ok(item.as_array_of_tables_mut().expect("made above"))
-}
-
-fn index(list: &ArrayOfTables, name: &str) -> Option<usize> {
-    let named = |t: &toml_edit::Table| t.get("name").and_then(Item::as_str) == Some(name);
-    list.iter().position(named)
+    written
 }
 
 impl Source {
@@ -100,6 +83,21 @@ impl Source {
         self.report = check_files(&self.files);
     }
 
+    /// Reads the files again when another program changed them; what was changed here before
+    /// is not undone then, as that would take her text away.
+    pub fn reload(&mut self) -> Result<(), String> {
+        let Some(dir) = &self.dir else {
+            return Ok(());
+        };
+        let there = read_pack_files_from_dir(dir).map_err(text)?;
+        if there != self.files {
+            self.files = there;
+            self.before.clear();
+            self.refresh();
+        }
+        Ok(())
+    }
+
     fn file(&self, name: &str) -> Option<&toml::Table> {
         self.read.get(name)
     }
@@ -119,10 +117,14 @@ impl Source {
         self.file("mechanics.toml")?.get(group)?.get(number)
     }
 
-    fn field(&self, table: Table, name: &str, key: &str) -> Option<&Value> {
+    fn entry(&self, table: Table, name: &str) -> Option<&toml::Table> {
         let list = self.file(table.file())?.get(table.key())?.as_array()?;
         let named = |e: &&Value| e.get("name").and_then(Value::as_str) == Some(name);
-        list.iter().find(named)?.get(key)
+        list.iter().find(named)?.as_table()
+    }
+
+    fn field(&self, table: Table, name: &str, key: &str) -> Option<&Value> {
+        self.entry(table, name)?.get(key)
     }
 
     /// What the pack itself says at `place`.
@@ -180,8 +182,12 @@ impl Source {
     /// How many numbers of `group` the pack changes.
     pub fn changed(&self, group: &str) -> usize {
         let file = self.file("mechanics.toml");
-        let group = file.and_then(|f| f.get(group)?.as_table());
-        group.map_or(0, |g| g.len())
+        let numbers = file.and_then(|f| f.get(group)?.as_table());
+        let changes = |(number, value): &(&String, &Value)| {
+            let place = Place::Number(group.into(), number.to_string(), None);
+            !Self::original(&place).is_some_and(|o| same(value, &o))
+        };
+        numbers.map_or(0, |n| n.iter().filter(changes).count())
     }
 
     /// What the pack changes, once it can be built.
@@ -231,9 +237,7 @@ impl Source {
         };
         for (name, new) in &self.files.0 {
             if was.0.get(name) != Some(new) {
-                let path = dir.join(name);
-                std::fs::create_dir_all(path.parent().expect("a folder"))?;
-                std::fs::write(path, new)?;
+                write_whole(&dir.join(name), new.as_bytes())?;
             }
         }
         for gone in was.0.keys().filter(|k| !self.files.0.contains_key(*k)) {
@@ -244,6 +248,7 @@ impl Source {
 
     /// Takes back the last change; false when there is none.
     pub fn undo(&mut self) -> Result<bool, String> {
+        self.reload()?;
         let Some(before) = self.before.pop() else {
             return Ok(false);
         };
@@ -259,6 +264,7 @@ impl Source {
     /// Sets `place`, or with `None` gives it back to the original. What the original has is
     /// not written.
     pub fn set(&mut self, place: &Place, value: Option<Value>) -> Result<(), String> {
+        self.reload()?;
         let whole = match (place, value) {
             (Place::Number(group, number, Some(part)), value) => {
                 return self.set_part(group, number, part, value);
@@ -309,6 +315,7 @@ impl Source {
         number: &str,
         value: Option<Value>,
     ) -> Result<(), String> {
+        let original = Self::original(&Place::Number(group.into(), number.into(), None));
         self.edit("mechanics.toml", |doc| {
             if value.is_none() && !doc.contains_key(group) {
                 return Ok(());
@@ -318,11 +325,10 @@ impl Source {
             let table = table.ok_or_else(|| format!("`{group}`?"))?;
             match &value {
                 Some(v) => put(table, number, v)?,
-                None => {
-                    table.remove(number);
-                }
+                None => take_out(table, number, original.as_ref())?,
             }
-            if table.is_empty() {
+            let empty = table.is_empty();
+            if empty && !commented(doc.as_table(), group) {
                 doc.remove(group);
             }
             Ok(())
@@ -336,27 +342,42 @@ impl Source {
         key: &str,
         value: Option<Value>,
     ) -> Result<(), String> {
+        let was = self.entry(table, name).cloned().unwrap_or_default();
+        let mut now = was.clone();
+        match value {
+            Some(v) => now.insert(key.into(), v),
+            None => now.remove(key),
+        };
+        if table == Table::Monsters {
+            agree(&mut now, key);
+        }
+        let keys = was
+            .keys()
+            .chain(now.keys().filter(|k| !was.contains_key(*k)));
+        let changed: Vec<&String> = keys.filter(|k| was.get(*k) != now.get(*k)).collect();
+        if changed.is_empty() {
+            return Ok(());
+        }
         self.edit(table.file(), |doc| {
-            let list = list(doc, table)?;
-            let at = match (index(list, name), &value) {
-                (Some(at), _) => at,
-                (None, None) => return drop_empty(doc, table),
-                (None, Some(_)) => {
+            let mut list = List::of(doc, table)?;
+            let at = match list.index(name) {
+                Some(at) => at,
+                None => {
                     let mut entry = toml_edit::Table::new();
                     put(&mut entry, "name", &Value::String(name.into()))?;
                     list.push(entry);
-                    list.len() - 1
+                    list.index(name).expect("it was put there")
                 }
             };
-            let entry = list.get_mut(at).expect("the entry");
-            match &value {
-                Some(v) => put(entry, key, v)?,
-                None => {
-                    entry.remove(key);
+            let entry = list.entry(at).expect("the entry");
+            for key in changed {
+                let place = Place::Entry(table, name.into(), key.clone());
+                match now.get(key) {
+                    Some(v) => put(entry, key, v)?,
+                    None => take_out(entry, key, Self::original(&place).as_ref())?,
                 }
             }
-            // nothing but its name
-            if entry.len() == 1 {
+            if list.says_nothing(at) {
                 list.remove(at);
             }
             drop_empty(doc, table)
@@ -365,31 +386,37 @@ impl Source {
 
     /// Adds an entry `name` with all that `like` has in this pack.
     pub fn add(&mut self, table: Table, name: &str, like: &str) -> Result<(), String> {
-        let of = |key: &str| {
-            let place = Place::Entry(table, like.into(), key.into());
-            self.own(&place).or_else(|| Self::original(&place))
-        };
-        let copied = fields(table).into_iter().filter(|f| f.name != "remove");
-        let copied: Vec<_> = copied
-            .filter_map(|f| Some((of(&f.name)?, f.name)))
-            .collect();
+        self.reload()?;
+        let known = |key: &str| fields(table).iter().any(|f| f.name == key);
+        let mut copied = original(table).1.get(like).cloned().unwrap_or_default();
+        let own = self.entry(table, like).cloned().unwrap_or_default();
+        for (key, value) in own.into_iter().filter(|(k, _)| known(k)) {
+            copied.insert(key.clone(), value);
+            if table == Table::Monsters {
+                agree(&mut copied, &key);
+            }
+        }
+        copied.retain(|key, _| known(key) && key != "remove");
         self.edit(table.file(), |doc| {
             let mut entry = toml_edit::Table::new();
             put(&mut entry, "name", &Value::String(name.into()))?;
             put(&mut entry, "new", &Value::Boolean(true))?;
-            for (value, key) in &copied {
-                put(&mut entry, key, value)?;
+            for field in fields(table) {
+                if let Some(value) = copied.get(&field.name) {
+                    put(&mut entry, &field.name, value)?;
+                }
             }
-            list(doc, table)?.push(entry);
+            List::of(doc, table)?.push(entry);
             Ok(())
         })
     }
 
     /// Takes the entry `name` out of the pack: a new one is gone, the original's is as it was.
     pub fn drop_entry(&mut self, table: Table, name: &str) -> Result<(), String> {
+        self.reload()?;
         self.edit(table.file(), |doc| {
-            let list = list(doc, table)?;
-            if let Some(at) = index(list, name) {
+            let mut list = List::of(doc, table)?;
+            if let Some(at) = list.index(name) {
                 list.remove(at);
             }
             drop_empty(doc, table)
@@ -401,11 +428,4 @@ impl Source {
         }
         Ok(())
     }
-}
-
-fn drop_empty(doc: &mut DocumentMut, table: Table) -> Result<(), String> {
-    if list(doc, table)?.is_empty() {
-        doc.remove(table.key());
-    }
-    Ok(())
 }

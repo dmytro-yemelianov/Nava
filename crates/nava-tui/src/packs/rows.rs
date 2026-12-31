@@ -2,7 +2,7 @@
 //! or read.
 
 use super::fields::{fields, groups, original, Kind, Table};
-use super::messages::said;
+use super::messages::{on_a_line, said};
 use super::ready::ready;
 use super::shelf::Shelf;
 use super::source::{Place, Source};
@@ -177,7 +177,9 @@ impl Rows<'_> {
         Row {
             value: shown(is, &kind, self.locale),
             note,
-            wrong: errors.map(|d| said(&d.message, self.locale)).collect(),
+            wrong: errors
+                .map(|d| on_a_line(&said(&d.message, self.locale)))
+                .collect(),
             ..row(label, Act::Value(place, kind))
         }
     }
@@ -290,7 +292,9 @@ impl Rows<'_> {
                     name.clone()
                 },
                 note: mark.into(),
-                wrong: errors.map(|d| said(&d.message, self.locale)).collect(),
+                wrong: errors
+                    .map(|d| on_a_line(&said(&d.message, self.locale)))
+                    .collect(),
                 ..row(label, Act::Open(View::Entry(table, name.clone())))
             });
         }
@@ -313,7 +317,9 @@ impl Rows<'_> {
         let seen = |d: &Diagnostic| fields.iter().any(|f| stands(d, &place(&f.name)));
         let errors = source.report.errors.iter();
         let whole = errors.filter(|d| d.file == table.file() && d.entry == name && !seen(d));
-        let wrong: Vec<String> = whole.map(|d| said(&d.message, self.locale)).collect();
+        let wrong: Vec<String> = whole
+            .map(|d| on_a_line(&said(&d.message, self.locale)))
+            .collect();
         if new {
             let label = self.text(PackLine::UkrainianName).to_string();
             rows.push(self.value(source, label, Place::Name(name.into()), Kind::Text));
@@ -347,7 +353,7 @@ impl Rows<'_> {
             for d in list {
                 let field = d.field.iter().map(|f| format!(".{f}"));
                 let at = format!("{}: {}{}", d.file, d.entry, field.collect::<String>());
-                let text = said(&d.message, self.locale);
+                let text = on_a_line(&said(&d.message, self.locale));
                 let mut said = heading(at.trim_end_matches(": "));
                 match is_error {
                     true => said.wrong = vec![text],

@@ -172,7 +172,7 @@ impl StartScreen {
 
     /// F3: the rule packs; the one she chooses there is played.
     fn choose_rules(&mut self, stdout: &mut Stdout, locale: Locale) -> io::Result<()> {
-        let rules = match packs::open(stdout, locale)? {
+        let rules = match packs::open(stdout, locale, None)? {
             None => return Ok(()),
             Some(Chosen::Original) => (Ruleset::vanilla(), RulesetRef::vanilla()),
             Some(Chosen::Pack(path)) => match nava_pack::load_path(&path) {

@@ -78,9 +78,13 @@ impl Typed {
         let from = (self.at + 1).saturating_sub(cols);
         let part = |from: usize, to: usize| -> String {
             let text = self.text.iter().skip(from);
-            text.take(to.saturating_sub(from)).collect()
+            let text = text.take(to.saturating_sub(from));
+            // a text of several lines is typed on one
+            text.map(|c| if c.is_control() { ' ' } else { *c })
+                .collect()
         };
-        let under = self.text.get(self.at).copied().unwrap_or(' ');
+        let under = self.text.get(self.at).copied();
+        let under = under.filter(|c| !c.is_control()).unwrap_or(' ');
         vec![
             piece(part(from, self.at), Look::Link),
             piece(under, Look::Chosen),

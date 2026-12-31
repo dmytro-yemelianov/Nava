@@ -112,6 +112,14 @@ fn intrinsic_bits(i: &Intrinsics) -> [(&'static str, bool, MResist); 8] {
     ]
 }
 
+/// The intrinsics that are in `resists` too, with their names there.
+pub fn intrinsic_names() -> [(&'static str, &'static str); 8] {
+    intrinsic_bits(&Intrinsics::default()).map(|(field, _, bit)| {
+        let named = RESIST_NAMES.iter().find(|(_, b)| *b == bit);
+        (field, named.expect("every bit has a name").0)
+    })
+}
+
 fn conflict(species: &str, a: &str, b: &str, what: &str) -> PackError {
     PackError::Resolve(Diagnostic {
         file: "monsters.toml".into(),

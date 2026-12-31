@@ -108,19 +108,25 @@ fn rules_of_game(
     args: &TuiArgs,
     save_file: &std::path::Path,
 ) -> io::Result<Option<(Arc<Ruleset>, RulesetRef)>> {
+    let saved = std::fs::read(save_file).ok();
+    let saved = saved.and_then(|bytes| nava_agent::save::ruleset_of_save(&bytes));
     if args.packs {
-        let chosen = match packs::open(stdout, args.locale)? {
-            None => return Ok(None),
-            Some(packs::Chosen::Original) => None,
-            Some(packs::Chosen::Pack(path)) => Some(path),
-        };
-        return load_rules(chosen.as_deref()).map(Some);
+        let mut said = None;
+        loop {
+            let chosen = match packs::open(stdout, args.locale, said)? {
+                None => return Ok(None),
+                Some(packs::Chosen::Original) => None,
+                Some(packs::Chosen::Pack(path)) => Some(path),
+            };
+            let (rules, of) = load_rules(chosen.as_deref())?;
+            if saved.as_ref().is_none_or(|saved| *saved == of) {
+                return Ok(Some((rules, of)));
+            }
+            said = Some(nava_i18n::PackLine::SavedOther);
+        }
     }
-    let saved = || {
-        let of = nava_agent::save::ruleset_of_save(&std::fs::read(save_file).ok()?)?;
-        packs::Shelf::open()?.find(&of)
-    };
-    let path = args.pack_path.clone().or_else(saved);
+    let its_own = || packs::Shelf::open()?.find(saved.as_ref()?);
+    let path = args.pack_path.clone().or_else(its_own);
     load_rules(path.as_deref()).map(Some)
 }
 

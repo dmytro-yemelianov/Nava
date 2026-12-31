@@ -39,6 +39,8 @@ pub enum PackLine {
     NoFolder,
     NothingToUndo,
     Undone,
+    /// The game saved under her name has other rules than those she chose.
+    SavedOther,
     ListKeys,
     PackKeys,
     RowKeys,
@@ -66,7 +68,7 @@ impl PackLine {
             PackLine::Name => "name",
             PackLine::Version => "version",
             PackLine::About => "description",
-            PackLine::Mechanics => "Numbers of play",
+            PackLine::Mechanics => "Mechanics",
             PackLine::Entries => "Monsters, items and roles",
             PackLine::Check => "Check",
             PackLine::Differences => "Differences from the original",
@@ -87,6 +89,9 @@ impl PackLine {
             PackLine::NoFolder => "The system names no folder where packs could be kept.",
             PackLine::NothingToUndo => "There is nothing to undo.",
             PackLine::Undone => "The last change is undone.",
+            PackLine::SavedOther => {
+                "A game is saved under other rules: start without --packs or with another -u."
+            }
             PackLine::ListKeys => "Enter: open   Del: delete yours   Esc: close",
             PackLine::PackKeys => "Enter: open or change   Ctrl+Z: undo   Esc: back",
             PackLine::RowKeys => {
@@ -116,11 +121,11 @@ impl PackLine {
             PackLine::Name => "назва",
             PackLine::Version => "версія",
             PackLine::About => "опис",
-            PackLine::Mechanics => "Числа гри",
+            PackLine::Mechanics => "Механіка",
             PackLine::Entries => "Чудовиська, речі й ролі",
             PackLine::Check => "Перевірка",
             PackLine::Differences => "Відмінності від оригіналу",
-            PackLine::ChangedFirst => "Друкуйте, щоб шукати. Змінене набором стоїть першим.",
+            PackLine::ChangedFirst => "Друкуйте, щоб шукати. Спершу йде те, що змінює набір.",
             PackLine::NewMark => "нове",
             PackLine::RemovedMark => "прибрано",
             PackLine::Changed => "змінено",
@@ -135,6 +140,9 @@ impl PackLine {
             PackLine::NoFolder => "Система не дає теки, де можна тримати набори.",
             PackLine::NothingToUndo => "Скасовувати нічого.",
             PackLine::Undone => "Останню зміну скасовано.",
+            PackLine::SavedOther => {
+                "Є збережена гра за іншими правилами: запустіть без --packs або з іншим -u."
+            }
             PackLine::ListKeys => "Enter: відкрити   Del: видалити свій   Esc: закрити",
             PackLine::PackKeys => "Enter: відкрити чи змінити   Ctrl+Z: скасувати   Esc: назад",
             PackLine::RowKeys => {

@@ -2,7 +2,7 @@
 //! beside it the built packs, which games are played with.
 
 use super::ready::ready;
-use super::source::{Place, Source};
+use super::source::{write_whole, Place, Source};
 use nava_data::ruleset::RulesetRef;
 use nava_pack::{
     build_from_files, default_packs_dir, list_installed, nhpack_to_bytes, read_pack_files_from_dir,
@@ -72,8 +72,8 @@ fn slug(name: &str) -> String {
 fn next(version: &str) -> String {
     let at = version.trim_end_matches(|c: char| c.is_ascii_digit()).len();
     match version[at..].parse::<u32>() {
-        Ok(n) => format!("{}{}", &version[..at], n.saturating_add(1)),
-        Err(_) => format!("{version}.1"),
+        Ok(n) if n < u32::MAX => format!("{}{}", &version[..at], n + 1),
+        _ => format!("{version}.1"),
     }
 }
 
@@ -158,11 +158,8 @@ impl Shelf {
         for (key, value) in manifest {
             source.set(&Place::Manifest(key), Some(Value::String(value.into())))?;
         }
-        let write = |(file, text): (&String, &String)| {
-            let path = dir.join(file);
-            std::fs::create_dir_all(path.parent().expect("a folder"))?;
-            std::fs::write(path, text)
-        };
+        let write =
+            |(file, text): (&String, &String)| write_whole(&dir.join(file), text.as_bytes());
         let written: std::io::Result<()> = source.files.0.iter().try_for_each(write);
         written.map_err(|e| format!("{}: {e}", dir.display()))?;
         self.read(dir)
@@ -184,6 +181,7 @@ impl Shelf {
     /// The built pack of `source`, for a game. A built pack of the same version that differs
     /// is not written over, as a saved game may need it: the version goes up.
     pub(super) fn build(&self, source: &mut Source) -> Result<PathBuf, String> {
+        source.reload()?;
         loop {
             let (pack, _) = build_from_files(&source.files).map_err(|e| e.to_string())?;
             let (id, version) = (&pack.manifest.id, &pack.manifest.version);
@@ -192,18 +190,17 @@ impl Shelf {
                 return Err(format!("{name}?"));
             }
             let path = self.packs.join(name);
-            if !path.exists() {
-                let write = || {
-                    std::fs::create_dir_all(&self.packs)?;
-                    std::fs::write(&path, nhpack_to_bytes(&pack))
-                };
-                return match write() {
+            // the hash is that of the rules: the names in a language are not in it
+            if !path.exists() || hash(&path).as_ref() == Some(&pack.hash) {
+                let bytes = nhpack_to_bytes(&pack);
+                if std::fs::read(&path).ok().as_ref() == Some(&bytes) {
+                    return Ok(path);
+                }
+                let written = write_whole(&path, &bytes);
+                return match written {
                     Ok(()) => Ok(path),
                     Err(e) => Err(format!("{}: {e}", path.display())),
                 };
-            }
-            if hash(&path).as_ref() == Some(&pack.hash) {
-                return Ok(path);
             }
             let next = Value::String(next(version));
             source.set(&Place::Manifest("version"), Some(next))?;
@@ -213,6 +210,7 @@ impl Shelf {
     /// The built pack with the rules `of`, which a saved game names.
     pub fn find(&self, of: &RulesetRef) -> Option<PathBuf> {
         let mut all = list_installed(&self.packs).ok()?.into_iter();
-        all.find(|p| p.hash == of.hash).map(|p| p.path)
+        all.find(|p| (&p.id, &p.version, &p.hash) == (&of.id, &of.version, &of.hash))
+            .map(|p| p.path)
     }
 }

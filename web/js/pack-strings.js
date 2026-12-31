@@ -84,9 +84,9 @@ export const WORDS = {
       remove: 'прибрати з гри', abilities: 'здібності', ai_behavior: 'поведінка', always_hostile: 'завжди вороже', attacks: 'атаки', body_weight: 'вага тіла',
       color: 'колір', conveys: 'що дає труп', corpse_nutrition: 'поживність трупа', corpse_thaw_policy: 'розмерзання трупа', corpse_timeout_policy: 'псування трупа',
       difficulty: 'складність', flags: 'ознаки', frequency: 'частота появи', gen_flags: 'умови появи', intrinsics: 'властивості', is_human: 'людина', is_unique: 'єдине у світі',
-      m2_race: 'раса', maligntyp: 'світогляд числом', max_hp: "найбільше здоров'я", mindless: 'без розуму', mr: 'опір магії, %', msound: 'голос', peaceful_by_default: 'спершу мирне',
+      m2_race: 'раса', maligntyp: 'світогляд числом', max_hp: "найбільше здоров'я", mindless: 'без розуму', mr: 'опір магії, %', msound: 'голос', peaceful_by_default: 'зазвичай мирне',
       resists: 'опір', sample_hp: "здоров'я навмання", armor: 'обладунок', clear_worn_property: 'без властивості', generation_weight: 'частота появи', is_bag_of_holding: 'чарівна торба',
-      is_container: 'вмістище', material: 'матеріал', oc_delay: 'скільки ходів вдягати', oc_magic: 'магічна', unique: 'єдина у світі', wand_dir: 'як діє жезл', worn_property: 'властивість вдягненого',
+      is_container: 'вмістище', material: 'матеріал', oc_delay: 'скільки ходів вдягати', oc_magic: 'має магію', unique: 'лише одна у світі', wand_dir: 'як діє жезл', worn_property: 'властивість вдягненого',
       pantheon: 'боги', quest: 'місія', spells: 'закляття', starting_items: 'початкові речі',
     },
     value: {

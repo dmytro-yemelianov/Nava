@@ -187,6 +187,9 @@ impl Editor {
         let Some(source) = &mut self.source else {
             return;
         };
+        if let Err(why) = source.reload() {
+            return self.refuse(why);
+        }
         if !source.report.errors.is_empty() {
             return self.show(View::Check);
         }
@@ -321,7 +324,12 @@ impl Editor {
     /// Enter after a line was typed. A line that will not do stays, with what is wrong.
     fn keep(&mut self, text: String) {
         let into = self.typed.as_ref().expect("a line").into.clone();
-        let text = text.trim().to_string();
+        // the glyph of a ghost is a space
+        let glyph = matches!(&into, Into::Value(Place::Entry(_, _, key), _) if key == "glyph");
+        let text = match glyph {
+            true => text,
+            false => text.trim().to_string(),
+        };
         let kept = match into {
             Into::Pack(files) => self.create(&text, files.as_ref()),
             Into::Entry(table, like) => self.add(table, &text, &like),

@@ -123,6 +123,17 @@ impl Rules {
     }
 }
 
+/// What a message of several lines says, on one: a mistake of TOML draws the line of the file.
+pub(super) fn on_a_line(message: &str) -> String {
+    let lines: Vec<&str> = message.lines().map(str::trim).collect();
+    if lines.len() < 2 {
+        return message.to_string();
+    }
+    let drawn = |l: &str| l.is_empty() || l.starts_with('|') || l.contains(" | ");
+    let told: Vec<&str> = lines.into_iter().filter(|l| !drawn(l)).collect();
+    told.join("; ")
+}
+
 /// `message` of the pack's crate in the language of the game; one without a rule as it is.
 pub(super) fn said(message: &str, locale: Locale) -> String {
     match locale {
