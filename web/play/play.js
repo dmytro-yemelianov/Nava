@@ -64,7 +64,7 @@ async function startGame() {
   const lines = failed ? clock : [...greeting, ...clock];
   state.mode = 'play';
   // C com_pager("legacy"): the legend has a window of its own, before the greeting
-  if (legend.length && !failed) queueWindows([pagesOf(legend).flat()], [[]], packed(lines));
+  if (legend.length && !failed) queueWindows([legend], [[]], packed(lines));
   else if (lines.length) greet(lines);
   // C reroll_menu: she may be made again before the game greets her
   askPending();
