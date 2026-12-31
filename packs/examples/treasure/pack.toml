@@ -1,0 +1,5 @@
+id = "treasure"
+name = "Treasure Hunt"
+version = "0.1.0"
+base = "vanilla"
+description = "A rich dungeon with dear shops: gold in every room, more things and boxes, and shopkeepers who charge double wherever the original adds a third"

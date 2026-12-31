@@ -3,10 +3,16 @@ https://github.com/dmytro-yemelianov/NetHackED
 
 nethacked      the game, in a terminal
 nethacked-mcp  the Model Context Protocol (MCP) server, over standard input and output
-packs/comfort  the comfort rules: the original with less walking by hand
+packs/         other rules than the original's, each in its own folder:
+  comfort      less walking by hand
+  gentle       for a first game: patient gods, fewer monsters, short bad effects
+  treasure     gold in every room, more things, dear shops
+  crowded      monsters come more than twice as often
+  austere      few things, little gold, strict gods
+  hard-mode    stronger jackals and a dire jackal, more monsters, mean shops, strict gods
 
 Play: run ./nethacked (Windows: .\nethacked.exe).
-With the comfort rules: ./nethacked --pack packs/comfort; the key ' explores.
+With other rules: ./nethacked --pack packs/comfort; there the key ' explores.
 
 Add the server to Claude Code, with the full path of the program:
 

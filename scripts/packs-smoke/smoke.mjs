@@ -1,0 +1,117 @@
+// node smoke.mjs <web dir> [screenshot.png] : a pack made in the form (see scripts/packs-smoke.sh).
+import fs from 'node:fs';
+import { open, serve } from '../handbook-smoke/browser.mjs';
+
+const [dir, shot] = process.argv.slice(2);
+const { server, base } = await serve(dir);
+const page = await open(process.env.CHROME);
+const { js, until } = page;
+let failed = 0;
+const check = (ok, what) => { console.log(ok ? 'ok  ' : 'FAIL', what); if (!ok) failed += 1; };
+const $ = (s) => `document.querySelector(${JSON.stringify(s)})`;
+const click = (s) => js(`${$(s)}.click()`);
+const row = (key) => `[data-row="${key}"]`;
+const put = (s, value) => js(`(() => { const e = ${$(s)}; e.focus(); e.value = ${JSON.stringify(String(value))}; e.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+const diff = () => js(`[...document.querySelectorAll('#tab-diff tbody tr')].map((r) => r.textContent).join('\\n')`);
+const errorAt = (key) => `${$(`${row(key)} [data-error]`)}.textContent`;
+
+async function form() {
+  await page.send('Page.navigate', { url: `${base}/packs.html` });
+  await until(`document.querySelectorAll('#pack-list li').length >= 7`, 'the list of packs');
+  await click('#new-from-vanilla');
+  await until(`!!${$('[data-table="mechanics"]')}`, 'the editor');
+  await click('[data-table="mechanics"]');
+  await until(`!!${$('[data-row]')}`, 'the form');
+  check(await js(`document.querySelectorAll('[data-row]').length`) === 38, 'every number and switch has a row');
+  check(await js(`document.querySelectorAll('tr.changed[data-row]').length`) === 0, 'a new pack has the original numbers');
+}
+
+async function changes() {
+  await put('[data-mech="generation.new_monster_one_in"]', 35);
+  await put('[data-mech="prices.offered"][data-part="den"]', 4);
+  await click('[data-mech="comfort.explore"]');
+  await until(`${$('#tab-diff')}.textContent.includes('explore')`, 'the pack is built again');
+  const text = await diff();
+  check(/new_monster_one_in.*70.*35/s.test(text) && /offered/.test(text), 'the difference names the changes');
+  check(await js(`document.activeElement.dataset.mech`) === 'prices.offered', 'the cursor stays in its field');
+  await put('[data-mech="generation.room_another_object_one_in"]', 1);
+  await until(`${errorAt('generation.room_another_object_one_in')} !== ''`, 'the refusal');
+  check(/from 2/.test(await js(errorAt('generation.room_another_object_one_in'))), 'what is refused is said at its row');
+  await click('[data-reset="generation.room_another_object_one_in"]');
+  await until(`${errorAt('generation.room_another_object_one_in')} === ''`, 'the reset');
+  check(await js(`document.querySelectorAll('tr.changed[data-row]').length`) === 3, 'a reset row is the original again');
+  await put('[data-mech="prayer.timeout_at_start"]', '');
+  check(await js(`document.querySelectorAll('tr.changed[data-row]').length`) === 3, 'an empty number is not taken');
+  await click('[data-reset="prayer.timeout_at_start"]');
+}
+
+// What does not hold is said until it is mended, and is never saved.
+async function refusals() {
+  const bad = 'generation.room_another_object_one_in';
+  await put(`[data-mech="${bad}"]`, 1);
+  await click('#ed-save');
+  check(!(await js('location.search')).includes('stored'), 'a refused pack is not saved');
+  await click('[data-table="monsters"]');
+  await click('[data-table="mechanics"]');
+  check(await js(errorAt(bad)) !== '', 'the error is at its row after another table');
+  await click('[data-mode="raw"]');
+  await until(`!!${$('#raw-text')}`, 'the raw mode');
+  await click('[data-mode="form"]');
+  await until(`!!${$('[data-row]')}`, 'the form again');
+  check(await js(errorAt(bad)) !== '' && await js(`${$('#editor-errors')}.textContent`) !== '', 'and after the raw mode');
+  await click(`[data-reset="${bad}"]`);
+  await put('[data-mech="prayer.timeout_at_start"]', -5);
+  check(await js(`${$(row('prayer.timeout_at_start'))}.className`) === '', 'a number the engine cannot read is not taken');
+  await click('[data-reset="prayer.timeout_at_start"]');
+}
+
+async function phone() {
+  await page.send('Emulation.setDeviceMetricsOverride', { width: 360, height: 740, deviceScaleFactor: 1, mobile: true });
+  const wide = await js(`[...document.querySelectorAll('.mechanics input, .mechanics button')].map((e) => e.getBoundingClientRect().right).reduce((a, b) => Math.max(a, b))`);
+  check(wide <= 360, `the form fits 360 px (${wide})`);
+  await page.send('Emulation.clearDeviceMetricsOverride');
+}
+
+async function folder() {
+  const files = await js(`import('./js/packs.js').then((m) => m.filesFromInput(['pack.toml', 'i18n/uk.toml'].map((n) => ({ webkitRelativePath: 'mine/' + n, text: async () => 'a = 1\\r\\n' }))))`);
+  check(JSON.stringify(files) === JSON.stringify({ 'pack.toml': 'a = 1\n', 'i18n/uk.toml': 'a = 1\n' }), 'a folder is read under the names of the engine');
+}
+
+async function saved() {
+  // saved at once after a change: the pack must have it
+  await put('[data-mech="generation.new_monster_one_in"]', 36);
+  await click('#ed-save');
+  await until(`location.search.includes('stored') && !!${$('#act-play')}`, 'the pack is saved and opened');
+  check(/new_monster_one_in.*36/s.test(await diff()), 'the last change is in the saved pack');
+  await click('.tabs button[data-tab="edit"]');
+  await until(`!!${$('[data-table="mechanics"]')}`, 'the editor again');
+  await click('[data-table="mechanics"]');
+  await until(`document.querySelectorAll('tr.changed[data-row]').length === 3`, 'the changes are there');
+  check(await js(`${$('[data-mech="comfort.explore"]')}.checked`), 'the saved pack opens with its values');
+  if (shot) {
+    const r = await page.send('Page.captureScreenshot', { format: 'png' });
+    fs.writeFileSync(shot, Buffer.from(r.result.data, 'base64'));
+  }
+  await click('.tabs button[data-tab="overview"]');
+  await click('#act-play');
+  await until(`location.pathname.endsWith('index.html') && /My Pack/.test(document.body.textContent)`, 'a game under the pack');
+  check(true, 'the game is played with the pack');
+}
+
+try {
+  await form();
+  await changes();
+  await refusals();
+  await phone();
+  await folder();
+  await saved();
+  const errors = page.errors.filter((e) => !e.includes('/favicon.ico')); // Chrome asks for it itself
+  check(errors.length === 0, `no console error ${errors.join(' | ')}`);
+} catch (e) {
+  check(false, e.message);
+} finally {
+  await page.close();
+  server.close();
+}
+console.log(failed ? `packs-smoke: ${failed} step(s) failed` : 'packs-smoke: all steps ok');
+process.exit(failed ? 1 : 0);

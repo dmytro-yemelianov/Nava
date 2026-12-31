@@ -15,13 +15,17 @@ export function downloadBytes(name, bytes, mime = 'application/json') {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+// The names are the engine's (`pack.toml`, `i18n/uk.toml`): a folder's own name is left out.
 export async function filesFromInput(fileList) {
   const out = {};
   for (const f of fileList) {
     const path = f.webkitRelativePath || f.name;
-    if (path.endsWith('.toml')) out[path] = await f.text();
+    if (path.endsWith('.toml')) out[path] = (await f.text()).replaceAll('\r\n', '\n');
   }
-  return out;
+  const names = Object.keys(out);
+  const root = names.find((n) => /^[^/]+\/pack\.toml$/.test(n))?.replace('pack.toml', '');
+  if (!root || !names.every((n) => n.startsWith(root))) return out;
+  return Object.fromEntries(names.map((n) => [n.slice(root.length), out[n]]));
 }
 
 const state = { wasm: null, entries: [], key: null, pack: null, vanilla: null, sources: null };

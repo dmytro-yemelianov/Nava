@@ -21,7 +21,7 @@ cp "$build/nethacked$exe" "$build/nethacked-mcp$exe" "$work/$name/"
 cp "$root/LICENSE" "$work/$name/"
 cp "$root/scripts/release/README.txt" "$work/$name/"
 mkdir "$work/$name/packs"
-cp -R "$root/packs/examples/comfort" "$work/$name/packs/"
+cp -R "$root/packs/examples/." "$work/$name/packs/"
 # Git Bash on Windows has `python`, the others `python3`.
 python=python3
 case "$target" in *windows*) python=python ;; esac

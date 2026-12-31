@@ -1,0 +1,17 @@
+# Much to find and much to pay (see docs/rule-packs.md).
+[generation]
+# gold in every room instead of every third
+room_gold_one_in = 1
+room_object_one_in = 2
+room_another_object_one_in = 3
+# a box: one chance in as many as the level has rooms, instead of 2.5 times as many
+room_box_one_in_per_room = { num = 1, den = 1 }
+
+[prices]
+# double, not a third more: for a dunce, a low Tourist or a shirt in sight, and for one in four
+# of the things she does not know
+asked_from_dunce_or_tourist = { num = 2, den = 1 }
+asked_for_unidentified = { num = 2, den = 1 }
+offered = { num = 1, den = 3 }
+offered_to_dunce_or_tourist = { num = 1, den = 4 }
+price_per_enchantment = 50

@@ -1,0 +1,16 @@
+# Little to find and little help (see docs/rule-packs.md).
+[generation]
+# half the gold and the things of the original's rooms
+room_gold_one_in = 6
+room_object_one_in = 6
+room_another_object_one_in = 8
+room_box_one_in_per_room = { num = 5, den = 1 }
+
+[prices]
+offered = { num = 1, den = 4 }
+offered_to_dunce_or_tourist = { num = 1, den = 6 }
+
+[prayer]
+timeout_at_start = 600
+timeout_after_answered_prayer = 700
+timeout_added_for_praying_too_soon = 500

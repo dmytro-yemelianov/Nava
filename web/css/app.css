@@ -515,6 +515,20 @@ body.crt-mode .viewport::after {
 .entries label { display: inline-flex; gap: .35rem; align-items: center; margin: .2rem .75rem .2rem 0; }
 .entries input[type=number] { width: 6rem; }
 .add-entry { display: flex; gap: .5rem; margin-top: .5rem; }
+fieldset.mechanics { margin: 0 0 1rem; overflow-x: auto; border: 1px solid var(--border-color); padding: .5rem .75rem; }
+.mechanics p { margin: 0 0 .5rem; }
+.mechanics label { display: flex; justify-content: space-between; align-items: center; gap: .5rem; white-space: nowrap; margin: .15rem 0; }
+.mechanics input[type=number] { width: 6rem; }
+.mechanics td:first-child { min-width: 16rem; }
+@media (max-width: 760px) {
+  fieldset.mechanics { min-width: 0; }
+  .mechanics thead { display: none; }
+  .mechanics table, .mechanics tbody, .mechanics tr, .mechanics td { display: block; }
+  .mechanics td { border: 0; }
+  .mechanics tr { border-bottom: 1px solid rgba(127,127,127,.25); }
+  .mechanics .original::before { content: 'original: '; }
+}
+.mechanics [data-error] { display: block; }
 .notice { color: var(--text-yellow); }
 .packs-main { min-width: 0; overflow-x: auto; }
 .grid td code { white-space: pre-wrap; word-break: break-word; }

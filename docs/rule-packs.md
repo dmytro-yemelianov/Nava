@@ -233,10 +233,10 @@ A game under a pack keeps bones, a record of scores, `xlogfile` and end files of
 | `durations.paralysis` | `{ base = 25, spread = 10, per_blessing = -12 }` | paralysis from a potion |
 | `durations.sleeping` | `{ base = 25, spread = 10, per_blessing = -12 }` | sleep from a potion |
 | `durations.confusion` | `{ base = 16, spread = 7, per_blessing = -8 }` | confusion from a potion |
-| `durations.speed` | `{ base = 100, spread = 10, per_blessing = 60 }` | speed |
+| `durations.speed` | `{ base = 100, spread = 10, per_blessing = 60 }` | speed from a potion or the spell of haste self |
 | `durations.blindness` | `{ base = 250, spread = 200, per_blessing = -125 }` | blindness from a potion |
-| `durations.levitation_blessed` | `{ base = 250, spread = 50 }` | blessed levitation |
-| `durations.levitation_uncursed` | `{ base = 10, spread = 140 }` | uncursed levitation |
+| `durations.levitation_blessed` | `{ base = 250, spread = 50 }` | levitation from a blessed potion, or from the spell of a skilled caster |
+| `durations.levitation_uncursed` | `{ base = 10, spread = 140 }` | levitation from an uncursed potion, or from the spell of an unskilled caster |
 | `durations.monster_detection` | `{ base = 100, spread = 100 }` | monster detection from a potion |
 | `durations.detect_monsters_spell` | `{ base = 21, spread = 40 }` | the spell of detect monsters |
 | `durations.protection_layer_turns` | `10` | turns a layer of the spell of protection holds, 1 to 255 |
@@ -252,6 +252,19 @@ A game under a pack keeps bones, a record of scores, `xlogfile` and end files of
 | `comfort.free_journey_to_nowhere` | `false` | a journey that finds no way takes no turn |
 | `comfort.push_boulders_by_count` | `false` | a count goes on after a boulder has moved |
 | `comfort.gold_at_journeys_end` | `false` | a journey, and `explore`, picks up the gold it comes to, but none in a shop |
+
+### The packs in the repository
+
+They are in `packs/examples`, on the start screen of the page and in the archives of a release.
+
+| Pack | What it changes |
+|---|---|
+| `comfort` | the switches of `comfort`, all on |
+| `gentle` | patient gods, fewer monsters on the way, bad potions that wear off soon, and `comfort` |
+| `treasure` | gold in every room, more things and boxes; shops charge double where the original adds a third (a dunce, a low Tourist, some unknown things) and offer a third |
+| `crowded` | monsters come more than twice as often, and every other room has a sleeper |
+| `austere` | half the gold and things, a quarter of the price offered, a longer wait between prayers |
+| `hard-mode` | stronger jackals and a new monster, more monsters, a third offered, a longer wait between prayers: an example of every file |
 
 ## Validation Rules
 
@@ -355,7 +368,7 @@ cargo run -p nethacked-pack -- info hard-mode                     # manifest, ha
 The developer web client includes a pack manager at [`packs.html`](https://dmytro-yemelianov.github.io/NetHackED/packs.html). It runs the same Rust pack library compiled to WebAssembly, so a pack it builds is byte-identical to the CLI's. It can:
 - load vanilla, the bundled example packs, or your own uploads (`.nhpack`, pack `.toml` files, or a pack folder);
 - show monsters, items and roles, validation diagnostics, and a field-level diff against vanilla;
-- edit patches in a form (typed from the pack JSON schemas) or as raw TOML, rebuilding live, then save the pack or download the `.nhpack`.
+- edit patches in a form (typed from the pack JSON schemas) or as raw TOML; the form `mechanics` lists every number and switch with the original's value beside it, and writes only what differs. The pack is rebuilt live; then save it or download the `.nhpack`.
 
 ![Pack manager: Hard Mode vs vanilla](images/pack-manager-diff.png)
 

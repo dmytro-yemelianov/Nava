@@ -18,33 +18,6 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | ? | 6 | 0 | 6 | 132 | 0 | 0 |
 | **all** | 5126 | 3769 | 1357 | 34,710 | 567 | 1125 |
 
-## The plan's tree (M9b)
-
-0 functions on the cards' **Ports** lines, 0 ported; 0 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 0 unported functions they reach (0 C lines), 0 of them without an owner.
-
-| Owner | Reached unported functions | C lines |
-|---|---:|---:|
-
-### B1
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### R0
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### R1
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### R2
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### Z1
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
 ## Missing calls of every port, by file
 
 Silent calls are in italics.

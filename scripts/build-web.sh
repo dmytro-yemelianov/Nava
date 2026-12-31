@@ -21,8 +21,10 @@ mkdir -p "$out/schema"
 cargo run -q -p nethacked-pack --locked -- schema -o "$out/schema"
 
 entries=()
-for dir in packs/examples/*/; do
+# the start screen offers them in this order: the comfort rules first
+for dir in packs/examples/comfort/ packs/examples/*/; do
   dir=${dir%/}
+  [[ -d "$out/$(basename "$dir")" ]] && continue
   [[ -f "$dir/pack.toml" ]] || continue
   name=$(basename "$dir")
   hash=$(cargo run -q -p nethacked-pack --locked -- build "$dir" -o "$out/$name.nhpack" | tail -1)

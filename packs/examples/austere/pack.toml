@@ -1,0 +1,5 @@
+id = "austere"
+name = "Lean Times"
+version = "0.1.0"
+base = "vanilla"
+description = "A poor dungeon and strict gods: few things and little gold in the rooms, shopkeepers offer a quarter, and a prayer must wait longer"

@@ -87,7 +87,7 @@ jobs:
       - run: cargo test --workspace --locked --no-fail-fast
       - name: Validate, build and simulate example rule pack
         run: |
-          cargo run -p nethacked-pack --locked -- validate packs/examples/hard-mode
+          for pack in packs/examples/*/; do cargo run -p nethacked-pack --locked -- validate "$pack"; done
           cargo run -p nethacked-pack --locked -- build packs/examples/hard-mode -o hard-mode.nhpack
           cargo run -p nethacked-pack --locked -- validate hard-mode.nhpack
           cargo run -p nethacked-pack --locked -- simulate hard-mode.nhpack --seeds 2 --turns 200

@@ -1398,6 +1398,25 @@ Four finders (`explore`, the other switches, the hosts, the page) and a refuter 
 | GR50-14 | web/play/bar.js | The start screen's buttons share one row on a phone and their labels run over each other | medium | fixed (gate) |
 | GR50-15 | crates/nethacked-mcp/src/player.rs | The MCP server does not build outside the tests: it reads the world, which only the feature `staging` opens. The check of the shipped builds did not name the server | high | fixed (gate) |
 
+## Review of M13 (GR51)
+
+Three finders (the file's text, the form, the packs) and a refuter for each; 14 findings, 12 after those on Windows line ends are counted as one, none refuted.
+
+| ID | Where | What | Severity | Status |
+|---|---|---|---|---|
+| GR51-1 | web/js/pack-editor.js | Save and the download take the last pack that built, without a change made just before | high | fixed (gate) |
+| GR51-2 | web/js/pack-editor.js | Save takes a pack whose sources the validator refuses, and the error is gone after it | high | fixed (gate) |
+| GR51-3 | web/js/pack-editor.js | A pack read from a folder shows the original's numbers in the form, and the first change breaks it | medium | fixed (gate) |
+| GR51-4 | web/js/mechanics-form.js | A number the engine cannot read (negative, too large) gets no error at its row | medium | fixed (gate) |
+| GR51-5 | web/js/pack-editor.js | Another table or the raw mode and back clears errors that still hold | medium | fixed (gate) |
+| GR51-6 | web/css/app.css | On a phone the values are off the screen | medium | fixed (gate) |
+| GR51-7 | web/js/mechanics-toml.js | A value that passes the original's number loses its comment and its place | medium | fixed (gate) |
+| GR51-8 | web/js/mechanics-toml.js | A file with Windows line ends and a comment is refused by the form, and a reset can leave a lone CR | low | fixed (gate) |
+| GR51-9 | packs/examples/treasure/pack.toml | Treasure Hunt promises double prices; it doubles only the surcharges | medium | fixed (gate) |
+| GR51-10 | crates/nethacked-data/src/ruleset/mechanics.rs | Speed and levitation are described as a potion's alone; the spells read them too | medium | fixed (gate) |
+| GR51-11 | packs/examples/treasure/mechanics.toml | The comment over the surcharge of a dunce or tourist speaks of strangers | low | fixed (gate) |
+| GR51-12 | scripts/release/README.txt | The archive's text on Hard Mode names the jackals alone | low | fixed (gate) |
+
 ## Notes of the players of the comfort rules (C5)
 
 Eight agents replayed the games of M11 under the comfort rules and wrote what hindered them. The findings about `explore` are of our own command, so no C stands behind them.

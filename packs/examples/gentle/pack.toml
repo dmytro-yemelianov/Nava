@@ -1,0 +1,5 @@
+id = "gentle"
+name = "Gentle"
+version = "0.1.0"
+base = "vanilla"
+description = "For a first game: patient gods, fewer monsters on the way, bad potions that wear off soon, and the conveniences of Comfort"

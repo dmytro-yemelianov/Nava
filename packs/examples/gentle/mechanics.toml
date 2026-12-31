@@ -1,0 +1,26 @@
+# For a first game (see docs/rule-packs.md). A name left out has the original's value.
+[prayer]
+# a prayer is heard from the first turns if the trouble is great, and sooner again
+timeout_at_start = 100
+timeout_after_answered_prayer = 200
+timeout_added_for_praying_too_soon = 100
+safe_timeout_major_trouble = 400
+safe_timeout_minor_trouble = 200
+
+[generation]
+# a random monster about every 100 turns instead of 70
+new_monster_one_in = 100
+
+[durations]
+# what a bad potion does lasts about a third as long
+hallucination = { base = 200, spread = 60, per_blessing = -100 }
+paralysis = { base = 8, spread = 4, per_blessing = -4 }
+sleeping = { base = 8, spread = 4, per_blessing = -4 }
+confusion = { base = 6, spread = 3, per_blessing = -3 }
+blindness = { base = 80, spread = 60, per_blessing = -40 }
+
+[comfort]
+explore = true
+free_journey_to_nowhere = true
+push_boulders_by_count = true
+gold_at_journeys_end = true
