@@ -13,6 +13,22 @@ archive. The reasons are in
 - The loop is: read the card, write the tests, write the code, commit, report.
   There are no per-slice contract files, ledgers or evidence archives.
 
+## Identifiers
+
+The owner's rule (2026-12-31): every piece of work and every object has an identifier, and every piece of work is in the backlog before it starts.
+
+| What | Identifier | Where it lives |
+|---|---|---|
+| a piece of work, a decision of the owner | `#N` | an issue on GitHub, with a label (`owner` when it waits for a decision) |
+| the same in the owner's hub | `tN`, with `NetHackED#N` as its reference | stos |
+| a milestone and its cards | `M13`, `P1` | a GitHub milestone; the plan |
+| a finding; a finding of a review | `F268`; `GR51-1` | [findings.md](findings.md) |
+| a release | `v1.5.1` | the tag, the roadmap |
+
+- A leftover, a gap or an offer named in a report gets its issue in the same turn. A sentence in a report is not a backlog.
+- A pull request says `Closes #N`; the task in stos is closed with it.
+- What is private (keys, letters) is in stos only.
+
 ## Findings
 
 - Every divergence from C, bug, tool problem or API gap a worker or a review

@@ -8,10 +8,10 @@ Latest release: [v1.5.1](https://github.com/dmytro-yemelianov/NetHackED/releases
 
 ## Open, for later milestones
 
-Each open item is a row of [findings.md](findings.md) with its milestone.
+The backlog is the [open issues](https://github.com/dmytro-yemelianov/NetHackED/issues); a divergence from C is also a row of [findings.md](findings.md).
 
 ## Waiting on the owner
 
-Nothing.
+The issues with the label [`owner`](https://github.com/dmytro-yemelianov/NetHackED/issues?q=is%3Aopen+label%3Aowner).
 
 The miwaniza profile's two `PreToolUse` guard hooks are redundant since M5b's K0 and stay until the owner removes them.
