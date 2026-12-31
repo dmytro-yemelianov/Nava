@@ -412,6 +412,14 @@ fn yes_no_quit<'a>(answers: &mut impl Iterator<Item = &'a String>) -> Option<Rep
     })
 }
 
+/// Where C's lines name the game that is played.
+const OUR_NAME: [(&str, &str); 4] = [
+    ("welcome to NetHack!", "welcome to Nava!"),
+    ("welcome back to NetHack!", "welcome back to Nava!"),
+    ("this version of NetHack", "this version of Nava"),
+    ("NetHack is filmed", "Nava is filmed"),
+];
+
 /// C's line without what its debug mode adds (the kit's C has it, the engine has not):
 /// priest.c:649's " (base %ld)" and insight.c:3284's " (%d; hungry %ld; apport %d)". And
 /// eat.c:2184's line of an apple on macOS where the engine says UNIX's "Core dumped.".
@@ -419,6 +427,11 @@ pub(crate) fn without_debug(msg: &str) -> String {
     // version.c getversionstring: C's program is another one
     if msg.contains(" NetHack Version ") {
         return format!("Nava {}", env!("CARGO_PKG_VERSION"));
+    }
+    for (c, ours) in OUR_NAME {
+        if msg.contains(c) {
+            return msg.replace(c, ours);
+        }
     }
     if msg == "Delicious!  Must be a Macintosh!" {
         return "Core dumped.".into();

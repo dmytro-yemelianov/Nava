@@ -51,7 +51,7 @@ fn new_game() -> Value {
     });
     tool(
         "new_game",
-        "Begin a game of NetHack. Gives the game's id, the greeting and the first state. \
+        "Begin a game of Nava, a NetHack in Rust. Gives the game's id, the greeting and the first state. \
          `state.map` is two lines of column numbers (the tens over the units) and then each \
          row of the map that shows something, after its number y; a column's x is read \
          from the two lines above it. `state.things` has each monster, object, trap and \

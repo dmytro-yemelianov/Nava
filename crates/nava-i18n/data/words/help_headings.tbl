@@ -1,5 +1,5 @@
 Select one item:|Виберіть один пункт:
-About NetHack (version information).|Про NetHack (відомості про версію).
+About Nava (version information).|Про Наву (відомості про версію).
 Long description of the game and commands.|Докладний опис гри та команд.
 List of game commands.|Перелік команд гри.
 Concise history of NetHack.|Коротка історія NetHack.
@@ -15,7 +15,7 @@ Set %s to what?|Яке значення дати опції %s?
 show help|показати пояснення
 hide help|сховати пояснення
 (for autopickup)|(для автопідбирання)
-NetHack Options Help:|Довідка про опції NetHack:
+Nava Options Help:|Довідка про опції Нави:
 Boolean options (which can be negated by prefixing them with '!' or "no"):|Перемикачі (вимикаються префіксом '!' або "no"):
 Compound options:|Складні опції:
 Other settings:|Інші налаштування:

@@ -140,7 +140,7 @@ impl Client {
     /// which a staged game is not asked.
     pub fn past_legend(&mut self) {
         self.past_book();
-        self.wait_for("welcome to NetHack!");
+        self.wait_for("welcome to Nava!");
         self.send(" ");
         self.wait_for("do a tutorial");
         self.send("n");

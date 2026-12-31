@@ -68,7 +68,7 @@ pub struct ToldOnce {
 // installation with a support address
 // decided: C lists the debug mode's commands (`dispfile_debughelp`): a tool of C's developers
 const HELP_ROWS: [(HelpItem, &str); 12] = [
-    (HelpItem::Version, "About NetHack (version information)."),
+    (HelpItem::Version, "About Nava (version information)."),
     (
         HelpItem::File(HelpFile::Help),
         "Long description of the game and commands.",
@@ -211,7 +211,7 @@ impl SimulationWorld {
             say("Some of the options can only be set before the game is started;"),
             say("those items will not be selectable in the 'O' command's menu."),
         ]);
-        page(events, &say("NetHack Options Help:"), lines);
+        page(events, &say("Nava Options Help:"), lines);
     }
 }
 

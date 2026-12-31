@@ -110,7 +110,7 @@ fn a_hang_up_at_die_says_no_and_the_restored_game_answers_it_too() {
 
 /// GR39-14: the restored explore game says so, and asks about its file.
 fn restored(c: &mut Client, keep: &str) {
-    c.wait_for("welcome back to NetHack! --More--");
+    c.wait_for("welcome back to Nava! --More--");
     c.send(" ");
     c.wait_for("non-scoring explore/discovery mode. --More--");
     c.send(" ");

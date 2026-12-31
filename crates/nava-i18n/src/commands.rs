@@ -162,7 +162,7 @@ impl Messages {
     /// `en` is C's text. A command with no translation keeps C's text.
     pub fn command_help(name: &str, en: &str, locale: Locale) -> String {
         match locale {
-            Locale::En => en.into(),
+            Locale::En => en.replace("version of NetHack", "version of Nava"),
             Locale::Uk => command_help_uk(name).unwrap_or(en).into(),
         }
     }
@@ -400,9 +400,7 @@ impl Messages {
         match locale {
             Locale::En => {
                 let sex = female.map_or("", |f| if f { " female" } else { " male" });
-                format!(
-                    "{hello} {name}, welcome to NetHack!  You are a {align}{sex} {race} {role}."
-                )
+                format!("{hello} {name}, welcome to Nava!  You are a {align}{sex} {race} {role}.")
             }
             Locale::Uk => {
                 let sex = female.map_or("", |f| {
@@ -413,7 +411,7 @@ impl Messages {
                     }
                 });
                 format!(
-                    "{hello}, {name}! Ласкаво просимо до NetHack!  \
+                    "{hello}, {name}! Ласкаво просимо до Нави!  \
                      Ви — {role} ({race}{sex}), світогляд: {align}."
                 )
             }

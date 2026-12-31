@@ -63,13 +63,13 @@ fn welcome_is_c_text() {
     let valk = AgentSession::new_with_character(3, CharacterConfig::default()).unwrap();
     assert_eq!(
         valk.opening().1,
-        ["Velkommen Hero, welcome to NetHack!  You are a neutral human Valkyrie."]
+        ["Velkommen Hero, welcome to Nava!  You are a neutral human Valkyrie."]
     );
     let mut wiz = AgentSession::new_with_character(3, wizard()).unwrap();
     let en = wiz.opening().1;
     assert_eq!(
         en,
-        ["Hello Merlin, welcome to NetHack!  You are a neutral male human Wizard."]
+        ["Hello Merlin, welcome to Nava!  You are a neutral male human Wizard."]
     );
     wiz.set_locale(Locale::Uk).unwrap();
     let uk = wiz.opening().1;
@@ -87,7 +87,7 @@ fn welcome_is_c_text() {
     let elf = AgentSession::new_with_character(3, elf).unwrap();
     assert_eq!(
         elf.opening().1,
-        ["Hello Galadriel, welcome to NetHack!  You are a chaotic female elven Wizard."]
+        ["Hello Galadriel, welcome to Nava!  You are a chaotic female elven Wizard."]
     );
 }
 

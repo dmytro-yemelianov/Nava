@@ -171,7 +171,7 @@ fn the_legend_comes_before_the_greeting_and_the_greeting_after_the_reroll() {
         "{told:?}"
     );
     assert!(
-        told.last().unwrap().contains("welcome to NetHack!"),
+        told.last().unwrap().contains("welcome to Nava!"),
         "{told:?}"
     );
 
@@ -184,7 +184,7 @@ fn the_legend_comes_before_the_greeting_and_the_greeting_after_the_reroll() {
         panic!("{reply:?}");
     };
     assert!(
-        messages.iter().any(|l| l.contains("welcome to NetHack!")),
+        messages.iter().any(|l| l.contains("welcome to Nava!")),
         "{messages:?}"
     );
 }

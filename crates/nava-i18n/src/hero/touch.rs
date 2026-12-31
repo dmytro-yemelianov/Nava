@@ -96,8 +96,8 @@ impl Messages {
     // C: artifact.c arti_speak
     pub fn rumors_closed(locale: Locale) -> &'static str {
         match locale {
-            Locale::En => "NetHack rumors file closed for renovation.",
-            Locale::Uk => "Файл чуток NetHack зачинено на ремонт.",
+            Locale::En => "Nava rumors file closed for renovation.",
+            Locale::Uk => "Файл чуток Нави зачинено на ремонт.",
         }
     }
 }

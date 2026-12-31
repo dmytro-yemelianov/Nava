@@ -23,7 +23,7 @@ impl Messages {
                     format!("{}{a} ", if adrift { "adrift " } else { "" })
                 });
                 let sex = female.map_or("", |f| if f { "female " } else { "male " });
-                format!("{hello} {name}, the {align}{sex}{race} {role}, welcome back to NetHack!")
+                format!("{hello} {name}, the {align}{sex}{race} {role}, welcome back to Nava!")
             }
             Locale::Uk => {
                 let sex = female.map_or("", |f| {
@@ -37,7 +37,7 @@ impl Messages {
                     let astray = if adrift { "тимчасовий " } else { "" };
                     format!(", {astray}світогляд: {a}")
                 });
-                format!("{hello}, {name} — {role} ({race}{sex}{align})! З поверненням до NetHack!")
+                format!("{hello}, {name} — {role} ({race}{sex}{align})! З поверненням до Нави!")
             }
         }
     }
@@ -81,8 +81,8 @@ impl Messages {
     /// C `welcome` (allmain.c:870), to a hallucinating hero before the greeting.
     pub fn filmed_undead_audience(locale: Locale) -> &'static str {
         match locale {
-            Locale::En => "NetHack is filmed in front of an undead studio audience.",
-            Locale::Uk => "NetHack знімають у студії перед глядачами-нежиттю.",
+            Locale::En => "Nava is filmed in front of an undead studio audience.",
+            Locale::Uk => "Наву знімають у студії перед глядачами-нежиттю.",
         }
     }
 }

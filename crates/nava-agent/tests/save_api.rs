@@ -201,17 +201,17 @@ fn restore_greets_welcome_back() {
     };
     assert_eq!(
         greet("Conan", RoleId::Valkyrie, Locale::En),
-        ["Velkommen Conan, the human Valkyrie, welcome back to NetHack!"]
+        ["Velkommen Conan, the human Valkyrie, welcome back to Nava!"]
     );
     assert_eq!(
         greet("Merlin", RoleId::Wizard, Locale::En),
-        ["Hello Merlin, the human Wizard, welcome back to NetHack!"]
+        ["Hello Merlin, the human Wizard, welcome back to Nava!"]
     );
     let uk = greet("Merlin", RoleId::Wizard, Locale::Uk);
     assert_eq!(uk.len(), 1);
     assert_eq!(
         uk[0],
-        "Вітаю, Merlin — Маг (людина)! З поверненням до NetHack!"
+        "Вітаю, Merlin — Маг (людина)! З поверненням до Нави!"
     );
     assert_ne!(uk, greet("Merlin", RoleId::Wizard, Locale::En));
 }
@@ -224,8 +224,7 @@ fn a_restored_hero_who_has_changed_is_greeted_as_she_is() {
         change(s.world_mut());
         AgentSession::restore(&s.save_bytes()).unwrap().1.remove(0)
     };
-    let is =
-        |who: &str| format!("Velkommen Hero, the {who}human Valkyrie, welcome back to NetHack!");
+    let is = |who: &str| format!("Velkommen Hero, the {who}human Valkyrie, welcome back to Nava!");
     assert_eq!(greet(|_| {}), is(""));
     let converted = greet(|w| {
         let id = w.player_id;
@@ -249,11 +248,11 @@ fn a_restored_hero_who_hallucinates_hears_of_the_audience() {
     for (locale, line) in [
         (
             Locale::En,
-            "NetHack is filmed in front of an undead studio audience.",
+            "Nava is filmed in front of an undead studio audience.",
         ),
         (
             Locale::Uk,
-            "NetHack знімають у студії перед глядачами-нежиттю.",
+            "Наву знімають у студії перед глядачами-нежиттю.",
         ),
     ] {
         let mut s = session(42);

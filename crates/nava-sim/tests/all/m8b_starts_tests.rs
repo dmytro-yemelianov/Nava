@@ -159,7 +159,7 @@ fn a_hero_is_made_again_until_she_is_kept() {
     answer(&mut w, Reply::Quit);
     assert_eq!(w.pending_question().unwrap().kind, QuestionKind::YesNo);
     let greeting = format!("{:?}", answer(&mut w, Reply::No));
-    assert!(greeting.contains("welcome to NetHack!"), "{greeting}");
+    assert!(greeting.contains("welcome to Nava!"), "{greeting}");
     assert!(w.pending_question().is_none());
     assert!(!w.hero.skills.skills.is_empty());
 }

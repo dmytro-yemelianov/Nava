@@ -478,7 +478,7 @@ fn the_first_pickup_of_a_rerolled_hero_is_told() {
     answer(&mut w, Reply::Quit);
     let said = answer(&mut w, Reply::No);
     assert!(w.invent().contains(&potion));
-    let greeted = said.iter().position(|l| l.contains("welcome to NetHack!"));
+    let greeted = said.iter().position(|l| l.contains("welcome to Nava!"));
     let taken = said
         .iter()
         .position(|l| l.contains(" - ") && l.contains("potion"));
