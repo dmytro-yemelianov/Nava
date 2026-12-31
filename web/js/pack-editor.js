@@ -1,6 +1,6 @@
 // Rule pack editor: form view over patch entries + raw TOML, live rebuild.
 import { loadWasm } from './wasm.js';
-import { packsState as state, render, downloadBytes } from './packs.js';
+import { packsState as state, render, downloadBytes, packQuery } from './packs.js';
 import { savePack } from './pack-store.js';
 import { parseEntries, serializeEntries } from './toml-lite.js';
 import { drawMechanics, markMechanics } from './mechanics-form.js';
@@ -101,7 +101,7 @@ async function drawEditor() {
   panel.querySelector('#ed-save').onclick = async () => {
     if (!rebuild()) return;
     const entry = await savePack(state.wasm, { bytes: state.pack.nhpackBytes(), sources: state.sources });
-    location.search = `?pack=${encodeURIComponent(entry.key)}`;
+    location.search = packQuery(entry.key);
   };
   panel.querySelector('#ed-dl-pack').onclick = () => {
     if (!rebuild()) return;

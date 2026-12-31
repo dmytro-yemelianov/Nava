@@ -2,7 +2,7 @@
 // keyboard. Line 0 is the message line, lines 1-21 the map, 22-23 status.
 // URL options: ?pack=<bundled pack id>  ?lang=uk  ?seed=<n>
 
-import { wasm, term, pixel, params, LANG } from './env.js';
+import { wasm, term, pixel, params, BASE, LANG } from './env.js';
 import { state } from './state.js';
 import { COLS, STR, ROLES, PETS } from './strings.js';
 import { moreKey, overKey, commandOf, itemList, showPages, openPages, nextPage, runCommand, askPending, promptKey, runNamed, spaceKey, extKey, startExt, prevMessage, unknownKey, eraseCount } from './prompt.js';
@@ -15,7 +15,7 @@ import { setEndContext, downloadDumplog, scoreLines } from './records.js';
 import { giveBones } from './bones.js';
 import { savedPack } from './saved-pack.js';
 import { latinKey } from './layout.js';
-import { forgetSeed, startClock, packBytes, listPacksBuilt, nextRules, rulesChosen } from './start.js';
+import { forgetSeed, startClock, packBytes, listRules, nextRules, rulesChosen, rulesId } from './start.js';
 import { askFruit, toggleExplore, choiceBegun, choiceDrop, choiceKey, choicePet, choiceRole, choiceSession, exploreOn, lineTyping, savesOpen } from './choice.js';
 import { hallReady } from './hall.js';
 import { fpCommand, fpDying, fpHallKey, fpHallShown, fpHurry, fpKey, fpSmall, fpStart, fpToggle } from './fp.js';
@@ -39,7 +39,7 @@ async function startGame() {
     try {
       state.session = choiceSession(await packBytes());
       state.message = '';
-      state.packLabel = rulesChosen();
+      state.packLabel = rulesId();
     } catch (e) {
       state.session = choiceSession(null);
       state.message = STR.packFail(e.message || e);
@@ -359,12 +359,17 @@ if (pixel) {
   requestAnimationFrame(loop);
 }
 
-listPacksBuilt().then(draw);
+listRules().then(draw);
+// The editor is in a tab of its own: what was saved there is here on the way back.
+window.addEventListener('focus', () => { if (state.mode === 'pick') listRules().then(draw); });
 splashStart(draw);
 draw();
 fpStart(draw, takeHero);
 helpStart(draw);
 const handbook = document.getElementById('handbook-link');
 handbook.textContent = STR.handbook;
-if (LANG === 'uk') handbook.search = '?lang=uk';
+const editor = document.getElementById('packs-link');
+editor.href = `${BASE}packs.html`;
+editor.textContent = STR.packEditor;
+if (LANG === 'uk') handbook.search = editor.search = '?lang=uk';
 term.focus();

@@ -2,10 +2,21 @@
 // hall (hall.js) read the same seed, so one serves them all.
 import { BASE, params } from './env.js';
 import { hostNow, readZone, zoneOffset } from './clock.js';
+import { bytesOfPack, listPacks, setPackBase } from '../js/pack-store.js';
 
-// The id of the rules of the game to come, a pack the page is built with; '' for the original's.
-let chosen = params.get('pack') || '';
-let seed = null, pack = null, built = [];
+setPackBase(BASE);
+
+// The rules of the game to come: a bundled pack's id or the key of one saved by the editor
+// (packs.html); '' for the original's.
+let chosen = keyFrom(params.get('pack'));
+let seed = null, pack = null, listed = [];
+
+// The editor names a bundled pack by its key.
+function keyFrom(asked) {
+  return !asked || asked === 'vanilla' ? '' : asked.replace(/^bundled:/, '');
+}
+const saved = (key) => key.startsWith('stored:');
+const storeKey = (key) => (saved(key) ? key : `bundled:${key}`);
 
 // The seed of the game to come; `forgetSeed` when it began.
 export function seedNow() {
@@ -14,46 +25,47 @@ export function seedNow() {
 }
 export function forgetSeed() { seed = null; }
 
-async function got(file) {
-  const answer = await fetch(`${BASE}packs/${file}`);
-  if (!answer.ok) throw new Error(`${file}: HTTP ${answer.status}`);
-  return answer;
-}
-const index = async () => (await got('index.json')).json();
-
-// The packs the page is built with, for the start screen; none when the page has no list.
-export async function listPacksBuilt() {
-  built = await index().catch(() => []);
+// The packs for the start screen: those the page is built with, then the player's own. Every save
+// in the editor is a pack of its own, so of one id the last saved is listed, and the one asked for.
+export async function listRules() {
+  const all = await listPacks().catch(() => []);
+  const own = all.filter((p) => p.origin === 'stored').sort((a, b) => b.saved - a.saved);
+  const last = own.filter((p, i) => p.key === chosen || own.findIndex((q) => q.id === p.id) === i);
+  listed = [...all.filter((p) => p.origin === 'bundled'), ...last].map((p) => ({ ...p, key: keyFrom(p.key) }));
 }
 
 export const rulesChosen = () => chosen;
 
+const entry = () => listed.find((p) => p.key === chosen);
+
+// What the status line calls the rules: the pack's id.
+export const rulesId = () => entry()?.id ?? chosen;
+
+const LONGEST = 32; // of a player's own name, for the line it stands on
+const cut = (name) => ([...name].length > LONGEST ? `${[...name].slice(0, LONGEST - 1).join('')}…` : name);
+
 // The chosen rules in the page's words, `{ name, note }`; null while there is nothing to choose.
 export function rulesWords(str) {
-  if (!built.length && !chosen) return null;
+  if (!listed.length && !chosen) return null;
   if (!chosen) return { name: str.original, note: '' };
-  const title = built.find((p) => p.id === chosen)?.title ?? chosen;
-  return str.packs[chosen] ?? { name: title, note: '' };
+  if (saved(chosen)) return { name: cut(entry()?.title ?? str.ownPack), note: str.ownPack };
+  return str.packs[chosen] ?? { name: cut(entry()?.title ?? chosen), note: '' };
 }
 
 // The original's rules, then each pack in turn.
 export function nextRules() {
-  const ids = ['', ...built.map((p) => p.id)];
-  chosen = ids[(ids.indexOf(chosen) + 1) % ids.length];
+  const keys = ['', ...listed.map((p) => p.key)];
+  chosen = keys[(keys.indexOf(chosen) + 1) % keys.length];
 }
 
 // The bytes of the chosen ruleset, fetched once; null for the game's own.
 export function packBytes() {
-  const id = chosen;
-  if (!id) return Promise.resolve(null);
-  if (pack?.id !== id) {
-    const bytes = (async () => {
-      const entry = (await index()).find((p) => p.id === id);
-      if (!entry) throw new Error(`unknown pack "${id}"`);
-      return new Uint8Array(await (await got(entry.file)).arrayBuffer());
-    })();
+  const key = chosen;
+  if (!key) return Promise.resolve(null);
+  if (pack?.key !== key) {
+    const bytes = bytesOfPack(storeKey(key));
     bytes.catch(() => { if (pack?.bytes === bytes) pack = null; }); // the next try fetches again
-    pack = { id, bytes };
+    pack = { key, bytes };
   }
   return pack.bytes;
 }

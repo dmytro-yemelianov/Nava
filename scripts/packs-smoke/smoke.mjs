@@ -94,8 +94,34 @@ async function saved() {
   }
   await click('.tabs button[data-tab="overview"]');
   await click('#act-play');
-  await until(`location.pathname.endsWith('index.html') && /My Pack/.test(document.body.textContent)`, 'a game under the pack');
+  await until(`location.pathname.endsWith('index.html') && document.readyState === 'complete'`, 'the page of the game');
+  if (await js(`!!${$('#packs-link')}`)) return mainSite();
+  await until(`/My Pack/.test(document.body.textContent)`, 'a game under the pack');
   check(true, 'the game is played with the pack');
+}
+
+const press = (key) => js(`document.getElementById('term').dispatchEvent(new KeyboardEvent('keydown', { key: ${JSON.stringify(key)}, bubbles: true, cancelable: true }))`);
+const screen = () => js(`document.getElementById('term').textContent`);
+
+// The clean game: the pack is chosen on its start screen, and is in turn with the others.
+async function mainSite() {
+  await until(`document.getElementById('term').textContent.length > 50`, 'the splash');
+  await press(' ');
+  await until(`/Who are you/.test(document.getElementById('term').textContent)`, 'the question of the name');
+  for (const k of ['A', 'd', 'a', 'Enter']) await press(k);
+  await until(`/Rules: My Pack/.test(document.getElementById('term').textContent)`, 'the pack on the start screen');
+  check(true, 'the start screen has the pack chosen');
+  check((await js(`${$('#packs-link')}.href`)).startsWith(`${base}/packs.html`), 'the start screen leads to the editor');
+  await press('+');
+  await until(`/Rules: the original/.test(document.getElementById('term').textContent)`, 'the original after the last pack');
+  for (let i = 0; i < 7; i += 1) await press('+');
+  await until(`/Rules: My Pack/.test(document.getElementById('term').textContent)`, 'the pack in its turn');
+  await press('*');
+  for (let i = 0; i < 12 && !/\[my-pack\]/.test(await screen()); i += 1) {
+    await press(/\[yn/.test(await screen()) ? 'y' : 'Enter');
+    await new Promise((r) => setTimeout(r, 400));
+  }
+  check(/\[my-pack\]/.test(await screen()), 'the game is played with the pack');
 }
 
 try {

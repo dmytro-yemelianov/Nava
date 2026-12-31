@@ -31,6 +31,14 @@ export async function filesFromInput(fileList) {
 const state = { wasm: null, entries: [], key: null, pack: null, vanilla: null, sources: null };
 export const packsState = state;
 
+/// The query of a page that is opened with a pack, in the language of this one.
+export function packQuery(key) {
+  const q = new URLSearchParams({ pack: key });
+  const lang = new URLSearchParams(location.search).get('lang');
+  if (lang) q.set('lang', lang);
+  return `?${q}`;
+}
+
 function showError(msg) {
   $('pack-error').textContent = msg || '';
 }
@@ -93,7 +101,7 @@ export function render() {
       <button id="act-download">Download .nhpack</button>
       ${entry?.origin === 'stored' ? '<button id="act-delete" class="danger">Delete</button>' : ''}
     </div>`;
-  if ($('act-play')) $('act-play').onclick = () => { localStorage.setItem(ACTIVE_KEY, state.key); location.href = 'index.html'; };
+  if ($('act-play')) $('act-play').onclick = () => { localStorage.setItem(ACTIVE_KEY, state.key); location.href = `index.html${packQuery(state.key)}`; };
   $('act-download').onclick = () => downloadBytes(`${m.id}-${m.version}.nhpack`, p.nhpackBytes());
   const del = $('act-delete');
   if (del) del.onclick = async () => { await deletePack(state.key); await refreshList('vanilla'); };

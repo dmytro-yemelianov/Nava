@@ -36,9 +36,10 @@ async function bundled() {
   if (!bundledCache) {
     try {
       const r = await fetch(`${base}packs/index.json`, { cache: 'no-cache' });
-      bundledCache = r.ok ? await r.json() : [];
+      if (!r.ok) return []; // the next call asks again
+      bundledCache = await r.json();
     } catch {
-      bundledCache = [];
+      return [];
     }
   }
   return bundledCache;
@@ -58,23 +59,28 @@ export async function listPacks() {
     list.push({ key: `bundled:${b.id}`, id: b.id, version: b.version, title: b.title || b.id, hash: b.hash, origin: 'bundled', hasSources: true });
   }
   for (const r of await storedRecords()) {
-    list.push({ key: r.key, id: r.id, version: r.version, title: r.title, hash: r.hash, origin: 'stored', hasSources: !!r.sources });
+    list.push({ key: r.key, id: r.id, version: r.version, title: r.title, hash: r.hash, origin: 'stored', hasSources: !!r.sources, saved: r.saved ?? 0 });
   }
   return list;
 }
 
 export async function openPack(wasm, key) {
   if (key === 'vanilla') return wasm.WasmPack.vanilla();
+  return wasm.WasmPack.fromNhpack(await bytesOfPack(key));
+}
+
+/// The bundle of a bundled or a stored pack.
+export async function bytesOfPack(key) {
   if (key.startsWith('bundled:')) {
     const b = (await bundled()).find((e) => `bundled:${e.id}` === key);
     if (!b) throw new Error(`Unknown bundled pack ${key}`);
     const r = await fetch(`${base}packs/${b.file}`);
     if (!r.ok) throw new Error(`Could not download ${b.file} (${r.status})`);
-    return wasm.WasmPack.fromNhpack(new Uint8Array(await r.arrayBuffer()));
+    return new Uint8Array(await r.arrayBuffer());
   }
   const rec = await tx('readonly', (s) => s.get(key));
   if (!rec) throw new Error(`Pack ${key} is no longer stored`);
-  return wasm.WasmPack.fromNhpack(rec.bytes);
+  return rec.bytes;
 }
 
 export async function getSources(key) {
@@ -98,7 +104,7 @@ export async function getSources(key) {
 export async function savePack(wasm, { bytes, sources = null }) {
   const pack = wasm.WasmPack.fromNhpack(bytes); // verifies format + hash
   const m = JSON.parse(pack.manifestJson());
-  const rec = { key: `stored:${pack.hash()}`, id: m.id, version: m.version, title: m.name || m.id, hash: pack.hash(), bytes, sources };
+  const rec = { key: `stored:${pack.hash()}`, id: m.id, version: m.version, title: m.name || m.id, hash: pack.hash(), bytes, sources, saved: Date.now() };
   await tx('readwrite', (s) => s.put(rec));
   return { key: rec.key, id: rec.id, version: rec.version, title: rec.title, hash: rec.hash, origin: 'stored', hasSources: !!sources };
 }
