@@ -1,100 +1,126 @@
 // What the validator and the readers of a pack say, in the language of the page. The engine says
 // it in English (crates/nava-pack); a sentence without a rule here stays as it is.
 // pack-messages.test.mjs holds the rules to the sources.
+// The rules are data, so that the terminal says the same (scripts/pack-words.mjs exports them):
+// a pattern, and what is said with its groups. `{1}` is a group as it is, `{kind:1}` its word in
+// the table `kind`, and `{say:1}` what one of `OPS` makes of it.
 import { LANG } from './pack-strings.js';
 
-const RANGED = { 'damage dice sides': 'кількість граней кубика шкоди' };
-const KIND = { monster: 'чудовисько', item: 'річ', role: 'роль' };
-const OF = { monster: 'чудовиська', item: 'речі', role: 'ролі' };
-const NEW_OF = { monster: 'нового чудовиська', item: 'нової речі' };
-const ALREADY = { monster: 'чудовисько з такою назвою вже є', item: 'річ із такою назвою вже є' };
-const WITHOUT = { monster: 'без цього чудовиська', item: 'без цієї речі' };
-const QUEST = { leader: 'проводиря місії', nemesis: 'заклятого ворога місії', guardian: 'охоронця місії', artifact: 'артефакту місії' };
-const NO_SUCH = { 'resistance (MR_*, MR2_*)': 'опору (MR_*, MR2_*)', 'colour (CLR_*)': 'кольору (CLR_*)' };
-const TYPES = [
+export const TABLES = {
+  ranged: { 'damage dice sides': 'кількість граней кубика шкоди' },
+  kind: { monster: 'чудовисько', item: 'річ', role: 'роль' },
+  of: { monster: 'чудовиська', item: 'речі', role: 'ролі' },
+  newOf: { monster: 'нового чудовиська', item: 'нової речі' },
+  already: { monster: 'чудовисько з такою назвою вже є', item: 'річ із такою назвою вже є' },
+  without: { monster: 'без цього чудовиська', item: 'без цієї речі' },
+  quest: { leader: 'проводиря місії', nemesis: 'заклятого ворога місії', guardian: 'охоронця місії', artifact: 'артефакту місії' },
+  noSuch: { 'resistance (MR_*, MR2_*)': 'опору (MR_*, MR2_*)', 'colour (CLR_*)': 'кольору (CLR_*)' },
+  has: { has: 'є', lacks: 'немає' },
+  hasIt: { has: 'є', lacks: 'відсутнє' },
+};
+export const TYPES = [
   [/\ba character\b/, 'один символ'], [/\b(?:a )?string\b/, 'рядок'], [/\bfloating point\b/, 'дробове число'], [/\b(?:an )?integer\b/, 'ціле число'],
   [/\ba boolean\b/, 'true або false'], [/\bboolean\b/, 'логічне значення'], [/\bstruct \w+/, 'таблиця з полями'], [/\b(?:a )?sequence\b/, 'список'], [/\b(?:a )?map\b/, 'таблиця'],
-  [/\b[ui]8\b|\b[ui]16\b|\b[ui]32\b|\b[ui]64\b/, (t) => (t[0] === 'u' ? `ціле число, не менше нуля (${t})` : `ціле число (${t})`)],
+  [/\bu(8|16|32|64)\b/, 'ціле число, не менше нуля (u$1)'], [/\bi(8|16|32|64)\b/, 'ціле число (i$1)'],
 ];
-// what stands in quotes is the author's own value
-const typed = (s) => s.split(/("(?:[^"\\]|\\.)*"|`[^`]*`)/).map((p, i) => (i % 2 ? p : TYPES.reduce((said, [from, to]) => said.replace(from, to), p))).join('');
-const oneOf = (s) => s.replace(/^one of /, 'одне з: ').replaceAll(' or ', ' або ');
+const OPS = {
+  say: (m) => say(m),
+  each: (m) => m.split('; ').map(sayAt).join('; '),
+  fields: (s) => s.replace(' and ', ' і '),
+  // what stands in quotes is the author's own value
+  typed: (s) => s.split(/("(?:[^"\\]|\\.)*"|`[^`]*`)/).map((p, i) => (i % 2 ? p : TYPES.reduce((said, [from, to]) => said.replace(from, to), p))).join(''),
+  oneOf: (s) => s.replace(/^one of /, 'одне з: ').replaceAll(' or ', ' або '),
+  ends: (s) => s.replace('newline', 'новий рядок').replaceAll(' or ', ' або '),
+  range: (from, to) => (from === to ? from : `від ${from} до ${to}`),
+};
 
-const RULES = [
+export const RULES = [
   // the wrappings: what they hold is said by the other rules
-  [/^IO error: ([^]*)$/, (m) => say(m)],
-  [/^TOML parse error in ([^:]+): ([^]*)$/, (file, m) => `${file}: ${say(m)}`],
-  [/^Resolution error in (.+?\.toml)(?:\.(.+?))?: ([^]*)$/, (file, field, m) => `${file}${field ? `, поле ${field.replace(' and ', ' і ')}` : ''}: ${say(m)}`],
-  [/^Validation failed with (\d+) error\(s\)(?:: ([^]*))?$/, (n, m) => `Перевірка знайшла помилок: ${n}${m ? `. ${m.split('; ').map(sayAt).join('; ')}` : ''}`],
-  [/^Failed to parse \.nhpack: ([^]*)$/, (m) => `Файл .nhpack не читається: ${say(m)}`],
+  [/^IO error: ([^]*)$/, '{say:1}'],
+  [/^TOML parse error in ([^:]+): ([^]*)$/, '{1}: {say:2}'],
+  [/^Resolution error in (.+?\.toml): ([^]*)$/, '{1}: {say:2}'],
+  [/^Resolution error in (.+?\.toml)\.(.+?): ([^]*)$/, '{1}, поле {fields:2}: {say:3}'],
+  [/^Validation failed with (\d+) error\(s\)$/, 'Перевірка знайшла помилок: {1}'],
+  [/^Validation failed with (\d+) error\(s\): ([^]*)$/, 'Перевірка знайшла помилок: {1}. {each:2}'],
+  [/^Failed to parse \.nhpack: ([^]*)$/, 'Файл .nhpack не читається: {say:1}'],
   // validate.rs
-  [/^the material of a C item cannot be changed$/, () => 'матеріал речі з оригіналу змінити не можна'],
-  [/^a new item without a material: .*$/, () => 'нова річ без матеріалу: вона не іржавіє, не горить, і ніхто не з\'їсть її як метал'],
-  [/^empty translation: (.*)$/, (name) => `порожній переклад: ${name}`],
-  [/^invalid artifact identity, duplicate, base or item reference$/, () => 'хибний артефакт: його ідентифікатор, повтор, основа або річ, на яку він посилається'],
-  [/^duplicate (monster|item) name: (.*)$/, (what, name) => `назва ${OF[what]} повторюється: ${name}`],
-  [/^engine-required (monster|item) cannot be removed: (.*)$/, (what, name) => `${WITHOUT[what]} гра не працює, тож прибрати не можна: ${name}`],
-  [/^starting item does not exist: (.*)$/, (name) => `немає такої початкової речі: ${name}`],
-  [/^quest (leader|nemesis|guardian|artifact) does not exist: (.*)$/, (who, name) => `немає такого ${QUEST[who]}: ${name}`],
-  [/^(.+) out of range \((.+)\.\.=(.+)\): (.*)$/, (what, from, to, n) => `${RANGED[what] ?? what} поза межами: ${n}, а має бути від ${from} до ${to}`],
-  [/^base_hp \((.+)\) cannot exceed max_hp \((.+)\)$/, (base, max) => `base_hp (${base}) не може перевищувати max_hp (${max})`],
-  [/^glyph must be printable ASCII: (.*)$/, (g) => `glyph має бути друкованим символом ASCII: ${g}`],
-  [/^attack (.+) has (.+) dice with 0 sides .*$/, (i, n) => `атака ${i}: кубиків ${n}, а граней 0 (оригінал дозволяє лише 0d0 і 0dN)`],
-  [/^a built-in item keeps its container and holding flags$/, () => 'річ з оригіналу лишається тим вмістищем, яким була: ці позначки змінити не можна'],
-  [/^generation_weight must be <=(\d+)$/, (n) => `generation_weight має бути не більше ${n}`],
-  [/^weapon damage dice sides cannot be 0$/, () => 'кубик шкоди зброї не може мати 0 граней'],
+  [/^the material of a C item cannot be changed$/, 'матеріал речі з оригіналу змінити не можна'],
+  [/^a new item without a material: .*$/, "нова річ без матеріалу: вона не іржавіє, не горить, і ніхто не з'їсть її як метал"],
+  [/^empty translation: (.*)$/, 'порожній переклад: {1}'],
+  [/^invalid artifact identity, duplicate, base or item reference$/, 'хибний артефакт: його ідентифікатор, повтор, основа або річ, на яку він посилається'],
+  [/^duplicate (monster|item) name: (.*)$/, 'назва {of:1} повторюється: {2}'],
+  [/^engine-required (monster|item) cannot be removed: (.*)$/, '{without:1} гра не працює, тож прибрати не можна: {2}'],
+  [/^starting item does not exist: (.*)$/, 'немає такої початкової речі: {1}'],
+  [/^quest (leader|nemesis|guardian|artifact) does not exist: (.*)$/, 'немає такого {quest:1}: {2}'],
+  [/^(.+) out of range \((.+)\.\.=(.+)\): (.*)$/, '{ranged:1} поза межами: {4}, а має бути від {2} до {3}'],
+  [/^base_hp \((.+)\) cannot exceed max_hp \((.+)\)$/, 'base_hp ({1}) не може перевищувати max_hp ({2})'],
+  [/^glyph must be printable ASCII: (.*)$/, 'glyph має бути друкованим символом ASCII: {1}'],
+  [/^attack (.+) has (.+) dice with 0 sides .*$/, 'атака {1}: кубиків {2}, а граней 0 (оригінал дозволяє лише 0d0 і 0dN)'],
+  [/^a built-in item keeps its container and holding flags$/, 'річ з оригіналу лишається тим вмістищем, яким була: ці позначки змінити не можна'],
+  [/^generation_weight must be <=(\d+)$/, 'generation_weight має бути не більше {1}'],
+  [/^weapon damage dice sides cannot be 0$/, 'кубик шкоди зброї не може мати 0 граней'],
   // validate/mechanics.rs
-  [/^(\S+) is (\S+): it must be from (\S+) to (\S+)$/, (key, n, from, to) => (from === to ? `${key}: ${n}, а має бути ${from}` : `${key}: ${n}, а має бути від ${from} до ${to}`)],
+  [/^(\S+) is (\S+): it must be from (\S+) to (\S+)$/, '{1}: {2}, а має бути {range:3,4}'],
   // merge.rs
-  [/^cannot remove non-existent (monster|item)$/, (what) => `прибрати не можна: немає такого запису (${KIND[what]})`],
-  [/^cannot patch non-existent (monster|item|role)$/, (what) => `змінити не можна: немає такого запису (${KIND[what]})`],
-  [/^(monster|item) with this name already exists$/, (what) => ALREADY[what]],
-  [/^missing required field for new (monster|item)$/, (what) => `для ${NEW_OF[what]} це поле обов'язкове`],
-  [/^cannot set and clear worn_property together$/, () => 'не можна водночас задати й очистити worn_property'],
+  [/^cannot remove non-existent (monster|item)$/, 'прибрати не можна: немає такого запису ({kind:1})'],
+  [/^cannot patch non-existent (monster|item|role)$/, 'змінити не можна: немає такого запису ({kind:1})'],
+  [/^(monster|item) with this name already exists$/, '{already:1}'],
+  [/^missing required field for new (monster|item)$/, "для {newOf:1} це поле обов'язкове"],
+  [/^cannot set and clear worn_property together$/, 'не можна водночас задати й очистити worn_property'],
   // species.rs
-  [/^(.+?): the fields `(.+?)` and `(.+?)` contradict each other: (.*)$/, (name, a, b, why) => `${name}: поля \`${a}\` і \`${b}\` суперечать одне одному: ${say(why)}`],
-  [/^`(.+?)` (has|lacks) `(.+?)` but `(.+?)`$/, (list, has, flag, field) => `у \`${list}\` ${has === 'has' ? 'є' : 'немає'} \`${flag}\`, але \`${field}\``],
-  [/^`(.+?)` but `m2_race` says (.+)$/, (field, race) => `\`${field}\`, але \`m2_race\` каже ${race}`],
-  [/^`(.+?)` is not what `m2_race` says \((.+)\)$/, (name, race) => `\`${name}\` не збігається з \`m2_race\` (${race})`],
-  [/^`(.+?)` but `resists` (has|lacks) it$/, (field, has) => `\`${field}\`, але в \`resists\` це ${has === 'has' ? 'є' : 'відсутнє'}`],
-  [/^(.+?): `(.+?)` is no (.+) of C$/, (name, bad, what) => `${name}: в оригіналі немає ${NO_SUCH[what] ?? what} \`${bad}\``],
+  [/^(.+?): the fields `(.+?)` and `(.+?)` contradict each other: (.*)$/, '{1}: поля `{2}` і `{3}` суперечать одне одному: {say:4}'],
+  [/^`(.+?)` (has|lacks) `(.+?)` but `(.+?)`$/, 'у `{1}` {has:2} `{3}`, але `{4}`'],
+  [/^`(.+?)` but `m2_race` says (.+)$/, '`{1}`, але `m2_race` каже {2}'],
+  [/^`(.+?)` is not what `m2_race` says \((.+)\)$/, '`{1}` не збігається з `m2_race` ({2})'],
+  [/^`(.+?)` but `resists` (has|lacks) it$/, '`{1}`, але в `resists` це {hasIt:2}'],
+  [/^(.+?): `(.+?)` is no (.+) of C$/, '{1}: в оригіналі немає {noSuch:3} `{2}`'],
   // files.rs, nhpack.rs, lib.rs
-  [/^only base = "vanilla" is supported in this version$/, () => 'ця версія підтримує лише base = "vanilla"'],
-  [/^roles cannot be added or removed in P1, only patched$/, () => 'ролі можна лише змінювати: ні додати, ні прибрати їх не можна'],
-  [/^invalid (\S+) (.*): must match (.*)$/, (field, value, rule) => `хибне поле ${field} (${value}): воно має відповідати ${rule}`],
-  [/^Missing manifest file pack\.toml$/, () => 'Немає файлу pack.toml'],
-  [/^missing translation for added (monster|item): (.*)$/, (what, name) => `немає перекладу для ${NEW_OF[what]}: ${name}`],
-  [/^pack is not UTF-8 JSON: ([^]*)$/, () => 'Файл набору пошкоджений: це не JSON у кодуванні UTF-8'],
-  [/^pack manifest does not match the hashed ruleset manifest$/, () => 'Опис набору не збігається з тим, що враховано в контрольній сумі'],
-  [/^Ruleset hash mismatch: expected (\S+), found (\S+)$/, (want, got) => `Контрольна сума не збігається: у файлі ${want}, а насправді ${got}`],
-  [/^Unsupported rule pack format version (\d+): this build reads version (\d+)\.[^]*$/, (is, reads) => `Набір має формат версії ${is}, а гра читає версію ${reads}. Старі набори не перетворюються: зберіть його знову з вихідних файлів.`],
-  [/^files must be a JSON object of path -> text: ([^]*)$/, (m) => `Файли набору не читаються: ${say(m)}`],
+  [/^only base = "vanilla" is supported in this version$/, 'ця версія підтримує лише base = "vanilla"'],
+  [/^roles cannot be added or removed in P1, only patched$/, 'ролі можна лише змінювати: ні додати, ні прибрати їх не можна'],
+  [/^invalid (\S+) (.*): must match (.*)$/, 'хибне поле {1} ({2}): воно має відповідати {3}'],
+  [/^Missing manifest file pack\.toml$/, 'Немає файлу pack.toml'],
+  [/^missing translation for added (monster|item): (.*)$/, 'немає перекладу для {newOf:1}: {2}'],
+  [/^pack is not UTF-8 JSON: ([^]*)$/, 'Файл набору пошкоджений: це не JSON у кодуванні UTF-8'],
+  [/^pack manifest does not match the hashed ruleset manifest$/, 'Опис набору не збігається з тим, що враховано в контрольній сумі'],
+  [/^Ruleset hash mismatch: expected (\S+), found (\S+)$/, 'Контрольна сума не збігається: у файлі {1}, а насправді {2}'],
+  [/^Unsupported rule pack format version (\d+): this build reads version (\d+)\.[^]*$/, 'Набір має формат версії {1}, а гра читає версію {2}. Старі набори не перетворюються: зберіть його знову з вихідних файлів.'],
+  [/^files must be a JSON object of path -> text: ([^]*)$/, 'Файли набору не читаються: {say:1}'],
   // pack-store.js
-  [/^Unknown bundled pack (.*)$/, (key) => `Немає такого готового набору: ${key}`],
-  [/^Could not download (.*) \((\d+)\)$/, (file, status) => `Не вдалося завантажити ${file} (${status})`],
-  [/^Pack (.*) is no longer stored$/, (key) => `Набір ${key} більше не збережено`],
-  [/^Only stored packs can be deleted$/, () => 'Видалити можна лише збережений вами набір'],
+  [/^Unknown bundled pack (.*)$/, 'Немає такого готового набору: {1}'],
+  [/^Could not download (.*) \((\d+)\)$/, 'Не вдалося завантажити {1} ({2})'],
+  [/^Pack (.*) is no longer stored$/, 'Набір {1} більше не збережено'],
+  [/^Only stored packs can be deleted$/, 'Видалити можна лише збережений вами набір'],
   // the TOML reader's
-  [/^TOML parse error at line (\d+), column (\d+)$/, (line, column) => `помилка TOML, рядок ${line}, стовпець ${column}`],
-  [/^([^\n]*) at line (\d+) column (\d+)$/, (m, line, column) => `${say(m)} (рядок ${line}, стовпець ${column})`],
-  [/^unknown (?:field|variant) `(.*?)`, expected (.*)$/, (name, want) => `невідоме слово \`${name}\`; має бути ${oneOf(want)}`],
-  [/^missing field `(.*)`$/, (name) => `немає поля \`${name}\``],
-  [/^duplicate key `(.*?)`(?: in (?:table `(.*)`|document root))?$/, (key, table) => `ключ \`${key}\` повторюється${table ? ` в таблиці \`${table}\`` : ''}`],
-  [/^invalid (?:type|value): (.*), expected (.*)$/, (is, want) => `хибне значення: ${typed(is)}; має бути ${typed(want)}`],
-  [/^invalid table header$/, () => 'хибний заголовок таблиці'],
-  [/^invalid (?:basic |literal )?string$/, () => 'хибний рядок у лапках'],
-  [/^invalid (?:key|inline table|array|number|integer)$/, () => 'хибний запис'],
-  [/^EOF while parsing .*$/, () => 'файл обривається'],
-  [/^key must be a string$/, () => 'ключ має бути рядком'],
-  [/^trailing characters$/, () => 'зайві символи після кінця даних'],
-  [/^expected value$/, () => 'тут має бути значення'],
-  [/^expected (.*)$/, (want) => `має бути ${want.replace('newline', 'новий рядок').replaceAll(' or ', ' або ')}`],
+  [/^TOML parse error at line (\d+), column (\d+)$/, 'помилка TOML, рядок {1}, стовпець {2}'],
+  [/^([^\n]*) at line (\d+) column (\d+)$/, '{say:1} (рядок {2}, стовпець {3})'],
+  [/^unknown (?:field|variant) `(.*?)`, expected (.*)$/, 'невідоме слово `{1}`; має бути {oneOf:2}'],
+  [/^missing field `(.*)`$/, 'немає поля `{1}`'],
+  [/^duplicate key `(.*?)` in table `(.*)`$/, 'ключ `{1}` повторюється в таблиці `{2}`'],
+  [/^duplicate key `(.*?)`(?: in document root)?$/, 'ключ `{1}` повторюється'],
+  [/^invalid (?:type|value): (.*), expected (.*)$/, 'хибне значення: {typed:1}; має бути {typed:2}'],
+  [/^invalid table header$/, 'хибний заголовок таблиці'],
+  [/^invalid (?:basic |literal )?string$/, 'хибний рядок у лапках'],
+  [/^invalid (?:key|inline table|array|number|integer)$/, 'хибний запис'],
+  [/^EOF while parsing .*$/, 'файл обривається'],
+  [/^key must be a string$/, 'ключ має бути рядком'],
+  [/^trailing characters$/, 'зайві символи після кінця даних'],
+  [/^expected value$/, 'тут має бути значення'],
+  [/^expected (.*)$/, 'має бути {ends:1}'],
 ];
+
+const word = (table, key) => TABLES[table][key] ?? key;
+function filled(template, groups) {
+  return template.replace(/\{(?:(\w+):)?([\d,]+)\}/g, (_, how, at) => {
+    const of = at.split(',').map((i) => groups[i]);
+    if (!how) return of[0];
+    return OPS[how] ? OPS[how](...of) : word(how, of[0]);
+  });
+}
 
 function sayOne(message) {
   for (const [pattern, said] of RULES) {
     const m = pattern.exec(message);
-    if (m) return said(...m.slice(1));
+    if (m) return filled(said, m);
   }
   return null;
 }

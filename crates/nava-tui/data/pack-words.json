@@ -1,0 +1,563 @@
+{
+ "en": {
+  "table": {
+   "monsters": "monsters",
+   "items": "items",
+   "roles": "roles",
+   "mechanics": "mechanics",
+   "manifest": "manifest"
+  },
+  "column": {},
+  "value": {},
+  "packs": {},
+  "identical": "Identical to vanilla.",
+  "clean": "No errors or warnings.",
+  "on": "on",
+  "off": "off"
+ },
+ "uk": {
+  "table": {
+   "monsters": "чудовиська",
+   "items": "речі",
+   "roles": "ролі",
+   "mechanics": "механіка",
+   "manifest": "опис набору"
+  },
+  "column": {
+   "name": "назва",
+   "glyph": "символ",
+   "level": "рівень",
+   "speed": "швидкість",
+   "ac": "клас броні (AC)",
+   "base_hp": "здоров'я",
+   "alignment": "світогляд",
+   "size": "розмір",
+   "class": "вид",
+   "cost": "ціна",
+   "weight": "вага",
+   "damage_small": "шкода малим",
+   "damage_large": "шкода великим",
+   "ac_bonus": "бонус класу броні",
+   "nutrition": "поживність",
+   "default_alignment": "світогляд",
+   "initial_alignment_record": "початкова праведність",
+   "remove": "прибрати з гри",
+   "abilities": "здібності",
+   "ai_behavior": "поведінка",
+   "always_hostile": "завжди вороже",
+   "attacks": "атаки",
+   "body_weight": "вага тіла",
+   "color": "колір",
+   "conveys": "що дає труп",
+   "corpse_nutrition": "поживність трупа",
+   "corpse_thaw_policy": "розмерзання трупа",
+   "corpse_timeout_policy": "псування трупа",
+   "difficulty": "складність",
+   "flags": "ознаки",
+   "frequency": "частота появи",
+   "gen_flags": "умови появи",
+   "intrinsics": "властивості",
+   "is_human": "людина",
+   "is_unique": "єдине у світі",
+   "m2_race": "раса",
+   "maligntyp": "світогляд числом",
+   "max_hp": "найбільше здоров'я",
+   "mindless": "без розуму",
+   "mr": "опір магії, %",
+   "msound": "голос",
+   "peaceful_by_default": "зазвичай мирне",
+   "resists": "опір",
+   "sample_hp": "здоров'я навмання",
+   "armor": "обладунок",
+   "clear_worn_property": "без властивості",
+   "generation_weight": "частота появи",
+   "is_bag_of_holding": "чарівна торба",
+   "is_container": "вмістище",
+   "material": "матеріал",
+   "oc_delay": "скільки ходів вдягати",
+   "oc_magic": "має магію",
+   "unique": "лише одна у світі",
+   "wand_dir": "як діє жезл",
+   "worn_property": "властивість вдягненого",
+   "pantheon": "боги",
+   "quest": "місія",
+   "spells": "закляття",
+   "starting_items": "початкові речі"
+  },
+  "value": {
+   "Lawful": "праведний",
+   "Neutral": "нейтральний",
+   "Chaotic": "хаотичний",
+   "Unaligned": "без світогляду",
+   "Tiny": "крихітний",
+   "Small": "малий",
+   "Medium": "середній",
+   "Large": "великий",
+   "Huge": "величезний",
+   "Gigantic": "велетенський",
+   "Weapon": "зброя",
+   "Armor": "обладунок",
+   "Ring": "каблучка",
+   "Amulet": "амулет",
+   "Tool": "знаряддя",
+   "Food": "їжа",
+   "Potion": "зілля",
+   "Scroll": "сувій",
+   "Spellbook": "книга заклять",
+   "Wand": "жезл",
+   "Coin": "монети",
+   "Gem": "самоцвіт",
+   "Rock": "валун або статуя",
+   "Ball": "залізна куля",
+   "Chain": "залізний ланцюг",
+   "Venom": "бризки отрути"
+  },
+  "packs": {
+   "comfort": {
+    "name": "Зручна гра",
+    "about": "Оригінальне підземелля, у якому менше ходити вручну: команда «досліджувати», подорож без шляху не забирає ходу, валуни штовхаються з лічбою, золото підбирається в кінці подорожі"
+   },
+   "gentle": {
+    "name": "Лагідна гра",
+    "about": "Для першої гри: терплячі боги, менше чудовиськ у дорозі, дія поганих зіль минає швидше, і всі зручності «Зручної гри»"
+   },
+   "treasure": {
+    "name": "Полювання на скарби",
+    "about": "Багате підземелля з дорогими крамницями: золото в кожній кімнаті, більше речей і скринь, а крамарі правлять подвійну ціну там, де в оригіналі додають третину"
+   },
+   "crowded": {
+    "name": "Людне підземелля",
+    "about": "Більше товариства: чудовиська з'являються більш ніж удвічі частіше, і в кожній другій кімнаті хтось спить"
+   },
+   "austere": {
+    "name": "Скрутні часи",
+    "about": "Бідне підземелля й суворі боги: у кімнатах мало речей і золота, крамарі дають чверть ціни, а молитися можна рідше"
+   },
+   "hard-mode": {
+    "name": "Важка гра",
+    "about": "Важчі правила: сильніші шакали, новий лютий шакал, більше чудовиськ, скупі крамарі й суворі боги"
+   }
+  },
+  "identical": "Відмінностей від оригіналу немає.",
+  "clean": "Помилок і попереджень немає.",
+  "on": "увімкнено",
+  "off": "вимкнено",
+  "groups": {
+   "comfort": [
+    "Зручності",
+    "Зручності, яких немає в оригіналі: там усі вони вимкнені."
+   ],
+   "durations": [
+    "Тривалість",
+    "Скільки ходів діє те, що дає зілля або закляття. Основа — найменше ходів. Розкид — скільки різних тривалостей може випасти; 1 означає, що тривалість стала. «За благословення» додається для благословенного зілля й віднімається для проклятого, а коли це число менше за нуль — навпаки."
+   ],
+   "generation": [
+    "Поява",
+    "Як часто з'являються чудовиська й речі: «один шанс із N» означає, що більше число — рідша поява."
+   ],
+   "prayer": [
+    "Молитва",
+    "Відлік молитви: скільки ходів боги ще не хочуть слухати героя. Усі числа, крім відліку нового героя й двох безпечних меж, гра щоразу змінює випадково, як і в оригіналі."
+   ],
+   "prices": [
+    "Ціни",
+    "Скільки правлять і скільки дають у крамницях. Дріб — це множник: чисельник, поділений на знаменник."
+   ]
+  },
+  "rows": {
+   "comfort.explore": "Команда «досліджувати»: герой сам іде туди, де ще не був.",
+   "comfort.free_journey_to_nowhere": "Подорож, для якої немає шляху, не забирає ходу.",
+   "comfort.gold_at_journeys_end": "Подорож і команда «досліджувати» підбирають золото, до якого привели.",
+   "comfort.push_boulders_by_count": "Рух із лічбою не спиняється, коли герой зсунув валун.",
+   "durations.blindness": "Сліпота від зілля.",
+   "durations.confusion": "Сплутаність від зілля.",
+   "durations.detect_monsters_spell": "Виявлення чудовиськ від закляття, якщо заклинач вправний.",
+   "durations.hallucination": "Галюцинації від зілля.",
+   "durations.levitation_blessed": "Левітація від благословенного зілля або від закляття вправного заклинача.",
+   "durations.levitation_uncursed": "Левітація від звичайного зілля або від закляття невправного заклинача.",
+   "durations.monster_detection": "Виявлення чудовиськ від благословенного зілля.",
+   "durations.paralysis": "Параліч від зілля.",
+   "durations.protection_layer_turns": "Скільки ходів тримається один шар закляття захисту.",
+   "durations.protection_layer_turns_expert": "Скільки ходів тримається один шар закляття захисту в того, хто володіє ним на експертному рівні.",
+   "durations.see_invisible": "Здатність бачити невидиме, від зілля.",
+   "durations.sleeping": "Сон від зілля.",
+   "durations.speed": "Швидкість від зілля або від закляття прискорення.",
+   "generation.new_monster_below_castle_one_in": "Випадкове чудовисько щоходу нижче Замку: один шанс із N.",
+   "generation.new_monster_demigod_one_in": "Випадкове чудовисько щоходу, коли герой уже напівбог: один шанс із N.",
+   "generation.new_monster_one_in": "Випадкове чудовисько щоходу: один шанс із N.",
+   "generation.room_another_object_one_in": "Кожна наступна річ у новій кімнаті: один шанс із N, N не менше 2.",
+   "generation.room_box_one_in_per_room": "Скриня чи коробка в новій кімнаті: один шанс із N, де N — цей дріб, помножений на кількість кімнат рівня.",
+   "generation.room_gold_one_in": "Золото в новій кімнаті: один шанс із N.",
+   "generation.room_object_one_in": "Перша річ у новій кімнаті: один шанс із N.",
+   "generation.room_sleeper_one_in": "Спляче чудовисько в новій кімнаті: один шанс із N.",
+   "prayer.safe_timeout_major_trouble": "Найбільший відлік, за якого боги ще почують молитву у великій біді.",
+   "prayer.safe_timeout_minor_trouble": "Найбільший відлік, за якого боги ще почують молитву в малій біді.",
+   "prayer.timeout_added_for_praying_too_soon": "Скільки додається до відліку за передчасну молитву.",
+   "prayer.timeout_after_answered_prayer": "Відлік після почутої молитви.",
+   "prayer.timeout_after_gift": "Відлік після дару бога; що більше артефактів уже створено, то він довший.",
+   "prayer.timeout_after_god_is_angered": "Відлік розгніваного бога; він ніколи не скорочує того, що вже триває.",
+   "prayer.timeout_at_start": "Відлік нового героя.",
+   "prices.anger_surcharge": "Яку частку ціни додає розгніваний крамар; коли його задобрити, він її знімає.",
+   "prices.asked_for_unidentified": "На скільки крамар часом множить ціну речі, якої герой не знає.",
+   "prices.asked_from_dunce_or_tourist": "На скільки множиться ціна для героя в ковпаку дурня або для туриста.",
+   "prices.offered": "Яку частку ціни дає крамар, коли купує.",
+   "prices.offered_to_dunce_or_tourist": "Яку частку ціни дає крамар герою в ковпаку дурня або туристові.",
+   "prices.price_per_enchantment": "Скільки додає до ціни зброї чи обладунку кожна одиниця чарів."
+  },
+  "parts": {
+   "base": "основа",
+   "spread": "розкид",
+   "per_blessing": "за благословення",
+   "num": "чисельник",
+   "den": "знаменник",
+   "per_artifact": "за артефакт"
+  }
+ },
+ "messages": {
+  "rules": [
+   [
+    "^IO error: ([\\s\\S]*)$",
+    "{say:1}"
+   ],
+   [
+    "^TOML parse error in ([^:]+): ([\\s\\S]*)$",
+    "{1}: {say:2}"
+   ],
+   [
+    "^Resolution error in (.+?\\.toml): ([\\s\\S]*)$",
+    "{1}: {say:2}"
+   ],
+   [
+    "^Resolution error in (.+?\\.toml)\\.(.+?): ([\\s\\S]*)$",
+    "{1}, поле {fields:2}: {say:3}"
+   ],
+   [
+    "^Validation failed with (\\d+) error\\(s\\)$",
+    "Перевірка знайшла помилок: {1}"
+   ],
+   [
+    "^Validation failed with (\\d+) error\\(s\\): ([\\s\\S]*)$",
+    "Перевірка знайшла помилок: {1}. {each:2}"
+   ],
+   [
+    "^Failed to parse \\.nhpack: ([\\s\\S]*)$",
+    "Файл .nhpack не читається: {say:1}"
+   ],
+   [
+    "^the material of a C item cannot be changed$",
+    "матеріал речі з оригіналу змінити не можна"
+   ],
+   [
+    "^a new item without a material: .*$",
+    "нова річ без матеріалу: вона не іржавіє, не горить, і ніхто не з'їсть її як метал"
+   ],
+   [
+    "^empty translation: (.*)$",
+    "порожній переклад: {1}"
+   ],
+   [
+    "^invalid artifact identity, duplicate, base or item reference$",
+    "хибний артефакт: його ідентифікатор, повтор, основа або річ, на яку він посилається"
+   ],
+   [
+    "^duplicate (monster|item) name: (.*)$",
+    "назва {of:1} повторюється: {2}"
+   ],
+   [
+    "^engine-required (monster|item) cannot be removed: (.*)$",
+    "{without:1} гра не працює, тож прибрати не можна: {2}"
+   ],
+   [
+    "^starting item does not exist: (.*)$",
+    "немає такої початкової речі: {1}"
+   ],
+   [
+    "^quest (leader|nemesis|guardian|artifact) does not exist: (.*)$",
+    "немає такого {quest:1}: {2}"
+   ],
+   [
+    "^(.+) out of range \\((.+)\\.\\.=(.+)\\): (.*)$",
+    "{ranged:1} поза межами: {4}, а має бути від {2} до {3}"
+   ],
+   [
+    "^base_hp \\((.+)\\) cannot exceed max_hp \\((.+)\\)$",
+    "base_hp ({1}) не може перевищувати max_hp ({2})"
+   ],
+   [
+    "^glyph must be printable ASCII: (.*)$",
+    "glyph має бути друкованим символом ASCII: {1}"
+   ],
+   [
+    "^attack (.+) has (.+) dice with 0 sides .*$",
+    "атака {1}: кубиків {2}, а граней 0 (оригінал дозволяє лише 0d0 і 0dN)"
+   ],
+   [
+    "^a built-in item keeps its container and holding flags$",
+    "річ з оригіналу лишається тим вмістищем, яким була: ці позначки змінити не можна"
+   ],
+   [
+    "^generation_weight must be <=(\\d+)$",
+    "generation_weight має бути не більше {1}"
+   ],
+   [
+    "^weapon damage dice sides cannot be 0$",
+    "кубик шкоди зброї не може мати 0 граней"
+   ],
+   [
+    "^(\\S+) is (\\S+): it must be from (\\S+) to (\\S+)$",
+    "{1}: {2}, а має бути {range:3,4}"
+   ],
+   [
+    "^cannot remove non-existent (monster|item)$",
+    "прибрати не можна: немає такого запису ({kind:1})"
+   ],
+   [
+    "^cannot patch non-existent (monster|item|role)$",
+    "змінити не можна: немає такого запису ({kind:1})"
+   ],
+   [
+    "^(monster|item) with this name already exists$",
+    "{already:1}"
+   ],
+   [
+    "^missing required field for new (monster|item)$",
+    "для {newOf:1} це поле обов'язкове"
+   ],
+   [
+    "^cannot set and clear worn_property together$",
+    "не можна водночас задати й очистити worn_property"
+   ],
+   [
+    "^(.+?): the fields `(.+?)` and `(.+?)` contradict each other: (.*)$",
+    "{1}: поля `{2}` і `{3}` суперечать одне одному: {say:4}"
+   ],
+   [
+    "^`(.+?)` (has|lacks) `(.+?)` but `(.+?)`$",
+    "у `{1}` {has:2} `{3}`, але `{4}`"
+   ],
+   [
+    "^`(.+?)` but `m2_race` says (.+)$",
+    "`{1}`, але `m2_race` каже {2}"
+   ],
+   [
+    "^`(.+?)` is not what `m2_race` says \\((.+)\\)$",
+    "`{1}` не збігається з `m2_race` ({2})"
+   ],
+   [
+    "^`(.+?)` but `resists` (has|lacks) it$",
+    "`{1}`, але в `resists` це {hasIt:2}"
+   ],
+   [
+    "^(.+?): `(.+?)` is no (.+) of C$",
+    "{1}: в оригіналі немає {noSuch:3} `{2}`"
+   ],
+   [
+    "^only base = \"vanilla\" is supported in this version$",
+    "ця версія підтримує лише base = \"vanilla\""
+   ],
+   [
+    "^roles cannot be added or removed in P1, only patched$",
+    "ролі можна лише змінювати: ні додати, ні прибрати їх не можна"
+   ],
+   [
+    "^invalid (\\S+) (.*): must match (.*)$",
+    "хибне поле {1} ({2}): воно має відповідати {3}"
+   ],
+   [
+    "^Missing manifest file pack\\.toml$",
+    "Немає файлу pack.toml"
+   ],
+   [
+    "^missing translation for added (monster|item): (.*)$",
+    "немає перекладу для {newOf:1}: {2}"
+   ],
+   [
+    "^pack is not UTF-8 JSON: ([\\s\\S]*)$",
+    "Файл набору пошкоджений: це не JSON у кодуванні UTF-8"
+   ],
+   [
+    "^pack manifest does not match the hashed ruleset manifest$",
+    "Опис набору не збігається з тим, що враховано в контрольній сумі"
+   ],
+   [
+    "^Ruleset hash mismatch: expected (\\S+), found (\\S+)$",
+    "Контрольна сума не збігається: у файлі {1}, а насправді {2}"
+   ],
+   [
+    "^Unsupported rule pack format version (\\d+): this build reads version (\\d+)\\.[\\s\\S]*$",
+    "Набір має формат версії {1}, а гра читає версію {2}. Старі набори не перетворюються: зберіть його знову з вихідних файлів."
+   ],
+   [
+    "^files must be a JSON object of path -> text: ([\\s\\S]*)$",
+    "Файли набору не читаються: {say:1}"
+   ],
+   [
+    "^Unknown bundled pack (.*)$",
+    "Немає такого готового набору: {1}"
+   ],
+   [
+    "^Could not download (.*) \\((\\d+)\\)$",
+    "Не вдалося завантажити {1} ({2})"
+   ],
+   [
+    "^Pack (.*) is no longer stored$",
+    "Набір {1} більше не збережено"
+   ],
+   [
+    "^Only stored packs can be deleted$",
+    "Видалити можна лише збережений вами набір"
+   ],
+   [
+    "^TOML parse error at line (\\d+), column (\\d+)$",
+    "помилка TOML, рядок {1}, стовпець {2}"
+   ],
+   [
+    "^([^\\n]*) at line (\\d+) column (\\d+)$",
+    "{say:1} (рядок {2}, стовпець {3})"
+   ],
+   [
+    "^unknown (?:field|variant) `(.*?)`, expected (.*)$",
+    "невідоме слово `{1}`; має бути {oneOf:2}"
+   ],
+   [
+    "^missing field `(.*)`$",
+    "немає поля `{1}`"
+   ],
+   [
+    "^duplicate key `(.*?)` in table `(.*)`$",
+    "ключ `{1}` повторюється в таблиці `{2}`"
+   ],
+   [
+    "^duplicate key `(.*?)`(?: in document root)?$",
+    "ключ `{1}` повторюється"
+   ],
+   [
+    "^invalid (?:type|value): (.*), expected (.*)$",
+    "хибне значення: {typed:1}; має бути {typed:2}"
+   ],
+   [
+    "^invalid table header$",
+    "хибний заголовок таблиці"
+   ],
+   [
+    "^invalid (?:basic |literal )?string$",
+    "хибний рядок у лапках"
+   ],
+   [
+    "^invalid (?:key|inline table|array|number|integer)$",
+    "хибний запис"
+   ],
+   [
+    "^EOF while parsing .*$",
+    "файл обривається"
+   ],
+   [
+    "^key must be a string$",
+    "ключ має бути рядком"
+   ],
+   [
+    "^trailing characters$",
+    "зайві символи після кінця даних"
+   ],
+   [
+    "^expected value$",
+    "тут має бути значення"
+   ],
+   [
+    "^expected (.*)$",
+    "має бути {ends:1}"
+   ]
+  ],
+  "types": [
+   [
+    "\\ba character\\b",
+    "один символ"
+   ],
+   [
+    "\\b(?:a )?string\\b",
+    "рядок"
+   ],
+   [
+    "\\bfloating point\\b",
+    "дробове число"
+   ],
+   [
+    "\\b(?:an )?integer\\b",
+    "ціле число"
+   ],
+   [
+    "\\ba boolean\\b",
+    "true або false"
+   ],
+   [
+    "\\bboolean\\b",
+    "логічне значення"
+   ],
+   [
+    "\\bstruct \\w+",
+    "таблиця з полями"
+   ],
+   [
+    "\\b(?:a )?sequence\\b",
+    "список"
+   ],
+   [
+    "\\b(?:a )?map\\b",
+    "таблиця"
+   ],
+   [
+    "\\bu(8|16|32|64)\\b",
+    "ціле число, не менше нуля (u$1)"
+   ],
+   [
+    "\\bi(8|16|32|64)\\b",
+    "ціле число (i$1)"
+   ]
+  ],
+  "tables": {
+   "ranged": {
+    "damage dice sides": "кількість граней кубика шкоди"
+   },
+   "kind": {
+    "monster": "чудовисько",
+    "item": "річ",
+    "role": "роль"
+   },
+   "of": {
+    "monster": "чудовиська",
+    "item": "речі",
+    "role": "ролі"
+   },
+   "newOf": {
+    "monster": "нового чудовиська",
+    "item": "нової речі"
+   },
+   "already": {
+    "monster": "чудовисько з такою назвою вже є",
+    "item": "річ із такою назвою вже є"
+   },
+   "without": {
+    "monster": "без цього чудовиська",
+    "item": "без цієї речі"
+   },
+   "quest": {
+    "leader": "проводиря місії",
+    "nemesis": "заклятого ворога місії",
+    "guardian": "охоронця місії",
+    "artifact": "артефакту місії"
+   },
+   "noSuch": {
+    "resistance (MR_*, MR2_*)": "опору (MR_*, MR2_*)",
+    "colour (CLR_*)": "кольору (CLR_*)"
+   },
+   "has": {
+    "has": "є",
+    "lacks": "немає"
+   },
+   "hasIt": {
+    "has": "є",
+    "lacks": "відсутнє"
+   }
+  }
+ }
+}

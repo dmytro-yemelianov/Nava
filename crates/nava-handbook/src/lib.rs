@@ -3,6 +3,7 @@
 //! engine or `nava-i18n`; nothing is typed here.
 
 mod artifacts;
+pub mod book;
 mod census;
 mod counts;
 mod items;

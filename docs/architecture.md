@@ -2,7 +2,7 @@
 
 This article is for contributors and engineers reading the repository. It describes how the Nava engine is put together today. It compares each part with the NetHack 5.0 C code it is modelled on, and it explains which choices aim to make the engine fast, reliable, compatible and fail-proof. It also lists where Nava falls short of NetHack and where it is known to diverge from it.
 
-The content figures describe v2.0.0 and the size figures v1.0.0; the timings of §5 were measured on 2026-10-04 (Apple Silicon, Rust 1.88.0). References to NetHack C use paths inside the local `NetHack-5.0.1/` reference tree. That tree is git-ignored, so those paths are written as code, not links.
+The content figures describe v2.1.0 and the size figures v1.0.0; the timings of §5 were measured on 2026-10-04 (Apple Silicon, Rust 1.88.0). References to NetHack C use paths inside the local `NetHack-5.0.1/` reference tree. That tree is git-ignored, so those paths are written as code, not links.
 
 ---
 
@@ -74,7 +74,9 @@ graph TD
     agent --> mcp
     data --> pack[nava-pack<br/>rule pack format and CLI]
     pack --> mcp
+    pack --> tui
     sim --> handbook[nava-handbook<br/>the handbook's data]
+    handbook --> tui
     sim --> replay[nava-replay<br/>the replay of C traces, tests only]
 ```
 
@@ -347,7 +349,8 @@ The [formal mechanics spec](formal-mechanics-spec.md#known-divergences-from-neth
 | Terminal (`nava`) | [nava-tui](../crates/nava-tui/src/main.rs) | crossterm; pure key handler in [keys.rs](../crates/nava-tui/src/keys.rs); `--seed N`; panic hook restores the terminal |
 | Web | [nava-wasm](../crates/nava-wasm/src/lib.rs) + [web/index.html](../web/index.html), [web/play/](../web/play/) | `wasm-bindgen` API for stepping, rendering and observations; built with `wasm-pack` (see the README) |
 | MCP (stdio, HTTP) | [nava-mcp](../crates/nava-mcp/src/lib.rs) | The player's seat: commands, questions and what the hero knows |
-| Handbook (spoilers) | [web/handbook/](../web/handbook/), [resources.rs](../crates/nava-mcp/src/resources.rs) | A page and MCP resources over the same generated data |
+| Handbook (spoilers) | [web/handbook/](../web/handbook/), [resources.rs](../crates/nava-mcp/src/resources.rs) | A page and MCP resources over the same generated data; the terminal shows the same pages, made by [nava_handbook::book](../crates/nava-handbook/src/book/) ([F2](../crates/nava-tui/src/handbook/)) |
+| Rule packs | [web/js/](../web/js/), [packs/](../crates/nava-tui/src/packs/) | The editor of the page and that of the terminal (F3); the words and the rules of the messages are the page's, copied to `crates/nava-tui/data/pack-words.json` by [pack-words.mjs](../scripts/pack-words.mjs) |
 | Bones server | [bones/](../crates/nava-agent/src/bones/) | Shares bones between players over HTTP; limits in §6.2 |
 | Benchmark / demo | [benchmark.rs](../crates/nava-agent/src/bin/benchmark.rs), [arena.rs](../crates/nava-agent/src/arena.rs) | Fixed tournament of 4 policies (§5.1) |
 
@@ -382,7 +385,7 @@ C supports display back ends through one `window_procs` vtable. Nava has a separ
 
 ## 9. Limitations and roadmap
 
-### 9.1 Scope of v2.0.0 compared with NetHack 5.0
+### 9.1 Scope of v2.1.0 compared with NetHack 5.0
 
 | | NetHack 5.0 C | Nava |
 |---|---:|---:|

@@ -393,6 +393,19 @@ cargo run --bin nava -- --pack packs/examples/hard-mode
 cargo run --bin nava -- --pack hard-mode
 ```
 
+### Choosing and making a pack in the terminal
+
+`F3` on the start screen, or `nava --packs`, opens the rule packs: the original's rules, your own packs and the ready ones that come with the game. It speaks English and Ukrainian, like the game.
+
+- **New pack…** asks for a name; **Make your own from it…** in a ready pack copies that pack. The ready ones are not changed.
+- The numbers and switches of the mechanics, the monsters, items and roles each have a form, with the original's value beside what differs. Type to search the lists; `Enter` changes a value, the arrows choose among the known ones, `Del` gives the original's back, `Ctrl+Z` undoes, `Ctrl+N` in a list makes a new entry like the chosen one.
+- **Check** lists the errors and warnings of the validation, **Differences from the original** what the pack changes. A pack with errors is not played.
+- **Play with this pack** builds the `.nhpack` and goes to the start screen with it. A changed pack is built as the next version, so that a game saved under the one before can still be continued.
+
+The sources of your packs are plain TOML in `~/.nava/packs/src/<id>/`, written at every change; comments and what you wrote by hand stay. The built packs are in `~/.nava/packs/`, the folder of `nava-pack install`.
+
+A saved game is continued with the pack it was begun with, without `--pack`, when that pack is installed.
+
 When a custom pack is active, its name is displayed in the bottom status line:
 ```
 Hero:Neu Dlvl:1  $:0  HP:12(12) Pw:1(1) AC:10  T:1    Wield:none [Hard Mode]

@@ -37,6 +37,8 @@ mod end_flow_tests;
 mod endgame;
 #[cfg(test)]
 mod flow_tests;
+mod frame;
+mod handbook;
 #[cfg(test)]
 mod headless_tests;
 mod input;
@@ -49,6 +51,7 @@ mod map_tests;
 mod menu_style;
 mod modals;
 mod more;
+mod packs;
 mod pad;
 #[cfg(test)]
 mod page_tests;
@@ -95,11 +98,44 @@ fn fail(msg: impl std::fmt::Display) -> ! {
 
 /// The ruleset of `--pack`, or vanilla.
 fn load_ruleset(args: &TuiArgs) -> (Arc<Ruleset>, RulesetRef) {
-    let Some(path) = &args.pack_path else {
-        return (Ruleset::vanilla(), RulesetRef::vanilla());
+    load_rules(args.pack_path.as_deref()).unwrap_or_else(|e| fail(e))
+}
+
+/// The rules of the game to come: what she chose among the packs, else those of `--pack`,
+/// else those her saved game was played by. `None` when she closed the packs of `--packs`.
+fn rules_of_game(
+    stdout: &mut Stdout,
+    args: &TuiArgs,
+    save_file: &std::path::Path,
+) -> io::Result<Option<(Arc<Ruleset>, RulesetRef)>> {
+    let saved = std::fs::read(save_file).ok();
+    let saved = saved.and_then(|bytes| nava_agent::save::ruleset_of_save(&bytes));
+    if args.packs {
+        let mut said = None;
+        loop {
+            let chosen = match packs::open(stdout, args.locale, said)? {
+                None => return Ok(None),
+                Some(packs::Chosen::Original) => None,
+                Some(packs::Chosen::Pack(path)) => Some(path),
+            };
+            let (rules, of) = load_rules(chosen.as_deref())?;
+            if saved.as_ref().is_none_or(|saved| *saved == of) {
+                return Ok(Some((rules, of)));
+            }
+            said = Some(nava_i18n::PackLine::SavedOther);
+        }
+    }
+    let its_own = || packs::Shelf::open()?.find(saved.as_ref()?);
+    let path = args.pack_path.clone().or_else(its_own);
+    load_rules(path.as_deref()).map(Some)
+}
+
+fn load_rules(path: Option<&std::path::Path>) -> io::Result<(Arc<Ruleset>, RulesetRef)> {
+    let Some(path) = path else {
+        return Ok((Ruleset::vanilla(), RulesetRef::vanilla()));
     };
-    nava_pack::load_path(path)
-        .unwrap_or_else(|e| fail(format!("error loading pack {}: {e}", path.display())))
+    let loaded = nava_pack::load_path(path);
+    loaded.map_err(|e| io::Error::other(format!("error loading pack {}: {e}", path.display())))
 }
 
 /// Installed before the guard so a panic anywhere restores the terminal first.
@@ -206,14 +242,12 @@ fn open_session(
     let pet = args.pet.unwrap_or_default();
     let picks = Default::default();
     let mut chooser = Chooser::new(args.seed, &args.name, pet, picks, args.locale);
-    let mut screen = StartScreen {
-        explore: args.explore,
-        scores: endgame::score_lines(&scores_dir(&saves::data_dir(), &ruleset_ref), args.locale),
-    };
+    let mut screen = StartScreen::new(args.explore, (ruleset, ruleset_ref), args.locale);
     if !choose(stdout, &mut chooser, &mut screen, args.locale)? {
         return Ok(Start::Left);
     }
     let (start, refused) = players_game(keeper, args, screen.explore);
+    let (ruleset, ruleset_ref) = screen.rules;
     let session = chooser.into_session_with(ruleset, ruleset_ref, start);
     let session = session.ok_or_else(|| io::Error::other("no character"))?;
     let session = session.map_err(io::Error::other)?;
@@ -294,13 +328,29 @@ fn print_scores(args: &TuiArgs) -> bool {
     true
 }
 
+/// `--handbook`: the handbook alone; false when it was not asked for.
+fn read_handbook(args: &TuiArgs) -> io::Result<bool> {
+    let Some(words) = &args.handbook else {
+        return Ok(false);
+    };
+    install_panic_hook();
+    input::install()?;
+    let mut stdout = stdout();
+    let _guard = TerminalGuard::new(&mut stdout)?;
+    match handbook::open(&mut stdout, &words.join(" "), args.locale) {
+        Err(e) if !input::is_gone(&e) => Err(e),
+        _ => Ok(true),
+    }
+}
+
 fn main() -> io::Result<()> {
     let args: Vec<String> = std::env::args().collect();
     let tui_args = parse_args(&args).unwrap_or_else(|msg| fail(msg));
-    if print_scores(&tui_args) {
+    if print_scores(&tui_args) || read_handbook(&tui_args)? {
         return Ok(());
     }
-    let (ruleset, ruleset_ref) = load_ruleset(&tui_args);
+    // a pack that will not load is told before the terminal changes
+    load_ruleset(&tui_args);
     install_panic_hook();
     // Before the terminal changes: a hangup during the start-up is caught too.
     input::install()?;
@@ -312,14 +362,12 @@ fn main() -> io::Result<()> {
         let _guard = TerminalGuard::new(&mut stdout)?;
         let save_file = saves::save_path(&saves::data_dir(), saved_name(&tui_args.name));
         let mut keeper = Keeper::load(&saves::data_dir());
-        let start = open_session(
-            &mut stdout,
-            &tui_args,
-            ruleset,
-            ruleset_ref,
-            &save_file,
-            &keeper,
-        );
+        let start = rules_of_game(&mut stdout, &tui_args, &save_file).and_then(|rules| {
+            let Some((rules, of)) = rules else {
+                return Ok(Start::Left);
+            };
+            open_session(&mut stdout, &tui_args, rules, of, &save_file, &keeper)
+        });
         match start {
             // The terminal is gone before the game: nothing to save.
             Err(e) if input::is_gone(&e) => return Ok(()),

@@ -6,6 +6,7 @@ import { WORDS, otherLanguage, packTitle } from './pack-strings.js';
 import { GROUPS, ROWS, PARTS } from './pack-words-mechanics.js';
 import { mechanicsGroups } from './mechanics-form.js';
 import { pairNames } from './pack-names.js';
+import { FILE, wordsFile } from '../../scripts/pack-words.mjs';
 
 const read = (path) => fs.readFileSync(new URL(path, import.meta.url), 'utf8');
 const json = (path) => JSON.parse(read(path));
@@ -43,6 +44,18 @@ test('every group, number and part of the schema has its Ukrainian', () => {
   assert.deepEqual([...new Set(parts)].sort(), Object.keys(PARTS).sort());
   for (const g of groups) for (const r of g.rows) assert.match(r.about, /[а-яіїєґ]/, r.name);
   assert.equal(mechanicsGroups(schema, 'en')[0].title, mechanicsGroups(schema, 'en')[0].name);
+});
+
+test('the editor of the terminal has these words', () => {
+  assert.equal(fs.readFileSync(FILE, 'utf8'), wordsFile(), 'run node scripts/pack-words.mjs --write');
+});
+
+test('every field that a form shows has its Ukrainian', () => {
+  for (const table of ['monsters', 'items', 'roles']) {
+    const defs = json(`../packs/schema/${table}.schema.json`).definitions;
+    const fields = Object.keys(defs[Object.keys(defs).find((n) => /Patch$/.test(n))].properties);
+    assert.deepEqual(fields.filter((f) => f !== 'new' && !WORDS.uk.column[f]), [], table);
+  }
 });
 
 test('the other language keeps the pack', () => {

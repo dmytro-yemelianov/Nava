@@ -1,7 +1,7 @@
 [package]
 name = "nava-handbook"
 license = "NGPL"
-version = "2.0.0"
+version = "2.1.0"
 authors = ["Dmytro Yemelianov (Emelyanov)"]
 edition = "2021"
 
@@ -15,3 +15,6 @@ rand = "0.9"
 rand_chacha = "0.9"
 serde_json = "1.0"
 toml = "0.8"
+
+[dev-dependencies]
+sha2 = "0.10"

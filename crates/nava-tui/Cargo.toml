@@ -1,7 +1,7 @@
 [package]
 name = "nava-tui"
 license = "NGPL"
-version = "2.0.0"
+version = "2.1.0"
 authors = ["Dmytro Yemelianov (Emelyanov)"]
 edition = "2021"
 description = "Terminal User Interface (TUI) for Nava with classic NetHack ASCII rendering"
@@ -14,9 +14,14 @@ nava-dungeon = { path = "../nava-dungeon" }
 nava-sim = { path = "../nava-sim" }
 nava-data = { path = "../nava-data" }
 nava-agent = { path = "../nava-agent" }
+nava-handbook = { path = "../nava-handbook" }
 nava-i18n = { path = "../nava-i18n" }
 nava-pack = { path = "../nava-pack" }
 crossterm = "0.28"
+regex-lite = "0.1"
+serde_json = "1"
+toml = "0.8"
+toml_edit = "0.22"
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
@@ -24,7 +29,6 @@ signal-hook = "0.3"
 
 [dev-dependencies]
 nava-agent = { path = "../nava-agent", features = ["staging"] }
-serde_json = "1"
 
 [[bin]]
 name = "nava"
