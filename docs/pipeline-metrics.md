@@ -1016,3 +1016,11 @@ At list prices, for the window of `pipeline_metrics.py` from 15:00 UTC on 2026-1
 - **The `#[test]` count went from 5174 to 5218, and `#[ignore` stayed at 4.**
 - **The review did not see what play showed:** `explore` stopped at every sleeping or distant monster. A command for play needs a game played before its gate.
 - **One workspace run was stopped from outside while the Mac was busy.** It was run again at the lowest priority.
+
+## v1.5.1, the scenes that differed from C (2026-12-31)
+
+At list prices, for the window of `pipeline_metrics.py` from 21:45 UTC on 2026-12-30 to the preparation of v1.5.1. It also has the end of the release of v1.5.0. The orchestrator worked alone: $20.4, 130 active minutes of 654; 426 minutes asleep, 98 between messages. Cache write 62%, cache read 24%, output 14%.
+
+- **4272 of 4286 scenes replay whole (v1.5.0: 4234),** and none got worse.
+- **The lines of `#[test]` went from 5714 to 5729, and `#[ignore` stayed at 4.**
+- **The first full check failed on the orchestrator's shell:** `NETHACK_SRC` was set, and a tool's test read the real C tree in place of its own.
