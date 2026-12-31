@@ -13,7 +13,7 @@ check-lane.sh (the orchestrator runs it on the commit and sends back what fails)
 `<worktree>/.reports/<card ids>.md`, which the common `info/exclude` ignores (the script adds the line).
 For each card, the tests that assert its stubs were entered are listed (stubs.py --tests): the card changes them. The report's `rows:` lines have the strict form that
 apply_rows.py reads: `- <table file> "<row's first cell>" -> done | 🟡 | lower: 🟡 | <note> | <evidence>`. Side effect: the engine map goes to
-~/.cache/nethacked-<m>/maps/<cards>.md. An unknown card exits 2.
+~/.cache/nava-<m>/maps/<cards>.md. An unknown card exits 2.
 Deterministic apart from the base commit. Standard library only.
 """
 import argparse
@@ -275,12 +275,12 @@ def main():
         if c not in card_text:
             fail(f"unknown card {c} in {plan.name}")
 
-    cache = Path.home() / ".cache" / f"nethacked-{milestone}"
+    cache = Path.home() / ".cache" / f"nava-{milestone}"
     reports = Path(os.path.expanduser(a.reports)) if a.reports else cache / "reports"
     # A milestone in parts (m5a, m5b, m5c) keeps one cache folder per part, so card ids that repeat between
     # parts do not overwrite each other's maps and reports; the handoffs of the other parts are read too.
     number = re.match(r"m(\d+)", milestone).group(1)
-    others = [] if a.reports else sorted(d / "reports" for d in cache.parent.glob(f"nethacked-m{number}[a-z]") if d != cache)
+    others = [] if a.reports else sorted(d / "reports" for d in cache.parent.glob(f"nava-m{number}[a-z]") if d != cache)
     joined = "".join(cards)
     name = batch_name(lines, cards, a.lane)
     wt = MAIN if a.main else MAIN / ".worktrees" / a.lane

@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nh-rules-'));
 fs.mkdirSync(path.join(dir, 'pkg'));
 fs.writeFileSync(
-  path.join(dir, 'pkg', 'nethacked_wasm.js'),
+  path.join(dir, 'pkg', 'nava_wasm.js'),
   "export default async () => {}; export const uiStringsJson = () => JSON.stringify({ role: {}, race: {} });" +
     "export const recordUpdate = (old, line) => old + line;",
 );
@@ -97,7 +97,7 @@ test('an error of the server is not kept as the pack', async () => {
 test("each ruleset has its record and xlogfile, and the original's keys are as they were", () => {
   assert.equal(keepScore({ record_line: 'a\n', xlog_line: 'x\n' }), null);
   assert.equal(keepScore({ record_line: 'b\n', xlog_line: 'y\n' }, 'comfort-0123'), null);
-  assert.deepEqual([...stored.keys()].sort(), ['nethacked.record', 'nethacked.record.comfort-0123', 'nethacked.xlog', 'nethacked.xlog.comfort-0123']);
+  assert.deepEqual([...stored.keys()].sort(), ['nava.record', 'nava.record.comfort-0123', 'nava.xlog', 'nava.xlog.comfort-0123']);
   assert.equal(readRecord(), 'a\n');
   assert.equal(readRecord('comfort-0123'), 'b\n');
 });

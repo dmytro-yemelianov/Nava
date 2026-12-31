@@ -17,9 +17,9 @@ spec = importlib.util.spec_from_file_location("c_expr", REPO / "scripts" / "plan
 c_expr = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(c_expr)
 
-UNION = ["scripts/plan/c_rust_map.toml", "crates/nethacked-sim/tests/all/main.rs",
-         "crates/nethacked-i18n/src/monster_lines.rs"]
-GOLDEN = "crates/nethacked-agent/tests/golden_determinism.rs"
+UNION = ["scripts/plan/c_rust_map.toml", "crates/nava-sim/tests/all/main.rs",
+         "crates/nava-i18n/src/monster_lines.rs"]
+GOLDEN = "crates/nava-agent/tests/golden_determinism.rs"
 
 
 class Attributes(unittest.TestCase):

@@ -59,7 +59,7 @@ def last_base_tag(root):
 
 def added_lines(root, base):
     """{file: set of added line numbers} of the .rs files under crates/ changed since BASE (working tree included)."""
-    p = subprocess.run(["git", "diff", "-U0", "--no-renames", base, "--", "crates"], cwd=root, capture_output=True, text=True)
+    p = subprocess.run(["git", "diff", "-U0", "-M", "-l0", base, "--", "crates"], cwd=root, capture_output=True, text=True)
     out, cur = {}, None
     for ln in p.stdout.splitlines():
         if ln.startswith("+++ b/"):

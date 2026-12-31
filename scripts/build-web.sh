@@ -11,14 +11,17 @@ if [[ "${1:-}" == "--release" ]]; then
   export CARGO_PROFILE_RELEASE_OPT_LEVEL=s CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1
 fi
 
-wasm-pack build crates/nethacked-wasm --target web "${profile[@]}" --out-dir ../../web/pkg
+source scripts/wasm-paths.sh
+wasm_paths "$PWD" nava
+rm -rf web/pkg
+wasm-pack build crates/nava-wasm --target web "${profile[@]}" --out-dir ../../web/pkg
 rm -f web/pkg/.gitignore
 bash scripts/build-view.sh
 
 out=web/packs
 rm -rf "$out"
 mkdir -p "$out/schema"
-cargo run -q -p nethacked-pack --locked -- schema -o "$out/schema"
+cargo run -q -p nava-pack --locked -- schema -o "$out/schema"
 
 entries=()
 # the start screen offers them in this order: the comfort rules first
@@ -27,7 +30,7 @@ for dir in packs/examples/comfort/ packs/examples/*/; do
   [[ -d "$out/$(basename "$dir")" ]] && continue
   [[ -f "$dir/pack.toml" ]] || continue
   name=$(basename "$dir")
-  hash=$(cargo run -q -p nethacked-pack --locked -- build "$dir" -o "$out/$name.nhpack" | tail -1)
+  hash=$(cargo run -q -p nava-pack --locked -- build "$dir" -o "$out/$name.nhpack" | tail -1)
   mkdir -p "$out/$name"
   (cd "$dir" && find . -name '*.toml' | sed 's|^\./||') > "$out/$name/files.txt"
   while read -r f; do mkdir -p "$out/$name/$(dirname "$f")"; cp "$dir/$f" "$out/$name/$f"; done < "$out/$name/files.txt"

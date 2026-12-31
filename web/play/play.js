@@ -1,4 +1,4 @@
-// NetHackED clean terminal: an 80x24 NetHack-style screen driven only by the
+// Nava clean terminal: an 80x24 NetHack-style screen driven only by the
 // keyboard. Line 0 is the message line, lines 1-21 the map, 22-23 status.
 // URL options: ?pack=<bundled pack id>  ?lang=uk  ?seed=<n>
 
@@ -64,7 +64,7 @@ async function startGame() {
   const lines = failed ? clock : [...greeting, ...clock];
   state.mode = 'play';
   // C com_pager("legacy"): the legend has a window of its own, before the greeting
-  if (legend.length && !failed) queueWindows([pagesOf(legend).flat()], [[]], packed(lines));
+  if (legend.length && !failed) queueWindows([legend], [[]], packed(lines));
   else if (lines.length) greet(lines);
   // C reroll_menu: she may be made again before the game greets her
   askPending();
@@ -81,7 +81,7 @@ function onDisplayKey(key) {
   if (!pixel) return false;
   const label = key === 'F2' ? pixel.cycleSystem() : key === 'F3' ? pixel.cyclePalette() : key === 'F4' ? pixel.cycleEffects() : null;
   if (label === null) return false;
-  try { localStorage.setItem('nethacked.pixel', JSON.stringify(Array.from(pixel.state()))); } catch { /* storage unavailable */ }
+  try { localStorage.setItem('nava.pixel', JSON.stringify(Array.from(pixel.state()))); } catch { /* storage unavailable */ }
   if (state.mode !== 'pick') state.message = label;
   draw();
   return true;

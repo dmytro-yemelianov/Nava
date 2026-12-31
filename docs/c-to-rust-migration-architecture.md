@@ -1,12 +1,12 @@
-# NetHack C to Rust (NetHackED) Migration Architecture
+# NetHack C to Rust (Nava) Migration Architecture
 
-This document specifies the technical architecture for migrating the 250,000-line C codebase in `NetHack-5.0.1/` to safe, idiomatic, deterministic Rust (**NetHackED**).
+This document specifies the technical architecture for migrating the 250,000-line C codebase in `NetHack-5.0.1/` to safe, idiomatic, deterministic Rust (**Nava**).
 
 ---
 
 ## 1. Architectural Paradigm Shift
 
-| Domain Area | NetHack 5.0.1 (C99 Legacy) | NetHackED (Idiomatic Rust) | Rationale & Advantage |
+| Domain Area | NetHack 5.0.1 (C99 Legacy) | Nava (Idiomatic Rust) | Rationale & Advantage |
 | :--- | :--- | :--- | :--- |
 | **Global State** | Ambient globals: `ga`..`gz`, `svb`..`svy`, `u`, `level` in `NetHack-5.0.1/include/decl.h`. | Explicit `World` struct passed as `&mut World` through pipeline stages. | Re-entrant, thread-safe, allows multiple games in one process, headless test runs. |
 | **Entity Storage** | Intrusive linked lists (`nmon`, `nobj`), raw pointers, `union vptrs`. | Generational arena storage using typed handles (`slotmap::SlotMap<ItemId, Item>`). | Eliminates dangling pointers, use-after-free, pointer aliasing, and borrow checker conflicts. |
@@ -14,45 +14,45 @@ This document specifies the technical architecture for migrating the 250,000-lin
 | **Object Data** | Monolithic `struct obj` with overloaded signed integer `spe`. | Typed enums (`ItemKind`, `ItemData`) with specific payloads. | Makes illegal states unrepresentable (e.g. wand charges cannot be stored on armor). |
 | **Game Output** | Direct side-effecting `pline()` calls embedded deep in mechanics. | Structured event stream (`Vec<GameEvent>`) emitted to presentation subscriber. | UI-agnostic core; permits TUI, Web, headless AI training, and unit test assertions without mocking. |
 | **RNG & Replay** | Global `rnd()` / `rn2()` using system C PRNG with platform variance. | Single seeded `rand_chacha::ChaCha8Rng` (rand 0.9) owned by the world. | Reproducible runs from a seed; the world JSON round-trip preserves RNG state. Cross-platform replay is not yet tested. |
-| **Level Scripts** | Embedded Lua 5.x C API hooks in `NetHack-5.0.1/src/nhlua.c`. | C's `dat/*.lua` files, unchanged, run by the project's own Lua 5.4 interpreter (`nethacked-lua`; no `mlua`/`rhai`); `des.*` acts on the world (`nethacked-sim`, `splev/`). | The levels are data, read as C reads them; no C toolchain or embedded C library. |
+| **Level Scripts** | Embedded Lua 5.x C API hooks in `NetHack-5.0.1/src/nhlua.c`. | C's `dat/*.lua` files, unchanged, run by the project's own Lua 5.4 interpreter (`nava-lua`; no `mlua`/`rhai`); `des.*` acts on the world (`nava-sim`, `splev/`). | The levels are data, read as C reads them; no C toolchain or embedded C library. |
 
 ---
 
-## 2. NetHackED Crate Workspace Graph
+## 2. Nava Crate Workspace Graph
 
 ```
-                                  [nethacked-tui]
+                                  [nava-tui]
                            (Ratatui / Crossterm Frontend)
                                         │
                                         v
-                                 [nethacked-sim]
+                                 [nava-sim]
                          (Headless Simulation & Replay)
                                         │
                                         v
-                               [nethacked-dungeon]
+                               [nava-dungeon]
                      (Grid, BSP Rooms, Mazes, Level Scripts)
                                         │
                                         v
-                                [nethacked-arena]
+                                [nava-arena]
                      (Generational SlotMaps & Entity IDs)
                                         │
                                         v
-                                [nethacked-core]
+                                [nava-core]
                  (Pure Mechanics: BUC, Inventory, Energy, Combat)
                                         │
                                         v
-                                [nethacked-types]
+                                [nava-types]
                        (Shared Coordinates, Enums, Primitives)
 ```
 
 ### Crate Responsibilities
 
-1. **`nethacked-types`**:
+1. **`nava-types`**:
    * Fundamental coordinate types `Coord`, `Direction`, `Alignment`.
    * Error types, dice roll primitives, and bitmask wrappers.
    * Zero external dependencies.
 
-2. **`nethacked-core`** (Implemented in [crates/nethacked-core/](../crates/nethacked-core/)):
+2. **`nava-core`** (Implemented in [crates/nava-core/](../crates/nava-core/)):
    * The pure mathematical core verified in Lean 4.
    * `buc.rs`: BUC state transitions and water dipping.
    * `inventory.rs`: Recursive weight calculations, Bag of Holding scaling, encumbrance tiers.
@@ -61,21 +61,21 @@ This document specifies the technical architecture for migrating the 250,000-lin
    * `combat.rs`: Melee attack resolution, descending AC target numbers, lethal damage clamping.
    * `ast.rs`: Deep embedding of actions, atomic effects, and small-step operational semantics.
 
-3. **`nethacked-arena`**:
+3. **`nava-arena`**:
    * Generational indices (`ItemId`, `ActorId`, `LevelId`) via `slotmap`.
    * Solves the container-in-inventory ownership graph without `Rc<RefCell<T>>` or `unsafe`.
 
-4. **`nethacked-dungeon`**:
+4. **`nava-dungeon`**:
    * The level grid, rooms, reachability.
    * Field of View (FOV) shadowcasting and lighting octants.
-   * Level making is in `nethacked-sim`: C's level files run on `nethacked-lua`; mazes, caves and ordinary rooms are ports of `mklev.c`, `mkmaze.c` and `mkmap.c`.
+   * Level making is in `nava-sim`: C's level files run on `nava-lua`; mazes, caves and ordinary rooms are ports of `mklev.c`, `mkmaze.c` and `mkmap.c`.
 
-5. **`nethacked-sim`**:
+5. **`nava-sim`**:
    * The headless simulation harness.
    * Seeded deterministic simulation (single ChaCha8 RNG); world state serializes to JSON including RNG state. A keystroke replay logger and cross-platform replay testing are not yet implemented.
    * Property-based verification harness running `proptest` suites against Lean 4 reference models.
 
-6. **`nethacked-tui`**:
+6. **`nava-tui`**:
    * Decoupled terminal interface built with `ratatui` and `crossterm`.
    * Listens to `GameEvent` channels and formats messages, inventory menus, status bars, and map glyphs.
 
@@ -94,7 +94,7 @@ struct obj {
 ```
 In C, when an item is moved from a monster's inventory to the ground, or placed inside a nested chest, three separate raw pointers must be updated in lockstep. Dangling pointers and double-frees were frequent sources of bugs.
 
-### The Rust Solution (`nethacked-arena`)
+### The Rust Solution (`nava-arena`)
 ```rust
 use slotmap::{new_key_type, SlotMap};
 

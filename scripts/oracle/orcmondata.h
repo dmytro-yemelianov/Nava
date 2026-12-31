@@ -1,4 +1,4 @@
-/* The predicates of include/mondata.h that X0 generated for Rust (crates/nethacked-data/src/mondata.rs, 121 of them, is_silent included), one P(name) each:
+/* The predicates of include/mondata.h that X0 generated for Rust (crates/nava-data/src/mondata.rs, 121 of them, is_silent included), one P(name) each:
    oraclestate.h includes this file once to print the header and once for the rows of tests/oracle/mondata/predicates.tsv. */
 P(verysmall)
 P(bigmonst)

@@ -1,27 +1,27 @@
 # Web and WebAssembly: One Engine, One Pack Pipeline
 
-This article describes how NetHackED runs in the browser. It also explains why rule packs built in a browser and packs built by the CLI are byte-identical. It is meant for contributors who change the web clients, the wasm bindings or the deploys.
+This article describes how Nava runs in the browser. It also explains why rule packs built in a browser and packs built by the CLI are byte-identical. It is meant for contributors who change the web clients, the wasm bindings or the deploys.
 
 ---
 
 ## 1. The pieces
 
 ```
-crates/nethacked-pack  ── in-memory pack API (PackFiles → NhPack) ──┐
-                                                                  ├── crates/nethacked-wasm ── wasm-pack ── web/pkg/
-crates/nethacked-sim / agent / data  ── engine, commands, tables ───┘
+crates/nava-pack  ── in-memory pack API (PackFiles → NhPack) ──┐
+                                                                  ├── crates/nava-wasm ── wasm-pack ── web/pkg/
+crates/nava-sim / agent / data  ── engine, commands, tables ───┘
                                                                         │
-web/play/      clean 80×24 terminal (Cloudflare: nethacked.yemelianov.dev)┤
+web/play/      clean 80×24 terminal (Cloudflare: nava.yemelianov.dev)┤
 web/index.html developer client + web/packs.html pack manager (GitHub Pages)
 ```
 
-- **`nethacked-wasm`** is a thin `wasm-bindgen` layer.
+- **`nava-wasm`** is a thin `wasm-bindgen` layer.
   - `WasmGameSession` wraps the engine's `AgentSession`. Its `step` goes through the same command parser, `commands::parse_action`, as every text action of `AgentSession`.
   - `WasmChoice` is the choice of a character: keys in, the question to draw out, at last a session (`intoSession`, `intoPackSession`).
   - `WasmPack` wraps a resolved rule pack.
   - `WasmGameSession.newWithPack(seed, role, race, name, pack)` starts a game on a pack.
 - **`web/play/`** is the clean game.
-  - It draws the 80×24 grid through `PixelScreen` (`crates/nethacked-wasm/src/pixel.rs`), built on [pixel-ssh](https://github.com/dmytro-yemelianov/pixel-ssh), the engine behind yemelianov.dev: an indexed framebuffer, CP437 and Cyrillic bitmap fonts, palettes, and a WebGL2 CRT shader.
+  - It draws the 80×24 grid through `PixelScreen` (`crates/nava-wasm/src/pixel.rs`), built on [pixel-ssh](https://github.com/dmytro-yemelianov/pixel-ssh), the engine behind yemelianov.dev: an indexed framebuffer, CP437 and Cyrillic bitmap fonts, palettes, and a WebGL2 CRT shader.
   - The page's JavaScript still produces the 24 text lines and gives each cell a color role.
   - `PixelGrid` maps the roles to the first 16 palette entries, which pixel-ssh arranges by UI role in every theme, so any palette stays consistent.
   - pixel-ssh is a git dependency pinned to one revision.
@@ -42,7 +42,7 @@ The rule pack library used to be path-based: it read a directory and wrote a fil
 | `nhpack_to_bytes(&NhPack)` | `write_nhpack(&NhPack, &Path)` |
 | `load_nhpack_bytes(&[u8])` | `load_nhpack(&Path)` |
 
-Both paths run the same parse → resolve → validate → hash code, so a pack built in the browser is byte-identical to `nethacked-pack build` of the same files. This was checked with `cmp`, and `pack_files.rs` tests it on every CI run.
+Both paths run the same parse → resolve → validate → hash code, so a pack built in the browser is byte-identical to `nava-pack build` of the same files. This was checked with `cmp`, and `pack_files.rs` tests it on every CI run.
 
 Browser uploads are messier than files on disk, so `PackFiles` normalises them first:
 - Windows line endings and a UTF-8 BOM are removed.
@@ -50,7 +50,7 @@ Browser uploads are messier than files on disk, so `PackFiles` normalises them f
 
 Loading a pack checks more than its hash, because anyone can recompute a SHA-256. A loaded `.nhpack` must also:
 - have an outer manifest that equals the manifest inside the hashed ruleset;
-- have an `id` and `version` that are safe slugs, since they become file names in `nethacked-pack install`;
+- have an `id` and `version` that are safe slugs, since they become file names in `nava-pack install`;
 - pass full validation.
 
 ---
@@ -67,8 +67,8 @@ Anything else makes that file read-only in form mode, and the user edits it as r
 
 | Target | Content | Built by | Deployed by |
 |---|---|---|---|
-| GitHub Pages (`dmytro-yemelianov.github.io/NetHackED/`) | the whole `web/` directory | `scripts/build-web.sh --release` | `.github/workflows/pages.yml`: builds on every PR, deploys on `main` |
-| Cloudflare (`nethacked.yemelianov.dev`) | `web/play/`, `web/handbook/` (without its tests), the pack editor (`packs.html` with its scripts), `pkg/` and `packs/` only | `scripts/build-cf.sh` | `cd deploy/cloudflare && npx wrangler deploy` |
+| GitHub Pages (`dmytro-yemelianov.github.io/Nava/`) | the whole `web/` directory | `scripts/build-web.sh --release` | `.github/workflows/pages.yml`: builds on every PR, deploys on `main` |
+| Cloudflare (`nava.yemelianov.dev`) | `web/play/`, `web/handbook/` (without its tests), the pack editor (`packs.html` with its scripts), `pkg/` and `packs/` only | `scripts/build-cf.sh` | `cd deploy/cloudflare && npx wrangler deploy` |
 
 `scripts/build-web.sh` builds three things:
 - the wasm package;
@@ -77,7 +77,7 @@ Anything else makes that file read-only in form mode, and the user edits it as r
 
 The Cloudflare site is an **assets-only Worker**: there is no Worker code, only static files on a custom domain. Its `_headers` file sets a strict Content-Security-Policy. Only same-origin scripts can run, and wasm compilation is allowed through `'wasm-unsafe-eval'`. This fits because the clean page has no inline scripts and no third-party code.
 
-The page finds its assets through a single `<meta name="nethacked-base">` tag. Its value is `../` inside `web/play/` and `./` at the Cloudflare site root. `build-cf.sh` rewrites it.
+The page finds its assets through a single `<meta name="nava-base">` tag. Its value is `../` inside `web/play/` and `./` at the Cloudflare site root. `build-cf.sh` rewrites it.
 
 ---
 
@@ -108,6 +108,6 @@ The handbook page is apart from the game: its data is 771 KB of JSON (120 KB gzi
 
 ## 6. Testing the web clients
 
-- **Rust side:** `cargo test -p nethacked-pack -p nethacked-wasm` runs natively and covers pack round-trips, rejection of garbage and tampered packs, starting a session on a pack, and the views the pages read.
+- **Rust side:** `cargo test -p nava-pack -p nava-wasm` runs natively and covers pack round-trips, rejection of garbage and tampered packs, starting a session on a pack, and the views the pages read.
 - **TOML editor:** `node --test web/js/toml-lite.test.mjs`.
 - **Pages:** smoke tests use headless Playwright against `python3 -m http.server -d web`, or `npx wrangler dev` in `deploy/cloudflare/` to serve with the production headers. They check that a game starts, keys move the hero, prompts and overlays work, `?pack=` loads a bundled pack, and the console stays clean.

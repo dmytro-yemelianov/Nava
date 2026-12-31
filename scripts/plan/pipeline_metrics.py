@@ -71,7 +71,7 @@ LIMIT_ERRORS = ("rate_limit", "overloaded", "overloaded_error")
 PROMPT_LIMIT = re.compile(r"usage limit (stopped|has reset|was reached|refused)|limit is reset|limit has reset", re.I)
 CAUSES = ("limit", "bg", "msg", "unexpl", "sleep")
 PMSET_LINE = re.compile(r"(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d [+-]\d{4}) (Sleep|Wake) *\t(.*)")
-C_TREE = re.compile(r"NetHack-5\.0\.|nethacked-upstream/trees/")  # a release tree or a cached one
+C_TREE = re.compile(r"NetHack-5\.0\.|nava-upstream/trees/")  # a release tree or a cached one
 PY_WRITE = re.compile(r"write_text|write_bytes|\.write\(|open\([^)]*['\"][wa]|os\.replace|shutil\.(copy|move)")
 SHELL_EDIT = re.compile(
     r"\bsed\s+(-[A-Za-z]*i|--in-place)|\bperl\s+-[A-Za-z]*i|\bawk\s+-i\s+inplace|\btee\b|apply_patch|git\s+apply|"
@@ -165,7 +165,7 @@ def bash_kind(cmd):
         return "c:read"
     if re.match(r"\s*(cd [^&]+&&\s*)?git\b", c):
         return "git"
-    if "docs/" in c or "SKELETON.md" in c or ".cache/nethacked" in c:
+    if "docs/" in c or "SKELETON.md" in c or ".cache/nava" in c:
         return "read:docs"
     if "crates/" in c or re.search(r"\b(grep|sed|cat|rg|wc|head|tail)\b", c):
         return "read:code"

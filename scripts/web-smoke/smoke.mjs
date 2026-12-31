@@ -18,7 +18,7 @@ const freePort = () => new Promise((res, rej) => {
   const s = net.createServer().listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => res(p)); });
   s.on('error', rej);
 });
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nethacked-smoke-'));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nava-smoke-'));
 const port = await freePort();
 const gl = process.env.GL === '1';
 const chrome = spawn(exe,
@@ -71,7 +71,7 @@ try {
     return t;
   };
   const type = async (s) => { for (const c of s) await key(c); };
-  console.log('build', await js(`document.querySelector('meta[name="nethacked-build"]')?.content`), 'webgl', await js(`!!document.createElement('canvas').getContext('webgl2')`));
+  console.log('build', await js(`document.querySelector('meta[name="nava-build"]')?.content`), 'webgl', await js(`!!document.createElement('canvas').getContext('webgl2')`));
   const { steps } = await import('./steps.mjs');
   await steps({ key, type, screen, js, sleep, send });
   if (shot) { const r = await send('Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(shot, Buffer.from(r.result.data, 'base64')); }

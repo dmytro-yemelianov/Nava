@@ -1,6 +1,6 @@
 # Agents
 
-NetHackED is a Rust reimplementation of NetHack 5.0. Data and logic come from
+Nava is a Rust reimplementation of NetHack 5.0. Data and logic come from
 the C source (`NetHack-5.0.1/`, not in the repo), never from memory.
 
 Read first, and only these:

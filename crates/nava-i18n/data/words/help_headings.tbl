@@ -1,0 +1,92 @@
+Select one item:|Виберіть один пункт:
+About Nava (version information).|Про Наву (відомості про версію).
+Long description of the game and commands.|Докладний опис гри та команд.
+List of game commands.|Перелік команд гри.
+Concise history of NetHack.|Коротка історія NetHack.
+Info on a character in the game display.|Що означає символ на екрані гри.
+Info on what a given key does.|Що робить певна клавіша.
+List of game options.|Перелік опцій гри.
+Longer explanation of game options.|Докладне пояснення опцій гри.
+Using the %s command to set options.|Як налаштовувати опції командою %s.
+List of extended commands.|Перелік розширених команд.
+The NetHack license.|Ліцензія NetHack.
+Options|Опції
+Set %s to what?|Яке значення дати опції %s?
+show help|показати пояснення
+hide help|сховати пояснення
+(for autopickup)|(для автопідбирання)
+Nava Options Help:|Довідка про опції Нави:
+Boolean options (which can be negated by prefixing them with '!' or "no"):|Перемикачі (вимикаються префіксом '!' або "no"):
+Compound options:|Складні опції:
+Other settings:|Інші налаштування:
+Some of the options can only be set before the game is started;|Деякі опції можна задати лише до початку гри;
+those items will not be selectable in the 'O' command's menu.|у меню команди 'O' їх вибрати не можна.
+Extended Commands List|Перелік розширених команд
+Extended commands|Розширені команди
+Select encumbrance level:|Виберіть рівень навантаження:
+Select loot sorting type:|Виберіть спосіб сортування здобичі:
+Select location filtering when going for next/previous map position:|Виберіть, які місця перебирає курсор, шукаючи наступне чи попереднє:
+Actions requiring extra confirmation:|Дії, що потребують додаткового підтвердження:
+Ordering of discoveries|Порядок відкриттів
+Autopickup what?|Що підбирати самому?
+Select '%s' actions:|Виберіть дії для '%s':
+This text is only in English.|Цей текст є лише англійською.
+(%s currently set)|(задано: %s)
+Do what?|Що зробити?
+add new autopickup exception|додати виняток з автопідбирання
+list autopickup exceptions|показати винятки з автопідбирання
+remove existing autopickup exception|прибрати виняток з автопідбирання
+exit this menu|вийти з цього меню
+Always pickup '<'; never pickup '>'|Завжди підбирати '<'; ніколи не підбирати '>'
+List of autopickup exceptions|Винятки з автопідбирання
+Remove which autopickup exceptions|Які винятки з автопідбирання прибрати
+What new autopickup exception pattern?|Який новий шаблон винятку з автопідбирання?
+Switch to including commands that don't autocomplete|Показати й команди без автодоповнення
+Switch to excluding commands that don't autocomplete|Сховати команди без автодоповнення
+Search extended commands|Шукати серед розширених команд
+Switch back from search|Повернутися з пошуку
+Extended command list search phrase?|Що шукати в переліку розширених команд?
+no matches|нічого не знайдено
+[A] Command autocompletes|[A] Команда автодоповнюється
+[m] Command accepts 'm' prefix|[m] Команда приймає префікс 'm'
+List menu control keys.|Клавіші керування меню.
+Menu control keys:|Клавіші керування меню:
+Whole|Усе
+Current|Поточна
+Menu|меню
+Page|стор.
+Select|Вибрати
+Invert|Обернути
+Deselect|Зняти
+Go to|Перейти
+Next page|Наступна сторінка
+Previous page|Попередня сторінка
+First page|Перша сторінка
+Last page|Остання сторінка
+Search|Пошук
+Enter a target string and invert all matching entries|Введіть рядок і оберніть вибір усіх збігів
+Accept current choice(s) and dismiss menu|Прийняти вибір і закрити меню
+Same as Return|Те саме, що Return
+If not on last page, advance one page;|Якщо сторінка не остання, перейти далі;
+when on last page, treat like Return|на останній сторінці діє як Return
+Cancel menu without making any choice(s)|Закрити меню без вибору
+Other |Інше 
+Set object symbols in menus to what?|Де показувати символи предметів у меню?
+Select number_pad mode:|Виберіть режим цифрової клавіатури:
+Choose permanent inventory mode:|Виберіть вміст постійного вікна речей:
+Select version information flags:|Виберіть, що показувати про версію:
+add new menucolor|додати колір рядків меню
+list menucolors|показати кольори рядків меню
+remove existing menucolor|прибрати колір рядків меню
+What new menucolor pattern?|Який новий шаблон рядка меню?
+List of menu colors|Кольори рядків меню
+Remove which menu colors|Які кольори рядків меню прибрати
+add new message type|додати вид повідомлень
+list message types|показати види повідомлень
+remove existing message type|прибрати вид повідомлень
+What new message pattern?|Який новий шаблон повідомлення?
+List of message types|Види повідомлень
+Remove which message types|Які види повідомлень прибрати
+Pick a color|Виберіть колір
+Pick an attribute|Виберіть накреслення
+How to show the message|Як показувати повідомлення

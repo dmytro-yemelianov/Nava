@@ -1,0 +1,254 @@
+//! The hero's part of a scene: the face, the hands, the numbers, hunger,
+//! burden, conditions and the pack (`nava-scene` contract 3).
+
+use nava_arena::ItemId;
+use nava_core::ac::ArmorSlot;
+use nava_core::inventory::EncumbranceTier;
+use nava_core::nutrition::HungerState;
+use nava_data::mondata::nohands;
+use nava_data::{RaceId, RoleId, NO_COLOR};
+use nava_scene::{Burden, Condition, Hands, Hero, Hud, Hunger, InvItem, Look, Vitals};
+use nava_sim::{Coord, EndHow, InvRow, InvView, SimulationWorld};
+
+use crate::getobj::carried_ids;
+use crate::naming::{doname, letter};
+use crate::rip::is_female;
+use crate::scene::pos;
+use crate::scene_look::{def_look, item_look, monster_look};
+use crate::screen::hero_form;
+use crate::status::{conditions, status_of};
+
+pub(crate) fn build_hero(world: &SimulationWorld, hero_coord: Coord) -> Hero {
+    let engulfed = world.plight.uswallow.then(|| {
+        world
+            .plight
+            .ustuck
+            .and_then(|id| world.arena.actors.get(id))
+            .map(|m| monster_look(world, m))
+    });
+    Hero {
+        at: pos(hero_coord),
+        engulfed: engulfed.flatten(),
+        underwater: world.submerged(),
+        blind: world.blind(),
+        hallucinating: world.hallucination(),
+        levitating: world.levitation(),
+        riding: world.hero.mount.is_some(),
+        // C `done`: from `GENOCIDED` down the hero dies; the others leave alive.
+        dead: world
+            .game_end()
+            .is_some_and(|end| end.how <= EndHow::Genocided),
+        hands: hands(world),
+        face: face(world),
+    }
+}
+
+/// C `uwep`, then `uarms` or, while two-weaponing, `uswapwep`, and `uarmg`.
+/// A form without hands (C `nohands`) shows none.
+fn hands(world: &SimulationWorld) -> Option<Hands> {
+    let formed = world.hero.upolyd();
+    if formed && hero_form(world).is_some_and(nohands) {
+        return None;
+    }
+    let look = |id: Option<ItemId>| {
+        id.filter(|&id| world.arena.items.contains_key(id))
+            .map(|id| held_look(world, id))
+    };
+    let off = world
+        .worn_in(ArmorSlot::Shield)
+        .or_else(|| world.uswapwep().filter(|_| world.worn().twoweap()));
+    Some(Hands {
+        main: look(world.uwep()),
+        off: look(off),
+        gloves: look(world.worn_in(ArmorSlot::Gloves)),
+    })
+}
+
+/// What is on her feet (C `uarmf`).
+pub(crate) fn boots(world: &SimulationWorld) -> Option<Look> {
+    let id = world.worn_in(ArmorSlot::Boots)?;
+    let there = world.arena.items.contains_key(id);
+    there.then(|| held_look(world, id))
+}
+
+/// The look of a thing in the pack or in hand. The contract wants an object
+/// there, and a corpse's or a statue's look is not one: they go by the
+/// object's own name.
+fn held_look(world: &SimulationWorld, id: ItemId) -> Look {
+    let look = item_look(world, id);
+    let key = if look.key.starts_with("body:") {
+        "obj:food:corpse"
+    } else if look.key.starts_with("statue:") {
+        "obj:rock:statue"
+    } else {
+        return look;
+    };
+    Look::new(key, look.ch, look.color).with(look.state)
+}
+
+/// The hero's portrait: the form's look while polymorphed (C `Upolyd`),
+/// else the role and race (C `gu.urole`, `gu.urace`).
+fn face(world: &SimulationWorld) -> Option<Look> {
+    let look = if world.hero.upolyd() {
+        def_look(Some(hero_form(world)?), "monster")
+    } else {
+        let role = role_key(world.role_id?);
+        let race = race_key(world.hero_race);
+        let color = hero_form(world)
+            .and_then(|d| d.id)
+            .map_or(NO_COLOR, nava_data::monster_color);
+        Look::new(format!("hero:{role}:{race}"), '@', color.min(15))
+    };
+    Some(if is_female(world) {
+        look.female()
+    } else {
+        look
+    })
+}
+
+/// C's name of the role (role.c `roles[]`), as `nava_scene::ROLES`
+/// spells it.
+fn role_key(role: RoleId) -> &'static str {
+    match role {
+        RoleId::Valkyrie => "valkyrie",
+        RoleId::Wizard => "wizard",
+        RoleId::Barbarian => "barbarian",
+        RoleId::Rogue => "rogue",
+        RoleId::Knight => "knight",
+        RoleId::Monk => "monk",
+        RoleId::Healer => "healer",
+        RoleId::Tourist => "tourist",
+        RoleId::Archaeologist => "archeologist",
+        RoleId::Caveman => "caveman",
+        RoleId::Priest => "priest",
+        RoleId::Ranger => "ranger",
+        RoleId::Samurai => "samurai",
+    }
+}
+
+/// C's name of the race (role.c `races[]`).
+fn race_key(race: RaceId) -> &'static str {
+    match race {
+        RaceId::Human => "human",
+        RaceId::Elf => "elf",
+        RaceId::Dwarf => "dwarf",
+        RaceId::Gnome => "gnome",
+        RaceId::Orc => "orc",
+    }
+}
+
+pub(crate) fn build_hud(world: &SimulationWorld, messages: &[String], status: &[String]) -> Hud {
+    let st = status_of(world);
+    let (fatal, others) = conditions(world);
+    Hud {
+        messages: messages.to_vec(),
+        status: status.to_vec(),
+        vitals: Some(Vitals {
+            hp: st.hp,
+            hp_max: st.hpmax,
+            pw: st.pw,
+            pw_max: st.pwmax,
+            ac: st.ac,
+            xl: st.xl as i32,
+            depth: world.shown_level(),
+            gold: st.gold,
+        }),
+        hunger: hunger(world),
+        burden: burden(world),
+        conditions: fatal
+            .into_iter()
+            .chain(others)
+            .filter_map(condition)
+            .collect(),
+        inventory: inventory(world),
+    }
+}
+
+/// The condition C's status line writes as `word` (botl.c `conditions[]`).
+pub(crate) fn condition(word: &str) -> Option<Condition> {
+    Condition::ALL.into_iter().find(|c| c.words()[0] == word)
+}
+
+/// C `u.uhs`.
+fn hunger(world: &SimulationWorld) -> Hunger {
+    match world.hunger_state() {
+        HungerState::Satiated => Hunger::Satiated,
+        HungerState::Normal => Hunger::NotHungry,
+        HungerState::Hungry => Hunger::Hungry,
+        HungerState::Weak => Hunger::Weak,
+        HungerState::Fainting => Hunger::Fainting,
+        HungerState::Fainted => Hunger::Fainted,
+        HungerState::Starved => Hunger::Starved,
+    }
+}
+
+/// C `near_capacity()`.
+fn burden(world: &SimulationWorld) -> Burden {
+    match world.hero_encumbrance() {
+        EncumbranceTier::Unencumbered => Burden::Unencumbered,
+        EncumbranceTier::Burdened => Burden::Burdened,
+        EncumbranceTier::Stressed => Burden::Stressed,
+        EncumbranceTier::Strained => Burden::Strained,
+        EncumbranceTier::Overtaxed => Burden::Overtaxed,
+        EncumbranceTier::Overloaded => Burden::Overloaded,
+    }
+}
+
+/// The pack in the order `display_inventory` shows it, without the class
+/// headings; the purse is its `$` row.
+fn inventory(world: &SimulationWorld) -> Vec<InvItem> {
+    let row = |id: ItemId, letter: char, text: String| {
+        world.arena.items.get(id)?;
+        let look = held_look(world, id);
+        let letter = letter.to_string();
+        Some(InvItem { letter, text, look })
+    };
+    match world.display_pickinv(None, None) {
+        InvView::Menu(rows) => rows
+            .into_iter()
+            .filter_map(|r| match r {
+                InvRow::Heading(_) => None,
+                InvRow::Item {
+                    id: Some(id),
+                    letter,
+                    text,
+                    ..
+                } => row(id, letter, text),
+                InvRow::Item {
+                    id: None,
+                    letter,
+                    text,
+                    color,
+                } => Some(InvItem {
+                    letter: letter.to_string(),
+                    text,
+                    look: Look::new("obj:coin:gold piece", '$', color.min(15)),
+                }),
+            })
+            .collect(),
+        // C shows a single thing as a line, not as a menu.
+        _ => carried_ids(world)
+            .into_iter()
+            .filter_map(|id| row(id, letter(world, id), doname(world, id)))
+            .collect(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The words `status::conditions` writes: a word the contract does not
+    /// know would vanish from the scene without a trace.
+    #[test]
+    fn every_condition_word_of_the_status_line_is_known() {
+        for word in [
+            "Stone", "Slime", "Strngl", "FoodPois", "TermIll", "Blind", "Deaf", "Stun", "Conf",
+            "Hallu", "Lev", "Fly", "Ride", "Grab",
+        ] {
+            assert!(condition(word).is_some(), "{word}");
+        }
+        assert_eq!(condition("Conf"), Some(Condition::Confused));
+        assert_eq!(condition("conf"), None);
+    }
+}

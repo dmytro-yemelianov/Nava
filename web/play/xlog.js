@@ -1,5 +1,5 @@
 // C's `xlogfile`, a line a game, in localStorage beside the record: one for each ruleset.
-const keyOf = (rules) => (rules ? `nethacked.xlog.${rules}` : 'nethacked.xlog');
+const keyOf = (rules) => (rules ? `nava.xlog.${rules}` : 'nava.xlog');
 // decided: C's xlogfile grows without end: the browser's store has a limit, the oldest lines go
 export const XLOG_LIMIT = 200_000;
 

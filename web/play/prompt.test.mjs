@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nh-web-'));
 fs.mkdirSync(path.join(dir, 'pkg'));
 fs.writeFileSync(
-  path.join(dir, 'pkg', 'nethacked_wasm.js'),
+  path.join(dir, 'pkg', 'nava_wasm.js'),
   "export default async () => {}; export const uiStringsJson = () => JSON.stringify({ role: {}, race: {} });" +
     "export const commandForKey = () => 'null';" +
     "export class WasmMenu { view() { return JSON.stringify({ rows: [], label: null, count: 0 }); } };",

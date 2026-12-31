@@ -42,10 +42,10 @@ fdc = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(fdc)
 
 # Crates that decide game rules; the others (i18n, kernel, tui, wasm, py) carry text and wiring.
-CRATES = ("nethacked-core", "nethacked-data", "nethacked-arena", "nethacked-sim", "nethacked-agent", "nethacked-dungeon",
-          "nethacked-replay")
+CRATES = ("nava-core", "nava-data", "nava-arena", "nava-sim", "nava-agent", "nava-dungeon",
+          "nava-replay")
 # Paths (substrings of the relative path) whose names are what a player or a client typed.
-TYPED = ("/wish/", "nethacked-agent/src/commands")
+TYPED = ("/wish/", "nava-agent/src/commands")
 # Identifiers that end in `_name` but name something else than an object, a monster, an artifact or a role.
 NOT_NAMES = {"action_name", "hero_name", "file_name", "path_name", "fn_name", "field_name", "flag_name",
              "key_name", "var_name", "user_name", "tool_name", "method_name", "type_name", "crate_name",

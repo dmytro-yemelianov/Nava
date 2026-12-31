@@ -62,7 +62,7 @@ def check_all_on_a_stub_repo(page_exit):
         for args in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "stub"]):
             subprocess.run(git + args, check=True, env=env)
         r = subprocess.run(["bash", str(scripts / "check-all.sh")], capture_output=True, text=True, env=env)
-        return r, list(Path(d).glob(".git/nethacked-checked/*"))
+        return r, list(Path(d).glob(".git/nava-checked/*"))
 
 
 class Stamp(unittest.TestCase):
@@ -85,10 +85,10 @@ class Lane(unittest.TestCase):
             return cl.page_step(web, aff)
 
     def test_neither_web_nor_the_page_crate_skips(self):
-        self.assertEqual(self.step(False, {"nethacked-sim"})["action"], "skip")
+        self.assertEqual(self.step(False, {"nava-sim"})["action"], "skip")
 
     def test_the_page_crate_runs_the_tests_after_a_build(self):
-        s = self.step(False, {"nethacked-wasm"})
+        s = self.step(False, {"nava-wasm"})
         self.assertEqual(s["action"], "run")
         self.assertTrue(s["cmd"].startswith("bash scripts/build-web.sh\n"), s["cmd"])
 
@@ -98,7 +98,7 @@ class Lane(unittest.TestCase):
         self.assertEqual((s["action"], s["cmd"]), ("run", cl.PAGE_TESTS))
 
     def test_a_missing_tool_skips_with_the_reason(self):
-        s = self.step(False, {"nethacked-wasm"}, tools=(True, False))
+        s = self.step(False, {"nava-wasm"}, tools=(True, False))
         self.assertEqual(s["action"], "skip")
         self.assertIn("wasm-pack is not installed", s["why"])
         s = self.step(True, set(), tools=(False, True))

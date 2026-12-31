@@ -4,9 +4,9 @@
   check-hear-lines.py [--root DIR] [--allowed FILE] [--check]
 
 C's You_hear (pline.c:436) says nothing to a Deaf hero who is awake, says "You dream that you hear" to
-an unaware one and "You barely hear" under water. An i18n function of crates/nethacked-i18n/src whose
+an unaware one and "You barely hear" under water. An i18n function of crates/nava-i18n/src whose
 English line opens `You hear`, `You barely hear` or `You dream that you hear` (or that calls `you_sense(Sense::Hear, ..)` or `you_hear(how, ..)`) is a hear line. A `Messages::` call of
-one from crates/nethacked-sim/src is fine only in a function that calls `you_hear(` or tests
+one from crates/nava-sim/src is fine only in a function that calls `you_hear(` or tests
 `deaf(`, one of `unaware(` and `hearing()`, and the option `acoustics`. scripts/hear-lines-allowed.txt (`<file> | <function> | <i18n function>  # <owner>`)
 holds the sites that stay; the comment is required, and an entry that matches nothing fails.
 --check exits 1 on a finding. Standard library only.
@@ -55,7 +55,7 @@ def is_hear(body):
 def hear_functions(root):
     """{name: file} of the i18n functions that open a line as You_hear does."""
     out = {}
-    for p in sorted((root / "crates/nethacked-i18n/src").rglob("*.rs")):
+    for p in sorted((root / "crates/nava-i18n/src").rglob("*.rs")):
         for name, _, body in functions(p.read_text()):
             if is_hear(body):
                 out[name] = str(p.relative_to(root))
@@ -75,7 +75,7 @@ def find(root):
     hear = hear_functions(root)
     names = re.compile(r"\bMessages::(" + "|".join(map(re.escape, hear)) + r")\s*\(") if hear else None
     found = []
-    for p in sorted((root / "crates/nethacked-sim/src").rglob("*.rs")):
+    for p in sorted((root / "crates/nava-sim/src").rglob("*.rs")):
         text = p.read_text()
         if not names or not names.search(text):
             continue

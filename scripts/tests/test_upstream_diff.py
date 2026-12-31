@@ -79,7 +79,7 @@ class UpstreamDiff(unittest.TestCase):
         text = run(old, self.base)
         self.assertIn("`mpickstuff` changed", text)
         self.assertIn("distant_name(otmp3, doname)", text)          # the changed line
-        self.assertIn("crates/nethacked-sim/src/mgear/pickup.rs", text)  # the Rust file that cites it
+        self.assertIn("crates/nava-sim/src/mgear/pickup.rs", text)  # the Rust file that cites it
         self.assertIn("mpickup_tests", text)                          # its test
         self.assertIn("items-pickup", text)                           # a trace that calls it
         self.assertRegex(text, r"changed lines \d+ reached")          # coverage.tsv: the line is reached

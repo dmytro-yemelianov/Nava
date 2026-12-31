@@ -104,6 +104,18 @@ class Shape(unittest.TestCase):
         self.two("// c\n", "export async function big() {\n" + body + "}\n", "web/a.js")
         self.assertEqual(self.check()[0], 1)
 
+    def test_a_renamed_file_is_compared_with_the_one_it_was(self):
+        text = fn("big", 520)
+        self.commit({LIB: text})
+        self.git("mv", "crates/c1", "crates/c2")
+        self.commit({})
+        self.assertEqual(self.check(), (0, "code shape ok\n"))
+        (self.repo / "crates/c2/src/lib.rs").write_text(fn("big", 521))
+        self.git("commit", "-qa", "--amend", "-m", "c")
+        out = self.check()[1]
+        self.assertIn("fn big is 521 lines (over 60 and longer than 520", out)
+        self.assertIn("521 lines (over 500", out)
+
     def test_worktree_mode_sees_uncommitted_files(self):
         self.commit({"a.txt": "x"})
         (self.repo / "crates/c1/src").mkdir(parents=True)

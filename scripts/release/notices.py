@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Writes the licence notices of what is linked into the released programs.
 
-notices.py <target> <output>: the crates that `nethacked` and `nethacked-mcp` link for the
+notices.py <target> <output>: the crates that `nava` and `nava-mcp` link for the
 target (no build, dev or proc-macro dependencies), Rust's standard library, and musl where
 it is linked. Fails for a crate with no licence file and no entry in EXCEPTIONS.
 """
@@ -12,11 +12,11 @@ import re
 import subprocess
 import sys
 
-PROGRAMS = {"nethacked", "nethacked-mcp"}
+PROGRAMS = {"nava", "nava-mcp"}
 # Crates without a licence file of their own: where their text is, from the crate's folder.
 EXCEPTIONS = {
     # One repository with this project's author; its LICENSE is at the root.
-    "nethacked-scene": "../../LICENSE",
+    "nava-scene": "../../LICENSE",
 }
 PREFIXES = ("LICENSE", "LICENCE", "COPYING", "COPYRIGHT", "NOTICE", "UNLICENSE")
 # A notice or a copyright line alone is not the licence.
@@ -78,9 +78,9 @@ def notices(target):
     crates = linked_crates(target)
     rustc = run("rustc", "--version").strip()
     out = [
-        "Third-party software in nethacked and nethacked-mcp",
+        "Third-party software in nava and nava-mcp",
         f"Target: {target}",
-        "NetHackED's own licence is in the file LICENSE.",
+        "Nava's own licence is in the file LICENSE.",
         "",
         "Linked into the programs:",
         f"- Rust's standard library ({rustc}), MIT OR Apache-2.0",

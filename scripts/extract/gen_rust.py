@@ -21,9 +21,9 @@ import nhversion as nhv  # noqa: E402  (the one place that names the C version)
 sys.path.insert(0, str(ROOT / "scripts" / "extract"))
 import gen_options  # noqa: E402
 DATA = nhv.data_dir(ROOT)
-OUT = ROOT / "crates" / "nethacked-data" / "src" / "generated"
-TYPES_OUT = ROOT / "crates" / "nethacked-types" / "src" / "generated"
-CORE_OUT = ROOT / "crates" / "nethacked-core" / "src" / "generated"
+OUT = ROOT / "crates" / "nava-data" / "src" / "generated"
+TYPES_OUT = ROOT / "crates" / "nava-types" / "src" / "generated"
+CORE_OUT = ROOT / "crates" / "nava-core" / "src" / "generated"
 
 
 def die(msg):
@@ -270,7 +270,7 @@ def render_items(objs, arts, colors, skill_vars):
             + "".join(item_skill(r[2]) for r in rows) + "];\n"
             + "\n/// C `objects[].oc_skill` by id as a [`Skill`] and whether C\n"
             "/// negates it (ammunition and missiles); `None` is `P_NONE`.\n"
-            "pub static ITEM_SKILL_IDS: &[Option<(nethacked_types::Skill, bool)>] = &[\n"
+            "pub static ITEM_SKILL_IDS: &[Option<(nava_types::Skill, bool)>] = &[\n"
             + "".join(item_skill_id(r[2], skill_vars) for r in rows) + "];\n"
             + "\n/// C `objects[].oc_big` by id (an artifact: its base object's): `oc_bimanual`\n"
             "/// for weapons and tools, `oc_bulky` for armor (objclass.h).\n"
@@ -295,7 +295,7 @@ def item_skill_id(o, skill_vars):
     if "skill" not in o:
         return "    None,\n"
     var = pick(skill_vars, o["skill"].upper(), o["src"])
-    return f"    Some((nethacked_types::Skill::{var}, {str(o.get('skill_is_ammo', False)).lower()})),\n"
+    return f"    Some((nava_types::Skill::{var}, {str(o.get('skill_is_ammo', False)).lower()})),\n"
 
 
 def item_skill(o):
@@ -506,7 +506,7 @@ def skill_variants(skills):
 
 
 def render_skills(skills, levels, aliases):
-    """C `enum p_skills` and `enum skill_levels` (include/skills.h) for nethacked-types."""
+    """C `enum p_skills` and `enum skill_levels` (include/skills.h) for nava-types."""
     var = skill_variants(skills)
     lv = {x["id"]: LEVEL_VARIANT.get(x["id"], camel_c(x["id"])) for x in levels}
     derive = ("#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]\n"
@@ -585,7 +585,7 @@ def render_u_init(kits, choices, subs, macros, role_skills, skills, levels):
     lv = {x["id"]: LEVEL_VARIANT.get(x["id"], camel_c(x["id"])) for x in levels}
     mac = {m["id"]: m["value"] for m in macros}
     out = HEADER + "//! C's starting inventories and role skill tables (src/u_init.c).\n\n"
-    out += "use crate::items::ItemKindId;\nuse crate::roles::RaceId;\nuse nethacked_types::{ItemClass, Skill, SkillLevel};\n\n"
+    out += "use crate::items::ItemKindId;\nuse crate::roles::RaceId;\nuse nava_types::{ItemClass, Skill, SkillLevel};\n\n"
     out += ("/// C `struct trobj` (src/u_init.c:8-15): one entry of a starting kit.\n"
             "#[derive(Debug, Clone, Copy, PartialEq, Eq)]\npub struct KitItem {\n"
             "    /// C `trotyp`; `None` is C's `UNDEF_TYP`: an object of `trclass` made at random.\n"
@@ -682,7 +682,7 @@ def slice_of(name, doc, ty, items):
 
 
 def render_grammar(g):
-    """C's word lists, for `nethacked-types` (the i18n crate depends on nothing else)."""
+    """C's word lists, for `nava-types` (the i18n crate depends on nothing else)."""
     where = lambda k: g[k][0]["src"]
     out = HEADER + "//! C's word lists of naming and grammar, each named after its C array.\n\n"
     for k in ("special_subjs", "as_is", "already_plural", "ch_k", "no_men", "no_man", "compounds",
@@ -715,7 +715,7 @@ def render_object_tables(t, objs):
     idx = lambda n: f"ObjIdx({index[n]})"
     cls = lambda n: f"ItemClass::{pick(CLASS, n, 'object_tables')}"
     where = lambda k: t[k][0]["src"]
-    out = (HEADER + "use nethacked_types::ItemClass;\n\nuse crate::{ItemKindId, Material, MonsterSpeciesId, ObjIdx};\n\n"
+    out = (HEADER + "use nava_types::ItemClass;\n\nuse crate::{ItemKindId, Material, MonsterSpeciesId, ObjIdx};\n\n"
            "/// C `struct o_range` (objnam.c:3338): a wishable subrange of objects, by `ObjIdx` (C's index minus 18).\n"
            "#[derive(Debug, Clone, Copy, PartialEq, Eq)]\npub struct ORange {\n    /// Name.\n"
            "    pub name: &'static str,\n    /// Object class.\n    pub oclass: ItemClass,\n"
@@ -771,7 +771,7 @@ def render_mflags(flags, mons):
     names = [f["name"] for g in ("m1", "m2", "m3") for f in by[g]]
     if len(names) != len(set(names)):
         die("monster_flags.toml: one flag name in two groups")
-    out = HEADER + "\nuse nethacked_types::MResist;\n\n"
+    out = HEADER + "\nuse nava_types::MResist;\n\n"
     for g in ("m1", "m2", "m3"):
         for f in by[g]:
             out += f"/// C `{g.upper()}_{f['name'].upper()}` ({f['src']}).\npub const {g.upper()}_{f['name'].upper()}: u32 = {f['bit']:#010x};\n"
@@ -806,7 +806,7 @@ def render_mflags(flags, mons):
 
 
 def render_mresist(flags):
-    """C's `MR_*` and `MR2_*` (monflag.h:62-83) as one `u16`, for `nethacked-types` (the arena reads it)."""
+    """C's `MR_*` and `MR2_*` (monflag.h:62-83) as one `u16`, for `nava-types` (the arena reads it)."""
     out = (HEADER + "\nuse serde::{Deserialize, Serialize};\n\n"
            "/// C `mresists` and `mconveys` (`MR_*`, include/monflag.h:62-69), with the individual resistances `MR2_*`\n"
            "/// (:72-78) in the upper byte.\n"
@@ -826,7 +826,7 @@ def render_monster_tables(t, objs, maps):
     where = lambda k: t[k][0]["src"]
     shop = lambda n: ("ShopClass::Random" if n == "random" else "ShopClass::Vegetarian" if n == "vegetarian"
                       else f"ShopClass::Class({cls(n)})")
-    out = (HEADER + "use nethacked_types::ItemClass;\n\nuse crate::symbols::cmap;\nuse crate::{ItemKindId, MonsterSpeciesId};\n\n"
+    out = (HEADER + "use nava_types::ItemClass;\n\nuse crate::symbols::cmap;\nuse crate::{ItemKindId, MonsterSpeciesId};\n\n"
            "/// C `struct throw_and_return_weapon` (include/hack.h:864).\n#[derive(Debug, Clone, Copy, PartialEq, Eq)]\n"
            "pub struct ThrowAndReturn {\n    /// `otyp`.\n    pub otyp: ItemKindId,\n    /// `range`.\n    pub range: i32,\n"
            "    /// `tethered`.\n    pub tethered: bool,\n}\n\n"
@@ -899,7 +899,7 @@ def render_monster_tables(t, objs, maps):
 
 
 def render_circles(c):
-    """C `circle_data[]` and `circle_start[]` (vision.c), for the dungeon crate, which reads no `nethacked-data`."""
+    """C `circle_data[]` and `circle_start[]` (vision.c), for the dungeon crate, which reads no `nava-data`."""
     row = lambda k: [str(r["value"]) for r in c[k]]
     return (HEADER + "\n/// C `circle_data[]` (src/vision.c:27): the limit offsets of one quadrant of each circle, radius 0 to\n"
             "/// `MAX_RADIUS`; a circle of radius r has r + 1 of them; `MAX_RADIUS + 1` ends the table.\n"

@@ -170,7 +170,7 @@ class Hooks(unittest.TestCase):
 
     def stamp(self):
         common = Path(self.git("rev-parse", "--path-format=absolute", "--git-common-dir").stdout.strip())
-        d = common / "nethacked-checked"
+        d = common / "nava-checked"
         d.mkdir(exist_ok=True)
         (d / self.git("rev-parse", "HEAD").stdout.strip()).write_text("now\n")
 
@@ -180,8 +180,8 @@ class Hooks(unittest.TestCase):
             self.git("tag", tag)
             p = self.push(f"refs/tags/{tag}")
             self.assertNotEqual(p.returncode, 0)
-            self.assertIn("NETHACKED_TAG_PUSH=1", p.stderr)
-            self.assertEqual(self.push(f"refs/tags/{tag}", NETHACKED_TAG_PUSH="1").returncode, 0)
+            self.assertIn("NAVA_TAG_PUSH=1", p.stderr)
+            self.assertEqual(self.push(f"refs/tags/{tag}", NAVA_TAG_PUSH="1").returncode, 0)
             self.assertIn(tag, subprocess.run(["git", "-C", str(bare), "tag"], capture_output=True, text=True).stdout)
 
     def test_pre_push_other_tags_pass(self):
@@ -195,14 +195,14 @@ class Hooks(unittest.TestCase):
         p = self.push("feat/x")
         self.assertNotEqual(p.returncode, 0)
         self.assertIn("no stamp", p.stderr)
-        self.assertIn("NETHACKED_PUSH_UNCHECKED=1", p.stderr)
+        self.assertIn("NAVA_PUSH_UNCHECKED=1", p.stderr)
         p = self.push("main")
         self.assertNotEqual(p.returncode, 0)
 
     def test_pre_push_accepts_a_stamped_head_or_the_variable(self):
         self.remote()
         self.git("branch", "feat/x")
-        self.assertEqual(self.push("feat/x", NETHACKED_PUSH_UNCHECKED="1").returncode, 0)
+        self.assertEqual(self.push("feat/x", NAVA_PUSH_UNCHECKED="1").returncode, 0)
         (self.repo / "README.md").write_text("x\n")
         self.commit("more")
         self.assertNotEqual(self.push("main").returncode, 0)

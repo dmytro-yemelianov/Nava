@@ -1,12 +1,12 @@
 // The high-score list and the end of a game. The record file's text lives in
-// localStorage (`nethacked.record`, and one of its own for each ruleset but the original's,
+// localStorage (`nava.record`, and one of its own for each ruleset but the original's,
 // `rules` being the engine's name for it); the engine parses, ranks and writes it,
 // and a missing or garbled record is a fresh one.
 import { wasm, LANG } from './env.js';
 import { writeWithRoom } from './bones.js';
 import { appendXlog } from './xlog.js';
 
-const keyOf = (rules) => (rules ? `nethacked.record.${rules}` : 'nethacked.record');
+const keyOf = (rules) => (rules ? `nava.record.${rules}` : 'nava.record');
 
 export function readRecord(rules = '') {
   try {
@@ -46,7 +46,7 @@ export function setEndContext(session) {
 // C `dumplog`: offered as a file.
 export function downloadDumplog(text, name) {
   const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
-  const a = Object.assign(document.createElement('a'), { href: url, download: `${name || 'nethacked'}.dumplog.txt` });
+  const a = Object.assign(document.createElement('a'), { href: url, download: `${name || 'nava'}.dumplog.txt` });
   a.click();
   URL.revokeObjectURL(url);
 }

@@ -1,4 +1,4 @@
-# NetHackED Rule Packs Guide
+# Nava Rule Packs Guide
 
 Rule packs allow modders, tournament organizers, and researchers to modify game data—such as monster stats and attacks, item attributes and costs, and role starting inventories—without recompiling the engine or breaking replay determinism.
 
@@ -14,7 +14,7 @@ Packs can:
 - **Provide localized names** for new entities in supported languages (English and Ukrainian).
 
 Packs **cannot**:
-- Introduce arbitrary code execution. NetHackED rule packs are pure data (declarative TOML or JSON).
+- Introduce arbitrary code execution. Nava rule packs are pure data (declarative TOML or JSON).
 - Break replay determinism. Given the same ruleset and seed, simulation execution is 100% reproducible bit-for-bit across platforms.
 - Add new roles or attack types in P1 (roles may only be patched; new roles arrive in P2).
 
@@ -42,7 +42,7 @@ id = "hard-mode"
 name = "Hard Mode"
 version = "0.1.0"
 base = "vanilla"
-description = "A harder NetHackED challenge pack with buffed jackals and a new dire jackal"
+description = "A harder Nava challenge pack with buffed jackals and a new dire jackal"
 ```
 > [!NOTE]
 > In Phase 1, `base` must be `"vanilla"`. Deriving from other packs is reserved for future extensions.
@@ -210,7 +210,7 @@ timeout_at_start = 600
 
 The calculators of the handbook show the original's rules, not a pack's.
 
-A game under a pack keeps bones, a record of scores, `xlogfile` and end files of its own, apart from the original's: in the data folder `scores/<pack>-<hash>/`, on the page in keys of their own. `nethacked --pack <pack> -s` lists such a record. The `--pack` stands before `-s`.
+A game under a pack keeps bones, a record of scores, `xlogfile` and end files of its own, apart from the original's: in the data folder `scores/<pack>-<hash>/`, on the page in keys of their own. `nava --pack <pack> -s` lists such a record. The `--pack` stands before `-s`.
 
 | Name | The original's | What it is |
 |---|---|---|
@@ -268,7 +268,7 @@ They are in `packs/examples`, on the start screen of the page and in the archive
 
 ## Validation Rules
 
-When a pack is validated (`nethacked-pack validate`) or built (`nethacked-pack build`), the engine verifies:
+When a pack is validated (`nava-pack validate`) or built (`nava-pack build`), the engine verifies:
 1. **Unique Names**: Monster and item names must be unique within their catalogs.
 2. **Target Existence**: Patches and removals must reference existing entities.
 3. **Engine-Required Invariants**: Engine-required monsters (`shopkeeper`, `priest`, quest leaders/guardians/nemeses) and engine-required items (`amulet of yendor`, quest artifacts) cannot be removed.
@@ -293,7 +293,7 @@ When a pack is validated (`nethacked-pack validate`) or built (`nethacked-pack b
 
 While pack authors edit human-readable TOML directories, packs can be compiled into `.nhpack` files:
 ```bash
-cargo run -p nethacked-pack -- build packs/examples/hard-mode -o hard-mode.nhpack
+cargo run -p nava-pack -- build packs/examples/hard-mode -o hard-mode.nhpack
 ```
 
 An `.nhpack` file is a deterministic, canonical JSON file containing:
@@ -306,58 +306,58 @@ If an `.nhpack` file is tampered with or corrupted, `load_nhpack` detects the ha
 
 ---
 
-## `nethacked-pack` CLI Reference
+## `nava-pack` CLI Reference
 
-The workspace includes a command-line tool `nethacked-pack`:
+The workspace includes a command-line tool `nava-pack`:
 
 ### `new`
 Scaffold a new rule pack directory with commented template files:
 ```bash
-cargo run -p nethacked-pack -- new packs/my-pack --id my-pack --name "My Pack"
+cargo run -p nava-pack -- new packs/my-pack --id my-pack --name "My Pack"
 ```
 
 ### `validate`
 Check a pack directory or `.nhpack` file for syntax errors, missing fields, range violations, or broken references:
 ```bash
-cargo run -p nethacked-pack -- validate packs/examples/hard-mode
+cargo run -p nava-pack -- validate packs/examples/hard-mode
 ```
 
 ### `build`
 Compile and validate a pack directory into a distribution `.nhpack` file and print its SHA-256 hash:
 ```bash
-cargo run -p nethacked-pack -- build packs/examples/hard-mode -o hard-mode.nhpack
+cargo run -p nava-pack -- build packs/examples/hard-mode -o hard-mode.nhpack
 ```
 
 ### `diff`
 Display deterministic, field-by-field differences between two rulesets (supports `vanilla`, directory, or `.nhpack`):
 ```bash
-cargo run -p nethacked-pack -- diff vanilla hard-mode.nhpack
+cargo run -p nava-pack -- diff vanilla hard-mode.nhpack
 ```
 
 ### `export-vanilla`
 Export the built-in vanilla ruleset as a clean directory of TOML files:
 ```bash
-cargo run -p nethacked-pack -- export-vanilla packs/vanilla-exported
+cargo run -p nava-pack -- export-vanilla packs/vanilla-exported
 ```
 
 ### `schema`
 Generate JSON Schema files (`pack.schema.json`, `monsters.schema.json`, `items.schema.json`, `roles.schema.json`, `mechanics.schema.json`) for IDE auto-completion and linting:
 ```bash
-cargo run -p nethacked-pack -- schema -o schemas/
+cargo run -p nava-pack -- schema -o schemas/
 ```
 
 ### `simulate`
 Run autonomous agent simulations across roles and seeds to stress-test game balance and check for panics or crashes:
 ```bash
-cargo run -p nethacked-pack -- simulate hard-mode.nhpack --seeds 5 --turns 500
+cargo run -p nava-pack -- simulate hard-mode.nhpack --seeds 5 --turns 500
 ```
 
 ### `install`, `list`, `info`
-Install packs into a local packs directory (`$NETHACKED_PACKS_DIR`, else `~/.nethacked/packs`, on Windows `%LOCALAPPDATA%\nethacked\packs`) so tools can refer to them by id:
+Install packs into a local packs directory (`$NAVA_PACKS_DIR`, else `~/.nava/packs`, on Windows `%LOCALAPPDATA%\nava\packs`) so tools can refer to them by id:
 ```bash
-cargo run -p nethacked-pack -- install packs/examples/hard-mode   # validates, builds, copies <id>-<version>.nhpack
-cargo run -p nethacked-pack -- list                               # id, version, hash, path
-cargo run -p nethacked-pack -- info hard-mode                     # manifest, hash, counts, diff size vs vanilla
+cargo run -p nava-pack -- install packs/examples/hard-mode   # validates, builds, copies <id>-<version>.nhpack
+cargo run -p nava-pack -- list                               # id, version, hash, path
+cargo run -p nava-pack -- info hard-mode                     # manifest, hash, counts, diff size vs vanilla
 ```
 `install` refuses to overwrite an installed pack that has the same id and version but a different hash, unless you pass `--force`. Pack `id` and `version` must be safe slugs (`[A-Za-z0-9][A-Za-z0-9._-]*` and `[A-Za-z0-9][A-Za-z0-9.+-]*`), because they become file names.
 
@@ -365,14 +365,14 @@ cargo run -p nethacked-pack -- info hard-mode                     # manifest, ha
 
 ## Rule Packs in the Browser
 
-The game's page has a pack manager, linked under the game as **Rule packs**: [`packs.html`](https://nethacked.yemelianov.dev/packs.html) (the developer web client has [the same](https://dmytro-yemelianov.github.io/NetHackED/packs.html)). It runs the same Rust pack library compiled to WebAssembly, so a pack it builds is byte-identical to the CLI's. The page speaks English and, with `?lang=uk` (the link from the Ukrainian game has it), Ukrainian; what is written in a pack's files, such as the names of its entries and fields, is English in both. It can:
+The game's page has a pack manager, linked under the game as **Rule packs**: [`packs.html`](https://nava.yemelianov.dev/packs.html) (the developer web client has [the same](https://dmytro-yemelianov.github.io/Nava/packs.html)). It runs the same Rust pack library compiled to WebAssembly, so a pack it builds is byte-identical to the CLI's. The page speaks English and, with `?lang=uk` (the link from the Ukrainian game has it), Ukrainian; what is written in a pack's files, such as the names of its entries and fields, is English in both. It can:
 - load vanilla, the bundled example packs, or your own uploads (`.nhpack`, pack `.toml` files, or a pack folder);
 - show monsters, items and roles, validation diagnostics, and a field-level diff against vanilla;
 - edit patches in a form (typed from the pack JSON schemas) or as raw TOML; the form `mechanics` lists every number and switch with the original's value beside it, and writes only what differs. The pack is rebuilt live; then save it or download the `.nhpack`.
 
 ![Pack manager: Hard Mode vs vanilla](images/pack-manager-diff.png)
 
-To play on a pack in the browser, use **Play with this pack** in the manager, or `+` on the start screen: it goes through the original's rules, the bundled packs and your own (of each id the one saved last). The URL names one too: `https://nethacked.yemelianov.dev/?pack=hard-mode`.
+To play on a pack in the browser, use **Play with this pack** in the manager, or `+` on the start screen: it goes through the original's rules, the bundled packs and your own (of each id the one saved last). The URL names one too: `https://nava.yemelianov.dev/?pack=hard-mode`.
 
 A saved game of a pack is continued with that pack, whatever `?pack=` says: the page looks for it among the bundled and the stored packs. When it is not there, the page says which pack and version the save needs and keeps the save.
 
@@ -380,17 +380,17 @@ A saved game of a pack is continued with that pack, whatever `?pack=` says: the 
 
 ## Using Rule Packs in the TUI
 
-To launch the NetHackED Terminal User Interface with a rule pack:
+To launch the Nava Terminal User Interface with a rule pack:
 
 ```bash
 # Using a compiled .nhpack file
-cargo run --bin nethacked -- --pack hard-mode.nhpack
+cargo run --bin nava -- --pack hard-mode.nhpack
 
 # Using a pack directory directly
-cargo run --bin nethacked -- --pack packs/examples/hard-mode
+cargo run --bin nava -- --pack packs/examples/hard-mode
 
 # Using an installed pack by id (highest installed version wins)
-cargo run --bin nethacked -- --pack hard-mode
+cargo run --bin nava -- --pack hard-mode
 ```
 
 When a custom pack is active, its name is displayed in the bottom status line:
@@ -402,7 +402,7 @@ Hero:Neu Dlvl:1  $:0  HP:12(12) Pw:1(1) AC:10  T:1    Wield:none [Hard Mode]
 
 ## Save File Compatibility & Determinism
 
-Every NetHackED save file records a `ruleset_ref` containing:
+Every Nava save file records a `ruleset_ref` containing:
 - `id`: The pack identifier.
 - `version`: The pack version string.
 - `hash`: The cryptographic SHA-256 ruleset hash (or `"vanilla"` for vanilla).

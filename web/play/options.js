@@ -2,7 +2,7 @@
 // page draws itself. The session holds their values; the page holds the text.
 import { state } from './state.js';
 
-const KEY = 'nethacked.options';
+const KEY = 'nava.options';
 
 export function storedOptions() {
   try { return localStorage.getItem(KEY) || ''; } catch { return ''; }

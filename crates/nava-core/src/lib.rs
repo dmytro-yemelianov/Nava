@@ -1,0 +1,103 @@
+//! Nava Core: Safe, modular, deterministic implementation of NetHack mechanics.
+//!
+//! Formally defined and verified in Lean 4 (`NetMechanics`).
+
+pub mod ac;
+pub mod artifacts_wands;
+pub mod ast;
+pub mod buc;
+pub mod combat;
+pub mod conducts;
+pub mod corpse_timeout;
+pub mod dungeon_stack;
+pub mod enchantment;
+pub mod endgame;
+pub mod energy;
+pub mod engraving;
+pub mod grid;
+pub mod inventory;
+pub mod inventory_interaction;
+pub mod item_init;
+pub mod lighting;
+pub mod mines;
+pub mod monster_abilities;
+pub mod nutrition;
+pub mod pathfinding;
+pub mod peace;
+pub mod pet;
+pub mod pet_coop;
+pub mod polymorph;
+pub mod quest;
+pub mod ranged;
+pub mod raycast;
+pub mod religion;
+pub mod tournament;
+pub mod vertical;
+
+pub use ac::{arm_bonus, armor_base_ac, armor_slot, find_ac, ArmorSlot, AC_MAX};
+pub use artifacts_wands::{recharge_wand, zap_wand};
+pub use ast::{ActionAst, Direction, EffectAst, GoldUse, Reply, RunMode, WorldState};
+pub use buc::{uncurse, Buc};
+pub use combat::{
+    ac_value, attack_hits, calculate_damage, dmgval, hero_damage_after_ac, is_melee_attack,
+    luck_to_hit_bonus, mattacku_die, melee_damage, mhitm_to_hit, monster_attack_damage,
+    monster_attack_hits, monster_hit_damage, monster_to_hit_value, resisted, resolve_melee_attack,
+    to_hit_value, weapon_damage_die, zap_hit, AttackResult, Combatant,
+};
+pub use dungeon_stack::DungeonDepth;
+pub use enchantment::{apply_erosion, MAX_EROSION};
+pub use endgame::{destroy_drawbridge, toggle_drawbridge};
+pub use energy::{SchedulerState, StepAction, NORMAL_SPEED};
+pub use engraving::{is_elbereth_ward_active, onscary_exempt, Engraving, EngravingMedium};
+pub use grid::{Alignment, Coord, DoorState, Tile, COLNO, ROWNO};
+pub use inventory::{
+    calculate_encumbrance, encumbrance_tier, form_weight_cap, mbag_explodes, weight_cap,
+    BagCheckItem, BagCheckKind, EncumbranceTier, Item, ItemKind,
+};
+pub use inventory_interaction::{
+    buy_factor, buy_price, dilute_potion, dunce_or_tourist_surcharge, oid_price_adjustment,
+    reverse_price_id, sell_factor, sell_price, shk_sell_lowball, DilutionState,
+};
+pub use lighting::{
+    tick_light_fuel, LightSource, CANDLE_RADIUS, DEFAULT_LAMP_FUEL, LANTERN_RADIUS, OIL_LAMP_RADIUS,
+};
+pub use mines::{
+    clamp_luck, luck_decay_period, priest_donation_outcome, priest_donation_quan,
+    priest_suggested_donation, priest_uncurse, protection_purchase_count, protection_purchase_step,
+    protection_step_roll_bound, step_luck_decay, DonationOutcome, MAX_DIVINE_PROTECTION,
+    PROTECTION_SOFT_CAP,
+};
+pub use monster_abilities::{calculate_summon_count, resolve_breath_damage, resolve_gaze};
+pub use nava_types::{
+    BranchId, BreathType, Deity, DrawbridgeState, DrawbridgeTransition, EndgamePlane, GazeEffect,
+    GazeType, Intrinsics, MonsterAbility, MonsterSpell, Pantheon, RechargeResult, WandCharges,
+};
+pub use nutrition::{hunger_of_nutrition, hunger_tier, metabolic_tick, HungerState};
+pub use pathfinding::MetricState;
+pub use peace::{
+    adjalign, alignlim, calculate_malign, peace_decision, peace_minded, PeaceDecision,
+    PeaceMindedInput, A_NONE,
+};
+pub use pet::{feed_pet, interact_with_occupant, swap_displacement, HeroInteraction};
+pub use pet_coop::{
+    choose_pet_goal, pet_tile_steppable, promote_pet, PetFamily, PetGoal, PetSpeciesTier,
+};
+pub use polymorph::{FormStats, PolyEntity};
+pub use quest::{
+    attack_nemesis, consult_leader, get_role_quest_config, get_role_quest_config_or_default,
+    is_hero_eligible_for_quest, nemesis_dies, pick_up_quest_artifact, quest_progress_rank,
+    return_to_leader_with_artifact, ArtifactLocation, HeroQuestEligibility, QuestProgress,
+    QuestState, RoleQuestConfig, QUEST_MIN_ALIGNMENT, QUEST_MIN_LEVEL,
+};
+pub use raycast::{reflect, step_ray, BeamRay, StepResult, SurfaceOrientation, Velocity};
+pub use religion::tick_prayer_timeout;
+pub use tournament::{
+    calculate_tournament_score, decide_tactical_action, is_hp_critical, TacticalAction,
+    TacticalContext,
+};
+
+pub mod afflictions;
+pub mod marker;
+pub mod polypile;
+pub mod skills;
+pub use marker::*;

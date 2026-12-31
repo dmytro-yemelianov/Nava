@@ -58,9 +58,9 @@ jobs:
       - name: No shipped build turns the replay's feature on
         run: |
           set -eo pipefail
-          for packages in "" "-p nethacked-tui -p nethacked-wasm -p nethacked-mcp"; do
-            tree="$(cargo tree --offline --locked -e features,no-dev -i nethacked-sim $packages)"
-            if grep -F 'nethacked-sim feature "oracle"' <<<"$tree"; then
+          for packages in "" "-p nava-tui -p nava-wasm -p nava-mcp"; do
+            tree="$(cargo tree --offline --locked -e features,no-dev -i nava-sim $packages)"
+            if grep -F 'nava-sim feature "oracle"' <<<"$tree"; then
               echo "the feature oracle is on in the build of: ${packages:-the default members}"
               exit 1
             fi
@@ -69,10 +69,10 @@ jobs:
       - name: No shipped build reaches the agent's world
         run: |
           set -eo pipefail
-          packages="-p nethacked-agent -p nethacked-tui -p nethacked-wasm -p nethacked-pack -p nethacked-mcp"
+          packages="-p nava-agent -p nava-tui -p nava-wasm -p nava-pack -p nava-mcp"
           cargo check --locked $packages --lib --bins
-          tree="$(cargo tree --offline --locked -e features,no-dev -i nethacked-agent $packages)"
-          if grep -F 'nethacked-agent feature "staging"' <<<"$tree"; then
+          tree="$(cargo tree --offline --locked -e features,no-dev -i nava-agent $packages)"
+          if grep -F 'nava-agent feature "staging"' <<<"$tree"; then
             echo "the feature staging is on in a shipped build"
             exit 1
           fi
@@ -87,10 +87,10 @@ jobs:
       - run: cargo test --workspace --locked --no-fail-fast
       - name: Validate, build and simulate example rule pack
         run: |
-          for pack in packs/examples/*/; do cargo run -p nethacked-pack --locked -- validate "$pack"; done
-          cargo run -p nethacked-pack --locked -- build packs/examples/hard-mode -o hard-mode.nhpack
-          cargo run -p nethacked-pack --locked -- validate hard-mode.nhpack
-          cargo run -p nethacked-pack --locked -- simulate hard-mode.nhpack --seeds 2 --turns 200
+          for pack in packs/examples/*/; do cargo run -p nava-pack --locked -- validate "$pack"; done
+          cargo run -p nava-pack --locked -- build packs/examples/hard-mode -o hard-mode.nhpack
+          cargo run -p nava-pack --locked -- validate hard-mode.nhpack
+          cargo run -p nava-pack --locked -- simulate hard-mode.nhpack --seeds 2 --turns 200
           rm hard-mode.nhpack
 
   wasm:
@@ -102,7 +102,7 @@ jobs:
         with:
           targets: wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@v2
-      - run: cargo build -p nethacked-wasm --target wasm32-unknown-unknown --locked
+      - run: cargo build -p nava-wasm --target wasm32-unknown-unknown --locked
 
   docs:
     name: doc links

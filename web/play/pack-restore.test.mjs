@@ -27,7 +27,7 @@ globalThis.localStorage = Object.create(Object.defineProperties({}, {
   setItem: { value(k, v) { this[k] = String(v); } },
   removeItem: { value(k) { delete this[k]; } },
 }));
-localStorage.setItem('nethacked.name', 'Tester');
+localStorage.setItem('nava.name', 'Tester');
 const keydown = [];
 globalThis.window.addEventListener = (type, run) => type === 'keydown' && keydown.push(run);
 globalThis.fakeTerm.focus = () => {};

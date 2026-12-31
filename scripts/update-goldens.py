@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rewrite the golden fingerprints of crates/nethacked-agent/tests/golden_determinism.rs.
+"""Rewrite the golden fingerprints of crates/nava-agent/tests/golden_determinism.rs.
 
   update-goldens.py            run the test, rewrite EXPECTED_RUNS / EXPECTED_LOGS / EXPECTED_COMBAT
   update-goldens.py --check    only report what would change (exit 1 if anything would)
@@ -16,8 +16,8 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-TEST_FILE = "crates/nethacked-agent/tests/golden_determinism.rs"
-CMD = ["cargo", "test", "-p", "nethacked-agent", "--test", "golden_determinism", "--locked"]
+TEST_FILE = "crates/nava-agent/tests/golden_determinism.rs"
+CMD = ["cargo", "test", "-p", "nava-agent", "--test", "golden_determinism", "--locked"]
 FAMILIES = {  # const -> (test name, short family name)
     "EXPECTED_RUNS": ("golden_vanilla_runs_are_unchanged", "runs"),
     "EXPECTED_LOGS": ("golden_vanilla_event_logs_are_unchanged", "logs"),

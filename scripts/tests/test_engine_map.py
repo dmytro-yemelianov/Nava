@@ -64,9 +64,9 @@ class RealTree(unittest.TestCase):
         cls.text = run("--functions", "find_ac,setworn,use_skill")
 
     def test_counterparts(self):
-        for name, path, fn in (("find_ac", "crates/nethacked-sim/src/worn/ac.rs", "find_ac"),
-                               ("setworn", "crates/nethacked-sim/src/worn/access.rs", "setworn"),
-                               ("use_skill", "crates/nethacked-sim/src/skills/mod.rs", "use_skill")):
+        for name, path, fn in (("find_ac", "crates/nava-sim/src/worn/ac.rs", "find_ac"),
+                               ("setworn", "crates/nava-sim/src/worn/access.rs", "setworn"),
+                               ("use_skill", "crates/nava-sim/src/skills/mod.rs", "use_skill")):
             sec = section(self.text, name)
             self.assertRegex(sec, rf"`{re.escape(path)}:[\d,]+` fn `{fn}`", name)
 
@@ -298,7 +298,7 @@ class Callees(unittest.TestCase):
         (r / "NetHack-5.0.1/src/u.c").write_text((r / "NetHack-5.0.1/src/u.c").read_text()
                                                  + c_fn("ordered_fn") + c_fn("orderer", "ordered_fn()"))
         for rel, text in (("crates/x/src/a.rs", "// C: u.c ordered_fn\nfn zz_other() {}\n"),
-                          ("crates/nethacked-sim/src/b.rs", "// C: u.c ordered_fn\nfn sim_user() {}\n"),
+                          ("crates/nava-sim/src/b.rs", "// C: u.c ordered_fn\nfn sim_user() {}\n"),
                           ("crates/y/src/c.rs", "pub fn ordered_fn() {}\n"),
                           ("crates/x/tests/t.rs", "// C: u.c ordered_fn\nfn a_test() {}\n")):
             (r / rel).parent.mkdir(parents=True, exist_ok=True)

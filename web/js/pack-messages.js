@@ -1,5 +1,5 @@
 // What the validator and the readers of a pack say, in the language of the page. The engine says
-// it in English (crates/nethacked-pack); a sentence without a rule here stays as it is.
+// it in English (crates/nava-pack); a sentence without a rule here stays as it is.
 // pack-messages.test.mjs holds the rules to the sources.
 import { LANG } from './pack-strings.js';
 

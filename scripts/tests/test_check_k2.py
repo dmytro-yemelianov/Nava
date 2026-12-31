@@ -74,30 +74,30 @@ class Hear(Tree):
     I18N = 'pub fn faint(l: Locale) -> &\'static str { match l { Locale::En => "You hear a faint noise.", _ => "x" } }\n'
 
     def test_passing(self):
-        self.put("crates/nethacked-i18n/src/a.rs", self.I18N)
-        self.put("crates/nethacked-sim/src/b.rs", "fn ok(&self) { if !self.options.acoustics || self.deaf() && !self.unaware() { return; } Messages::faint(l); }\nfn ok2(&self) { self.you_hear(); Messages::faint(l); }\n")
+        self.put("crates/nava-i18n/src/a.rs", self.I18N)
+        self.put("crates/nava-sim/src/b.rs", "fn ok(&self) { if !self.options.acoustics || self.deaf() && !self.unaware() { return; } Messages::faint(l); }\nfn ok2(&self) { self.you_hear(); Messages::faint(l); }\n")
         self.assertEqual(load("check-hear-lines").find(self.root), [])
 
     def test_the_option_acoustics_is_asked(self):
-        self.put("crates/nethacked-i18n/src/a.rs", self.I18N)
-        self.put("crates/nethacked-sim/src/b.rs", "fn bad(&self) { if self.deaf() && !self.unaware() { return; } Messages::faint(l); }\n")
-        self.assertEqual(load("check-hear-lines").find(self.root), [("crates/nethacked-sim/src/b.rs", 1, "bad", "faint")])
+        self.put("crates/nava-i18n/src/a.rs", self.I18N)
+        self.put("crates/nava-sim/src/b.rs", "fn bad(&self) { if self.deaf() && !self.unaware() { return; } Messages::faint(l); }\n")
+        self.assertEqual(load("check-hear-lines").find(self.root), [("crates/nava-sim/src/b.rs", 1, "bad", "faint")])
 
     def test_the_hearing_argument(self):
-        self.put("crates/nethacked-i18n/src/a.rs", "pub fn faint(how: Hearing, l: Locale) -> String { let you = Messages::you_hear(how, l); format!(\"{you} a noise.\") }\n")
-        self.put("crates/nethacked-sim/src/b.rs", "fn ok(&self) { if self.options.acoustics && !self.deaf() { Messages::faint(self.hearing(), l); } }\nfn bad(&self) { if self.options.acoustics && !self.deaf() { Messages::faint(Hearing::Plainly, l); } }\n")
-        self.assertEqual(load("check-hear-lines").find(self.root), [("crates/nethacked-sim/src/b.rs", 2, "bad", "faint")])
+        self.put("crates/nava-i18n/src/a.rs", "pub fn faint(how: Hearing, l: Locale) -> String { let you = Messages::you_hear(how, l); format!(\"{you} a noise.\") }\n")
+        self.put("crates/nava-sim/src/b.rs", "fn ok(&self) { if self.options.acoustics && !self.deaf() { Messages::faint(self.hearing(), l); } }\nfn bad(&self) { if self.options.acoustics && !self.deaf() { Messages::faint(Hearing::Plainly, l); } }\n")
+        self.assertEqual(load("check-hear-lines").find(self.root), [("crates/nava-sim/src/b.rs", 2, "bad", "faint")])
 
     def test_failing(self):
-        self.put("crates/nethacked-i18n/src/a.rs", self.I18N)
-        self.put("crates/nethacked-sim/src/b.rs", "fn bad(&self) { Messages::faint(l); }\n")
-        self.assertEqual(load("check-hear-lines").find(self.root), [("crates/nethacked-sim/src/b.rs", 1, "bad", "faint")])
+        self.put("crates/nava-i18n/src/a.rs", self.I18N)
+        self.put("crates/nava-sim/src/b.rs", "fn bad(&self) { Messages::faint(l); }\n")
+        self.assertEqual(load("check-hear-lines").find(self.root), [("crates/nava-sim/src/b.rs", 1, "bad", "faint")])
 
 
     def test_failing_one_hear_arm_among_others(self):  # GR12-13
-        self.put("crates/nethacked-i18n/src/a.rs", 'pub fn mixed(w: u8) -> &\'static str { match w { 0 => "You chuckle.", _ => "You hear laughter." } }\n')
-        self.put("crates/nethacked-sim/src/b.rs", "fn bad(&self) { Messages::mixed(1); }\n")
-        self.assertEqual(load("check-hear-lines").find(self.root), [("crates/nethacked-sim/src/b.rs", 1, "bad", "mixed")])
+        self.put("crates/nava-i18n/src/a.rs", 'pub fn mixed(w: u8) -> &\'static str { match w { 0 => "You chuckle.", _ => "You hear laughter." } }\n')
+        self.put("crates/nava-sim/src/b.rs", "fn bad(&self) { Messages::mixed(1); }\n")
+        self.assertEqual(load("check-hear-lines").find(self.root), [("crates/nava-sim/src/b.rs", 1, "bad", "mixed")])
 
 
 class Fields(Tree):
@@ -107,10 +107,10 @@ class Fields(Tree):
     def build(self, hero_rs, mon_rs):
         self.put("docs/superpowers/plans/2026-12-19-m5b-x.md", "### Task S9: r\n")
         self.put("scripts/oracle/oraclestate.h", self.H + self.M)
-        self.put("crates/nethacked-replay/src/hero.rs", hero_rs)
-        self.put("crates/nethacked-replay/src/hero_state.rs", 'const HELD: [&str; 1] = [\n    "multi_reason",\n];\n')
-        self.put("crates/nethacked-replay/src/mon_fields.rs", mon_rs)
-        self.put("crates/nethacked-replay/src/shop_state.rs", 'const NUMS3: [(&str, Get, Set); 0] = [\n];\nconst ROOM_LISTS: [&str; 0] = [];\n')
+        self.put("crates/nava-replay/src/hero.rs", hero_rs)
+        self.put("crates/nava-replay/src/hero_state.rs", 'const HELD: [&str; 1] = [\n    "multi_reason",\n];\n')
+        self.put("crates/nava-replay/src/mon_fields.rs", mon_rs)
+        self.put("crates/nava-replay/src/shop_state.rs", 'const NUMS3: [(&str, Get, Set); 0] = [\n];\nconst ROOM_LISTS: [&str; 0] = [];\n')
         return [(a, b) for a, b, _ in load("check-oracle-fields").find(self.root)]
 
     NUMS = 'const NUMS: [(&str, Get, Set); 2] = [\n    ("x", a, b),\n    ("multi", a, b),\n];\nconst NUMS2: [(&str, Get, Set); 1] = [\n    ("ulevel", a, b),\n];\n'

@@ -19,4 +19,4 @@ Use one directive per entry:
 - Always strictly maintain the Rule Packs P1 constraints and verify with golden determinism tests (`EXPECTED_RUNS`, `EXPECTED_LOGS`, and bestiary combat).
 
 <!-- observed: 2026-10-04 | status: active -->
-- Prefer using NeMo Agent Toolkit (`nat`) workflows and domain tools (`nethacked_cargo_runner`, `nethacked_golden_verifier`, `nethacked_rulepacks_auditor`) for verification, invariant auditing, and reviews.
+- Prefer using NeMo Agent Toolkit (`nat`) workflows and domain tools (`nava_cargo_runner`, `nava_golden_verifier`, `nava_rulepacks_auditor`) for verification, invariant auditing, and reviews.

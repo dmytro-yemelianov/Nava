@@ -19,7 +19,7 @@ For each C function, in markdown:
   5. the C globals and macros it uses that scripts/plan/c_rust_map.toml maps, with the engine
      expression, and the ones it does not map, each with the engine items of the same name up to
      case and underscores (`by name`: a place to look, not a mapping);
-  6. its messages (logic-messages.tsv) and where crates/nethacked-i18n has that exact text;
+  6. its messages (logic-messages.tsv) and where crates/nava-i18n has that exact text;
   7. C definitions: the `#define` (with continuation lines) of every macro of include/*.h the
      function uses, and the declaration of every `u.`/`gy.`/`svc.` field, with file:line
      (at most 6 lines each).
@@ -51,7 +51,7 @@ import nhversion as nhv  # noqa: E402  (the one place that names the C version)
 DEFAULT_PLAN = "docs/superpowers/plans/2026-12-11-m3-equipment.md"
 CALLER_CAP = 15
 ATOM_CAP = 40
-I18N = "crates/nethacked-i18n"
+I18N = "crates/nava-i18n"
 I18N_SUFFIXES = {".rs", ".json", ".tsv", ".toml", ".inc", ".md"}
 FN_RE = re.compile(r"^(\s*)(?:(?:pub(?:\([^)]*\))?|const|async|unsafe|extern\s+\"[^\"]*\")\s+)*fn\s+(\w+)")
 CHAIN_RE = re.compile(r"(&\s*)?([A-Za-z_]\w*)((?:\s*(?:\.|->)\s*[A-Za-z_]\w*)*)(\s*[(\[])?")
@@ -399,7 +399,7 @@ class EngineMap:
 
     def rust_of(self, name, recs):
         """The engine counterpart of C `name` as text, at most BY_NAME_CAP places: a Rust fn of that name first
-        (cited, or found `by name`), then other places of crates/nethacked-sim, then other crates, tests last;
+        (cited, or found `by name`), then other places of crates/nava-sim, then other crates, tests last;
         a place outside a fn after the ones inside."""
         cites = self.engine.cites(recs) if recs else self.engine.cites_by_name(name)
         places = {}  # (path, fn) -> (path, line, fn, test, by name)
@@ -407,7 +407,7 @@ class EngineMap:
             places.setdefault((p, self.engine.enclosing(p, ln)), (p, ln, self.engine.enclosing(p, ln), t, False))
         for t, p, ln, _, n in self.engine.places(name, {"fn"}):
             places.setdefault((p, n), (p, ln, n, t, True))
-        tier = lambda e: 0 if e[2] == name else 1 if e[0].startswith("crates/nethacked-sim/") else 2  # noqa: E731
+        tier = lambda e: 0 if e[2] == name else 1 if e[0].startswith("crates/nava-sim/") else 2  # noqa: E731
         ordered = sorted(places.values(), key=lambda e: (e[3], e[2] is None, tier(e), e[0], e[1]))
         if not ordered:
             return "none"

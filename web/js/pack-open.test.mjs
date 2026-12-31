@@ -2,10 +2,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import init, * as wasm from '../pkg/nethacked_wasm.js';
+import init, * as wasm from '../pkg/nava_wasm.js';
 import { openSelection, refusedHtml } from './pack-open.js';
 
-await init({ module_or_path: readFileSync(new URL('../pkg/nethacked_wasm_bg.wasm', import.meta.url)) });
+await init({ module_or_path: readFileSync(new URL('../pkg/nava_wasm_bg.wasm', import.meta.url)) });
 
 const sources = { 'pack.toml': 'id = "old"\nname = "Old"\nversion = "0.1.0"\nbase = "vanilla"\ndescription = ""\n' };
 const build = (files) => wasm.WasmPack.fromFiles(JSON.stringify(files));

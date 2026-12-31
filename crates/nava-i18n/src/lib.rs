@@ -1,0 +1,1289 @@
+//! Complete Internationalization (i18n) Engine for Nava.
+//!
+//! Provides first-class English (canonical NetHack) and Ukrainian (uk-UA)
+//! localized ontologies, UI strings, message formatters, and status descriptions.
+
+mod agreement;
+pub mod body_parts;
+mod bones_lines;
+mod chooser_lines;
+mod chronicle;
+mod commands;
+mod counts;
+pub mod declension;
+pub(crate) use declension::{acc, dat, gendered, gnt, ins, loc_, many, yours_gnt, yours_ins};
+pub use item_names::t_item;
+mod deeds;
+mod discoveries;
+mod ending;
+mod endpages;
+mod enlightenment; // the page of ^X and of the end (M8a E1)
+mod equipment;
+mod gait;
+mod getobj_menu;
+pub mod grammar;
+pub mod handbook;
+mod hero;
+mod identifying;
+pub mod imagined;
+mod invent;
+mod item_deeds; // the menu of what to do with an object (M8b I2)
+mod item_names;
+mod monmove;
+pub mod monnam;
+mod monster_lines;
+mod moon;
+pub mod naming;
+mod pack_lines; // `$`, `#wipe`, belongings, the prefix `m` (M8b I2)
+pub use getobj_menu::HandState;
+pub use naming::NameWhat;
+pub use religion::glow::{AltarWater, GlowingRing, HeroGlow};
+pub use religion::offering::{OfferLine, Rite, Turning};
+pub use religion::prayer::{Contentment, PrayerLine, ProgressGift};
+pub use religion::wrath::{EngulferStruck, WrathLine};
+pub mod objnam;
+mod pager;
+pub mod quest;
+pub mod reading; // a typed Ukrainian name as C's English
+mod religion;
+pub mod role_choice;
+pub mod stairs;
+mod standing;
+mod status;
+mod weapon_prompts;
+mod weapons;
+mod wish;
+pub mod words;
+mod worn_menus;
+
+pub use commands::Beneath;
+pub use counts::{currency, hallucinated_currency, CURRENCIES};
+pub use deeds::{Achieved, Deed};
+pub use discoveries::{
+    Amnesia, ArmorGlow, BallOops, BallPlace, BallSight, BrowseGoal, Coating, CrystalBallLine,
+    DiscoClass, FoodSense, GlowColor, GoldLack, HandGlow, LevelDistance, QuaffLine, RechargeGlow,
+    Unreadable,
+};
+pub use ending::ordin;
+pub use enlightenment::{
+    counted, elapsed_time, enlightenment_plain, enlightenment_uk, enlightenment_word, n_times,
+    Phrase,
+};
+pub use equipment::FormRefusal; // what a form cannot wear (M7c Y2)
+pub use equipment::QuantumCat;
+pub(crate) use equipment::{surface_onto_uk, surface_uk};
+pub use equipment::{CannotKick, Evasion, KickLine, WoundedLeg};
+pub use equipment::{
+    CannotLoot, Fixture, HornGift, LiftFrom, LootRow, LootWhat, SpillEnd, Spillage,
+};
+pub use equipment::{LootAt, LootBack}; // #loot towards a direction
+pub use gait::Gait;
+pub use hero::{
+    ArtiBlow, BallLine, Brand, Candles, CantSetTrap, ChangeLine, Conveyed, DeadInside, DebugLine,
+    DropsFrom, EggBlow, Eyewear, FigurineLine, FigurineSet, FoodToolLine, FormLine, GlobLine,
+    Glowing, HatchedFrom, Hides, HolyDrink, InvokeLine, LightAt, MarkedLine, MbVerb, MealLine,
+    MealRisk, Nausea, NoSuchClass, PulledOutOf, Pushed, Sailor, Seared, Splash, StairPassage,
+    StickyEscape, Streak, Taste, TinLine, TinMeat, ToolLine, TrapWork, VomitLine, WontBeHeld,
+};
+pub use hero::{CantHide, GazeLine, HeroFound, Hiding, PowerLine}; // #monster
+pub use identifying::{GemGift, Reappears};
+pub use imagined::Imagined;
+pub use invent::Adjusted;
+pub use item_deeds::{ApplyTo, ItemDeed, ReadWhat, Which, WornKind};
+pub use monster_lines::JourneyShort; // the comfort rules
+pub use monster_lines::MirrorSelf; // the mirror (M7a W1)
+pub use monster_lines::Wail; // what a hero near her death is told (M7c Y3)
+pub use monster_lines::{next_boulder, BarSound, BoulderPlug, GateStr, Muffled, PastBoulder};
+pub use monster_lines::{
+    AdjPit, ChewDone, ChewTarget, DigDone, DigFail, DigTarget, Fumble, GraveFind, Swing,
+};
+pub use monster_lines::{AngelVoice, SmokeColor, TooSoon}; // the end of the game (M6c E1)
+pub use monster_lines::{
+    AnimalNoise, ArtiLight, Burst, BurstSound, DoorSmash, Fading, GolemEnd, Growth, MealGift,
+    MealSound, MonHand, Near, Reflector, Shines, Welded, HALLU_SOUNDS,
+};
+pub use monster_lines::{ArmorDust, Bumped, Lapidify, RiderRise, SafeCmd, Squeeze};
+pub use monster_lines::{AskName, BranchWay, DungeonSpan, EntranceAt, HereMark, LevelPlace};
+pub use monster_lines::{
+    Awakes, Crash, DontFall, EdgeWay, FootUnder, HeldIn, MonFoot, PitFall, Rumbling, WebWay,
+};
+pub use monster_lines::{BackUp, DipInto, DrinkFrom, RingLine, SinkLine, Tap}; // sinks (F1)
+pub use monster_lines::{BearMisses, Gush, Homesick, Lethargy}; // the traps (T1)
+pub use monster_lines::{Blast, BreakTrail, EngulfLine, Engulfer, Felt, Inside, Kept};
+pub use monster_lines::{BodySize, StatusFigures, StatusNote}; // the status lines
+pub use monster_lines::{BoulderPlugs, FloorLine, LiquidLine, SeenWater, WaterPlace, ZapLine};
+pub use monster_lines::{
+    BoxVerb, CantUntrap, ChestLine, Disarmed, DoorHands, Forcing, GasLook, LetGoBy, LockAct,
+    LockWork, LuckyTrap, NoForce, NoLock, NoLonger, UntrapLine, WebCut,
+};
+pub use monster_lines::{BridgeFate, BridgeSound}; // the drawbridge (M6c B1)
+pub use monster_lines::{CastLine, InsectsSeen, SpellAim};
+pub use monster_lines::{CasterLine, JumpLine, LegWork, ThrowLine}; // spells (M7a S1)
+pub use monster_lines::{CrashOn, DipGlow, PotionLine, PotionOnMon}; // potions (M7a Q1)
+pub use monster_lines::{DeadJim, FoundOut, StatueHealth, SteSound, SteWords, TipLine};
+pub use monster_lines::{Deal, NoGold, NotSold, Offer, PayLine, SoldInside, Takes};
+pub use monster_lines::{DipLine, FountainLine}; // fountains (F1)
+pub use monster_lines::{DismountLine, KickSteed, MountLine, SaddleLine}; // riding
+pub use monster_lines::{DoorChange, Draft, Hearing, InLava, Locks, Sense, Stop};
+pub use monster_lines::{DoorLoss, Escape, Healed, MuseSound, ZhituLine};
+pub use monster_lines::{DoorMagic, Fleshier, LitField, Revealed, Shatters}; // zaps (M7a W1)
+pub use monster_lines::{Element, Erosion, Holder, OnFire};
+pub use monster_lines::{Endearment, Environ, NightLine, TakeOffWhy};
+pub use monster_lines::{EngraveLine, MarkerLine, Paper, Script, WandWrites}; // engraving (M7a G1)
+pub use monster_lines::{ForYou, Honorific, PriceFor, UsageFee};
+pub use monster_lines::{
+    Futile, GrabTarget, HiddenUnder, HitVerb, Lunge, MimicLook, MmVerb, Smile, SwingVerb, WildMiss,
+};
+pub use monster_lines::{GetposGoal, MovedWhere, Tip, WallLine}; // `mention_walls`, the tips (M8b W1)
+pub use monster_lines::{GetposHelp, GetposLine, Gfilter, Gloc}; // the cursor (M8c Y3)
+pub use monster_lines::{GodRoar, GuardSays, PriestThanks, VaultLine};
+pub use monster_lines::{
+    HeldByPet, LeashLine, LeashedTo, MagicSound, NoLeash, WhistleLine, Whistled,
+};
+pub use monster_lines::{HookEnd, LeaderLine, ReachLine, WhipBlow, WhipWrap, Yank};
+pub use monster_lines::{LessWorn, PotionDipLine}; // dipping (M7a Q1)
+pub use monster_lines::{LevelSound, MonDoes, MonSays, VaultSound};
+pub use monster_lines::{LoreLine, Telling};
+pub use monster_lines::{MonLeavesBy, SurfaceBy, TeleLack};
+pub use monster_lines::{MonSelfTouch, SelfTouch, Warmth};
+pub use monster_lines::{OverviewFeatures, OverviewNote, OverviewWay}; // the overview (V1)
+pub use monster_lines::{PlayMode, Riff, ShakenPlace, Topples}; // music (U1)
+pub use monster_lines::{Plucks, RiderLine}; // a rider
+pub use monster_lines::{SitLine, ThroneLine}; // sitting (F2)
+pub use nava_types::Locale;
+use nava_types::{Alignment, BranchId};
+pub use objnam::WornPhrase;
+pub use pager::{InSight, RoomKnown, StuckIn};
+pub use weapon_prompts::Stack;
+pub use weapons::{
+    BlowVerb, BodyBlow, BreakLine, EmptyHands, GoldThanks, Grip, GulpLine, SilverRings, Slipping,
+    TossUpHead,
+};
+pub use worn_menus::{Category, InUse};
+
+/// Every key handled by [`t`].
+pub const ALL_KEYS: &[&str] = &[
+    "hero",
+    "align",
+    "dlvl",
+    "gold",
+    "hp",
+    "pw",
+    "ac",
+    "nutr",
+    "turn",
+    "eat",
+    "cast",
+    "read",
+    "pickup",
+    "pay",
+    "pray",
+    "sacrifice",
+    "wield",
+    "drop",
+    "descend",
+    "ascend",
+    "wait",
+    "leaderboard",
+    "character",
+    "reset",
+    "inventory",
+    "quaff",
+    "dip",
+    "rub",
+    "price_check",
+    "engrave",
+    "starved",
+    "fainted_death",
+    "role.valkyrie",
+    "role.wizard",
+    "role.barbarian",
+    "role.rogue",
+    "role.knight",
+    "role.monk",
+    "role.healer",
+    "role.tourist",
+    "role.archaeologist",
+    "role.caveman",
+    "role.priest",
+    "role.ranger",
+    "role.samurai",
+    "tui.inventory_title",
+    "tui.pack_empty",
+    "tui.in_hand",
+    "tui.help_title",
+    "tui.help_quit",
+    "tui.seed",
+    "tui.died",
+    "tui.quit_prompt",
+    "tui.lang_switched",
+    "tui.miss",
+    "tui.none",
+    "tui.cmd_bar",
+    "help.west",
+    "help.south",
+    "help.north",
+    "help.east",
+    "help.northwest",
+    "help.northeast",
+    "help.southwest",
+    "help.southeast",
+    "help.wait",
+    "help.pickup",
+    "help.descend",
+    "help.ascend",
+    "help.search",
+    "help.untrap",
+    "help.fire",
+    "help.quiver",
+    "help.ride",
+    "help.eat",
+    "help.quaff",
+    "help.read",
+    "help.zap",
+    "help.pay",
+    "help.pray",
+    "help.sacrifice",
+    "help.open",
+    "help.close",
+    "help.kick",
+    "help.drop",
+    "help.wield",
+    "help.cast",
+    "help.enhance",
+    "help.conducts",
+    "help.inventory",
+    "help.lang",
+    "help.time",
+    "help.exp",
+    "help.help",
+    "help.ext",
+];
+
+/// Lowercase monster/item names that are genuinely identical in Ukrainian.
+pub const UK_IDENTICAL_NAMES: &[&str] = &[];
+
+/// `t()` keys whose Ukrainian text may equal the English one.
+pub const UK_IDENTICAL_KEYS: &[&str] = &[];
+
+/// Translates general UI keywords and action names.
+pub fn t(key: &'static str, locale: Locale) -> &'static str {
+    match locale {
+        Locale::En => match key {
+            "hero" => "Hero",
+            "align" => "Align",
+            "dlvl" => "Dlvl",
+            "gold" => "Gold",
+            "hp" => "HP",
+            "pw" => "Pw",
+            "ac" => "AC",
+            "nutr" => "Nutr",
+            "turn" => "Turn",
+            "eat" => "Eat",
+            "cast" => "Cast",
+            "read" => "Read",
+            "pickup" => "PickUp",
+            "pay" => "Pay",
+            "pray" => "Pray",
+            "sacrifice" => "Sacrifice",
+            "wield" => "Wield",
+            "drop" => "Drop",
+            "descend" => "Descend",
+            "ascend" => "Ascend",
+            "wait" => "Wait",
+            "leaderboard" => "Leaderboard & AI Arena",
+            "character" => "Character",
+            "reset" => "Reset",
+            "inventory" => "Inventory",
+            "quaff" => "Quaff",
+            "dip" => "Dip",
+            "rub" => "Rub",
+            "price_check" => "Appraise",
+            "engrave" => "Engrave",
+            "starved" => "You die from starvation.",
+            "fainted_death" => "You faint from lack of food and die.",
+            "role.valkyrie" => "Valkyrie",
+            "role.wizard" => "Wizard",
+            "role.barbarian" => "Barbarian",
+            "role.rogue" => "Rogue",
+            "role.knight" => "Knight",
+            "role.monk" => "Monk",
+            "role.healer" => "Healer",
+            "role.tourist" => "Tourist",
+            "role.archaeologist" => "Archeologist",
+            "role.caveman" => "Caveman",
+            "role.priest" => "Priest",
+            "role.ranger" => "Ranger",
+            "role.samurai" => "Samurai",
+            "tui.inventory_title" => "=== CHARACTER INVENTORY (any key to close) ===",
+            "tui.pack_empty" => "Your pack is empty.",
+            "tui.in_hand" => " (weapon in hand)",
+            "tui.help_title" => "=== NAVA COMMAND & KEYBINDING REFERENCE ===",
+            "tui.help_quit" => "Esc / Ctrl-C : quit (asks y/n)",
+            "tui.seed" => "Seed",
+            "tui.died" => "You have died... Press Esc to quit.",
+            "tui.quit_prompt" => "Really quit? [y/n]",
+            "tui.lang_switched" => "Interface language switched to English (en-US).",
+            "tui.miss" => "You miss the monster.",
+            "tui.none" => "none",
+            "tui.cmd_bar" => {
+                "[hjklyubn: Move | #: Extended | ?: Help | L: Language | Esc: Cancel | ^C: Quit]"
+            }
+            "help.west" => "Move west",
+            "help.south" => "Move south",
+            "help.north" => "Move north",
+            "help.east" => "Move east",
+            "help.northwest" => "Move northwest",
+            "help.northeast" => "Move northeast",
+            "help.southwest" => "Move southwest",
+            "help.southeast" => "Move southeast",
+            "help.wait" => "Wait a turn",
+            "help.pickup" => "Pick up",
+            "help.descend" => "Descend stairs",
+            "help.ascend" => "Ascend stairs",
+            "help.search" => "Search",
+            "help.untrap" => "Untrap (facing)",
+            "help.fire" => "Fire quiver",
+            "help.quiver" => "Select quiver",
+            "help.ride" => "Ride / dismount",
+            "help.eat" => "Eat",
+            "help.quaff" => "Quaff potion",
+            "help.read" => "Read scroll",
+            "help.zap" => "Zap wand",
+            "help.pay" => "Pay shopkeeper",
+            "help.pray" => "Pray",
+            "help.sacrifice" => "Sacrifice",
+            "help.open" => "Open door",
+            "help.close" => "Close door",
+            "help.kick" => "Kick (facing)",
+            "help.drop" => "Drop item",
+            "help.wield" => "Wield weapon",
+            "help.cast" => "Cast spell",
+            "help.enhance" => "advance or check weapon and spell skills",
+            "help.conducts" => "list voluntary challenges you have maintained",
+            "help.inventory" => "Inventory",
+            "help.lang" => "Language UK/EN",
+            "help.time" => "show or hide the turn counter in the status line",
+            "help.exp" => "show or hide the experience points in the status line",
+            "help.help" => "This help",
+            "help.ext" => "enter and perform an extended command",
+            _ => key,
+        },
+        Locale::Uk => match key {
+            "hero" => "Герой",
+            "align" => "Шлях",
+            "dlvl" => "Рівень",
+            "gold" => "Золото",
+            "hp" => "Здоров'я",
+            "pw" => "Мана",
+            "ac" => "Броня",
+            "nutr" => "Ситість",
+            "turn" => "Хід",
+            "eat" => "Їсти",
+            "cast" => "Закляття",
+            "read" => "Читати",
+            "pickup" => "Підняти",
+            "pay" => "Платити",
+            "pray" => "Молитися",
+            "sacrifice" => "Жертва",
+            "wield" => "Зброя",
+            "drop" => "Кинути",
+            "descend" => "Вниз",
+            "ascend" => "Вгору",
+            "wait" => "Чекати",
+            "leaderboard" => "Таблиця лідерів & ШІ Арена",
+            "character" => "Персонаж",
+            "reset" => "Скинути",
+            "inventory" => "Інвентар",
+            "quaff" => "Пити",
+            "dip" => "Занурити",
+            "rub" => "Терти",
+            "price_check" => "Оцінити",
+            "engrave" => "Викарбувати",
+            "starved" => "Ви помираєте від голоду.",
+            "fainted_death" => "Ви непритомнієте від браку їжі й помираєте.",
+            "role.valkyrie" => "Валькірія",
+            "role.wizard" => "Маг",
+            "role.barbarian" => "Варвар",
+            "role.rogue" => "Розбійник",
+            "role.knight" => "Лицар",
+            "role.monk" => "Монах",
+            "role.healer" => "Цілитель",
+            "role.tourist" => "Турист",
+            "role.archaeologist" => "Археолог",
+            "role.caveman" => "Печерна людина",
+            "role.priest" => "Жрець",
+            "role.ranger" => "Рейнджер",
+            "role.samurai" => "Самурай",
+            "tui.inventory_title" => "=== ІНВЕНТАР ПЕРСОНАЖА (будь-яка клавіша закриває) ===",
+            "tui.pack_empty" => "Ваш інвентар порожній.",
+            "tui.in_hand" => " (в руці)",
+            "tui.help_title" => "=== NAVA ДОВІДНИК КЛАВІШ ТА КОМАНД ===",
+            "tui.help_quit" => "Esc / Ctrl-C : вихід (запитує y/n)",
+            "tui.seed" => "Зерно",
+            "tui.died" => "Ви загинули... Натисніть Esc для виходу.",
+            "tui.quit_prompt" => "Справді вийти? [y/n]",
+            "tui.lang_switched" => "Мову інтерфейсу перемкнено на українську (uk-UA).",
+            "tui.miss" => "Ви не влучаєте в чудовисько.",
+            "tui.none" => "пусто",
+            "tui.cmd_bar" => {
+                "[hjklyubn: Рух | #: Розширені | ?: Довідка | L: Мова | Esc: Відміна | ^C: Вихід]"
+            }
+            "help.west" => "Рух на захід",
+            "help.south" => "Рух на південь",
+            "help.north" => "Рух на північ",
+            "help.east" => "Рух на схід",
+            "help.northwest" => "Рух на північний захід",
+            "help.northeast" => "Рух на північний схід",
+            "help.southwest" => "Рух на південний захід",
+            "help.southeast" => "Рух на південний схід",
+            "help.wait" => "Зачекати хід",
+            "help.pickup" => "Підібрати",
+            "help.descend" => "Спуститися",
+            "help.ascend" => "Піднятися",
+            "help.search" => "Пошук",
+            "help.untrap" => "Знешкодити пастку",
+            "help.fire" => "Вистрілити",
+            "help.quiver" => "Обрати боєприпаси",
+            "help.ride" => "Осідлати / зійти",
+            "help.eat" => "З'їсти",
+            "help.quaff" => "Випити зілля",
+            "help.read" => "Прочитати сувій",
+            "help.zap" => "Жезл",
+            "help.pay" => "Заплатити",
+            "help.pray" => "Помолитися",
+            "help.sacrifice" => "Пожертвувати",
+            "help.open" => "Відкрити двері",
+            "help.close" => "Закрити двері",
+            "help.kick" => "Вдарити ногою",
+            "help.drop" => "Кинути предмет",
+            "help.wield" => "Взяти зброю",
+            "help.cast" => "Закляття",
+            "help.enhance" => "підвищити або переглянути навички зброї й заклять",
+            "help.conducts" => "показати добровільні обітниці, яких ви дотримуєтесь",
+            "help.inventory" => "Інвентар",
+            "help.lang" => "Мова UK/EN",
+            "help.time" => "показати чи сховати лічильник ходів у рядку стану",
+            "help.exp" => "показати чи сховати очки досвіду в рядку стану",
+            "help.help" => "Ця довідка",
+            "help.ext" => "ввести й виконати розширену команду",
+            _ => key,
+        },
+    }
+}
+
+/// Translates Alignment.
+pub fn t_align(align: Alignment, locale: Locale) -> &'static str {
+    match (align, locale) {
+        (Alignment::Lawful, Locale::En) => "Lawful",
+        (Alignment::Lawful, Locale::Uk) => "Праведний",
+        (Alignment::Neutral, Locale::En) => "Neutral",
+        (Alignment::Neutral, Locale::Uk) => "Нейтральний",
+        (Alignment::Chaotic, Locale::En) => "Chaotic",
+        (Alignment::Chaotic, Locale::Uk) => "Хаотичний",
+        (Alignment::Unaligned, Locale::En) => "Unaligned",
+        (Alignment::Unaligned, Locale::Uk) => "Нейтралітет",
+    }
+}
+
+/// Translates Dungeon Branch.
+pub fn t_branch(branch: BranchId, locale: Locale) -> &'static str {
+    match (branch, locale) {
+        (BranchId::DungeonsOfDoom, Locale::En) => "Dungeons of Doom",
+        (BranchId::DungeonsOfDoom, Locale::Uk) => "Підземелля Загибелі",
+        (BranchId::GnomishMines, Locale::En) => "Gnomish Mines",
+        (BranchId::GnomishMines, Locale::Uk) => "Гном'ячі Копальні",
+        (BranchId::Sokoban, Locale::En) => "Sokoban",
+        (BranchId::Sokoban, Locale::Uk) => "Сокобан",
+        (BranchId::Gehennom, Locale::En) => "Gehennom",
+        (BranchId::Gehennom, Locale::Uk) => "Геєнна",
+        (BranchId::ElementalPlanes, Locale::En) => "Astral Plane",
+        (BranchId::ElementalPlanes, Locale::Uk) => "Астральний План",
+        (BranchId::Quest, Locale::En) => "The Quest",
+        (BranchId::Quest, Locale::Uk) => "Завдання Героя",
+        (BranchId::VladsTower, Locale::En) => "Vlad's Tower",
+        (BranchId::VladsTower, Locale::Uk) => "Вежа Влада",
+        (BranchId::FortLudios, Locale::En) => "Fort Ludios",
+        (BranchId::FortLudios, Locale::Uk) => "Форт Лудіос",
+        (BranchId::Tutorial, Locale::En) => "The Tutorial",
+        (BranchId::Tutorial, Locale::Uk) => "Навчання",
+    }
+}
+
+/// C `upstart`/`Monnam`: upper-case the first character.
+pub fn capitalize_first(s: &str) -> String {
+    let mut c = s.chars();
+    match c.next() {
+        Some(f) => f.to_uppercase().collect::<String>() + c.as_str(),
+        None => String::new(),
+    }
+}
+
+/// Translates a monster or item name for embedding in a message.
+/// Tries monster names first, then item names; unknown names pass through.
+fn tn(name: &str, locale: Locale) -> String {
+    if locale == Locale::En {
+        return name.to_string();
+    }
+    let m = t_monster(name, locale);
+    if m != name {
+        return m;
+    }
+    t_item(name, locale)
+}
+
+/// Message formatters with full locale support.
+pub struct Messages;
+
+impl Messages {
+    pub fn welcome(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "Welcome to Nava! Core mechanics modeled in Lean 4.",
+            Locale::Uk => "Ласкаво просимо до Нави! Ключові механіки змодельовано в Lean 4.",
+        }
+    }
+
+    pub fn inventory_page_footer(page: usize, pages: usize, locale: Locale) -> String {
+        match locale {
+            Locale::En => format!("(page {page}/{pages}, >/< to turn)"),
+            Locale::Uk => format!("(сторінка {page}/{pages}, > та < для перегортання)"),
+        }
+    }
+
+    /// C `process_menu_window`'s footer of a paged menu.
+    pub fn menu_page_footer(page: usize, pages: usize, locale: Locale) -> String {
+        match locale {
+            Locale::En => format!("({page} of {pages})"),
+            Locale::Uk => format!("({page} з {pages})"),
+        }
+    }
+
+    /// C `process_menu_window`'s footer of the last or only page.
+    pub fn menu_end_footer(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "(end) ",
+            Locale::Uk => "(кінець) ",
+        }
+    }
+
+    pub fn door_state(state: &str, locale: Locale) -> String {
+        match locale {
+            Locale::En => format!("The door is now {state}."),
+            Locale::Uk => format!("Стан дверей: {state}."),
+        }
+    }
+
+    pub fn attack_miss(attacker: &str, target: &str, locale: Locale) -> String {
+        let attacker = tn(attacker, locale);
+        let target = tn(target, locale);
+        match locale {
+            Locale::En => format!("{attacker} misses {target}."),
+            Locale::Uk => format!(
+                "{attacker} не влучає в {target}.",
+                target = crate::acc(&target)
+            ),
+        }
+    }
+
+    /// C `setmangry` (mon.c:4306): "%s gets angry!" with `Monnam`.
+    pub fn gets_angry(who: &str, locale: Locale) -> String {
+        let target = capitalize_first(who);
+        match locale {
+            Locale::En => format!("{target} gets angry!"),
+            Locale::Uk => format!("{target} сердиться!"),
+        }
+    }
+
+    /// C `intemple` (priest.c:451): the Sanctum priest's first greeting.
+    pub fn sanctum_infidel(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "\"Infidel, you have entered Moloch's Sanctum!\"",
+            Locale::Uk => "«Невірний, ти ввійшов до Святилища Молоха!»",
+        }
+    }
+
+    /// C `intemple` (priest.c:452): spoken after [`Messages::sanctum_infidel`].
+    pub fn sanctum_be_gone(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "\"Be gone!\"",
+            Locale::Uk => "«Геть звідси!»",
+        }
+    }
+
+    /// C `setmangry` (mon.c:4271): attacking from an Elbereth square.
+    pub fn feel_hypocrite(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "You feel like a hypocrite.",
+            Locale::Uk => "Ви почуваєтеся лицеміром.",
+        }
+    }
+
+    /// C `setmangry` (mon.c:4283): the Elbereth under the hero is erased.
+    pub fn engraving_fades(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "The engraving beneath you fades.",
+            Locale::Uk => "Напис під вами тьмяніє й зникає.",
+        }
+    }
+
+    /// C `qst_guardians_respond` (mon.c:4156-4157): "The %s appear(s) to be angry too...".
+    pub fn guardians_angry_too(guardian: &str, plural: bool, locale: Locale) -> String {
+        let name = tn(guardian, locale);
+        match (locale, plural) {
+            (Locale::En, false) => format!("The {name} appears to be angry too..."),
+            (Locale::En, true) => format!("The {name}s appear to be angry too..."),
+            (Locale::Uk, false) => format!("Схоже, {name} теж сердиться..."),
+            (Locale::Uk, true) => format!("Схоже, охоронці ({name}) теж сердяться..."),
+        }
+    }
+
+    /// C `mon.c:3681,3692`: killing quest leader or guardian.
+    pub fn bad_idea(probably: bool, locale: Locale) -> &'static str {
+        match (probably, locale) {
+            (true, Locale::En) => "That was probably a bad idea...",
+            (true, Locale::Uk) => "Це, напевно, була погана ідея...",
+            (false, Locale::En) => "That was a bad idea...",
+            (false, Locale::Uk) => "Це була погана ідея...",
+        }
+    }
+
+    /// C `mon.c:3710`: killing a tame pet.
+    /// `how` is the form of C `You_hear`.
+    pub fn distant_thunder(how: Hearing, locale: Locale) -> String {
+        let you = Messages::you_hear(how, locale);
+        match locale {
+            Locale::En => format!("{you} the rumble of distant thunder..."),
+            Locale::Uk => format!("{you} гуркіт далекого грому..."),
+        }
+    }
+
+    /// C `domove_swap_with_pet` (hack.c:2169): "You swap places with your
+    /// kitten."; `who` is [`crate::monnam::swapped_nam`].
+    pub fn swap_places_with(who: &str, locale: Locale) -> String {
+        match locale {
+            Locale::En => format!("You swap places with {who}."),
+            Locale::Uk => format!("Ви міняєтеся місцями з {who}.", who = crate::ins(who)),
+        }
+    }
+
+    pub fn hunger_fainting(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "You are fainting from starvation!",
+            Locale::Uk => "Ви непритомнієте від голоду!",
+        }
+    }
+
+    pub fn hunger_hungry(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "You are beginning to feel hungry.",
+            Locale::Uk => "Ви починаєте відчувати голод.",
+        }
+    }
+
+    pub fn hunger_weak(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "You feel weak from hunger!",
+            Locale::Uk => "Ви відчуваєте слабкість від голоду!",
+        }
+    }
+
+    pub fn gaze_reflected(monster: &str, locale: Locale) -> String {
+        let monster = capitalize_first(monster);
+        match locale {
+            Locale::En => {
+                let whose = grammar::s_suffix(&monster);
+                format!("{whose} terrifying gaze is reflected back into its own eyes!")
+            }
+            Locale::Uk => {
+                format!(
+                    "Жахливий погляд {monster} відбивається просто у власні очі!",
+                    monster = crate::gnt(&monster)
+                )
+            }
+        }
+    }
+
+    /// C bones.c getbones: a file that cannot be read.
+    pub fn unusable_bones(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "Discarding unusable bones; no need to panic...",
+            Locale::Uk => "Непридатні кістки відкинуто; панікувати не треба...",
+        }
+    }
+
+    pub fn nothing_to_pickup(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "There is nothing here to pick up.",
+            Locale::Uk => "Тут немає нічого, що можна підібрати.",
+        }
+    }
+
+    pub fn quiver_empty(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "You have nothing quivered.",
+            Locale::Uk => "У вашому сагайдаку порожньо.",
+        }
+    }
+
+    pub fn petrification_death(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "You turn to stone...",
+            Locale::Uk => "Ви перетворюєтесь на холодний камінь...",
+        }
+    }
+
+    /// C `dodown` (do.c:1235): on the vibrating square (`yet`) not yet.
+    pub fn no_stairs_down(yet: bool, locale: Locale) -> &'static str {
+        match (locale, yet) {
+            (Locale::En, false) => "You can't go down here.",
+            (Locale::En, true) => "You can't go down here yet.",
+            (Locale::Uk, false) => "Тут немає сходів, що ведуть вниз.",
+            (Locale::Uk, true) => "Тут поки що немає сходів, що ведуть вниз.",
+        }
+    }
+
+    pub fn no_stairs_up(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "There are no stairs leading up here.",
+            Locale::Uk => "Тут немає сходів, що ведуть вгору.",
+        }
+    }
+
+    pub fn projectile_breaks(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "The projectile breaks!",
+            Locale::Uk => "Снаряд розбивається вщент!",
+        }
+    }
+
+    pub fn drawbridge_lower(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "You lower the drawbridge over the moat. The portcullis creaks open.",
+            Locale::Uk => "Ви опускаєте розвідний міст через рів. Грати з рипінням відчиняються.",
+        }
+    }
+
+    pub fn mysterious_force_surrounds(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "A mysterious force momentarily surrounds you...",
+            Locale::Uk => "Таємнича сила на мить огортає вас...",
+        }
+    }
+
+    // --- The command API (nava-agent `command`, `getobj`, `messages`) ---
+
+    /// The C `getobj` word of an item prompt, in the locale. An unknown word
+    /// stays as it is.
+    pub fn getobj_verb(verb: &str, locale: Locale) -> String {
+        match locale {
+            Locale::Uk => commands::getobj_verb_uk(verb).unwrap_or(verb).into(),
+            Locale::En => verb.into(),
+        }
+    }
+
+    /// C `invent.c getobj`: "What do you want to %s?" and " [%s or ?*]", or
+    /// " \[*\]" with no letters.
+    pub fn getobj_prompt(verb: &str, letters: &str, locale: Locale) -> String {
+        let v = Self::getobj_verb(verb, locale);
+        let question = match locale {
+            Locale::En => format!("What do you want to {v}?"),
+            Locale::Uk => format!("Що ви хочете {v}?"),
+        };
+        Self::with_letters(&question, letters, locale)
+    }
+
+    /// `getobj`'s `question` with the letters it takes after it.
+    // C: invent.c getobj
+    pub fn with_letters(question: &str, letters: &str, locale: Locale) -> String {
+        match (locale, letters.is_empty()) {
+            (_, true) => format!("{question} [*]"),
+            (Locale::En, false) => format!("{question} [{letters} or ?*]"),
+            (Locale::Uk, false) => format!("{question} [{letters} або ?*]"),
+        }
+    }
+
+    /// C `invent.c getobj`: You("don't have anything %sto %s.").
+    pub fn nothing_to(verb: &str, locale: Locale) -> String {
+        let v = Self::getobj_verb(verb, locale);
+        match locale {
+            Locale::En => format!("You don't have anything to {v}."),
+            Locale::Uk => format!("У вас немає нічого, що можна {v}."),
+        }
+    }
+
+    /// C `invent.c getobj` when the callback left out an item as
+    /// inaccessible (`GETOBJ_EXCLUDE_INACCESS`): You("don't have anything
+    /// %sto %s.") with "else ".
+    pub fn nothing_else_to(verb: &str, locale: Locale) -> String {
+        let v = Self::getobj_verb(verb, locale);
+        match locale {
+            Locale::En => format!("You don't have anything else to {v}."),
+            Locale::Uk => format!("У вас немає більше нічого, що можна {v}."),
+        }
+    }
+
+    /// C `invent.c getobj` for a coin the callback excludes: You("cannot %s
+    /// gold.").
+    pub fn cannot_verb_gold(verb: &str, locale: Locale) -> String {
+        let v = Self::getobj_verb(verb, locale);
+        match locale {
+            Locale::En => format!("You cannot {v} gold."),
+            Locale::Uk => format!("Ви не можете {v} золото."),
+        }
+    }
+
+    /// C `invent.c getobj`: You("don't have that object.").
+    pub fn no_such_object(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "You don't have that object.",
+            Locale::Uk => "У вас немає такого предмета.",
+        }
+    }
+
+    /// C `silly_thing_to` (`decl.c:43`): "That is a silly thing to %s.".
+    pub fn silly_thing(verb: &str, locale: Locale) -> String {
+        let v = Self::getobj_verb(verb, locale);
+        match locale {
+            Locale::En => format!("That is a silly thing to {v}."),
+            Locale::Uk => format!("Безглуздо таке {v}."),
+        }
+    }
+
+    /// C `Never_mind` (`decl.c:48`).
+    pub fn never_mind(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "Never mind.",
+            Locale::Uk => "Гаразд, не треба.",
+        }
+    }
+
+    /// C `cmd.c getdir` default prompt.
+    pub fn in_what_direction(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "In what direction?",
+            Locale::Uk => "У якому напрямку?",
+        }
+    }
+
+    /// A command the engine does not run yet.
+    pub fn not_implemented(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "Not implemented yet.",
+            Locale::Uk => "Ще не реалізовано.",
+        }
+    }
+
+    /// tty `defmorestr` (`win/tty/wintty.c`), 8 columns in both locales.
+    pub fn more_label(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "--More--",
+            Locale::Uk => "--Далі--",
+        }
+    }
+
+    /// "The door opens." (`lock.c:906` `pline_The("door opens.")`).
+    pub fn door_opens(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "The door opens.",
+            Locale::Uk => "Двері відчиняються.",
+        }
+    }
+
+    /// "The door closes." (`lock.c:1040` `pline_The("door closes.")`).
+    pub fn door_closes(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "The door closes.",
+            Locale::Uk => "Двері зачиняються.",
+        }
+    }
+
+    /// C `objnam.c doname` suffix of worn armor and amulets.
+    pub fn being_worn(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => " (being worn)",
+            Locale::Uk => " (вдягнено)",
+        }
+    }
+
+    /// C `objnam.c doname` suffix of unpaid shop goods, `zm` the caller's
+    /// C `currency(cost)`.
+    pub fn unpaid_cost(cost: u32, zm: &str, locale: Locale) -> String {
+        match locale {
+            Locale::En => format!(" (unpaid, {cost} {zm})"),
+            Locale::Uk => format!(" (не оплачено, {cost} {zm})"),
+        }
+    }
+}
+
+/// Texts of the look commands (C `invent.c look_here`, `pager.c do_look`).
+impl Messages {
+    /// C `look_here` with one object: "You see here %s."
+    pub fn you_see_here(object: &str, locale: Locale) -> String {
+        match locale {
+            Locale::En => format!("You see here {object}."),
+            Locale::Uk => format!("Ви бачите тут {object}.", object = crate::acc(object)),
+        }
+    }
+
+    /// C `look_here` with no objects.
+    pub fn no_objects_here(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "You see no objects here.",
+            Locale::Uk => "Ви не бачите тут жодних речей.",
+        }
+    }
+
+    /// C `look_here` "There is %s here." for a seen trap (`an(trapname)`) or
+    /// a dungeon feature (`dfeature_at`: "molten lava" and ice go bare).
+    /// Every feature the core has is singular (C `vtense`).
+    pub fn there_is_here(what: &str, locale: Locale) -> String {
+        match locale {
+            Locale::En if what.starts_with("frozen ") || what.ends_with(" ice") => {
+                format!("There is {what} here.")
+            }
+            Locale::En => format!("There is {} here.", an(what)),
+            Locale::Uk => format!("Тут є {what}."),
+        }
+    }
+
+    /// C `read_engr_at`: how an engraving of C type `kind` ("dust",
+    /// "engrave", "burn", "mark" or "blood") shows on `surface` (C `surface`); `ice`
+    /// is C `is_ice`.
+    pub fn engraving_here(kind: &str, surface: &str, ice: bool, locale: Locale) -> String {
+        let on = match locale {
+            Locale::En => surface,
+            Locale::Uk => surface_uk(surface),
+        };
+        match (locale, kind) {
+            (Locale::En, "dust") if ice => "Something is written here in the frost.".into(),
+            (Locale::En, "dust") => "Something is written here in the dust.".into(),
+            (Locale::En, "engrave") => format!("Something is engraved here on the {on}."),
+            (Locale::En, "burn") if ice => format!("Some text has been melted into the {on} here."),
+            (Locale::En, "burn") => format!("Some text has been burned into the {on} here."),
+            (Locale::En, "blood") => "You see a message scrawled in blood here.".into(),
+            (Locale::En, _) => format!("There's some graffiti on the {on} here."),
+            (Locale::Uk, "dust") if ice => "Тут щось написано на інеї.".into(),
+            (Locale::Uk, "dust") => "Тут щось написано в пилу.".into(),
+            (Locale::Uk, "engrave") => format!("Тут на {on} щось вирізьблено."),
+            (Locale::Uk, "burn") if ice => format!("Тут на {on} витоплено якийсь текст."),
+            (Locale::Uk, "burn") => format!("Тут на {on} випалено якийсь текст."),
+            (Locale::Uk, "blood") => "Ви бачите тут напис кров'ю.".into(),
+            (Locale::Uk, _) => format!("Тут на {on} є якесь графіті."),
+        }
+    }
+
+    /// C `read_engr_at`: You("read: \"%s\"%s"), `stop` as C's `endpunct`.
+    pub fn you_read(text: &str, stop: &str, locale: Locale) -> String {
+        match locale {
+            Locale::En => format!("You read: \"{text}\"{stop}"),
+            Locale::Uk => format!("Ви читаєте: \"{text}\"{stop}"),
+        }
+    }
+
+    /// C `do_look` before `getpos`: "Please move the cursor to %s." when
+    /// verbose (`/`), else "Pick %s." (`;`).
+    pub fn pick_location(verbose: bool, locale: Locale) -> &'static str {
+        match (locale, verbose) {
+            (Locale::En, true) => "Please move the cursor to a monster, object or location.",
+            (Locale::En, false) => "Pick a monster, object or location.",
+            (Locale::Uk, true) => "Наведіть курсор на чудовисько, предмет або місце.",
+            (Locale::Uk, false) => "Оберіть чудовисько, предмет або місце.",
+        }
+    }
+
+    /// C `do_look` menu title.
+    pub fn look_menu_title(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "What do you want to look at:",
+            Locale::Uk => "На що ви хочете подивитися:",
+        }
+    }
+
+    /// C `do_look` `getlin` prompt.
+    pub fn specify_what(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "Specify what? (type the word)",
+            Locale::Uk => "Що саме? (введіть слово)",
+        }
+    }
+
+    /// C `do_look` when no symbol matches.
+    pub fn never_heard(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "I've never heard of such things.",
+            Locale::Uk => "Ніколи не чув про таке.",
+        }
+    }
+
+    /// C `do_screen_description` with more than four matches.
+    pub fn many_things(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "can be many things",
+            Locale::Uk => "може бути багато чим",
+        }
+    }
+
+    /// C `append_str` separator.
+    pub fn look_or(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => " or ",
+            Locale::Uk => " або ",
+        }
+    }
+
+    /// C `test_move` (hack.c:1147): "You can't move diagonally into an intact
+    /// doorway." Shown under water; elsewhere with `mention_walls`.
+    pub fn no_diagonal_into_doorway(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "You can't move diagonally into an intact doorway.",
+            Locale::Uk => "Ви не можете рухатися по діагоналі в непошкоджений дверний проріз.",
+        }
+    }
+
+    /// C `test_move` (hack.c:1212): "You can't move diagonally out of an intact
+    /// doorway." A line of `mention_walls`.
+    pub fn no_diagonal_out_of_doorway(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "You can't move diagonally out of an intact doorway.",
+            Locale::Uk => "Ви не можете рухатися по діагоналі з непошкодженого дверного прорізу.",
+        }
+    }
+}
+
+/// C `objnam.c an`: `s` after "a " or "an ", or bare where C uses none.
+pub fn an(s: &str) -> String {
+    grammar::an(s)
+}
+
+/// C `hacklib.c ing_suffix`: the gerund of a verb ("zap" -> "zapping",
+/// "take off" -> "taking off").
+pub fn ing_suffix(verb: &str) -> String {
+    let lower = verb.to_ascii_lowercase();
+    let particle = [" on", " off", " with"].iter().any(|t| lower.ends_with(t));
+    let (stem, onoff) = match verb.rfind(' ') {
+        Some(i) if particle => verb.split_at(i),
+        _ => (verb, ""),
+    };
+    let vowel = |c: char| "aeiouwy".contains(c);
+    let c: Vec<char> = stem.chars().collect();
+    let n = c.len();
+    let mut out = stem.to_string();
+    if stem.to_ascii_lowercase().ends_with("er") {
+        // slither + ing
+    } else if n >= 3 && !vowel(c[n - 1]) && vowel(c[n - 2]) && !vowel(c[n - 3]) {
+        out.push(c[n - 1]);
+    } else if stem.to_ascii_lowercase().ends_with("ie") {
+        out.truncate(out.len() - 2);
+        out.push('y');
+    } else if stem.ends_with('e') {
+        out.pop();
+    }
+    format!("{out}ing{onoff}")
+}
+
+/// C `objnam.c makeplural`: the plural of a name ("knives", "amulets of ESP").
+pub fn makeplural(s: &str) -> String {
+    grammar::makeplural(s)
+}
+
+/// Ukrainian look explanations (`data/symbols.uk.tsv`).
+static SYMBOLS_UK_TSV: &str = include_str!("../data/symbols.uk.tsv");
+
+/// A C look explanation (`defsyms[]`, `def_oc_syms[]`, `def_monsyms[]` or a
+/// `pager.c` word) in the locale; an unknown one keeps C's text.
+pub fn t_explain(en: &str, locale: Locale) -> String {
+    match locale {
+        Locale::En => en.into(),
+        Locale::Uk => match uk_from_table(SYMBOLS_UK_TSV, en) {
+            Some(uk) => uk.into(),
+            None => imagined::imagined_trap(en, imagined::Case::Nominative),
+        },
+    }
+}
+
+/// Translates monster names to the specified locale.
+pub fn t_monster(name: &str, locale: Locale) -> String {
+    if locale == Locale::En {
+        return name.to_string();
+    }
+    match name.to_lowercase().as_str() {
+        "hill orc" => "гірський орк".into(),
+        "orc" => "орк".into(),
+        "goblin" => "гоблін".into(),
+        "jackal" => "шакал".into(),
+        "newt" => "тритон".into(),
+        "kobold" => "кобольд".into(),
+        "cockatrice" => "кокатрис".into(),
+        "green slime" => "зелений слиз".into(),
+        "floating eye" => "летюче око".into(),
+        "red dragon" => "червоний дракон".into(),
+        "lich" => "ліч".into(),
+        "shopkeeper" => "крамар".into(),
+        "priest" => "жрець".into(),
+        "medusa" => "Медуза".into(),
+        "vlad the impaler" => "Влад Цепеш".into(),
+        "wizard of yendor" => "Чарівник Єндора".into(),
+        "croesus" => "Крез".into(),
+        "hobgoblin" => "гобгоблін".into(),
+        "giant ant" => "гігантська мураха".into(),
+        "skeleton" => "скелет".into(),
+        "vampire" => "вампір".into(),
+        "silver dragon" => "срібний дракон".into(),
+        "master lich" => "верховний ліч".into(),
+        "little dog" => "песик".into(),
+        "dog" => "пес".into(),
+        "large dog" => "великий пес".into(),
+        "kitten" => "кошеня".into(),
+        "housecat" => "домашній кіт".into(),
+        "large cat" => "великий кіт".into(),
+        "ghost" => "привид".into(),
+        "djinni" => "джин".into(),
+        "gnome" => "гном".into(),
+        "dwarf" => "дворф".into(),
+        "watchman" => "вартовий".into(),
+        "norn" => "Норна".into(),
+        "neferet the green" => "Неферет Зелена".into(),
+        "pelias" => "Пелій".into(),
+        "king arthur" => "король Артур".into(),
+        "grand master" => "Великий Майстер".into(),
+        "master assassin" => "Майстер-асасин".into(),
+        "hippocrates" => "Гіппократ".into(),
+        "twoflower" => "Двоквіт".into(),
+        "lord carnarvon" => "лорд Карнарвон".into(),
+        "lord surtur" => "лорд Сурт".into(),
+        "dark one" => "Темний".into(),
+        "thoth amon" => "Тот Амон".into(),
+        "ixoth" => "Іксот".into(),
+        "master kaen" => "майстер Каен".into(),
+        "master of thieves" => "Майстер Злодіїв".into(),
+        "cyclops" => "Циклоп".into(),
+        "minion of huhetotl" => "Слуга Уеуетотля".into(),
+        "student" => "студент".into(),
+        "chieftain" => "вождь".into(),
+        "attendant" => "санітар".into(),
+        "page" => "паж".into(),
+        "abbot" => "абат".into(),
+        "thug" => "головоріз".into(),
+        "guide" => "гід".into(),
+        "warrior" => "воїн".into(),
+        "apprentice" => "учень".into(),
+        _ => {
+            if let Some(rest) = name.strip_prefix("ghost of ") {
+                format!("привид героя {rest}")
+            } else if let Some(uk) = monster_uk_from_table(name) {
+                uk.to_string()
+            } else if let Some(bogon) = imagined::bogon_uk(name) {
+                bogon.form(imagined::BogonForm::Nominative).to_string()
+            } else {
+                name.to_string()
+            }
+        }
+    }
+}
+
+/// Ukrainian names for species imported from C (`data/monsters.uk.tsv`).
+static MONSTERS_UK_TSV: &str = include_str!("../data/monsters.uk.tsv");
+
+fn monster_uk_from_table(name: &str) -> Option<&'static str> {
+    uk_from_table(MONSTERS_UK_TSV, name)
+}
+
+/// Ukrainian names of the NetHack 5.0 object kinds and artifacts.
+static OBJECTS_UK_TSV: &str = include_str!("../data/objects.uk.tsv");
+
+/// Ukrainian names of the spells (`data/spells.uk.tsv`), in the nominative.
+static SPELLS_UK_TSV: &str = include_str!("../data/spells.uk.tsv");
+
+/// Look up `name` in an `english<TAB>ukrainian` table (`#` lines are comments).
+fn uk_from_table(table: &'static str, name: &str) -> Option<&'static str> {
+    table
+        .lines()
+        .filter(|l| !l.starts_with('#'))
+        .filter_map(|l| l.split_once('\t'))
+        .find(|(en, _)| en.eq_ignore_ascii_case(name))
+        .map(|(_, uk)| uk)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_i18n_ui_strings() {
+        assert_eq!(t("hero", Locale::En), "Hero");
+        assert_eq!(t("hero", Locale::Uk), "Герой");
+        assert_eq!(t("gold", Locale::En), "Gold");
+        assert_eq!(t("gold", Locale::Uk), "Золото");
+        assert_eq!(t("descend", Locale::Uk), "Вниз");
+    }
+
+    #[test]
+    fn test_i18n_align_and_branch() {
+        assert_eq!(t_align(Alignment::Lawful, Locale::En), "Lawful");
+        assert_eq!(t_align(Alignment::Lawful, Locale::Uk), "Праведний");
+        assert_eq!(
+            t_branch(BranchId::ElementalPlanes, Locale::Uk),
+            "Астральний План"
+        );
+    }
+
+    #[test]
+    fn test_i18n_messages() {
+        assert!(Messages::welcome(Locale::Uk).contains("Lean 4"));
+        assert!(Messages::drawbridge_falls(false, None, Locale::Uk).contains("ідйомний міст"));
+        assert_eq!(
+            Messages::nothing_to_pickup(Locale::Uk),
+            "Тут немає нічого, що можна підібрати."
+        );
+        assert_eq!(
+            Messages::no_stairs_down(false, Locale::Uk),
+            "Тут немає сходів, що ведуть вниз."
+        );
+        assert_eq!(
+            Messages::no_stairs_up(Locale::Uk),
+            "Тут немає сходів, що ведуть вгору."
+        );
+        assert_eq!(
+            Messages::bad_idea(true, Locale::Uk),
+            "Це, напевно, була погана ідея..."
+        );
+        assert_eq!(
+            Messages::bad_idea(false, Locale::Uk),
+            "Це була погана ідея..."
+        );
+        assert_eq!(
+            Messages::distant_thunder(Hearing::Plainly, Locale::Uk),
+            "Ви чуєте гуркіт далекого грому..."
+        );
+    }
+
+    #[test]
+    fn test_i18n_item_and_monster_translation() {
+        assert_eq!(t_item("long sword", Locale::Uk), "довгий меч");
+        assert_eq!(t_item("long sword", Locale::En), "long sword");
+        assert_eq!(t_item("dagger", Locale::Uk), "кинджал");
+        assert_eq!(
+            t_item("potion of holy water", Locale::Uk),
+            "зілля святої води"
+        );
+        assert_eq!(t_item("scroll of genocide", Locale::Uk), "сувій геноциду");
+        assert_eq!(t_item("wand of wishing", Locale::Uk), "жезл бажань");
+        assert_eq!(t_item("orc corpse", Locale::Uk), "труп орка");
+
+        assert_eq!(t_monster("orc", Locale::Uk), "орк");
+        assert_eq!(t_monster("orc", Locale::En), "orc");
+        assert_eq!(t_monster("red dragon", Locale::Uk), "червоний дракон");
+        assert_eq!(t_monster("shopkeeper", Locale::Uk), "крамар");
+        assert_eq!(t_monster("wizard of yendor", Locale::Uk), "Чарівник Єндора");
+    }
+
+    // C: objnam.c makeplural, singplur_compound
+    #[test]
+    fn makeplural_splits_at_c_compounds() {
+        assert_eq!(makeplural("amulet of ESP"), "amulets of ESP");
+        assert_eq!(makeplural("amulet versus poison"), "amulets versus poison");
+        assert_eq!(makeplural("lurker above"), "lurkers above");
+        assert_eq!(makeplural("ruby"), "rubies");
+        assert_eq!(makeplural("topaz stone"), "topaz stones");
+    }
+}

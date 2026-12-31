@@ -5,7 +5,7 @@ usage: seedsearch.py [--tries K] [--rounds N] [--table OLD.tsv] [scenario...]
 
 A re-recorded trace is a new game: the same scenario with another seed reaches other lines of C. This tool
 runs each scenario with its seeds default, default+1, ... default+K-1 in the coverage kit
-($NETHACKED_ORACLE/cov, built by coverage.sh), keeps the runs that show their subject (`@want`) and,
+($NAVA_ORACLE/cov, built by coverage.sh), keeps the runs that show their subject (`@want`) and,
 round by round, picks for each scenario the seed whose lines make the most of the union over all scenarios,
 counting for each card at most the lines OLD.tsv says it reached (the table to keep up with). It prints
 the `@seed` each scenario needs (nothing when the default is best) and the union per card. A local tool.
@@ -18,10 +18,10 @@ import tempfile
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parent
-BASE = Path(os.environ.get("NETHACKED_ORACLE", Path.home() / ".cache" / "nethacked-oracle"))
+BASE = Path(os.environ.get("NAVA_ORACLE", Path.home() / ".cache" / "nava-oracle"))
 COV = BASE / "cov"
-os.environ["NETHACKED_ORACLE"] = str(COV)
-os.environ["NETHACKED_OUT"] = tempfile.mkdtemp(prefix="seedsearch-")
+os.environ["NAVA_ORACLE"] = str(COV)
+os.environ["NAVA_OUT"] = tempfile.mkdtemp(prefix="seedsearch-")
 sys.path.insert(0, str(KIT))
 import coverage  # noqa: E402
 import record  # noqa: E402

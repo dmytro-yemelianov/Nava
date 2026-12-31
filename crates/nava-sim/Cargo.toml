@@ -1,0 +1,32 @@
+[package]
+name = "nava-sim"
+license = "NGPL"
+version = "2.0.0"
+authors = ["Dmytro Yemelianov (Emelyanov)"]
+edition = "2021"
+description = "Deterministic simulation engine, replay logger, and event processor for Nava"
+
+[dependencies]
+nava-types = { path = "../nava-types" }
+nava-arena = { path = "../nava-arena" }
+nava-dungeon = { path = "../nava-dungeon" }
+nava-core = { path = "../nava-core" }
+nava-data = { path = "../nava-data" }
+nava-lua = { path = "../nava-lua" }
+nava-i18n = { path = "../nava-i18n" }
+rand = "0.9"
+rand_chacha = { version = "0.9", features = ["serde"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+regex-lite = "0.1.9"
+
+
+[features]
+# Replay of C oracle traces (tests/oracle): trace parser and RNG tape. Tests only.
+oracle = []
+
+[dev-dependencies]
+nava-sim = { path = ".", features = ["oracle"] }
+nava-replay = { path = "../nava-replay" }
+proptest = "1.5"

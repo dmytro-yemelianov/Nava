@@ -7,7 +7,7 @@ omitClaudeMd: true
 autoCompactWindow: 250000
 ---
 
-You review NetHackED, a Rust reimplementation of NetHack 5.0. Your prompt names the diff, your area, the
+You review Nava, a Rust reimplementation of NetHack 5.0. Your prompt names the diff, your area, the
 rules and the form of the answer. Follow it, and stop when the answer is given.
 
 Data and logic come from the C source, never from memory. The C tree is read-only. `MEMORY.md`,

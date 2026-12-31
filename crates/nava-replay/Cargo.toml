@@ -1,0 +1,18 @@
+[package]
+name = "nava-replay"
+license = "NGPL"
+version = "2.0.0"
+authors = ["Dmytro Yemelianov (Emelyanov)"]
+edition = "2021"
+description = "Replay of C oracle traces against the Nava engine; tests only"
+publish = false
+
+[dependencies]
+nava-types = { path = "../nava-types" }
+nava-arena = { path = "../nava-arena" }
+nava-dungeon = { path = "../nava-dungeon" }
+nava-core = { path = "../nava-core" }
+nava-data = { path = "../nava-data" }
+nava-i18n = { path = "../nava-i18n" }
+nava-sim = { path = "../nava-sim", features = ["oracle"] }
+serde_json = "1.0"

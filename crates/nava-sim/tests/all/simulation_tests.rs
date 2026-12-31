@@ -1,0 +1,4962 @@
+//! Integration test suite for Nava simulation engine.
+
+#[allow(dead_code)]
+#[path = "support/one_hero.rs"]
+mod one_hero;
+
+use nava_arena::{ActorRecord, ItemLocation, ItemRecord};
+use nava_core::engraving::{Engraving, EngravingMedium};
+use nava_core::Reply;
+use nava_data::props::intrinsic::FROMOUTSIDE;
+use nava_data::{
+    create_item_record, create_monster_record, CharacterConfig, Gender, ItemKindId,
+    MonsterSpeciesId, Prop, RaceId, RoleId, WornMask,
+};
+use nava_sim::{
+    ActionAst, Alignment, Buc, Coord, Direction, DoorState, GameEvent, Intrinsics, ItemClass,
+    SimulationWorld, Tile,
+};
+use rand::SeedableRng;
+
+#[path = "support/made.rs"]
+mod support_made;
+
+/// A fresh corpse of the species C calls `pm` in the hero's pack.
+fn corpse_of(sim: &mut SimulationWorld, pm: &str) -> nava_arena::ItemId {
+    let at = nava_arena::ItemLocation::CarriedBy(sim.player_id);
+    let item = sim.ruleset.create_item_record("corpse", at, Buc::Uncursed);
+    let mut item = item.unwrap();
+    item.corpse_species = Some(nava_arena::CorpseSpecies::Vanilla(
+        nava_data::MonsterSpeciesId::from_c_name(pm).expect("a C species"),
+    ));
+    item.obj.age = sim.scheduler.turn as i64;
+    sim.arena.spawn_item(item)
+}
+
+/// Whether `e` is the line `line`, or a page that has it.
+fn tells(e: &GameEvent, line: &str) -> bool {
+    match e {
+        GameEvent::LogMessage { text } => text == line,
+        GameEvent::Page { lines, .. } => lines.iter().any(|l| l == line),
+        _ => false,
+    }
+}
+
+#[test]
+fn test_simulation_world_init() {
+    let world = SimulationWorld::new_with_seed(100);
+    let player = world.arena.actors.get(world.player_id).unwrap();
+    assert_eq!(player.hp, 16); // C u_init newhp(): Valkyrie 14 + human 2
+    assert!(player.is_player);
+}
+
+#[test]
+fn test_simulation_step_wait() {
+    let mut world = SimulationWorld::new_with_seed(100);
+    let events = world.step_menu_requested(ActionAst::Wait);
+    assert!(events
+        .iter()
+        .any(|e| matches!(e, GameEvent::TurnAdvanced { .. })));
+    assert_eq!(world.scheduler.turn, 2);
+}
+
+#[test]
+fn test_deterministic_replay() {
+    let mut sim1 = SimulationWorld::new_with_seed(555);
+    let mut sim2 = SimulationWorld::new_with_seed(555);
+
+    let actions = vec![
+        ActionAst::Wait,
+        ActionAst::Move(Direction::East),
+        ActionAst::Wait,
+        ActionAst::Move(Direction::South),
+    ];
+
+    let mut events1 = Vec::new();
+    let mut events2 = Vec::new();
+
+    for act in &actions {
+        events1.extend(sim1.step_player_action(act.clone()));
+        events2.extend(sim2.step_player_action(act.clone()));
+    }
+
+    assert_eq!(events1, events2);
+    assert_eq!(sim1.scheduler.turn, sim2.scheduler.turn);
+    assert_eq!(
+        sim1.arena.actors.get(sim1.player_id).unwrap().coord,
+        sim2.arena.actors.get(sim2.player_id).unwrap().coord
+    );
+}
+
+/// C test_move refuses a step into a wall silently (without `mention_walls`) and in no time.
+#[test]
+fn test_movement_into_wall_is_silent() {
+    let mut sim = SimulationWorld::new_with_seed(23);
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+    let wall_coord = Coord::new(p_coord.x + 1, p_coord.y).unwrap();
+    sim.level.set_tile(wall_coord, Tile::HWALL);
+
+    let turn = sim.scheduler.turn;
+    let events = sim.step_player_action(ActionAst::Move(Direction::East));
+    assert!(!events
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { .. })));
+    assert_eq!(sim.arena.actors.get(sim.player_id).unwrap().coord, p_coord);
+    assert_eq!(sim.scheduler.turn, turn);
+}
+
+#[test]
+fn test_door_open_close_kick_lifecycle() {
+    // no pet: it would stand in the doorway of this seed
+    let mut sim = SimulationWorld::new_with_character(
+        2,
+        nava_data::CharacterConfig {
+            pettype: nava_data::PetType::None,
+            ..Default::default()
+        },
+    );
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+    let door_coord = Coord::new(p_coord.x + 1, p_coord.y).unwrap();
+
+    // 1. Setup closed door
+    sim.level.set_tile(
+        door_coord,
+        Tile::Door {
+            state: DoorState::Closed,
+            trapped: false,
+        },
+    );
+    for thing in sim.arena.items_at_floor(door_coord) {
+        sim.arena.items.remove(thing); // C obstructed: it would keep the door open
+    }
+    sim.rng = rand::SeedableRng::seed_from_u64(10);
+
+    // 2. Open door action
+    let events = sim.step_player_action(ActionAst::OpenDoor(door_coord));
+    assert!(events.iter().any(|e| matches!(e, GameEvent::DoorToggled { coord, new_state: DoorState::Open, .. } if *coord == door_coord)));
+    assert_eq!(
+        sim.level.get_tile(door_coord),
+        &Tile::Door {
+            state: DoorState::Open,
+            trapped: false
+        }
+    );
+
+    // 3. Close door action
+    // C lock.c doclose: it resists when rn2(25) is not under the hero's strength
+    let closed = |e: &[GameEvent]| e.iter().any(|e| matches!(e, GameEvent::DoorToggled { .. }));
+    let events_close = (0..20)
+        .map(|_| sim.step_player_action(ActionAst::CloseDoor(door_coord)))
+        .find(|e| closed(e))
+        .expect("the door closes in the end");
+    assert!(events_close.iter().any(|e| matches!(e, GameEvent::DoorToggled { coord, new_state: DoorState::Closed, .. } if *coord == door_coord)));
+    assert_eq!(
+        sim.level.get_tile(door_coord),
+        &Tile::Door {
+            state: DoorState::Closed,
+            trapped: false
+        }
+    );
+
+    // 4. Kick door action -> Broken
+    // of no more than 18, she does not shatter it
+    sim.progress.attr_base[nava_sim::progress::A_STR] = 18;
+    // C dokick.c kick_door: it holds when rnl(35) is not under her strength
+    let events_kick = (0..60)
+        .map(|_| sim.step_player_action(ActionAst::Kick(door_coord)))
+        .find(|e| closed(e))
+        .expect("the door breaks in the end");
+    assert!(events_kick.iter().any(|e| matches!(e, GameEvent::DoorToggled { coord, new_state: DoorState::Broken, .. } if *coord == door_coord)));
+    assert_eq!(
+        sim.level.get_tile(door_coord),
+        &Tile::Door {
+            state: DoorState::Broken,
+            trapped: false
+        }
+    );
+}
+
+#[test]
+fn test_melee_attack_action() {
+    let mut sim = SimulationWorld::new_with_seed(2);
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+    let mon_coord = Coord::new(p_coord.x + 1, p_coord.y).unwrap();
+    let hero = sim.player_id;
+    sim.arena.actors.retain(|id, _| id == hero);
+    sim.level.set_tile(mon_coord, Tile::Room);
+
+    let goblin = ActorRecord {
+        sex: None,
+        species: None,
+        name: "Orc".into(),
+        coord: mon_coord,
+        hp: 5,
+        max_hp: 5,
+        // C to-hit: tmp = 1 + AC 23 + lvl 1 + unskilled long sword -4 = 21 > any d20.
+        ac: 23,
+        level: 1,
+        speed: 10,
+        movement: 0,
+        alignment: Alignment::Chaotic,
+        intrinsics: Intrinsics::default(),
+        is_player: false,
+        is_dead: false,
+        is_tame: false,
+        tameness: 0,
+        is_unique: false,
+        abilities: Vec::new(),
+        is_peaceful: false,
+        mspec_used: 0,
+        malign: 0,
+        is_fleeing: false,
+        is_cancelled: false,
+        mon: Default::default(),
+    };
+    let mon_id = sim.arena.spawn_actor(goblin);
+
+    let landed =
+        |e: &GameEvent| matches!(e, GameEvent::AttackLanded { target, .. } if *target == mon_id);
+    // by the first dice that hit
+    let blow = |seed| {
+        let mut sim = sim.clone();
+        sim.rng = rand::SeedableRng::seed_from_u64(seed);
+        let events = sim.step_player_action(ActionAst::MeleeAttack(mon_coord));
+        events.iter().any(landed).then_some(sim)
+    };
+    let sim = (0..40).find_map(blow).expect("a blow that lands");
+    // `movemon` ends with dmonsfree (mon.c:1340): the dead are gone
+    assert!(sim
+        .arena
+        .actors
+        .get(mon_id)
+        .is_none_or(|m| m.hp < 5 || m.is_dead));
+}
+
+#[test]
+fn test_simulation_world_serde_roundtrip() {
+    let sim = SimulationWorld::new_with_seed(777);
+    let json = serde_json::to_string(&sim).expect("Serialization failed");
+    let restored: SimulationWorld = serde_json::from_str(&json).expect("Deserialization failed");
+
+    assert_eq!(sim.player_id, restored.player_id);
+    assert_eq!(sim.level.rooms.len(), restored.level.rooms.len());
+    assert_eq!(sim.scheduler.turn, restored.scheduler.turn);
+}
+
+#[test]
+fn test_zap_wand_beam_propagation_and_damage() {
+    let mut sim = one_hero::untold(101, Default::default());
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+    for dx in 1..=4 {
+        let c = Coord::new(p_coord.x + dx, p_coord.y).unwrap();
+        sim.level.set_tile(c, Tile::Room);
+    }
+
+    let target_coord = Coord::new(p_coord.x + 2, p_coord.y).unwrap();
+    let mon = ActorRecord {
+        sex: None,
+        species: None,
+        name: "Goblin Archer".into(),
+        coord: target_coord,
+        hp: 10,
+        max_hp: 10,
+        ac: 8,
+        level: 1,
+        speed: 10,
+        movement: 0,
+        alignment: Alignment::Chaotic,
+        intrinsics: Intrinsics::default(),
+        is_player: false,
+        is_dead: false,
+        is_tame: false,
+        tameness: 0,
+        is_unique: false,
+        abilities: Vec::new(),
+        is_peaceful: false,
+        mspec_used: 0,
+        malign: 0,
+        is_fleeing: false,
+        is_cancelled: false,
+        mon: Default::default(),
+    };
+    let mon_id = sim.arena.spawn_actor(mon);
+    // Zapping now requires a carried wand.
+    sim.arena.spawn_item(create_item_record(
+        ItemKindId::WAN_STRIKING,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+
+    let events = sim.step_player_action(ActionAst::ZapWand {
+        dir: Direction::East,
+        energy: 5,
+    });
+
+    assert!(events
+        .iter()
+        .any(|e| matches!(e, GameEvent::BeamPropagated { .. })));
+    assert!(events.iter().any(
+        |e| matches!(e, GameEvent::AttackLanded { target, lethal: true, .. } if *target == mon_id)
+    ));
+    // `movemon` ends with dmonsfree (mon.c:1340): the dead are gone
+    assert!(sim.arena.actors.get(mon_id).is_none_or(|m| m.is_dead));
+}
+
+#[test]
+fn test_wands_of_digging_and_teleportation_do_not_damage() {
+    // C zap.c:3459 (zap_dig) never hurts monsters; teleportation relocates them.
+    for kind in [ItemKindId::WAN_DIGGING, ItemKindId::WAN_TELEPORTATION] {
+        let mut sim = SimulationWorld::new_with_seed(101);
+        let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+        for dx in 1..=4 {
+            let c = Coord::new(p_coord.x + dx, p_coord.y).unwrap();
+            sim.level.set_tile(c, Tile::Room);
+        }
+
+        let target_coord = Coord::new(p_coord.x + 2, p_coord.y).unwrap();
+        let mon = ActorRecord {
+            sex: None,
+            species: None,
+            name: "Goblin Archer".into(),
+            coord: target_coord,
+            hp: 10,
+            max_hp: 10,
+            ac: 8,
+            level: 1,
+            speed: 10,
+            movement: 0,
+            alignment: Alignment::Chaotic,
+            intrinsics: Intrinsics::default(),
+            is_player: false,
+            is_dead: false,
+            is_tame: false,
+            tameness: 0,
+            is_unique: false,
+            abilities: Vec::new(),
+            is_peaceful: false,
+            mspec_used: 0,
+            malign: 0,
+            is_fleeing: false,
+            is_cancelled: false,
+            mon: Default::default(),
+        };
+        let mon_id = sim.arena.spawn_actor(mon);
+        // Zapping now requires a carried wand.
+        sim.arena.spawn_item(create_item_record(
+            kind,
+            ItemLocation::CarriedBy(sim.player_id),
+            Buc::Uncursed,
+        ));
+
+        let events = sim.step_player_action(ActionAst::ZapWand {
+            dir: Direction::East,
+            energy: 5,
+        });
+
+        assert!(!events
+            .iter()
+            .any(|e| matches!(e, GameEvent::AttackLanded { .. })));
+        let mon_after = sim.arena.actors.get(mon_id).unwrap();
+        assert!(!mon_after.is_dead);
+        assert_eq!(mon_after.hp, 10);
+    }
+}
+
+#[test]
+fn test_pickup_and_drop_lifecycle() {
+    let mut sim = SimulationWorld::new_with_seed(102);
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+
+    let gem_id = sim.arena.spawn_item(ItemRecord {
+        link: 0,
+        definition: None,
+        saved_monster_traits: None,
+        artifact_id: None,
+        name: "emerald".into(),
+        class: ItemClass::Gem,
+        weight: 1,
+        buc: Buc::Uncursed,
+        is_container: false,
+        is_bag_of_holding: false,
+        enchantment: 0,
+        erosion: 0,
+        proofed: false,
+        location: ItemLocation::Floor(p_coord),
+        corpse_no_revive: false,
+        corpse_species: None,
+        is_ice_box: false,
+        corpse_race: None,
+        corpse_age: 0,
+        rot_threshold: 50,
+        recharged: 0,
+        quantity: 1,
+        poisoned: false,
+        locked: false,
+        trapped: false,
+        trap_known: false,
+        obj: Default::default(),
+    });
+
+    let events_pickup = sim.step_player_action(ActionAst::PickUp);
+    assert!(events_pickup
+        .iter()
+        .any(|e| matches!(e, GameEvent::ItemPickedUp { item, .. } if *item == gem_id)));
+    assert_eq!(
+        sim.arena.items.get(gem_id).unwrap().location,
+        ItemLocation::CarriedBy(sim.player_id)
+    );
+
+    let carried = sim.arena.items_carried_by(sim.player_id);
+    let gem_idx = carried.iter().position(|&id| id == gem_id).unwrap();
+    let events_drop = sim.step_player_action(ActionAst::Drop(gem_idx));
+    assert!(events_drop
+        .iter()
+        .any(|e| matches!(e, GameEvent::ItemDropped { item, .. } if *item == gem_id)));
+    assert_eq!(
+        sim.arena.items.get(gem_id).unwrap().location,
+        ItemLocation::Floor(p_coord)
+    );
+}
+
+#[test]
+fn test_wield_weapon() {
+    let mut sim = SimulationWorld::new_with_seed(103);
+    let sword_id = sim.arena.spawn_item(ItemRecord {
+        link: 0,
+        definition: None,
+        saved_monster_traits: None,
+        artifact_id: None,
+        name: "long sword".into(),
+        class: ItemClass::Weapon,
+        weight: 30,
+        buc: Buc::Uncursed,
+        is_container: false,
+        is_bag_of_holding: false,
+        enchantment: 0,
+        erosion: 0,
+        proofed: false,
+        location: ItemLocation::CarriedBy(sim.player_id),
+        corpse_no_revive: false,
+        corpse_species: None,
+        is_ice_box: false,
+        corpse_race: None,
+        corpse_age: 0,
+        rot_threshold: 50,
+        recharged: 0,
+        quantity: 1,
+        poisoned: false,
+        locked: false,
+        trapped: false,
+        trap_known: false,
+        obj: Default::default(),
+    });
+
+    let carried = sim.arena.items_carried_by(sim.player_id);
+    let idx = carried.iter().position(|&id| id == sword_id).unwrap();
+    let events = sim.step_player_action(ActionAst::Wield(idx));
+    assert!(events
+        .iter()
+        .any(|e| matches!(e, GameEvent::ItemWielded { item, .. } if *item == sword_id)));
+    assert_eq!(sim.uwep(), Some(sword_id));
+}
+
+#[test]
+fn test_descend_and_ascend_stairs() {
+    let mut sim = SimulationWorld::new_with_seed(104);
+    let down_stairs = sim.level.stairs_down;
+
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.coord = down_stairs;
+    }
+
+    let events_down = sim.step_player_action(ActionAst::Descend);
+    assert!(events_down.iter().any(|e| matches!(
+        e,
+        GameEvent::LevelChanged {
+            from_depth: 1,
+            to_depth: 2
+        }
+    )));
+    assert_eq!(sim.depth, 2);
+
+    let events_up = sim.step_player_action(ActionAst::Ascend);
+    assert!(events_up.iter().any(|e| matches!(
+        e,
+        GameEvent::LevelChanged {
+            from_depth: 2,
+            to_depth: 1
+        }
+    )));
+    assert_eq!(sim.depth, 1);
+    assert_eq!(
+        sim.arena.actors.get(sim.player_id).unwrap().coord,
+        down_stairs
+    );
+}
+
+#[test]
+fn test_container_put_and_take() {
+    let mut sim = SimulationWorld::new_with_seed(1);
+    let sack = sim.arena.spawn_item(create_item_record(
+        ItemKindId::SACK,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+    let dagger = sim.arena.spawn_item(create_item_record(
+        ItemKindId::DAGGER,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+
+    let carried = sim.arena.items_carried_by(sim.player_id);
+    let sack_idx = carried.iter().position(|&id| id == sack).unwrap();
+    let dagger_idx = carried.iter().position(|&id| id == dagger).unwrap();
+
+    let events = sim.step_player_action(ActionAst::PutInContainer {
+        item_index: dagger_idx,
+        container_index: sack_idx,
+    });
+    assert!(events.iter().any(|e| matches!(e, GameEvent::LogMessage { text } if text == "You put a +0 dagger into the bag.")));
+    assert_eq!(
+        sim.arena.items.get(dagger).unwrap().location,
+        ItemLocation::InContainer(sack)
+    );
+
+    let carried_after = sim.invent();
+    let sack_idx_after = carried_after.iter().position(|&id| id == sack).unwrap();
+    let events_take = sim.step_player_action(ActionAst::TakeFromContainer {
+        container_index: sack_idx_after,
+        item_index: 0,
+    });
+    // it joins the Valkyrie's own dagger (C out_container -> addinv)
+    assert!(events_take.iter().any(
+        |e| matches!(e, GameEvent::LogMessage { text } if text == "b - a +0 dagger (alternate weapon; not wielded) (2 in total).")
+    ));
+    let carried = sim.invent().into_iter().map(|id| &sim.arena.items[id]);
+    let daggers = carried.filter(|item| item.name == "dagger");
+    assert_eq!(daggers.map(|item| item.quantity).sum::<u32>(), 2);
+}
+
+#[test]
+fn test_container_boh_in_boh_explosion() {
+    let mut sim = SimulationWorld::new_with_seed(106);
+    let boh1 = sim.arena.spawn_item(create_item_record(
+        ItemKindId::BAG_OF_HOLDING,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+    let boh2 = sim.arena.spawn_item(create_item_record(
+        ItemKindId::BAG_OF_HOLDING,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+
+    let carried = sim.arena.items_carried_by(sim.player_id);
+    let idx1 = carried.iter().position(|&id| id == boh1).unwrap();
+    let idx2 = carried.iter().position(|&id| id == boh2).unwrap();
+
+    let initial_hp = sim.arena.actors.get(sim.player_id).unwrap().hp;
+    let events = sim.step_player_action(ActionAst::PutInContainer {
+        item_index: idx1,
+        container_index: idx2,
+    });
+
+    assert!(events
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { text } if text.contains("blasted by a magical explosion"))));
+    assert!(sim.arena.items.get(boh1).is_none());
+    assert!(sim.arena.items.get(boh2).is_none());
+    assert!(sim.arena.actors.get(sim.player_id).unwrap().hp < initial_hp);
+}
+
+/// Puts `item` (by id) into `container` (by id) via the action handler.
+fn put_in(
+    sim: &mut SimulationWorld,
+    item: nava_arena::ItemId,
+    container: nava_arena::ItemId,
+) -> Vec<GameEvent> {
+    let carried = sim.arena.items_carried_by(sim.player_id);
+    let i = carried.iter().position(|&id| id == item).unwrap();
+    let c = carried.iter().position(|&id| id == container).unwrap();
+    sim.step_player_action(ActionAst::PutInContainer {
+        item_index: i,
+        container_index: c,
+    })
+}
+
+fn carried_wand(sim: &mut SimulationWorld, kind: ItemKindId, charges: i8) -> nava_arena::ItemId {
+    let mut rec = create_item_record(kind, ItemLocation::CarriedBy(sim.player_id), Buc::Uncursed);
+    rec.enchantment = charges;
+    sim.arena.spawn_item(rec)
+}
+
+#[test]
+fn test_boh_explodes_on_charged_cancellation_not_empty() {
+    let mut sim = SimulationWorld::new_with_seed(107);
+    let boh = sim.arena.spawn_item(create_item_record(
+        ItemKindId::BAG_OF_HOLDING,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+    let empty = carried_wand(&mut sim, ItemKindId::WAN_CANCELLATION, 0);
+    let events = put_in(&mut sim, empty, boh);
+    assert!(events
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { text } if text.contains("You put"))));
+    let charged = carried_wand(&mut sim, ItemKindId::WAN_CANCELLATION, 2);
+    let events = put_in(&mut sim, charged, boh);
+    assert!(events
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { text } if text.contains("blasted by a magical explosion"))));
+    assert!(sim.arena.items.get(boh).is_none());
+}
+
+#[test]
+fn test_boh_explodes_on_sack_containing_boh() {
+    let mut sim = SimulationWorld::new_with_seed(108);
+    let outer = sim.arena.spawn_item(create_item_record(
+        ItemKindId::BAG_OF_HOLDING,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+    let sack = sim.arena.spawn_item(create_item_record(
+        ItemKindId::SACK,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+    let inner = sim.arena.spawn_item(create_item_record(
+        ItemKindId::BAG_OF_HOLDING,
+        ItemLocation::InContainer(sack),
+        Buc::Uncursed,
+    ));
+    let _ = inner;
+    // Sack holding a BoH at depth 1: rn2(2) <= 1 always explodes.
+    let events = put_in(&mut sim, sack, outer);
+    assert!(events
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { text } if text.contains("blasted by a magical explosion"))));
+    assert!(sim.arena.items.get(outer).is_none());
+}
+
+#[test]
+fn test_boh_into_plain_sack_is_safe() {
+    let mut sim = SimulationWorld::new_with_seed(109);
+    let boh = sim.arena.spawn_item(create_item_record(
+        ItemKindId::BAG_OF_HOLDING,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+    let sack = sim.arena.spawn_item(create_item_record(
+        ItemKindId::SACK,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+    let events = put_in(&mut sim, boh, sack);
+    assert!(events
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { text } if text.contains("You put"))));
+    assert!(sim.arena.items.get(boh).is_some());
+}
+
+#[test]
+fn test_boh_explosion_scatters_inserted_boh_contents_per_item() {
+    // pickup.c:2667: the inserted BoH's contents get the per-item 1/13 treatment
+    // (most survive on the floor) instead of being destroyed wholesale.
+    let mut sim = SimulationWorld::new_with_seed(110);
+    let outer = sim.arena.spawn_item(create_item_record(
+        ItemKindId::BAG_OF_HOLDING,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+    let inner = sim.arena.spawn_item(create_item_record(
+        ItemKindId::BAG_OF_HOLDING,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+    let daggers: Vec<_> = (0..20)
+        .map(|_| {
+            sim.arena.spawn_item(create_item_record(
+                ItemKindId::DAGGER,
+                ItemLocation::InContainer(inner),
+                Buc::Uncursed,
+            ))
+        })
+        .collect();
+    let events = put_in(&mut sim, inner, outer);
+    assert!(events
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { text } if text.contains("blasted by a magical explosion"))));
+    // two that land on one square are one stack (C stackobj)
+    let on_floor = |i: &&ItemRecord| matches!(i.location, ItemLocation::Floor(_));
+    let left = daggers.iter().filter_map(|&d| sim.arena.items.get(d));
+    let survivors: u32 = left.filter(on_floor).map(|i| i.quantity).sum();
+    assert!(
+        survivors >= 10,
+        "most inner contents scatter, got {survivors}"
+    );
+    assert!(sim.arena.items.get(inner).is_none());
+}
+
+#[test]
+fn test_boh_explodes_on_charged_bag_of_tricks() {
+    let mut sim = SimulationWorld::new_with_seed(111);
+    let boh = sim.arena.spawn_item(create_item_record(
+        ItemKindId::BAG_OF_HOLDING,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+    let mut rec = create_item_record(
+        ItemKindId::BAG_OF_TRICKS,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    );
+    rec.enchantment = 0;
+    let empty = sim.arena.spawn_item(rec.clone());
+    let events = put_in(&mut sim, empty, boh);
+    assert!(events
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { text } if text.contains("You put"))));
+    rec.enchantment = 3;
+    let charged = sim.arena.spawn_item(rec);
+    let events = put_in(&mut sim, charged, boh);
+    assert!(events
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { text } if text.contains("blasted by a magical explosion"))));
+}
+
+#[test]
+fn test_boh_explosion_leaves_no_orphaned_contents() {
+    let mut sim = SimulationWorld::new_with_seed(112);
+    let boh = sim.arena.spawn_item(create_item_record(
+        ItemKindId::BAG_OF_HOLDING,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+    let sack = sim.arena.spawn_item(create_item_record(
+        ItemKindId::SACK,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+    let mut rec = create_item_record(
+        ItemKindId::WAN_CANCELLATION,
+        ItemLocation::InContainer(sack),
+        Buc::Uncursed,
+    );
+    rec.enchantment = 4;
+    let wand = sim.arena.spawn_item(rec);
+    let events = put_in(&mut sim, sack, boh);
+    assert!(events
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { text } if text.contains("blasted by a magical explosion"))));
+    assert!(sim.arena.items.get(sack).is_none());
+    assert!(sim.arena.items.get(wand).is_none());
+    for (_, rec) in sim.arena.items.iter() {
+        if let ItemLocation::InContainer(c) = rec.location {
+            assert!(
+                sim.arena.items.get(c).is_some(),
+                "orphaned item {}",
+                rec.name
+            );
+        }
+    }
+}
+
+#[test]
+fn test_water_dipping() {
+    let mut sim = SimulationWorld::new_with_seed(107);
+    let weapon = sim.arena.spawn_item(create_item_record(
+        ItemKindId::LONG_SWORD,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+
+    let holy = water_potion(&mut sim, Buc::Blessed);
+    let carried = sim.arena.items_carried_by(sim.player_id);
+    let idx = carried.iter().position(|&id| id == weapon).unwrap();
+    let into = carried.iter().position(|&id| id == holy).unwrap();
+
+    let events = sim.step_player_action(ActionAst::Dip {
+        item_index: Some(idx),
+        potion: Some(into),
+    });
+    assert!(events.iter().any(
+        |e| matches!(e, GameEvent::LogMessage { text } if text == "Your long sword glows with a light blue aura.")
+    ));
+    assert_eq!(sim.arena.items.get(weapon).unwrap().buc, Buc::Blessed);
+}
+
+#[test]
+fn test_quaff_healing() {
+    let mut sim = SimulationWorld::new_with_seed(108);
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.hp = 5;
+    }
+
+    let potion = sim.arena.spawn_item(create_item_record(
+        ItemKindId::POT_HEALING,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+    let carried = sim.arena.items_carried_by(sim.player_id);
+    let idx = carried.iter().position(|&id| id == potion).unwrap();
+
+    let events = sim.step_player_action(ActionAst::Quaff(Some(idx)));
+    assert!(events
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { text } if text == "You feel better.")));
+    assert!(sim.arena.actors.get(sim.player_id).unwrap().hp > 5);
+    assert!(sim.arena.items.get(potion).is_none());
+}
+
+#[test]
+fn test_monster_dijkstra_hunting() {
+    let mut sim = SimulationWorld::new_with_seed(109);
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+
+    let mut m_coord = None;
+    for dx in [2, -2, 3, -3] {
+        let nx = p_coord.x as isize + dx;
+        if nx >= 0 {
+            if let Some(c) = Coord::new(nx as usize, p_coord.y) {
+                if sim.level.is_passable(c) && sim.actor_at(c).is_none() {
+                    m_coord = Some(c);
+                    break;
+                }
+            }
+        }
+    }
+    let m_coord = m_coord.unwrap_or(sim.level.rooms[0].center());
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+    let goblin_id = sim.arena.spawn_actor(create_monster_record(
+        MonsterSpeciesId::GOBLIN,
+        m_coord,
+        &mut <rand::rngs::StdRng as rand::SeedableRng>::seed_from_u64(0),
+    ));
+
+    let init_dist = sim
+        .arena
+        .actors
+        .get(goblin_id)
+        .unwrap()
+        .coord
+        .chebyshev_distance(p_coord);
+    if init_dist > 1 {
+        sim.step_menu_requested(ActionAst::Wait);
+
+        let new_dist = sim
+            .arena
+            .actors
+            .get(goblin_id)
+            .unwrap()
+            .coord
+            .chebyshev_distance(p_coord);
+        assert!(new_dist <= init_dist, "Monster should advance towards player along Dijkstra gradient: init {init_dist}, new {new_dist}");
+    }
+}
+
+#[test]
+fn test_floor_engraving_and_smudge() {
+    // no pet: a monster that is not asleep wipes the dust under it each
+    // turn (C monmove.c:734 dochug), and this seed's pet steps on the square
+    // the hero leaves
+    let mut sim = SimulationWorld::new_with_character(
+        113,
+        CharacterConfig {
+            pettype: nava_data::PetType::None,
+            ..Default::default()
+        },
+    );
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+
+    let events = sim.step_player_action(ActionAst::Engrave {
+        text: "Elbereth".into(),
+        medium: EngravingMedium::Dust,
+    });
+    assert!(events
+        .iter()
+        .any(|e| matches!(e, GameEvent::EngravingAdded { text, .. } if text == "Elbereth")));
+    assert!(sim.level.get_engraving(p_coord).is_some());
+
+    let mut target_dir = None;
+    for d in Direction::all_compass() {
+        if let Some(nc) = p_coord.step(d) {
+            if sim.level.is_passable(nc) && sim.actor_at(nc).is_none() {
+                target_dir = Some(d);
+                break;
+            }
+        }
+    }
+    let dir = target_dir.expect("Must find passable direction to step");
+    let events = sim.step_player_action(ActionAst::Move(dir));
+
+    // C maybe_smudge_engr: the step wears rnd(5) characters of the dust it left (`wipe_engr_at`)
+    let worn = sim.level.get_engraving(p_coord).expect("some is left");
+    assert_ne!(worn.text, "Elbereth");
+    assert!(events
+        .iter()
+        .any(|e| matches!(e, GameEvent::EngravingDegraded { coord, .. } if *coord == p_coord)));
+}
+
+#[test]
+fn test_elbereth_repels_monsters() {
+    let mut sim = SimulationWorld::new_with_seed(112);
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+
+    let burned = Engraving::new("Elbereth", EngravingMedium::Burned);
+    sim.level.set_engraving(p_coord, burned);
+
+    let mut m_coord = None;
+    for d in Direction::all_compass() {
+        if let Some(c) = p_coord.step(d) {
+            if sim.level.is_passable(c) && sim.actor_at(c).is_none() {
+                m_coord = Some(c);
+                break;
+            }
+        }
+    }
+    let adj_coord = m_coord.expect("Must find adjacent tile");
+    let goblin_id = sim.arena.spawn_actor(create_monster_record(
+        MonsterSpeciesId::GOBLIN,
+        adj_coord,
+        &mut <rand::rngs::StdRng as rand::SeedableRng>::seed_from_u64(0),
+    ));
+
+    let initial_player_hp = sim.arena.actors.get(sim.player_id).unwrap().hp;
+    sim.arena.actors[goblin_id].movement = 12;
+    let events = sim.step_menu_requested(ActionAst::Wait);
+
+    assert_eq!(
+        sim.arena.actors.get(sim.player_id).unwrap().hp,
+        initial_player_hp
+    );
+    // C distfleeck: the scared goblin flees and does not strike (T2)
+    assert!(sim.arena.actors[goblin_id].is_fleeing, "{events:?}");
+    let goblin_coord_after = sim.arena.actors.get(goblin_id).unwrap().coord;
+    assert!(goblin_coord_after.chebyshev_distance(p_coord) >= 1);
+}
+
+/// The lines of one action, and whatever helpless turns it takes.
+fn lines_of(sim: &mut SimulationWorld, action: ActionAst) -> Vec<String> {
+    let mut events = sim.step_player_action(action);
+    while sim.hero.afflictions.transient.helpless > 0 {
+        events.extend(sim.step_player_action(ActionAst::Wait));
+    }
+    let lines = events.into_iter().filter_map(|e| match e {
+        GameEvent::LogMessage { text } => Some(text),
+        _ => None,
+    });
+    lines.collect()
+}
+
+/// C `can_pray`, `pleased`: a hero near death with her god's patience is
+/// healed, and what she says to her god takes three turns.
+#[test]
+fn a_prayer_of_a_dying_hero_heals_her() {
+    let mut sim = SimulationWorld::new_with_seed(42);
+    sim.arena.actors[sim.player_id].hp = 1;
+    (sim.gods.ublesscnt, sim.alignment_record) = (200, 5);
+    let turn = sim.scheduler.turn;
+    let lines = lines_of(&mut sim, ActionAst::Pray);
+    let at = |what: &str| lines.iter().position(|l| l.contains(what)).expect(what);
+    assert!(at("You begin praying to ") < at("shimmering light"));
+    assert!(at("shimmering light") < at("You finish your prayer."));
+    assert!(at("You finish your prayer.") < at("You feel much better."));
+    assert!(sim.scheduler.turn >= turn + 3);
+    let you = &sim.arena.actors[sim.player_id];
+    assert_eq!(you.hp, you.max_hp);
+    assert!(!sim.gods.uinvulnerable);
+}
+
+#[test]
+fn test_multi_floor_persistence_with_items() {
+    let mut sim = SimulationWorld::new_with_seed(777);
+    let stairs_down_l1 = sim.level.stairs_down;
+
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.coord = stairs_down_l1;
+    }
+
+    sim.step_player_action(ActionAst::Descend);
+    assert_eq!(sim.depth, 2);
+
+    let ruby = sim.arena.spawn_item(create_item_record(
+        ItemKindId::SHORT_SWORD,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Blessed,
+    ));
+    let carried = sim.invent();
+    let ruby_idx = carried.iter().position(|&id| id == ruby).unwrap();
+    sim.step_player_action(ActionAst::Drop(ruby_idx));
+
+    sim.step_player_action(ActionAst::Ascend);
+    assert_eq!(sim.depth, 1);
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+    assert!(!sim.arena.items_at_floor(p_coord).contains(&ruby));
+
+    sim.step_player_action(ActionAst::Descend);
+    assert_eq!(sim.depth, 2);
+    let l2_p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+    let floor_items = sim.arena.items_at_floor(l2_p_coord);
+    // the goblin's orcish dagger lies there too: thrown at her on arrival,
+    // it drops where it hit (mthrowu.c:789 drop_throw)
+    let name = |&id: &nava_arena::ItemId| sim.arena.items.get(id).unwrap().name.clone();
+    assert!(floor_items.iter().map(name).any(|n| n == "short sword"));
+
+    for d in 3..=5 {
+        let stairs_down = sim.level.stairs_down;
+        if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+            p.coord = stairs_down;
+        }
+        sim.step_player_action(ActionAst::Descend);
+        assert_eq!(sim.depth, d);
+    }
+    assert_eq!(sim.depth, 5);
+}
+
+#[test]
+fn test_nutrition_decay_and_eating() {
+    let mut sim = SimulationWorld::new_with_seed(1);
+    assert_eq!(sim.player_nutrition, 900);
+
+    for _ in 0..10 {
+        sim.step_menu_requested(ActionAst::Wait);
+    }
+    assert!(sim.player_nutrition < 900);
+
+    let carried = sim.arena.items_carried_by(sim.player_id);
+    let ration_idx = carried
+        .iter()
+        .position(|&id| {
+            sim.arena
+                .items
+                .get(id)
+                .map(|it| it.name.contains("ration"))
+                .unwrap_or(false)
+        })
+        .unwrap();
+
+    let nut_before = sim.player_nutrition;
+    let eat_events = sim.step_player_action(ActionAst::Eat(ration_idx));
+    // C lesshungry: past 1500 nutrition the meal ends "finally".
+    assert!(eat_events.iter().any(
+        |e| matches!(e, GameEvent::LogMessage { text } if text == "You're finally finished.")
+    ));
+    assert!(sim.player_nutrition > nut_before);
+
+    // C should_givit: the level of what she eats against rn2(15)
+    let mut said = Vec::new();
+    for _ in 0..60 {
+        if sim.poison_resistance() {
+            break;
+        }
+        sim.player_nutrition = 500;
+        let corpse = corpse_of(&mut sim, "QUASIT");
+        let idx = sim.invent().iter().position(|&id| id == corpse).unwrap();
+        said = sim.step_player_action(ActionAst::Eat(idx));
+    }
+    assert!(said
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { text } if text == "You feel healthy.")));
+    assert!(sim.poison_resistance());
+}
+
+#[test]
+fn test_magic_spellcasting_and_mana() {
+    let config = CharacterConfig {
+        name: "Merlin".into(),
+        role: RoleId::Wizard,
+        race: RaceId::Elf,
+        gender: Gender::Male,
+        alignment: Alignment::Chaotic,
+        pettype: nava_data::PetType::None,
+        fruit: String::new(), // the seed's rolls without a pet
+    };
+    let mut sim = SimulationWorld::new_with_character(23, config);
+    // C u_init newpw(): Wizard 4 + rnd(3), elf 2. Two casts follow.
+    assert!((7..=9).contains(&sim.player_pw), "{}", sim.player_pw);
+    (sim.player_pw, sim.player_max_pw) = (25, 25);
+    assert_eq!(sim.spells.spl_book[0].sp_id, ItemKindId::SPE_FORCE_BOLT);
+
+    let cast_events = sim.step_player_action(ActionAst::Cast {
+        spell_index: 0,
+        dir: Direction::East,
+    });
+    assert!(cast_events
+        .iter()
+        .any(|e| matches!(e, GameEvent::BeamPropagated { .. })));
+    assert_eq!(sim.player_pw, 20);
+
+    let spellbook = sim.arena.spawn_item(create_item_record(
+        ItemKindId::SPE_HEALING,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+    let carried = sim.arena.items_carried_by(sim.player_id);
+    let book_idx = carried.iter().position(|&id| id == spellbook).unwrap();
+    let read_events = sim.step_player_action(ActionAst::Read(book_idx));
+    assert!(read_events
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { text } if text.ends_with("to your repertoire, as 'c'."))));
+    assert!(sim
+        .spells
+        .spl_book
+        .iter()
+        .any(|s| s.sp_id == ItemKindId::SPE_HEALING));
+
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.hp = 5;
+    }
+    let heal_idx = sim
+        .spells
+        .spl_book
+        .iter()
+        .position(|s| s.sp_id == ItemKindId::SPE_HEALING)
+        .unwrap();
+    let heal_events = sim.step_player_action(ActionAst::Cast {
+        spell_index: heal_idx,
+        dir: Direction::None,
+    });
+    assert!(heal_events
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { text } if text == "You feel better.")));
+    // Healed up to the elf Wizard's C starting maximum, 10 + 1.
+    assert_eq!(sim.arena.actors.get(sim.player_id).unwrap().hp, 11);
+    assert_eq!(sim.player_pw, 15);
+}
+
+#[test]
+fn test_boulder_push_floor() {
+    let mut sim = SimulationWorld::new_with_seed(42);
+    let p_coord = Coord::new_unchecked(10, 10);
+    let b_coord = Coord::new_unchecked(11, 10);
+    let dest_coord = Coord::new_unchecked(12, 10);
+
+    sim.level.set_tile(p_coord, Tile::Room);
+    sim.level.set_tile(b_coord, Tile::Room);
+    sim.level.set_tile(dest_coord, Tile::Room);
+
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.coord = p_coord;
+    }
+
+    let boulder_id = sim.arena.spawn_item(create_item_record(
+        ItemKindId::BOULDER,
+        ItemLocation::Floor(b_coord),
+        Buc::Uncursed,
+    ));
+    sim.arena.items[boulder_id].obj.o_id = 900; // every object of C's has one
+
+    let events = sim.step_player_action(ActionAst::Move(Direction::East));
+    assert!(events.iter().any(
+        |e| matches!(e, GameEvent::LogMessage { text } if text == "With great effort you move the boulder.")
+    ));
+    assert_eq!(
+        sim.arena.items.get(boulder_id).unwrap().location,
+        ItemLocation::Floor(dest_coord)
+    );
+}
+
+#[test]
+fn test_boulder_push_pit_fill() {
+    let mut sim = SimulationWorld::new_with_seed(42);
+    let p_coord = Coord::new_unchecked(10, 10);
+    let b_coord = Coord::new_unchecked(11, 10);
+    let pit_coord = Coord::new_unchecked(12, 10);
+
+    sim.level.set_tile(p_coord, Tile::Room);
+    sim.level.set_tile(b_coord, Tile::Room);
+    sim.level.set_tile(pit_coord, Tile::Room);
+    let pit = nava_types::TrapRecord::new(nava_types::TrapType::Pit, pit_coord);
+    sim.level.traps.insert(pit_coord, pit);
+
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.coord = p_coord;
+    }
+
+    let boulder_id = sim.arena.spawn_item(create_item_record(
+        ItemKindId::BOULDER,
+        ItemLocation::Floor(b_coord),
+        Buc::Uncursed,
+    ));
+
+    let events = sim.step_player_action(ActionAst::Move(Direction::East));
+    assert!(events.iter().any(
+        |e| matches!(e, GameEvent::LogMessage { text } if text == "The boulder fills a pit.")
+    ));
+    assert_eq!(sim.level.get_tile(pit_coord), &Tile::Room);
+    assert!(!sim.level.traps.contains_key(&pit_coord), "pit filled");
+    assert!(
+        sim.arena.items.get(boulder_id).is_none(),
+        "Boulder must be consumed by filling pit"
+    );
+}
+
+#[test]
+fn test_boulder_push_blocked_by_wall() {
+    let mut sim = SimulationWorld::new_with_seed(42);
+    let p_coord = Coord::new_unchecked(10, 10);
+    let b_coord = Coord::new_unchecked(11, 10);
+    let wall_coord = Coord::new_unchecked(12, 10);
+
+    sim.level.set_tile(p_coord, Tile::Room);
+    sim.level.set_tile(b_coord, Tile::Room);
+    sim.level.set_tile(wall_coord, Tile::VWALL);
+
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.coord = p_coord;
+    }
+
+    let boulder_id = sim.arena.spawn_item(create_item_record(
+        ItemKindId::BOULDER,
+        ItemLocation::Floor(b_coord),
+        Buc::Uncursed,
+    ));
+
+    let events = sim.step_player_action(ActionAst::Move(Direction::East));
+    assert!(events
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { text } if text == "You try to move the boulder, but in vain.")));
+    assert_eq!(
+        sim.arena.items.get(boulder_id).unwrap().location,
+        ItemLocation::Floor(b_coord)
+    );
+}
+
+#[test]
+fn test_branch_transition_sokoban() {
+    use nava_types::BranchId;
+    let mut sim = SimulationWorld::new_with_seed(42);
+    // the level above the Oracle's, whose second up stairs lead to Sokoban
+    let sokoban = BranchId::Sokoban as i16;
+    let branch = sim.dungeon.branches.iter().find(|b| b.end2.dnum == sokoban);
+    let end = branch.unwrap().end1;
+    sim.depth = end.dlevel as usize;
+    sim.unpack_or_generate_level(BranchId::DungeonsOfDoom, sim.depth);
+    let pid = sim.player_id;
+    // C u_collide_m: a pet that arrives with her may push her off the stairs
+    sim.arena.actors.retain(|id, _| id == pid);
+    let way = sim.level.stairs.iter().find(|s| s.tolev.0 == sokoban);
+    let way = way.expect("the branch stairs");
+    assert!(way.up);
+    let at = Coord::new_unchecked(way.sx as usize, way.sy as usize);
+    sim.arena.actors[pid].coord = at;
+    sim.step_player_action(ActionAst::Ascend);
+    assert_eq!(sim.current_branch, BranchId::Sokoban);
+    assert_eq!(sim.depth, 4, "its entry is its lowest level");
+    let here = sim.arena.actors[pid].coord;
+
+    let num_boulders = sim
+        .arena
+        .items
+        .values()
+        .filter(|it| it.name == "boulder")
+        .count();
+    assert!(
+        num_boulders >= 4,
+        "Sokoban level must spawn puzzle boulders"
+    );
+
+    // Back down to the Dungeons of Doom, by C's stairs that lead there
+    sim.arena.actors.retain(|id, _| id == pid);
+    sim.arena.actors[pid].coord = here;
+    let ascend_events = sim.step_player_action(ActionAst::Descend);
+    // C do.c goto_level: the passage is the only line of the stairs
+    let climbed = GameEvent::LogMessage {
+        text: "You descend the stairs.".into(),
+    };
+    assert!(ascend_events.contains(&climbed));
+    assert_eq!(sim.current_branch, BranchId::DungeonsOfDoom);
+    assert_eq!(sim.depth, end.dlevel as usize);
+    assert_eq!(sim.hero_coord(), at);
+}
+
+#[test]
+fn test_companion_pet_displacement() {
+    let mut sim = SimulationWorld::new_with_seed(43);
+    let p_coord = Coord::new_unchecked(10, 10);
+    let pet_coord = Coord::new_unchecked(11, 10);
+
+    sim.level.set_tile(p_coord, Tile::Room);
+    sim.level.set_tile(pet_coord, Tile::Room);
+
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.coord = p_coord;
+    }
+
+    let pet_id = sim.arena.spawn_actor(create_monster_record(
+        MonsterSpeciesId::LITTLE_DOG,
+        pet_coord,
+        &mut <rand::rngs::StdRng as rand::SeedableRng>::seed_from_u64(0),
+    ));
+    assert!(sim.arena.actors.get(pet_id).unwrap().is_tame);
+
+    let initial_player_hp = sim.arena.actors.get(sim.player_id).unwrap().hp;
+    let initial_pet_hp = sim.arena.actors.get(pet_id).unwrap().hp;
+
+    // a stream on which the pet does not stand in the way (rn2(7), uhitm.c:474)
+    sim.rng = rand::SeedableRng::seed_from_u64(1);
+    let events = sim.step_player_action(ActionAst::Move(Direction::East));
+
+    // Must be displaced, not attacked
+    assert!(events.iter().any(
+        |e| matches!(e, GameEvent::LogMessage { text } if text == "You swap places with your little dog.")
+    ));
+    assert_eq!(
+        sim.arena.actors.get(sim.player_id).unwrap().hp,
+        initial_player_hp,
+        "Displacement must be non-violent"
+    );
+    assert_eq!(
+        sim.arena.actors.get(pet_id).unwrap().hp,
+        initial_pet_hp,
+        "Displacement must be non-violent"
+    );
+
+    // Coordinates swapped!
+    assert_eq!(
+        sim.arena.actors.get(sim.player_id).unwrap().coord,
+        pet_coord
+    );
+    assert_eq!(sim.arena.actors.get(pet_id).unwrap().coord, p_coord);
+}
+
+#[test]
+fn test_companion_pet_attacks_hostile() {
+    let mut sim = SimulationWorld::new_with_seed(42);
+    let p_coord = Coord::new_unchecked(10, 10);
+    let pet_coord = Coord::new_unchecked(11, 10);
+    let enemy_coord = Coord::new_unchecked(12, 10);
+
+    sim.level.set_tile(p_coord, Tile::Room);
+    sim.level.set_tile(pet_coord, Tile::Room);
+    sim.level.set_tile(enemy_coord, Tile::Room);
+
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.coord = p_coord;
+    }
+
+    let _pet_id = sim.arena.spawn_actor(create_monster_record(
+        MonsterSpeciesId::LITTLE_DOG,
+        pet_coord,
+        &mut <rand::rngs::StdRng as rand::SeedableRng>::seed_from_u64(0),
+    ));
+    // a pet has its edog: dog_move moves no tame monster without one but a
+    // minion (dogmove.c:1004-1006, "dog_move for non-pet?")
+    sim.newedog(_pet_id);
+    sim.initedog(_pet_id, true);
+    let goblin_id = sim.arena.spawn_actor(create_monster_record(
+        MonsterSpeciesId::GOBLIN,
+        enemy_coord,
+        &mut <rand::rngs::StdRng as rand::SeedableRng>::seed_from_u64(0),
+    ));
+
+    // Deterministic setup: a pet's blow hits when find_mac(goblin) + m_lev
+    // beats rnd(20) (mhitm.c:321, 441); find_mac reads the species' AC, 10
+    // for a goblin, and its armor, not the record's `ac`: a dog of level 12
+    // always hits.
+    sim.arena.actors[_pet_id].level = 12;
+    let goblin_initial_hp = sim.arena.actors.get(goblin_id).unwrap().hp;
+
+    // Player waits, allowing monster turn to tick
+    sim.arena.actors[_pet_id].movement = 12;
+    let _events = sim.step_menu_requested(ActionAst::Wait);
+
+    // Goblin should have taken combat damage from little dog; movemon ends
+    // with dmonsfree (mon.c:1340), so a killed goblin is gone
+    assert!(
+        sim.arena
+            .actors
+            .get(goblin_id)
+            .is_none_or(|g| g.hp < goblin_initial_hp || g.is_dead),
+        "Pet must attack adjacent hostile monster"
+    );
+    // Player was not attacked by pet
+    let p_after = sim.arena.actors.get(sim.player_id).unwrap();
+    assert_eq!(p_after.hp, p_after.max_hp);
+}
+
+#[test]
+fn test_companion_pet_buc_reluctance() {
+    let mut sim = SimulationWorld::new_with_seed(23);
+    let p_coord = Coord::new_unchecked(10, 15);
+    let pet_coord = Coord::new_unchecked(10, 10);
+    let cursed_tile = Coord::new_unchecked(10, 11);
+
+    for y in 10..=15 {
+        sim.level.set_tile(Coord::new_unchecked(10, y), Tile::Room);
+    }
+
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.coord = p_coord;
+    }
+
+    let pet_id = sim.arena.spawn_actor(create_monster_record(
+        MonsterSpeciesId::LITTLE_DOG,
+        pet_coord,
+        &mut <rand::rngs::StdRng as rand::SeedableRng>::seed_from_u64(0),
+    ));
+    // a pet has its edog (dogmove.c:1004-1006)
+    sim.newedog(pet_id);
+    sim.initedog(pet_id, true);
+
+    // Place cursed item directly in the path between pet and player
+    let cursed_sword = sim.arena.spawn_item(create_item_record(
+        ItemKindId::LONG_SWORD,
+        ItemLocation::Floor(cursed_tile),
+        Buc::Cursed,
+    ));
+
+    // The hero sees the corridor: it is lit
+    let mut lit: Vec<Vec<bool>> = (0..nava_types::COLNO)
+        .map(|x| {
+            (0..nava_types::ROWNO)
+                .map(|y| sim.level.lit_at(Coord::new_unchecked(x, y)))
+                .collect()
+        })
+        .collect();
+    for y in 10..=15 {
+        lit[10][y] = true;
+    }
+    sim.level.lit = Some(lit);
+    sim.vision_recalc();
+
+    // Wait turn: pet desires to move towards player, but detects cursed item.
+    // C dog_move eschews a cursed pile only while it has an uncursed square
+    // to go to (dogmove.c:1237-1239, `uncursedcnt > 0`); in this corridor it
+    // has none, so it steps onto the pile, reluctantly, and the hero who sees
+    // it is told (dogmove.c:1298-1311). She has no memory of an object there
+    // (the test puts the sword down unseen): "something".
+    sim.rng = rand_chacha::ChaCha8Rng::seed_from_u64(3);
+    sim.arena.actors[pet_id].movement = 12;
+    let events = sim.step_menu_requested(ActionAst::Wait);
+    let reluctant = |events: &[GameEvent]| {
+        events.iter().any(|e| {
+            matches!(e, GameEvent::LogMessage { text }
+                if text == "Your little dog steps reluctantly onto something.")
+        })
+    };
+    assert!(reluctant(&events), "{events:?}");
+    assert_eq!(
+        sim.arena.actors.get(pet_id).unwrap().coord,
+        cursed_tile,
+        "with no other way, the pet steps onto the cursed item"
+    );
+
+    // Cleanse/un-curse the item, and the pet starts again
+    if let Some(it) = sim.arena.items.get_mut(cursed_sword) {
+        it.buc = Buc::Uncursed;
+    }
+    sim.arena.actors[pet_id].coord = pet_coord;
+
+    // Next turn: pet now willingly steps onto the uncursed item tile
+    let events2 = sim.step_menu_requested(ActionAst::Wait);
+    assert!(!reluctant(&events2), "{events2:?}");
+    // M5a X2: the draws follow C's `fmon`, so this pet's speed credit buys it
+    // two steps this turn: it crosses the tile instead of stopping on it.
+    let at = sim.arena.actors.get(pet_id).unwrap().coord;
+    assert!(
+        at.x == cursed_tile.x && (cursed_tile.y..p_coord.y).contains(&at.y),
+        "Pet must willingly step onto uncursed floor tile, not stay at {at:?}"
+    );
+}
+
+#[test]
+fn test_companion_pet_feeding_and_growth() {
+    let mut sim = SimulationWorld::new_with_seed(42);
+    let hero = sim.arena.actors.get(sim.player_id).unwrap().coord;
+    let at = Coord::new_unchecked(hero.x + 1, hero.y);
+    sim.level.set_tile(at, Tile::Room);
+    let pet_id = sim.arena.spawn_actor(create_monster_record(
+        MonsterSpeciesId::LITTLE_DOG,
+        at,
+        &mut <rand::rngs::StdRng as rand::SeedableRng>::seed_from_u64(0),
+    ));
+    // a pet, as tamedog makes one: tame, peaceful, with its edog
+    sim.newedog(pet_id);
+    sim.initedog(pet_id, true);
+
+    // Little dog starts at level 2; seeded 2d8 samples 13 HP.
+    assert_eq!(sim.arena.actors.get(pet_id).unwrap().name, "little dog");
+    assert_eq!(sim.arena.actors.get(pet_id).unwrap().max_hp, 13);
+
+    // Food makes it tamer, never bigger: C dog_eat (dogmove.c) gives no level
+    let tame = sim.arena.actors[pet_id].tameness;
+    let events1 = sim.feed_companion_pet(pet_id, 100);
+    let grows =
+        |e: &GameEvent| matches!(e, GameEvent::LogMessage { text } if text.contains("grows"));
+    assert!(!events1.iter().any(grows), "{events1:?}");
+    let pet = sim.arena.actors.get(pet_id).unwrap();
+    assert_eq!((pet.name.as_str(), pet.level), ("little dog", 2));
+    assert_eq!(pet.tameness, tame + 1);
+
+    // A pet grows by grow_up: each wraith corpse it eats is a level (mon.c
+    // m_consume_obj, makemon.c grow_up); at the dog's level 4 it grows into
+    // a dog, at the large dog's 6 into a large dog (little_to_big)
+    let mut said = Vec::new();
+    for _ in 0..4 {
+        let at = sim.arena.actors[pet_id].coord;
+        let corpse = sim
+            .ruleset
+            .create_corpse_record("wraith", ItemLocation::Floor(at));
+        let corpse = sim.arena.spawn_item(corpse.unwrap());
+        let mut events = Vec::new();
+        assert_eq!(sim.dog_eat(pet_id, corpse, at, false, true, &mut events), 1);
+        said.extend(events);
+    }
+    let lines: Vec<_> = said
+        .iter()
+        .filter_map(|e| match e {
+            GameEvent::LogMessage { text } => Some(text.as_str()),
+            _ => None,
+        })
+        .collect();
+    assert!(
+        lines.contains(&"Your little dog grows up into a dog."),
+        "{lines:?}"
+    );
+    assert!(
+        lines.contains(&"Your dog grows up into a large dog."),
+        "{lines:?}"
+    );
+    let pet = sim.arena.actors.get(pet_id).unwrap();
+    assert_eq!(pet.level, 6);
+    let def = sim.ruleset.monster_for_actor(pet).and_then(|d| d.id);
+    assert_eq!(def, Some(MonsterSpeciesId::LARGE_DOG));
+}
+
+#[test]
+fn test_scroll_of_enchant_weapon() {
+    // Blessed amount is rnd(3) at +0 (read.c:1667). Isolate the
+    // known draw from level generation's HP sampling and other setup draws.
+    use rand::{Rng, SeedableRng};
+    let mut sim = SimulationWorld::new_with_seed(3);
+    sim.rng = (0..32)
+        .map(rand_chacha::ChaCha8Rng::seed_from_u64)
+        .find(|rng| {
+            // `exercise` (attrib.c) draws first
+            let mut rng = rng.clone();
+            rng.random_range(0..19u32);
+            rng.random_range(1..=3u32) == 2
+        })
+        .expect("a seeded fixture for rnd(3) = 2");
+
+    let sword = sim.arena.spawn_item(create_item_record(
+        ItemKindId::LONG_SWORD,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+    sim.set_uwep(Some(sword));
+    assert_eq!(sim.arena.items.get(sword).unwrap().enchantment, 0);
+
+    let scroll = sim.arena.spawn_item(create_item_record(
+        ItemKindId::SCR_ENCHANT_WEAPON,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Blessed,
+    ));
+
+    let carried = sim.arena.items_carried_by(sim.player_id);
+    let scroll_idx = carried.iter().position(|&id| id == scroll).unwrap();
+
+    let events = sim.step_player_action(ActionAst::Read(scroll_idx));
+    assert!(events.iter().any(
+        |e| matches!(e, GameEvent::LogMessage { text } if text.starts_with("Your long sword glow"))
+    ));
+    assert_eq!(sim.arena.items.get(sword).unwrap().enchantment, 2);
+}
+
+/// Takes off and destroys the starting kit's armor (a Valkyrie's small
+/// shield), so the test's own armor is the only one.
+fn strip_kit_armor(sim: &mut SimulationWorld) {
+    for id in sim.arena.items_carried_by(sim.player_id) {
+        if sim.arena.items[id].class == ItemClass::Armor {
+            sim.arena.destroy_item(id);
+        }
+    }
+    sim.setworn(None, nava_sim::WornMask::W_ARMOR);
+    sim.recompute_hero_ac();
+}
+
+#[test]
+fn test_scroll_of_enchant_armor() {
+    // Uncursed +0 leather armor gains rnd(3) (read.c:1115).
+    let mut sim = SimulationWorld::new_with_seed(5);
+    strip_kit_armor(&mut sim);
+    let armor = sim.arena.spawn_item(create_item_record(
+        ItemKindId::LEATHER_ARMOR,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+    sim.setworn(Some(armor), nava_sim::WornMask::W_ARM);
+
+    let scroll = sim.arena.spawn_item(create_item_record(
+        ItemKindId::SCR_ENCHANT_ARMOR,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+
+    let carried = sim.arena.items_carried_by(sim.player_id);
+    let scroll_idx = carried.iter().position(|&id| id == scroll).unwrap();
+
+    let events = sim.step_player_action(ActionAst::Read(scroll_idx));
+    assert!(events.iter().any(
+        |e| matches!(e, GameEvent::LogMessage { text } if text.contains("glows silver for a "))
+    ));
+    let enchanted_armor = sim
+        .arena
+        .items_carried_by(sim.player_id)
+        .into_iter()
+        .filter_map(|id| sim.arena.items.get(id))
+        .find(|it| it.class == ItemClass::Armor)
+        .unwrap();
+    assert!((1..=3).contains(&enchanted_armor.enchantment));
+}
+
+#[test]
+fn enchant_at_safe_limit_never_evaporates() {
+    for seed in 0..20u64 {
+        // Weapon +5 with an uncursed scroll: amount 1, no evaporation (wield.c:999).
+        let mut sim = SimulationWorld::new_with_seed(seed);
+        let sword = sim.arena.spawn_item(create_item_record(
+            ItemKindId::LONG_SWORD,
+            ItemLocation::CarriedBy(sim.player_id),
+            Buc::Uncursed,
+        ));
+        sim.arena.items.get_mut(sword).unwrap().enchantment = 5;
+        sim.set_uwep(Some(sword));
+        let scroll = sim.arena.spawn_item(create_item_record(
+            ItemKindId::SCR_ENCHANT_WEAPON,
+            ItemLocation::CarriedBy(sim.player_id),
+            Buc::Uncursed,
+        ));
+        let idx = sim
+            .arena
+            .items_carried_by(sim.player_id)
+            .iter()
+            .position(|&id| id == scroll)
+            .unwrap();
+        sim.step_player_action(ActionAst::Read(idx));
+        assert_eq!(sim.arena.items.get(sword).unwrap().enchantment, 6);
+
+        // Cursed leather armor +3 with an uncursed scroll: s = 0 + 1 (non-magic)
+        // -> rnd(1) = 1, no evaporation (read.c:1179), armor becomes uncursed.
+        let mut sim = SimulationWorld::new_with_seed(seed);
+        strip_kit_armor(&mut sim);
+        let mut armor_rec = create_item_record(
+            ItemKindId::LEATHER_ARMOR,
+            ItemLocation::CarriedBy(sim.player_id),
+            Buc::Cursed,
+        );
+        armor_rec.enchantment = 3;
+        let armor_id = sim.arena.spawn_item(armor_rec);
+        sim.setworn(Some(armor_id), nava_sim::WornMask::W_ARM);
+        let scroll = sim.arena.spawn_item(create_item_record(
+            ItemKindId::SCR_ENCHANT_ARMOR,
+            ItemLocation::CarriedBy(sim.player_id),
+            Buc::Uncursed,
+        ));
+        let idx = sim
+            .arena
+            .items_carried_by(sim.player_id)
+            .iter()
+            .position(|&id| id == scroll)
+            .unwrap();
+        sim.step_player_action(ActionAst::Read(idx));
+        let armor = sim.arena.items.get(armor_id).unwrap();
+        assert_eq!(armor.enchantment, 4);
+        assert_eq!(armor.buc, Buc::Uncursed);
+    }
+}
+
+#[test]
+fn test_drawbridge_lowering_and_crossing() {
+    let mut sim = SimulationWorld::new_with_seed(23);
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+    let bridge_coord = p_coord.step(Direction::East).unwrap();
+
+    // Set closed drawbridge to East
+    sim.level
+        .set_tile(bridge_coord, Tile::drawbridge_of(false, 3));
+
+    // Step East -> lowers the drawbridge
+    let events = sim.step_player_action(ActionAst::Move(Direction::East));
+    assert!(events.iter().any(
+        |e| matches!(e, GameEvent::LogMessage { text } if text.contains("lower the drawbridge"))
+    ));
+    assert_eq!(
+        sim.level.get_tile(bridge_coord),
+        &Tile::drawbridge_of(true, 3)
+    );
+
+    // Step East again -> crosses over the lowered drawbridge
+    let events2 = sim.step_player_action(ActionAst::Move(Direction::East));
+    assert!(events2
+        .iter()
+        .any(|e| matches!(e, GameEvent::ActorMoved { to, .. } if *to == bridge_coord)));
+    assert_eq!(
+        sim.arena.actors.get(sim.player_id).unwrap().coord,
+        bridge_coord
+    );
+}
+
+/// C `prayer_done`: a prayer too soon, without trouble, costs 3 of luck.
+#[test]
+fn a_prayer_too_soon_costs_luck() {
+    let mut sim = SimulationWorld::new_with_seed(42);
+    // C u_init_misc: no prayers just yet
+    assert_eq!(sim.gods.ublesscnt, 300);
+    let lines = lines_of(&mut sim, ActionAst::Pray);
+    assert!(!lines.iter().any(|l| l.contains("shimmering light")));
+    assert_eq!(sim.player_luck, -3);
+    assert!(sim.gods.ublesscnt >= 297);
+}
+
+#[test]
+fn test_altar_holy_water_consecration() {
+    let mut sim = SimulationWorld::new_with_seed(42);
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+    let player_align = sim.arena.actors.get(sim.player_id).unwrap().alignment;
+
+    sim.level.set_tile(p_coord, Tile::altar(player_align));
+    sim.alignment_record = 8;
+    sim.gods.ublesscnt = 0;
+
+    let water = sim.arena.spawn_item(ItemRecord {
+        link: 0,
+        definition: None,
+        saved_monster_traits: None,
+        artifact_id: None,
+        name: "potion of water".into(),
+        class: ItemClass::Potion,
+        weight: 20,
+        buc: Buc::Uncursed,
+        is_container: false,
+        is_bag_of_holding: false,
+        enchantment: 0,
+        erosion: 0,
+        proofed: false,
+        location: ItemLocation::Floor(p_coord),
+        corpse_no_revive: false,
+        corpse_species: None,
+        is_ice_box: false,
+        corpse_race: None,
+        corpse_age: 0,
+        rot_threshold: 50,
+        recharged: 0,
+        quantity: 1,
+        poisoned: false,
+        locked: false,
+        trapped: false,
+        trap_known: false,
+        obj: Default::default(),
+    });
+
+    let lines = lines_of(&mut sim, ActionAst::Pray);
+    let glows = "The potion on the altar glows light blue for a moment.";
+    assert!(lines.iter().any(|l| l == glows), "{lines:?}");
+    assert_eq!(sim.arena.items.get(water).unwrap().buc, Buc::Blessed);
+}
+
+#[test]
+fn test_wand_of_wishing_spawns_item() {
+    let mut sim = SimulationWorld::new_with_seed(42);
+
+    let wand_id = sim.arena.spawn_item(ItemRecord {
+        link: 0,
+        definition: None,
+        saved_monster_traits: None,
+        artifact_id: None,
+        name: "wand of wishing".into(),
+        class: ItemClass::Wand,
+        weight: 7,
+        buc: Buc::Blessed,
+        is_container: false,
+        is_bag_of_holding: false,
+        enchantment: 3,
+        erosion: 0,
+        proofed: false,
+        location: ItemLocation::CarriedBy(sim.player_id),
+        corpse_no_revive: false,
+        corpse_species: None,
+        is_ice_box: false,
+        corpse_race: None,
+        corpse_age: 0,
+        rot_threshold: 50,
+        recharged: 0,
+        quantity: 1,
+        poisoned: false,
+        locked: false,
+        trapped: false,
+        trap_known: false,
+        obj: Default::default(),
+    });
+
+    let events = sim.step_player_action(ActionAst::Wish(
+        "blessed +2 silver dragon scale mail".into(),
+    ));
+    assert!(events.iter().any(
+        |e| matches!(e, GameEvent::LogMessage { text } if text.contains("silver dragon scale mail"))
+    ));
+
+    // Verify charge depleted
+    let wand = sim.arena.items.get(wand_id).unwrap();
+    assert_eq!(wand.enchantment, 2);
+
+    // Verify the hero holds it
+    let mut pack = sim.invent().into_iter();
+    let spawned = pack.find(|&id| sim.arena.items[id].name == "silver dragon scale mail");
+    assert!(spawned.is_some());
+    let item = sim.arena.items.get(spawned.unwrap()).unwrap();
+    assert_eq!(item.buc, Buc::Blessed);
+    assert_eq!(item.enchantment, 2);
+}
+
+#[test]
+fn test_wand_of_striking_destroys_drawbridge() {
+    let mut sim = SimulationWorld::new_with_seed(23);
+    let p_coord = Coord::new_unchecked(10, 10);
+    let bridge_coord = Coord::new_unchecked(12, 10);
+
+    sim.level.set_tile(p_coord, Tile::Room);
+    sim.level
+        .set_tile(Coord::new_unchecked(11, 10), Tile::DrawbridgeWall);
+    sim.level
+        .set_tile(bridge_coord, Tile::drawbridge_of(false, 3));
+
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.coord = p_coord;
+    }
+
+    let _wand = sim.arena.spawn_item(ItemRecord {
+        link: 0,
+        definition: None,
+        saved_monster_traits: None,
+        artifact_id: None,
+        name: "wand of striking".into(),
+        class: ItemClass::Wand,
+        weight: 7,
+        buc: Buc::Uncursed,
+        is_container: false,
+        is_bag_of_holding: false,
+        enchantment: 5,
+        erosion: 0,
+        proofed: false,
+        location: ItemLocation::CarriedBy(sim.player_id),
+        corpse_no_revive: false,
+        corpse_species: None,
+        is_ice_box: false,
+        corpse_race: None,
+        corpse_age: 0,
+        rot_threshold: 50,
+        recharged: 0,
+        quantity: 1,
+        poisoned: false,
+        locked: false,
+        trapped: false,
+        trap_known: false,
+        obj: Default::default(),
+    });
+
+    let events = sim.step_player_action(ActionAst::ZapWand {
+        dir: Direction::East,
+        energy: 5,
+    });
+    assert!(events.iter().any(
+        |e| matches!(e, GameEvent::LogMessage { text } if text == "The portcullis of the drawbridge falls into the moat!")
+    ));
+    assert_eq!(*sim.level.get_tile(bridge_coord), Tile::Moat);
+}
+
+#[test]
+fn test_wand_of_cold_freezes_pool() {
+    let mut sim = SimulationWorld::new_with_seed(42);
+    let p_coord = Coord::new_unchecked(10, 10);
+    let pool_coord = Coord::new_unchecked(12, 10);
+
+    sim.level.set_tile(p_coord, Tile::Room);
+    sim.level.set_tile(Coord::new_unchecked(11, 10), Tile::Room);
+    sim.level.set_tile(pool_coord, Tile::Pool);
+
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.coord = p_coord;
+    }
+
+    let _wand = sim.arena.spawn_item(ItemRecord {
+        link: 0,
+        definition: None,
+        saved_monster_traits: None,
+        artifact_id: None,
+        name: "wand of cold".into(),
+        class: ItemClass::Wand,
+        weight: 7,
+        buc: Buc::Uncursed,
+        is_container: false,
+        is_bag_of_holding: false,
+        enchantment: 4,
+        erosion: 0,
+        proofed: false,
+        location: ItemLocation::CarriedBy(sim.player_id),
+        corpse_no_revive: false,
+        corpse_species: None,
+        is_ice_box: false,
+        corpse_race: None,
+        corpse_age: 0,
+        rot_threshold: 50,
+        recharged: 0,
+        quantity: 1,
+        poisoned: false,
+        locked: false,
+        trapped: false,
+        trap_known: false,
+        obj: Default::default(),
+    });
+
+    let events = sim.step_player_action(ActionAst::ZapWand {
+        dir: Direction::East,
+        energy: 5,
+    });
+    assert!(events.iter().any(
+        |e| matches!(e, GameEvent::LogMessage { text } if text.contains("You hear a crackling sound."))
+    ));
+    assert_eq!(
+        *sim.level.get_tile(pool_coord),
+        Tile::Ice { was_moat: false }
+    );
+}
+
+#[test]
+fn test_scroll_of_charging_and_explosion() {
+    let mut sim = SimulationWorld::new_with_seed(42);
+
+    let wand = sim.arena.spawn_item(ItemRecord {
+        link: 0,
+        definition: None,
+        saved_monster_traits: None,
+        artifact_id: None,
+        name: "wand of striking".into(),
+        class: ItemClass::Wand,
+        weight: 7,
+        buc: Buc::Uncursed,
+        is_container: false,
+        is_bag_of_holding: false,
+        enchantment: 2,
+        erosion: 0,
+        proofed: false,
+        location: ItemLocation::CarriedBy(sim.player_id),
+        corpse_no_revive: false,
+        corpse_species: None,
+        is_ice_box: false,
+        corpse_race: None,
+        corpse_age: 0,
+        rot_threshold: 50,
+        recharged: 0,
+        quantity: 1,
+        poisoned: false,
+        locked: false,
+        trapped: false,
+        trap_known: false,
+        obj: Default::default(),
+    });
+
+    let scroll = sim.arena.spawn_item(ItemRecord {
+        link: 0,
+        definition: None,
+        saved_monster_traits: None,
+        artifact_id: None,
+        name: "scroll of charging".into(),
+        class: ItemClass::Scroll,
+        weight: 5,
+        buc: Buc::Blessed,
+        is_container: false,
+        is_bag_of_holding: false,
+        enchantment: 0,
+        erosion: 0,
+        proofed: false,
+        location: ItemLocation::CarriedBy(sim.player_id),
+        corpse_no_revive: false,
+        corpse_species: None,
+        is_ice_box: false,
+        corpse_race: None,
+        corpse_age: 0,
+        rot_threshold: 50,
+        recharged: 0,
+        quantity: 1,
+        poisoned: false,
+        locked: false,
+        trapped: false,
+        trap_known: false,
+        obj: Default::default(),
+    });
+
+    let carried = sim.arena.items_carried_by(sim.player_id);
+    let s_idx = carried.iter().position(|&id| id == scroll).unwrap();
+
+    // First recharge never explodes (read.c:737). Blessed directional wand:
+    // spe = max(2 + 1, rn1(5, 4)) lies in 4..=8; the count is in `recharged`.
+    sim.step_player_action(ActionAst::Read(s_idx));
+    let letter = Reply::Text(sim.inv_letter(wand).to_string());
+    let events = sim.step_player_action(ActionAst::Answer(letter.clone()));
+    assert!(events
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { text } if text.contains(" wand glows "))));
+    let w_after = sim.arena.items.get(wand).unwrap();
+    assert!((4..=8).contains(&w_after.enchantment));
+    assert_eq!(w_after.recharged, 1);
+    assert_eq!(w_after.erosion, 0);
+
+    // A wand recharged 7 times always explodes (n^3 = 343 > any rn2(343)).
+    if let Some(w) = sim.arena.items.get_mut(wand) {
+        w.recharged = 7;
+    }
+    let scroll2 = sim.arena.spawn_item(ItemRecord {
+        link: 0,
+        definition: None,
+        saved_monster_traits: None,
+        artifact_id: None,
+        name: "scroll of charging".into(),
+        class: ItemClass::Scroll,
+        weight: 5,
+        buc: Buc::Blessed,
+        is_container: false,
+        is_bag_of_holding: false,
+        enchantment: 0,
+        erosion: 0,
+        proofed: false,
+        location: ItemLocation::CarriedBy(sim.player_id),
+        corpse_no_revive: false,
+        corpse_species: None,
+        is_ice_box: false,
+        corpse_race: None,
+        corpse_age: 0,
+        rot_threshold: 50,
+        recharged: 0,
+        quantity: 1,
+        poisoned: false,
+        locked: false,
+        trapped: false,
+        trap_known: false,
+        obj: Default::default(),
+    });
+    let carried2 = sim.arena.items_carried_by(sim.player_id);
+    let s2_idx = carried2.iter().position(|&id| id == scroll2).unwrap();
+
+    sim.step_player_action(ActionAst::Read(s2_idx));
+    let explode_events = sim.step_player_action(ActionAst::Answer(letter));
+    assert!(explode_events.iter().any(|e| matches!(e, GameEvent::LogMessage { text } if text.ends_with(" vibrates violently and explodes!"))));
+    assert!(sim.arena.items.get(wand).is_none());
+}
+
+#[test]
+fn test_wand_recharge_explosion_damage_is_d_n_k() {
+    // read.c:763,2420-2445: dmg = d(max(2, spe + rnd(8)), 6) for a wand of striking.
+    let mut seen = std::collections::BTreeSet::new();
+    for seed in 0..60u64 {
+        let mut sim = SimulationWorld::new_with_seed(seed);
+        sim.arena.actors.get_mut(sim.player_id).unwrap().hp = 1000;
+        let mut wand = create_item_record(
+            ItemKindId::WAN_STRIKING,
+            ItemLocation::CarriedBy(sim.player_id),
+            Buc::Uncursed,
+        );
+        wand.enchantment = 2;
+        wand.recharged = 7;
+        let wid = sim.arena.spawn_item(wand);
+        let scroll = sim.arena.spawn_item(ItemRecord {
+            link: 0,
+            definition: None,
+            saved_monster_traits: None,
+            artifact_id: None,
+            name: "scroll of charging".into(),
+            class: ItemClass::Scroll,
+            weight: 5,
+            buc: Buc::Blessed,
+            is_container: false,
+            is_bag_of_holding: false,
+            enchantment: 0,
+            erosion: 0,
+            proofed: false,
+            location: ItemLocation::CarriedBy(sim.player_id),
+            corpse_no_revive: false,
+            corpse_species: None,
+            is_ice_box: false,
+            corpse_race: None,
+            corpse_age: 0,
+            rot_threshold: 50,
+            recharged: 0,
+            quantity: 1,
+            poisoned: false,
+            locked: false,
+            trapped: false,
+            trap_known: false,
+            obj: Default::default(),
+        });
+        let idx = sim
+            .arena
+            .items_carried_by(sim.player_id)
+            .iter()
+            .position(|&id| id == scroll)
+            .unwrap();
+        sim.step_player_action(ActionAst::Read(idx));
+        let letter = Reply::Text(sim.inv_letter(wid).to_string());
+        sim.step_player_action(ActionAst::Answer(letter));
+        assert!(sim.arena.items.get(wid).is_none());
+        let lost = 1000 - sim.arena.actors.get(sim.player_id).unwrap().hp;
+        // n in 3..=10 dice of d6.
+        assert!((3..=60).contains(&lost), "lost {lost}");
+        seen.insert(lost);
+    }
+    assert!(seen.len() > 5, "damage must vary, got {seen:?}");
+}
+
+#[test]
+fn test_artifact_combat_bonus_and_vorpal_blade() {
+    let mut sim = SimulationWorld::new_with_seed(42);
+    let p_coord = Coord::new_unchecked(10, 10);
+    let mon_coord = Coord::new_unchecked(11, 10);
+
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.coord = p_coord;
+    }
+
+    let monster_id = sim.arena.spawn_actor(nava_arena::ActorRecord {
+        sex: None,
+        species: None,
+        name: "vampire".into(),
+        coord: mon_coord,
+        hp: 50,
+        max_hp: 50,
+        // C to-hit: tmp = 1 + AC 14 + lvl 1 + Excalibur +5 = 21 > any d20.
+        ac: 14,
+        level: 8,
+        speed: 12,
+        movement: 0,
+        alignment: Alignment::Chaotic,
+        intrinsics: Intrinsics::default(),
+        is_player: false,
+        is_dead: false,
+        is_tame: false,
+        tameness: 0,
+        is_unique: false,
+        abilities: Vec::new(),
+        is_peaceful: false,
+        mspec_used: 0,
+        malign: 0,
+        is_fleeing: false,
+        is_cancelled: false,
+        mon: Default::default(),
+    });
+
+    let excalibur = sim.arena.spawn_item(ItemRecord {
+        link: 0,
+        definition: None,
+        saved_monster_traits: None,
+        artifact_id: Some("ART_EXCALIBUR".into()),
+        name: "Excalibur".into(),
+        class: ItemClass::Weapon,
+        weight: 30,
+        buc: Buc::Blessed,
+        is_container: false,
+        is_bag_of_holding: false,
+        enchantment: 5,
+        erosion: 0,
+        proofed: true,
+        location: ItemLocation::CarriedBy(sim.player_id),
+        corpse_no_revive: false,
+        corpse_species: None,
+        is_ice_box: false,
+        corpse_race: None,
+        corpse_age: 0,
+        rot_threshold: 50,
+        recharged: 0,
+        quantity: 1,
+        poisoned: false,
+        locked: false,
+        trapped: false,
+        trap_known: false,
+        obj: Default::default(),
+    });
+    sim.set_uwep(Some(excalibur));
+    // `find_mac` reads the vampire's own armor class: move the sum to AC 14 (F1)
+    let own = sim.find_mac(monster_id);
+    sim.progress.uhitinc += 14 - own;
+    sim.rng = rand::SeedableRng::seed_from_u64(10);
+
+    let events = sim.step_player_action(ActionAst::MeleeAttack(mon_coord));
+    // Vampire is undead -> Excalibur deals +10 bonus damage!
+    assert!(events.iter().any(|e| matches!(e, GameEvent::AttackLanded { attacker, target, damage, .. } if *attacker == sim.player_id && *target == monster_id && *damage >= 16)));
+}
+
+#[test]
+fn test_ukrainian_i18n_simulation_logging() {
+    let mut sim = SimulationWorld::new_with_seed(22);
+    sim.set_locale(nava_types::Locale::Uk);
+    assert_eq!(sim.get_locale(), nava_types::Locale::Uk);
+
+    let p_coord = Coord::new_unchecked(10, 10);
+    let mon_coord = Coord::new_unchecked(11, 10);
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.coord = p_coord;
+    }
+
+    let _mon = sim.arena.spawn_actor(nava_arena::ActorRecord {
+        sex: None,
+        species: None,
+        name: "гоблін".into(),
+        coord: mon_coord,
+        hp: 30,
+        max_hp: 30,
+        ac: 10,
+        level: 1,
+        speed: 12,
+        movement: 0,
+        alignment: Alignment::Chaotic,
+        intrinsics: Intrinsics::default(),
+        is_player: false,
+        is_dead: false,
+        is_tame: false,
+        tameness: 0,
+        is_unique: false,
+        abilities: Vec::new(),
+        is_peaceful: false,
+        mspec_used: 0,
+        malign: 0,
+        is_fleeing: false,
+        is_cancelled: false,
+        mon: Default::default(),
+    });
+
+    let combat_events = sim.step_player_action(ActionAst::MeleeAttack(mon_coord));
+    assert!(combat_events.iter().any(|e| matches!(e, GameEvent::LogMessage { text } if text.contains("влучає") || text.contains("промахує"))));
+
+    // Test wishing in Ukrainian
+    let _wand_id = sim.arena.spawn_item(ItemRecord {
+        link: 0,
+        definition: None,
+        saved_monster_traits: None,
+        artifact_id: None,
+        name: "wand of wishing".into(),
+        class: ItemClass::Wand,
+        weight: 7,
+        buc: Buc::Blessed,
+        is_container: false,
+        is_bag_of_holding: false,
+        enchantment: 3,
+        erosion: 0,
+        proofed: false,
+        location: ItemLocation::CarriedBy(sim.player_id),
+        corpse_no_revive: false,
+        corpse_species: None,
+        is_ice_box: false,
+        corpse_race: None,
+        corpse_age: 0,
+        rot_threshold: 50,
+        recharged: 0,
+        quantity: 1,
+        poisoned: false,
+        locked: false,
+        trapped: false,
+        trap_known: false,
+        obj: Default::default(),
+    });
+
+    let wish_events = sim.step_player_action(ActionAst::Wish(
+        "blessed +2 silver dragon scale mail".into(),
+    ));
+    assert!(wish_events
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { text } if text.contains("загадати предмет"))));
+}
+
+#[test]
+fn test_monster_dragon_breath_and_reflection() {
+    let mut sim = SimulationWorld::new_with_seed(42);
+    let p_coord = Coord::new_unchecked(10, 10);
+    let dragon_coord = Coord::new_unchecked(13, 10); // 3 tiles East
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.coord = p_coord;
+    }
+    sim.hero_props.get_mut(Prop::Reflecting).extrinsic = WornMask::W_AMUL.bits(); // Player has reflection!
+
+    // Ensure floor tiles are clear room tiles: a corridor, in which the
+    // dragon that keeps its distance stays lined up (m_balks_at_approaching, T2)
+    for x in 9..=17 {
+        for y in 9..=11 {
+            let tile = if y == 10 { Tile::Room } else { Tile::Stone };
+            sim.level.set_tile(Coord::new_unchecked(x, y), tile);
+        }
+    }
+
+    let dragon = nava_data::create_monster_record(
+        nava_data::MonsterSpeciesId::RED_DRAGON,
+        dragon_coord,
+        &mut <rand::rngs::StdRng as rand::SeedableRng>::seed_from_u64(0),
+    );
+    let dragon_id = sim.arena.spawn_actor(dragon);
+    let dragon_hp = sim.arena.actors.get(dragon_id).unwrap().hp;
+    let hero_hp = sim.arena.actors.get(sim.player_id).unwrap().hp;
+
+    // C breamm (mthrowu.c:1117) breathes on `rn2(3)` and zap_hit decides whether
+    // the ray hits: wait (keeping the dragon 3 tiles away) until it is reflected.
+    let mut reflected = false;
+    for _ in 0..30 {
+        sim.arena.actors.get_mut(dragon_id).unwrap().coord = dragon_coord;
+        let events = sim.step_menu_requested(ActionAst::Wait);
+        if events.iter().any(|e| matches!(e, GameEvent::LogMessage { text } if text == "But it reflects from your medallion!")) {
+            reflected = true;
+            break;
+        }
+    }
+    assert!(
+        reflected,
+        "the red dragon breathed and the hero reflected it"
+    );
+
+    // Reflection protects the hero; the bounced fire does not hurt the red
+    // dragon (C MR_FIRE, monsters.h red dragon), and the dragon never melees at range.
+    assert_eq!(sim.arena.actors.get(sim.player_id).unwrap().hp, hero_hp);
+    assert_eq!(sim.arena.actors.get(dragon_id).unwrap().hp, dragon_hp);
+}
+
+#[test]
+fn test_monster_medusa_petrification_gaze() {
+    let mut sim = SimulationWorld::new_with_seed(42);
+    let p_coord = Coord::new_unchecked(10, 10);
+    let medusa_coord = Coord::new_unchecked(12, 10);
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.coord = p_coord;
+    }
+    sim.hero_props.get_mut(Prop::Reflecting).extrinsic = WornMask::W_AMUL.bits(); // Reflection reflects gaze back!
+
+    for x in 10..=12 {
+        sim.level.set_tile(Coord::new_unchecked(x, 10), Tile::Room);
+        if let Some(lit) = sim.level.lit.as_mut() {
+            lit[x][10] = true; // she sees the gaze reflected
+        }
+    }
+
+    let medusa = nava_data::create_monster_record(
+        nava_data::MonsterSpeciesId::MEDUSA,
+        medusa_coord,
+        &mut <rand::rngs::StdRng as rand::SeedableRng>::seed_from_u64(0),
+    );
+    let medusa_id = sim.arena.spawn_actor(medusa);
+
+    sim.arena.actors[medusa_id].movement = 12;
+    let events = sim.step_menu_requested(ActionAst::Wait);
+    assert!(events.iter().any(|e| matches!(e, GameEvent::LogMessage { text } if text.contains("gaze is reflected") || text.contains("погляд"))));
+
+    // Medusa petrified herself and died: she is gone from the level
+    let medusa_after = sim.arena.actors.get(medusa_id);
+    assert!(medusa_after.is_none_or(|m| m.is_dead));
+}
+
+// C: monmove.c:894-905 dochug's castmu(mtmp, a, FALSE, FALSE) casts one
+// undirected spell (mcastu.c:157-164); the master lich's are its wizard list's
+// MCF_INDIRECT ones, and CURSE_ITEMS is not among them (mcastu.c:46). An
+// undirected cast that summons is nasty's (wizard.c, Y1's stub); none curses.
+#[test]
+fn test_monster_lich_summon_and_curse() {
+    let mut sim = SimulationWorld::new_with_seed(42);
+    let p_coord = Coord::new_unchecked(10, 10);
+    let lich_coord = Coord::new_unchecked(12, 10);
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.coord = p_coord;
+    }
+
+    for x in 10..=12 {
+        sim.level.set_tile(Coord::new_unchecked(x, 10), Tile::Room);
+    }
+
+    let potion = sim.arena.spawn_item(ItemRecord {
+        link: 0,
+        definition: None,
+        saved_monster_traits: None,
+        artifact_id: None,
+        name: "potion of healing".into(),
+        class: ItemClass::Potion,
+        weight: 20,
+        buc: Buc::Uncursed,
+        is_container: false,
+        is_bag_of_holding: false,
+        enchantment: 0,
+        erosion: 0,
+        proofed: false,
+        location: ItemLocation::CarriedBy(sim.player_id),
+        corpse_no_revive: false,
+        corpse_species: None,
+        is_ice_box: false,
+        corpse_race: None,
+        corpse_age: 0,
+        rot_threshold: 50,
+        recharged: 0,
+        quantity: 1,
+        poisoned: false,
+        locked: false,
+        trapped: false,
+        trap_known: false,
+        obj: Default::default(),
+    });
+
+    let lich = nava_data::create_monster_record(
+        nava_data::MonsterSpeciesId::MASTER_LICH,
+        lich_coord,
+        &mut <rand::rngs::StdRng as rand::SeedableRng>::seed_from_u64(0),
+    );
+    let lich_id = sim.arena.spawn_actor(lich);
+    let magc = sim
+        .ruleset
+        .monster_for_actor(&sim.arena.actors[lich_id])
+        .unwrap()
+        .attacks[1];
+    assert_eq!(magc.at, nava_types::AttackType::Magic);
+    let mut cast = 0;
+    for _ in 0..40 {
+        sim.arena.actors[lich_id].mspec_used = 0;
+        let mut events = Vec::new();
+        cast += sim.castmu(lich_id, &magc, false, false, &mut events).0;
+        let said = |t: &str| {
+            events
+                .iter()
+                .any(|e| matches!(e, GameEvent::LogMessage { text } if text.contains(t)))
+        };
+        assert!(!said("You feel as if you need some help."));
+    }
+    assert!(cast > 0, "the lich casts an undirected spell");
+    assert_eq!(sim.arena.items.get(potion).unwrap().buc, Buc::Uncursed);
+}
+
+#[test]
+fn test_potion_dilution_and_water_transformation() {
+    let mut sim = SimulationWorld::new_with_seed(42);
+    let potion = sim.arena.spawn_item(create_item_record(
+        ItemKindId::POT_EXTRA_HEALING,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+
+    // C trap.c water_damage: diluted, then water; and each dip uses up its potion
+    for (water, line, name, buc) in [
+        (
+            Buc::Uncursed,
+            " potion dilutes.",
+            "potion of extra healing",
+            Buc::Uncursed,
+        ),
+        (
+            Buc::Uncursed,
+            " dilutes further.",
+            "potion of water",
+            Buc::Uncursed,
+        ),
+        (
+            Buc::Blessed,
+            " with a light blue aura.",
+            "potion of water",
+            Buc::Blessed,
+        ),
+    ] {
+        let into = water_potion(&mut sim, water);
+        let index = |id| sim.invent().iter().position(|&i| i == id);
+        let (item_index, potion_index) = (index(potion), index(into));
+        let events = sim.step_player_action(ActionAst::Dip {
+            item_index,
+            potion: potion_index,
+        });
+        let said =
+            |e: &GameEvent| matches!(e, GameEvent::LogMessage { text } if text.ends_with(line));
+        assert!(events.iter().any(said), "{line}: {events:?}");
+        let item = &sim.arena.items[potion];
+        assert_eq!((item.name.as_str(), item.buc), (name, buc));
+        assert!(!sim.arena.items.contains_key(into));
+        sim.step_player_action(ActionAst::Answer(Reply::Quit)); // "Call a clear potion:"
+    }
+}
+
+#[test]
+fn test_magic_lamp_rub_djinni_and_wishing() {
+    let mut sim = SimulationWorld::new_with_seed(2);
+    sim.rng = rand_chacha::ChaCha8Rng::seed_from_u64(13); // a djinni who grants a wish
+    let lamp = sim.arena.spawn_item(create_item_record(
+        ItemKindId::MAGIC_LAMP,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Blessed,
+    ));
+
+    let carried = sim.invent();
+    let idx = carried.iter().position(|&id| id == lamp).unwrap();
+
+    // Rub blessed magic lamp until the djinni comes -> wish, transforms into oil lamp
+    sim.arena.items[lamp].enchantment = 1;
+    let says = |events: &[GameEvent], part: &str| {
+        let has =
+            |e: &GameEvent| matches!(e, GameEvent::LogMessage { text } if text.contains(part));
+        events.iter().any(has)
+    };
+    let mut events = Vec::new();
+    while !says(&events, "djinni") {
+        events = sim.step_player_action(ActionAst::Rub(idx));
+    }
+    assert!(says(&events, "one wish") && says(&events, "You may wish"));
+    sim.step_player_action(ActionAst::Answer(Reply::Text("nothing".into())));
+    assert_eq!(sim.arena.items.get(lamp).unwrap().name, "oil lamp");
+
+    // Rub oil lamp -> nothing (C dorub: only the magic lamp smokes)
+    let events = sim.step_player_action(ActionAst::Rub(idx));
+    assert!(says(&events, "Nothing happens."));
+
+    // Rub cursed magic lamps -> most of their djinn are hostile
+    let mut events = Vec::new();
+    while !says(&events, "You disturbed me, fool!") {
+        let cursed_lamp = sim.arena.spawn_item(create_item_record(
+            ItemKindId::MAGIC_LAMP,
+            ItemLocation::CarriedBy(sim.player_id),
+            Buc::Cursed,
+        ));
+        sim.arena.items[cursed_lamp].enchantment = 1;
+        let carried = sim.invent();
+        let idx = carried.iter().position(|&id| id == cursed_lamp).unwrap();
+        while !says(&events, "djinni") {
+            events = sim.step_player_action(ActionAst::Rub(idx));
+        }
+        if !says(&events, "You disturbed me, fool!") {
+            sim.step_player_action(ActionAst::Answer(Reply::Text("nothing".into())));
+            events.clear();
+        }
+    }
+    let mut actors = sim.arena.actors.values();
+    assert!(actors.any(|a| a.name == "djinni" && !a.is_peaceful));
+}
+
+#[test]
+fn test_gnomish_mines_branch_transition() {
+    use nava_types::BranchId;
+    let mut sim = SimulationWorld::new_with_seed(101);
+    let mines = BranchId::GnomishMines as i16;
+    let branch = sim.dungeon.branches.iter().find(|b| b.end2.dnum == mines);
+    let end = branch.unwrap().end1;
+    sim.depth = end.dlevel as usize;
+    sim.unpack_or_generate_level(BranchId::DungeonsOfDoom, sim.depth);
+    let way = sim.level.stairs.iter().find(|s| s.tolev.0 == mines);
+    let way = way.expect("the branch stairs");
+    let at = Coord::new_unchecked(way.sx as usize, way.sy as usize);
+    let pid = sim.player_id;
+    sim.arena.actors.retain(|id, _| id == pid);
+    sim.arena.actors[pid].coord = at;
+
+    let descend_events = sim.step_player_action(ActionAst::Descend);
+    let descended = GameEvent::LogMessage {
+        text: "You descend the stairs.".into(),
+    };
+    assert!(descend_events.contains(&descended));
+    assert_eq!(sim.current_branch, BranchId::GnomishMines);
+    assert_eq!(sim.depth, 1);
+
+    // Verify cavern monsters (Gnomes, Dwarves) were generated
+    let has_miners = sim
+        .arena
+        .actors
+        .values()
+        .any(|a| a.name.contains("gnome") || a.name.contains("dwarf"));
+    assert!(
+        has_miners,
+        "Gnomish Mines cavern must spawn gnomes or dwarves"
+    );
+
+    // the first level's up stairs return to the branch stairs
+    let first = sim.level.stairs_up;
+    sim.arena.actors.retain(|id, _| id == pid);
+    sim.arena.actors[pid].coord = first;
+    let ascend_events = sim.step_player_action(ActionAst::Ascend);
+    // C do.c goto_level: the passage is the only line of the stairs
+    let climbed = GameEvent::LogMessage {
+        text: "You climb up the stairs.".into(),
+    };
+    assert!(ascend_events.contains(&climbed));
+    assert_eq!(sim.current_branch, BranchId::DungeonsOfDoom);
+    assert_eq!(sim.depth, end.dlevel as usize);
+    assert_eq!(sim.hero_coord(), at);
+}
+
+#[test]
+fn test_mines_end_luckstone_preservation() {
+    let mut sim = SimulationWorld::new_with_seed(42);
+
+    // Spawn a luckstone in player's inventory
+    let luckstone = sim.arena.spawn_item(create_item_record(
+        ItemKindId::LUCKSTONE,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+
+    // Case 1: Positive luck is preserved by uncursed luckstone
+    sim.player_luck = 5;
+    sim.tick_luck_decay();
+    assert_eq!(
+        sim.player_luck, 5,
+        "Uncursed luckstone must prevent positive luck decay"
+    );
+
+    // Case 2: Uncursed stone freezes negative luck too
+    sim.player_luck = -3;
+    sim.tick_luck_decay();
+    assert_eq!(
+        sim.player_luck, -3,
+        "Uncursed luckstone freezes negative luck (timeout.c:595-620)"
+    );
+
+    // Case 2b: blessed luckstone lets bad luck recover
+    sim.arena.items.get_mut(luckstone).unwrap().buc = Buc::Blessed;
+    sim.tick_luck_decay();
+    assert_eq!(sim.player_luck, -2);
+    sim.arena.items.get_mut(luckstone).unwrap().buc = Buc::Cursed;
+    sim.player_luck = 3;
+    sim.tick_luck_decay();
+    assert_eq!(sim.player_luck, 2, "Cursed luckstone lets good luck decay");
+    sim.arena.items.get_mut(luckstone).unwrap().buc = Buc::Uncursed;
+
+    // Case 3: Without luckstone, positive luck naturally decays by 1 toward 0
+    sim.arena.destroy_item(luckstone);
+    sim.player_luck = 5;
+    sim.tick_luck_decay();
+    assert_eq!(
+        sim.player_luck, 4,
+        "Without luckstone, positive luck decays toward 0"
+    );
+}
+
+#[test]
+fn test_dynamic_lighting_oil_lamp_and_dark_room() {
+    let mut sim = SimulationWorld::new_with_seed(42);
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+
+    // Mark whole level as dark to simulate a dark cavern
+    sim.level.is_dark = true;
+    sim.level.lit = None; // no grid of light: the whole level is dark
+
+    // This hero's kit has an oil lamp, and the engine takes a light's
+    // enchantment of 1, which every new lamp has in C, for a lit one
+    for id in sim.arena.items_carried_by(sim.player_id) {
+        if sim.arena.items[id].name == "oil lamp" {
+            sim.arena.destroy_item(id);
+        }
+    }
+
+    // Without a lit lamp, in a dark room:
+    let (vis_before, _) = sim.compute_perception();
+    // Only adjacent tiles (dist <= 1) are felt/seen in darkness
+    for c in vis_before.iter() {
+        assert!(
+            p_coord.chebyshev_distance(c) <= 1,
+            "In darkness without light, only melee distance is visible"
+        );
+    }
+
+    // Spawn an oil lamp in player's inventory
+    let lamp = sim.arena.spawn_item(create_item_record(
+        ItemKindId::OIL_LAMP,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+    // C mksobj: a new lamp has spe 1 and lamplit 0 (mkobj.c:989-1009)
+    sim.arena.items.get_mut(lamp).unwrap().enchantment = 1;
+    sim.arena.items[lamp].obj.age = 400;
+    let carried = sim.arena.items_carried_by(sim.player_id);
+    let lamp_idx = carried.iter().position(|&id| id == lamp).unwrap();
+    assert_eq!(sim.compute_perception().0.len(), vis_before.len());
+
+    // Apply (light) the lamp
+    let light_events = sim.step_player_action(ActionAst::Apply(lamp_idx));
+    assert!(light_events
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { text } if text == "Your lamp is now on.")));
+
+    // With lit lamp, perception expands to luminescence radius (3)
+    let (vis_lit, _) = sim.compute_perception();
+    assert!(
+        vis_lit.len() > vis_before.len(),
+        "Lighting lamp must illuminate more tiles in dark room"
+    );
+    assert!(
+        vis_lit.iter().any(|c| p_coord.chebyshev_distance(c) >= 2),
+        "Lit lamp must illuminate beyond melee reach"
+    );
+
+    // Apply (extinguish) the lamp
+    let carried2 = sim.arena.items_carried_by(sim.player_id);
+    let lamp_idx2 = carried2.iter().position(|&id| id == lamp).unwrap();
+    let extinguish_events = sim.step_player_action(ActionAst::Apply(lamp_idx2));
+    assert!(extinguish_events
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { text } if text == "Your lamp is now off.")));
+
+    let (vis_after, _) = sim.compute_perception();
+    assert_eq!(
+        vis_after.len(),
+        vis_before.len(),
+        "Extinguished lamp reverts to melee darkness vision"
+    );
+}
+
+#[test]
+fn test_blindness_and_telepathy_perception() {
+    let mut sim = SimulationWorld::new_with_seed(42);
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+
+    // Pick two visible, passable floor tiles in player's field of view
+    let (vis_initial, _) = sim.compute_perception();
+    let mut candidates: Vec<Coord> = vis_initial
+        .iter()
+        .filter(|&c| c != p_coord && sim.level.is_passable(c) && p_coord.chebyshev_distance(c) >= 2)
+        .collect();
+    candidates.sort_by_key(|c| (c.x, c.y));
+    assert!(
+        candidates.len() >= 2,
+        "Must find at least 2 open floor tiles in FOV"
+    );
+
+    let gnome_coord = candidates[0];
+    let skel_coord = candidates[1];
+
+    // Spawn a Gnome (conscious mind) and a Skeleton (mindless undead construct)
+    let gnome = sim.arena.spawn_actor(nava_data::create_monster_record(
+        MonsterSpeciesId::GNOME,
+        gnome_coord,
+        &mut <rand::rngs::StdRng as rand::SeedableRng>::seed_from_u64(0),
+    ));
+    let skel = sim.arena.spawn_actor(nava_data::create_monster_record(
+        MonsterSpeciesId::SKELETON,
+        skel_coord,
+        &mut <rand::rngs::StdRng as rand::SeedableRng>::seed_from_u64(0),
+    ));
+
+    // Case 1: Normal sight (not blind) -> both monsters visible
+    let (vis_normal, detected_normal) = sim.compute_perception();
+    assert!(vis_normal.contains(gnome_coord));
+    assert!(vis_normal.contains(skel_coord));
+    assert!(detected_normal.contains(&gnome));
+    assert!(detected_normal.contains(&skel));
+
+    // Case 2: Blind, but with telepathy -> Gnome detected via ESP, Skeleton undetectable
+    sim.set_intrinsic(Prop::Blinded, FROMOUTSIDE);
+    sim.set_intrinsic(Prop::Telepat, FROMOUTSIDE);
+
+    let (vis_blind, detected_blind) = sim.compute_perception();
+    assert!(
+        vis_blind.is_empty(),
+        "Blindness must extinguish all tile sight"
+    );
+    assert!(
+        detected_blind.contains(&gnome),
+        "Telepathy must detect conscious mind (Gnome)"
+    );
+    assert!(
+        !detected_blind.contains(&skel),
+        "Telepathy cannot detect mindless construct (Skeleton)"
+    );
+
+    // Case 3: Blind, without telepathy -> neither monster detected
+    sim.clear_intrinsic(Prop::Telepat, FROMOUTSIDE);
+    let (_, detected_no_esp) = sim.compute_perception();
+    assert!(
+        !detected_no_esp.contains(&gnome),
+        "Without telepathy and blind, cannot detect Gnome"
+    );
+    assert!(
+        !detected_no_esp.contains(&skel),
+        "Without telepathy and blind, cannot detect Skeleton"
+    );
+}
+
+#[test]
+fn test_invocation_ritual_and_moloch_sanctum_portal() {
+    let mut sim = SimulationWorld::new_with_seed(46);
+    support_made::stand_at_invocation(&mut sim);
+
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+    let vs_coord = p_coord.step(Direction::East).unwrap();
+    sim.vibrating_square = Some(vs_coord);
+
+    // Spawn Bell, Candelabrum, 7 Candles, Book of the Dead
+    let bell = sim.arena.spawn_item(create_item_record(
+        ItemKindId::BELL_OF_OPENING,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Blessed,
+    ));
+    let cand = sim.arena.spawn_item(create_item_record(
+        ItemKindId::CANDELABRUM_OF_INVOCATION,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Blessed,
+    ));
+    for _ in 0..7 {
+        sim.arena.spawn_item(create_item_record(
+            ItemKindId::WAX_CANDLE,
+            ItemLocation::CarriedBy(sim.player_id),
+            Buc::Uncursed,
+        ));
+    }
+    let book = sim.arena.spawn_item(create_item_record(
+        ItemKindId::SPE_BOOK_OF_THE_DEAD,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Blessed,
+    ));
+
+    let place = |sim: &SimulationWorld, item| {
+        let carried = sim.arena.items_carried_by(sim.player_id);
+        carried.iter().position(|&id| id == item).unwrap()
+    };
+    let said = |events: &[GameEvent], line: &str| {
+        events
+            .iter()
+            .any(|e| matches!(e, GameEvent::LogMessage { text } if text == line))
+    };
+
+    // Attach 7 candles to candelabrum
+    for _ in 0..7 {
+        let carried = sim.arena.items_carried_by(sim.player_id);
+        let candle = |&id: &nava_arena::ItemId| sim.arena.items[id].name.contains("candle");
+        let candle_idx = carried.iter().position(candle).unwrap();
+        sim.step_player_action(ActionAst::Apply(candle_idx));
+        sim.step_player_action(ActionAst::Answer(nava_core::Reply::Yes));
+    }
+    assert_eq!(sim.arena.items[cand].enchantment, 7);
+    sim.arena.items[cand].obj.age = 400; // the fuel of its candles
+
+    // Off the vibrating square the bell opens and finds, and no more (C
+    // apply.c:1270-1274: only where it shrills does it ring for the ritual)
+    sim.arena.items[bell].enchantment = 3;
+    let rung = sim.arena.items[bell].obj.age;
+    let i = place(&sim, bell);
+    sim.step_player_action(ActionAst::Apply(i));
+    assert_eq!(sim.arena.items[bell].obj.age, rung);
+
+    // The Bell on the vibrating square
+    sim.level.set_tile(vs_coord, Tile::Room);
+    sim.arena.actors[sim.player_id].coord = vs_coord;
+    let i = place(&sim, bell);
+    let turn = sim.scheduler.turn as i64;
+    let events = sim.step_player_action(ActionAst::Apply(i));
+    assert!(said(&events, "You ring the silver bell."));
+    assert_eq!(sim.arena.items[bell].obj.age, turn);
+
+    // The Candelabrum off it, where its candles burn as well
+    sim.arena.actors[sim.player_id].coord = p_coord;
+    let i = place(&sim, cand);
+    let events = sim.step_player_action(ActionAst::Apply(i));
+    assert!(said(&events, "The candelabrum's candles burn brightly!"));
+    assert!(sim.arena.items[cand].obj.lamplit);
+
+    // The Book off it opens nothing
+    let i = place(&sim, book);
+    sim.step_player_action(ActionAst::Read(i));
+    assert!(!sim.plight.uevent.invoked);
+
+    // No way down before the invocation (C do.c dodown)
+    sim.arena.actors[sim.player_id].coord = vs_coord;
+    let depth = sim.depth;
+    let events = sim.step_player_action(ActionAst::Descend);
+    assert!(said(&events, "You can't go down here."), "{events:?}");
+    assert_eq!(sim.depth, depth);
+
+    // The Book on it, within five turns of the Bell
+    let i = place(&sim, bell);
+    sim.step_player_action(ActionAst::Apply(i));
+    let i = place(&sim, book);
+    let events = sim.step_player_action(ActionAst::Read(i));
+    let stairwell = "You are standing at the top of a stairwell leading down!";
+    assert!(said(&events, stairwell), "{events:?}");
+    let uevent = &sim.plight.uevent;
+    assert!(uevent.invoked && uevent.udemigod);
+    assert!((1..=12).contains(&sim.plight.udg_cnt));
+
+    // Down the stairs into Moloch's Sanctum
+    sim.step_player_action(ActionAst::Descend);
+    let sanctum = support_made::level_called(&sim, "sanctum");
+    assert_eq!((sim.current_branch, sim.depth), sanctum);
+}
+
+#[test]
+fn mysterious_force_world_trigger_increments_count_and_stays_out_of_sanctum() {
+    let mut triggered = 0;
+    for seed in 0..100u64 {
+        let mut sim = SimulationWorld::new_with_seed(seed);
+        let gehennom = nava_types::BranchId::Gehennom;
+        support_made::stand_on(&mut sim, gehennom, 2 + seed as usize % 2); // dunlev < bottom - 3
+        sim.arena.spawn_item(create_item_record(
+            ItemKindId::AMULET_OF_YENDOR,
+            ItemLocation::CarriedBy(sim.player_id),
+            Buc::Blessed,
+        ));
+        let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+        support_made::stairs_at(&mut sim, p_coord, true);
+        let before = sim.mysterious_force_count;
+        let events = sim.step_player_action(ActionAst::Ascend);
+        assert!(sim.depth < 7);
+        if events.iter().any(
+            |e| matches!(e, GameEvent::LogMessage { text } if text.contains("mysterious force")),
+        ) {
+            triggered += 1;
+            assert!(sim.mysterious_force_count >= before);
+        }
+    }
+    assert!(triggered > 0, "force should trigger for some seeds");
+}
+
+#[test]
+fn mysterious_force_never_fires_in_bottom_four_levels() {
+    for seed in 0..100u64 {
+        let mut sim = SimulationWorld::new_with_seed(seed);
+        support_made::stand_at(&mut sim, "sanctum");
+        sim.depth -= seed as usize % 4;
+        sim.arena.spawn_item(create_item_record(
+            ItemKindId::AMULET_OF_YENDOR,
+            ItemLocation::CarriedBy(sim.player_id),
+            Buc::Blessed,
+        ));
+        let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+        support_made::stairs_at(&mut sim, p_coord, true);
+        let events = sim.step_player_action(ActionAst::Ascend);
+        assert_eq!(sim.mysterious_force_count, 0);
+        assert!(!events.iter().any(|e| {
+            matches!(e, GameEvent::LogMessage { text } if text.contains("mysterious force"))
+        }));
+    }
+}
+
+#[test]
+fn mysterious_force_count_serde_default() {
+    let sim = SimulationWorld::new_with_seed(1);
+    let mut v = serde_json::to_value(&sim).unwrap();
+    v.as_object_mut().unwrap().remove("mysterious_force_count");
+    let back: SimulationWorld = serde_json::from_value(v).unwrap();
+    assert_eq!(back.mysterious_force_count, 0);
+}
+
+/// The hero stands beside the Norn, with nobody else on the level.
+fn stand_by_the_norn(sim: &mut SimulationWorld) {
+    let hero = sim.player_id;
+    sim.arena
+        .actors
+        .retain(|id, a| id == hero || a.name == "Norn");
+    let mut others = sim.arena.actors.iter().filter(|&(id, _)| id != hero);
+    let norn = others.next().expect("the Norn is at home").1.coord;
+    drop(others);
+    let mut near = [
+        Direction::East,
+        Direction::West,
+        Direction::North,
+        Direction::South,
+    ]
+    .into_iter()
+    .filter_map(|d| norn.step(d));
+    let near = near.find(|&c| sim.level.is_passable(c)).unwrap();
+    sim.arena.actors[hero].coord = near;
+}
+
+#[test]
+fn test_quest_branch_transition_and_leader_qualification() {
+    let mut sim = SimulationWorld::new_with_seed(777);
+    sim.role_id = Some(nava_data::RoleId::Valkyrie);
+
+    // Step onto Quest branch stairs
+    support_made::stand_at(&mut sim, "x-strt");
+    sim.unpack_or_generate_level(sim.current_branch, sim.depth);
+
+    // Stand on stairs down (towards Quest Locate)
+    let stairs_down = sim.level.stairs_down;
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.coord = stairs_down;
+        p.level = 1; // Underleveled
+    }
+
+    // Attempt to descend while underleveled: ok_to_quest says no
+    let events_rej = sim.step_player_action(ActionAst::Descend);
+    assert!(events_rej.iter().any(|e| matches!(e, GameEvent::LogMessage { text } if text == "A mysterious force prevents you from descending.")));
+    assert_eq!(sim.depth, 1);
+    assert_eq!(
+        sim.quest_state.progress,
+        nava_core::QuestProgress::Unassigned
+    );
+
+    // Level up hero to level 14
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.level = 14;
+    }
+    sim.alignment_record = 30;
+
+    // Beside the Norn -> accepted, quest assigned
+    stand_by_the_norn(&mut sim);
+    let events_acc = sim.step_player_action(ActionAst::Wait);
+    assert!(events_acc.iter().any(|e| tells(
+        e,
+        "But it is now likely that you can defeat Lord Surtur, and recover"
+    )));
+    assert_eq!(sim.quest_state.progress, nava_core::QuestProgress::Assigned);
+
+    // Now the stairs let her down
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.coord = stairs_down;
+    }
+    sim.step_player_action(ActionAst::Descend);
+    assert_eq!(sim.depth, 2);
+}
+
+#[test]
+fn test_quest_nemesis_boss_fight_and_completion() {
+    let mut sim = SimulationWorld::new_with_seed(894);
+    sim.role_id = Some(nava_data::RoleId::Valkyrie);
+    sim.quest_state.progress = nava_core::QuestProgress::Assigned;
+
+    // Generate Quest Goal level (depth 3)
+    support_made::stand_at(&mut sim, "x-goal");
+    let _ = sim.unpack_or_generate_level(sim.current_branch, sim.depth);
+
+    // Verify Nemesis (Lord Surtur) exists
+    let surtur_id = sim
+        .arena
+        .actors
+        .iter()
+        .find(|(_, a)| a.name == "Lord Surtur")
+        .map(|(id, _)| id)
+        .expect("Lord Surtur should be present in Quest Goal");
+
+    let surtur_coord = sim.arena.actors.get(surtur_id).unwrap().coord;
+
+    // Place hero adjacent to Lord Surtur with appropriate quest-level stats
+    let hero_coord = surtur_coord.step(nava_types::Direction::West).unwrap();
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.coord = hero_coord;
+        p.level = 15;
+    }
+
+    // Give hero Vorpal Blade with +5 enchantment to strike down the nemesis
+    let mut vorpal_rec = create_item_record(
+        ItemKindId::ART_VORPAL_BLADE,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Blessed,
+    );
+    vorpal_rec.enchantment = 5;
+    let vorpal = sim.arena.spawn_item(vorpal_rec);
+    sim.set_uwep(Some(vorpal));
+
+    // Deal lethal blow to Lord Surtur
+    if let Some(surtur) = sim.arena.actors.get_mut(surtur_id) {
+        surtur.hp = 1;
+    }
+    // C to-hit: tmp = 1 + AC 0 + lvl 15 + Vorpal Blade +5 = 21 > any d20; `find_mac`
+    // reads the species' armor class, so the sum is moved by `u.uhitinc` (F1)
+    let own = sim.find_mac(surtur_id);
+    sim.progress.uhitinc += -own;
+    let combat_events = sim.step_player_action(ActionAst::Move(nava_types::Direction::East));
+    assert!(combat_events.iter().any(|e| tells(
+        e,
+        "Suddenly, Lord Surtur grasps his head and screams in agony, then dies."
+    )));
+    assert_eq!(
+        sim.quest_state.progress,
+        nava_core::QuestProgress::NemesisDefeated
+    );
+    assert_eq!(
+        sim.quest_state.artifact_location,
+        nava_core::ArtifactLocation::DroppedOnFloor
+    );
+
+    // Step onto the dropped Quest Artifact and pick it up
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.coord = surtur_coord;
+    }
+    let pickup_events = sim.step_player_action(ActionAst::PickUp);
+    assert!(
+        pickup_events.iter().any(|e| tells(
+            e,
+            "As you pick up the Orb of Fate, your mind is suddenly filled with images,"
+        )),
+        "{pickup_events:?}"
+    );
+    assert_eq!(
+        sim.quest_state.artifact_location,
+        nava_core::ArtifactLocation::CarriedByHero
+    );
+
+    // Return to Quest Home (depth 1) and present artifact to The Norn
+    sim.depth = 1;
+    let _ = sim.unpack_or_generate_level(nava_types::BranchId::Quest, 1);
+    stand_by_the_norn(&mut sim);
+    // the look of the potion that a giant's throw broke on her: "Call a fizzy potion:"
+    sim.step_player_action(ActionAst::Answer(Reply::Quit));
+
+    let mut events = sim.step_player_action(ActionAst::Wait);
+    events.extend(sim.step_player_action(ActionAst::Wait));
+    assert!(events.iter().any(|e| tells(
+        e,
+        "As you approach, the Norn rises and touches the Orb of Fate."
+    )));
+    assert_eq!(
+        sim.quest_state.progress,
+        nava_core::QuestProgress::Completed
+    );
+}
+
+/// A hero without a pet, whose rolls it would move, after a potion of polymorph.
+fn quaffs_polymorph(seed: u64) -> SimulationWorld {
+    let mut sim = one_hero::untold(
+        seed,
+        nava_data::CharacterConfig {
+            pettype: nava_data::PetType::None,
+            ..Default::default()
+        },
+    );
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.hp = 100;
+        p.max_hp = 100;
+    }
+
+    let potion = sim.arena.spawn_item(ItemRecord {
+        link: 0,
+        definition: None,
+        saved_monster_traits: None,
+        artifact_id: None,
+        name: "potion of polymorph".into(),
+        class: ItemClass::Potion,
+        weight: 2,
+        buc: Buc::Uncursed,
+        is_container: false,
+        is_bag_of_holding: false,
+        enchantment: 0,
+        erosion: 0,
+        proofed: false,
+        location: ItemLocation::CarriedBy(sim.player_id),
+        corpse_no_revive: false,
+        corpse_species: None,
+        is_ice_box: false,
+        corpse_race: None,
+        corpse_age: 0,
+        rot_threshold: 50,
+        recharged: 0,
+        quantity: 1,
+        poisoned: false,
+        locked: false,
+        trapped: false,
+        trap_known: false,
+        obj: Default::default(),
+    });
+    let carried = sim.arena.items_carried_by(sim.player_id);
+    let idx = carried.iter().position(|&id| id == potion).unwrap();
+
+    sim.step_player_action(ActionAst::Quaff(Some(idx)));
+    sim
+}
+
+#[test]
+fn test_hero_polymorph_potion_and_damage_reversion() {
+    // C polyself may shock her or make her a new man instead: the first
+    // hero whom the potion gives a form
+    let mut heroes = (1024..1064).map(quaffs_polymorph);
+    let mut sim = heroes.find(|w| w.hero.upolyd()).expect("a form");
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+    assert_eq!(
+        sim.hero.mh as u32,
+        sim.arena.actors.get(sim.player_id).unwrap().hp
+    );
+    // C polymon: her own attributes are saved, and a save keeps the form
+    assert_ne!(sim.hero.umonnum, sim.hero.umonster);
+    assert!(sim.hero.macurr.iter().all(|&a| a > 0));
+    let saved = sim.to_save_json().unwrap();
+    let loaded: SimulationWorld = serde_json::from_str(&saved).unwrap();
+    assert_eq!(loaded.hero, sim.hero);
+
+    let mon_coord = nava_types::Coord::new_unchecked(p_coord.x + 1, p_coord.y);
+    let mon = ActorRecord {
+        sex: None,
+        species: None,
+        name: "Orc".into(),
+        coord: mon_coord,
+        hp: 50,
+        max_hp: 50,
+        ac: 0,
+        level: 30,
+        speed: 20,
+        movement: 0,
+        alignment: nava_types::Alignment::Chaotic,
+        intrinsics: nava_types::Intrinsics::default(),
+        is_player: false,
+        is_dead: false,
+        is_tame: false,
+        tameness: 0,
+        is_unique: false,
+        abilities: Vec::new(),
+        is_peaceful: false,
+        mspec_used: 0,
+        malign: 0,
+        is_fleeing: false,
+        is_cancelled: false,
+        mon: Default::default(),
+    };
+    // the orc alone: a blow of another after the reversion comes off her
+    // own hit points (mhitu.c mdamageu), as the seed's jackal's did
+    let pid = sim.player_id;
+    sim.arena.actors.retain(|id, _| id == pid);
+    sim.arena.spawn_actor(mon);
+    sim.rng = rand_chacha::ChaCha8Rng::seed_from_u64(3);
+
+    let mut poly_dropped = false;
+    for _ in 0..20 {
+        sim.step_menu_requested(ActionAst::Wait);
+        if !sim.hero.upolyd() {
+            poly_dropped = true;
+            break;
+        }
+    }
+    assert!(
+        poly_dropped,
+        "Polymorph form should drop from lethal damage"
+    );
+
+    let current_base = sim.hero.base_hp;
+    // C rehumanize: overkill is discarded, base HP stays untouched.
+    assert_eq!(
+        current_base, 100,
+        "Reverting must not carry excess damage into base HP"
+    );
+}
+
+#[test]
+fn test_wand_of_polymorph_unique_monster_invariant() {
+    // 1. Zap unique boss (Vlad)
+    let mut sim1 = SimulationWorld::new_with_seed(1027);
+    let p_coord1 = sim1.arena.actors.get(sim1.player_id).unwrap().coord;
+    for dx in 1..=4 {
+        sim1.level.set_tile(
+            nava_types::Coord::new_unchecked(p_coord1.x + dx, p_coord1.y),
+            nava_types::Tile::Room,
+        );
+    }
+    let vlad_id = sim1.arena.spawn_actor(ActorRecord {
+        sex: None,
+        species: None,
+        name: "Vlad the Impaler".into(),
+        coord: nava_types::Coord::new_unchecked(p_coord1.x + 1, p_coord1.y),
+        hp: 50,
+        max_hp: 50,
+        ac: -3,
+        level: 14,
+        speed: 12,
+        movement: 0,
+        alignment: nava_types::Alignment::Chaotic,
+        intrinsics: nava_types::Intrinsics::default(),
+        is_player: false,
+        is_dead: false,
+        is_tame: false,
+        tameness: 0,
+        is_unique: true,
+        abilities: Vec::new(),
+        is_peaceful: false,
+        mspec_used: 0,
+        malign: 0,
+        is_fleeing: false,
+        is_cancelled: false,
+        mon: Default::default(),
+    });
+    sim1.arena.spawn_item(ItemRecord {
+        link: 0,
+        definition: None,
+        saved_monster_traits: None,
+        artifact_id: None,
+        name: "wand of polymorph".into(),
+        class: ItemClass::Wand,
+        weight: 7,
+        buc: Buc::Uncursed,
+        is_container: false,
+        is_bag_of_holding: false,
+        enchantment: 5,
+        erosion: 0,
+        proofed: false,
+        location: ItemLocation::CarriedBy(sim1.player_id),
+        corpse_no_revive: false,
+        corpse_species: None,
+        is_ice_box: false,
+        corpse_race: None,
+        corpse_age: 0,
+        rot_threshold: 50,
+        recharged: 0,
+        quantity: 1,
+        poisoned: false,
+        locked: false,
+        trapped: false,
+        trap_known: false,
+        obj: Default::default(),
+    });
+    sim1.step_player_action(ActionAst::ZapWand {
+        dir: nava_types::Direction::East,
+        energy: 5,
+    });
+    assert_eq!(
+        sim1.arena.actors.get(vlad_id).unwrap().name,
+        "Vlad the Impaler"
+    );
+
+    // 2. Zap regular monster (Orc)
+    let mut sim2 = SimulationWorld::new_with_seed(1027);
+    let p_coord2 = sim2.arena.actors.get(sim2.player_id).unwrap().coord;
+    for dx in 1..=4 {
+        sim2.level.set_tile(
+            nava_types::Coord::new_unchecked(p_coord2.x + dx, p_coord2.y),
+            nava_types::Tile::Room,
+        );
+    }
+    let hero2 = sim2.player_id;
+    sim2.arena.actors.retain(|id, _| id == hero2);
+    let orc_id = sim2.arena.spawn_actor(ActorRecord {
+        sex: None,
+        species: None,
+        name: "Orc".into(),
+        coord: nava_types::Coord::new_unchecked(p_coord2.x + 1, p_coord2.y),
+        hp: 10,
+        max_hp: 10,
+        ac: 10,
+        level: 1,
+        speed: 10,
+        movement: 0,
+        alignment: nava_types::Alignment::Chaotic,
+        intrinsics: nava_types::Intrinsics::default(),
+        is_player: false,
+        is_dead: false,
+        is_tame: false,
+        tameness: 0,
+        is_unique: false,
+        abilities: Vec::new(),
+        is_peaceful: false,
+        mspec_used: 0,
+        malign: 0,
+        is_fleeing: false,
+        is_cancelled: false,
+        mon: Default::default(),
+    });
+    sim2.arena.spawn_item(ItemRecord {
+        link: 0,
+        definition: None,
+        saved_monster_traits: None,
+        artifact_id: None,
+        name: "wand of polymorph".into(),
+        class: ItemClass::Wand,
+        weight: 7,
+        buc: Buc::Uncursed,
+        is_container: false,
+        is_bag_of_holding: false,
+        enchantment: 5,
+        erosion: 0,
+        proofed: false,
+        location: ItemLocation::CarriedBy(sim2.player_id),
+        corpse_no_revive: false,
+        corpse_species: None,
+        is_ice_box: false,
+        corpse_race: None,
+        corpse_age: 0,
+        rot_threshold: 50,
+        recharged: 0,
+        quantity: 1,
+        poisoned: false,
+        locked: false,
+        trapped: false,
+        trap_known: false,
+        obj: Default::default(),
+    });
+    sim2.step_player_action(ActionAst::ZapWand {
+        dir: nava_types::Direction::East,
+        energy: 5,
+    });
+    assert_ne!(sim2.arena.actors.get(orc_id).unwrap().name, "Orc");
+}
+
+#[test]
+fn test_scroll_of_genocide_conduct_and_level_wipe() {
+    use nava_arena::{ActorRecord, ItemLocation, ItemRecord};
+    use nava_sim::ActionAst;
+    use nava_types::{Buc, ItemClass};
+
+    let mut sim = SimulationWorld::new_with_seed(1027);
+    let player_c = sim.arena.actors.get(sim.player_id).unwrap().coord;
+
+    // Make space and spawn target monster (Goblin)
+    let mon_c = nava_types::Coord::new_unchecked(player_c.x + 1, player_c.y);
+    sim.level.set_tile(mon_c, nava_types::Tile::Room);
+    let goblin_id = sim.arena.spawn_actor(ActorRecord {
+        sex: None,
+        species: None,
+        name: "goblin".into(),
+        coord: mon_c,
+        hp: 10,
+        max_hp: 10,
+        ac: 10,
+        level: 1,
+        speed: 10,
+        movement: 0,
+        alignment: nava_types::Alignment::Chaotic,
+        intrinsics: nava_types::Intrinsics::default(),
+        is_player: false,
+        is_dead: false,
+        is_tame: false,
+        tameness: 0,
+        is_unique: false,
+        abilities: Vec::new(),
+        is_peaceful: false,
+        mspec_used: 0,
+        malign: 0,
+        is_fleeing: false,
+        is_cancelled: false,
+        mon: Default::default(),
+    });
+
+    let scroll_id = sim.arena.spawn_item(ItemRecord {
+        link: 0,
+        definition: None,
+        saved_monster_traits: None,
+        artifact_id: None,
+        name: "scroll of genocide".into(),
+        class: ItemClass::Scroll,
+        weight: 2,
+        buc: Buc::Uncursed,
+        is_container: false,
+        is_bag_of_holding: false,
+        enchantment: 0,
+        erosion: 0,
+        proofed: false,
+        location: ItemLocation::CarriedBy(sim.player_id),
+        corpse_no_revive: false,
+        corpse_species: None,
+        is_ice_box: false,
+        corpse_race: None,
+        corpse_age: 0,
+        rot_threshold: 50,
+        recharged: 0,
+        quantity: 1,
+        poisoned: false,
+        locked: false,
+        trapped: false,
+        trap_known: false,
+        obj: Default::default(),
+    });
+
+    assert!(sim.genocideless());
+    assert!(sim.arena.actors.contains_key(goblin_id));
+
+    let carried = sim.arena.items_carried_by(sim.player_id);
+    let idx = carried.iter().position(|&id| id == scroll_id).unwrap();
+
+    sim.step_player_action(ActionAst::Read(idx));
+    let goblin = nava_core::Reply::Text("goblin".into());
+    sim.step_player_action(ActionAst::Answer(goblin));
+
+    assert!(!sim.genocideless());
+    assert!(!sim.arena.actors.contains_key(goblin_id));
+    assert!(sim.mvflags(nava_data::MonsterSpeciesId::GOBLIN) & nava_sim::mvitals::G_GENOD != 0);
+}
+
+#[test]
+fn test_cursed_scroll_of_genocide_summons() {
+    use nava_arena::{ItemLocation, ItemRecord};
+    use nava_sim::ActionAst;
+    use nava_types::{Buc, ItemClass};
+
+    let mut sim = SimulationWorld::new_with_seed(1028);
+    let player_c = sim.arena.actors.get(sim.player_id).unwrap().coord;
+
+    for x in (player_c.x - 2)..=(player_c.x + 2) {
+        for y in (player_c.y - 2)..=(player_c.y + 2) {
+            let c = nava_types::Coord::new_unchecked(x, y);
+            sim.level.set_tile(c, nava_types::Tile::Room);
+        }
+    }
+
+    let scroll_id = sim.arena.spawn_item(ItemRecord {
+        link: 0,
+        definition: None,
+        saved_monster_traits: None,
+        artifact_id: None,
+        name: "scroll of genocide".into(),
+        class: ItemClass::Scroll,
+        weight: 2,
+        buc: Buc::Cursed,
+        is_container: false,
+        is_bag_of_holding: false,
+        enchantment: 0,
+        erosion: 0,
+        proofed: false,
+        location: ItemLocation::CarriedBy(sim.player_id),
+        corpse_no_revive: false,
+        corpse_species: None,
+        is_ice_box: false,
+        corpse_race: None,
+        corpse_age: 0,
+        rot_threshold: 50,
+        recharged: 0,
+        quantity: 1,
+        poisoned: false,
+        locked: false,
+        trapped: false,
+        trap_known: false,
+        obj: Default::default(),
+    });
+
+    let before_count = sim.arena.actors.len();
+
+    let carried = sim.arena.items_carried_by(sim.player_id);
+    let idx = carried.iter().position(|&id| id == scroll_id).unwrap();
+
+    sim.step_player_action(ActionAst::Read(idx));
+    let newt = nava_core::Reply::Text("newt".into());
+    sim.step_player_action(ActionAst::Answer(newt));
+
+    // C read.c do_genocide: rn1(3, 4) of them
+    let came = sim.arena.actors.len() - before_count;
+    assert!((4..=6).contains(&came), "{came}");
+    // C num_genocides: a reverse genocide wipes out nothing
+    assert!(sim.genocideless());
+}
+
+#[test]
+fn test_petrification_countdown_and_lizard_cure() {
+    use nava_types::PetrificationState;
+
+    let mut sim = SimulationWorld::new_with_seed(2001);
+
+    // Infect hero; C timeout.c stoned_dialogue makes the hero helpless at
+    // 3 ("Your limbs have turned to stone."), so the lizard comes at 3
+    sim.hero.afflictions.petrification = Some(PetrificationState { turns_remaining: 5 });
+
+    // Step wait -> ticks down
+    sim.step_menu_requested(ActionAst::Wait);
+    assert_eq!(
+        sim.hero
+            .afflictions
+            .petrification
+            .as_ref()
+            .unwrap()
+            .turns_remaining,
+        4
+    );
+
+    sim.step_menu_requested(ActionAst::Wait);
+    assert_eq!(
+        sim.hero
+            .afflictions
+            .petrification
+            .as_ref()
+            .unwrap()
+            .turns_remaining,
+        3
+    );
+
+    // Spawn and eat lizard corpse
+    let lizard = corpse_of(&mut sim, "LIZARD");
+
+    let carried = sim.arena.items_carried_by(sim.player_id);
+    let idx = carried.iter().position(|&id| id == lizard).unwrap();
+
+    sim.step_player_action(ActionAst::Eat(idx));
+
+    // Affliction cleared and hero survived
+    assert!(sim.hero.afflictions.petrification.is_none());
+    assert!(!sim.arena.actors.get(sim.player_id).unwrap().is_dead);
+}
+
+#[test]
+fn t22_the_corpse_is_known_by_its_species_not_its_name() {
+    // eat.c cprefx: PM_LIZARD cures stoning; the record's name is only text
+    use nava_sim::{ActionAst, SimulationWorld};
+    use nava_types::PetrificationState;
+    let mut sim = SimulationWorld::new_with_seed(2003);
+    sim.hero.afflictions.petrification = Some(PetrificationState { turns_remaining: 5 });
+    let mut rec = create_item_record(
+        ItemKindId::CORPSE,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    );
+    rec.corpse_species = Some(nava_arena::CorpseSpecies::Vanilla(
+        nava_data::MonsterSpeciesId::LIZARD,
+    ));
+    rec.name = "the thing the cat left".into();
+    let id = sim.arena.spawn_item(rec);
+    let idx = sim.invent().iter().position(|&c| c == id).unwrap();
+    sim.step_player_action(ActionAst::Eat(idx));
+    assert!(sim.hero.afflictions.petrification.is_none());
+    // a corpse whose name only mentions a lizard is not one
+    let mut sim = SimulationWorld::new_with_seed(2004);
+    sim.hero.afflictions.petrification = Some(PetrificationState { turns_remaining: 5 });
+    let mut rec = create_item_record(
+        ItemKindId::CORPSE,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    );
+    rec.corpse_species = Some(nava_arena::CorpseSpecies::Vanilla(
+        nava_data::MonsterSpeciesId::NEWT,
+    ));
+    rec.name = "lizard-green newt corpse".into();
+    let id = sim.arena.spawn_item(rec);
+    let idx = sim.invent().iter().position(|&c| c == id).unwrap();
+    sim.step_player_action(ActionAst::Eat(idx));
+    assert!(sim.hero.afflictions.petrification.is_some());
+}
+
+#[test]
+fn test_petrification_fatal_countdown() {
+    use nava_sim::{ActionAst, SimulationWorld};
+    use nava_types::PetrificationState;
+
+    let mut sim = SimulationWorld::new_with_seed(2002);
+
+    // Infect hero
+    sim.hero.afflictions.petrification = Some(PetrificationState { turns_remaining: 2 });
+
+    // Step wait -> ticks down
+    sim.step_menu_requested(ActionAst::Wait);
+    assert_eq!(
+        sim.hero
+            .afflictions
+            .petrification
+            .as_ref()
+            .unwrap()
+            .turns_remaining,
+        1
+    );
+
+    // Step wait -> fatal
+    sim.step_menu_requested(ActionAst::Wait);
+
+    // Actor is dead
+    assert!(sim.arena.actors.get(sim.player_id).unwrap().is_dead);
+}
+
+#[test]
+fn test_weapon_skill_combat_bonus() {
+    use nava_arena::{ActorRecord, ItemLocation, ItemRecord};
+    use nava_sim::{ActionAst, SimulationWorld};
+    use nava_types::Buc;
+    use nava_types::ItemClass;
+    use nava_types::{Alignment, Intrinsics, Skill, SkillLevel, Tile};
+
+    let mut sim = SimulationWorld::new_with_seed(2003);
+
+    // Give hero Expert in LongSword
+    sim.hero
+        .skills
+        .skills
+        .insert(Skill::LongSword, SkillLevel::Expert);
+
+    // Spawn long sword
+    let sword = sim.arena.spawn_item(ItemRecord {
+        link: 0,
+        definition: None,
+        saved_monster_traits: None,
+        artifact_id: None,
+        name: "long sword".into(),
+        class: ItemClass::Weapon,
+        weight: 40,
+        buc: Buc::Uncursed,
+        is_container: false,
+        is_bag_of_holding: false,
+        enchantment: 0,
+        erosion: 0,
+        proofed: false,
+        location: ItemLocation::CarriedBy(sim.player_id),
+        corpse_no_revive: false,
+        corpse_species: None,
+        is_ice_box: false,
+        corpse_race: None,
+        corpse_age: 0,
+        rot_threshold: 50,
+        recharged: 0,
+        quantity: 1,
+        poisoned: false,
+        locked: false,
+        trapped: false,
+        trap_known: false,
+        obj: Default::default(),
+    });
+
+    // Wield it
+    let carried = sim.arena.items_carried_by(sim.player_id);
+    let idx = carried.iter().position(|&id| id == sword).unwrap();
+    sim.step_player_action(ActionAst::Wield(idx));
+
+    // Spawn a monster to attack
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+    let mon_coord = nava_types::Coord::new_unchecked(p_coord.x + 1, p_coord.y);
+    sim.level.set_tile(mon_coord, Tile::Room);
+
+    let pid = sim.player_id;
+    sim.arena.actors.retain(|id, _| id == pid);
+    let mon_id = sim.arena.spawn_actor(ActorRecord {
+        sex: None,
+        species: None,
+        name: "Orc".into(),
+        coord: mon_coord,
+        hp: 50,
+        max_hp: 50,
+        ac: 10,
+        level: 1,
+        speed: 10,
+        movement: 0,
+        alignment: Alignment::Chaotic,
+        intrinsics: Intrinsics::default(),
+        is_player: false,
+        is_dead: false,
+        is_tame: false,
+        tameness: 0,
+        is_unique: false,
+        abilities: Vec::new(),
+        is_peaceful: false,
+        mspec_used: 0,
+        malign: 0,
+        is_fleeing: false,
+        is_cancelled: false,
+        mon: Default::default(),
+    });
+
+    let hp_before = sim.arena.actors.get(mon_id).unwrap().hp;
+
+    sim.rng = <rand_chacha::ChaCha8Rng as rand::SeedableRng>::seed_from_u64(37);
+    sim.step_player_action(ActionAst::MeleeAttack(mon_coord));
+
+    let hp_after = sim.arena.actors.get(mon_id).unwrap().hp;
+    assert!(hp_after < hp_before);
+}
+
+#[test]
+fn test_ranged_fire_arrow_hits_monster() {
+    let mut sim = SimulationWorld::new_with_seed(201);
+    // no pet in the arrow's way
+    let hero = sim.player_id;
+    sim.arena.actors.retain(|id, _| id == hero);
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+
+    // Place target monster to the East
+    let mon_coord = nava_types::Coord::new_unchecked(p_coord.x + 3, p_coord.y);
+    sim.level.set_tile(
+        nava_types::Coord::new_unchecked(p_coord.x + 1, p_coord.y),
+        Tile::Room,
+    );
+    sim.level.set_tile(
+        nava_types::Coord::new_unchecked(p_coord.x + 2, p_coord.y),
+        Tile::Room,
+    );
+    sim.level.set_tile(mon_coord, Tile::Room);
+
+    let mon_id = sim.arena.spawn_actor(ActorRecord {
+        sex: None,
+        species: None,
+        name: "Orc".into(),
+        coord: mon_coord,
+        hp: 15,
+        max_hp: 15,
+        ac: 10,
+        level: 1,
+        speed: 10,
+        movement: 0,
+        alignment: nava_types::Alignment::Chaotic,
+        intrinsics: nava_types::Intrinsics::default(),
+        is_player: false,
+        is_dead: false,
+        is_tame: false,
+        tameness: 0,
+        is_unique: false,
+        abilities: Vec::new(),
+        is_peaceful: false,
+        mspec_used: 0,
+        malign: 0,
+        is_fleeing: false,
+        is_cancelled: false,
+        mon: Default::default(),
+    });
+
+    // Put arrow in hero inventory
+    let arrow_id = sim.arena.spawn_item(ItemRecord {
+        link: 0,
+        definition: None,
+        saved_monster_traits: None,
+        artifact_id: None,
+        name: "arrow".into(),
+        class: ItemClass::Weapon,
+        weight: 1,
+        buc: Buc::Uncursed,
+        is_container: false,
+        is_bag_of_holding: false,
+        enchantment: 0,
+        erosion: 0,
+        proofed: false,
+        location: ItemLocation::CarriedBy(sim.player_id),
+        corpse_no_revive: false,
+        corpse_species: None,
+        is_ice_box: false,
+        corpse_race: None,
+        corpse_age: 0,
+        rot_threshold: 50,
+        recharged: 0,
+        quantity: 1,
+        poisoned: false,
+        locked: false,
+        trapped: false,
+        trap_known: false,
+        obj: Default::default(),
+    });
+
+    // Quiver the arrow
+    sim.step_player_action(ActionAst::Quiver(arrow_id));
+
+    let hp_before = sim.arena.actors.get(mon_id).unwrap().hp;
+
+    // Fire arrow East: thrown by hand (C dothrow.c:1643), -4 to hit; every
+    // draw is 1 % x, so thitmonst's rnd(20) is 2 and the arrow hits.
+    sim.attach_raw(vec![1; 256]);
+    sim.step_player_action(ActionAst::Fire(Direction::East));
+    sim.attach_raw(Vec::new());
+
+    let hp_after = sim.arena.actors.get(mon_id).unwrap().hp;
+    assert!(
+        hp_after < hp_before,
+        "Monster should take damage from the fired arrow"
+    );
+
+    // Verify item is no longer in inventory
+    let carried = sim.arena.items_carried_by(sim.player_id);
+    assert!(!carried.contains(&arrow_id));
+}
+
+#[test]
+#[ignore = "waits for M7: the steed; C takes it off the map, the engine leaves it where the hero walks into it"]
+fn test_steed_mounting_and_effective_movement() {
+    let mut sim = SimulationWorld::new_with_seed(202);
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+
+    // Spawn tame horse adjacent
+    let mon_coord = nava_types::Coord::new_unchecked(p_coord.x + 1, p_coord.y);
+    sim.level.set_tile(mon_coord, Tile::Room);
+
+    let horse_id = sim.arena.spawn_actor(ActorRecord {
+        sex: None,
+        species: None,
+        name: "horse".into(),
+        coord: mon_coord,
+        hp: 30,
+        max_hp: 30,
+        ac: 10,
+        level: 5,
+        speed: 20,
+        movement: 0,
+        alignment: nava_types::Alignment::Neutral,
+        intrinsics: nava_types::Intrinsics::default(),
+        is_player: false,
+        is_dead: false,
+        is_tame: true,
+        tameness: 10,
+        is_unique: false,
+        abilities: Vec::new(),
+        is_peaceful: false,
+        mspec_used: 0,
+        malign: 0,
+        is_fleeing: false,
+        is_cancelled: false,
+        mon: Default::default(),
+    });
+
+    // She rides it
+    sim.hero.mount = Some(nava_types::MountState { steed_id: horse_id });
+
+    assert!(
+        sim.hero.mount.is_some(),
+        "Hero should be mounted on the horse"
+    );
+
+    // Test movement consumes mount's movement cost
+    // We could check energy before and after, but the test requirement is just to "verify moving consumes the mount's movement cost".
+    // Wait, the action `Move` should succeed and the hero coordinate should change.
+    sim.level.set_tile(
+        nava_types::Coord::new_unchecked(p_coord.x + 2, p_coord.y),
+        Tile::Room,
+    );
+
+    sim.step_player_action(ActionAst::Move(Direction::East));
+
+    let hero_after = sim.arena.actors.get(sim.player_id).unwrap();
+    assert_eq!(
+        hero_after.coord,
+        nava_types::Coord::new_unchecked(p_coord.x + 1, p_coord.y),
+        "Hero should have moved"
+    );
+}
+
+#[test]
+fn test_trap_trigger_and_search_reveal() {
+    let mut sim = SimulationWorld::new_with_seed(1234);
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+
+    // Find adjacent empty space for the trap
+    let mut trap_coord = None;
+    for d in nava_sim::Direction::all_compass() {
+        if let Some(c) = p_coord.step(d) {
+            if sim.level.is_passable(c) && sim.actor_at(c).is_none() {
+                trap_coord = Some(c);
+                break;
+            }
+        }
+    }
+    let trap_coord = trap_coord.unwrap();
+
+    let trap = nava_types::TrapRecord::new(nava_types::TrapType::Arrow, trap_coord);
+    sim.level.traps.insert(trap_coord, trap);
+
+    // Search -> trap seen (C dosearch0 finds it on !rnl(8))
+    for _ in 0..100 {
+        sim.step_menu_requested(ActionAst::Search);
+        if sim.level.traps[&trap_coord].tseen {
+            break;
+        }
+    }
+
+    assert!(sim.level.traps[&trap_coord].tseen);
+}
+
+#[test]
+fn test_flying_bypasses_pit_trap() {
+    let mut sim = SimulationWorld::new_with_seed(4242);
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+
+    // Find an open space to step into
+    let mut step_dir = None;
+    for d in nava_sim::Direction::all_compass() {
+        if let Some(c) = p_coord.step(d) {
+            if sim.level.is_passable(c) && sim.actor_at(c).is_none() {
+                step_dir = Some(d);
+                break;
+            }
+        }
+    }
+    let step_dir = step_dir.unwrap();
+    let trap_coord = p_coord.step(step_dir).unwrap();
+
+    let trap = nava_types::TrapRecord::new(nava_types::TrapType::Pit, trap_coord);
+    sim.level.traps.insert(trap_coord, trap);
+
+    sim.set_intrinsic(Prop::Levitation, FROMOUTSIDE);
+
+    let move_events = sim.step_player_action(ActionAst::Move(step_dir));
+
+    // Trap should not trigger, so we should NOT see it print "pit"
+    assert!(!move_events
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { text } if text.contains("pit"))));
+
+    // Unsprung, the trap stays unseen
+    assert!(!sim.level.traps[&trap_coord].tseen);
+}
+
+// -------------------------------------------------------------------------------------------------
+// Simulation Tests for Corpse Nutrition, Cannibalism, Intrinsic Absorption, and Voluntary Conducts
+// -------------------------------------------------------------------------------------------------
+
+#[test]
+fn test_corpse_eating_and_conduct_invalidation() {
+    let mut sim = SimulationWorld::new_with_seed(42);
+
+    let corpse_id = corpse_of(&mut sim, "GOBLIN");
+
+    // Check initial conducts
+    assert!(sim.conducts.vegan());
+    assert!(sim.conducts.vegetarian());
+
+    let initial_nutrition = sim.player_nutrition;
+
+    let carried = sim.arena.items_carried_by(sim.player_id);
+    let corpse_idx = carried.iter().position(|&id| id == corpse_id).unwrap();
+
+    // Eat the corpse
+    let _events = sim.step_player_action(ActionAst::Eat(corpse_idx));
+
+    // Verify nutrition increases
+    assert!(sim.player_nutrition > initial_nutrition);
+
+    // Verify conducts are invalidated
+    assert!(!sim.conducts.vegan());
+    assert!(!sim.conducts.vegetarian());
+}
+
+#[test]
+fn test_cannibalism_detection() {
+    let mut sim = SimulationWorld::new_with_seed(42);
+
+    let corpse_id = corpse_of(&mut sim, "HUMAN");
+
+    let carried = sim.arena.items_carried_by(sim.player_id);
+    let corpse_idx = carried.iter().position(|&id| id == corpse_id).unwrap();
+
+    let events = sim.step_player_action(ActionAst::Eat(corpse_idx));
+
+    // Verify cannibalism violation occurs
+    let has_cannibal_msg = events.iter().any(|e| {
+        if let GameEvent::LogMessage { text } = e {
+            text.contains("cannibal")
+        } else {
+            false
+        }
+    });
+
+    assert!(has_cannibal_msg, "Expected cannibalism message");
+}
+
+#[test]
+fn test_pacifist_conduct_violation_on_kill() {
+    let mut sim = SimulationWorld::new_with_seed(23);
+    assert!(sim.conducts.pacifist());
+
+    let player = sim.arena.actors.get(sim.player_id).unwrap();
+    let monster_pos = player.coord.step(Direction::East).unwrap();
+
+    let monster = ActorRecord {
+        sex: None,
+        species: None,
+        name: "goblin".into(),
+        coord: monster_pos,
+        hp: 1, // 1 HP to ensure a kill
+        max_hp: 10,
+        // C to-hit: tmp = 1 + AC 23 + lvl 1 + unskilled long sword -4 = 21 > any d20.
+        ac: 23,
+        level: 1,
+        speed: 12,
+        movement: 0,
+        alignment: Alignment::Chaotic,
+        intrinsics: Intrinsics::empty(),
+        is_player: false,
+        is_unique: false,
+        is_dead: false,
+        is_tame: false,
+        tameness: 0,
+        abilities: vec![],
+        is_peaceful: false,
+        mspec_used: 0,
+        malign: 0,
+        is_fleeing: false,
+        is_cancelled: false,
+        mon: Default::default(),
+    };
+
+    sim.arena.actors.insert(monster);
+
+    // Melee attack the monster
+    sim.progress.uhitinc = 20; // C u.uhitinc: more than any d20
+    let _events = sim.step_player_action(ActionAst::MeleeAttack(monster_pos));
+
+    assert!(
+        !sim.conducts.pacifist(),
+        "Pacifist conduct should be violated on kill"
+    );
+}
+
+#[test]
+fn test_luck_decay_fires_every_300_with_amulet() {
+    let mut sim = SimulationWorld::new_with_seed(42);
+    assert_eq!(sim.luck_timeout_period(), 600);
+    sim.arena.spawn_item(create_item_record(
+        ItemKindId::AMULET_OF_YENDOR,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+    assert_eq!(sim.luck_timeout_period(), 300);
+    sim.player_luck = 5;
+    sim.scheduler.turn = 299;
+    // Drive turns until the scheduler crosses turn 300.
+    for _ in 0..200 {
+        if sim.scheduler.turn >= 300 {
+            break;
+        }
+        sim.step_menu_requested(ActionAst::Wait);
+    }
+    assert!(sim.scheduler.turn >= 300);
+    assert_eq!(
+        sim.player_luck, 4,
+        "luck decays at turn 300 with the Amulet"
+    );
+}
+
+#[test]
+fn test_player_nutrition_json_compat_and_negative() {
+    // Saves written with the old u32 field (positive numbers) still load.
+    let sim = SimulationWorld::new_with_seed(4242);
+    let json = serde_json::to_string(&sim).expect("serialize");
+    assert!(json.contains("\"player_nutrition\":900"));
+    let restored: SimulationWorld = serde_json::from_str(&json).expect("positive loads");
+    assert_eq!(restored.player_nutrition, 900);
+
+    // Negative nutrition and the state of hunger beside it round-trip.
+    let mut sim = sim;
+    sim.player_nutrition = -50;
+    sim.uhs = nava_sim::HungerState::Fainting;
+    let restored: SimulationWorld =
+        serde_json::from_str(&serde_json::to_string(&sim).unwrap()).unwrap();
+    assert_eq!(restored.player_nutrition, -50);
+    assert_eq!(restored.hunger_state(), nava_sim::HungerState::Fainting);
+    // C u.uhs is STARVED only on newuhs's death path (eat.c:3437), not for
+    // a live hero below -(100 + 10 * ACURR(A_CON)).
+    let con = sim.progress.attr_base[nava_sim::progress::A_CON];
+    sim.player_nutrition = -(101 + 10 * con);
+    assert_eq!(sim.hunger_state(), nava_sim::HungerState::Fainting);
+}
+
+/// Kill the configured class nemesis on the Quest goal level for `role` and
+/// check that the quest state advances and the C artifact drops.
+/// C: role.c urole table (nemesis +4, artifact +9).
+fn quest_nemesis_kill_completes_for(role: &str, nemesis: &str, line: &str) {
+    let mut sim = SimulationWorld::new_with_seed(889);
+    sim.role_id = nava_data::choice_ok::str2role(role).is();
+    sim.role_init();
+    sim.quest_state.progress = nava_core::QuestProgress::Assigned;
+    support_made::stand_at(&mut sim, "x-goal");
+    let _ = sim.unpack_or_generate_level(sim.current_branch, sim.depth);
+
+    let nem_id = sim
+        .arena
+        .actors
+        .iter()
+        .find(|(_, a)| a.name == nemesis)
+        .map(|(id, _)| id)
+        .unwrap_or_else(|| panic!("{nemesis} should be present for {role}"));
+    let nem_coord = sim.arena.actors.get(nem_id).unwrap().coord;
+    let hero_coord = nem_coord.step(nava_types::Direction::West).unwrap();
+    if let Some(p) = sim.arena.actors.get_mut(sim.player_id) {
+        p.coord = hero_coord;
+        p.level = 15;
+    }
+    let mut vorpal_rec = create_item_record(
+        ItemKindId::ART_VORPAL_BLADE,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Blessed,
+    );
+    vorpal_rec.enchantment = 5;
+    let vorpal = sim.arena.spawn_item(vorpal_rec);
+    sim.set_uwep(Some(vorpal));
+    // Basic in long sword, so the swing cannot miss (C's Valkyrie kit has none).
+    sim.hero
+        .skills
+        .skills
+        .insert(nava_types::Skill::LongSword, nava_types::SkillLevel::Basic);
+    if let Some(n) = sim.arena.actors.get_mut(nem_id) {
+        n.hp = 1;
+        n.ac = 0;
+    }
+    let events = sim.step_player_action(ActionAst::Move(nava_types::Direction::East));
+    assert!(
+        events.iter().any(|e| tells(e, line)),
+        "{role}: nemesis defeat message missing"
+    );
+    assert_eq!(
+        sim.quest_state.progress,
+        nava_core::QuestProgress::NemesisDefeated
+    );
+    assert_eq!(
+        sim.quest_state.artifact_location,
+        nava_core::ArtifactLocation::DroppedOnFloor
+    );
+}
+
+#[test]
+fn test_quest_nemesis_kill_completes_rogue() {
+    // C role.c:332 — Rogue nemesis is Master Assassin.
+    quest_nemesis_kill_completes_for(
+        "Rogue",
+        "Master Assassin",
+        "to use the Master Key of Thievery wisely.  For the sake of your guild",
+    );
+}
+
+#[test]
+fn test_quest_nemesis_kill_completes_tourist() {
+    // C role.c:467 — Tourist nemesis is Master of Thieves.
+    quest_nemesis_kill_completes_for(
+        "Tourist",
+        "Master of Thieves",
+        "The Master of Thieves' body buckles.  As he gasps for breath, he manages to",
+    );
+}
+
+#[test]
+fn test_quest_leader_spawned_per_role_matches_config() {
+    // Leader species spawned on the Quest home level must carry the C leader name.
+    for role in [
+        "Valkyrie",
+        "Wizard",
+        "Barbarian",
+        "Rogue",
+        "Knight",
+        "Monk",
+        "Healer",
+        "Tourist",
+        "Archeologist",
+    ] {
+        let cfg = nava_core::get_role_quest_config(role).unwrap();
+        let mut sim = SimulationWorld::new_with_seed(5);
+        sim.role_id = nava_data::choice_ok::str2role(role).is();
+        support_made::stand_at(&mut sim, "x-strt");
+        let _ = sim.unpack_or_generate_level(sim.current_branch, sim.depth);
+        assert!(
+            sim.arena
+                .actors
+                .iter()
+                .any(|(_, a)| a.name == cfg.leader_name),
+            "{role}: leader {} not spawned",
+            cfg.leader_name
+        );
+    }
+}
+
+#[test]
+fn test_quest_guardians_spawned_per_role_use_c_species() {
+    for role in [
+        "Valkyrie",
+        "Wizard",
+        "Barbarian",
+        "Rogue",
+        "Knight",
+        "Monk",
+        "Healer",
+        "Tourist",
+        "Archeologist",
+    ] {
+        let cfg = nava_core::get_role_quest_config(role).unwrap();
+        let mut sim = SimulationWorld::new_with_seed(5);
+        sim.role_id = nava_data::choice_ok::str2role(role).is();
+        support_made::stand_at(&mut sim, "x-strt");
+        let _ = sim.unpack_or_generate_level(sim.current_branch, sim.depth);
+        assert!(
+            sim.arena
+                .actors
+                .iter()
+                .any(|(_, a)| a.name == cfg.guardian_name),
+            "{role}: guardian {} not spawned",
+            cfg.guardian_name
+        );
+        assert!(
+            !sim.arena
+                .actors
+                .iter()
+                .any(|(_, a)| a.name == "quest guardian"),
+            "{role}: generic guardian spawned"
+        );
+    }
+}
+
+/// Count hits of a fresh Valkyrie's first melee swing against a sturdy AC `ac` target
+/// over many seeds.
+fn valkyrie_first_swing_hits(ac: i32, seeds: u64) -> u64 {
+    let mut hits = 0;
+    for seed in 0..seeds {
+        let mut sim = SimulationWorld::new_with_character(
+            seed,
+            CharacterConfig {
+                role: RoleId::Valkyrie,
+                ..CharacterConfig::default()
+            },
+        );
+        // a monster of the first level may stand next to her
+        let hero = sim.player_id;
+        sim.arena.actors.retain(|id, _| id == hero);
+        let p = sim.arena.actors.get(sim.player_id).unwrap().coord;
+        let mc = Coord::new(p.x + 1, p.y).unwrap();
+        let mon = ActorRecord {
+            sex: None,
+            species: None,
+            name: "Dummy".into(),
+            coord: mc,
+            hp: 500,
+            max_hp: 500,
+            ac,
+            level: 1,
+            speed: 0,
+            movement: 0,
+            alignment: Alignment::Chaotic,
+            intrinsics: Intrinsics::default(),
+            is_player: false,
+            is_dead: false,
+            is_tame: false,
+            tameness: 0,
+            is_unique: false,
+            abilities: Vec::new(),
+            is_peaceful: false,
+            mspec_used: 0,
+            malign: 0,
+            is_fleeing: false,
+            is_cancelled: false,
+            mon: Default::default(),
+        };
+        let mid = sim.arena.spawn_actor(mon);
+        let events = sim.step_player_action(ActionAst::MeleeAttack(mc));
+        if events
+            .iter()
+            .any(|e| matches!(e, GameEvent::AttackLanded { target, .. } if *target == mid))
+        {
+            hits += 1;
+        }
+    }
+    hits
+}
+
+#[test]
+fn test_fresh_valkyrie_to_hit_matches_c_basic_skill() {
+    // Fresh Valkyrie: level 1, Luck 0, abon 0, spear (enchant from the actual
+    // record) at Basic skill (weapon.c:1752 skill_init; weapon_hit_bonus 0).
+    let sim = SimulationWorld::new_with_character(
+        1,
+        CharacterConfig {
+            role: RoleId::Valkyrie,
+            ..CharacterConfig::default()
+        },
+    );
+    let w = sim.arena.items.get(sim.uwep().unwrap()).unwrap();
+    let ench = w.enchantment as i32;
+    let level = sim.arena.actors.get(sim.player_id).unwrap().level as i32;
+    let lvl_skill = sim.hero.skills.skills[&nava_types::Skill::Spear];
+    assert_eq!(lvl_skill, nava_types::SkillLevel::Basic);
+    // C uhitm.c:365: tmp = 1 + abon(0) + AC 7 + level + Luck 0 + enchant + skill 0.
+    let tmp = 1 + 7 + level + ench;
+    assert_eq!(tmp, 9 + ench);
+    // d20 < tmp: with tmp = 9 + ench the exact hit chance is (tmp - 1)/20.
+    // AC 19 => tmp = 21 + ench >= 21: every swing hits (Unskilled -4 would miss d20 >= 17).
+    assert_eq!(valkyrie_first_swing_hits(19, 200), 200);
+    // AC 7: tmp = 9 + ench; some, but not all, of the swings hit.
+    let hits = valkyrie_first_swing_hits(7, 400);
+    let expect = 400.0 * f64::from(tmp - 1) / 20.0;
+    assert!(
+        (f64::from(hits as u32) - expect).abs() < 60.0,
+        "hits {hits} vs expected ~{expect}"
+    );
+}
+
+#[test]
+fn test_initial_alignment_record_per_role_matches_c() {
+    let roles = [
+        (RoleId::Valkyrie, 0),
+        (RoleId::Wizard, 0),
+        (RoleId::Tourist, 0),
+        (RoleId::Barbarian, 10),
+        (RoleId::Rogue, 10),
+        (RoleId::Knight, 10),
+        (RoleId::Monk, 10),
+        (RoleId::Healer, 10),
+        (RoleId::Archaeologist, 10),
+    ];
+
+    for (role, expected_record) in roles {
+        let sim = SimulationWorld::new_with_character(
+            42,
+            CharacterConfig {
+                role,
+                race: RaceId::Human,
+                name: "Tester".to_string(),
+                gender: Gender::Male,
+                alignment: Alignment::Neutral,
+                pettype: Default::default(),
+                fruit: String::new(),
+            },
+        );
+        assert_eq!(
+            sim.alignment_record, expected_record,
+            "Role {role:?} should have initial alignment record {expected_record} matching NetHack C urole.initrecord"
+        );
+    }
+}
+
+#[test]
+fn test_spawned_monsters_malign_matches_c_set_malign() {
+    use nava_data::MonsterSpeciesId;
+
+    // Lawful Knight hero
+    let mut sim = SimulationWorld::new_with_character(
+        101,
+        CharacterConfig {
+            role: RoleId::Knight,
+            race: RaceId::Human,
+            name: "Lancelot".to_string(),
+            gender: Gender::Male,
+            alignment: Alignment::Lawful,
+            pettype: Default::default(),
+            fruit: String::new(),
+        },
+    );
+
+    // Kobold: maligntyp = -2, always_hostile = true.
+    // Crossaligned always_hostile (Lawful vs Chaotic): max(5, 2) = 5
+    let kob_id = sim
+        .spawn_monster_near(MonsterSpeciesId::KOBOLD, sim.level.stairs_up)
+        .expect("spawn kobold");
+    let kob = sim.arena.actors.get(kob_id).unwrap();
+    assert_eq!(
+        kob.malign, 5,
+        "crossaligned always_hostile kobold malign should be 5"
+    );
+
+    // Goblin: maligntyp = -3, always_hostile = false.
+    // Crossaligned (Lawful vs Chaotic): abs(mal) = 3
+    let gob_id = sim
+        .spawn_monster_near(MonsterSpeciesId::GOBLIN, sim.level.stairs_up)
+        .expect("spawn goblin");
+    let gob = sim.arena.actors.get(gob_id).unwrap();
+    assert_eq!(
+        gob.malign, 3,
+        "crossaligned standard goblin malign should be 3"
+    );
+
+    // Shopkeeper: always_peaceful = true, maligntyp = 0.
+    // Peaceful: -3 * max(5, 0) = -15
+    let shk_id = sim
+        .spawn_monster_near(MonsterSpeciesId::SHOPKEEPER, sim.level.stairs_up)
+        .expect("spawn shopkeeper");
+    let shk = sim.arena.actors.get(shk_id).unwrap();
+    assert_eq!(
+        shk.malign, -15,
+        "always_peaceful shopkeeper malign should be -15"
+    );
+
+    // Chaotic Barbarian hero
+    let mut sim_chaotic = SimulationWorld::new_with_character(
+        102,
+        CharacterConfig {
+            role: RoleId::Barbarian,
+            race: RaceId::Human,
+            name: "Conan".to_string(),
+            gender: Gender::Male,
+            alignment: Alignment::Chaotic,
+            pettype: Default::default(),
+            fruit: String::new(),
+        },
+    );
+
+    // Kobold: maligntyp = -2, always_hostile = true.
+    // Coaligned always_hostile (Chaotic vs Chaotic): 0
+    let kob_chaotic_id = sim_chaotic
+        .spawn_monster_near(MonsterSpeciesId::KOBOLD, sim_chaotic.level.stairs_up)
+        .expect("spawn kobold for chaotic hero");
+    let kob_chaotic = sim_chaotic.arena.actors.get(kob_chaotic_id).unwrap();
+    assert_eq!(
+        kob_chaotic.malign, 0,
+        "coaligned always_hostile kobold malign should be 0"
+    );
+}
+
+fn make_test_actor(
+    name: &str,
+    coord: Coord,
+    alignment: Alignment,
+    malign: i32,
+    is_peaceful: bool,
+    is_tame: bool,
+) -> ActorRecord {
+    ActorRecord {
+        sex: None,
+        species: None,
+        name: name.into(),
+        coord,
+        hp: 50,
+        max_hp: 50,
+        ac: 0,
+        level: 1,
+        speed: 12,
+        movement: 0,
+        alignment,
+        intrinsics: Intrinsics::default(),
+        is_player: false,
+        is_unique: false,
+        is_dead: false,
+        is_tame,
+        tameness: if is_tame { 10 } else { 0 },
+        abilities: Vec::new(),
+        is_peaceful,
+        mspec_used: 0,
+        malign,
+        is_fleeing: false,
+        is_cancelled: false,
+        mon: Default::default(),
+    }
+}
+
+/// C mon.c:3684-3694: the Tourist nemesis (Master of Thieves) is MS_LEADER but
+/// not the hero's quest leader (`leader_m_id`) nor MS_NEMESIS, so killing it
+/// applies neither the leader penalty nor the nemesis bonus, only `malign`.
+#[test]
+fn test_tourist_killing_master_of_thieves_only_applies_malign() {
+    let mut sim = SimulationWorld::new_with_seed(42);
+    sim.role_id = Some(nava_data::RoleId::Tourist);
+    sim.alignment_record = 5;
+    let ugangr = sim.gods.ugangr;
+    let luck = sim.player_luck;
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+    let rec = make_test_actor(
+        "Master of Thieves",
+        p_coord.step(Direction::East).unwrap(),
+        Alignment::Chaotic,
+        -20,
+        false,
+        false,
+    );
+    let id = sim.arena.spawn_actor(rec);
+    let mut events = Vec::new();
+    sim.on_actor_killed(sim.player_id, id, &mut events);
+    // 5 + malign(-20) = -15; no leader or nemesis adjustment.
+    assert_eq!(sim.alignment_record, -15);
+    assert!(!sim.quest_state.killed_leader);
+    assert_eq!(sim.gods.ugangr, ugangr);
+    // D1: a human not always hostile with malign <= 0 is a murder (mon.c:3646)
+    assert_eq!(sim.player_luck, luck - 2);
+    assert!(events.iter().any(
+        |e| matches!(e, GameEvent::LogMessage { text } if text == "You kill the Master of Thieves!")
+    ));
+    assert!(!events
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { text } if text.contains("bad idea"))));
+}
+
+#[test]
+fn test_kill_quest_leader_penalties_and_guardian_anger() {
+    let mut sim = SimulationWorld::new_with_character(
+        42,
+        CharacterConfig {
+            role: RoleId::Archaeologist,
+            race: RaceId::Human,
+            name: "Indiana".to_string(),
+            gender: Gender::Male,
+            alignment: Alignment::Neutral,
+            pettype: Default::default(),
+            fruit: String::new(),
+        },
+    );
+    // Archaeologist starts with alignment record 10, no anger, luck 1 (C
+    // set_wear: Helmet_on, the worn fedora, change_luck(1), do_wear.c:437)
+    assert_eq!(sim.alignment_record, 10);
+    assert_eq!(sim.gods.ugangr, 0);
+    assert_eq!(sim.player_luck, 1);
+
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+    let leader_c = p_coord.step(Direction::East).unwrap();
+    let guardian_c = p_coord.step(Direction::West).unwrap();
+
+    let leader_rec = make_test_actor(
+        "Lord Carnarvon",
+        leader_c,
+        Alignment::Neutral,
+        -20,
+        true,
+        false,
+    );
+    let leader_id = sim.arena.spawn_actor(leader_rec);
+    sim.arena.actors[leader_id].mon.m_id = 4711;
+    sim.quest_state.leader_m_id = 4711; // C makemon.c: he is known by his number
+
+    let guardian_rec = make_test_actor("student", guardian_c, Alignment::Neutral, -9, true, false);
+    let guardian_id = sim.arena.spawn_actor(guardian_rec);
+
+    let mut events = Vec::new();
+    sim.on_actor_killed(sim.player_id, leader_id, &mut events);
+
+    // mon.c:3678:
+    // lim = 10 + 0 / 200 = 10.
+    // penalty = -(10 + 10 / 2) = -15.
+    // adjalign(10, -15, 10) = -5.
+    // anger_quest_guardians -> setmangry on the peaceful guardian: adjalign(-1) = -6.
+    // leader.malign = -20: adjalign(-6, -20, 10) = -26.
+    assert_eq!(sim.alignment_record, -26);
+    assert_eq!(sim.gods.ugangr, 7);
+    assert_eq!(sim.player_luck, -10); // 1 - 20 clamped to -10
+    assert!(sim.quest_state.killed_leader);
+
+    // Guardian is angered; setmangry does not re-run set_malign, so it keeps
+    // its peaceful malign (killing it later is still a penalty).
+    let guardian = sim.arena.actors.get(guardian_id).unwrap();
+    assert!(!guardian.is_peaceful);
+    assert!(!guardian.is_tame);
+    assert_eq!(guardian.malign, -9);
+
+    // Check log message
+    assert!(events.iter().any(
+        |e| matches!(e, GameEvent::LogMessage { text } if text.contains("That was a bad idea..."))
+    ));
+}
+
+#[test]
+fn test_kill_quest_nemesis_bonus_conditioned_on_leader() {
+    // Case 1: Leader NOT killed
+    let mut sim1 = SimulationWorld::new_with_character(
+        43,
+        CharacterConfig {
+            role: RoleId::Archaeologist,
+            race: RaceId::Human,
+            name: "Indy".to_string(),
+            gender: Gender::Male,
+            alignment: Alignment::Neutral,
+            pettype: Default::default(),
+            fruit: String::new(),
+        },
+    );
+    sim1.alignment_record = 5;
+    sim1.quest_state.progress = nava_core::QuestProgress::Assigned;
+    let p_coord = sim1.arena.actors.get(sim1.player_id).unwrap().coord;
+    let nem_c = p_coord.step(Direction::East).unwrap();
+    let nem_rec = make_test_actor(
+        "Minion of Huhetotl",
+        nem_c,
+        Alignment::Chaotic,
+        5,
+        false,
+        false,
+    );
+    let nem_id = sim1.arena.spawn_actor(nem_rec);
+    let mut events1 = Vec::new();
+    sim1.on_actor_killed(sim1.player_id, nem_id, &mut events1);
+    // lim = 10. nem bonus = lim / 4 = 2.
+    // adjalign(5, 2, 10) = 7.
+    // adjalign(7, malign=5, 10) capped at lim=10 => 10.
+    assert_eq!(sim1.alignment_record, 10);
+    assert_eq!(
+        sim1.quest_state.progress,
+        nava_core::QuestProgress::NemesisDefeated
+    );
+    assert_eq!(
+        sim1.quest_state.artifact_location,
+        nava_core::ArtifactLocation::DroppedOnFloor
+    );
+
+    // Case 2: Leader WAS killed -> no nemesis alignment bonus
+    let mut sim2 = SimulationWorld::new_with_character(
+        44,
+        CharacterConfig {
+            role: RoleId::Archaeologist,
+            race: RaceId::Human,
+            name: "Indy2".to_string(),
+            gender: Gender::Male,
+            alignment: Alignment::Neutral,
+            pettype: Default::default(),
+            fruit: String::new(),
+        },
+    );
+    sim2.alignment_record = 0;
+    sim2.quest_state.progress = nava_core::QuestProgress::Assigned;
+    sim2.quest_state.killed_leader = true;
+    let p_coord2 = sim2.arena.actors.get(sim2.player_id).unwrap().coord;
+    let nem_c2 = p_coord2.step(Direction::East).unwrap();
+    let nem_rec2 = make_test_actor(
+        "Minion of Huhetotl",
+        nem_c2,
+        Alignment::Chaotic,
+        5,
+        false,
+        false,
+    );
+    let nem_id2 = sim2.arena.spawn_actor(nem_rec2);
+    let mut events2 = Vec::new();
+    sim2.on_actor_killed(sim2.player_id, nem_id2, &mut events2);
+    // No nemesis bonus! Only malign 5: adjalign(0, 5, 10) = 5.
+    assert_eq!(sim2.alignment_record, 5);
+}
+
+#[test]
+fn test_kill_quest_guardian_penalties() {
+    let mut sim = SimulationWorld::new_with_character(
+        0,
+        CharacterConfig {
+            role: RoleId::Archaeologist,
+            race: RaceId::Human,
+            name: "Indy3".to_string(),
+            gender: Gender::Male,
+            alignment: Alignment::Neutral,
+            // the seed's rolls without a pet (makedog's draws, P1): the
+            // peaceful's rn2(2) below is 0 (mon.c:3664)
+            pettype: nava_data::PetType::None,
+            fruit: String::new(),
+        },
+    );
+    sim.alignment_record = 10;
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+    let guardian_c = p_coord.step(Direction::East).unwrap();
+    let guardian_rec = make_test_actor("student", guardian_c, Alignment::Neutral, -9, true, false);
+    let guardian_id = sim.arena.spawn_actor(guardian_rec);
+
+    let mut events = Vec::new();
+    sim.rng = rand::SeedableRng::seed_from_u64(10);
+    sim.on_actor_killed(sim.player_id, guardian_id, &mut events);
+
+    // lim = 10. penalty = -(10 / 8) = -1.
+    // adjalign(10, -1, 10) = 9.
+    // malign -9: adjalign(9, -9, 10) = 0.
+    assert_eq!(sim.alignment_record, 0);
+    // The fedora's 1 (C set_wear, do_wear.c:437), then the same -4; D1: the
+    // peaceful human student is a murder (-2, mon.c:3646) and a peaceful one
+    // (-1 on rn2(2) == 0, mon.c:3664)
+    assert_eq!(sim.player_luck, -6);
+    assert_eq!(sim.gods.ugangr, 1);
+    assert!(events.iter().any(|e| matches!(e, GameEvent::LogMessage { text } if text.contains("That was probably a bad idea..."))));
+}
+
+#[test]
+fn test_kill_temple_priest_divine_protection_and_moloch_bonus() {
+    let mut sim = SimulationWorld::new_with_character(
+        45,
+        CharacterConfig {
+            role: RoleId::Knight,
+            race: RaceId::Human,
+            name: "Arthur".to_string(),
+            gender: Gender::Male,
+            alignment: Alignment::Lawful,
+            pettype: Default::default(),
+            fruit: String::new(),
+        },
+    );
+    sim.alignment_record = 5;
+    sim.divine_protection = 7;
+
+    // Coaligned temple priest
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+    let priest_rec = make_test_actor(
+        "priest",
+        p_coord.step(Direction::East).unwrap(),
+        Alignment::Lawful,
+        -9,
+        true,
+        false,
+    );
+    let priest_id = sim.arena.spawn_actor(priest_rec);
+    let mut events = Vec::new();
+    sim.on_actor_killed(sim.player_id, priest_id, &mut events);
+    // Coaligned priest: adjalign(-2), divine protection wiped to 0
+    // 5 - 2 = 3. malign -9 => 3 - 9 = -6.
+    assert_eq!(sim.alignment_record, -6);
+    assert_eq!(sim.divine_protection, 0);
+
+    // Crossaligned High Priest of Moloch
+    let priest_moloch = make_test_actor(
+        "High Priest of Moloch",
+        p_coord.step(Direction::West).unwrap(),
+        Alignment::Chaotic,
+        20,
+        false,
+        false,
+    );
+    let moloch_id = sim.arena.spawn_actor(priest_moloch);
+    let mut events2 = Vec::new();
+    sim.on_actor_killed(sim.player_id, moloch_id, &mut events2);
+    // Crossaligned priest: +2. Moloch high priest: +lim/4 (+2).
+    // record before was -6. -6 + 2 + 2 = -2.
+    // Then malign (+20): -2 + 20 capped at lim=10 => 10.
+    assert_eq!(sim.alignment_record, 10);
+}
+
+#[test]
+fn test_kill_tame_pet_and_peaceful_monster() {
+    let mut sim = SimulationWorld::new_with_character(
+        46,
+        CharacterConfig {
+            role: RoleId::Rogue,
+            race: RaceId::Human,
+            name: "Sneak".to_string(),
+            gender: Gender::Male,
+            alignment: Alignment::Chaotic,
+            pettype: Default::default(),
+            fruit: String::new(),
+        },
+    );
+    sim.alignment_record = 10;
+    let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
+
+    // Tame pet
+    let pet_rec = make_test_actor(
+        "little dog",
+        p_coord.step(Direction::East).unwrap(),
+        Alignment::Chaotic,
+        -3,
+        true,
+        true,
+    );
+    let pet_id = sim.arena.spawn_actor(pet_rec);
+
+    let mut events = Vec::new();
+    sim.on_actor_killed(sim.player_id, pet_id, &mut events);
+    // Tame pet: adjalign(-15), malign -3 => 10 - 15 - 3 = -8.
+    assert_eq!(sim.alignment_record, -8);
+    assert!(events.iter().any(|e| matches!(e, GameEvent::LogMessage { text } if text.contains("rumble of distant thunder"))));
+
+    // Peaceful monster
+    let peace_rec = make_test_actor(
+        "watchman",
+        p_coord.step(Direction::West).unwrap(),
+        Alignment::Neutral,
+        -5,
+        true,
+        false,
+    );
+    let peace_id = sim.arena.spawn_actor(peace_rec);
+
+    let mut events2 = Vec::new();
+    sim.on_actor_killed(sim.player_id, peace_id, &mut events2);
+    // Peaceful monster: adjalign(-5), malign -5 => -8 - 5 - 5 = -18.
+    assert_eq!(sim.alignment_record, -18);
+}
+
+/// X1c: a new light has `spe` 1 and `lamplit` 0 (mkobj.c:989-1009); lighting
+/// and extinguishing flip `lamplit` and never touch `enchantment`.
+// A lit candle's range is 2 (light.c candle_light_range, one candle): it widens the hero's sight in the dark.
+fn light_toggles_lamplit(kind: ItemKindId, word: &str, widens: bool) {
+    // C use_lamp
+    let (on, off) = match word {
+        "candle" => (
+            "Your candle's flame burns brightly!",
+            "You snuff out your candle.",
+        ),
+        "lantern" => ("Your lantern is now on.", "Your lantern is now off."),
+        _ => ("Your lamp is now on.", "Your lamp is now off."),
+    };
+    let mut sim = SimulationWorld::new_with_seed(42);
+    sim.level.is_dark = true;
+    sim.level.lit = None; // no grid of light: the whole level is dark
+    let (dark, _) = sim.compute_perception();
+    let it = sim.arena.spawn_item(create_item_record(
+        kind,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+    sim.arena.items.get_mut(it).unwrap().enchantment = 1;
+    sim.arena.items[it].obj.age = 400;
+    assert!(!sim.arena.items[it].obj.lamplit);
+    assert_eq!(
+        sim.compute_perception().0.len(),
+        dark.len(),
+        "{word} born dark"
+    );
+    let idx = |s: &SimulationWorld| {
+        s.arena
+            .items_carried_by(s.player_id)
+            .iter()
+            .position(|&id| id == it)
+            .unwrap()
+    };
+    let i = idx(&sim);
+    let ev = sim.step_player_action(ActionAst::Apply(i));
+    assert!(ev
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { text } if text == on)));
+    assert!(sim.arena.items[it].obj.lamplit);
+    assert_eq!(sim.arena.items[it].enchantment, 1);
+    assert_eq!(sim.compute_perception().0.len() > dark.len(), widens);
+    // the state survives a save and restore
+    let json = serde_json::to_string(&sim).unwrap();
+    let mut back: SimulationWorld = serde_json::from_str(&json).unwrap();
+    assert!(back.arena.items[it].obj.lamplit);
+    assert_eq!(back.compute_perception().0.len() > dark.len(), widens);
+    let i = idx(&back);
+    let ev = back.step_player_action(ActionAst::Apply(i));
+    assert!(ev
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { text } if text == off)));
+    assert!(!back.arena.items[it].obj.lamplit);
+    assert_eq!(back.arena.items[it].enchantment, 1);
+    assert_eq!(back.compute_perception().0.len(), dark.len());
+}
+
+#[test]
+fn t22_apply_asks_the_kind_not_the_name() {
+    // apply.c doapply switches on `otyp`; a record named otherwise is still a candle,
+    // and an item with "lamp" in its name that is no lamp is not one
+    let mut sim = SimulationWorld::new_with_seed(42);
+    let mk = |sim: &mut SimulationWorld, kind: ItemKindId, name: &str| {
+        let id = sim.arena.spawn_item(create_item_record(
+            kind,
+            ItemLocation::CarriedBy(sim.player_id),
+            Buc::Uncursed,
+        ));
+        sim.arena.items.get_mut(id).unwrap().name = name.to_string();
+        id
+    };
+    let candle = mk(&mut sim, ItemKindId::WAX_CANDLE, "ye olde light");
+    sim.arena.items[candle].obj.age = 400;
+    let apply = |sim: &mut SimulationWorld, id| {
+        let i = sim
+            .arena
+            .items_carried_by(sim.player_id)
+            .iter()
+            .position(|&c| c == id)
+            .unwrap();
+        sim.step_player_action(ActionAst::Apply(i))
+    };
+    let ev = apply(&mut sim, candle);
+    assert!(sim.arena.items[candle].obj.lamplit);
+    assert!(ev
+        .iter()
+        .any(|e| matches!(e, GameEvent::LogMessage { text } if text == "Your candle's flame burns brightly!")));
+}
+
+#[test]
+fn x1c_oil_lamp_is_born_dark_and_apply_toggles_lamplit() {
+    light_toggles_lamplit(ItemKindId::OIL_LAMP, "lamp", true);
+}
+
+#[test]
+fn x1c_lantern_and_magic_lamp_toggle_lamplit() {
+    light_toggles_lamplit(ItemKindId::BRASS_LANTERN, "lantern", true);
+    light_toggles_lamplit(ItemKindId::MAGIC_LAMP, "lamp", true);
+}
+
+#[test]
+fn x1c_candle_is_born_dark_and_apply_toggles_lamplit() {
+    light_toggles_lamplit(ItemKindId::WAX_CANDLE, "candle", true);
+}
+
+#[allow(dead_code)]
+#[path = "support/bill.rs"]
+mod bill;
+
+// C: shk.c get_cost: getprice, then the dunce, tourist and Charisma
+// factors in one `(tmp * multiplier * 10 / divisor + 5) / 10`.
+#[test]
+fn test_shop_buy_price_c_get_cost() {
+    let price = |w: &mut SimulationWorld| {
+        let shk = bill::shopkeeper(w, Coord::new_unchecked(2, 2));
+        w.progress.attr_base[nava_sim::progress::A_CHA] = 10;
+        let mut sword = create_item_record(
+            ItemKindId::LONG_SWORD,
+            ItemLocation::CarriedBy(w.player_id),
+            Buc::Cursed, // BUC does not matter
+        );
+        // known by sight, and an o_id that is not a multiple of 4:
+        // no oid_price_adjustment
+        (sword.obj.dknown, sword.obj.o_id) = (true, 1);
+        let sword = w.arena.spawn_item(sword);
+        move |w: &SimulationWorld| w.get_cost(sword, shk)
+    };
+    let scaled = |m: i64, d: i64| (15 * m * 10 / d + 5) / 10; // oc_cost 15
+    let mut sim = SimulationWorld::new_with_seed(42);
+    sim.setworn(None, nava_sim::ALL_WORN);
+    let cost = price(&mut sim);
+    assert_eq!(cost(&sim), scaled(4, 3)); // Cha 10
+    let cap = sim.arena.spawn_item(create_item_record(
+        ItemKindId::DUNCE_CAP,
+        ItemLocation::CarriedBy(sim.player_id),
+        Buc::Uncursed,
+    ));
+    assert_eq!(cost(&sim), scaled(4, 3)); // carried, not worn
+    let helmet = nava_core::ac::ArmorSlot::Helmet;
+    sim.setworn(Some(cap), nava_sim::worn::armor_mask(helmet));
+    assert_eq!(cost(&sim), scaled(16, 9));
+
+    let config = CharacterConfig {
+        role: RoleId::Tourist,
+        ..CharacterConfig::default()
+    };
+    let mut tourist = SimulationWorld::new_with_character(42, config);
+    tourist.setworn(None, nava_sim::ALL_WORN); // no shirt to see
+    let cost = price(&mut tourist);
+    assert_eq!(cost(&tourist), scaled(16, 9)); // ulevel < MAXULEV / 2
+    let player = tourist.player_id;
+    tourist.arena.actors.get_mut(player).unwrap().level = 15;
+    assert_eq!(cost(&tourist), scaled(4, 3));
+}
+
+/// A carried potion of water, `buc`, to dip into.
+fn water_potion(w: &mut SimulationWorld, buc: nava_types::Buc) -> nava_arena::ItemId {
+    w.arena.spawn_item(nava_data::create_item_record(
+        nava_data::ItemKindId::POT_WATER,
+        nava_arena::ItemLocation::CarriedBy(w.player_id),
+        buc,
+    ))
+}

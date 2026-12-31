@@ -1,10 +1,10 @@
-# NetHackED Roadmap
+# Nava Roadmap
 
-*NetHackED — from Yemelianov (Emelyanov Dmytro)*
+*Nava — from Yemelianov (Emelyanov Dmytro)*
 
-## Where NetHackED stands
+## Where Nava stands
 
-NetHackED 1.1 is an independent reimplementation of NetHack 5.0.1 in Rust. The [parity tables](parity/README.md) compare it with the C source feature by feature, with evidence for every row: of 544 player-visible features, 540 work as in C and 4 are left out by decision.
+Nava 1.1 is an independent reimplementation of NetHack 5.0.1 in Rust. The [parity tables](parity/README.md) compare it with the C source feature by feature, with evidence for every row: of 544 player-visible features, 540 work as in C and 4 are left out by decision.
 
 The work started from the 2026-10-05 baseline, when 542 features were audited:
 
@@ -75,6 +75,7 @@ The initial counts above are historical. The checked-in parity summary has chang
 | v1.5.1 | The recorded scenes that differed from C ([PR #118](https://github.com/dmytro-yemelianov/NetHackED/pull/118)): 38 of 39 are whole, 4272 of 4286 in all; five findings (F263 to F267). Parity stays 540 ✅ of 544. |
 | v1.6.0 | M13 rule packs without an editor of texts ([PR #144](https://github.com/dmytro-yemelianov/NetHackED/pull/144)): a form for every number and switch of `mechanics.toml`, four packs more, the editor on the main site and its packs on the start screen; the last recorded scenes ([PR #120](https://github.com/dmytro-yemelianov/NetHackED/pull/120)), 4280 of 4281 whole. Parity stays 540 ✅ of 544. |
 | v1.7.0 | The pack editor in Ukrainian ([PR #148](https://github.com/dmytro-yemelianov/NetHackED/pull/148)): its words, the 38 descriptions, the validator's messages and the names in its tables. Parity stays 540 ✅ of 544. |
+| v2.0.0 | Renamed to Nava ([issue #151](https://github.com/dmytro-yemelianov/Nava/issues/151)): the programs, the crates, the variables, the site [nava.yemelianov.dev](https://nava.yemelianov.dev/) and the repository; the view is [nava-view](https://github.com/dmytro-yemelianov/nava-view). The published wasm names no folder of the machine that built it. Parity stays 540 ✅ of 544. |
 
 ## Milestones
 
@@ -95,7 +96,7 @@ Size is a rough guide to effort: **S** is days, **M** is about a week, **L** is 
 
 **Exit criteria.** The matching rows in [flow-ui.md](parity/flow-ui.md) sections A and C, and the map memory row in [objects-dungeon.md](parity/objects-dungeon.md), are ✅. Both frontends behave the same way. Vision (line of sight) is not in M1's scope and stays 🟡.
 
-**Result (2026-12-10, [PR #25](https://github.com/dmytro-yemelianov/NetHackED/pull/25)).** Met in part. Map memory (flow-ui), monster glyphs, `;` and diagonal doors are ✅. `:`, "You see here", `/`, Farlook, `^P`, `z` and the objects-dungeon map memory row stay 🟡, each with its gap on the row. The open items are listed in [status.md](status.md).
+**Result (2026-12-10, [PR #25](https://github.com/dmytro-yemelianov/Nava/pull/25)).** Met in part. Map memory (flow-ui), monster glyphs, `;` and diagonal doors are ✅. `:`, "You see here", `/`, Farlook, `^P`, `z` and the objects-dungeon map memory row stay 🟡, each with its gap on the row. The open items are listed in [status.md](status.md).
 
 ### M2 — Hero progression and endings · L · v0.5.0, closeout v0.5.1 (exit in part)
 
@@ -279,7 +280,7 @@ The measurements come first, right after v0.20.0 and before 1.0 (owner, 2026-12-
 
 **Goal.** The engine is easier to read, change and extend, and plays exactly as before. 
 
-Measured 2026-12-26, in `nethacked-sim`: about 1,900 dice rolls with their numbers in the code (C has about 1,970), and 413 of 1,052 files name single objects.
+Measured 2026-12-26, in `nava-sim`: about 1,900 dice rolls with their numbers in the code (C has about 1,970), and 413 of 1,052 files name single objects.
 
 - **Measure first:** the time of a turn, of a save, of the page's load, of a build and of the tests. What is not slow is not made faster.
 - **Architecture:** the rules stay one crate, since 98% of their lines call each other in a circle (owner, 2026-12-29); the replay of C's traces leaves it; doubled code and the detours of the port removed; one clean API for the frontends, MCP and the first-person view; `nethacked-py` and the Gym environment are removed.

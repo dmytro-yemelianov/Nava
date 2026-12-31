@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Write the coyote's mock Latin names, `coynames` of src/do_name.c, as a Rust table
-(crates/nethacked-data/src/generated/coynames.rs).
+(crates/nava-data/src/generated/coynames.rs).
 
 Usage: c_coynames.py [--check]
     --check: exit 1 if the table differs from what the C tree gives.
@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 import nhversion as nhv  # noqa: E402
 
-TABLE = ROOT / "crates" / "nethacked-data" / "src" / "generated" / "coynames.rs"
+TABLE = ROOT / "crates" / "nava-data" / "src" / "generated" / "coynames.rs"
 
 
 def table():

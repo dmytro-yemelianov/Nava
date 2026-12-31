@@ -3,7 +3,7 @@
 
   check-exception-owners.py [--root DIR] [--plan PLAN] [--allowed FILE] [--check]
 
-The exception tables of crates/nethacked-sim/tests/all/*.rs are tuples whose last field is a reason, and
+The exception tables of crates/nava-sim/tests/all/*.rs are tuples whose last field is a reason, and
 match arms that return one (`=> Some("reason")`, `=> "reason"`). A reason that names a card of the
 current plan (`L1's`, `E2 (`, `card Q1`) must name a card that exists in the plan, and every C function
 the reason names (a name of data/nethack-5.0/logic-index.json) must appear in the text of that card
@@ -170,7 +170,7 @@ def find(root, plan=None):
     index = json.loads((root / "data/nethack-5.0/logic-index.json").read_text())
     functions = {f["name"] for f in index["functions"]}
     found = []
-    for p in sorted((root / "crates/nethacked-sim/tests/all").glob("*.rs")):
+    for p in sorted((root / "crates/nava-sim/tests/all").glob("*.rs")):
         for line, reason, table in reasons(p):
             for why in problems(reason, cards, functions, milestone, table):
                 found.append((str(p.relative_to(root)), line, reason, why))

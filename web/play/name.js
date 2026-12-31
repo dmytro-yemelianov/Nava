@@ -2,7 +2,7 @@
 // C keeps `OPTIONS=name:`. What a name may hold and the words of the question are the engine's.
 import { wasm, LANG } from './env.js';
 
-const KEY = 'nethacked.name';
+const KEY = 'nava.name';
 const [ASK, AGAIN] = JSON.parse(wasm.asknameTextsJson(LANG));
 // Without storage the name lasts as long as the page.
 let memory = '';

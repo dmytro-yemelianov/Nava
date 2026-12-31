@@ -62,8 +62,8 @@ test('bones one tab took are gone from the other, which deletes no newer ones', 
   third.changes.push(take('D0.3'));
   keepBones(third);
   keepBones(session([make('D0.3', 'fourth\nbody')]));
-  assert.equal(items['nethacked.bones.vanilla/D0.3'], 'newer\nbody');
-  bonesStored({ key: 'nethacked.bones.vanilla/D0.3' });
+  assert.equal(items['nava.bones.vanilla/D0.3'], 'newer\nbody');
+  bonesStored({ key: 'nava.bones.vanilla/D0.3' });
   freshenBones(second);
   assert.equal(second.held.get('D0.3'), 'newer\nbody');
 });
@@ -77,19 +77,19 @@ test('a file that did not change is not given again, nor read without a storage 
   game.syncBones = (id, f) => { given.push(id); sync(id, f); };
   giveBones(game);
   freshenBones(game);
-  bonesStored({ key: 'nethacked.bones.vanilla/D0.3' });
+  bonesStored({ key: 'nava.bones.vanilla/D0.3' });
   freshenBones(game);
   assert.deepEqual(given, ['D0.3']);
   // another tab's file under the same key is read after the event only
-  items.setItem('nethacked.bones.vanilla/D0.3', 'newer\nbody');
-  bonesStored({ key: 'nethacked.name' });
+  items.setItem('nava.bones.vanilla/D0.3', 'newer\nbody');
+  bonesStored({ key: 'nava.name' });
   freshenBones(game);
   assert.equal(game.held.get('D0.3'), 'head\nbody');
   bonesStored({ key: null });
   freshenBones(game);
   assert.equal(game.held.get('D0.3'), 'newer\nbody');
   // the list of keys is compared before every command
-  items.removeItem('nethacked.bones.vanilla/D0.3');
+  items.removeItem('nava.bones.vanilla/D0.3');
   freshenBones(game);
   assert.deepEqual([...game.held], []);
 });
@@ -110,8 +110,8 @@ test('a full storage drops bones for a save, the largest first, never a save for
   keepBones(session([make('D0.3', 'a'.repeat(50)), make('D0.4', 'b'.repeat(90))]));
   keepBones(session([make('D0.5', 'c'.repeat(500))])); // does not fit: not kept
   assert.equal(Object.keys(items).length, 2);
-  assert.equal(writeWithRoom(() => localStorage.setItem('nethacked.save.Ann', 's'.repeat(80))), null);
-  assert.deepEqual(Object.keys(items).sort(), ['nethacked.bones.vanilla/D0.3', 'nethacked.save.Ann']);
-  assert.equal(writeWithRoom(() => localStorage.setItem('nethacked.save.Bob', 's'.repeat(400))), 'full');
-  assert.deepEqual(Object.keys(items), ['nethacked.save.Ann']);
+  assert.equal(writeWithRoom(() => localStorage.setItem('nava.save.Ann', 's'.repeat(80))), null);
+  assert.deepEqual(Object.keys(items).sort(), ['nava.bones.vanilla/D0.3', 'nava.save.Ann']);
+  assert.equal(writeWithRoom(() => localStorage.setItem('nava.save.Bob', 's'.repeat(400))), 'full');
+  assert.deepEqual(Object.keys(items), ['nava.save.Ann']);
 });

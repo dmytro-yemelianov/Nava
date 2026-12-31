@@ -2,9 +2,9 @@
 
 Made by the generator, from the repository's root:
 
-    cargo run -p nethacked-handbook -- base --out web/handbook/data
-    cargo run --release -p nethacked-handbook -- ways --seeds 200 --out web/handbook/data
-    cargo run --release -p nethacked-handbook -- count --levels 1000 --seed 1 --out web/handbook/data
+    cargo run -p nava-handbook -- base --out web/handbook/data
+    cargo run --release -p nava-handbook -- ways --seeds 200 --out web/handbook/data
+    cargo run --release -p nava-handbook -- count --levels 1000 --seed 1 --out web/handbook/data
 
 Do not edit by hand: a test makes the `base` files again and compares, and
 checks `ways.json` and `counts.json` against short runs.

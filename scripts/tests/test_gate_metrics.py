@@ -61,7 +61,7 @@ fn moves() {}
 
 LOG = """\
    Compiling x v0.1.0
-     Running unittests src/lib.rs (target/debug/deps/nethacked_sim-0123456789abcdef)
+     Running unittests src/lib.rs (target/debug/deps/nava_sim-0123456789abcdef)
 
 running 3 tests
 test a::fast ... ok
@@ -83,7 +83,7 @@ postmov: 40 calls, 40 agreed, held back []
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 31.25s
 
-   Doc-tests nethacked_sim
+   Doc-tests nava_sim
 
 running 1 test
 test src/lib.rs - f (line 3) ... ok
@@ -140,15 +140,15 @@ class GateMetrics(unittest.TestCase):
 
     def test_the_log_by_binary(self):
         bins, agree = gm.parse_log(LOG)
-        self.assertEqual([b["name"] for b in bins], ["nethacked_sim", "golden_tests", "doc-tests nethacked_sim"])
+        self.assertEqual([b["name"] for b in bins], ["nava_sim", "golden_tests", "doc-tests nava_sim"])
         self.assertEqual(bins[0]["failed"], ["a::broken"])
         self.assertEqual(bins[0]["tests"], 3)
         self.assertEqual(bins[1]["secs"], 31.25)
         self.assertEqual(agree, [("dog_move", 120, 118), ("postmov", 40, 40)])
         text, _, _ = gm.log_section(LOG)
-        self.assertIn("`nethacked_sim` (1): `a::broken`", text)
+        self.assertIn("`nava_sim` (1): `a::broken`", text)
         self.assertIn("32 s in all", text)
-        self.assertLess(text.index("golden_tests"), text.index("| `nethacked_sim` |"))
+        self.assertLess(text.index("golden_tests"), text.index("| `nava_sim` |"))
         self.assertIn("| dog_move | 120 | 118 | 98% |", text)
 
     def test_the_merges_and_the_files_that_recur(self):
@@ -183,7 +183,7 @@ class GateMetrics(unittest.TestCase):
         self.assertIn("2013 passed, 17 failed, 13 ignored", out)
 
     def test_the_stamps_of_check_all_with_times_and_without(self):
-        d = Path(self.root) / ".git" / "nethacked-checked"
+        d = Path(self.root) / ".git" / "nava-checked"
         d.mkdir()
         (d / "aaaaaaaa00000000").write_text("2026-12-19T10:00:00Z\n1 fmt PASS 3s | 2 test PASS 200s | 3 page SKIP\n")
         (d / "bbbbbbbb00000000").write_text("2026-12-14T10:00:00Z\n1 fmt PASS | 2 test PASS\n")
@@ -195,7 +195,7 @@ class GateMetrics(unittest.TestCase):
         self.assertIn("carries no time", out)
 
     def test_the_stamps_of_check_all(self):
-        d = Path(self.root) / ".git" / "nethacked-checked"
+        d = Path(self.root) / ".git" / "nava-checked"
         d.mkdir()
         (d / "abcdef0123456789").write_text("2026-12-14T10:00\nfmt 3s\ntests 200s\n")
         rows = gm.stamps(self.root)

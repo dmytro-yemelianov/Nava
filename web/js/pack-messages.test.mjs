@@ -5,8 +5,8 @@ import fs from 'node:fs';
 import { inUkrainian, said } from './pack-messages.js';
 
 const read = (path) => fs.readFileSync(new URL(path, import.meta.url), 'utf8');
-const wasm = await import('../pkg/nethacked_wasm.js');
-wasm.initSync({ module: fs.readFileSync(new URL('../pkg/nethacked_wasm_bg.wasm', import.meta.url)) });
+const wasm = await import('../pkg/nava_wasm.js');
+wasm.initSync({ module: fs.readFileSync(new URL('../pkg/nava_wasm_bg.wasm', import.meta.url)) });
 
 const PACK = 'id = "a"\nname = "A"\nversion = "1"\nbase = "vanilla"\n';
 function refusal(files) {
@@ -19,7 +19,7 @@ const thrown = (f) => { try { f(); } catch (e) { return inUkrainian(e.message); 
 
 // Every sentence that the crate writes as a diagnostic, with 7 for what it fills in.
 test('every message of the sources has a Ukrainian rule', () => {
-  const src = '../../crates/nethacked-pack/src';
+  const src = '../../crates/nava-pack/src';
   let seen = 0;
   for (const f of ['validate.rs', 'validate/mechanics.rs', 'merge.rs', 'species.rs', 'files.rs', 'nhpack.rs']) {
     const code = read(`${src}/${f}`).split('#[cfg(test)]')[0];

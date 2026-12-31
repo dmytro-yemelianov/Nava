@@ -4,13 +4,13 @@ import { el } from './render.js';
 
 // The deploy's build id, as the game's page takes it (web/play/env.js): a browser never pairs a
 // cached old wasm module with new page code.
-const BUILD = () => document.querySelector('meta[name="nethacked-build"]')?.content ?? 'dev';
+const BUILD = () => document.querySelector('meta[name="nava-build"]')?.content ?? 'dev';
 
 let ready = null;
 export function loadWasm() {
-  ready ??= import(`../pkg/nethacked_wasm.js?v=${BUILD()}`)
+  ready ??= import(`../pkg/nava_wasm.js?v=${BUILD()}`)
     .then(async (wasm) => {
-      await wasm.default({ module_or_path: new URL(`../pkg/nethacked_wasm_bg.wasm?v=${BUILD()}`, import.meta.url) });
+      await wasm.default({ module_or_path: new URL(`../pkg/nava_wasm_bg.wasm?v=${BUILD()}`, import.meta.url) });
       return wasm;
     })
     .catch((e) => {

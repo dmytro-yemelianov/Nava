@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate crates/nethacked-data/src/mondata.rs: one function per macro of include/mondata.h.
+"""Generate crates/nava-data/src/mondata.rs: one function per macro of include/mondata.h.
 
 The macros come from data/nethack-5.0/mondata.toml (scripts/extract/c_tables.py), the flag bits from
 monster_flags.toml, species and classes from monsters.toml and monster_classes.toml. Needs no C tree.
@@ -19,7 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gen_rust  # noqa: E402  (the C -> Rust vocabulary: attack types, damage types, sizes)
 
-OUT = gen_rust.ROOT / "crates" / "nethacked-data" / "src" / "mondata.rs"
+OUT = gen_rust.ROOT / "crates" / "nava-data" / "src" / "mondata.rs"
 
 # The macros that are not generated, with the reason, in the order of the header.
 EXCLUDED = {
@@ -445,7 +445,7 @@ def build(data):
             "//! A species is asked through these, never by its name. A macro that tests a bit returns `bool`; the ones\n"
             "//! that count (`eyecount`, `emits_light`) return `i32`. Left out, and why:\n//!\n"
             + "".join(f"//! - `{n}`: {why}.\n" for n, why in EXCLUDED.items())
-            + "\nuse nethacked_types::{AttackType, DamageType};\n\n"
+            + "\nuse nava_types::{AttackType, DamageType};\n\n"
             "use crate::mflags;\nuse crate::monsters::{MonsterSize, MonsterSound, MonsterSpeciesId};\nuse crate::ruleset::MonsterDef;\n\n")
     return head + "\n".join(bodies)
 

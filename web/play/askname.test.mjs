@@ -11,7 +11,7 @@ const name = await import('./name.js');
 const screen = () => choice.choiceLines().join('\n');
 const keys = (...all) => all.forEach((k) => choice.choiceKey(k));
 const forget = () => {
-  localStorage.setItem('nethacked.name', '');
+  localStorage.setItem('nava.name', '');
   choice.choiceDrop();
 };
 const statusName = (s) => {
@@ -45,7 +45,7 @@ test('an empty answer, and a suffix alone, ask again', () => {
 test('the name is kept with its suffixes and the hero carries it', () => {
   forget();
   keys(..."Мар'яна-Val", 'Enter');
-  assert.equal(localStorage.getItem('nethacked.name'), 'Мар_яна-Val');
+  assert.equal(localStorage.getItem('nava.name'), 'Мар_яна-Val');
   choice.choiceDrop();
   assert.match(screen(), /& - Name: Мар_яна-Val/);
   assert.doesNotMatch(screen(), /Who are you/);
@@ -55,7 +55,7 @@ test('the name is kept with its suffixes and the hero carries it', () => {
 });
 
 test('& changes the name; Escape on an empty line leaves it', () => {
-  localStorage.setItem('nethacked.name', 'Ann');
+  localStorage.setItem('nava.name', 'Ann');
   choice.choiceDrop();
   keys('&', 'x', 'Escape', 'Escape');
   assert.equal(name.keptName(), 'Ann');
@@ -73,13 +73,13 @@ test("a portrait's role stands over the name's suffix", () => {
       s.free();
     }
   };
-  localStorage.setItem('nethacked.name', 'Bo-Rog');
+  localStorage.setItem('nava.name', 'Bo-Rog');
   assert.match(status('wizard'), /Evoker/);
 });
 
 test('the saved games wait under the question', () => {
-  localStorage.setItem('nethacked.save.Old', 'AA==');
-  Object.keys = ((keys) => (o) => (o === localStorage ? ['nethacked.save.Old'] : keys(o)))(Object.keys);
+  localStorage.setItem('nava.save.Old', 'AA==');
+  Object.keys = ((keys) => (o) => (o === localStorage ? ['nava.save.Old'] : keys(o)))(Object.keys);
   forget();
   const lines = choice.choiceLines();
   const row = lines.findIndex((l) => l.includes('1 - Continue: Old'));

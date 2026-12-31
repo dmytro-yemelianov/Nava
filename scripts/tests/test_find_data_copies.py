@@ -27,7 +27,7 @@ class Copies(unittest.TestCase):
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.root, True)
-        self.write("crates/nethacked-data/src/generated/t.rs", GEN)
+        self.write("crates/nava-data/src/generated/t.rs", GEN)
         self.write("NetHack-5.0.1/include/global.h", HEADER)
         (self.root / "NetHack-5.0.1/src").mkdir()
 
@@ -140,7 +140,7 @@ class Copies(unittest.TestCase):
         git("commit", "-qam", "x", cwd=wt)
         owners = fdc.lane_owners(self.root, "trunk")
         self.assertEqual(owners.get("crates/a/src/lib.rs"), ["x"])
-        self.assertNotIn("crates/nethacked-data/src/generated/t.rs", owners)
+        self.assertNotIn("crates/nava-data/src/generated/t.rs", owners)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,9 @@
+[package]
+name = "nava-lua"
+license = "NGPL"
+version = "2.0.0"
+authors = ["Dmytro Yemelianov (Emelyanov)"]
+edition = "2021"
+description = "A Lua 5.4 interpreter for Nava's level files: no dependencies, no I/O"
+
+[dependencies]

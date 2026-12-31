@@ -51,8 +51,8 @@ test('the other language keeps the pack', () => {
 });
 
 test('every monster, item and role of the original has a Ukrainian name', async () => {
-  const wasm = await import('../pkg/nethacked_wasm.js');
-  wasm.initSync({ module: fs.readFileSync(new URL('../pkg/nethacked_wasm_bg.wasm', import.meta.url)) });
+  const wasm = await import('../pkg/nava_wasm.js');
+  wasm.initSync({ module: fs.readFileSync(new URL('../pkg/nava_wasm_bg.wasm', import.meta.url)) });
   const vanilla = JSON.parse(wasm.WasmPack.vanilla().rulesetJson());
   const data = (f) => json(`../handbook/data/${f}.json`);
   const names = pairNames(vanilla, { ...data('monsters'), ...data('items'), ...data('artifacts'), roles: data('words').words.role });

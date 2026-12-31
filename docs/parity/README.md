@@ -1,8 +1,8 @@
-# NetHackED vs NetHack 5.0: Parity Tables
+# Nava vs NetHack 5.0: Parity Tables
 
-These tables compare NetHackED with the NetHack 5.0 C source, one player-visible feature per row. They are what [the roadmap](../roadmap.md) is planned and measured against.
+These tables compare Nava with the NetHack 5.0 C source, one player-visible feature per row. They are what [the roadmap](../roadmap.md) is planned and measured against.
 
-**Audit baseline:** 2026-10-05, NetHackED `main` @ `cdd7f2d` (v0.3.0 plus the pixel renderer). The audit read the NetHack 5.0.0 tree.
+**Audit baseline:** 2026-10-05, Nava `main` @ `cdd7f2d` (v0.3.0 plus the pixel renderer). The audit read the NetHack 5.0.0 tree.
 
 **C reference:** the NetHack 5.0.1 tree (`src/`, `include/`, `dat/`).
 
@@ -21,10 +21,10 @@ The [remaining-stream scope](../plans/2026-10-07-remaining-parity-scope.md) and 
 
 Each row gives:
 - the **C reference** (file and function or line);
-- the **evidence** in NetHackED, as a Rust `file:line` or as a grep that found no match;
+- the **evidence** in Nava, as a Rust `file:line` or as a grep that found no match;
 - the **player impact** in one line.
 
-Paths in the evidence are shortened: `sim/` = `crates/nethacked-sim/src/`, `core/` = `crates/nethacked-core/src/`, `data/` = `crates/nethacked-data/src/`, `agent/` = `crates/nethacked-agent/src/`, `types/` = `crates/nethacked-types/src/lib.rs`.
+Paths in the evidence are shortened: `sim/` = `crates/nava-sim/src/`, `core/` = `crates/nava-core/src/`, `data/` = `crates/nava-data/src/`, `agent/` = `crates/nava-agent/src/`, `types/` = `crates/nava-types/src/lib.rs`.
 
 **Method.** The baseline was produced by reading both trees, with one pass per area. Every status was checked against the code; none was inferred from names or docs. `docs/formal-mechanics-spec.md` ("Known divergences") was cross-checked. A row whose gap is already documented there says so.
 
@@ -36,7 +36,7 @@ Paths in the evidence are shortened: `sim/` = `crates/nethacked-sim/src/`, `core
 
 ## Content coverage
 
-| Content | NetHack 5.0 C | NetHackED | Coverage | Source |
+| Content | NetHack 5.0 C | Nava | Coverage | Source |
 |---|---:|---:|---:|---|
 | Monster species | 383 | 383 | 100% (data) | `include/monsters.h` → `data/nethack-5.0/monsters.toml` (`scripts/extract/`) |
 | Object types (excluding artifacts) | 440 | 440 | 100% (data) | [objects-dungeon.md](objects-dungeon.md#object-counts) |
@@ -55,7 +55,7 @@ Paths in the evidence are shortened: `sim/` = `crates/nethacked-sim/src/`, `core
 | Roles | 13 | 13 | 100% | `role.c` `roles[]` |
 | Races | 5 | 5 | 100% | asked with the gender and the alignment, as in C |
 | Commands (`cmd.c` table) | 86 | 83 ✅ · 3 ❌ | 97% | [flow-ui.md § A](flow-ui.md#a-command-table-cmdc-extcmdlist-cmdc1673) |
-| Level definitions (`dat/*.lua`, excluding 7 shared library and fill files) | 124 | 124 | 100% | C's files, read as they are by `nethacked-lua` (`data/nethack-5.0/dat`) |
+| Level definitions (`dat/*.lua`, excluding 7 shared library and fill files) | 124 | 124 | 100% | C's files, read as they are by `nava-lua` (`data/nethack-5.0/dat`) |
 
 Data coverage says what exists; [behaviour-coverage.md](behaviour-coverage.md) (generated) says which attack types, damage types and object kinds the engine actually acts on.
 

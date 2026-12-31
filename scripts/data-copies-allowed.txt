@@ -2,4 +2,4 @@
 #   <rule> <file> <name>  # <reason>
 # The reason is required. `find-data-copies.py --check` is a step of the CI workflow, and so of
 # scripts/check-all.sh, right after the shape check.
-table-copy crates/nethacked-sim/src/discoveries/loot_classify.rs DEF_SRT_ORDER  # C has two tables, def_srt_order (invent.c) and def_inv_order (options.c): the same classes in another order
+table-copy crates/nava-sim/src/discoveries/loot_classify.rs DEF_SRT_ORDER  # C has two tables, def_srt_order (invent.c) and def_inv_order (options.c): the same classes in another order

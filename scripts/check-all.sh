@@ -9,7 +9,7 @@
 #   scripts/check-all.sh --list     print the steps and stop
 #
 # A full run (no --fast, no --from) in which every step passed, none skipped, on a clean tree writes
-# the stamp <git common dir>/nethacked-checked/<sha>; scripts/hooks/pre-push wants it for a push to
+# the stamp <git common dir>/nava-checked/<sha>; scripts/hooks/pre-push wants it for a push to
 # main or feat/*.
 #
 # After the CI steps comes one more, the page flow tests of the Pages workflow (scripts/check-page.sh);
@@ -125,7 +125,7 @@ if [ "$fast" = 0 ] && [ "$from" = 1 ]; then
   if [ "$page_skipped" = 1 ]; then
     echo "check-all: no stamp written: the page flow tests were skipped (node or wasm-pack is not installed)"
   elif [ "$clean0" = 0 ] && [ -z "$(git status --porcelain 2>/dev/null)" ] && [ "$(git rev-parse HEAD)" = "$head0" ]; then
-    stamps=$(git rev-parse --path-format=absolute --git-common-dir)/nethacked-checked
+    stamps=$(git rev-parse --path-format=absolute --git-common-dir)/nava-checked
     mkdir -p "$stamps" && printf '%s\n%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$line" > "$stamps/$(git rev-parse HEAD)" \
       && echo "check-all: stamp written for $(git rev-parse --short=12 HEAD)"
   else

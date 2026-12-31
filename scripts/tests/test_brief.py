@@ -26,7 +26,7 @@ class BriefTests(unittest.TestCase):
         out = r.stdout
         self.assertIn("### Task S3:", out)
         self.assertIn("### Task S4:", out)
-        self.assertIn("nethacked-m3/maps/S3S4.md", out)
+        self.assertIn("nava-m3/maps/S3S4.md", out)
         self.assertIn("### Handoff from", out)
         self.assertIn("S3S4.md", out.split("## Handoffs")[1].split("## Open findings")[0])
         self.assertIn("## Rules", out)
@@ -70,7 +70,7 @@ class BriefTests(unittest.TestCase):
         r = brief("--card", "A1,A2", "--lane", "agent", "--model", "sonnet")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("API flows appended to the map", r.stdout)
-        mapfile = Path.home() / ".cache" / "nethacked-m3" / "maps" / "A1A2.md"
+        mapfile = Path.home() / ".cache" / "nava-m3" / "maps" / "A1A2.md"
         self.assertIn("API flow: Command::", mapfile.read_text())
         self.assertIn("# flow Command::", mapfile.read_text())
         self.assertIn("Claude Sonnet 5.5", r.stdout)
@@ -143,7 +143,7 @@ class RhythmTests(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         rules, report = r.stdout.split("## Rules")[1].split("## Report")
         self.assertIn("/.worktrees/sim/.reports/S3S4.md", report)
-        self.assertNotIn("nethacked-m3/reports/S3S4.md", report)
+        self.assertNotIn("nava-m3/reports/S3S4.md", report)
         self.assertIn("(git-ignored", report)
         self.assertIn("orchestrator runs it on your commit", rules)
         self.assertNotIn("check-lane result", report)
@@ -202,7 +202,7 @@ class PartsTests(unittest.TestCase):
     """M5 ships in parts: a plan `2026-12-13-m5a-monsters.md` and lanes of new names."""
 
     PLAN = ("# M5a plan\n\n## Global Constraints\n\nrules\n\n### Task S1: Monsters (Opus, lane `monsters`)\n\n"
-            "**Files:** `crates/nethacked-sim/src/a.rs`.\n\n- [ ] do it\n")
+            "**Files:** `crates/nava-sim/src/a.rs`.\n\n- [ ] do it\n")
 
     def run_brief(self, tmp, name):
         plan = Path(tmp) / name
@@ -213,13 +213,13 @@ class PartsTests(unittest.TestCase):
 
     def test_a_part_plan_and_a_new_lane(self):
         with tempfile.TemporaryDirectory() as tmp:
-            sib = Path(tmp) / ".cache" / "nethacked-m5b" / "reports"
+            sib = Path(tmp) / ".cache" / "nava-m5b" / "reports"
             sib.mkdir(parents=True)
             (sib / "S1.md").write_text("## Handoff for S1 monsters\n\nuse the table\n")
             r = self.run_brief(tmp, "2026-12-13-m5a-monsters.md")
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertIn("(M5A, lane `monsters`, Opus)", r.stdout)
-            self.assertTrue((Path(tmp) / ".cache" / "nethacked-m5a" / "maps" / "S1.md").exists())
+            self.assertTrue((Path(tmp) / ".cache" / "nava-m5a" / "maps" / "S1.md").exists())
             self.assertIn("use the table", r.stdout)  # the handoff of another part of the milestone
 
     def test_the_handoff_of_the_card_before_comes_without_naming_this_card(self):
@@ -242,7 +242,7 @@ class PartsTests(unittest.TestCase):
 
     def test_a_card_of_a_wave_gets_the_wave_preamble_and_no_other(self):
         text = ("# M5b plan\n\n## Global Constraints\n\nrules\n\n## Wave 1\n\nwave one shares a.rs\n\n"
-                "### Task S1: Monsters (Opus, lane `monsters`)\n\n**Files:** `crates/nethacked-sim/src/a.rs`.\n\n- [ ] do it\n\n"
+                "### Task S1: Monsters (Opus, lane `monsters`)\n\n**Files:** `crates/nava-sim/src/a.rs`.\n\n- [ ] do it\n\n"
                 "## Wave 2\n\nwave two shares b.rs\n\n### Task S2: More (Opus, lane `more`)\n\n- [ ] do more\n")
         with tempfile.TemporaryDirectory() as tmp:
             plan = Path(tmp) / "2026-12-13-m5b-monsters.md"

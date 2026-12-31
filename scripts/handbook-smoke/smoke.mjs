@@ -56,7 +56,7 @@ async function price(page) {
   await page.js(`${$('#price-link')}.click()`);
   await page.until(`!!${$('#price-form button:enabled')}`, 'the calculator');
   check(await page.js(`${$('#p-charisma')}.min === '3' && ${$('#p-level')}.max === '30'`), 'the form has the engine’s limits');
-  check(await page.js(`performance.getEntriesByType('resource').filter((r) => r.name.includes('/pkg/nethacked_wasm')).every((r) => /\\?v=(?!dev$)./.test(r.name))`), 'the wasm is loaded with the build’s id');
+  check(await page.js(`performance.getEntriesByType('resource').filter((r) => r.name.includes('/pkg/nava_wasm')).every((r) => /\\?v=(?!dev$)./.test(r.name))`), 'the wasm is loaded with the build’s id');
   check(await page.js(`${$('#p-per')}.hidden`), 'one thing has one price');
   await type(page, '#p-price', '40');
   await type(page, '#p-quantity', '2');

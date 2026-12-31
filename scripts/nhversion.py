@@ -5,7 +5,7 @@ Every script that reads the C tree or the data folder takes the path from here:
 
   tree(root)      the C tree: $NETHACK_SRC, else <root>/NetHack-5.0.1 (the link in the repo root); when
                   <root>/upstream/patches/ holds upstream fixes (scripts/upstream.py), a read-only copy
-                  of that tree with them applied, made once in ~/.cache/nethacked-upstream/trees
+                  of that tree with them applied, made once in ~/.cache/nava-upstream/trees
   version(tree)   (major, minor, patch) from the tree's include/patchlevel.h, or None
   data_name(tree) `nethack-<major>.<minor>` from that version; the default when the tree is absent
   data_dir(root)  <root>/data/<data_name>
@@ -32,7 +32,7 @@ DEFAULT_DATA = "nethack-5.0"  # data/<this>: the tables read from the default tr
 
 def cache():
     """The folder of upstream's mirror and of the patched trees."""
-    return Path(os.environ.get("NETHACKED_UPSTREAM") or Path.home() / ".cache" / "nethacked-upstream")
+    return Path(os.environ.get("NAVA_UPSTREAM") or Path.home() / ".cache" / "nava-upstream")
 
 
 def series(root=None):
@@ -63,7 +63,6 @@ def patched(base, patches):
                                capture_output=True, text=True)
             if r.returncode:
                 raise SystemExit(f"nhversion: {Path(p).name} does not apply to {base.name}:\n{r.stdout}{r.stderr}")
-        (new / ".nethacked-tree").write_text(name + "\n")  # scripts/oracle/build.sh stamps its copy with it
         for p in new.rglob("*"):
             if not p.is_symlink():
                 p.chmod(p.stat().st_mode & ~0o222)
