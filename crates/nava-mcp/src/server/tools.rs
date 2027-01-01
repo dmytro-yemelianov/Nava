@@ -71,6 +71,7 @@ fn command() -> Value {
         "count": of("integer"),
         "menu": of("boolean"),
         "answers": answers(),
+        "why": of("string"),
     });
     tool(
         "command",
@@ -90,21 +91,23 @@ fn command() -> Value {
          and stops at a new danger, a thing, a place or a message that matters; when nothing \
          is left it names what bars the way. Under the same rules a `count` with a direction \
          pushes a boulder that many squares, and a journey takes the gold it ends on. The \
-         resource commands.json says what each command does.",
+         resource commands.json says what each command does. `why` is for those who watch: at a \
+         decision, not at every step, say in a sentence what you are about and why. It is \
+         kept in the recording and changes nothing in the game.",
         input(properties, &["game", "command"]),
         schema::turn(),
     )
 }
 
 fn answer() -> Value {
-    let properties = json!({ "game": of("string"), "answers": answers() });
+    let properties = json!({ "game": of("string"), "answers": answers(), "why": of("string") });
     tool(
         "answer",
         "Answer the question the last reply asked, and those that follow. An answer is a \
          text, or null for Escape: a letter of the pack with an optional count (`b`, `5b`), \
          a direction (`east`), a square `x,y` or a key by which the cursor jumps (`>`, `_`, \
          `m`), a key of a yes-or-no question, a line of text, or the rows of a menu (`a,c`, \
-         `2:5`). The state is given as `command` gives it: what changed.",
+         `2:5`). The state is given as `command` gives it: what changed. `why` is as in `command`.",
         input(properties, &["game", "answers"]),
         schema::turn(),
     )

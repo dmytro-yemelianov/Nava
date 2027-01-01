@@ -9,10 +9,9 @@
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use nava_agent::datadir::data_dir;
 use nava_agent::netconfig::{resolve_bind_addr, token_from_env, DEFAULT_MCP_BIND};
 use nava_agent::stage::dev_from_env;
-use nava_mcp::{replay, run_http, run_stdio, Config, Packs};
+use nava_mcp::{games_dir, replay, run_http, run_stdio, Config, Packs};
 
 const USAGE: &str = "usage: nava-mcp [--http] [--bind ADDR] [--pack PATH]...
        nava-mcp replay FILE [--pack PATH]...";
@@ -37,11 +36,6 @@ fn parse(args: &[String]) -> Result<Args, String> {
         }
     }
     Ok(parsed)
-}
-
-fn games_dir() -> PathBuf {
-    let named = std::env::var_os("NAVA_GAMES").filter(|v| !v.is_empty());
-    named.map_or_else(|| data_dir().join("mcp"), PathBuf::from)
 }
 
 /// Plays the recording at `file` again and says what it came to.

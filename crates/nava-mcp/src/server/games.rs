@@ -310,7 +310,7 @@ impl Games {
             }
             Err(e) => {
                 // the recording has the call that closed it, and now that it is open
-                let _ = self.act(id, Op::Reopen);
+                let _ = self.act(id, Op::Reopen, None);
                 Err(format!("{e}. The game is not saved and stays open."))
             }
         }

@@ -1,5 +1,6 @@
 //! Playing a recording again, and finding where it differs.
 
+use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
 
 use nava_agent::batch::fnv_hex;
@@ -32,13 +33,15 @@ struct Kept {
 /// A game being played again.
 pub(crate) struct Playing<'a> {
     packs: &'a Packs,
-    header: &'a Header,
-    lines: &'a [Line],
+    header: Cow<'a, Header>,
+    lines: Cow<'a, [Line]>,
     pub seat: Seat,
     pub given: Shared,
     /// The line counts that a `load` line opens from.
     wanted: HashSet<usize>,
     saves: HashMap<usize, Kept>,
+    /// More lines may come, and a `load` among them: the last save is kept for it.
+    growing: bool,
     pub turn: u64,
 }
 
@@ -69,8 +72,8 @@ impl<'a> Playing<'a> {
     /// Begins the game of the header.
     pub(crate) fn begin(
         packs: &'a Packs,
-        header: &'a Header,
-        lines: &'a [Line],
+        header: Cow<'a, Header>,
+        lines: Cow<'a, [Line]>,
     ) -> Result<Self, String> {
         let rules = packs.of_ref(&header.ruleset)?;
         let mut session = player::character(&header.new_game, rules)?;
@@ -80,7 +83,7 @@ impl<'a> Playing<'a> {
             zone,
             dev,
             ..
-        } = *header;
+        } = *header.as_ref();
         player::set_up(&mut session, live, at, zone, dev);
         player::give_bones(&mut session, &header.bones);
         session.bones_changes();
@@ -97,18 +100,34 @@ impl<'a> Playing<'a> {
         });
         Ok(Self {
             packs,
-            header,
-            lines,
             seat,
             given,
             wanted: wanted.collect(),
             saves: HashMap::new(),
+            growing: false,
             turn: header.turn,
+            header,
+            lines,
         })
     }
 
-    /// Plays the line at `at` of the lines after the header.
-    pub(crate) fn step(&mut self, at: usize) -> Result<(), String> {
+    /// Takes the lines written since.
+    pub(crate) fn extend(&mut self, lines: Vec<Line>) {
+        self.growing = true;
+        self.lines.to_mut().extend(lines);
+    }
+
+    /// The header and the lines, to play again.
+    pub(crate) fn parts(&self) -> (Header, Vec<Line>) {
+        (self.header.as_ref().clone(), self.lines.to_vec())
+    }
+
+    pub(crate) fn lines(&self) -> &[Line] {
+        &self.lines
+    }
+
+    /// Plays the line at `at` of the lines after the header: what a call came to.
+    pub(crate) fn step(&mut self, at: usize) -> Result<Option<Performed>, String> {
         // the number of the line in the file
         let number = at + 2;
         match &self.lines[at] {
@@ -118,21 +137,24 @@ impl<'a> Playing<'a> {
                 let done = player::play(&mut self.seat, &self.given, line);
                 let now = self.seat.session_mut().view().turn();
                 self.turn = now;
-                if done.is_some_and(|done| done.hash() != *reply) || now != *turn {
+                if done.as_ref().is_some_and(|done| done.hash() != *reply) || now != *turn {
                     let what = format!(
                         "{} at turn {turn}: the reply is not the recorded one (turn {now} now)",
                         name_of(op)
                     );
                     return Err(differs(number, what));
                 }
-                Ok(())
+                Ok(done)
             }
             Line::Mark { turn, hash } => {
                 let save = save_of(&mut self.seat);
                 if fnv_hex(&save) != *hash {
                     return Err(differs(number, format!("the save of turn {turn}")));
                 }
-                if self.wanted.contains(&number) {
+                if self.growing {
+                    self.saves.retain(|at, _| self.wanted.contains(at));
+                }
+                if self.growing || self.wanted.contains(&number) {
                     let session = self.seat.session_mut();
                     let kept = Kept {
                         drawn: session.drawn().to_vec(),
@@ -141,9 +163,9 @@ impl<'a> Playing<'a> {
                     };
                     self.saves.insert(number, kept);
                 }
-                Ok(())
+                Ok(None)
             }
-            Line::Load { .. } => self.reload(at),
+            Line::Load { .. } => self.reload(at).map(|()| None),
             Line::Lost { why } => Err(format!("the game cannot be repeated: {why}")),
         }
     }
@@ -213,7 +235,7 @@ impl<'a> Playing<'a> {
 /// game cannot be repeated.
 pub fn replay(text: &str, packs: &Packs) -> Result<Replayed, String> {
     let (header, lines) = crate::tape::parse(text)?;
-    let mut playing = Playing::begin(packs, &header, &lines)?;
+    let mut playing = Playing::begin(packs, Cow::Borrowed(&header), Cow::Borrowed(&lines))?;
     for at in 0..lines.len() {
         playing.step(at)?;
     }
