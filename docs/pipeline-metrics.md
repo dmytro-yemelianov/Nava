@@ -1060,3 +1060,10 @@ At list prices, for the window of `pipeline_metrics.py` from 20:16 to 21:13 UTC 
 
 - **No rule changed.** The tests of the page went from 487 to 491; the editor in the terminal has 21 of its own.
 - **The review of the editor found ten defects, and none was refuted.** Some lost a player's text: comments in a pack's files, and changes made in another program. The editor's first 12 tests had found none of them. All are repaired, and eight have a test now. The ninth, `--packs` with a game saved under other rules, was only driven in a terminal; the tenth was wording.
+
+## v2.2.0, a window to watch an agent play (2027-01-01)
+
+At list prices, for the window of `pipeline_metrics.py` from 00:00 to 10:18 UTC on 2027-01-01, before the full checks and the release. It also holds the comparison with another port and the start of [issue #161](https://github.com/dmytro-yemelianov/Nava/issues/161). $22 in all, 72 active minutes of 630. One review (Opus): 12 minutes. Cache write 67%, cache read 17%, output 16%.
+
+- **No rule changed.** `nava-watch` has 11 tests of its own.
+- **The review found eight defects, and none was refuted.** One would have stopped the release for macOS and Windows: the build script asked cargo offline for packages that only a full cache holds, so it worked on the author's machine and nowhere else. A build of a new program is now tried with an empty cargo home before its first release. The others were in what is shown when games follow each other, in the command line and in the packing script.

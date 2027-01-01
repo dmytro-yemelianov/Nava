@@ -2,7 +2,7 @@
 
 This article is for contributors and engineers reading the repository. It describes how the Nava engine is put together today. It compares each part with the NetHack 5.0 C code it is modelled on, and it explains which choices aim to make the engine fast, reliable, compatible and fail-proof. It also lists where Nava falls short of NetHack and where it is known to diverge from it.
 
-The content figures describe v2.1.0 and the size figures v1.0.0; the timings of §5 were measured on 2026-10-04 (Apple Silicon, Rust 1.88.0). References to NetHack C use paths inside the local `NetHack-5.0.1/` reference tree. That tree is git-ignored, so those paths are written as code, not links.
+The content figures describe v2.2.0 and the size figures v1.0.0; the timings of §5 were measured on 2026-10-04 (Apple Silicon, Rust 1.88.0). References to NetHack C use paths inside the local `NetHack-5.0.1/` reference tree. That tree is git-ignored, so those paths are written as code, not links.
 
 ---
 
@@ -94,7 +94,7 @@ graph TD
 | [nava-sim](../crates/nava-sim/src/) | 204,051 | `SimulationWorld`, action dispatch, monster AI, turn processing, level persistence, bones |
 | [nava-agent](../crates/nava-agent/src/) | 20,905 | Shared command parser, sessions, bones server and client, benchmark arena, 4 binaries |
 | [nava-mcp](../crates/nava-mcp/src/) | 3,000 | The MCP server: the player's seat, the games of a directory, the protocol |
-| [nava-watch](../crates/nava-watch/src/main.rs) | 1,739 | `nava-watch`: a native window (winit, softbuffer) that plays the recording of a game of `nava-mcp` again as it grows |
+| [nava-watch](../crates/nava-watch/src/main.rs) | 1,920 | `nava-watch`: a native window (winit, softbuffer) that plays the recording of a game of `nava-mcp` again as it grows |
 | [nava-tui](../crates/nava-tui/src/main.rs) | 5,767 | `nava` terminal binary (crossterm) |
 | [nava-wasm](../crates/nava-wasm/src/lib.rs) | 3,736 | `wasm-bindgen` API used by `web/index.html` |
 | [nava-pack](../crates/nava-pack/src/) | 2,937 | The rule pack format and the `nava-pack` CLI |
@@ -389,7 +389,7 @@ C supports display back ends through one `window_procs` vtable. Nava has a separ
 
 ## 9. Limitations and roadmap
 
-### 9.1 Scope of v2.1.0 compared with NetHack 5.0
+### 9.1 Scope of v2.2.0 compared with NetHack 5.0
 
 | | NetHack 5.0 C | Nava |
 |---|---:|---:|
