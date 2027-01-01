@@ -13,6 +13,7 @@ use crate::events::GameEvent;
 use crate::makemon::STRAT_WAITMASK;
 use crate::mgear::species::attacktype;
 use crate::mon_types::MMove;
+use crate::monmove::isok;
 use crate::occupation::noattacks;
 use crate::props::accessible_at;
 use crate::props::effects::dist2;
@@ -43,17 +44,18 @@ impl SimulationWorld {
     // C: uhitm.c do_attack
     pub(crate) fn attack_blow(&mut self, target: ActorId, ev: &mut Vec<GameEvent>) -> bool {
         let bloodthirsty = self.wants_blood(target, self.uwep());
+        let aim = self.aim_at(target);
         if self.hero.upolyd() && self.youmonst_data().is_some_and(noattacks) {
             // certain "pacifist" monsters don't attack
             say(ev, Messages::no_way_to_attack(self.locale));
             self.arena.actors[target].mon.mstrategy &= !STRAT_WAITMASK;
-            self.atk_done(target);
+            self.atk_done(target, aim);
             return true;
         }
         let loaded = Messages::cannot_fight_loaded(self.locale);
         // consume extra nutrition during combat; maybe pass out
         if self.check_capacity_saying(loaded, ev) || self.overexertion(ev) {
-            self.atk_done(target);
+            self.atk_done(target, aim);
             return true;
         }
         self.before_blow(ev);
@@ -66,7 +68,7 @@ impl SimulationWorld {
         self.hero_attacks(target, bloodthirsty, ev);
         if let Some(m) = self.arena.actors.get_mut(target) {
             m.mon.mstrategy &= !STRAT_WAITMASK;
-            self.atk_done(target);
+            self.atk_done(target, aim);
         }
         true
     }
@@ -90,14 +92,27 @@ impl SimulationWorld {
             .is_none_or(|a| a.is_dead || a.coord != at)
     }
 
+    /// C `u.dx`, `u.dy` of an attack: the way to the square she attacks.
+    fn aim_at(&self, target: ActorId) -> (i32, i32) {
+        let here = self.hero_coord();
+        let at = self.attack.bhitpos;
+        let at = at.unwrap_or(self.arena.actors[target].coord);
+        (at.x as i32 - here.x as i32, at.y as i32 - here.y as i32)
+    }
+
     /// C `atk_done` of `do_attack`: after `F` at a monster she does not spot
     /// and which lives, the map marks it with an 'I'.
+    /// The mark goes `aim` from where she is now, though the fight may have
+    /// taken her elsewhere.
     // C: uhitm.c do_attack
-    fn atk_done(&mut self, target: ActorId) {
+    fn atk_done(&mut self, target: ActorId, aim: (i32, i32)) {
+        let here = self.hero_coord();
+        let Some(at) = isok(here.x as i32 + aim.0, here.y as i32 + aim.1) else {
+            return;
+        };
         let Some(m) = self.arena.actors.get(target) else {
             return;
         };
-        let at = self.attack.bhitpos.unwrap_or(m.coord);
         let alive = !m.is_dead && m.hp > 0;
         let marked = self.level.remembered_unseen.contains(&at);
         if self.attack.forcefight
@@ -307,5 +322,32 @@ impl SimulationWorld {
         if self.vision.full_recalc {
             self.look_round(events);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use nava_data::{create_monster_record, MonsterSpeciesId as M};
+
+    // C: uhitm.c do_attack, atk_done
+    #[test]
+    fn the_mark_of_a_blow_goes_where_she_was_taken() {
+        let mut w = SimulationWorld::new_with_seed(1);
+        w.level = nava_dungeon::DungeonLevel::new_solid(Tile::Room);
+        let c = Coord::new_unchecked;
+        let pid = w.player_id;
+        w.arena.actors.retain(|id, _| id == pid);
+        w.arena.actors[pid].coord = c(10, 10);
+        let rec = create_monster_record(M::STALKER, c(11, 10), &mut w.rng.clone());
+        let stalker = w.arena.spawn_actor(rec);
+        w.arena.actors[stalker].mon.minvis = true;
+        w.attack.forcefight = true;
+        w.attack.bhitpos = Some(c(11, 10));
+        let aim = w.aim_at(stalker);
+        w.arena.actors[pid].coord = c(40, 5);
+        w.atk_done(stalker, aim);
+        let marked = |at| w.level.remembered_unseen.contains(&at);
+        assert!(marked(c(41, 5)) && !marked(c(11, 10)));
     }
 }

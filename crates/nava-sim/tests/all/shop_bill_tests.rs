@@ -471,3 +471,21 @@ fn a_shops_boulder_that_she_breaks_is_a_debt() {
     assert!(eshk(&w, shk).debit > 0);
     assert!(w.arena.items[boulder].quantity > 1, "it is rocks now");
 }
+
+// C: shk.c gem_learned, find_oid
+#[test]
+fn a_gem_used_up_keeps_the_later_ones_at_their_price() {
+    for (used_up, same) in [(false, false), (true, true)] {
+        let (mut w, shk) = shop();
+        let wand = unpaid_wand(&mut w, shk, 3);
+        let gem = unpaid(&mut w, shk, K::WORTHLESS_RED_GLASS, 0);
+        w.arena.items[gem].obj.o_id = 2;
+        let bill = &mut w.arena.actors[shk].mon.eshk.as_mut().unwrap().bill;
+        (bill[1].bo_id, bill[1].price) = (2, 9999);
+        if used_up {
+            w.arena.items[wand].location = ItemLocation::Limbo; // on C's billobjs
+        }
+        w.gem_learned(-1, &mut Vec::new());
+        assert_eq!(eshk(&w, shk).bill[1].price == 9999, same, "{used_up}");
+    }
+}

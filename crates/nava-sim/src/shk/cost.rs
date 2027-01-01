@@ -208,8 +208,10 @@ impl SimulationWorld {
         for shkp in self.shks_with_bill() {
             let bill = self.eshk(shkp).map(|e| e.bill.clone()).unwrap_or_default();
             for (i, bp) in bill.iter().enumerate() {
+                // C goes on without a step to the next entry: an object she used up, which
+                // is on no list here, leaves the rest of the bill as it was
                 let Some(obj) = self.find_oid(bp.bo_id) else {
-                    continue; // shouldn't happen
+                    break;
                 };
                 let otyp = self.otyp(obj).map(|k| i32::from(k.obj_index().0));
                 let class = self.arena.items[obj].class;

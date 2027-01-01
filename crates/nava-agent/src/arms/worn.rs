@@ -204,9 +204,13 @@ fn in_use_rows(
     listed.sort_by(|a, b| b.0.cmp(&a.0));
     let head = |what| (None, heading(Messages::in_use_heading(what, loc)));
     let mut rows = vec![head(InUse::Top)];
+    // C classes the objects as it compares them, all that she uses: of a lone one
+    // it never learns the class, and gives it no heading
+    let used = carried_ids(w).into_iter().filter(|id| in_use(w, *id));
+    let lone = used.count() == 1 && w.uwep().is_some();
     let mut class = 0;
     for (_, c, row) in listed {
-        if c != class {
+        if c != class && !lone {
             rows.push(head(match c {
                 1 => InUse::Miscellaneous,
                 2 => InUse::Armor,

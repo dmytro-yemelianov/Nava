@@ -10,13 +10,13 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3241 | 2875 | 366 | 9,027 | 515 | 861 |
+| done | 3241 | 2875 | 366 | 9,027 | 515 | 862 |
 | M6b | 340 | 322 | 18 | 541 | 9 | 55 |
 | M6c | 72 | 70 | 2 | 30 | 4 | 29 |
 | M8 | 215 | 160 | 55 | 1,306 | 6 | 63 |
 | ui | 1252 | 342 | 910 | 23,674 | 32 | 115 |
 | ? | 6 | 0 | 6 | 132 | 0 | 0 |
-| **all** | 5126 | 3769 | 1357 | 34,710 | 566 | 1123 |
+| **all** | 5126 | 3769 | 1357 | 34,710 | 566 | 1124 |
 
 ## Missing calls of every port, by file
 
@@ -153,7 +153,7 @@ Silent calls are in italics.
 | detect.c `show_map_spot` | *`t_at`* |
 | detect.c `trapped_chest_at` | *`sobj_at`* |
 | detect.c `warnreveal` | *`isok`* |
-| dig.c `adj_pit_checks` | *`On_stairs`*, *`isok`* |
+| dig.c `adj_pit_checks` | *`On_stairs`*, *`closed_door`*, *`isok`* |
 | dig.c `dig` | `angry_priest` |
 | dig.c `dig_check` | *`altarmask_at`*, *`is_pool_or_lava`*, *`on_level`*, *`stairway_at`* |
 | dig.c `dig_typ` | *`isok`* |

@@ -891,7 +891,7 @@ fn class_tails_and_slots() {
             plain(C::Armor, O::Gloves, "leather gloves", |o| {
                 (o.worn, o.slippery) = (WornPhrase::BeingWorn, true);
             }),
-            "a +0 pair of leather gloves (being worn; slippery)",
+            "a +0 pair of leather gloves (being worn); slippery)",
         ),
         (
             plain(C::Weapon, O::Aklys, "aklys", |o| {

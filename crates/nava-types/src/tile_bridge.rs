@@ -3,7 +3,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::Tile;
+use crate::{Alignment, DoorState, Tile};
 
 /// C `DB_NORTH` to `DB_WEST`: the way from the drawbridge to its portcullis.
 // C: rm.h DB_DIR
@@ -26,6 +26,49 @@ pub enum DbUnder {
 }
 
 impl Tile {
+    /// The tile once C has set its `flags` to 0: an empty doorway, an altar of
+    /// Moloch, a fountain nobody looted. What C keeps in `horizontal` stays.
+    // C: rm.h struct rm, flags
+    pub fn without_flags(&self) -> Tile {
+        match *self {
+            Tile::Door { .. } => Tile::Door {
+                state: DoorState::NoDoor,
+                trapped: false,
+            },
+            Tile::SecretDoor { .. } => Tile::SecretDoor {
+                locked: false,
+                trapped: false,
+            },
+            Tile::Altar { .. } => Tile::Altar {
+                align: Alignment::Unaligned,
+                shrine: false,
+                sanctum: false,
+            },
+            Tile::Drawbridge { open, .. } => Tile::drawbridge_of(open, 0),
+            Tile::Fountain { blessed, .. } => Tile::Fountain {
+                looted: false,
+                warned: false,
+                blessed,
+            },
+            Tile::Throne { .. } => Tile::Throne { looted: false },
+            Tile::Sink { .. } => Tile::Sink {
+                pudding: false,
+                dishwasher: false,
+                ring: false,
+            },
+            Tile::Tree { .. } => Tile::Tree {
+                looted: false,
+                swarm: false,
+            },
+            Tile::Grave { disturbed, .. } => Tile::Grave {
+                disturbed,
+                empty: false,
+            },
+            Tile::Ice { .. } => Tile::Ice { was_moat: true },
+            ref other => other.clone(),
+        }
+    }
+
     /// A drawbridge of C's `drawbridgemask`; `open` is `DRAWBRIDGE_DOWN`.
     pub fn drawbridge_of(open: bool, mask: u8) -> Tile {
         let dir = match mask & 3 {

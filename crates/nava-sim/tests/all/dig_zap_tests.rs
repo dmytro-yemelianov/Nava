@@ -10,8 +10,9 @@ mod stacks;
 use nava_data::symbols::cmap;
 use nava_data::ItemKindId as K;
 use nava_sim::events::{BriefGlyph, GameEvent};
+use nava_sim::sight::UTrapType;
 use nava_sim::{ActionAst, SimulationWorld};
-use nava_types::{Coord, Direction, Locale, Tile, WallType};
+use nava_types::{Coord, Direction, DoorState, Locale, Tile, WallType};
 use stacks::{act, carry, hero, index, HERE};
 
 const WALL: Tile = Tile::Wall {
@@ -107,4 +108,53 @@ fn the_beam_is_drawn_on_the_squares_it_passes() {
         _ => None,
     });
     assert_eq!(drawn.expect("a beam")[..3], [at(1), at(2), at(3)]);
+}
+
+/// She is in a pit, `tile` is east of her, and she zaps that way.
+fn zapped_in_a_pit(tile: Tile) -> (SimulationWorld, Vec<String>) {
+    let mut w = hero();
+    let pit = nava_types::TrapRecord::new(nava_types::TrapType::Pit, HERE);
+    w.level.traps.insert(HERE, pit);
+    (w.plight.utrap, w.plight.utraptype) = (5, UTrapType::Pit);
+    w.level.set_tile(at(1), tile);
+    let said = zapped(&mut w, Direction::East);
+    (w, said)
+}
+
+// C: dig.c adj_pit_checks, room->flags = 0
+#[test]
+fn a_pit_beside_hers_takes_the_door_away() {
+    for state in [DoorState::Closed, DoorState::Locked] {
+        let (w, _) = zapped_in_a_pit(Tile::Door {
+            state,
+            trapped: true,
+        });
+        let gone = Tile::Door {
+            state: DoorState::NoDoor,
+            trapped: false,
+        };
+        assert_eq!(*w.level.get_tile(at(1)), gone);
+        assert!(w.level.traps.contains_key(&at(1)), "a pit in the doorway");
+    }
+    let (_, said) = zapped_in_a_pit(WALL);
+    assert_eq!(
+        said[..1],
+        ["The foundation is too hard to dig through from this angle."]
+    );
+}
+
+// C: dig.c adj_pit_checks, room->flags = 0
+#[test]
+fn what_stands_beside_her_pit_forgets_its_flags() {
+    let fountain = |looted| Tile::Fountain {
+        looted,
+        warned: looted,
+        blessed: true,
+    };
+    let (w, said) = zapped_in_a_pit(fountain(true));
+    assert_eq!(
+        said[..1],
+        ["The fountain's supporting structures remain intact."]
+    );
+    assert_eq!(*w.level.get_tile(at(1)), fountain(false));
 }
