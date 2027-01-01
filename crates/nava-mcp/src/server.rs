@@ -13,7 +13,7 @@ mod tools;
 
 pub use games::{Config, Games};
 pub use packs::Packs;
-pub use store::{games_dir, newest_recording};
+pub use store::{games_dir, newest_recording, recordings};
 
 use serde_json::{Map, Value};
 

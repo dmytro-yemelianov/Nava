@@ -10,7 +10,8 @@ fn checkout() -> PathBuf {
     let cargo = std::env::var("CARGO").expect("cargo sets CARGO");
     let target = std::env::var("TARGET").expect("cargo sets TARGET");
     let out = Command::new(cargo)
-        .args(["metadata", "--format-version", "1", "--offline", "--locked"])
+        // not --offline: it names packages too that the build itself has not downloaded
+        .args(["metadata", "--format-version", "1", "--locked"])
         .args(["--filter-platform", &target])
         .output()
         .expect("cargo metadata runs");

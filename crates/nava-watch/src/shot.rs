@@ -38,7 +38,16 @@ pub fn take(
     for told in feed::start(which, packs, || {}) {
         match told {
             Told::Caught => break,
-            Told::Failed(why) => return Err(why),
+            Told::Failed(why) => {
+                let come = show.playback.frames.len();
+                if at.map_or(come == 0, |at| at >= come) {
+                    return Err(why);
+                }
+                if at.is_none() {
+                    eprintln!("nava-watch: {why}; this is the last moment before it");
+                }
+                break;
+            }
             told => show.hear(told),
         }
     }

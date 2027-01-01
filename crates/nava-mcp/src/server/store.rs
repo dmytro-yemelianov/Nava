@@ -66,15 +66,24 @@ pub fn games_dir() -> PathBuf {
     named.map_or_else(|| data_dir().join("mcp"), PathBuf::from)
 }
 
-/// The recording of the directory `dir` that was written last.
-pub fn newest_recording(dir: &Path) -> Option<PathBuf> {
-    let entries = std::fs::read_dir(dir.join("games")).ok()?;
-    let recordings = entries.flatten().filter_map(|entry| {
+/// The recordings of the directory `dir`, the one written last first.
+pub fn recordings(dir: &Path) -> Vec<PathBuf> {
+    let Ok(entries) = std::fs::read_dir(dir.join("games")) else {
+        return Vec::new();
+    };
+    let found = entries.flatten().filter_map(|entry| {
         let path = entry.path();
         let written = entry.metadata().ok()?.modified().ok()?;
         (path.extension()? == RECORDING).then_some((written, path))
     });
-    recordings.max().map(|(_, path)| path)
+    let mut found: Vec<_> = found.collect();
+    found.sort_by(|a, b| b.cmp(a));
+    found.into_iter().map(|(_, path)| path).collect()
+}
+
+/// The recording of the directory `dir` that was written last.
+pub fn newest_recording(dir: &Path) -> Option<PathBuf> {
+    recordings(dir).into_iter().next()
 }
 
 /// Whether `id` has the form of a game's id. Only such a text becomes a path.

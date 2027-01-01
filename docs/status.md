@@ -2,7 +2,7 @@
 
 Nothing is in flight. The next work is chosen from the backlog.
 
-Latest release: [v2.1.0](https://github.com/dmytro-yemelianov/Nava/releases/tag/v2.1.0), the handbook and the rule packs in the terminal ([issue #154](https://github.com/dmytro-yemelianov/Nava/issues/154)). Plans, reviews and measurements written before v2.0.0 keep the old name, NetHackED. Of 4281 recorded scenes 4280 replay whole; `bf-statue` differs by decision ([F231](findings.md)).
+Latest release: [v2.2.0](https://github.com/dmytro-yemelianov/Nava/releases/tag/v2.2.0), a window to watch an agent play ([issue #160](https://github.com/dmytro-yemelianov/Nava/issues/160)). Plans, reviews and measurements written before v2.0.0 keep the old name, NetHackED. Of 4281 recorded scenes 4280 replay whole; `bf-statue` differs by decision ([F231](findings.md)).
 
 ## Open, for later milestones
 

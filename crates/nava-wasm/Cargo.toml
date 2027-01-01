@@ -1,7 +1,7 @@
 [package]
 name = "nava-wasm"
 license = "NGPL"
-version = "2.1.0"
+version = "2.2.0"
 authors = ["Dmytro Yemelianov (Emelyanov)"]
 edition = "2021"
 description = "WebAssembly (WASM) browser bindings and runner for Nava"

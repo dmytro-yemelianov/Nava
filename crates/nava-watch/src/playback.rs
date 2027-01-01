@@ -11,6 +11,8 @@ const STEP: u32 = 450;
 const TOLD: (u32, u32) = (1500, 9000);
 /// ms to read a letter.
 const LETTER: u32 = 45;
+/// How long the end of a game stays at least before the next game.
+const END: u32 = 4000;
 /// The moments a live game may run ahead before the window leaps to it.
 const LAG: usize = 25;
 
@@ -97,6 +99,13 @@ impl Playback {
     pub fn next_in(&self) -> Option<u32> {
         let more = self.playing && self.at < self.last();
         more.then(|| self.stay().saturating_sub(self.shown))
+    }
+
+    /// The ms until the next game may begin, the last moment having been seen; none while
+    /// there is more to see or the viewer has stopped.
+    pub fn done_in(&self) -> Option<u32> {
+        let end = self.playing && self.at == self.last();
+        end.then(|| self.stay().max(END).saturating_sub(self.shown))
     }
 
     /// Time goes on by `ms`.

@@ -150,7 +150,7 @@ A game cannot be repeated by another build of the program, without its pack, or 
 
 ### Watching a game
 
-`nava-watch` is a native window over the recordings. It plays a recording again on an engine of its own while the file grows, so the server and the agent notice nothing of it. Without an argument it shows the newest game of `NAVA_GAMES` (or the data folder) and goes over to each new one; with the path of a recording, or the id of a game, that one. A game played in the last ten minutes opens at its end and goes on live, an older or ended one from its beginning.
+`nava-watch` is a native window over the recordings. It plays a recording again on an engine of its own while the file grows, so the server and the agent notice nothing of it. Without an argument it shows the newest game of `NAVA_GAMES` (or the data folder) and goes over to each new one when the last has been seen to its end (End goes at once); another game played beside it takes the window only when this one has not been played for two minutes. With the path of a recording, or the id of a game, it shows that one. A game played in the last ten minutes opens at its end and goes on live, an older or ended one from its beginning.
 
 | Key | Does |
 |---|---|

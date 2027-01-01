@@ -21,7 +21,10 @@ mkdir -p "$work/$name" "$work/home" "$root/dist"
 cp "$build/nava$exe" "$build/nava-mcp$exe" "$work/$name/"
 case "$target" in
     *linux*) ;;
-    *) cp "$build/nava-watch$exe" "$work/$name/" && "$work/$name/nava-watch$exe" --help ;;
+    *)
+        cp "$build/nava-watch$exe" "$work/$name/"
+        "$work/$name/nava-watch$exe" --help
+        ;;
 esac
 cp "$root/LICENSE" "$work/$name/"
 cp "$root/scripts/release/README.txt" "$work/$name/"

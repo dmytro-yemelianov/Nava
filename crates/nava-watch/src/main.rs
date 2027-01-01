@@ -48,6 +48,16 @@ fn size(text: &str) -> Option<(usize, usize)> {
     Some((side(w)?, side(h)?))
 }
 
+/// The file of a picture. Another name is a mistake, such as a recording to be drawn.
+fn picture(name: &str) -> Result<PathBuf, String> {
+    let file = PathBuf::from(name);
+    let png = file
+        .extension()
+        .is_some_and(|e| e.eq_ignore_ascii_case("png"));
+    png.then_some(file)
+        .ok_or_else(|| format!("--shot takes a name that ends in .png, not {name}"))
+}
+
 fn parse(args: &[String]) -> Result<Args, String> {
     let mut parsed = Args::default();
     let mut rest = args.iter();
@@ -63,7 +73,7 @@ fn parse(args: &[String]) -> Result<Args, String> {
                 });
             }
             "--pack" => parsed.packs.push(value()?.into()),
-            "--shot" => parsed.shot = Some(value()?.into()),
+            "--shot" => parsed.shot = Some(picture(value()?)?),
             "--at" => parsed.at = Some(value()?.parse().map_err(|_| "--at takes a number")?),
             "--size" => parsed.size = Some(size(value()?).ok_or("--size is like 1280x760")?),
             _ if arg.starts_with('-') || parsed.game.is_some() => {
