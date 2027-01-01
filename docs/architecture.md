@@ -52,6 +52,7 @@ graph TD
     sim[nava-sim<br/>SimulationWorld, actions, AI, turns, persistence]
     agent[nava-agent<br/>command parser, sessions, bones, benchmark]
     mcp[nava-mcp<br/>MCP server, games on disk]
+    watch[nava-watch<br/>window to watch an agent]
     tui[nava-tui<br/>terminal binary]
     wasm[nava-wasm<br/>browser API]
 
@@ -74,6 +75,7 @@ graph TD
     agent --> mcp
     data --> pack[nava-pack<br/>rule pack format and CLI]
     pack --> mcp
+    mcp --> watch
     pack --> tui
     sim --> handbook[nava-handbook<br/>the handbook's data]
     handbook --> tui
@@ -92,6 +94,7 @@ graph TD
 | [nava-sim](../crates/nava-sim/src/) | 204,051 | `SimulationWorld`, action dispatch, monster AI, turn processing, level persistence, bones |
 | [nava-agent](../crates/nava-agent/src/) | 20,905 | Shared command parser, sessions, bones server and client, benchmark arena, 4 binaries |
 | [nava-mcp](../crates/nava-mcp/src/) | 3,000 | The MCP server: the player's seat, the games of a directory, the protocol |
+| [nava-watch](../crates/nava-watch/src/main.rs) | 1,739 | `nava-watch`: a native window (winit, softbuffer) that plays the recording of a game of `nava-mcp` again as it grows |
 | [nava-tui](../crates/nava-tui/src/main.rs) | 5,767 | `nava` terminal binary (crossterm) |
 | [nava-wasm](../crates/nava-wasm/src/lib.rs) | 3,736 | `wasm-bindgen` API used by `web/index.html` |
 | [nava-pack](../crates/nava-pack/src/) | 2,937 | The rule pack format and the `nava-pack` CLI |
@@ -349,6 +352,7 @@ The [formal mechanics spec](formal-mechanics-spec.md#known-divergences-from-neth
 | Terminal (`nava`) | [nava-tui](../crates/nava-tui/src/main.rs) | crossterm; pure key handler in [keys.rs](../crates/nava-tui/src/keys.rs); `--seed N`; panic hook restores the terminal |
 | Web | [nava-wasm](../crates/nava-wasm/src/lib.rs) + [web/index.html](../web/index.html), [web/play/](../web/play/) | `wasm-bindgen` API for stepping, rendering and observations; built with `wasm-pack` (see the README) |
 | MCP (stdio, HTTP) | [nava-mcp](../crates/nava-mcp/src/lib.rs) | The player's seat: commands, questions and what the hero knows |
+| Watching (`nava-watch`) | [nava-watch](../crates/nava-watch/src/main.rs) | The engine plays the recording again on a thread of its own ([feed.rs](../crates/nava-watch/src/feed.rs), over `nava_mcp::Watched`); each moment is kept packed, so that one can go back; the pictures of `nava-view` are built in |
 | Handbook (spoilers) | [web/handbook/](../web/handbook/), [resources.rs](../crates/nava-mcp/src/resources.rs) | A page and MCP resources over the same generated data; the terminal shows the same pages, made by [nava_handbook::book](../crates/nava-handbook/src/book/) ([F2](../crates/nava-tui/src/handbook/)) |
 | Rule packs | [web/js/](../web/js/), [packs/](../crates/nava-tui/src/packs/) | The editor of the page and that of the terminal (F3); the words and the rules of the messages are the page's, copied to `crates/nava-tui/data/pack-words.json` by [pack-words.mjs](../scripts/pack-words.mjs) |
 | Bones server | [bones/](../crates/nava-agent/src/bones/) | Shares bones between players over HTTP; limits in §6.2 |

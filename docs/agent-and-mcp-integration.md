@@ -55,8 +55,8 @@ On macOS the programs are not signed or notarized; if the system refuses one, ru
 | Tool | Arguments | What it does |
 | :--- | :--- | :--- |
 | `new_game` | `name`, `role`, `race`, `gender`, `alignment`, `pet`, `fruit`, `seed`, `options`, `language` (`en`, `uk`), `pack`; none is required | Begins a game. Gives its id, the greeting and the first state, with the whole map. The server turns on C's option `mention_walls`, so that a blocked move says what blocks it (`!mention_walls` turns it off). |
-| `command` | `game`, `command`, `count`, `menu`, `answers` | Runs one command of the player: C's name of it (`search`, `eat`, `pray`, `save`) or a direction, which moves. `count` repeats it; `menu` is the `m` prefix. The map and `things` are told when they changed. |
-| `answer` | `game`, `answers` | Answers the question that is open, and those that follow. Replies as `command` does. |
+| `command` | `game`, `command`, `count`, `menu`, `answers`, `why` | Runs one command of the player: C's name of it (`search`, `eat`, `pray`, `save`) or a direction, which moves. `count` repeats it; `menu` is the `m` prefix. The map and `things` are told when they changed. `why` is for those who watch: a sentence, in any language and of at most 500 characters, on what the player is about. It is kept in the recording and changes nothing in the game. |
+| `answer` | `game`, `answers`, `why` | Answers the question that is open, and those that follow. Replies as `command` does. |
 | `observe` | `game` | The state again, whole: all the map and all the things, with the open question. Takes no time. |
 | `look_at` | `game`, `x`, `y` | What `;` says of the square. |
 | `inventory` | `game` | The rows of the pack, as `i` shows them; the charges of a wand or a tool are `charges`. |
@@ -136,7 +136,7 @@ While a question is open, `command` is refused with the question and runs nothin
 Beside each game, `<id>.record` is its recording, written as it runs: one JSON line each.
 
 * The header: the format, the engine (version and commit), the rule pack, the arguments of `new_game` with the seed (the character, the options, the language), the host's time and zone, the bones the game was given.
-* A line for each call that may change the game (`command`, `answer`, `set_option`, `discoveries`, `stage`): its time, its arguments, the bones given before it, the record of scores if it ended the game, the turn it reached and a hash of its reply. `observe`, `look_at`, `inventory` and `messages` change nothing and are not written.
+* A line for each call that may change the game (`command`, `answer`, `set_option`, `discoveries`, `stage`): its time, its arguments, its `why`, the bones given before it, the record of scores if it ended the game, the turn it reached and a hash of its reply. `observe`, `look_at`, `inventory` and `messages` change nothing and are not written.
 * A line for each time the save is opened again (after a stop or `save`), and a mark with the hash of the save for each write of the game. A game's recording ends with the write of its end.
 
 ```bash
@@ -147,6 +147,22 @@ plays it again and compares each reply and each mark. It prints the turn, the en
 A game cannot be repeated by another build of the program, without its pack, or when a line of its recording could not be written (the game goes on, and the reply says so). A call that stops the engine with a panic is not in the recording. The text of the greetings is not compared.
 
 `branch_game` plays the recording of a game up to `turn` into a new game: the calls that reached no later turn, without the one that ended the game. The old game stays as it is. The new one is a branch, and its reply, its recording and `list_games` say so: its score does not go into the record or `xlogfile`, and, as in C's explore mode, it takes and leaves no bones. A recording that stopped has branches up to its last turn only.
+
+### Watching a game
+
+`nava-watch` is a native window over the recordings. It plays a recording again on an engine of its own while the file grows, so the server and the agent notice nothing of it. Without an argument it shows the newest game of `NAVA_GAMES` (or the data folder) and goes over to each new one; with the path of a recording, or the id of a game, that one. A game played in the last ten minutes opens at its end and goes on live, an older or ended one from its beginning.
+
+| Key | Does |
+|---|---|
+| Space | stops and goes on |
+| Left, Right; Page Up, Page Down | one moment, or 20, back or on |
+| Tab, Shift+Tab | to the next or the last `why` |
+| Up, Down | faster, slower |
+| Home, End | the first moment; the newest one, live |
+| `[`, `]` | turns the view |
+| Esc | closes the window |
+
+A click on the line at the bottom goes to that moment; the marks on it are the moments with a `why`, which also stay longer. `--lang en` or `--lang uk` sets the words of the window, else they are in the game's language. `--pack PATH` is as for the server. `--shot FILE.png` draws one moment into a file and opens no window (`--at N`, `--size WIDTHxHEIGHT`).
 
 ### Protocol
 
