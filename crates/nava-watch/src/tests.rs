@@ -1,10 +1,14 @@
 //! The parts that need no window.
 
+use crate::feed::{successor, Choice, Told};
 use crate::frame::{told, Frame};
 use crate::paint::{wrapped, Area, Paint};
 use crate::playback::Playback;
-use crate::{board, parse, Args};
+use crate::show::{Show, Wish};
+use crate::{art, board, parse, Args};
 use nava_mcp::Call;
+use nava_types::Locale;
+use std::path::PathBuf;
 
 fn call(name: &str, count: Option<u32>, answers: &[Option<&str>]) -> Call {
     let answers = answers.iter().map(|a| a.map(str::to_string)).collect();
@@ -130,5 +134,56 @@ fn arguments_are_read() {
     assert!(args("a b").is_err());
     assert!(args("--size 0x9").is_err());
     assert!(args("--lang fr").is_err());
+    assert!(
+        args("--shot game.record").is_err(),
+        "it would be overwritten"
+    );
     assert_eq!(parse(&[]), Ok(Args::default()));
+}
+
+#[test]
+fn a_game_played_beside_the_shown_one_does_not_take_the_window() {
+    let files = |names: &[&str]| names.iter().map(PathBuf::from).collect::<Vec<_>>();
+    let now = Choice {
+        file: "a".into(),
+        known: files(&["a", "b"]),
+    };
+    let next = |all: &[&str], idle| successor(&now, &files(all), idle).cloned();
+    assert_eq!(next(&["b", "a"], false), None, "a is still played");
+    assert_eq!(next(&["b", "a"], true), Some("b".into()));
+    assert_eq!(next(&["a", "b"], true), None);
+    assert_eq!(next(&["b", "new", "a"], false), Some("new".into()));
+}
+
+fn begin(show: &mut Show, turns: std::ops::Range<u64>) {
+    let (locale, live) = (Locale::En, true);
+    show.hear(Told::Begin { locale, live });
+    for turn in turns {
+        show.hear(Told::Frame(Box::new(Frame::bare(turn, None))));
+    }
+    show.hear(Told::Caught);
+}
+
+#[test]
+fn the_end_of_a_game_is_seen_before_the_next_begins() {
+    let mut show = Show::new(art::load().unwrap(), None);
+    begin(&mut show, 0..1);
+    for turn in 1..4 {
+        show.hear(Told::Frame(Box::new(Frame::bare(turn, None))));
+    }
+    begin(&mut show, 0..2);
+    begin(&mut show, 0..3);
+    for at in 1..4 {
+        show.tick(500);
+        assert_eq!((show.playback.at(), show.playback.last()), (at, 3));
+    }
+    assert_eq!(show.next_in(), Some(4000));
+    show.wish(Wish::Toggle);
+    show.tick(60_000);
+    assert_eq!(show.playback.last(), 3, "the viewer has stopped");
+    show.wish(Wish::Toggle);
+    show.tick(4000);
+    assert_eq!(show.playback.last(), 1);
+    show.wish(Wish::Live);
+    assert_eq!((show.playback.last(), show.playback.is_live()), (2, true));
 }

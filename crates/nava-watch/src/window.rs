@@ -19,6 +19,8 @@ use crate::show::{Show, Wish};
 
 /// The window's first size, in the system's points.
 const SIZE: (f64, f64) = (1280.0, 760.0);
+/// The smallest in which all can be read.
+const LEAST: (f64, f64) = (960.0, 540.0);
 /// From one picture to the next while something moves.
 const PICTURE: Duration = Duration::from_millis(33);
 
@@ -62,7 +64,8 @@ impl App {
     fn open(&mut self, events: &ActiveEventLoop) -> Result<(), String> {
         let looks = Window::default_attributes()
             .with_title(self.show.words().window)
-            .with_inner_size(LogicalSize::new(SIZE.0, SIZE.1));
+            .with_inner_size(LogicalSize::new(SIZE.0, SIZE.1))
+            .with_min_inner_size(LogicalSize::new(LEAST.0, LEAST.1));
         let window = events.create_window(looks).map_err(|e| e.to_string())?;
         let window = Rc::new(window);
         let surface = Surface::new(&self.context, window.clone()).map_err(|e| e.to_string())?;
@@ -181,11 +184,8 @@ impl ApplicationHandler<Woken> for App {
         if moved || before != self.show.playback.at() {
             self.ask_redraw();
         }
-        let next = self
-            .show
-            .playback
-            .next_in()
-            .map(|ms| Duration::from_millis(ms.into()));
+        let next = self.show.next_in();
+        let next = next.map(|ms| Duration::from_millis(ms.into()));
         let wait = match self.show.moving() {
             true => Some(next.map_or(PICTURE, |n| n.min(PICTURE))),
             false => next,

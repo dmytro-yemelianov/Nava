@@ -1,5 +1,7 @@
 //! The state of the window: what came from the game, which moment is shown, and the keys.
 
+use std::collections::VecDeque;
+
 use nava_agent::Screen;
 use nava_types::Locale;
 use nava_view::{Assets, View};
@@ -32,6 +34,8 @@ pub struct Show {
     asked: Option<Locale>,
     locale: Locale,
     fault: Option<String>,
+    /// What came of the next games while this one is not seen to its end.
+    waiting: VecDeque<Told>,
 }
 
 impl Show {
@@ -44,6 +48,7 @@ impl Show {
             asked,
             locale: asked.unwrap_or_default(),
             fault: None,
+            waiting: VecDeque::new(),
         }
     }
 
@@ -52,6 +57,29 @@ impl Show {
     }
 
     pub fn hear(&mut self, told: Told) {
+        let next = matches!(told, Told::Begin { .. }) && !self.playback.frames.is_empty();
+        if next || !self.waiting.is_empty() {
+            self.waiting.push_back(told);
+        } else {
+            self.take(told);
+        }
+    }
+
+    /// Goes over to the next game that waits.
+    fn next_game(&mut self) {
+        if let Some(begin) = self.waiting.pop_front() {
+            self.take(begin);
+        }
+        while let Some(told) = self.waiting.pop_front() {
+            if matches!(told, Told::Begin { .. }) {
+                self.waiting.push_front(told);
+                return;
+            }
+            self.take(told);
+        }
+    }
+
+    fn take(&mut self, told: Told) {
         match told {
             Told::Begin { locale, live } => {
                 self.playback = Playback::new(live);
@@ -71,7 +99,12 @@ impl Show {
             Wish::Toggle => self.playback.toggle(),
             Wish::Step(by) => self.playback.step(by),
             Wish::First => self.playback.seek(0),
-            Wish::Live => self.playback.go_live(),
+            Wish::Live => {
+                while !self.waiting.is_empty() {
+                    self.next_game();
+                }
+                self.playback.go_live();
+            }
             Wish::Reason { back } => self.playback.seek_reason(back),
             Wish::Speed { up } => self.playback.faster(up),
             Wish::Turn(eighths) => self.view.turn(eighths),
@@ -91,8 +124,18 @@ impl Show {
     /// Time goes on by `ms`.
     pub fn tick(&mut self, ms: u32) {
         self.playback.tick(ms);
-        self.stand();
+        // the time went by before the moment that is taken now
         self.view.tick(ms);
+        if !self.waiting.is_empty() && self.playback.done_in() == Some(0) {
+            self.next_game();
+        }
+        self.stand();
+    }
+
+    /// The ms until another moment or the next game is to be shown.
+    pub fn next_in(&self) -> Option<u32> {
+        let game = || self.playback.done_in().filter(|_| !self.waiting.is_empty());
+        self.playback.next_in().or_else(game)
     }
 
     /// Whether the picture moves.
