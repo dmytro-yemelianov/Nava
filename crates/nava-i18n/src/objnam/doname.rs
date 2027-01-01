@@ -360,7 +360,8 @@ pub(super) fn slot_words(o: &ObjView, locale: Locale) -> String {
     let phrase = Messages::worn_phrase(o.worn, o.quan, locale);
     match phrase.strip_suffix(')') {
         Some(open) if o.slippery => match locale {
-            Locale::En => format!("{open}; slippery)"),
+            // C means to write over the parenthesis, but adds after it
+            Locale::En => format!("{open}); slippery)"),
             Locale::Uk => format!("{open}; слизькі)"),
         },
         Some(open) => match shine_words(o, locale) {

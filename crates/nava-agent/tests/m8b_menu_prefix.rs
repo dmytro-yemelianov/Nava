@@ -109,3 +109,17 @@ fn travel_after_m_asks_with_a_menu_and_not_with_the_cursor() {
     };
     assert_eq!(cursor.kind, PromptKind::Position);
 }
+
+// C: invent.c sortloot, display_pickinv: nothing to compare it with, so it is never classed
+#[test]
+fn a_lone_thing_in_use_has_no_heading_of_its_own() {
+    let mut w = nava_sim::SimulationWorld::new_with_seed(7);
+    let wielded = w.uwep().expect("she wields something");
+    w.setworn(None, nava_sim::ALL_WORN);
+    w.arena.items.retain(|id, _| id == wielded);
+    w.set_uwep(Some(wielded));
+    let mut s = AgentSession::new_with_world(w).unwrap();
+    let shown = rows(&mut s, Command::SeeAll);
+    let want = ["Inventory in use", "a +1 spear (weapon in right hand)"];
+    assert_eq!(shown, want);
+}

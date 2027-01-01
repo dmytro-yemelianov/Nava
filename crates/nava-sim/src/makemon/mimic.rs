@@ -196,6 +196,14 @@ impl SimulationWorld {
         }
     }
 
+    /// C `!can_be_hatched(m)`, which takes the species for a truth value: only
+    /// the first one, the giant ant, is 0, and no egg at all is -1.
+    // C: part of set_mimic_sym (makemon.c)
+    fn hatches_species_zero(&mut self, m: Mndx) -> bool {
+        let egg = self.can_be_hatched(m);
+        egg.is_some_and(|m| self.ruleset.monsters[m].id == Some(M::GIANT_ANT))
+    }
+
     /// C `MCORPSENM`: whose statue, corpse, egg or tin it looks like, the
     /// fruit, or the god of the altar.
     // C: makemon.c set_mimic_sym
@@ -226,9 +234,28 @@ impl SimulationWorld {
                 Some(self.rn1(roles, i32::from(M::ARCHEOLOGIST.0)))
             }
             // a generic egg, an empty tin
-            Some(K::EGG) if self.can_be_hatched(m).is_none() => None,
+            Some(K::EGG) if self.hatches_species_zero(m) => None,
             Some(K::TIN) if self.mv_no_corpse(m) => None,
             _ => number(self, m),
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // C: makemon.c set_mimic_sym
+    #[test]
+    fn only_a_giant_ants_egg_is_a_plain_one() {
+        let mut w = SimulationWorld::new_with_seed(1);
+        for (pm, plain) in [
+            (M::GIANT_ANT, true),
+            (M::COCKATRICE, false),
+            (M::HUMAN, false),
+        ] {
+            let m = w.species_index(pm).expect("a C species");
+            assert_eq!(w.hatches_species_zero(m), plain, "{pm:?}");
         }
     }
 }

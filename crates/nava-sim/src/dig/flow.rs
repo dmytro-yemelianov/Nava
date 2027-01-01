@@ -16,16 +16,20 @@ impl SimulationWorld {
     /// the pit the hero is in; else C's `msg`, if it has one.
     // C: dig.c adj_pit_checks
     pub(crate) fn adj_pit_checks(&mut self, at: Coord) -> Result<(), Option<AdjPit>> {
-        // C clears `room->flags`, W_NONDIGGABLE among them, before it reads
-        // that bit: the rock never glows
+        // C clears `room->flags` before it reads anything of them: the rock never
+        // glows, and no door is closed, so that one is dug away by the pit
         if let Some(sq) = self.level.sq.get_mut(&at) {
             sq.nondiggable = false;
+        }
+        let plain = self.level.get_tile(at).without_flags();
+        if plain != *self.level.get_tile(at) {
+            self.level.set_tile(at, plain);
         }
         let why = match self.level.get_tile(at) {
             // this is handled by the caller
             t if t.is_pool() || t.is_lava() => return Err(None),
+            t if t.is_wall() => AdjPit::Foundation,
             // dighole() isn't prepared to deal with this case
-            t if t.is_closed_door() || t.is_wall() => AdjPit::Foundation,
             Tile::SecretDoor { .. } => AdjPit::Foundation,
             Tile::Tree { .. } => AdjPit::Roots,
             Tile::Stone | Tile::SecretCorr => return Ok(()),
