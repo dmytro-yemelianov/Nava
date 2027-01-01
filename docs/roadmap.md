@@ -77,6 +77,7 @@ The initial counts above are historical. The checked-in parity summary has chang
 | v1.7.0 | The pack editor in Ukrainian ([PR #148](https://github.com/dmytro-yemelianov/NetHackED/pull/148)): its words, the 38 descriptions, the validator's messages and the names in its tables. Parity stays 540 ✅ of 544. |
 | v2.0.0 | Renamed to Nava ([issue #151](https://github.com/dmytro-yemelianov/Nava/issues/151)): the programs, the crates, the variables, the site [nava.yemelianov.dev](https://nava.yemelianov.dev/) and the repository; the view is [nava-view](https://github.com/dmytro-yemelianov/nava-view). The published wasm names no folder of the machine that built it. Parity stays 540 ✅ of 544. |
 | v2.1.0 | The handbook and an editor of rule packs in the terminal ([issue #154](https://github.com/dmytro-yemelianov/Nava/issues/154)), and all that is round the hero in the page's small first-person window ([issue #156](https://github.com/dmytro-yemelianov/Nava/issues/156)). Parity stays 540 ✅ of 544. |
+| v2.2.0 | `nava-watch`, a native window to watch an agent play ([issue #160](https://github.com/dmytro-yemelianov/Nava/issues/160)), and the agent's reason with each command ([issue #159](https://github.com/dmytro-yemelianov/Nava/issues/159)). Parity stays 540 ✅ of 544. |
 
 ## Milestones
 

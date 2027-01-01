@@ -1,7 +1,7 @@
 [package]
 name = "nava-arena"
 license = "NGPL"
-version = "2.1.0"
+version = "2.2.0"
 authors = ["Dmytro Yemelianov (Emelyanov)"]
 edition = "2021"
 description = "Generational arena entity storage replacing intrusive pointers for Nava"

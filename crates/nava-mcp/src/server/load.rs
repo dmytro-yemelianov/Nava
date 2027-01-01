@@ -93,7 +93,7 @@ impl Games {
         game.greeting.extend(warning);
         // the server died between its `save` command and the file of it
         if saved_since {
-            game.run(at, Vec::new(), Op::Reopen);
+            game.run(at, Vec::new(), Op::Reopen, None);
         }
         if let Some(turn) = ended {
             game.meta.over = true;
@@ -103,9 +103,14 @@ impl Games {
         Ok((game, pending))
     }
 
-    /// Runs `op` on the game `id` and records it: what it came to, and what to tell of the
-    /// recording.
-    pub(crate) fn act(&mut self, id: &str, op: Op) -> Result<(Performed, Option<String>), String> {
+    /// Runs `op` on the game `id` and records it, with the client's reason `why`: what it came
+    /// to, and what to tell of the recording.
+    pub(crate) fn act(
+        &mut self,
+        id: &str,
+        op: Op,
+        why: Option<String>,
+    ) -> Result<(Performed, Option<String>), String> {
         let dir = self.store.dir().to_path_buf();
         let game = self.get(id)?;
         let was_over = game.meta.over;
@@ -118,7 +123,7 @@ impl Games {
         if was_over {
             return Ok((player::run(&mut game.seat, &game.given, at, &op), None));
         }
-        Ok(game.run(at, bones, op))
+        Ok(game.run(at, bones, op, why))
     }
 }
 
@@ -129,6 +134,7 @@ impl Game {
         at: i64,
         bones: BonesGiven,
         op: Op,
+        why: Option<String>,
     ) -> (Performed, Option<String>) {
         let done = player::run(&mut self.seat, &self.given, at, &op);
         let line = Line::Call {
@@ -136,6 +142,7 @@ impl Game {
             bones,
             record: self.given.borrow().used.clone(),
             op,
+            why,
             turn: self.seat.session_mut().view().turn(),
             reply: done.hash(),
             over: self.seat.over(),

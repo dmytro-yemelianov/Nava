@@ -26,13 +26,15 @@ mod stdio;
 mod tape;
 mod thread;
 mod turn;
+mod watch;
 
 pub use held::Held;
 pub use replay::{replay, Replayed};
 pub use run::{run_http, run_stdio};
 pub use seat::Seat;
-pub use server::{Config, Games, Packs};
+pub use server::{games_dir, newest_recording, recordings, Config, Games, Packs};
 pub use tape::BranchOf;
 pub use turn::{
     Ask, AskKind, Choice, End, Moved, Outcome, Placed, Square, State, Turn, Used, Window,
 };
+pub use watch::{Call, Watched};

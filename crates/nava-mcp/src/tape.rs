@@ -84,6 +84,9 @@ pub(crate) enum Line {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         record: Option<String>,
         op: Op,
+        /// What the client said of the call: why it makes it. The game never sees it.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        why: Option<String>,
         /// The turn reached and the hash of the reply.
         turn: u64,
         reply: String,
@@ -182,8 +185,17 @@ pub(crate) fn parse(text: &str) -> Result<(Header, Vec<Line>), String> {
     let made: Made = serde_json::from_str(first).map_err(|e| format!("bad header: {e}"))?;
     check_engine(made.format, FORMAT, &made.engine)?;
     let header = serde_json::from_str(first).map_err(|e| format!("bad header: {e}"))?;
+    Ok((header, lines_of(each, 2)?))
+}
+
+fn lines_of<'a>(each: impl Iterator<Item = &'a str>, first: usize) -> Result<Vec<Line>, String> {
     let lines = each.enumerate().map(|(at, line)| {
-        serde_json::from_str(line).map_err(|e| format!("line {} is bad: {e}", at + 2))
+        serde_json::from_str(line).map_err(|e| format!("line {} is bad: {e}", at + first))
     });
-    Ok((header, lines.collect::<Result<_, _>>()?))
+    lines.collect()
+}
+
+/// The lines of `text`, a later part of a recording that begins with its line `first`.
+pub(crate) fn parse_lines(text: &str, first: usize) -> Result<Vec<Line>, String> {
+    lines_of(text.lines(), first)
 }

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Writes the licence notices of what is linked into the released programs.
 
-notices.py <target> <output>: the crates that `nava` and `nava-mcp` link for the
-target (no build, dev or proc-macro dependencies), Rust's standard library, and musl where
+notices.py <target> <output>: the crates that `nava`, `nava-mcp` and, but for Linux,
+`nava-watch` link for the target (no build, dev or proc-macro dependencies), Rust's standard library, and musl where
 it is linked. Fails for a crate with no licence file and no entry in EXCEPTIONS.
 """
 import html
@@ -12,12 +12,23 @@ import re
 import subprocess
 import sys
 
-PROGRAMS = {"nava", "nava-mcp"}
+PROGRAMS = ["nava", "nava-mcp"]
+# Not packed for Linux: see package.sh.
+WINDOW = "nava-watch"
 # Crates without a licence file of their own: where their text is, from the crate's folder.
 EXCEPTIONS = {
     # One repository with this project's author; its LICENSE is at the root.
     "nava-scene": "../../LICENSE",
+    "nava-view": "../../LICENSE",
 }
+# The MIT licence of the crates over Apple's libraries: their repositories have it, or say
+# MIT and no more, and their packages do not carry it.
+APPLE = pathlib.Path(__file__).resolve().with_name("objc2-LICENSE.txt")
+EXCEPTIONS |= dict.fromkeys(
+    ["block2", "dispatch", "objc-sys", "objc2", "objc2-app-kit", "objc2-core-foundation",
+     "objc2-core-graphics", "objc2-encode", "objc2-foundation", "objc2-quartz-core"],
+    APPLE,
+)
 PREFIXES = ("LICENSE", "LICENCE", "COPYING", "COPYRIGHT", "NOTICE", "UNLICENSE")
 # A notice or a copyright line alone is not the licence.
 LICENCES = ("LICENSE", "LICENCE", "COPYING", "UNLICENSE")
@@ -32,6 +43,10 @@ def read(path):
     return path.read_text(encoding="utf-8", errors="replace").strip()
 
 
+def programs(target):
+    return PROGRAMS if "linux" in target else [*PROGRAMS, WINDOW]
+
+
 def linked_crates(target):
     """The registry and git packages in the programs, as cargo metadata gives them."""
     meta = json.loads(
@@ -41,7 +56,7 @@ def linked_crates(target):
         p["name"]
         for p in meta["packages"]
         if p["source"] is None
-        and any("bin" in t["kind"] and t["name"] in PROGRAMS for t in p["targets"])
+        and any("bin" in t["kind"] and t["name"] in programs(target) for t in p["targets"])
     ]
     tree = run(
         "cargo", "tree", "--locked", "--target", target, "--edges", "normal,no-proc-macro",
@@ -78,7 +93,7 @@ def notices(target):
     crates = linked_crates(target)
     rustc = run("rustc", "--version").strip()
     out = [
-        "Third-party software in nava and nava-mcp",
+        "Third-party software in " + ", ".join(programs(target)),
         f"Target: {target}",
         "Nava's own licence is in the file LICENSE.",
         "",

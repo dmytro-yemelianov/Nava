@@ -7,7 +7,7 @@ use std::fs::File;
 use std::io::{self, BufRead, BufReader};
 use std::path::{Path, PathBuf};
 
-use nava_agent::datadir::write_game;
+use nava_agent::datadir::{data_dir, write_game};
 use rand::RngCore;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -58,6 +58,32 @@ impl Drop for Store {
         // SAFETY: the descriptor is that of the lock file, which is open
         unsafe { libc::flock(self.lock.as_raw_fd(), libc::LOCK_UN) };
     }
+}
+
+/// The directory of the server's games: `NAVA_GAMES`, else `mcp` of the data folder.
+pub fn games_dir() -> PathBuf {
+    let named = std::env::var_os("NAVA_GAMES").filter(|v| !v.is_empty());
+    named.map_or_else(|| data_dir().join("mcp"), PathBuf::from)
+}
+
+/// The recordings of the directory `dir`, the one written last first.
+pub fn recordings(dir: &Path) -> Vec<PathBuf> {
+    let Ok(entries) = std::fs::read_dir(dir.join("games")) else {
+        return Vec::new();
+    };
+    let found = entries.flatten().filter_map(|entry| {
+        let path = entry.path();
+        let written = entry.metadata().ok()?.modified().ok()?;
+        (path.extension()? == RECORDING).then_some((written, path))
+    });
+    let mut found: Vec<_> = found.collect();
+    found.sort_by(|a, b| b.cmp(a));
+    found.into_iter().map(|(_, path)| path).collect()
+}
+
+/// The recording of the directory `dir` that was written last.
+pub fn newest_recording(dir: &Path) -> Option<PathBuf> {
+    recordings(dir).into_iter().next()
 }
 
 /// Whether `id` has the form of a game's id. Only such a text becomes a path.

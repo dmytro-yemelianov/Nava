@@ -50,7 +50,9 @@ jobs:
         run: |
           # No DLL of the Visual C++ runtime is asked of the player's Windows.
           if [ "$RUNNER_OS" = Windows ]; then export RUSTFLAGS="-C target-feature=+crt-static"; fi
-          cargo build --release --locked --target ${{ matrix.target }} --bin nava --bin nava-mcp
+          # A static program cannot load the libraries of a Linux desktop: no window there.
+          if [ "$RUNNER_OS" = Linux ]; then watch=(); else watch=(--bin nava-watch); fi
+          cargo build --release --locked --target ${{ matrix.target }} --bin nava --bin nava-mcp ${watch[@]+"${watch[@]}"}
       - name: The Linux programs ask for no system library
         if: runner.os == 'Linux'
         run: |

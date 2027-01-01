@@ -1,5 +1,7 @@
 //! `branch_game`: a new game that is another up to a turn, made from its recording.
 
+use std::borrow::Cow;
+
 use nava_agent::local_now;
 
 use super::games::{Game, Games};
@@ -43,7 +45,7 @@ impl Games {
 
     /// Plays the lines again: the seat they come to.
     fn replayed(&self, header: &Header, lines: &[Line]) -> Result<(Seat, Shared), String> {
-        let mut playing = Playing::begin(&self.packs, header, lines)?;
+        let mut playing = Playing::begin(&self.packs, Cow::Borrowed(header), Cow::Borrowed(lines))?;
         for at in 0..lines.len() {
             playing.step(at)?;
         }
@@ -124,7 +126,7 @@ impl Games {
             .collect();
         player::give_bones(session, &taken);
         session.bones_changes();
-        game.run(local_now(), taken, Op::Bones);
+        game.run(local_now(), taken, Op::Bones, None);
         self.insert(id, game);
         let written = self.write(id);
         self.forget(id);

@@ -1,0 +1,28 @@
+[package]
+name = "nava-watch"
+license = "NGPL"
+version = "2.2.0"
+authors = ["Dmytro Yemelianov (Emelyanov)"]
+edition = "2021"
+description = "A window in which a game that an agent plays is watched, with what the agent says of it"
+
+[dependencies]
+nava-agent = { path = "../nava-agent" }
+nava-mcp = { path = "../nava-mcp" }
+nava-pack = { path = "../nava-pack", default-features = false }
+nava-types = { path = "../nava-types" }
+# of the same tag as nava-agent's nava-scene
+nava-scene = { git = "https://github.com/dmytro-yemelianov/nava-view.git", tag = "scene-v9.9" }
+nava-view = { git = "https://github.com/dmytro-yemelianov/nava-view.git", tag = "scene-v9.9", default-features = false }
+flate2 = "1.0"
+png = "0.17"
+serde_json = "1.0"
+softbuffer = "0.4"
+winit = "0.30"
+
+[build-dependencies]
+serde_json = "1.0"
+
+[[bin]]
+name = "nava-watch"
+path = "src/main.rs"

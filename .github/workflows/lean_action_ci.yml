@@ -58,7 +58,7 @@ jobs:
       - name: No shipped build turns the replay's feature on
         run: |
           set -eo pipefail
-          for packages in "" "-p nava-tui -p nava-wasm -p nava-mcp"; do
+          for packages in "" "-p nava-tui -p nava-wasm -p nava-mcp -p nava-watch"; do
             tree="$(cargo tree --offline --locked -e features,no-dev -i nava-sim $packages)"
             if grep -F 'nava-sim feature "oracle"' <<<"$tree"; then
               echo "the feature oracle is on in the build of: ${packages:-the default members}"
@@ -69,7 +69,7 @@ jobs:
       - name: No shipped build reaches the agent's world
         run: |
           set -eo pipefail
-          packages="-p nava-agent -p nava-tui -p nava-wasm -p nava-pack -p nava-mcp"
+          packages="-p nava-agent -p nava-tui -p nava-wasm -p nava-pack -p nava-mcp -p nava-watch"
           cargo check --locked $packages --lib --bins
           tree="$(cargo tree --offline --locked -e features,no-dev -i nava-agent $packages)"
           if grep -F 'nava-agent feature "staging"' <<<"$tree"; then

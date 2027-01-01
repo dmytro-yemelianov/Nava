@@ -23,6 +23,18 @@ fn answers(args: &Args) -> Vec<Option<String>> {
     each.map(|a| a.as_str().map(String::from)).collect()
 }
 
+/// The longest reason of a call, in characters.
+const WHY_MOST: usize = 500;
+
+/// The reason `why` of a call, unless it is blank.
+fn reason(args: &Args) -> Result<Option<String>, String> {
+    let why = text(args, "why").trim();
+    if why.chars().count() > WHY_MOST {
+        return Err(format!("`why` takes at most {WHY_MOST} characters."));
+    }
+    Ok((!why.is_empty()).then(|| why.to_string()))
+}
+
 fn value(turn: &Turn) -> Result<Value, String> {
     serde_json::to_value(turn).map_err(|e| e.to_string())
 }
@@ -107,6 +119,7 @@ impl Games {
 
     fn play(&mut self, name: &str, args: &Args) -> Result<Value, String> {
         let id = text(args, "game");
+        let why = reason(args)?;
         let op = match name {
             "command" => {
                 let count = args.get("count").and_then(Value::as_u64);
@@ -124,7 +137,7 @@ impl Games {
                 answers: answers(args),
             },
         };
-        let (done, warning) = self.act(id, op)?;
+        let (done, warning) = self.act(id, op, why)?;
         let Performed::Turn(mut turn) = done else {
             return Err("the game gave no turn".into());
         };
@@ -162,7 +175,7 @@ impl Games {
     }
 
     fn discoveries(&mut self, id: &str) -> Result<Value, String> {
-        let (done, _) = self.act(id, Op::Discoveries)?;
+        let (done, _) = self.act(id, Op::Discoveries, None)?;
         let Performed::Other(rows) = done else {
             return Err("the game gave no rows".into());
         };
@@ -177,7 +190,7 @@ impl Games {
             return Err(OVER.into());
         }
         let option = text(args, "option").to_string();
-        let (done, warning) = self.act(id, Op::Option { option })?;
+        let (done, warning) = self.act(id, Op::Option { option }, None)?;
         let Performed::Other(set) = done else {
             return Err("the option was not set".into());
         };
@@ -220,7 +233,7 @@ impl Games {
     fn stage(&mut self, args: &Args) -> Result<Value, String> {
         let id = text(args, "game");
         let scene = args.get("stage").map(Value::to_string).unwrap_or_default();
-        let (done, warning) = self.act(id, Op::Stage { scene })?;
+        let (done, warning) = self.act(id, Op::Stage { scene }, None)?;
         let mut turn = match done {
             Performed::Turn(turn) => turn,
             Performed::Other(refused) => return Err(refused.err().unwrap_or_default()),

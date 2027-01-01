@@ -11,7 +11,9 @@ Nava is a Rust reimplementation of **NetHack** 5.0.1 (derived from its source), 
 ![Nava in the browser](docs/images/play-pixel.png)
 
 
-**Version 2.1.0.** Of 544 player-visible NetHack 5.0 features audited against the C source, 540 work as in C and 4 are left out by decision. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md). This is an independent port: a difference that no test or trace has met can still be in it.
+**Version 2.2.0.** Of 544 player-visible NetHack 5.0 features audited against the C source, 540 work as in C and 4 are left out by decision. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md). This is an independent port: a difference that no test or trace has met can still be in it.
+
+**Version 2.2.0 (watch an agent play).** `nava-watch` is a window of its own, no browser, in which you [watch an agent play](#watch-an-agent-play): all that is round the hero, the map, the messages, and what the agent does. An agent can now say why with each command, and the window shows its reasons and lets you go back through the game. No rule of the game changed.
 
 **Version 2.1.0 (the terminal).** What only the page had is now in the terminal too. `F2` opens the [handbook](docs/playing-nava.md): every monster, item, artifact and level, and the calculators. `F3` on the start screen, or `nava --packs`, opens the [rule packs](docs/rule-packs.md#using-rule-packs-in-the-tui): choose a ready one or make your own with forms, in English or Ukrainian. A saved game finds the pack it was begun with by itself. On the page, the small first-person window under the map now shows all that is round the hero, so there is no need to turn. No rule of the game changed.
 
@@ -85,7 +87,7 @@ The repository includes a comprehensive, formal architectural reference suite in
 
 3. **[docs/c-to-rust-migration-architecture.md](docs/c-to-rust-migration-architecture.md)**:
    * **Architectural Blueprint**: Eliminating global ambient state (`ga`..`gz`, `sv*`, `u`), transitioning from intrusive pointers (`union vptrs`) to generational handle arenas (`slotmap`), event-driven presentation decoupling, and a single seeded ChaCha8 RNG (cross-platform replay not yet tested).
-   * **Crate Graph**: Multi-crate workspace organization (`nava-types`, `nava-core`, `nava-arena`, `nava-data`, `nava-dungeon`, `nava-lua`, `nava-sim`, `nava-agent`, `nava-mcp`, `nava-tui`, `nava-wasm`, plus `nava-i18n`, `nava-pack`, `nava-handbook` and the tests' `nava-replay`).
+   * **Crate Graph**: Multi-crate workspace organization (`nava-types`, `nava-core`, `nava-arena`, `nava-data`, `nava-dungeon`, `nava-lua`, `nava-sim`, `nava-agent`, `nava-mcp`, `nava-watch`, `nava-tui`, `nava-wasm`, plus `nava-i18n`, `nava-pack`, `nava-handbook` and the tests' `nava-replay`).
 
 4. **[docs/lean4-verification-guide.md](docs/lean4-verification-guide.md)**:
    * **Verification Reference**: Formal catalog of machine-checked theorems in Lean 4.
@@ -142,6 +144,7 @@ Nava/
 │   ├── nava-agent/                     # Agent session, arena, bones server
 │   │   └── src/bin/                       # nava-benchmark, nava-batch,
 │   │                                      # nava-demo, nava-bones-server
+│   ├── nava-watch/                     # Window to watch an agent play (binary: nava-watch)
 │   ├── nava-tui/                       # Terminal UI (binary: nava)
 │   ├── nava-wasm/                      # WebAssembly bindings and browser simulation runner
 │   ├── nava-pack/                      # Rule pack format and CLI
@@ -202,9 +205,9 @@ bash scripts/check-doc-links.sh
 ## Frontends & Interaction Options
 
 ### Download the Programs
-Releases from 2.0.0 on carry `nava` (the game, in a terminal) and `nava-mcp` (the MCP server) on [the releases page](https://github.com/dmytro-yemelianov/Nava/releases): an archive for macOS (`aarch64-apple-darwin` for Apple silicon, `x86_64-apple-darwin` for Intel), Linux (`x86_64` and `aarch64`, static: any distribution) and Windows (`x86_64-pc-windows-msvc`, a `.zip`), with their SHA-256 sums in `SHA256SUMS`. No Rust and no data files are needed: unpack and run. In the releases from 1.3.0 to 1.7.0 the programs have the old name, `nethacked` and `nethacked-mcp`.
+Releases from 2.0.0 on carry `nava` (the game, in a terminal) and `nava-mcp` (the MCP server), and from 2.2.0 on `nava-watch` (a window to [watch an agent play](#watch-an-agent-play); macOS and Windows), on [the releases page](https://github.com/dmytro-yemelianov/Nava/releases): an archive for macOS (`aarch64-apple-darwin` for Apple silicon, `x86_64-apple-darwin` for Intel), Linux (`x86_64` and `aarch64`, static: any distribution) and Windows (`x86_64-pc-windows-msvc`, a `.zip`), with their SHA-256 sums in `SHA256SUMS`. No Rust and no data files are needed: unpack and run. In the releases from 1.3.0 to 1.7.0 the programs have the old name, `nethacked` and `nethacked-mcp`.
 
-**macOS** does not know who made these programs: they are not signed by an Apple developer and not notarized. If it says that it cannot check them for malicious software, or that the developer cannot be verified, and you trust the archive (compare its sum), run `xattr -d com.apple.quarantine nava nava-mcp` in its folder, or choose "Open Anyway" in System Settings, Privacy & Security, after the first try.
+**macOS** does not know who made these programs: they are not signed by an Apple developer and not notarized. If it says that it cannot check them for malicious software, or that the developer cannot be verified, and you trust the archive (compare its sum), run `xattr -d com.apple.quarantine nava nava-mcp nava-watch` in its folder, or choose "Open Anyway" in System Settings, Privacy & Security, after the first try.
 
 **Windows:** the games, saves and scores are kept in `%LOCALAPPDATA%\nava`.
 
@@ -269,6 +272,14 @@ One server at a time uses a directory of games. For clients that run at once, st
 * The handbook's data (spoilers) are MCP resources, `nava://handbook/...`; `nava://commands.json` says what each command does.
 
 The [guide](docs/agent-and-mcp-integration.md) tells the tools and their replies.
+
+#### Watch an agent play
+`nava-watch` is a window of its own, no browser. It shows the newest game of `nava-mcp` as it is played: all that is round the hero, the map, the messages, what the agent does and why it says it does so.
+```bash
+cargo run --release --bin nava-watch                 # the newest game, live
+cargo run --release --bin nava-watch -- FILE.record  # a recorded game, from its beginning
+```
+An agent gives its reasons in `why` of `command` and `answer`: ask it to, for example "play Nava and explain each decision". The window only reads the recordings. Its keys are in the [guide](docs/agent-and-mcp-integration.md#watching-a-game). The archives for Linux do not have it, as their programs are static; build it there from the sources.
 
 **Over HTTP.** Stdio is the default. `--http` serves MCP's Streamable HTTP transport instead, at `http://127.0.0.1:4001/mcp`:
 ```bash

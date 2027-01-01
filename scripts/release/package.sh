@@ -2,7 +2,8 @@
 # Packs the release build of one target into dist/nava-<version>-<target>.tar.gz
 # (.zip for Windows), after running each program once.
 #
-#   cargo build --release --locked --target <target> --bin nava --bin nava-mcp
+#   cargo build --release --locked --target <target> --bin nava --bin nava-mcp \
+#     --bin nava-watch    (not for Linux, where the programs are static)
 #   scripts/release/package.sh <target> <version>
 set -euo pipefail
 
@@ -18,6 +19,13 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/$name" "$work/home" "$root/dist"
 cp "$build/nava$exe" "$build/nava-mcp$exe" "$work/$name/"
+case "$target" in
+    *linux*) ;;
+    *)
+        cp "$build/nava-watch$exe" "$work/$name/"
+        "$work/$name/nava-watch$exe" --help
+        ;;
+esac
 cp "$root/LICENSE" "$work/$name/"
 cp "$root/scripts/release/README.txt" "$work/$name/"
 mkdir "$work/$name/packs"
